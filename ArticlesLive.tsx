@@ -1,7 +1,7 @@
 // ArticlesLive.tsx — articles « Cultiver » rédigés dans l'administration (onglet Cultiver › Articles),
 // présentés comme les guides : cartes sur la page Cultiver (mode « liste ») et page complète /article#<slug> (mode « article »).
 // Mise en forme du texte : une ligne vide sépare les paragraphes ; « ## » en début de ligne = intertitre ;
-// « - » = liste à puces ; **gras** ; [photo 2] et [photo 3] placent les photos supplémentaires.
+// « - » = liste à puces ; **gras** ; _italique_ ; [photo 2] et [photo 3] placent les photos supplémentaires.
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 import { sb } from "./AcsBase.tsx"
@@ -11,8 +11,10 @@ const sans = "'Poppins', system-ui, sans-serif"
 type Article = { id: string; slug: string; titre: string; source?: string; chapo?: string; photo_url?: string; corps: string; photo2_url?: string; legende2?: string; photo3_url?: string; legende3?: string }
 
 function enLigne(t: string, k: string) {
-    return t.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+)/g).map((x, i) =>
-        /^\*\*.+\*\*$/.test(x) ? <strong key={k + i} style={{ color: "#1d1612" }}>{x.slice(2, -2)}</strong>
+    // **gras**, _italique_ et liens
+    return t.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+|(?<![\w])_[^_\n]+_(?![\w]))/g).map((x, i) =>
+        !x ? null : /^\*\*.+\*\*$/.test(x) ? <strong key={k + i} style={{ color: "#1d1612" }}>{x.slice(2, -2)}</strong>
+            : /^_.+_$/.test(x) ? <em key={k + i}>{x.slice(1, -1)}</em>
             : /^https?:\/\//.test(x) ? <a key={k + i} href={x} target="_blank" rel="noopener" style={{ color: "#3f6b2c" }}>{x.replace(/^https?:\/\//, "")}</a>
                 : x)
 }
