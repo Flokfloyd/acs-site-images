@@ -1376,3 +1376,19 @@ grant insert, update, delete on public.articles to authenticated;
 drop policy if exists sem_propositions_depot on storage.objects;
 create policy sem_propositions_depot on storage.objects for insert to authenticated
   with check (bucket_id = 'semestriels' and (storage.foldername(name))[1] = 'propositions' and public.est_membre());
+
+-- ---------------------------------------------------------------------
+-- 38. Justificatifs comptables dans un espace privé (factures, tickets : jamais publics)
+--     Lien temporaire créé à l'ouverture ; lecture pour les administrateurs, dépôt pour qui peut saisir.
+-- ---------------------------------------------------------------------
+insert into storage.buckets (id, name, public) values ('justificatifs', 'justificatifs', false)
+on conflict (id) do update set public = false;
+drop policy if exists justif_lecture on storage.objects;
+create policy justif_lecture on storage.objects for select to authenticated
+  using (bucket_id = 'justificatifs' and public.est_admin());
+drop policy if exists justif_depot on storage.objects;
+create policy justif_depot on storage.objects for insert to authenticated
+  with check (bucket_id = 'justificatifs' and public.peut_saisir_compta());
+drop policy if exists justif_suppr on storage.objects;
+create policy justif_suppr on storage.objects for delete to authenticated
+  using (bucket_id = 'justificatifs' and public.peut_saisir_compta());

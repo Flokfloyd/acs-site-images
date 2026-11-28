@@ -22,7 +22,7 @@ const NUMS: React.CSSProperties = { display: "flex", gap: 10, alignItems: "cente
 const TAB: React.CSSProperties = { fontVariantNumeric: "tabular-nums", textAlign: "right", whiteSpace: "nowrap" }
 const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 const MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
-const annee = (r: Ecr) => Number(r.le.slice(0, 4))
+const annee = (r: Ecr) => Number(String(r.le || "").slice(0, 4))
 const signe = (r: Ecr) => (r.sens === "recette" ? 1 : r.sens === "depense" ? -1 : 0) * (Number(r.montant) || 0)
 const aVerifier = (r: Ecr) => r.sens !== "virement" && (!r.tresorerie || /non retrouvé/.test(r.note || ""))
 // variation entre deux périodes, en texte : « +12 % » ; null si la base est nulle
@@ -31,6 +31,8 @@ const variation = (n: number, n1: number) => (n1 ? Math.round((100 * (n - n1)) /
 // mouvement d'une écriture sur un compte de trésorerie (entrée +, sortie −)
 function mvt(r: Ecr, c: string) {
     const m = Number(r.montant) || 0
+    // note de frais pas encore remboursée : l'argent n'est pas encore sorti du compte de l'association
+    if (r.sens === "depense" && r.avance_par && !r.rembourse) return 0
     if (r.sens === "recette" && r.tresorerie === c) return m
     if (r.sens === "depense" && r.tresorerie === c) return -m
     if (r.sens === "virement") return (r.compte === c ? m : 0) - (r.tresorerie === c ? m : 0)
@@ -109,29 +111,23 @@ export default function ComptaAdmin({ moi, vue: vueExt, setVue: setVueExt }: { m
     const [tout, setTout] = React.useState<Ecr[] | null>(null)
     const [budgets, setBudgets] = React.useState<Record<string, number>>({})
     const [soldesTous, setSoldesTous] = React.useState<{ exercice: number; compte: string; montant: number }[]>([])
-    const [auto, setAuto] = React.useState({ adh: 0, ins: 0, dons: 0 })
     const [peut, setPeut] = React.useState(false)
     const [err, setErr] = React.useState("")
     const charger = React.useCallback(async () => {
         const deb = `${exo}-01-01`, fin = `${exo + 1}-01-01`
         try {
-            const [p, e, b, s, d, a, i, dn] = await Promise.all([
+            const [p, e, b, s, d] = await Promise.all([
                 client.from("plan_comptable").select("*").order("compte"),
                 toutesEcritures(client),
                 client.from("budgets").select("*").eq("exercice", exo),
                 client.from("soldes_ouverture").select("*"),
                 client.rpc("peut_saisir_compta"),
-                client.from("adhesions").select("montant").eq("annee", exo),
-                client.from("inscriptions").select("montant,statut").gte("cree_le", deb).lt("cree_le", fin),
-                client.from("dons").select("montant").gte("le", deb).lt("le", fin),
             ])
             if (p.error) { setErr(/plan_comptable/.test(p.error.message) ? "La nouvelle comptabilité n’est pas encore installée dans la base." : p.error.message); setTout([]); return }
             setPlan(p.data ?? []); setTout(e)
             setBudgets(Object.fromEntries((b.data ?? []).map((r: any) => [r.compte, Number(r.montant)])))
             setSoldesTous((s.data ?? []).map((r: any) => ({ ...r, montant: Number(r.montant) })))
             setPeut(d.data === true)
-            const som = (l: any[]) => l.reduce((x, r) => x + (Number(r.montant) || 0), 0)
-            setAuto({ adh: som(a.data ?? []), ins: som((i.data ?? []).filter((r: any) => r.statut === "valide")), dons: som(dn.data ?? []) })
         } catch (x: any) { setErr(x?.message || String(x)); setTout([]) }
     }, [exo])
     React.useEffect(() => { charger() }, [charger])
@@ -195,7 +191,7 @@ export default function ComptaAdmin({ moi, vue: vueExt, setVue: setVueExt }: { m
             </div>
             {!peut && tout && !err && <p style={{ ...muted, fontSize: 13.5 }}>Consultation seulement : la saisie est réservée au trésorier.</p>}
             {err ? <div style={box}><p style={muted}>{err}</p></div> : !tout ? <div style={box}><p style={muted}>Chargement de la comptabilité…</p></div> : <>
-                {vue === "bord" && <Bord {...ctx} auto={auto} exporterAssoConnect={exporterAssoConnect} />}
+                {vue === "bord" && <Bord {...ctx} exporterAssoConnect={exporterAssoConnect} />}
                 {vue === "journal" && <Saisie {...ctx} />}
                 {vue === "etats" && <Etats {...ctx} />}
                 {vue === "budget" && <Budget exo={exo} plan={plan} ecr={ecr} budgets={budgets} peut={peut} recharger={charger} />}
@@ -217,7 +213,7 @@ function tresosDe(c: Ctx, y: number, ecr: Ecr[]) {
 const nomTreso = (t: string) => t.replace(/^Banques - |^Caisse - Caisse - |^Caisse - /, "").replace(/^Compte en ligne - .*/, "Compte en ligne")
 
 // ---------- Tableau de bord ----------
-function Bord(c: Ctx & { auto: { adh: number; ins: number; dons: number }; exporterAssoConnect: () => void }) {
+function Bord(c: Ctx & { exporterAssoConnect: () => void }) {
     const { exo, ecr, tout, nom } = c
     const enCours = exo === new Date().getFullYear()
     const jourJ = enCours ? auj().slice(5) : "12-31"
@@ -284,6 +280,7 @@ function Bord(c: Ctx & { auto: { adh: number; ins: number; dons: number }; expor
                 {notes.length > 0 && <button style={small()} onClick={() => c.ouvrirJournal({ filtre: "notes" })}>Voir les notes de frais</button>}
             </div>
         </div>}
+        <AReprendre {...c} />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 16 }}>
             <div style={box}><Titre t="Recettes et dépenses par mois" sous={`Exercice ${exo} · cliquez sur un mois pour voir ses écritures`} /><Legende items={[["Recettes", SERIE.recettes], ["Dépenses", SERIE.depenses]]} />
                 <Colonnes cats={MOIS} series={[{ nom: "Recettes", couleur: SERIE.recettes, valeurs: parMois("recette") }, { nom: "Dépenses", couleur: SERIE.depenses, valeurs: parMois("depense") }]} titreBulle={(i) => `${MOIS_LONG[i]} ${exo}`} clic={(i) => c.ouvrirJournal({ mois: String(i + 1).padStart(2, "0") })} /></div>
@@ -308,15 +305,83 @@ function Bord(c: Ctx & { auto: { adh: number; ins: number; dons: number }; expor
                 })} total={["Total", euros(ouvTot), "", "", euros(tresoTot)]} />
                 <p style={{ ...muted, fontSize: 12.5, marginTop: 8 }}>Le solde du 1er janvier est repris de l’exercice précédent, sauf s’il est saisi dans « Réglages ». Comparez avec vos relevés bancaires.</p>
             </div>
-            <div style={box}><Titre t="Enregistré ailleurs dans le site" sous="Pour contrôle : ces montants ne s’ajoutent pas au résultat" />
-                <Tableau entetes={["", "Montant"]} lignes={[["Adhésions notées dans « Adhésions et paiements »", euros(c.auto.adh)], ["Inscriptions et achats réglés", euros(c.auto.ins)], ["Dons", euros(c.auto.dons)]]} />
-                <p style={{ ...muted, fontSize: 12.5, marginTop: 8 }}>Vérifiez qu’ils figurent bien dans le journal (comptes 756000 Adhésions, 754000 Dons…).</p>
-                <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
-                    <button style={btn(false)} onClick={c.exporterAssoConnect}>Exporter le journal {exo} (format AssoConnect)</button>
+            <div style={box}><Titre t="Exports" sous="Pour l’expert-comptable, l’AG ou une reprise dans un autre logiciel" />
+                <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                    <button style={btn(false)} onClick={c.exporterAssoConnect}>Journal {exo} (format AssoConnect)</button>
+                    <button style={btn(false)} onClick={() => c.aller("etats")}>Compte de résultat, grand livre, balance</button>
                 </div>
             </div>
         </div>
     </>
+}
+
+// ---------- Paiements enregistrés ailleurs dans le site, à reprendre dans le journal ----------
+// Adhésions (Adhésions et paiements), dons, inscriptions et achats réglés, contributions des exposants payées.
+// Seuls les paiements postérieurs à la reprise d'AssoConnect sont proposés (avant, ils sont déjà dans le journal).
+// Chaque écriture créée garde la référence du paiement (« réf adh:… ») : rien n'est proposé deux fois.
+type Paiement = { ref: string; le: string; origine: string; libelle: string; tiers: string; montant: number; compte: string; tresorerie: string }
+function AReprendre(c: Ctx) {
+    const client = sb()!
+    const [liste, setListe] = React.useState<Paiement[] | null>(null)
+    const [coches, setCoches] = React.useState<Record<string, Paiement>>({})
+    const [msg, setMsg] = React.useState("")
+    const [ouvert, setOuvert] = React.useState(false)
+    const dejaRepris = React.useMemo(() => new Set(c.tout.flatMap((r) => [...(r.note || "").matchAll(/réf ([a-z]+:[\w-]+)/g)].map((m) => m[1]))), [c.tout])
+    // date de la dernière écriture reprise d'AssoConnect : en deçà, tout est déjà au journal
+    const coupure = React.useMemo(() => c.tout.filter((r) => /^Import AssoConnect/.test(r.note || "")).reduce((m, r) => (r.le > m ? r.le : m), "0000"), [c.tout])
+    const poste = (re: RegExp, defaut: string) => c.plan.find((p) => p.actif && (p.classe === 7) && re.test(p.intitule))?.compte || defaut
+    const tresoPour = (src: string) => /esp[eè]ce|caisse/i.test(src) ? "531001" : /ch[eè]que/i.test(src) ? (c.plan.some((p) => p.compte === "511200") ? "511200" : "512001") : /paypal/i.test(src) ? (c.plan.find((p) => /paypal/i.test(p.intitule))?.compte || "512001") : "512001"
+    React.useEffect(() => {
+        let fini = false
+        ;(async () => {
+            const deb = `${c.exo}-01-01`, fin = `${c.exo + 1}-01-01`
+            const [ad, dn, ins, sal, mb] = await Promise.all([
+                client.from("adhesions").select("id,email,annee,montant,source,cree_le,debut,formule").gte("cree_le", deb).lt("cree_le", fin),
+                client.from("dons").select("id,email,montant,le").gte("le", deb).lt("le", fin),
+                client.from("inscriptions").select("id,email,formulaire,montant,statut,cree_le").eq("statut", "valide").gt("montant", 0).gte("cree_le", deb).lt("cree_le", fin),
+                client.from("demandes_salon").select("id,nom,contribution,paye,edition,cree_le").eq("paye", true).eq("edition", c.exo),
+                client.from("adherents").select("email,prenom,nom"),
+            ])
+            const noms = new Map<string, string>((mb.data ?? []).map((a: any) => [String(a.email).toLowerCase(), [a.prenom, a.nom].filter(Boolean).join(" ")]))
+            const qui = (e: string) => noms.get(String(e || "").toLowerCase()) || e
+            const l: Paiement[] = [
+                ...(ad.data ?? []).map((a: any) => ({ ref: `adh:${a.id}`, le: String(a.debut || a.cree_le).slice(0, 10), origine: "Adhésion", libelle: `Adhésion ${a.annee}${a.formule && !/^Année complète$/.test(a.formule) ? " · " + a.formule : ""}`, tiers: qui(a.email), montant: Number(a.montant) || 0, compte: poste(/adh[ée]sion|cotisation/i, "756000"), tresorerie: tresoPour(a.source || "") })),
+                ...(dn.data ?? []).map((d: any) => ({ ref: `don:${d.id}`, le: String(d.le).slice(0, 10), origine: "Don", libelle: "Don", tiers: qui(d.email), montant: Number(d.montant) || 0, compte: poste(/^dons?$|dons/i, "754000"), tresorerie: "512001" })),
+                ...(ins.data ?? []).map((i: any) => ({ ref: `ins:${i.id}`, le: String(i.cree_le).slice(0, 10), origine: "Inscription / achat", libelle: i.formulaire, tiers: qui(i.email), montant: Number(i.montant) || 0, compte: /boutique|commande/i.test(i.formulaire) ? poste(/vente/i, "707000") : poste(/prestation|participation|sortie|voyage/i, "706000"), tresorerie: "512001" })),
+                ...(sal.data ?? []).filter((d: any) => Number(d.contribution) > 0).map((d: any) => ({ ref: `sal:${d.id}`, le: String(d.cree_le).slice(0, 10), origine: "Exposant du salon", libelle: `Emplacement salon ${d.edition}`, tiers: d.nom, montant: Number(d.contribution) || 0, compte: poste(/emplacement|exposant|stand/i, "706000"), tresorerie: "512001" })),
+            ].filter((p) => p.montant > 0 && p.le > coupure && !dejaRepris.has(p.ref)).sort((a, b) => a.le.localeCompare(b.le))
+            if (!fini) setListe(l)
+        })()
+        return () => { fini = true }
+    }, [c.exo, c.tout])
+    if (!liste || (!liste.length && !msg)) return null
+    if (!liste.length) return <div style={{ ...box, borderColor: C.accent, padding: "12px 18px" }}><p style={{ margin: 0, color: C.accent, fontSize: 14 }}>✓ {msg} Tous les paiements notés ailleurs sont maintenant dans le journal.</p></div>
+    const n = Object.keys(coches).length
+    const reprendre = async () => {
+        const rows = Object.values(coches).map((p) => ({ le: p.le, sens: "recette", libelle: p.libelle, montant: p.montant, compte: p.compte, tresorerie: p.tresorerie, tiers: p.tiers || null, evenement: p.origine === "Adhésion" ? "Adhésions" : p.origine === "Exposant du salon" ? "SALON de BÉDÉE" : null, categorie: c.nom(p.compte), note: `Repris de : ${p.origine} · réf ${p.ref}` }))
+        const { error } = await client.from("ecritures").insert(rows)
+        if (error) return setMsg(error.message)
+        setMsg(`${rows.length} écriture${rows.length > 1 ? "s" : ""} ajoutée${rows.length > 1 ? "s" : ""} au journal.`); setCoches({}); c.recharger()
+    }
+    const tresos = c.plan.filter((p) => p.classe === 5 && p.actif), postes = c.plan.filter((p) => p.classe === 7 && p.actif)
+    const maj = (p: Paiement, k: keyof Paiement, v: string) => { p[k] = v as never; setListe([...liste]); if (coches[p.ref]) setCoches({ ...coches, [p.ref]: p }) }
+    return <div style={{ ...box, borderColor: C.accent }}>
+        <Titre t={`À reprendre dans le journal (${liste.length})`} sous={`Paiements notés ailleurs dans le site (adhésions, dons, inscriptions, exposants) et absents du journal : ${euros(liste.reduce((x, p) => x + p.montant, 0))}`}
+            droite={<button style={small()} onClick={() => setOuvert(!ouvert)}>{ouvert ? "Replier" : "Voir et reprendre"}</button>} />
+        {ouvert && <>
+            <p style={{ ...muted, fontSize: 13, margin: "0 0 8px" }}>Cochez, vérifiez le poste et le compte d’encaissement (proposés d’après le moyen de paiement), puis reprenez : une recette est créée pour chacun, sans double saisie.</p>
+            <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13.5, margin: "6px 0" }}><input type="checkbox" checked={n === liste.length} onChange={(e) => setCoches(e.target.checked ? Object.fromEntries(liste.map((p) => [p.ref, p])) : {})} style={{ accentColor: C.accent }} />Tout cocher</label>
+            {liste.map((p) => <div key={p.ref} style={{ display: "grid", gridTemplateColumns: "20px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 90px", gap: 8, alignItems: "center", padding: "6px 0", borderTop: `1px solid ${C.line}`, fontSize: 13.5 }}>
+                <input type="checkbox" checked={!!coches[p.ref]} onChange={() => { const x = { ...coches }; if (x[p.ref]) delete x[p.ref]; else x[p.ref] = p; setCoches(x) }} style={{ accentColor: C.accent }} aria-label={`Reprendre ${p.libelle}`} />
+                <span style={{ minWidth: 0 }}>{p.libelle}<span style={{ display: "block", color: C.mute, fontSize: 12.5 }}>{new Date(p.le).toLocaleDateString("fr-FR")} · {p.origine} · {p.tiers}</span></span>
+                <select style={{ ...champ, padding: "5px 6px", fontSize: 13 }} value={p.compte} onChange={(e) => maj(p, "compte", e.target.value)} aria-label="Poste">{postes.map((x) => <option key={x.compte} value={x.compte}>{x.compte} · {x.intitule}</option>)}{!postes.some((x) => x.compte === p.compte) && <option value={p.compte}>{p.compte}</option>}</select>
+                <select style={{ ...champ, padding: "5px 6px", fontSize: 13 }} value={p.tresorerie} onChange={(e) => maj(p, "tresorerie", e.target.value)} aria-label="Encaissé sur">{tresos.map((x) => <option key={x.compte} value={x.compte}>{nomTreso(x.intitule)}</option>)}</select>
+                <span style={{ ...TAB, fontWeight: 600 }}>{euros(p.montant)}</span>
+            </div>)}
+            {c.peut && <button style={{ ...btn(), marginTop: 12 }} disabled={!n} onClick={reprendre}>Reprendre {n || ""} paiement{n > 1 ? "s" : ""} dans le journal</button>}
+            {msg && <p style={{ marginTop: 8, fontSize: 14, color: C.accent }}>{msg}</p>}
+        </>}
+    </div>
 }
 
 // ---------- États : compte de résultat, grand livre, balance ----------
@@ -569,7 +634,7 @@ function Saisie(c: Ctx) {
                                 {postes(f.sens === "depense" ? 6 : 7).map((p) => <option key={p.compte} value={p.compte}>{p.compte} · {p.intitule}</option>)}
                                 {f.compte && !postes(f.sens === "depense" ? 6 : 7).some((p) => p.compte === f.compte) && <option value={f.compte}>{f.compte} · {nom(f.compte)}</option>}
                             </select></div>
-                        <div><span style={label}>{f.sens === "depense" ? "Payé depuis" : "Encaissé sur"}</span>
+                        <div><span style={label}>{f.sens === "depense" ? (f.avance_par ? "Remboursé depuis" : "Payé depuis") : "Encaissé sur"}</span>
                             <select style={champ} value={f.tresorerie || ""} onChange={(e) => set("tresorerie", e.target.value)}><option value="">— Choisir —</option>{tresos.map((p) => <option key={p.compte} value={p.compte}>{nomTreso(p.intitule)}</option>)}{f.tresorerie && !tresos.some((p) => p.compte === f.tresorerie) && <option value={f.tresorerie}>{nom(f.tresorerie)}</option>}</select></div>
                     </> : <>
                         <div><span style={label}>Depuis</span><select style={champ} value={f.tresorerie || ""} onChange={(e) => set("tresorerie", e.target.value)}>{tresos.map((p) => <option key={p.compte} value={p.compte}>{nomTreso(p.intitule)}</option>)}</select></div>
@@ -579,7 +644,7 @@ function Saisie(c: Ctx) {
                     <div><span style={label}>Activité (facultatif)</span><input style={champ} list="acs-evts" value={f.evenement || ""} onChange={(e) => set("evenement", e.target.value)} placeholder="SALON de BÉDÉE, Adhésions, Voyages…" /><datalist id="acs-evts">{evts.map((t) => <option key={t} value={t} />)}</datalist></div>
                     {f.sens === "depense" && <div><span style={label}>Note de frais : avancé par</span><input style={champ} value={f.avance_par || ""} onChange={(e) => set("avance_par", e.target.value)} placeholder="Vide si payé par l’association" />
                         {f.avance_par && <label style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 6, fontSize: 13.5, cursor: "pointer" }}><input type="checkbox" checked={!!f.rembourse} onChange={(e) => set("rembourse", e.target.checked)} style={{ accentColor: C.accent }} />Remboursé</label>}</div>}
-                    <div style={{ gridColumn: "1 / -1" }}><span style={label}>Justificatif (photo ou PDF)</span><FichierForm v={f.piece_url} set={(v: any) => set("piece_url", v)} dossier="compta" accept="image/*,application/pdf" taille={1600} /></div>
+                    <div style={{ gridColumn: "1 / -1" }}><span style={label}>Justificatif (photo ou PDF)</span><FichierForm v={f.piece_url} set={(v: any) => set("piece_url", v)} dossier={String(exo)} accept="image/*,application/pdf" taille={1600} prive="justificatifs" /></div>
                     <div style={{ gridColumn: "1 / -1" }}><span style={label}>Note</span><textarea style={{ ...champ, minHeight: 60, resize: "vertical" }} value={f.note || ""} onChange={(e) => set("note", e.target.value)} /></div>
                     <label style={{ gridColumn: "1 / -1", display: "flex", gap: 8, alignItems: "center", fontSize: 13.5, cursor: "pointer" }}><input type="checkbox" checked={!!f.pointe} onChange={(e) => set("pointe", e.target.checked)} style={{ accentColor: C.accent }} />Pointé : vu sur le relevé de compte</label>
                 </fieldset>
