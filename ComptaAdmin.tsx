@@ -849,9 +849,9 @@ function Plan({ exo, plan, soldes, report, peut, recharger, tout }: { exo: numbe
     return <>
         <div style={box}>
             <span style={label}>Droit de saisie</span>
-            <p style={{ ...muted, fontSize: 13.5, margin: "4px 0 10px" }}>Seuls les administrateurs cochés peuvent saisir et modifier la comptabilité ; les autres administrateurs la consultent. Tant que personne n’est coché, tous les administrateurs peuvent saisir.</p>
-            {admins.map((a) => <label key={a.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "6px 0", borderTop: `1px solid ${C.line}`, fontSize: 14, cursor: peut ? "pointer" : "default" }}>
-                <input type="checkbox" disabled={!peut} checked={!!a.saisie_compta} onChange={() => droit(a)} style={{ accentColor: C.accent, width: 16, height: 16 }} />
+            <p style={{ ...muted, fontSize: 13.5, margin: "4px 0 10px" }}>Seuls les administrateurs cochés peuvent saisir et modifier la comptabilité ; les autres administrateurs la consultent. Tant que personne n’est coché, tous les administrateurs peuvent saisir. Tout administrateur peut changer ces cases, par exemple à l’arrivée d’un nouveau trésorier.</p>
+            {admins.map((a) => <label key={a.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "6px 0", borderTop: `1px solid ${C.line}`, fontSize: 14, cursor: "pointer" }}>
+                <input type="checkbox" checked={!!a.saisie_compta} onChange={() => droit(a)} style={{ accentColor: C.accent, width: 16, height: 16 }} />
                 <span>{[a.prenom, a.nom].filter(Boolean).join(" ") || a.email}{a.fonction_bureau ? <span style={{ color: C.mute }}> · {a.fonction_bureau}</span> : null}</span></label>)}
         </div>
         <div style={box}>
