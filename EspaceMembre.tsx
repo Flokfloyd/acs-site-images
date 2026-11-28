@@ -155,8 +155,77 @@ function Connexion({ email, setEmail }: { email: string; setEmail: (s: string) =
     )
 }
 
+// ---------- Contribuer › Proposer un article ----------
+// L'adhérent dépose un brouillon (jamais publié directement) ; le bureau le relit dans
+// Administration › Site et boutique › Articles Cultiver et coche « Publié ». Photos dans le dossier « propositions/ ».
+type Proposition = { id?: string; titre: string; chapo: string; corps: string; photo_url?: string | null; photo2_url?: string | null; legende2?: string; photo3_url?: string | null; legende3?: string; auteur_nom: string; publie?: boolean; slug?: string; message_bureau?: string | null; cree_le?: string }
+function ProposerArticle({ moi }: { moi: Adherent }) {
+    const client = sb()!
+    const signature = [moi.prenom, moi.nom].filter(Boolean).join(" ")
+    const vide = (): Proposition => ({ titre: "", chapo: "", corps: "", photo_url: null, photo2_url: null, legende2: "", photo3_url: null, legende3: "", auteur_nom: signature })
+    const [f, setF] = React.useState<Proposition>(vide())
+    const [mes, setMes] = React.useState<Proposition[] | null>(null)
+    const [msg, setMsg] = React.useState({ t: "", err: false })
+    const charger = () => client.from("articles").select("id,titre,chapo,corps,photo_url,photo2_url,legende2,photo3_url,legende3,auteur_nom,publie,slug,message_bureau,cree_le").eq("propose_par", moi.email.toLowerCase()).order("cree_le", { ascending: false }).then(({ data }: any) => setMes(data ?? []))
+    React.useEffect(() => { charger() }, [])
+    const set = (k: keyof Proposition, v: any) => setF((x) => ({ ...x, [k]: v }))
+    const envoyer = async () => {
+        if (f.titre.trim().length < 2) return setMsg({ t: "Donnez un titre à votre article.", err: true })
+        if (f.corps.trim().length < 200) return setMsg({ t: "Le texte paraît bien court : quelques paragraphes au moins (200 caractères).", err: true })
+        const row = { titre: f.titre.trim(), chapo: f.chapo.trim() || null, corps: f.corps.trim(), photo_url: f.photo_url || null, photo2_url: f.photo2_url || null, legende2: f.legende2?.trim() || null, photo3_url: f.photo3_url || null, legende3: f.legende3?.trim() || null, auteur_nom: f.auteur_nom.trim() || signature, source: `Par ${f.auteur_nom.trim() || signature}` }
+        const { error } = f.id ? await client.from("articles").update(row).eq("id", f.id) : await client.from("articles").insert({ ...row, propose_par: moi.email.toLowerCase(), publie: false, ordre: 500 })
+        if (error) return setMsg({ t: "Envoi impossible : " + error.message, err: true })
+        setMsg({ t: f.id ? "Proposition modifiée." : "Merci ! Votre article est transmis au bureau, qui le relira avant publication.", err: false })
+        setF(vide()); charger(); try { window.scrollTo({ top: 0, behavior: "smooth" }) } catch (e) {}
+    }
+    const retirer = async (p: Proposition) => {
+        if (!window.confirm(`Retirer votre proposition « ${p.titre} » ?`)) return
+        const { error } = await client.from("articles").delete().eq("id", p.id)
+        if (error) return setMsg({ t: error.message, err: true })
+        if (f.id === p.id) setF(vide()); charger()
+    }
+    const ch: React.CSSProperties = { ...input, fontSize: 15 }
+    return <>
+        <div style={box}>
+            <h3 style={{ ...h2, fontSize: 22, margin: "0 0 6px" }}>{f.id ? "Modifier ma proposition" : "Proposer un article"}</h3>
+            <p style={{ ...muted, fontSize: 14, margin: "0 0 16px" }}>Une culture réussie, un semis, une sortie, un voyage, une visite de jardin… Partagez-le ! Le bureau relit chaque proposition avant de la publier dans la page Cultiver du site (et peut-être dans le semestriel).</p>
+            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 14 }}>
+                <div><span style={label}>Titre</span><input style={ch} value={f.titre} maxLength={160} onChange={(e) => set("titre", e.target.value)} placeholder="Mes Lithops en serre froide" /></div>
+                <div><span style={label}>En deux phrases (résumé affiché sur la carte)</span><textarea style={{ ...ch, minHeight: 70, resize: "vertical" }} maxLength={600} value={f.chapo} onChange={(e) => set("chapo", e.target.value)} /></div>
+                <div><span style={label}>Photo principale</span><FichierForm v={f.photo_url} set={(v: any) => set("photo_url", v)} dossier="propositions" accept="image/*" taille={1600} /></div>
+                <div><span style={label}>Votre texte</span>
+                    <textarea style={{ ...ch, minHeight: 260, resize: "vertical", lineHeight: 1.55 }} maxLength={60000} value={f.corps} onChange={(e) => set("corps", e.target.value)} placeholder={"Écrivez librement, une ligne vide entre les paragraphes.\n\n## Un intertitre\n- une puce\n**du texte en gras**\n[photo 2] pour placer la photo 2 à cet endroit"} />
+                    <p style={{ ...muted, fontSize: 12.5, marginTop: 6 }}>Mise en forme facultative : « ## » en début de ligne pour un intertitre, « - » pour une puce, **texte** pour le gras, [photo 2] et [photo 3] pour placer les photos ci-dessous. Le bureau peut retoucher la présentation.</p></div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
+                    <div><span style={label}>Photo 2 (facultatif)</span><FichierForm v={f.photo2_url} set={(v: any) => set("photo2_url", v)} dossier="propositions" accept="image/*" taille={1600} />{f.photo2_url && <input style={{ ...ch, marginTop: 8 }} placeholder="Légende" value={f.legende2 || ""} onChange={(e) => set("legende2", e.target.value)} />}</div>
+                    <div><span style={label}>Photo 3 (facultatif)</span><FichierForm v={f.photo3_url} set={(v: any) => set("photo3_url", v)} dossier="propositions" accept="image/*" taille={1600} />{f.photo3_url && <input style={{ ...ch, marginTop: 8 }} placeholder="Légende" value={f.legende3 || ""} onChange={(e) => set("legende3", e.target.value)} />}</div>
+                </div>
+                <div><span style={label}>Signature</span><input style={{ ...ch, maxWidth: 360 }} value={f.auteur_nom} onChange={(e) => set("auteur_nom", e.target.value)} /></div>
+                <p style={{ ...muted, fontSize: 12.5 }}>Merci de n’envoyer que vos propres photos, sans personne reconnaissable sans son accord.</p>
+            </div>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
+                <button style={btn()} onClick={envoyer}>{f.id ? "Enregistrer les modifications" : "Envoyer au bureau"}</button>
+                {f.id && <button style={btn(false)} onClick={() => { setF(vide()); setMsg({ t: "", err: false }) }}>Annuler</button>}
+            </div>
+            <Msg t={msg.t} err={msg.err} />
+        </div>
+        {mes && mes.length > 0 && <div style={box}>
+            <span style={label}>Mes propositions</span>
+            {mes.map((p) => <div key={p.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 0", borderTop: `1px solid ${C.line}`, flexWrap: "wrap" }}>
+                <div style={{ flex: "1 1 240px", minWidth: 0 }}>
+                    <div style={{ fontWeight: 600 }}>{p.titre}</div>
+                    <div style={{ fontSize: 13, color: p.publie ? C.accent : C.mute }}>{p.publie ? "Publié sur le site" : "En relecture par le bureau"} · envoyé le {p.cree_le ? new Date(p.cree_le).toLocaleDateString("fr-FR") : ""}</div>
+                    {p.message_bureau && <div style={{ fontSize: 13.5, marginTop: 4, borderLeft: `3px solid ${C.accent}`, paddingLeft: 8 }}>Message du bureau : {p.message_bureau}</div>}
+                </div>
+                {p.publie ? <a href={`/article#${p.slug}`} style={{ ...small(), textDecoration: "none" }}>Voir l’article</a>
+                    : <div style={{ display: "flex", gap: 8 }}><button style={small()} onClick={() => { setF({ ...vide(), ...p, chapo: p.chapo || "", legende2: p.legende2 || "", legende3: p.legende3 || "" }); setMsg({ t: "", err: false }); try { window.scrollTo({ top: 0, behavior: "smooth" }) } catch (e) {} }}>Modifier</button><button style={small(true)} onClick={() => retirer(p)}>Retirer</button></div>}
+            </div>)}
+        </div>}
+    </>
+}
+
 // ---------- Tableau de bord ----------
-const ONGLETS = ["accueil", "profil", "collection", "sondages", "discussion", "annuaire"] as const
+const ONGLETS = ["accueil", "profil", "collection", "sondages", "article", "discussion", "annuaire"] as const
 type O = typeof ONGLETS[number]
 const lireHash = (): O => { const h = (typeof window !== "undefined" ? window.location.hash.slice(1) : "") as O; return ONGLETS.includes(h) ? h : "accueil" }
 
@@ -188,7 +257,7 @@ function Tableau({ moi, lienSemestriels }: { moi: Adherent; lienSemestriels: str
         { k: "accueil", titre: "Vue d’ensemble", desc: "Adhésion, prochains rendez-vous", icone: "accueil" },
         { k: "profil", titre: "Mon profil", desc: "Coordonnées, préférences, historique", icone: "profil" },
         { k: "collection", titre: "Ma collection", desc: "Mes plantes, échanges et graines", icone: "plante" },
-        { k: "sondages", titre: "Sondages", desc: "Donner son avis à l’association", icone: "sondage", badge: aRepondre || undefined },
+        { k: "contribuer", titre: "Contribuer", desc: "Sondages, proposer un article", icone: "contribuer", badge: aRepondre || undefined, sous: [["sondages", "Sondages"], ["article", "Proposer un article"]] },
         { k: "discussion", titre: "Discussion", desc: "Échanger entre adhérents", icone: "discussion", badge: nonLus || undefined },
         { k: "annuaire", titre: "Annuaire", desc: "Trouver un adhérent près de chez soi", icone: "annuaire" },
     ]
@@ -204,10 +273,12 @@ function Tableau({ moi, lienSemestriels }: { moi: Adherent; lienSemestriels: str
                     <button style={btn(false)} onClick={() => client.auth.signOut()}>Se déconnecter</button>
                 </div>
             </div>
-            <NavSections rubriques={rubriques} actif={ouvert ? onglet : null} choisir={(k) => { if (k) { setOnglet(k as O); setOuvert(true); window.scrollTo({ top: 0, behavior: "smooth" }) } else { setOuvert(false); setOnglet("accueil") } }} etroit={false}>
+            <NavSections rubriques={rubriques} actif={ouvert ? (onglet === "sondages" || onglet === "article" ? "contribuer" : onglet) : null} sousActif={onglet} choisirSous={(k) => setOnglet(k as O)}
+                choisir={(k) => { if (k) { setOnglet((k === "contribuer" ? "sondages" : k) as O); setOuvert(true); window.scrollTo({ top: 0, behavior: "smooth" }) } else { setOuvert(false); setOnglet("accueil") } }} etroit={false}>
             {onglet === "accueil" && <VueEnsemble moi={moi} aller={(o: O) => { setOnglet(o); setOuvert(true) }} />}
             {onglet === "profil" && <><Profil moi={moi} /><Historique moi={moi} /></>}
             {onglet === "sondages" && <Sondages moi={moi} />}
+            {onglet === "article" && <ProposerArticle moi={moi} />}
             {onglet === "discussion" && <Discussion moi={moi} />}
             {onglet === "annuaire" && <Annuaire />}
             {onglet === "collection" && <Collection client={sb()} email={moi.email} auteur={[moi.prenom, moi.nom ? moi.nom.charAt(0).toUpperCase() + "." : ""].filter(Boolean).join(" ") || moi.email.split("@")[0]} />}

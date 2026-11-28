@@ -1346,3 +1346,33 @@ drop policy if exists articles_admin on public.articles;
 create policy articles_admin on public.articles for all using (est_admin()) with check (est_admin());
 grant select on public.articles to anon, authenticated;
 grant insert, update, delete on public.articles to authenticated;
+
+-- ---------------------------------------------------------------------
+-- 36. Propositions d'articles par les adhérents (espace membre › Contribuer)
+--     L'adhérent dépose un brouillon (jamais publié directement) ; le bureau le relit
+--     dans Administration › Site et boutique › Articles Cultiver, puis coche « Publié ».
+-- ---------------------------------------------------------------------
+alter table public.articles add column if not exists propose_par text;          -- e-mail de l'auteur
+alter table public.articles add column if not exists auteur_nom text check (char_length(auteur_nom) <= 120);
+alter table public.articles add column if not exists message_bureau text check (char_length(message_bureau) <= 1000);
+
+drop policy if exists articles_proposition on public.articles;
+create policy articles_proposition on public.articles for insert to authenticated
+  with check (public.est_membre() and propose_par = public.mon_email() and publie = false);
+drop policy if exists articles_mes_propositions on public.articles;
+create policy articles_mes_propositions on public.articles for select to authenticated
+  using (propose_par = public.mon_email());
+-- l'auteur peut corriger ou retirer sa proposition tant qu'elle n'est pas publiée
+drop policy if exists articles_corriger_proposition on public.articles;
+create policy articles_corriger_proposition on public.articles for update to authenticated
+  using (propose_par = public.mon_email() and publie = false)
+  with check (propose_par = public.mon_email() and publie = false);
+drop policy if exists articles_retirer_proposition on public.articles;
+create policy articles_retirer_proposition on public.articles for delete to authenticated
+  using (propose_par = public.mon_email() and publie = false);
+grant insert, update, delete on public.articles to authenticated;
+
+-- photos des propositions : les adhérents peuvent déposer dans le dossier « propositions/ »
+drop policy if exists sem_propositions_depot on storage.objects;
+create policy sem_propositions_depot on storage.objects for insert to authenticated
+  with check (bucket_id = 'semestriels' and (storage.foldername(name))[1] = 'propositions' and public.est_membre());
