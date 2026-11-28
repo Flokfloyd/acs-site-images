@@ -8,7 +8,7 @@ import { sb } from "./AcsBase.tsx"
 import { createPortal } from "react-dom"
 const ORDRE_ZONES = ["Petite salle", "Entre les salles", "Grande salle", "Terrain de sport"]
 
-type Exp = { n: string; nom: string; dep?: string; spe: string; type?: "asso" | "amateur" }
+type Exp = { n: string; nom: string; dep?: string; spe: string; type?: "asso" | "amateur"; fiche?: string }
 // Liste du dépliant 2026, par zone. Les amateurs sont nommés comme dans le dépliant (prénom et initiale).
 const ZONES: { titre: string; liste: Exp[] }[] = [
     { titre: "Petite salle", liste: [
@@ -67,7 +67,7 @@ function useListe(): { edition: number; zones: typeof ZONES } {
         client.rpc("exposants_salon").then(({ data, error }: any) => {
             if (error || !data?.length) return
             const zones = [...ORDRE_ZONES, ...new Set<string>(data.map((d: any) => d.zone).filter((z: string) => !ORDRE_ZONES.includes(z)))]
-                .map((z) => ({ titre: z, liste: data.filter((d: any) => d.zone === z).map((d: any, i: number) => ({ n: d.stand || "", nom: d.nom, dep: d.profil === "Professionnel" ? d.dep || undefined : undefined, spe: d.categorie, type: d.profil === "Amateur" ? ("amateur" as const) : undefined, cle: z + i })) }))
+                .map((z) => ({ titre: z, liste: data.filter((d: any) => d.zone === z).map((d: any, i: number) => ({ n: d.stand || "", nom: d.nom, dep: d.profil === "Professionnel" ? d.dep || undefined : undefined, spe: d.categorie, type: d.profil === "Amateur" ? ("amateur" as const) : undefined, fiche: d.fiche || undefined, cle: z + i })) }))
                 .filter((z) => z.liste.length)
             setV({ edition: data[0].edition, zones })
         })
@@ -128,18 +128,18 @@ export default function ExposantsSalon(props: { clair: boolean }) {
                 <div key={z.titre} style={{ marginTop: iz === 0 ? 0 : 28 }}>
                     <div style={{ fontFamily: "Fraunces, Georgia, serif", fontSize: 20, fontWeight: 600, margin: "0 0 12px" }}>{z.titre}</div>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: 12 }}>
-                        {z.liste.map((e: any, ie: number) => (
-                            <div key={e.cle || e.n || ie} role={fiches.has(cle(e.nom)) ? "button" : undefined} tabIndex={fiches.has(cle(e.nom)) ? 0 : undefined}
-                                onClick={() => { const f = fiches.get(cle(e.nom)); if (f) setOuverte(f) }} onKeyDown={(k) => { const f = fiches.get(cle(e.nom)); if (f && (k.key === "Enter" || k.key === " ")) { k.preventDefault(); setOuverte(f) } }}
-                                style={{ background: c.bg, border: `1px solid ${fiches.has(cle(e.nom)) ? c.badge : c.line}`, padding: "16px 18px", display: "flex", gap: 14, alignItems: "flex-start", height: 112, boxSizing: "border-box", overflow: "hidden", cursor: fiches.has(cle(e.nom)) ? "pointer" : "default", position: "relative" }}>
-                                {fiches.has(cle(e.nom)) && <span style={{ position: "absolute", right: 10, bottom: 8, fontSize: 12.5, fontWeight: 600, color: c.badge }}>Fiche →</span>}
+                        {z.liste.map((e: any, ie: number) => { const f = fiches.get(cle(e.fiche || e.nom)); return (
+                            <div key={e.cle || e.n || ie} role={f ? "button" : undefined} tabIndex={f ? 0 : undefined}
+                                onClick={() => { if (f) setOuverte(f) }} onKeyDown={(k) => { if (f && (k.key === "Enter" || k.key === " ")) { k.preventDefault(); setOuverte(f) } }}
+                                style={{ background: c.bg, border: `1px solid ${f ? c.badge : c.line}`, padding: "16px 18px", display: "flex", gap: 14, alignItems: "flex-start", height: 112, boxSizing: "border-box", overflow: "hidden", cursor: f ? "pointer" : "default", position: "relative" }}>
+                                {f && <span style={{ position: "absolute", right: 10, bottom: 8, fontSize: 12.5, fontWeight: 600, color: c.badge }}>Fiche →</span>}
                                 <span style={{ flex: "0 0 auto", minWidth: 34, height: 34, background: e.type === "amateur" ? "transparent" : c.badge, border: `1.5px solid ${c.badge}`, boxSizing: "border-box", color: e.type === "amateur" ? c.badge : c.badgeTxt, fontSize: 13, fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center" }} title={"Stand n°" + e.n}>{e.n}</span>
                                 <div style={{ minWidth: 0 }}>
                                     <div style={{ fontSize: 15, fontWeight: 600, lineHeight: 1.3, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{e.nom}{e.dep ? <span style={{ fontWeight: 400, color: c.mut }}> ({e.dep})</span> : null}</div>
                                     <div style={{ fontSize: 14, lineHeight: 1.45, color: c.mut, marginTop: 3, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{e.type === "asso" ? "Association · " : e.type === "amateur" ? "Amateur · " : ""}{e.spe}</div>
                                 </div>
                             </div>
-                        ))}
+                        ) })}
                     </div>
                 </div>
             ))}

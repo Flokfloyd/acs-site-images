@@ -1495,8 +1495,10 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
     const [filtre, setFiltre] = React.useState("")
     const [ouverte, setOuverte] = React.useState<string | null>(null)
     const [msg, setMsg] = React.useState("")
+    const [prods, setProds] = React.useState<any[]>([])
     const charger = React.useCallback(async () => {
         const c = sb(); if (!c) return
+        c.from("producteurs").select("id,nom").order("nom").then(({ data }: any) => setProds(data ?? []))
         const r = await c.from("salon_reglages").select("*").order("edition", { ascending: false }).limit(1)
         if (r.error) { setErr(/salon_reglages|schema cache|exist/i.test(r.error.message) ? "La gestion du salon sera disponible dès que la base aura été mise à jour (script « 16. Salon »)." : r.error.message); return }
         const g = r.data?.[0] ?? { edition: new Date().getFullYear() + 1, ouvert: false }
@@ -1520,6 +1522,14 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
         const { data, error } = await sb()!.from("demandes_salon").insert({ edition: reg.edition, source: "papier", profil: "Professionnel", nom: "Nouvel exposant", email: "a-completer@exemple.fr", categorie: "À compléter", zone_1: ZONES_SALON[2], metres: 2 }).select().single()
         if (error) return setMsg(error.message)
         setL((x) => [...(x || []), data]); setOuverte(data.id)
+    }
+    const cleNom = (t: string) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+    const ficheProposee = (d: any) => (d.producteur_id ? null : prods.find((p) => cleNom(p.nom) === cleNom(d.nom)) || null)
+    const creerFiche = async (d: any) => {
+        const { data, error } = await sb()!.from("producteurs").insert({ nom: d.nom.trim(), specialites: d.categorie || null, ville: d.ville || null, departement: d.departement || null, visible: true }).select("id,nom").single()
+        if (error) return setMsg(/duplicate|unique/.test(error.message) ? "Une fiche porte déjà ce nom : choisissez-la dans la liste." : error.message)
+        setProds((x) => [...x, data].sort((a, b) => a.nom.localeCompare(b.nom, "fr"))); maj(d, { producteur_id: data.id })
+        setMsg(`Fiche « ${data.nom} » créée : complétez-la dans Salon › Fiches producteurs.`)
     }
     const supprimer = async (d: any) => { if (!window.confirm(`Supprimer la demande de « ${d.nom} » ?`)) return; const { error } = await sb()!.from("demandes_salon").delete().eq("id", d.id); if (error) setMsg(error.message); else setL((x) => x && x.filter((y) => y.id !== d.id)) }
     const vis = l.filter((d) => !filtre || d.statut === filtre)
@@ -1623,6 +1633,13 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
                                                 ))}
                                                 <div><span style={{ ...label, color: C.mute }}>Profil</span><select style={champ2} value={d.profil} onChange={(e) => maj(d, { profil: e.target.value })}><option>Amateur</option><option>Professionnel</option></select></div>
                                             </div>
+                                            {d.profil === "Professionnel" && <div style={{ marginTop: 12 }}>
+                                                <span style={label}>Fiche producteur (s’ouvre au clic dans la liste publique)</span>
+                                                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                                                    <select style={{ ...champ2, flex: "1 1 240px", width: "auto" }} value={d.producteur_id || ""} onChange={(e) => maj(d, { producteur_id: e.target.value || null })}><option value="">— Aucune fiche —</option>{prods.map((p) => <option key={p.id} value={p.id}>{p.nom}</option>)}</select>
+                                                    {ficheProposee(d) && <button style={small()} onClick={() => maj(d, { producteur_id: ficheProposee(d).id })}>Rattacher à « {ficheProposee(d).nom} »</button>}
+                                                    {!d.producteur_id && !ficheProposee(d) && <button style={small()} onClick={() => creerFiche(d)}>Créer sa fiche</button>}
+                                                </div></div>}
                                             {d.commentaire && <p style={{ margin: "12px 0 0", fontSize: 14 }}><span style={{ color: C.mute }}>Remarques de l’exposant : </span>{d.commentaire}</p>}
                                             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
                                                 {d.email && !/exemple\.fr$/.test(d.email) && <a style={{ ...small(), textDecoration: "none" }} href={`mailto:${d.email}?subject=${encodeURIComponent(`Salon de Bédée ${reg.edition} : votre emplacement`)}&body=${encodeURIComponent(d.statut === "acceptee" ? `Bonjour,\n\nVotre demande pour le salon ${reg.edition} est acceptée : ${d.zone_attribuee || d.zone_1}, ${d.metres_attribues ?? d.metres} m${d.stand ? `, stand n° ${d.stand}` : ""}.${d.contribution != null ? `\nContribution : ${euros(d.contribution)}.` : ""}\n\nÀ bientôt,\nL’A.C.S.` : "Bonjour,\n\n")}`}>Écrire à l’exposant</a>}
