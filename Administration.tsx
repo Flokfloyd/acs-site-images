@@ -45,7 +45,7 @@ const RUBRIQUES: Rubrique[] = [
     { k: "compta", titre: "Comptabilité", desc: "Tableau de bord, journal, états, budget", icone: "compta", sous: VUES_COMPTA.map(([k, t]) => ["compta:" + k, t] as [string, string]) },
     { k: "salon", titre: "Salon des plantes", desc: "Exposants, producteurs, bénévoles, rétroplanning", icone: "salon", sous: [["salon:exposants", "Exposants et réglages"], ["salon:fiches", "Fiches producteurs"], ["salon:planning", "Tâches des bénévoles"], ["salon:retro", "Rétroplanning"]] },
     { k: "communication", titre: "Communication", desc: "E-mails, galerie photos, semestriels", icone: "communication", sous: [["campagnes", "Campagnes e-mail"], ["galerie", "Galerie"], ["semestriels", "Semestriels"]] },
-    { k: "site", titre: "Site et boutique", desc: "Articles et livres de Cultiver, boutique", icone: "site", sous: [["cultiver:articles", "Articles Cultiver"], ["cultiver:livres", "Bibliothèque"], ["boutique", "Boutique"]] },
+    { k: "site", titre: "Site et boutique", desc: "Articles et livres de Cultiver, boutique", icone: "site", sous: [["cultiver:articles", "Articles"], ["cultiver:livres", "Bibliothèque"], ["boutique", "Boutique"]] },
     { k: "guide", titre: "Guide et rappels", desc: "Mode d’emploi, rappels de l’année", icone: "guide", sous: [["guide", "Guide"]] },
 ]
 const rubriqueDe = (o: string) => RUBRIQUES.find((r) => r.sous!.some(([k]) => k.split(":")[0] === o))!
@@ -170,7 +170,7 @@ const CHAMPS_ARTICLE: Champ[] = [
     { k: "source", t: "Repère (au-dessus du titre)", type: "text", place: "N°4 · Septembre 2026 · p. 6" },
     { k: "chapo", t: "Chapeau (résumé affiché sur la carte)", type: "textarea" },
     { k: "photo_url", t: "Photo principale", type: "fichier", dossier: "articles", accept: "image/*", taille: 1600 },
-    { k: "corps", t: "Texte de l’article", type: "textarea", place: "Une ligne vide entre les paragraphes.\n## Un intertitre\n- une puce\n**en gras**\n[photo 2]" },
+    { k: "corps", t: "Texte de l’article", type: "textarea", riche: true, place: "Une ligne vide entre les paragraphes." },
     { k: "photo2_url", t: "Photo 2 (placée là où vous écrivez [photo 2])", type: "fichier", dossier: "articles", accept: "image/*", taille: 1600 },
     { k: "legende2", t: "Légende de la photo 2", type: "text" },
     { k: "photo3_url", t: "Photo 3 (placée là où vous écrivez [photo 3])", type: "fichier", dossier: "articles", accept: "image/*", taille: 1600 },
@@ -183,7 +183,7 @@ const CHAMPS_ARTICLE: Champ[] = [
 function CultiverAdmin({ sous }: { sous: "articles" | "livres" }) {
     return <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
         {sous === "articles" ? <>
-            <Aide>Les articles s’ajoutent sous les guides de la page Cultiver, avec la même présentation, et s’ouvrent sur une page à eux. Mise en forme du texte : une ligne vide entre les paragraphes, « ## » en début de ligne pour un intertitre, « - » pour une puce, **mots** pour du gras, et [photo 2] ou [photo 3] seuls sur une ligne pour placer les photos supplémentaires. Cochez « Publié » quand l’article est prêt. Les articles proposés par les adhérents (espace membre › Contribuer) arrivent ici marqués « ✉ À relire » : relisez, ajustez, puis cochez « Publié » ; un « Message à l’auteur » s’affiche dans son espace.</Aide>
+            <Aide>Les articles s’ajoutent sous les guides de la page Cultiver, avec la même présentation, et s’ouvrent sur une page à eux. Mise en forme : sélectionnez des mots puis cliquez sur G (gras) ou I (italique) ; les boutons Intertitre, Puce et + Photo 2 / 3 font le reste. Une ligne vide sépare les paragraphes. Cochez « Publié » quand l’article est prêt. Les articles proposés par les adhérents (espace membre › Contribuer) arrivent ici marqués « ✉ À relire » : relisez, ajustez, puis cochez « Publié » ; un « Message à l’auteur » s’affiche dans son espace.</Aide>
             <Editeur table="articles" ordre="ordre" titre="Articles" champs={CHAMPS_ARTICLE} nouveau={(l) => ({ ordre: (l.length + 1) * 10, publie: false })} resume={(r) => `${r.propose_par && !r.publie ? "✉ À relire · " : ""}${r.titre}${r.publie ? "" : " (brouillon)"}${r.auteur_nom ? " · " + r.auteur_nom : ""}`} />
         </> : <>
             <Aide>La bibliothèque est en bas de la page Cultiver, visible de tous. Les 4 livres cochés « Favori » s’affichent d’emblée ; les autres apparaissent avec « Voir toute la bibliothèque », où l’on peut filtrer par plante. Mots-clés : uniquement des genres ou familles de plantes (Cactaceae, Lithops…). Photographiez la couverture : elle est réduite automatiquement.</Aide>

@@ -155,9 +155,49 @@ function Connexion({ email, setEmail }: { email: string; setEmail: (s: string) =
     )
 }
 
+// Zone de texte d'article avec boutons de mise en forme : gras, italique, intertitre, puce, emplacement des photos.
+// Le texte reste simple (**gras**, _italique_, « ## » intertitre, « - » puce, [photo 2]) et s'affiche mis en forme sur le site.
+export function ZoneTexte({ v, set, place, photos, hauteur = 260 }: { v: string; set: (v: string) => void; place?: string; photos?: boolean; hauteur?: number }) {
+    const ref = React.useRef<HTMLTextAreaElement>(null)
+    const entourer = (avant: string, apres: string, exemple: string) => {
+        const t = ref.current; if (!t) return
+        const a = t.selectionStart, b = t.selectionEnd, sel = v.slice(a, b) || exemple
+        const nv = v.slice(0, a) + avant + sel + apres + v.slice(b)
+        set(nv)
+        requestAnimationFrame(() => { t.focus(); t.setSelectionRange(a + avant.length, a + avant.length + sel.length) })
+    }
+    const ligne = (prefixe: string, exemple: string) => {
+        const t = ref.current; if (!t) return
+        const a = t.selectionStart, debut = v.lastIndexOf("\n", a - 1) + 1
+        const contenu = v.slice(debut).split("\n")[0]
+        const nv = contenu ? v.slice(0, debut) + prefixe + v.slice(debut) : v.slice(0, debut) + prefixe + exemple + v.slice(debut)
+        set(nv)
+        requestAnimationFrame(() => { t.focus(); const p = debut + prefixe.length; t.setSelectionRange(p, p + (contenu ? contenu.length : exemple.length)) })
+    }
+    const inserer = (txt: string) => {
+        const t = ref.current; if (!t) return
+        const a = t.selectionStart, bloc = (a > 0 && v[a - 1] !== "\n" ? "\n\n" : "") + txt + "\n\n"
+        set(v.slice(0, a) + bloc + v.slice(a))
+        requestAnimationFrame(() => { t.focus(); t.setSelectionRange(a + bloc.length, a + bloc.length) })
+    }
+    const b: React.CSSProperties = { ...small(), padding: "6px 10px", fontSize: 14, minWidth: 36 }
+    return <div>
+        <div role="toolbar" aria-label="Mise en forme" style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
+            <button type="button" style={{ ...b, fontWeight: 800 }} onMouseDown={(e) => e.preventDefault()} onClick={() => entourer("**", "**", "texte en gras")} title="Gras : sélectionnez des mots puis cliquez">G</button>
+            <button type="button" style={{ ...b, fontStyle: "italic", fontFamily: "Georgia, serif" }} onMouseDown={(e) => e.preventDefault()} onClick={() => entourer("_", "_", "texte en italique")} title="Italique : sélectionnez des mots puis cliquez">I</button>
+            <button type="button" style={b} onMouseDown={(e) => e.preventDefault()} onClick={() => ligne("## ", "Intertitre")} title="Transformer la ligne en intertitre">Intertitre</button>
+            <button type="button" style={b} onMouseDown={(e) => e.preventDefault()} onClick={() => ligne("- ", "élément de liste")} title="Transformer la ligne en puce">• Puce</button>
+            {photos && <><button type="button" style={b} onMouseDown={(e) => e.preventDefault()} onClick={() => inserer("[photo 2]")} title="Placer la photo 2 ici">+ Photo 2</button>
+                <button type="button" style={b} onMouseDown={(e) => e.preventDefault()} onClick={() => inserer("[photo 3]")} title="Placer la photo 3 ici">+ Photo 3</button></>}
+        </div>
+        <textarea ref={ref} style={{ ...input, minHeight: hauteur, resize: "vertical", lineHeight: 1.55, fontSize: 15 }} maxLength={60000} value={v} onChange={(e) => set(e.target.value)} placeholder={place} />
+        <p style={{ ...muted, fontSize: 12.5, marginTop: 6 }}>Sélectionnez des mots puis cliquez sur G (gras) ou I (italique). Une ligne vide sépare les paragraphes.</p>
+    </div>
+}
+
 // ---------- Contribuer › Proposer un article ----------
 // L'adhérent dépose un brouillon (jamais publié directement) ; le bureau le relit dans
-// Administration › Site et boutique › Articles Cultiver et coche « Publié ». Photos dans le dossier « propositions/ ».
+// Administration › Site et boutique › Articles et coche « Publié ». Photos dans le dossier « propositions/ ».
 type Proposition = { id?: string; titre: string; chapo: string; corps: string; photo_url?: string | null; photo2_url?: string | null; legende2?: string; photo3_url?: string | null; legende3?: string; auteur_nom: string; publie?: boolean; slug?: string; message_bureau?: string | null; cree_le?: string }
 function ProposerArticle({ moi }: { moi: Adherent }) {
     const client = sb()!
@@ -194,8 +234,7 @@ function ProposerArticle({ moi }: { moi: Adherent }) {
                 <div><span style={label}>En deux phrases (résumé affiché sur la carte)</span><textarea style={{ ...ch, minHeight: 70, resize: "vertical" }} maxLength={600} value={f.chapo} onChange={(e) => set("chapo", e.target.value)} /></div>
                 <div><span style={label}>Photo principale</span><FichierForm v={f.photo_url} set={(v: any) => set("photo_url", v)} dossier="propositions" accept="image/*" taille={1600} /></div>
                 <div><span style={label}>Votre texte</span>
-                    <textarea style={{ ...ch, minHeight: 260, resize: "vertical", lineHeight: 1.55 }} maxLength={60000} value={f.corps} onChange={(e) => set("corps", e.target.value)} placeholder={"Écrivez librement, une ligne vide entre les paragraphes.\n\n## Un intertitre\n- une puce\n**du texte en gras**\n[photo 2] pour placer la photo 2 à cet endroit"} />
-                    <p style={{ ...muted, fontSize: 12.5, marginTop: 6 }}>Mise en forme facultative : « ## » en début de ligne pour un intertitre, « - » pour une puce, **texte** pour le gras, [photo 2] et [photo 3] pour placer les photos ci-dessous. Le bureau peut retoucher la présentation.</p></div>
+                    <ZoneTexte v={f.corps} set={(v) => set("corps", v)} photos place="Écrivez librement, une ligne vide entre les paragraphes." /></div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
                     <div><span style={label}>Photo 2 (facultatif)</span><FichierForm v={f.photo2_url} set={(v: any) => set("photo2_url", v)} dossier="propositions" accept="image/*" taille={1600} />{f.photo2_url && <input style={{ ...ch, marginTop: 8 }} placeholder="Légende" value={f.legende2 || ""} onChange={(e) => set("legende2", e.target.value)} />}</div>
                     <div><span style={label}>Photo 3 (facultatif)</span><FichierForm v={f.photo3_url} set={(v: any) => set("photo3_url", v)} dossier="propositions" accept="image/*" taille={1600} />{f.photo3_url && <input style={{ ...ch, marginTop: 8 }} placeholder="Légende" value={f.legende3 || ""} onChange={(e) => set("legende3", e.target.value)} />}</div>
@@ -756,7 +795,7 @@ function Aide({ children }: { children: React.ReactNode }) {
 }
 
 // ---------- Éditeur générique (liste + formulaire) ----------
-export type Champ = { defaut?: string; k: string; t: string; type: "text" | "textarea" | "date" | "number" | "bool" | "admin" | "sommaire" | "fichier" | "choix"; options?: [string, string][]; requis?: boolean; aide?: string; dossier?: string; accept?: string; place?: string; taille?: number }
+export type Champ = { riche?: boolean; defaut?: string; k: string; t: string; type: "text" | "textarea" | "date" | "number" | "bool" | "admin" | "sommaire" | "fichier" | "choix"; options?: [string, string][]; requis?: boolean; aide?: string; dossier?: string; accept?: string; place?: string; taille?: number }
 
 export const JOURS_MOIS = (d: string) => { try { return new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, (c) => c.toUpperCase()) } catch (e) { return d } }
 export function preparerEvenement(r: any): string | null {
@@ -924,7 +963,8 @@ function ChampForm({ c, v, set }: { c: Champ; v: any; set: (v: any) => void }) {
         </label>
     )
     let el: React.ReactNode
-    if (c.type === "textarea") el = <textarea style={{ ...input, minHeight: 90, resize: "vertical" }} value={v ?? ""} onChange={(e) => set(e.target.value)} />
+    if (c.type === "textarea") el = c.riche ? <ZoneTexte v={v ?? ""} set={set} place={c.place} photos />
+        : <textarea style={{ ...input, minHeight: 90, resize: "vertical" }} value={v ?? ""} onChange={(e) => set(e.target.value)} />
         else if (c.type === "sommaire") el = <SommaireForm v={v} set={set} />
     else if (c.type === "choix") el = <select style={input} value={v ?? ""} ref={(x) => { if (x && c.defaut && !(c.options || []).some(([k]) => k === v)) setTimeout(() => set(c.defaut), 0) }} onChange={(e) => set(e.target.value)}>{(c.options || []).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
     else if (c.type === "fichier") el = <FichierForm v={v} set={set} dossier={c.dossier || "divers"} accept={c.accept} taille={c.taille} />

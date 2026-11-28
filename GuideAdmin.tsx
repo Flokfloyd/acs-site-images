@@ -84,11 +84,11 @@ export default function GuideAdmin() {
                 </ul>
                 <h4 style={h4}>Site et boutique</h4>
                 <ul style={{ paddingLeft: 20, margin: "0 0 10px" }}>
-                    <li style={li}><b>Articles Cultiver</b> : de nouveaux articles sous les guides de la page Cultiver, avec la même présentation (titre, repère, chapeau, photo, texte, deux photos de plus).</li>
+                    <li style={li}><b>Articles</b> : de nouveaux articles sous les guides de la page Cultiver, avec la même présentation (titre, repère, chapeau, photo, texte, deux photos de plus). Dans le texte, les boutons G et I mettent en gras ou en italique les mots sélectionnés. Les adhérents peuvent aussi proposer un article depuis leur espace (Contribuer › Proposer un article) : il arrive ici marqué « ✉ À relire », jamais publié sans vous.</li>
                     <li style={li}><b>Bibliothèque</b> : les livres de référence en bas de la page Cultiver ; les 4 « favoris » s’affichent d’emblée, les autres se déplient avec un filtre par plante.</li>
                     <li style={li}><b>Boutique</b> : les articles de la page Boutique. Sans prix ou avec un stock à 0, l’article s’affiche « Rupture ». Les formats se notent dans « variantes », une ligne par format : « nom ; prix ». L’interrupteur du haut rend la page réservée aux adhérents ou ouverte à tous.</li>
                 </ul>
-                <p style={p}><b>Ce que voit un visiteur</b> : dans le menu, seulement L’association, Salon, Cultiver et Contact (plus Boutique ou Semestriels s’ils sont ouverts à tous). Un adhérent connecté voit tout : Agenda, Galerie, Semestriels, Boutique. Son espace membre est rangé lui aussi en tuiles : vue d’ensemble, profil, collection, sondages, discussion, annuaire.</p>
+                <p style={p}><b>Ce que voit un visiteur</b> : dans le menu, seulement L’association, Salon, Cultiver et Contact (plus Boutique ou Semestriels s’ils sont ouverts à tous). Un adhérent connecté voit tout : Agenda, Galerie, Semestriels, Boutique. Son espace membre est rangé lui aussi en tuiles : vue d’ensemble, profil, collection, contribuer (sondages, proposer un article), discussion, annuaire.</p>
                 <p style={p}>Tout en bas de la page, le bouton <b>Sauvegarde</b> télécharge une copie de toutes les données. À faire une fois par mois, et à ranger dans le dossier Drive de l’association.</p>
             </Partie>
 
