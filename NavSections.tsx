@@ -20,6 +20,7 @@ const P: Record<string, React.ReactNode> = {
     salon: <><path d="M3 10l9-6 9 6" /><path d="M5 10v10h14V10" /><path d="M9 20v-6h6v6" /><path d="M3 10h18" /></>,
     communication: <><path d="M4 10v4h3l6 4V6L7 10z" /><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" /></>,
     site: <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M3 8h18M8 21h8M12 18v3" /></>,
+    contribuer: <><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13 7l4 4" /><path d="M14 20h6" /></>,
     guide: <><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /><path d="M5 17a3 3 0 0 1 3-3h9" /><path d="M9 8h5" /></>,
 }
 export function Icone({ nom, taille = 26 }: { nom: string; taille?: number }) {

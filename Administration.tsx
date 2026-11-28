@@ -83,6 +83,9 @@ export default function Administration(props: { pageMembre: string }) {
     const [sousCultiver, setSousCultiver] = React.useState<"articles" | "livres">("articles")
     const [sousAdh, setSousAdh] = React.useState<"fichier" | "acces">("fichier")
     const [sousCompta, setSousCompta] = React.useState<VueCompta>("bord")
+    // articles proposés par des adhérents, pas encore publiés
+    const [aRelire, setARelire] = React.useState(0)
+    React.useEffect(() => { sb()?.from("articles").select("id", { count: "exact", head: true }).not("propose_par", "is", null).eq("publie", false).then(({ count, error }: any) => setARelire(error ? 0 : count || 0)) }, [onglet])
     const allerSous = (k: string) => { const [o, v] = k.split(":"); if (v && o === "salon") setSousSalon(v as any); if (v && o === "cultiver") setSousCultiver(v as any); if (v && o === "adherents") setSousAdh(v as any); if (v && o === "compta") setSousCompta(v as any); aller(o as O) }
     const choisirRubrique = (k: string | null) => {
         if (!k) { setOuvert(false); try { history.replaceState(null, "", location.pathname) } catch (e) {} ; return }
@@ -100,7 +103,7 @@ export default function Administration(props: { pageMembre: string }) {
         <div ref={ref} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <RappelsEnCours />
             <AlertesRetroplanning client={client} ouvrir={() => { setSousSalon("retro"); aller("salon") }} />
-            <NavSections rubriques={RUBRIQUES} actif={ouvert ? rubriqueDe(onglet).k : null} choisir={choisirRubrique} etroit={etroit}
+            <NavSections rubriques={RUBRIQUES.map((r) => (r.k === "site" && aRelire ? { ...r, badge: aRelire } : r))} actif={ouvert ? rubriqueDe(onglet).k : null} choisir={choisirRubrique} etroit={etroit}
                 sousActif={onglet === "salon" ? "salon:" + sousSalon : onglet === "cultiver" ? "cultiver:" + sousCultiver : onglet === "adherents" ? "adherents:" + sousAdh : onglet === "compta" ? "compta:" + sousCompta : onglet} choisirSous={allerSous}>
             {onglet === "agenda" && <Agenda moi={email} ouvrirCampagne={ouvrirCampagne} etroit={etroit} />}
             {onglet === "billets" && <ControleBillets />}
@@ -162,6 +165,8 @@ const CHAMPS_LIVRE: Champ[] = [
 
 const CHAMPS_ARTICLE: Champ[] = [
     { k: "titre", t: "Titre", type: "text", requis: true },
+    { k: "auteur_nom", t: "Auteur (si proposé par un adhérent)", type: "text" },
+    { k: "message_bureau", t: "Message à l’auteur (visible dans son espace membre)", type: "textarea" },
     { k: "source", t: "Repère (au-dessus du titre)", type: "text", place: "N°4 · Septembre 2026 · p. 6" },
     { k: "chapo", t: "Chapeau (résumé affiché sur la carte)", type: "textarea" },
     { k: "photo_url", t: "Photo principale", type: "fichier", dossier: "articles", accept: "image/*", taille: 1600 },
@@ -178,8 +183,8 @@ const CHAMPS_ARTICLE: Champ[] = [
 function CultiverAdmin({ sous }: { sous: "articles" | "livres" }) {
     return <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
         {sous === "articles" ? <>
-            <Aide>Les articles s’ajoutent sous les guides de la page Cultiver, avec la même présentation, et s’ouvrent sur une page à eux. Mise en forme du texte : une ligne vide entre les paragraphes, « ## » en début de ligne pour un intertitre, « - » pour une puce, **mots** pour du gras, et [photo 2] ou [photo 3] seuls sur une ligne pour placer les photos supplémentaires. Cochez « Publié » quand l’article est prêt.</Aide>
-            <Editeur table="articles" ordre="ordre" titre="Articles" champs={CHAMPS_ARTICLE} nouveau={(l) => ({ ordre: (l.length + 1) * 10, publie: false })} resume={(r) => `${r.titre}${r.publie ? "" : " (brouillon)"}`} />
+            <Aide>Les articles s’ajoutent sous les guides de la page Cultiver, avec la même présentation, et s’ouvrent sur une page à eux. Mise en forme du texte : une ligne vide entre les paragraphes, « ## » en début de ligne pour un intertitre, « - » pour une puce, **mots** pour du gras, et [photo 2] ou [photo 3] seuls sur une ligne pour placer les photos supplémentaires. Cochez « Publié » quand l’article est prêt. Les articles proposés par les adhérents (espace membre › Contribuer) arrivent ici marqués « ✉ À relire » : relisez, ajustez, puis cochez « Publié » ; un « Message à l’auteur » s’affiche dans son espace.</Aide>
+            <Editeur table="articles" ordre="ordre" titre="Articles" champs={CHAMPS_ARTICLE} nouveau={(l) => ({ ordre: (l.length + 1) * 10, publie: false })} resume={(r) => `${r.propose_par && !r.publie ? "✉ À relire · " : ""}${r.titre}${r.publie ? "" : " (brouillon)"}${r.auteur_nom ? " · " + r.auteur_nom : ""}`} />
         </> : <>
             <Aide>La bibliothèque est en bas de la page Cultiver, visible de tous. Les 4 livres cochés « Favori » s’affichent d’emblée ; les autres apparaissent avec « Voir toute la bibliothèque », où l’on peut filtrer par plante. Mots-clés : uniquement des genres ou familles de plantes (Cactaceae, Lithops…). Photographiez la couverture : elle est réduite automatiquement.</Aide>
             <Editeur table="livres" ordre="ordre" titre="Livres" champs={CHAMPS_LIVRE} nouveau={(l) => ({ ordre: (l.length + 1) * 10, langue: "Français", favori: false })} resume={(r) => `${r.favori ? "★ " : ""}${r.titre}${r.auteurs ? " · " + r.auteurs : ""}`} />
