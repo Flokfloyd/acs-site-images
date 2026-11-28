@@ -981,7 +981,19 @@ function SommaireForm({ v, set }: { v: any; set: (v: any) => void }) {
     }} placeholder={"Édito ; 2\nEcheveria ; 6"} />
 }
 
-export function FichierForm({ v, set, dossier, accept, taille }: { v: any; set: (v: any) => void; dossier: string; accept?: string; taille?: number }) {
+// prive : nom d'un espace de stockage privé (ex. « justificatifs ») ; la valeur enregistrée est alors « prive:<espace>/<chemin> »
+// et le fichier s'ouvre par un lien temporaire (OuvrirPrive), jamais par une adresse publique.
+export async function lienPrive(v: string) {
+    const [espace, ...ch] = v.replace(/^prive:/, "").split("/")
+    const { data, error } = await sb()!.storage.from(espace).createSignedUrl(ch.join("/"), 300)
+    return error ? null : data.signedUrl
+}
+export function OuvrirPrive({ v, texte }: { v: string; texte?: string }) {
+    const [err, setErr] = React.useState("")
+    return <button type="button" onClick={async () => { const w = window.open("", "_blank"); const u = await lienPrive(v); if (u && w) w.location.href = u; else { w?.close(); setErr("Ouverture impossible.") } }}
+        style={{ all: "unset", cursor: "pointer", color: C.accent, textDecoration: "underline", display: "inline-block", marginBottom: 10 }}>{texte || "Ouvrir " + v.split("/").pop()}{err && <span style={{ color: C.danger }}> · {err}</span>}</button>
+}
+export function FichierForm({ v, set, dossier, accept, taille, prive }: { v: any; set: (v: any) => void; dossier: string; accept?: string; taille?: number; prive?: string }) {
     const client = sb()!
     const [etat, setEtat] = React.useState("")
     const envoyer = async (f: File) => {
@@ -990,14 +1002,15 @@ export function FichierForm({ v, set, dossier, accept, taille }: { v: any; set: 
         const image = /^image\/(jpeg|png|webp)$/.test(f.type)
         const contenu: Blob = image ? await GALERIE.reduireImage(f, taille || 2000, taille && taille <= 800 ? 0.8 : 0.85) : f
         const nom = `${dossier}/${Date.now()}-${f.name.normalize("NFD").replace(/[^\w.-]+/g, "-").replace(/\.(png|webp|jpe?g)$/i, image ? ".jpg" : "$&")}`
-        const { error } = await client.storage.from("semestriels").upload(nom, contenu, { upsert: false, contentType: image ? "image/jpeg" : f.type || undefined })
+        const { error } = await client.storage.from(prive || "semestriels").upload(nom, contenu, { upsert: false, contentType: image ? "image/jpeg" : f.type || undefined })
         if (error) return setEtat("Échec : " + error.message)
-        set(client.storage.from("semestriels").getPublicUrl(nom).data.publicUrl); setEtat("Fichier envoyé.")
+        set(prive ? `prive:${prive}/${nom}` : client.storage.from("semestriels").getPublicUrl(nom).data.publicUrl); setEtat(prive ? "Fichier envoyé (privé, visible des seuls administrateurs)." : "Fichier envoyé.")
     }
     return (
         <div>
-            {v && /\.(jpe?g|png|webp)$/i.test(v) && <img src={v} alt="" style={{ display: "block", maxWidth: 140, marginBottom: 10, border: `1px solid ${C.line}` }} />}
-            {v && !/\.(jpe?g|png|webp)$/i.test(v) && <a href={v} target="_blank" rel="noreferrer" style={{ color: C.accent, display: "block", marginBottom: 10, wordBreak: "break-all" }}>{v.split("/").pop()}</a>}
+            {v && String(v).startsWith("prive:") && <OuvrirPrive v={v} />}
+            {v && !String(v).startsWith("prive:") && /\.(jpe?g|png|webp)$/i.test(v) && <img src={v} alt="" style={{ display: "block", maxWidth: 140, marginBottom: 10, border: `1px solid ${C.line}` }} />}
+            {v && !String(v).startsWith("prive:") && !/\.(jpe?g|png|webp)$/i.test(v) && <a href={v} target="_blank" rel="noreferrer" style={{ color: C.accent, display: "block", marginBottom: 10, wordBreak: "break-all" }}>{v.split("/").pop()}</a>}
             <input type="file" accept={accept} onChange={(e) => e.target.files?.[0] && envoyer(e.target.files[0])} style={{ color: C.mute, font: "inherit" }} />
             {etat && <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>{etat}</span>}
         </div>
