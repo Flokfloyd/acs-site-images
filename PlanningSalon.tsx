@@ -624,26 +624,45 @@ export async function tachesAlertes(client: any): Promise<{ reg: Reglage; taches
     return { reg, taches }
 }
 
-export function AlertesRetroplanning({ client, ouvrir }: { client: any; ouvrir: () => void }) {
+// Rappel du rétroplanning : plus de bandeau permanent. Une fenêtre s'ouvre à l'arrivée dans l'administration,
+// au plus une fois par semaine (mémorisé sur cet appareil) ; le nombre de tâches reste en pastille sur la tuile Salon.
+const CLE_RAPPEL = "acs-rappel-retroplanning"
+export function AlertesRetroplanning({ client, ouvrir, onNombre }: { client: any; ouvrir: () => void; onNombre?: (n: number) => void }) {
     const [a, setA] = React.useState<{ reg: Reglage; taches: any[] } | null>(null)
-    const charger = React.useCallback(() => { tachesAlertes(client).then(setA) }, [client])
+    const [visible, setVisible] = React.useState(false)
+    const charger = React.useCallback(() => { tachesAlertes(client).then((x: any) => { setA(x); onNombre && onNombre(x?.taches?.length || 0) }) }, [client])
     React.useEffect(() => { charger() }, [charger])
-    if (!a || !a.taches.length) return null
+    React.useEffect(() => {
+        if (!a || !a.taches.length) return
+        let vu = 0; try { vu = Number(localStorage.getItem(CLE_RAPPEL) || 0) } catch (e) {}
+        if (Date.now() - vu > 7 * 864e5) setVisible(true)
+    }, [a])
+    const fermer = () => { setVisible(false); try { localStorage.setItem(CLE_RAPPEL, String(Date.now())) } catch (e) {} }
+    if (!a || !a.taches.length || !visible) return null
     const auj = aujourdhui()
     const fait = async (t: any) => { await client.from("salon_taches").update({ fait: true, fait_le: new Date().toISOString() }).eq("id", t.id); charger() }
     return (
-        <div style={{ border: `2px solid ${ORANGE}`, background: "rgba(217,164,65,0.12)", padding: "14px 18px", color: C.txt, ...font }}>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-                <div style={{ fontWeight: 700, color: "#f3c86b" }}>Préparation du salon {a.reg.edition} : {a.taches.length} tâche{a.taches.length > 1 ? "s" : ""} à faire</div>
-                <button style={petit()} onClick={ouvrir}>Voir le rétroplanning</button>
-            </div>
-            {a.taches.slice(0, 6).map((t) => (
-                <div key={t.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "6px 0", borderTop: "1px solid rgba(243,200,107,0.25)", marginTop: 6, flexWrap: "wrap" }}>
-                    <span style={{ flex: "1 1 260px", fontSize: 14 }}><span style={{ color: t.echeance < auj ? C.danger : "#f3c86b", fontWeight: 600 }}>{t.echeance < auj ? "En retard" : "Avant le " + jourFr(t.echeance).toLowerCase()}</span> · {t.titre}{t.responsable ? <span style={{ color: C.mute }}> ({t.responsable})</span> : null}</span>
-                    <button style={petit()} onClick={() => fait(t)}>Fait</button>
+        <div role="dialog" aria-modal="true" aria-label="Rappel du rétroplanning" onClick={fermer} style={{ position: "fixed", inset: 0, background: "rgba(10,8,6,0.65)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+            <div onClick={(e) => e.stopPropagation()} style={{ width: "min(560px, 100%)", maxHeight: "85vh", overflowY: "auto", background: C.panel, border: `2px solid ${ORANGE}`, padding: "20px 22px", color: C.txt, ...font }}>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "flex-start" }}>
+                    <div>
+                        <div style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: "#f3c86b" }}>Rappel de la semaine</div>
+                        <div style={{ fontWeight: 700, fontSize: 18, marginTop: 4 }}>Préparation du salon {a.reg.edition} : {a.taches.length} tâche{a.taches.length > 1 ? "s" : ""} à faire</div>
+                    </div>
+                    <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", fontSize: 22, lineHeight: 1, color: C.mute, padding: 4 }}>×</button>
                 </div>
-            ))}
-            {a.taches.length > 6 && <div style={{ fontSize: 13, color: C.mute, marginTop: 4 }}>… et {a.taches.length - 6} autre{a.taches.length - 6 > 1 ? "s" : ""}.</div>}
+                {a.taches.slice(0, 6).map((t) => (
+                    <div key={t.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "8px 0", borderTop: "1px solid rgba(243,200,107,0.25)", marginTop: 8, flexWrap: "wrap" }}>
+                        <span style={{ flex: "1 1 260px", fontSize: 14 }}><span style={{ color: t.echeance < auj ? C.danger : "#f3c86b", fontWeight: 600 }}>{t.echeance < auj ? "En retard" : "Avant le " + jourFr(t.echeance).toLowerCase()}</span> · {t.titre}{t.responsable ? <span style={{ color: C.mute }}> ({t.responsable})</span> : null}</span>
+                        <button style={petit()} onClick={() => fait(t)}>Fait</button>
+                    </div>
+                ))}
+                {a.taches.length > 6 && <div style={{ fontSize: 13, color: C.mute, marginTop: 4 }}>… et {a.taches.length - 6} autre{a.taches.length - 6 > 1 ? "s" : ""}.</div>}
+                <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
+                    <button style={{ ...petit(), background: ORANGE, color: "#1d1612", borderColor: ORANGE, fontWeight: 700 }} onClick={() => { fermer(); ouvrir() }}>Voir le rétroplanning</button>
+                    <button style={petit()} onClick={fermer}>Me le rappeler dans une semaine</button>
+                </div>
+            </div>
         </div>
     )
 }
