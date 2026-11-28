@@ -1135,8 +1135,8 @@ function Annuaire() {
     const infos = survol ? communes.get(survol) : null
 
     const carte = (
-        <div style={{ position: "relative", flex: etroit ? "none" : "1.3 1 0", width: etroit ? "100%" : undefined, minWidth: 0 }}>
-            <div style={{ width: "100%", aspectRatio: "272 / 196", position: "relative" }}>
+        <div style={{ position: "relative", flex: etroit ? "none" : "1.3 1 0", width: etroit ? "100%" : undefined, minWidth: 0, overflow: "visible" }}>
+            <div style={{ width: "100%", aspectRatio: "272 / 196", position: "relative", overflow: "visible" }}>
             <svg viewBox="-24 -4 272 196" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", overflow: "visible" }} role="img" aria-label="Carte des adhérents en Bretagne">
                 <path d={COTE} fill="none" stroke={C.txt} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                 {REPERES.map(([n, lo, la]) => { const [x, y] = pt(lo, la); return <text key={n} x={x} y={y + 1.6} textAnchor="middle" fontFamily="Poppins, sans-serif" fontSize={4.4} letterSpacing={0.6} fill={C.txt} fillOpacity={0.35}>{n.toUpperCase()}</text> })}
@@ -1149,7 +1149,12 @@ function Annuaire() {
                         </g>
                     )
                 })}
-                {infos && <text x={infos.x + 4} y={infos.y - 4} fontFamily="Poppins, sans-serif" fontSize={6} fontWeight={600} fill={C.txt} stroke={C.bg} strokeWidth={2} paintOrder="stroke">{infos.ville}{infos.n > 1 ? ` · ${infos.n}` : ""}</text>}
+                {infos && (() => {
+                    // nom de la commune : placé pour rester entier dans le cadre de la carte (la carte ne bouge pas)
+                    const t = `${infos.ville}${infos.n > 1 ? ` · ${infos.n}` : ""}`, larg = t.length * 3.5 + 2
+                    const x = Math.min(Math.max(infos.x + 4, -22), 246 - larg), y = infos.y - 4 < 4 ? infos.y + 10 : infos.y - 4
+                    return <text x={x} y={y} fontFamily="Poppins, sans-serif" fontSize={6} fontWeight={600} fill={C.txt} stroke={C.bg} strokeWidth={2} paintOrder="stroke" style={{ pointerEvents: "none" }}>{t}</text>
+                })()}
             </svg>
             </div>
         </div>
