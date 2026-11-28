@@ -8,7 +8,7 @@ import { sb } from "./AcsBase.tsx"
 
 const serif = "'Fraunces', Georgia, serif"
 const sans = "'Poppins', system-ui, sans-serif"
-type Article = { id: string; slug: string; titre: string; source?: string; chapo?: string; photo_url?: string; corps: string; photo2_url?: string; legende2?: string; photo3_url?: string; legende3?: string }
+type Article = { id: string; slug: string; titre: string; source?: string; chapo?: string; photo_url?: string; corps: string; photo2_url?: string; legende2?: string; photo3_url?: string; legende3?: string; auteur_nom?: string }
 
 function enLigne(t: string, k: string) {
     // **gras**, _italique_ et liens
@@ -30,8 +30,19 @@ export function Corps({ a }: { a: Article }) {
         {blocs.map((b, i) => {
             if (/^\[photo ?2\]$/i.test(b)) return <Photo key={i} url={a.photo2_url} legende={a.legende2} />
             if (/^\[photo ?3\]$/i.test(b)) return <Photo key={i} url={a.photo3_url} legende={a.legende3} />
+            // image placée dans le texte : ![légende](adresse)
+            const im = b.match(/^!\[([^\]]*)\]\((https?:[^)\s]+)\)$/)
+            if (im) return <Photo key={i} url={im[2]} legende={im[1]} />
             if (b.startsWith("## ")) return <h2 key={i} style={{ fontFamily: serif, fontSize: 26, lineHeight: 1.25, color: "#1d1612", margin: "36px 0 12px", fontWeight: 600 }}>{b.slice(3)}</h2>
             const l = b.split("\n")
+            // lexique : liste dont chaque ligne est « - **Terme** : définition » → tableau terme / définition
+            const defs = l.map((x) => x.match(/^[-•] \*\*(.+?)\*\*\s*:\s*(.+)$/))
+            if (l.length > 1 && defs.every(Boolean)) return <dl key={i} style={{ margin: "0 0 22px", display: "grid", gridTemplateColumns: "minmax(110px, max-content) minmax(0, 1fr)", columnGap: 20, rowGap: 0, borderTop: "1px solid #e2d8c8" }}>
+                {defs.map((d, j) => <React.Fragment key={j}>
+                    <dt style={{ fontWeight: 700, color: "#1d1612", padding: "10px 0", borderBottom: "1px solid #e2d8c8" }}>{d![1]}</dt>
+                    <dd style={{ margin: 0, padding: "10px 0", borderBottom: "1px solid #e2d8c8" }}>{enLigne(d![2], `${i}-${j}-`)}</dd>
+                </React.Fragment>)}
+            </dl>
             if (l.every((x) => /^[-•] /.test(x))) return <ul key={i} style={{ margin: "0 0 18px", paddingLeft: 22 }}>{l.map((x, j) => <li key={j} style={{ marginBottom: 6 }}>{enLigne(x.slice(2), `${i}-${j}-`)}</li>)}</ul>
             return <p key={i} style={{ margin: "0 0 18px" }}>{l.map((x, j) => <React.Fragment key={j}>{enLigne(x, `${i}-${j}-`)}{j < l.length - 1 && <br />}</React.Fragment>)}</p>
         })}
@@ -61,13 +72,13 @@ function Liste({ lien }: { lien: string }) {
     // sans article publié, le bloc disparaît (pas d'espace vide sous les guides) ; sinon il prolonge la grille des guides
     if (liste && liste.length === 0) return <div ref={ref}><style>{`[data-framer-name="Articles (gérés dans l’administration)"]{display:none!important}`}</style></div>
     return (
-        <div ref={ref} style={{ width: "100%", marginTop: liste && liste.length ? -32 : 0 }}>
+        <div ref={ref} style={{ width: "100%", marginTop: 0 }}>
             {liste && liste.length > 0 && <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: 24 }}>
                 {liste.map((a) => (
                     <a key={a.id} href={`${lien}#${a.slug}`} style={{ display: "flex", flexDirection: "column", background: "#fbf7ef", textDecoration: "none", color: "#1d1612" }}>
                         <div style={{ position: "relative", height: 200, background: "#e6dccb", overflow: "hidden" }}>{a.photo_url && <img src={a.photo_url} alt="" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
                         <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 10, fontFamily: sans }}>
-                            {a.source && <span style={{ fontSize: 13, fontWeight: 600, color: "#6b5d50" }}>{a.source}</span>}
+                            {(a.source || a.auteur_nom) && <span style={{ fontSize: 13, fontWeight: 600, color: "#6b5d50" }}>{a.source || `Par ${a.auteur_nom}`}</span>}
                             <span style={{ fontFamily: serif, fontSize: 24, lineHeight: 1.2, fontWeight: 600 }}>{a.titre}</span>
                             {a.chapo && <span style={{ fontSize: 16, lineHeight: 1.6, color: "#4a3f35" }}>{a.chapo}</span>}
                         </div>
@@ -97,6 +108,7 @@ function Page({ retour }: { retour: string }) {
                     <a href={retour} style={{ color: "#b9d4a8", fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none" }}>← Cultiver{a.source ? ` · ${a.source}` : ""}</a>
                     <h1 style={{ fontFamily: serif, fontSize: "clamp(34px, 5vw, 52px)", lineHeight: 1.1, color: "#fffdf9", margin: "18px 0 18px", fontWeight: 600 }}>{a.titre}</h1>
                     {a.chapo && <p style={{ color: "#d8cdbb", fontSize: 19, lineHeight: 1.6, margin: 0 }}>{a.chapo}</p>}
+                    {a.auteur_nom && <p style={{ color: "#b9d4a8", fontSize: 14, fontWeight: 600, margin: "16px 0 0" }}>Par {a.auteur_nom}</p>}
                 </div>
             </header>
             {a.photo_url && <div style={{ background: "#f6f0e6", padding: "40px clamp(20px, 4vw, 40px) 0" }}><img src={a.photo_url} alt="" style={{ display: "block", width: "100%", maxWidth: 960, margin: "0 auto", height: "auto" }} /></div>}
