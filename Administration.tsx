@@ -85,6 +85,7 @@ export default function Administration(props: { pageMembre: string }) {
     const [sousCompta, setSousCompta] = React.useState<VueCompta>("bord")
     // articles proposés par des adhérents, pas encore publiés
     const [aRelire, setARelire] = React.useState(0)
+    const [nRetro, setNRetro] = React.useState(0) // tâches du rétroplanning en retard ou à faire sous 15 jours
     React.useEffect(() => { sb()?.from("articles").select("id", { count: "exact", head: true }).not("propose_par", "is", null).eq("publie", false).then(({ count, error }: any) => setARelire(error ? 0 : count || 0)) }, [onglet])
     const allerSous = (k: string) => { const [o, v] = k.split(":"); if (v && o === "salon") setSousSalon(v as any); if (v && o === "cultiver") setSousCultiver(v as any); if (v && o === "adherents") setSousAdh(v as any); if (v && o === "compta") setSousCompta(v as any); aller(o as O) }
     const choisirRubrique = (k: string | null) => {
@@ -102,8 +103,8 @@ export default function Administration(props: { pageMembre: string }) {
     return wrap(
         <div ref={ref} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <RappelsEnCours />
-            <AlertesRetroplanning client={client} ouvrir={() => { setSousSalon("retro"); aller("salon") }} />
-            <NavSections rubriques={RUBRIQUES.map((r) => (r.k === "site" && aRelire ? { ...r, badge: aRelire } : r))} actif={ouvert ? rubriqueDe(onglet).k : null} choisir={choisirRubrique} etroit={etroit}
+            <AlertesRetroplanning client={client} ouvrir={() => { setSousSalon("retro"); aller("salon") }} onNombre={setNRetro} />
+            <NavSections rubriques={RUBRIQUES.map((r) => (r.k === "site" && aRelire ? { ...r, badge: aRelire } : r.k === "salon" && nRetro ? { ...r, badge: nRetro } : r))} actif={ouvert ? rubriqueDe(onglet).k : null} choisir={choisirRubrique} etroit={etroit}
                 sousActif={onglet === "salon" ? "salon:" + sousSalon : onglet === "cultiver" ? "cultiver:" + sousCultiver : onglet === "adherents" ? "adherents:" + sousAdh : onglet === "compta" ? "compta:" + sousCompta : onglet} choisirSous={allerSous}>
             {onglet === "agenda" && <Agenda moi={email} ouvrirCampagne={ouvrirCampagne} etroit={etroit} />}
             {onglet === "billets" && <ControleBillets />}
