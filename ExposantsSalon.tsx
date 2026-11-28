@@ -95,8 +95,9 @@ function FicheProducteur({ f, c, fermer }: { f: Fiche; c: any; fermer: () => voi
     }, [])
     const lien = f.site_web ? (/^https?:\/\//.test(f.site_web) ? f.site_web : "https://" + f.site_web) : null
     return createPortal(
-        <div onClick={fermer} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(10,8,6,0.72)", overflowY: "auto", padding: "40px 16px", fontFamily: "Poppins, sans-serif" }}>
-            <div role="dialog" aria-label={f.nom} onClick={(e) => e.stopPropagation()} style={{ maxWidth: 640, margin: "0 auto", background: c.bg, color: c.txt, border: `1px solid ${c.line}` }}>
+        <div onClick={fermer} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(10,8,6,0.72)", overflowY: "auto", fontFamily: "Poppins, sans-serif" }}>
+            <div style={{ minHeight: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px 16px", boxSizing: "border-box" }}>
+            <div role="dialog" aria-label={f.nom} onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 640, background: c.bg, color: c.txt, border: `1px solid ${c.line}` }}>
                 {f.photo_url && <img src={f.photo_url} alt="" style={{ display: "block", width: "100%", maxHeight: 340, objectFit: "cover" }} />}
                 <div style={{ padding: "22px clamp(18px, 4vw, 30px) 28px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start" }}>
@@ -107,6 +108,7 @@ function FicheProducteur({ f, c, fermer }: { f: Fiche; c: any; fermer: () => voi
                     {f.presentation && <div style={{ marginTop: 16, fontSize: 15.5, lineHeight: 1.65 }}>{f.presentation.split(/\n{2,}/).map((p, i) => <p key={i} style={{ margin: "0 0 12px", whiteSpace: "pre-line" }}>{p}</p>)}</div>}
                     {lien && <a href={lien} target="_blank" rel="noopener" style={{ display: "inline-block", marginTop: 8, color: c.badge, fontWeight: 600, textDecoration: "none" }}>Voir son site →</a>}
                 </div>
+            </div>
             </div>
         </div>,
         document.body,
