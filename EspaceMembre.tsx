@@ -212,7 +212,7 @@ function ProposerArticle({ moi }: { moi: Adherent }) {
     const envoyer = async () => {
         if (f.titre.trim().length < 2) return setMsg({ t: "Donnez un titre à votre article.", err: true })
         if (f.corps.trim().length < 200) return setMsg({ t: "Le texte paraît bien court : quelques paragraphes au moins (200 caractères).", err: true })
-        const row = { titre: f.titre.trim(), chapo: f.chapo.trim() || null, corps: f.corps.trim(), photo_url: f.photo_url || null, photo2_url: f.photo2_url || null, legende2: f.legende2?.trim() || null, photo3_url: f.photo3_url || null, legende3: f.legende3?.trim() || null, auteur_nom: f.auteur_nom.trim() || signature, source: `Par ${f.auteur_nom.trim() || signature}` }
+        const row = { titre: f.titre.trim(), chapo: f.chapo.trim() || null, corps: f.corps.trim(), photo_url: f.photo_url || null, photo2_url: f.photo2_url || null, legende2: f.legende2?.trim() || null, photo3_url: f.photo3_url || null, legende3: f.legende3?.trim() || null, auteur_nom: f.auteur_nom.trim() || signature }
         const { error } = f.id ? await client.from("articles").update(row).eq("id", f.id) : await client.from("articles").insert({ ...row, propose_par: moi.email.toLowerCase(), publie: false, ordre: 500 })
         if (error) return setMsg({ t: "Envoi impossible : " + error.message, err: true })
         setMsg({ t: f.id ? "Proposition modifiée." : "Merci ! Votre article est transmis au bureau, qui le relira avant publication.", err: false })
