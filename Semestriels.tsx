@@ -4,8 +4,9 @@
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 import { sb } from "./AcsBase.tsx"
+import { useLiensPrives, urlPage, useLienPdf, estPrive, apercuPdf } from "./SemestrielsAcces.tsx"
 
-const APERCU = 5 // pages lisibles sans être adhérent
+const APERCU = 5 // pages lisibles sans être adhérent (les suivantes sont dans un espace privé : voir SemestrielsAcces)
 
 type Issue = { n: number; date: string; resume: string; ch: [string, number][]; couv: string; pdf?: string | null; total: number }
 const GH = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@main/"
@@ -16,7 +17,7 @@ const STATIQUES: Issue[] = [
     { n: 4, date: "Septembre 2026", resume: "L’Ouest américain, le guide des Echeveria, le jardin Majorelle, le bilan du 10ᵉ salon et le Gerrardanthus.", ch: [["L’édito", 2], ["Un printemps et un été haut en couleur", 4], ["Echeveria, débuter leur culture", 6], ["L’Ouest américain", 9], ["Majorelle, jardin d’exception", 12], ["Compte rendu du salon", 15], ["Les fiches : Gerrardanthus", 16]], couv: GH + "1-couvertures/couverture-n4.jpg", total: 16 },
 ]
 const RATIO_IMG = 910 / 1287
-const srcImg = (n: number, p: number) => GH + "4-pages/n" + n + "/p-" + String(p).padStart(2, "0") + ".jpg"
+void GH
 const FONT = "Poppins, sans-serif"
 const SERIF = "Fraunces, Georgia, serif"
 
@@ -41,14 +42,15 @@ function pagePdf(url: string, p: number): Promise<string> {
     return rendus.get(k)!
 }
 
-function Page({ it, p, style }: { it: Issue; p: number | null; style: React.CSSProperties }) {
+// liens : pages 6+ d'un numéro en images (liens temporaires) ; pdfUrl : PDF lisible ; apercu : visiteur d'un PDF privé
+function Page({ it, p, style, liens, pdfUrl, apercu }: { it: Issue; p: number | null; style: React.CSSProperties; liens: Record<number, string>; pdfUrl: string | null; apercu: boolean }) {
     const [s, setS] = React.useState<string | null>(null)
     React.useEffect(() => {
-        if (!p || !it.pdf) return
-        let vivant = true; setS(null); pagePdf(it.pdf, p).then((u) => vivant && setS(u)).catch(() => {}); return () => { vivant = false }
-    }, [it.pdf, p])
+        if (!p || !it.pdf || !pdfUrl) return
+        let vivant = true; setS(null); pagePdf(pdfUrl, p).then((u) => vivant && setS(u)).catch(() => {}); return () => { vivant = false }
+    }, [pdfUrl, p])
     if (!p) return <div style={{ ...style, background: "transparent" }} />
-    const src = it.pdf ? s : srcImg(it.n, p)
+    const src = it.pdf ? (pdfUrl ? s : apercu ? apercuPdf(it.n, p) : null) : urlPage(it.n, p, liens)
     return src ? <img src={src} alt={`Semestriel N°${it.n}, page ${p}`} draggable={false} style={{ ...style, objectFit: "cover", background: "#fffdf9" }} />
         : <div style={{ ...style, background: "#fffdf9", display: "flex", alignItems: "center", justifyContent: "center", color: "#8a7c6c", font: `500 13px ${FONT}` }}>Chargement…</div>
 }
@@ -127,15 +129,19 @@ export default function Semestriels(props: { hauteurMax: number }) {
 
     const it = issues[Math.min(sel, issues.length - 1)]
     const total = it.total
+    const liens = useLiensPrives(it.n, total, limite === null && !it.pdf)
+    const pdfPrive = estPrive(it.pdf)
+    const pdfUrl = useLienPdf(it.pdf, !!it.pdf && (limite === null || !pdfPrive))
+    const apercu = pdfPrive && !!limite
     React.useEffect(() => {
-        if (!it.pdf) return
+        if (!it.pdf || !pdfUrl) return
         const url = it.pdf
-        ouvrirPdf(url).then(async (doc) => {
+        ouvrirPdf(pdfUrl).then(async (doc) => {
             const p1 = await doc.getPage(1); const v = p1.getViewport({ scale: 1 })
             setRatioPdf((r) => ({ ...r, [url]: v.width / v.height }))
             if (doc.numPages && doc.numPages !== total) setIssues((l) => l.map((x) => (x.pdf === url ? { ...x, total: doc.numPages } : x)))
         }).catch(() => {})
-    }, [it.pdf])
+    }, [it.pdf, pdfUrl])
 
     // géométrie
     const simple = W < 760
@@ -186,8 +192,8 @@ export default function Semestriels(props: { hauteurMax: number }) {
     // préchargement des pages voisines
     React.useEffect(() => {
         const pages = simple ? [s + 2, s + 3, s] : [2 * s + 2, 2 * s + 3, 2 * s + 4, 2 * s - 1, 2 * s - 2]
-        pages.filter((p) => p >= 1 && p <= total).forEach((p) => { if (it.pdf) pagePdf(it.pdf, p).catch(() => {}); else { const i = new Image(); i.src = srcImg(it.n, p) } })
-    }, [s, sel, simple])
+        pages.filter((p) => p >= 1 && p <= total).forEach((p) => { if (it.pdf) { if (pdfUrl) pagePdf(pdfUrl, p).catch(() => {}) } else { const u = urlPage(it.n, p, liens); if (u) { const i = new Image(); i.src = u } } })
+    }, [s, sel, simple, pdfUrl, liens])
 
     // ce qui est affiché sous la feuille qui tourne
     const fd = flip?.dir
@@ -233,7 +239,7 @@ export default function Semestriels(props: { hauteurMax: number }) {
                     <div style={{ font: `600 22px/1.2 ${SERIF}` }}>Semestriel N°{it.n} <span style={{ font: `500 14px ${FONT}`, color: "#b9ab98" }}>· {it.date}</span></div>
                     <div style={{ display: "flex", gap: 8 }}>
                         {it.ch.length > 0 && <button style={btn(toc)} onClick={() => setToc((t) => !t)}>Sommaire</button>}
-                        {it.pdf && !limite && <a style={btn(false)} href={it.pdf} target="_blank" rel="noreferrer">PDF</a>}
+                        {it.pdf && !limite && pdfUrl && <a style={btn(false)} href={pdfUrl} target="_blank" rel="noreferrer">PDF</a>}
                         <button style={btn(false)} onClick={pleinEcran} aria-label="Plein écran">{plein ? "⤡" : "⛶"}</button>
                     </div>
                 </div>
@@ -245,8 +251,8 @@ export default function Semestriels(props: { hauteurMax: number }) {
                 {/* le livre */}
                 <div onPointerDown={onDown} onPointerUp={onUp} style={{ position: "relative", width: largeurLivre, height: ph, perspective: 2600, cursor: "pointer", userSelect: "none", touchAction: "pan-y", transform: `translateX(${decal}px)`, transition: "transform 700ms cubic-bezier(.45,.05,.3,1)" }}>
                     {/* pages fixes */}
-                    {!simple && <div style={{ position: "absolute", left: 0, top: 0, width: pw, height: ph, boxShadow: baseL ? "0 18px 40px rgba(0,0,0,0.45)" : "none" }}><Page it={it} p={baseL} style={pageStyle} />{baseL && <div style={reflet("g", 1)} />}</div>}
-                    <div style={{ position: "absolute", left: simple ? 0 : pw, top: 0, width: pw, height: ph, boxShadow: baseR ? "0 18px 40px rgba(0,0,0,0.45)" : "none" }}><Page it={it} p={baseR} style={pageStyle} />{baseR && !simple && <div style={reflet("d", 1)} />}</div>
+                    {!simple && <div style={{ position: "absolute", left: 0, top: 0, width: pw, height: ph, boxShadow: baseL ? "0 18px 40px rgba(0,0,0,0.45)" : "none" }}><Page liens={liens} pdfUrl={pdfUrl} apercu={apercu} it={it} p={baseL} style={pageStyle} />{baseL && <div style={reflet("g", 1)} />}</div>}
+                    <div style={{ position: "absolute", left: simple ? 0 : pw, top: 0, width: pw, height: ph, boxShadow: baseR ? "0 18px 40px rgba(0,0,0,0.45)" : "none" }}><Page liens={liens} pdfUrl={pdfUrl} apercu={apercu} it={it} p={baseR} style={pageStyle} />{baseR && !simple && <div style={reflet("d", 1)} />}</div>
                     {/* la feuille qui tourne */}
                     {flip && (() => {
                         const avant = !simple && flip.dir === -1
@@ -254,9 +260,9 @@ export default function Semestriels(props: { hauteurMax: number }) {
                         const verso = simple ? null : flip.dir === 1 ? L(s + 1) : R(s - 1)
                         return (
                             <div style={{ position: "absolute", top: 0, left: simple ? 0 : avant ? 0 : pw, width: pw, height: ph, transformStyle: "preserve-3d", transformOrigin: avant ? "100% 50%" : "0 50%", transform: `rotateY(${flip.a}deg)`, transition: "transform 700ms cubic-bezier(.45,.05,.3,1)", zIndex: 3 }}>
-                                <div style={face(false)}><Page it={it} p={recto} style={pageStyle} /><div style={{ ...reflet(avant ? "g" : "d", 1 + ombreAnim * 2) }} /></div>
+                                <div style={face(false)}><Page liens={liens} pdfUrl={pdfUrl} apercu={apercu} it={it} p={recto} style={pageStyle} /><div style={{ ...reflet(avant ? "g" : "d", 1 + ombreAnim * 2) }} /></div>
                                 {/* sur téléphone (une page à la fois), le dos de la feuille n'est pas dessiné : plus de bande grise à gauche pendant qu'elle tourne */}
-                                {!simple && <div style={face(true)}><Page it={it} p={verso} style={pageStyle} /><div style={reflet(avant ? "d" : "g", 1 + ombreAnim * 2)} /></div>}
+                                {!simple && <div style={face(true)}><Page liens={liens} pdfUrl={pdfUrl} apercu={apercu} it={it} p={verso} style={pageStyle} /><div style={reflet(avant ? "d" : "g", 1 + ombreAnim * 2)} /></div>}
                             </div>
                         )
                     })()}
