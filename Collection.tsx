@@ -1058,6 +1058,8 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
     const [selon, setSelon] = React.useState(false)
     const [debut, setDebut] = React.useState(1)
     const [contours, setContours] = React.useState(true)
+    const [police, setPolice] = React.useState(() => { try { return localStorage.getItem("acs-etiquettes-police") || "swiss" } catch { return "swiss" } })
+    const choisirPolice = (v: string) => { setPolice(v); try { localStorage.setItem("acs-etiquettes-police", v) } catch {} }
     const [choix, setChoix] = React.useState<Set<string> | null>(null)
     const [msg, setMsg] = React.useState("")
     const base = src.filter((p) => (!lot || p.semis === lot) && !(sansLevee && p.statut === "semis" && ((p.nb_vivants != null && p.nb_vivants === 0) || (p.nb_vivants == null && p.nb_leves === 0))))
@@ -1071,7 +1073,7 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
         if (!items.length) return setMsg("Aucune étiquette à imprimer.")
         if (aVerifier.length && !confirme) return setVerifPays(true)
         const titre = lot ? `Semis du ${lot}` : source === "semis" ? "Semis" : "Collection"
-        if (!ouvrirImpression(items, { debut, contours, titre, auteur })) setMsg("Le navigateur a bloqué la fenêtre d’impression : autorisez les fenêtres pour ce site.")
+        if (!ouvrirImpression(items, { debut, contours, titre, auteur, police })) setMsg("Le navigateur a bloqué la fenêtre d’impression : autorisez les fenêtres pour ce site.")
         else setMsg("")
     }
     const ligne: React.CSSProperties = { display: "flex", gap: 8, alignItems: "center", fontSize: 14, cursor: "pointer" }
@@ -1127,6 +1129,7 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
                 </select></div>
                 {lots.length > 0 && <div><label style={etiquette}>Lot de semis</label><select value={lot} onChange={(e) => { setLot(e.target.value); setChoix(null) }} style={champ}><option value="">Tous les lots affichés</option>{lots.map(([d, n]) => <option key={d} value={d}>Semis du {d} ({n})</option>)}</select></div>}
                 <div><label style={etiquette}>Commencer à l’étiquette</label><input type="number" min={1} max={44} value={debut} onChange={(e) => setDebut(Math.max(1, Math.min(44, Number(e.target.value) || 1)))} style={champ} /><div style={{ fontSize: 12, color: C.mute, marginTop: 4 }}>Pour finir une planche entamée (1 à 22 à gauche, 23 à 44 à droite).</div></div>
+                <div><label style={etiquette}>Police du texte</label><select value={police} onChange={(e) => choisirPolice(e.target.value)} style={champ}>{POLICES_ETQ.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select><div style={{ fontSize: 12, color: C.mute, marginTop: 4 }}>Le reste de l’étiquette (tailles, rond du substrat, pictos) ne change pas.</div></div>
                 <div style={{ display: "grid", gap: 8, alignContent: "start", paddingTop: 18 }}>
                     <label style={ligne}><input type="checkbox" style={coche} checked={sansLevee} onChange={(e) => setSansLevee(e.target.checked)} />Ignorer les semis sans plant vivant</label>
                     <label style={ligne}><input type="checkbox" style={coche} checked={selon} onChange={(e) => setSelon(e.target.checked)} />Une étiquette par plant (exemplaires ou vivants)</label>
@@ -1488,7 +1491,14 @@ const echXml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").rep
 // segments du nom : genre/épithètes en italique ; abréviations, ‘cultivars’ et (synonymes) en romain
 const segmentsNom = (s: string) => morceauxNom(s).map(([t, it]) => `<tspan font-style="${it ? "italic" : "normal"}">${echXml(t)}</tspan>`).join("")
 
-export type OptEtq = { debut: number; contours: boolean; titre: string; auteur: string }
+export type OptEtq = { debut: number; contours: boolean; titre: string; auteur: string; police?: string }
+// polices proposées pour le texte des étiquettes (le reste du gabarit ne change pas)
+export const POLICES_ETQ: [string, string, string][] = [
+    ["swiss", "Swiss 721 Light Condensed (gabarit LINAD, si installée)", "'Swis721 LtCn BT', 'Swiss721BT-LightCondensed', 'Swiss 721 Light Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif"],
+    ["roboto", "Roboto Condensed Light", "'Roboto Condensed', 'Arial Narrow', sans-serif"],
+    ["narrow", "Arial Narrow", "'Arial Narrow', 'Roboto Condensed', sans-serif"],
+    ["arial", "Arial", "Arial, Helvetica, sans-serif"],
+]
 export type LigneEtq = { p: Plante }
 
 function etiquetteSVG(p: Plante, x0: number, y0: number, droite: boolean, contours: boolean) {
@@ -1503,13 +1513,13 @@ function etiquetteSVG(p: Plante, x0: number, y0: number, droite: boolean, contou
     const sv = Number((p as any)._sub ?? p.substrat), sub = sv >= 1 && sv <= 5 ? String(sv) : ""
     const forme = `M0,0 L${corps},0 L${pointe},${h / 2} L${corps},${h} L0,${h} Z`
     const tr = droite ? `translate(${(x0).toFixed(2)},${(y0 + h).toFixed(2)}) rotate(180)` : `translate(${x0.toFixed(2)},${y0.toFixed(2)})`
+    // mesures relevées sur le PDF du gabarit InDesign (planche LINAD du 18/07/2026)
     return `<g transform="${tr}">
 ${contours ? `<path d="${forme}" fill="none" stroke="#9a9a9a" stroke-width="0.35"/>` : ""}
-<circle cx="9.5" cy="${h / 2}" r="3.7" fill="none" stroke="#222" stroke-width="0.6"/>
-${sub ? `<text x="9.5" y="${(h / 2 + 1.95).toFixed(2)}" font-size="5.6" font-weight="700" font-style="normal" text-anchor="middle" transform="rotate(-90 9.5 ${h / 2})">${sub}</text>` : ""}
-<text class="l1" x="18" y="13.4" font-size="9.4">${segmentsNom(l1)}</text>
-<text class="l2" x="18" y="25.6" font-size="8.6">${l2 ? segmentsNom(l2) + "<tspan> </tspan>" : ""}${p.n_collecte ? `<tspan font-style="normal">${echXml(p.n_collecte)} </tspan>` : ""}<tspan font-style="normal" font-size="5.4" dy="-0.2">${echXml(t)} </tspan><tspan font-style="normal" font-weight="600" dy="0.2">${echXml(pays)}</tspan>${date ? `<tspan font-style="normal" font-size="5.4"> ${echXml(date)}</tspan>` : ""}</text>
-<use class="ico" href="#ico-${expo === "Ombre" ? "ombre" : expo === "Mi-ombre" ? "miombre" : "soleil"}" x="0" y="${h - 10.6}"/>
+${sub ? `<circle cx="16.95" cy="16.15" r="4.29" fill="#111"/><text x="16.95" y="${(16.15 + 2.85).toFixed(2)}" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" font-style="normal" fill="#fff" text-anchor="middle" transform="rotate(-90 16.95 16.15)">${sub}</text>` : ""}
+<text class="l1" x="28.07" y="12.65" font-size="11" font-style="italic">${echXml(l1)}</text>
+<text class="l2" x="28.07" y="27.05" font-size="11">${l2 ? `<tspan font-style="italic">${echXml(l2)}</tspan><tspan> </tspan>` : ""}${p.n_collecte ? `<tspan>${echXml(p.n_collecte)} </tspan>` : ""}<tspan font-size="6">${echXml(t)} </tspan><tspan>${echXml(pays)}</tspan>${date ? `<tspan font-size="6"> ${echXml(date)}</tspan>` : ""}</text>
+<use class="ico" href="#ico-${expo === "Ombre" ? "ombre" : expo === "Mi-ombre" ? "miombre" : "soleil"}" x="0" y="27.05"/>
 </g>`
 }
 
@@ -1523,16 +1533,16 @@ export function pagesEtiquettes(plantes: Plante[], o: OptEtq) {
     const date = new Date().toLocaleDateString("fr-FR")
     const ico = `<defs>
 <!-- pictos de la police MeteoIcons de Florentin Guitton (☀ soleil, ⛅ mi-ombre, ☁ ombre), en tracés -->
-<g id="ico-soleil"><path transform="translate(-0.356 5.333) scale(0.00711 -0.00711)" d="M309 491Q388 570 500 570Q612 570 691 491Q732 450 752 398Q772 346 770.5 295.5Q769 245 749 196.5Q729 148 694.5 111.5Q660 75 609 52.5Q558 30 500 30Q442 30 391 52.5Q340 75 305.5 111.5Q271 148 251 196.5Q231 245 229.5 295.5Q228 346 248 398Q268 450 309 491ZM630 603Q663 588 698 564L725 690ZM500 750 461 628Q500 632 539 628ZM353 596 370 603 275 690 298 582 302 564 353 595ZM197 430Q213 465 236 498L110 525ZM172 261Q168 300 172 339L50 300ZM204 153 197 170 110 75 218 98 236 102 205 153ZM370 -3Q337 12 302 36L275 -90ZM539 -28Q500 -32 461 -28L500 -150ZM647 4 630 -3 725 -90 702 18 698 36 647 5ZM803 170Q785 131 764 102L890 75ZM828 339Q832 300 828 261L950 300ZM796 447 803 430 890 525 782 502 764 498 795 447Z" fill="#111"/></g>
-<g id="ico-miombre"><path transform="translate(-0.356 5.333) scale(0.00711 -0.00711)" d="M569 448Q628 402 647 314Q728 309 774 261Q811 222 817.5 171.5Q824 121 806 78.5Q788 36 746 6.5Q704 -23 651 -23Q610 -23 567 -2Q504 -57 435 -57Q365 -57 302 -2Q260 -23 219 -23Q165 -23 123.5 6.5Q82 36 63.5 78.5Q45 121 52 171.5Q59 222 96 261Q142 309 222 314L225 328Q237 384 275.5 425.5Q314 467 363 484Q412 501 468 492.5Q524 484 569 448ZM699 639Q699 637 698.5 626Q698 615 698.5 611Q699 607 700.5 600Q702 593 706 590.5Q710 588 717 588Q722 588 725.5 589.5Q729 591 731 594.5Q733 598 734.5 601Q736 604 736 609.5Q736 615 736 619Q736 623 736 629.5Q736 636 736 639Q736 657 717.5 657Q699 657 699 639ZM856 589Q854 586 847 579.5Q840 573 837 569.5Q834 566 830.5 560Q827 554 827.5 549.5Q828 545 833 540Q838 535 843 534Q848 533 853.5 536.5Q859 540 862.5 543Q866 546 873 553.5Q880 561 882 563Q895 576 882 588.5Q869 601 856 589ZM882 285Q881 286 873.5 294Q866 302 863 304.5Q860 307 854 311Q848 315 843 314Q838 313 833 308Q828 303 827.5 298Q827 293 830 287.5Q833 282 836.5 278.5Q840 275 846.5 268.5Q853 262 856 259Q869 246 882 259Q895 272 882 285ZM601 566Q599 568 592 575.5Q585 583 582 585.5Q579 588 573 592Q567 596 562.5 595Q558 594 553 589Q548 584 547 579Q546 574 549.5 568.5Q553 563 556 559.5Q559 556 566.5 549Q574 542 576 540Q584 532 594 535.5Q604 539 606 548Q608 557 601 566ZM932 442Q930 442 919.5 442.5Q909 443 905 442.5Q901 442 894 440.5Q887 439 884.5 435Q882 431 882 424Q882 417 884.5 413Q887 409 894 407.5Q901 406 905 405.5Q909 405 919.5 405.5Q930 406 932 406Q950 406 950 424Q950 442 932 442ZM627 442Q663 400 676 348Q701 346 733 333Q773 335 800 363Q847 410 821 472.5Q795 535 728 535Q688 535 659 508Q630 481 627 442Z" fill="#111"/></g>
-<g id="ico-ombre"><path transform="translate(-0.356 5.333) scale(0.00711 -0.00711)" d="M500 633Q409 633 337.5 578Q266 523 242 436Q160 426 105 364.5Q50 303 50 220Q50 163 77 114.5Q104 66 147.5 39Q191 12 245 3.5Q299 -5 352 19Q416 -34 500 -34Q584 -34 648 19Q710 -6 774.5 6.5Q839 19 886 66Q933 113 945 175Q957 237 938 291.5Q919 346 871 387Q823 428 758 436Q734 523 662 578Q590 633 500 633Z" fill="#111"/></g>
+<g id="ico-soleil"><path transform="scale(0.012 -0.012)" d="M309 491Q388 570 500 570Q612 570 691 491Q732 450 752 398Q772 346 770.5 295.5Q769 245 749 196.5Q729 148 694.5 111.5Q660 75 609 52.5Q558 30 500 30Q442 30 391 52.5Q340 75 305.5 111.5Q271 148 251 196.5Q231 245 229.5 295.5Q228 346 248 398Q268 450 309 491ZM630 603Q663 588 698 564L725 690ZM500 750 461 628Q500 632 539 628ZM353 596 370 603 275 690 298 582 302 564 353 595ZM197 430Q213 465 236 498L110 525ZM172 261Q168 300 172 339L50 300ZM204 153 197 170 110 75 218 98 236 102 205 153ZM370 -3Q337 12 302 36L275 -90ZM539 -28Q500 -32 461 -28L500 -150ZM647 4 630 -3 725 -90 702 18 698 36 647 5ZM803 170Q785 131 764 102L890 75ZM828 339Q832 300 828 261L950 300ZM796 447 803 430 890 525 782 502 764 498 795 447Z" fill="#111"/></g>
+<g id="ico-miombre"><path transform="scale(0.012 -0.012)" d="M569 448Q628 402 647 314Q728 309 774 261Q811 222 817.5 171.5Q824 121 806 78.5Q788 36 746 6.5Q704 -23 651 -23Q610 -23 567 -2Q504 -57 435 -57Q365 -57 302 -2Q260 -23 219 -23Q165 -23 123.5 6.5Q82 36 63.5 78.5Q45 121 52 171.5Q59 222 96 261Q142 309 222 314L225 328Q237 384 275.5 425.5Q314 467 363 484Q412 501 468 492.5Q524 484 569 448ZM699 639Q699 637 698.5 626Q698 615 698.5 611Q699 607 700.5 600Q702 593 706 590.5Q710 588 717 588Q722 588 725.5 589.5Q729 591 731 594.5Q733 598 734.5 601Q736 604 736 609.5Q736 615 736 619Q736 623 736 629.5Q736 636 736 639Q736 657 717.5 657Q699 657 699 639ZM856 589Q854 586 847 579.5Q840 573 837 569.5Q834 566 830.5 560Q827 554 827.5 549.5Q828 545 833 540Q838 535 843 534Q848 533 853.5 536.5Q859 540 862.5 543Q866 546 873 553.5Q880 561 882 563Q895 576 882 588.5Q869 601 856 589ZM882 285Q881 286 873.5 294Q866 302 863 304.5Q860 307 854 311Q848 315 843 314Q838 313 833 308Q828 303 827.5 298Q827 293 830 287.5Q833 282 836.5 278.5Q840 275 846.5 268.5Q853 262 856 259Q869 246 882 259Q895 272 882 285ZM601 566Q599 568 592 575.5Q585 583 582 585.5Q579 588 573 592Q567 596 562.5 595Q558 594 553 589Q548 584 547 579Q546 574 549.5 568.5Q553 563 556 559.5Q559 556 566.5 549Q574 542 576 540Q584 532 594 535.5Q604 539 606 548Q608 557 601 566ZM932 442Q930 442 919.5 442.5Q909 443 905 442.5Q901 442 894 440.5Q887 439 884.5 435Q882 431 882 424Q882 417 884.5 413Q887 409 894 407.5Q901 406 905 405.5Q909 405 919.5 405.5Q930 406 932 406Q950 406 950 424Q950 442 932 442ZM627 442Q663 400 676 348Q701 346 733 333Q773 335 800 363Q847 410 821 472.5Q795 535 728 535Q688 535 659 508Q630 481 627 442Z" fill="#111"/></g>
+<g id="ico-ombre"><path transform="scale(0.012 -0.012)" d="M500 633Q409 633 337.5 578Q266 523 242 436Q160 426 105 364.5Q50 303 50 220Q50 163 77 114.5Q104 66 147.5 39Q191 12 245 3.5Q299 -5 352 19Q416 -34 500 -34Q584 -34 648 19Q710 -6 774.5 6.5Q839 19 886 66Q933 113 945 175Q957 237 938 291.5Q919 346 871 387Q823 428 758 436Q734 523 662 578Q590 633 500 633Z" fill="#111"/></g>
 </defs>`
     let svg = ""
     for (let pg = 0; pg < nbPages; pg++) {
         const bloc: (Plante | null)[] = file.slice(pg * places.length, (pg + 1) * places.length)
         while (bloc.length < places.length) bloc.push(null)
         svg += `<section class="feuille"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595.28 841.89" width="210mm" height="297mm">${ico}
-<g class="etq" fill="#111">
+<g class="etq" fill="#111" style="font-family: ${(POLICES_ETQ.find((x) => x[0] === o.police) ?? POLICES_ETQ[0])[2].replace(/"/g, "'")}">
 <text x="18" y="22" font-size="7" font-weight="700" letter-spacing="0.4">${echXml(o.auteur.toUpperCase())}</text>
 <text x="18" y="32" font-size="6.3">${echXml(o.titre)} · ${date}</text>
 <line x1="18" y1="36.5" x2="250" y2="36.5" stroke="#111" stroke-width="0.4"/>
@@ -1556,11 +1566,11 @@ export function ouvrirImpression(plantes: Plante[], o: OptEtq) {
     if (!w) return false
     w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Étiquettes ${echXml(o.titre)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,500;0,700;1,300;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
 <style>
-/* polices du gabarit LINAD : Swis721 Lt BT (et son italique) si elle est installée sur l'ordinateur qui imprime ;
-   sinon Roboto Light, la plus proche disponible partout */
-.etq { font-family: 'Swis721 Lt BT', 'Swiss721BT-Light', 'Swiss 721 Light', 'Roboto', 'Helvetica Neue', Arial, sans-serif; font-weight: 300 }
+/* police choisie par le membre (par défaut Swiss 721 Light Condensed du gabarit LINAD si elle est installée,
+   sinon Roboto Condensed Light, la plus proche disponible partout) */
+.etq { font-weight: 300 } .etq text[font-weight="700"] { font-weight: 700 }
 @page { size: A4; margin: 0 }
 html, body { margin: 0; padding: 0; background: #e9e5df }
 .feuille { width: 210mm; height: 297mm; margin: 10mm auto; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); page-break-after: always; break-after: page; overflow: hidden }
@@ -1576,9 +1586,10 @@ ${svg}
     const placer = () => {
         w.document.querySelectorAll("g[transform]").forEach((g: any) => {
             const l1 = g.querySelector("text.l1"), l2 = g.querySelector("text.l2"), ico = g.querySelector("use.ico")
-            const max = 282
-            for (const t of [l1, l2]) if (t && t.getComputedTextLength() > max) { t.setAttribute("textLength", String(max)); t.setAttribute("lengthAdjust", "spacingAndGlyphs") }
-            if (l2 && ico) ico.setAttribute("x", String(18 + Math.min(l2.getComputedTextLength(), max) + 3))
+            // le texte reste dans le corps de l'étiquette (avant la pointe) ; la ligne 2 garde la place du picto
+            const max1 = 238, max2 = 224
+            for (const [t, max] of [[l1, max1], [l2, max2]] as any) if (t && t.getComputedTextLength() > max) { t.setAttribute("textLength", String(max)); t.setAttribute("lengthAdjust", "spacingAndGlyphs") }
+            if (l2 && ico) ico.setAttribute("x", String(28.07 + Math.min(l2.getComputedTextLength(), max2) + 2))
         })
     }
     try { placer() } catch {}
