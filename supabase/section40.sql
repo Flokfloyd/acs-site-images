@@ -11,3 +11,4 @@ alter table public.salon_plans enable row level security;
 drop policy if exists salon_plans_admin on public.salon_plans;
 create policy salon_plans_admin on public.salon_plans for all to authenticated
   using (public.est_admin()) with check (public.est_admin());
+grant select, insert, update, delete on public.salon_plans to authenticated;
