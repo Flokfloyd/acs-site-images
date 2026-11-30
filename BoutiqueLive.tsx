@@ -20,7 +20,35 @@ const prix = (p: Produit) => { const f = formats(p).filter((x) => x.prix > 0); r
 const lienMail = (email: string, p: Produit, format?: string) => `mailto:${email}?subject=${encodeURIComponent("Boutique : " + p.nom + (format ? " – " + format : "") + (enRupture(p) ? " (me prévenir au retour)" : ""))}`
 const ancre = (p: Produit) => "article-" + p.id.slice(0, 8)
 
-function Fiche({ p, email, accent, fermer }: { p: Produit; email: string; accent: string; fermer: () => void }) {
+// ——— panier : gardé dans le navigateur, envoyé par e-mail à l’association ———
+type Ligne = { cle: string; id: string; nom: string; format?: string; prix: number; qte: number; max?: number | null }
+const CLE_PANIER = "acs-panier"
+const lirePanier = (): Ligne[] => { try { return JSON.parse(localStorage.getItem(CLE_PANIER) || "[]") } catch { return [] } }
+const ecrirePanier = (l: Ligne[]) => { try { localStorage.setItem(CLE_PANIER, JSON.stringify(l)) } catch {} }
+function mailPanier(email: string, l: Ligne[]) {
+    const total = l.reduce((s, x) => s + x.prix * x.qte, 0)
+    const corps = ["Bonjour,", "", "Je souhaite réserver les articles suivants :", ...l.map((x) => `- ${x.qte} × ${x.nom}${x.format ? " – " + x.format : ""}${x.prix > 0 ? " (" + euros(x.prix * x.qte) + ")" : ""}`), "", `Total indicatif : ${euros(total)}`, "", "Nom :", "Téléphone :", "Retrait souhaité (salon, sortie…) :", "", "Merci !"].join("\n")
+    return `mailto:${email}?subject=${encodeURIComponent("Boutique : réservation (" + l.reduce((s, x) => s + x.qte, 0) + " article" + (l.reduce((s, x) => s + x.qte, 0) > 1 ? "s" : "") + ")")}&body=${encodeURIComponent(corps)}`
+}
+const btnQte: React.CSSProperties = { all: "unset", cursor: "pointer", width: 30, height: 30, display: "inline-flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(29,22,18,0.25)", fontSize: 18, lineHeight: 1 }
+function Quantite({ v, max, onChange }: { v: number; max?: number | null; onChange: (n: number) => void }) {
+    return <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+        <button aria-label="Moins" style={{ ...btnQte, opacity: v <= 1 ? 0.35 : 1 }} disabled={v <= 1} onClick={() => onChange(v - 1)}>−</button>
+        <span style={{ minWidth: 18, textAlign: "center", fontWeight: 600 }}>{v}</span>
+        <button aria-label="Plus" style={{ ...btnQte, opacity: max != null && v >= max ? 0.35 : 1 }} disabled={max != null && v >= max} onClick={() => onChange(v + 1)}>+</button>
+    </span>
+}
+
+function Fiche({ p, email, accent, fermer, ajouter, voirPanier }: { p: Produit; email: string; accent: string; fermer: () => void; ajouter: (l: Ligne) => void; voirPanier: () => void }) {
+    const [qtes, setQtes] = React.useState<Record<string, number>>({})
+    const [ajoute, setAjoute] = React.useState("")
+    const q = (k: string) => qtes[k] ?? 1
+    const max = p.stock != null && p.stock > 0 ? p.stock : null
+    const poser = (format?: string, prixU?: number) => {
+        const k = format || ""
+        ajouter({ cle: p.id + "|" + k, id: p.id, nom: p.nom, format, prix: prixU ?? Number(p.prix), qte: q(k), max })
+        setAjoute(k || "·")
+    }
     React.useEffect(() => {
         const h = (e: KeyboardEvent) => { if (e.key === "Escape") fermer() }
         window.addEventListener("keydown", h)
@@ -43,17 +71,63 @@ function Fiche({ p, email, accent, fermer }: { p: Produit; email: string; accent
                     {!rupture && formats(p).length > 0 && (
                         <div style={{ borderTop: "1px solid rgba(29,22,18,0.12)" }}>
                             {formats(p).map((f) => (
-                                <div key={f.nom} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 0", borderBottom: "1px solid rgba(29,22,18,0.12)" }}>
-                                    <span style={{ flex: 1, fontSize: 15 }}>{f.nom}</span>
+                                <div key={f.nom} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 0", borderBottom: "1px solid rgba(29,22,18,0.12)", flexWrap: "wrap" }}>
+                                    <span style={{ flex: 1, fontSize: 15, minWidth: 90 }}>{f.nom}</span>
                                     <span style={{ fontWeight: 600, fontSize: 15 }}>{f.prix > 0 ? euros(f.prix) : ""}</span>
-                                    <a href={lienMail(email, p, f.nom)} style={{ font: `600 14px ${sans}`, color: accent, textDecoration: "none" }}>Réserver →</a>
+                                    <Quantite v={q(f.nom)} max={max} onChange={(n) => setQtes((x) => ({ ...x, [f.nom]: n }))} />
+                                    <button onClick={() => poser(f.nom, f.prix > 0 ? f.prix : Number(p.prix))} style={{ all: "unset", cursor: "pointer", font: `600 14px ${sans}`, color: accent }}>{ajoute === f.nom ? "Ajouté ✓" : "Ajouter au panier"}</button>
                                 </div>
                             ))}
                         </div>
                     )}
-                    {(rupture || formats(p).length === 0) && <a href={lienMail(email, p)} style={{ marginTop: "auto", alignSelf: "flex-start", background: accent, color: "#fbf7f0", font: `600 15px ${sans}`, padding: "13px 22px", textDecoration: "none" }}>{rupture ? "Être prévenu du retour" : "Réserver par e-mail"}</a>}
+                    {rupture && <a href={lienMail(email, p)} style={{ marginTop: "auto", alignSelf: "flex-start", background: accent, color: "#fbf7f0", font: `600 15px ${sans}`, padding: "13px 22px", textDecoration: "none" }}>Être prévenu du retour</a>}
+                    {!rupture && formats(p).length === 0 && <div style={{ marginTop: "auto", display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
+                        <Quantite v={q("")} max={max} onChange={(n) => setQtes((x) => ({ ...x, "": n }))} />
+                        <button onClick={() => poser()} style={{ all: "unset", cursor: "pointer", background: accent, color: "#fbf7f0", font: `600 15px ${sans}`, padding: "13px 22px" }}>{ajoute ? "Ajouté au panier ✓" : "Ajouter au panier"}</button>
+                    </div>}
+                    {ajoute && <button onClick={voirPanier} style={{ all: "unset", cursor: "pointer", alignSelf: "flex-start", font: `600 14px ${sans}`, color: accent }}>Voir le panier →</button>}
                     <span style={{ fontSize: 13, color: "#5e5247" }}>Retrait au stand de l’association pendant le salon de Bédée ou lors d’une sortie.</span>
                 </div>
+            </div>
+        </div>,
+        document.body
+    )
+}
+
+// récapitulatif du panier, centré comme la fiche d’un article
+function Panier({ lignes, email, accent, maj, fermer }: { lignes: Ligne[]; email: string; accent: string; maj: (f: (l: Ligne[]) => Ligne[]) => void; fermer: () => void }) {
+    React.useEffect(() => {
+        const h = (e: KeyboardEvent) => { if (e.key === "Escape") fermer() }
+        window.addEventListener("keydown", h)
+        const o = document.body.style.overflow; document.body.style.overflow = "hidden"
+        return () => { window.removeEventListener("keydown", h); document.body.style.overflow = o }
+    }, [])
+    const total = lignes.reduce((s, x) => s + x.prix * x.qte, 0)
+    const changer = (cle: string, qte: number) => maj((l) => l.map((x) => (x.cle === cle ? { ...x, qte } : x)))
+    return createPortal(
+        <div role="dialog" aria-modal="true" aria-label="Panier" onClick={fermer}
+            style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(16,12,10,0.82)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, overflowY: "auto" }}>
+            <div onClick={(e) => e.stopPropagation()} style={{ position: "relative", background: "#fbf7f0", color: "#1d1612", width: "min(620px, 100%)", maxHeight: "calc(100vh - 32px)", overflowY: "auto", fontFamily: sans, padding: "28px 28px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 16 }}>
+                <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", position: "absolute", top: 8, right: 12, fontSize: 30, lineHeight: 1, color: "#1d1612", padding: "2px 8px" }}>×</button>
+                <h3 style={{ font: `600 28px/1.15 ${serif}`, margin: 0 }}>Votre panier</h3>
+                {!lignes.length ? <p style={{ font: `400 15px/1.6 ${sans}`, color: "#3a3027", margin: 0 }}>Le panier est vide. Ouvrez un article et choisissez « Ajouter au panier ».</p> : <>
+                    <div style={{ borderTop: "1px solid rgba(29,22,18,0.12)" }}>
+                        {lignes.map((x) => (
+                            <div key={x.cle} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 0", borderBottom: "1px solid rgba(29,22,18,0.12)", flexWrap: "wrap" }}>
+                                <span style={{ flex: 1, minWidth: 150, fontSize: 15 }}>{x.nom}{x.format && <span style={{ color: "#5e5247" }}> – {x.format}</span>}{x.prix > 0 && <span style={{ display: "block", fontSize: 13, color: "#5e5247" }}>{euros(x.prix)} l’unité</span>}</span>
+                                <Quantite v={x.qte} max={x.max} onChange={(n) => changer(x.cle, n)} />
+                                <span style={{ minWidth: 72, textAlign: "right", fontWeight: 600, fontSize: 15 }}>{x.prix > 0 ? euros(x.prix * x.qte) : ""}</span>
+                                <button onClick={() => changer(x.cle, 0)} aria-label={`Retirer ${x.nom}`} style={{ all: "unset", cursor: "pointer", color: "#9a3b2a", fontSize: 20, lineHeight: 1, padding: "0 4px" }}>×</button>
+                            </div>
+                        ))}
+                    </div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 17 }}><span>Total indicatif</span><strong>{euros(total)}</strong></div>
+                    <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
+                        <a href={mailPanier(email, lignes)} style={{ background: accent, color: "#fbf7f0", font: `600 15px ${sans}`, padding: "13px 22px", textDecoration: "none" }}>Envoyer la demande par e-mail</a>
+                        <button onClick={() => maj(() => [])} style={{ all: "unset", cursor: "pointer", font: `600 14px ${sans}`, color: "#5e5247" }}>Vider le panier</button>
+                    </div>
+                    <span style={{ fontSize: 13, color: "#5e5247" }}>Votre messagerie s’ouvre avec la liste des articles : complétez votre nom et envoyez. Un membre du bureau confirme la disponibilité, le prix et le retrait (stand de l’association au salon de Bédée ou lors d’une sortie). Rien n’est payé en ligne.</span>
+                </>}
             </div>
         </div>,
         document.body
@@ -67,6 +141,12 @@ function Fiche({ p, email, accent, fermer }: { p: Produit; email: string; accent
 export default function BoutiqueLive(props: { email: string; accent: string; nombre?: number; sombre?: boolean }) {
     const [liste, setListe] = React.useState<Produit[] | null>(null)
     const [ouvert, setOuvert] = React.useState<Produit | null>(null)
+    const [panier, setPanier] = React.useState<Ligne[]>([])
+    const [voirPanier, setVoirPanier] = React.useState(false)
+    React.useEffect(() => { setPanier(lirePanier()); const h = (e: StorageEvent) => { if (e.key === CLE_PANIER) setPanier(lirePanier()) }; window.addEventListener("storage", h); return () => window.removeEventListener("storage", h) }, [])
+    const majPanier = (f: (l: Ligne[]) => Ligne[]) => setPanier((l) => { const n = f(l).filter((x) => x.qte > 0); ecrirePanier(n); return n })
+    const ajouter = (x: Ligne) => majPanier((l) => { const i = l.findIndex((y) => y.cle === x.cle); if (i < 0) return [...l, x]; const r = [...l]; const q = r[i].qte + x.qte; r[i] = { ...r[i], qte: x.max != null ? Math.min(x.max, q) : q }; return r })
+    const nbArticles = panier.reduce((s, x) => s + x.qte, 0)
     React.useEffect(() => {
         const c = sb()
         if (!c) return setListe([])
@@ -89,8 +169,9 @@ export default function BoutiqueLive(props: { email: string; accent: string; nom
     const encre = sombre ? "#f6f0e6" : "#1d1612", texte = sombre ? "rgba(246,240,230,0.72)" : "#3a3027"
 
     if (liste === null) return <div style={{ width: "100%", minHeight: 200 }} />
-    if (liste.length === 0) return <p style={{ font: `400 16px ${sans}`, color: texte, margin: 0 }}>Le catalogue est en cours de mise à jour. Écrivez-nous à {email} pour toute demande.</p>
+    if (liste.length === 0 && !panier.length) return <p style={{ font: `400 16px ${sans}`, color: texte, margin: 0 }}>Le catalogue est en cours de mise à jour. Écrivez-nous à {email} pour toute demande.</p>
     return (
+        <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ width: "100%", display: "grid", gridTemplateColumns: sombre ? "repeat(auto-fill, minmax(min(100%, 280px), 1fr))" : "repeat(auto-fill, minmax(min(100%, 190px), 1fr))", gap: sombre ? 28 : 16 }}>
             <style>{`.acs-carte{transition:box-shadow .2s,transform .2s}.acs-carte:hover{box-shadow:0 10px 28px rgba(29,22,18,.14);transform:translateY(-2px)}.acs-carte:focus-visible{outline:2px solid ${accent};outline-offset:2px}`}</style>
             {liste.map((p) => {
@@ -110,7 +191,16 @@ export default function BoutiqueLive(props: { email: string; accent: string; nom
                     </div>
                 )
             })}
-            {ouvert && typeof document !== "undefined" && <Fiche p={ouvert} email={email} accent={accent} fermer={fermer} />}
+            {ouvert && typeof document !== "undefined" && <Fiche p={ouvert} email={email} accent={accent} fermer={fermer} ajouter={ajouter} voirPanier={() => { fermer(); setVoirPanier(true) }} />}
+        </div>
+            {/* bouton panier, en bas à droite sous les articles (pas sur l’aperçu limité de l’accueil, sauf s’il y a déjà un panier) */}
+            {(!props.nombre || panier.length > 0) && <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                <button onClick={() => setVoirPanier(true)} style={{ all: "unset", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 10, background: nbArticles ? accent : "transparent", color: nbArticles ? "#fbf7f0" : encre, border: nbArticles ? `1px solid ${accent}` : `1px solid ${sombre ? "rgba(246,240,230,0.3)" : "rgba(29,22,18,0.25)"}`, font: `600 15px ${sans}`, padding: "12px 20px" }}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 6h15l-1.5 9h-12z" /><path d="M6 6 5 3H2" /><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /></svg>
+                    Panier{nbArticles ? ` · ${nbArticles} article${nbArticles > 1 ? "s" : ""} · ${euros(panier.reduce((s, x) => s + x.prix * x.qte, 0))}` : ""}
+                </button>
+            </div>}
+            {voirPanier && typeof document !== "undefined" && <Panier lignes={panier} email={email} accent={accent} maj={majPanier} fermer={() => setVoirPanier(false)} />}
         </div>
     )
 }

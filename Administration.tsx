@@ -13,7 +13,7 @@ import { ZONES_SALON, ouvrirFormulairePapier } from "./InscriptionSalon.tsx"
 import GuideAdmin from "./GuideAdmin.tsx"
 import ComptaAdmin, { VUES_COMPTA, type Vue as VueCompta } from "./ComptaAdmin.tsx"
 import { NavSections, type Rubrique } from "./NavSections.tsx"
-import { TachesAdmin, RetroplanningAdmin, AlertesRetroplanning } from "./PlanningSalon.tsx"
+import { TachesAdmin, RetroplanningAdmin, AlertesRetroplanning, preparerEditionSuivante, CONFIRMER_SUIVANT } from "./PlanningSalon.tsx"
 import PlanSalon from "./PlanSalon.tsx"
 import type { Champ, Question } from "./EspaceMembre.tsx"
 const { Msg, Aide, Editeur, ChampForm, ImportAdherents, ResultatsSondage } = UI
@@ -1552,7 +1552,8 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
             <div style={box}>
                 <h3 style={{ ...h2, fontSize: 22 }}>Salon {reg.edition}</h3>
                 <div style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr)" : "repeat(4, minmax(0,1fr))", gap: 12, marginTop: 10 }}>
-                    <div><span style={label}>Édition</span><input style={input} type="number" value={reg.edition} onChange={(e) => setReg((x: any) => ({ ...x, edition: Number(e.target.value) }))} onBlur={async () => { await sb()!.from("salon_reglages").upsert({ ...reg }); charger() }} /></div>
+                    <div><span style={label}>Édition en cours</span><div style={{ ...input, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}><span>{reg.edition}</span>
+                        <button style={small()} title="Crée le salon suivant et y fait passer tout le salon (inscriptions, plan, bénévoles, rétroplanning)" onClick={async () => { if (!window.confirm(CONFIRMER_SUIVANT(reg.edition))) return; const r = await preparerEditionSuivante(sb()!, reg.edition); setMsg(r.t); if (r.ok) charger() }}>Préparer {reg.edition + 1}</button></div></div>
                     <div><span style={label}>Date limite</span><input style={input} type="date" value={reg.date_limite || ""} onChange={(e) => majReg("date_limite", e.target.value || null)} /></div>
                     <div><span style={label}>Tarif pro (€ / m²)</span><input style={input} type="number" min={0} step={0.5} value={reg.tarif_pro ?? ""} onChange={(e) => majReg("tarif_pro", e.target.value === "" ? null : Number(e.target.value))} /></div>
                     <div><span style={label}>Tarif amateur (€ / m²)</span><input style={input} type="number" min={0} step={0.5} value={reg.tarif_amateur ?? ""} onChange={(e) => majReg("tarif_amateur", e.target.value === "" ? null : Number(e.target.value))} /></div>
