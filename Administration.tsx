@@ -14,6 +14,7 @@ import GuideAdmin from "./GuideAdmin.tsx"
 import ComptaAdmin, { VUES_COMPTA, type Vue as VueCompta } from "./ComptaAdmin.tsx"
 import { NavSections, type Rubrique } from "./NavSections.tsx"
 import { TachesAdmin, RetroplanningAdmin, AlertesRetroplanning } from "./PlanningSalon.tsx"
+import PlanSalon from "./PlanSalon.tsx"
 import type { Champ, Question } from "./EspaceMembre.tsx"
 const { Msg, Aide, Editeur, ChampForm, ImportAdherents, ResultatsSondage } = UI
 
@@ -43,7 +44,7 @@ const RUBRIQUES: Rubrique[] = [
     { k: "evenements", titre: "Agenda et événements", desc: "Dates, inscriptions, billets, sondages", icone: "agenda", sous: [["agenda", "Agenda"], ["billets", "Contrôle des billets"], ["sondages", "Sondages"]] },
     { k: "membres", titre: "Adhérents", desc: "Fichier, adhésions et paiements, accès", icone: "adherents", sous: [["adherents:fichier", "Fichier des adhérents"], ["paiements", "Adhésions et paiements"], ["adherents:acces", "Accès et codes"]] },
     { k: "compta", titre: "Comptabilité", desc: "Tableau de bord, journal, états, budget", icone: "compta", sous: VUES_COMPTA.map(([k, t]) => ["compta:" + k, t] as [string, string]) },
-    { k: "salon", titre: "Salon des plantes", desc: "Exposants, producteurs, bénévoles, rétroplanning", icone: "salon", sous: [["salon:exposants", "Exposants et réglages"], ["salon:fiches", "Fiches producteurs"], ["salon:planning", "Tâches des bénévoles"], ["salon:retro", "Rétroplanning"]] },
+    { k: "salon", titre: "Salon des plantes", desc: "Exposants, producteurs, plan, bénévoles, rétroplanning", icone: "salon", sous: [["salon:exposants", "Exposants et réglages"], ["salon:fiches", "Fiches producteurs"], ["salon:plan", "Plan du salon"], ["salon:planning", "Tâches des bénévoles"], ["salon:retro", "Rétroplanning"]] },
     { k: "communication", titre: "Communication", desc: "E-mails, galerie photos, semestriels", icone: "communication", sous: [["campagnes", "Campagnes e-mail"], ["galerie", "Galerie"], ["semestriels", "Semestriels"]] },
     { k: "site", titre: "Site et boutique", desc: "Articles et livres de Cultiver, boutique", icone: "site", sous: [["cultiver:articles", "Articles"], ["cultiver:livres", "Bibliothèque"], ["boutique", "Boutique"]] },
     { k: "guide", titre: "Guide et rappels", desc: "Mode d’emploi, rappels de l’année", icone: "guide", sous: [["guide", "Guide"]] },
@@ -61,7 +62,7 @@ export default function Administration(props: { pageMembre: string }) {
     const [email, setEmail] = React.useState("")
     const [onglet, setO] = React.useState<O>("agenda")
     const [campagneOuverte, setCampagneOuverte] = React.useState<string | null>(null)
-    const [sousSalon, setSousSalon] = React.useState<"exposants" | "planning" | "retro" | "fiches">("exposants")
+    const [sousSalon, setSousSalon] = React.useState<"exposants" | "planning" | "retro" | "fiches" | "plan">("exposants")
     const [ref, etroit] = useEtroit(760)
     const [ouvert, setOuvert] = React.useState(() => typeof window !== "undefined" && (!!window.location.hash || !!new URLSearchParams(window.location.search).get("billet")))
 
@@ -118,6 +119,7 @@ export default function Administration(props: { pageMembre: string }) {
             {onglet === "salon" && sousSalon === "fiches" && <><Aide>Chaque fiche s’ouvre quand un visiteur clique sur le nom de l’exposant dans la liste des exposants de la page Salon. Écrivez le nom exactement comme dans la liste (le nom de la demande d’emplacement). Photo : un stand ou des plantes, sans personne reconnaissable sauf accord.</Aide>
                 <Editeur table="producteurs" ordre="nom" titre="Fiches producteurs" champs={CHAMPS_PRODUCTEUR} nouveau={() => ({ visible: true })} resume={(r) => `${r.nom}${r.specialites ? " · " + r.specialites : ""}${r.visible ? "" : " (masquée)"}`} /></>}
             {onglet === "cultiver" && <CultiverAdmin sous={sousCultiver} />}
+            {onglet === "salon" && sousSalon === "plan" && <PlanSalon client={client} etroit={etroit} />}
             {onglet === "salon" && sousSalon === "planning" && <TachesAdmin client={client} etroit={etroit} />}
             {onglet === "salon" && sousSalon === "retro" && <RetroplanningAdmin client={client} etroit={etroit} />}
             {onglet === "salon" && sousSalon === "exposants" && <><Aide>Les exposants déposent leur demande sur la page Salon (ou sur le formulaire papier). Acceptez, attribuez la zone, la surface (m²), les tables et le n° de stand, puis fixez la contribution : elle se calcule d’après les tarifs au m², et reste modifiable. Rien n’est envoyé aux exposants automatiquement.</Aide>
