@@ -859,7 +859,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     // typographie des panneaux : titre 16, texte 14, informations 12,5 en gris
     const T = { titre: { fontSize: 16, fontWeight: 600, color: C.txt } as React.CSSProperties, corps: { fontSize: 14, color: C.txt } as React.CSSProperties, info: { fontSize: 12.5, color: C.mute, lineHeight: 1.45, margin: 0 } as React.CSSProperties }
     // les cases de la barre de commandes : même hauteur, même police
-    const case_: React.CSSProperties = { height: 38, boxSizing: "border-box", display: "inline-flex", alignItems: "center", padding: "0 10px", fontSize: 13.5, fontFamily: "inherit", lineHeight: 1, background: "transparent", color: C.txt, border: `1px solid ${C.line}`, borderRadius: 0, cursor: "pointer", whiteSpace: "nowrap" }
+    const case_: React.CSSProperties = { ...small(), height: 32, boxSizing: "border-box", display: "inline-flex", alignItems: "center", padding: "0 12px", lineHeight: 1, whiteSpace: "nowrap" }
     const caseActive: React.CSSProperties = { ...case_, background: C.accent, color: C.accentDark, borderColor: C.accent, fontWeight: 600 }
     const hauteur = plein ? "calc(100vh - 200px)" : etroit ? 460 : "min(78vh, 820px)"
 
@@ -875,12 +875,13 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                 </div>}
                 {msg && <p style={{ ...muted, margin: 0, color: msg.err ? C.danger : C.accent }}>{msg.t}</p>}
                 {/* une seule ligne de commandes, toutes à la même hauteur */}
-                <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                     <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...case_, paddingRight: 8, background: C.bg, colorScheme: "dark" }}>{[...new Set([...editions, edition + 1])].sort((a, b) => b - a).map((x) => <option key={x} value={x}>{x}</option>)}</select>
-                    <div style={{ display: "inline-flex" }}>
-                        <button title="Placer les exposants" style={mode === "placer" ? caseActive : case_} onClick={() => { setMode("placer"); setChoix(new Set()); setAPlacer(null) }}>Placement</button>
-                        <button title="Modifier la disposition (allées, rangées, repères)" style={{ ...(mode === "disposer" ? caseActive : case_), marginLeft: -1 }} onClick={() => { setMode("disposer"); setChoix(new Set()); setAPlacer(null) }}>Disposition</button>
+                    <div style={{ display: "inline-flex", gap: 6 }}>
+                        <button title="Placer les exposants" style={mode === "placer" ? caseActive : case_} onClick={() => { setMode("placer"); setChoix(new Set()); setAPlacer(null) }}>Placer les exposants</button>
+                        <button title="Modifier la disposition (allées, rangées, repères)" style={mode === "disposer" ? caseActive : case_} onClick={() => { setMode("disposer"); setChoix(new Set()); setAPlacer(null) }}>Modifier la disposition</button>
                     </div>
+                    <span aria-hidden style={{ width: 1, height: 20, background: C.line, margin: "0 4px" }} />
                     {mode === "placer" && <button style={case_} title="Placer automatiquement tous les exposants" onClick={repartir}>Tout placer</button>}
                     {mode === "disposer" && <select value="" onChange={(e) => {
                         const v = e.target.value; e.target.value = ""
@@ -902,8 +903,8 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                     {mode === "disposer" && <button style={case_} onClick={renumeroter}>Renuméroter</button>}
                     <span style={{ flex: 1 }} />
                     <button style={case_} title="Imprimer en A3 paysage" onClick={() => imprimer(els, vus, noms, demandes, edition)}>Imprimer</button>
-                    <button style={{ ...case_, width: 38, padding: 0, justifyContent: "center" }} title={plein ? "Quitter le plein écran" : "Plein écran"} aria-label={plein ? "Quitter le plein écran" : "Plein écran"} onClick={basculerPlein}>
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">{plein
+                    <button style={{ ...case_, width: 32, padding: 0, justifyContent: "center" }} title={plein ? "Quitter le plein écran" : "Plein écran"} aria-label={plein ? "Quitter le plein écran" : "Plein écran"} onClick={basculerPlein}>
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">{plein
                             ? <path d="M6 1v5H1M10 1v5h5M6 15v-5H1M10 15v-5h5" />
                             : <path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" />}</svg></button>
                 </div>
