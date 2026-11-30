@@ -15,6 +15,7 @@ import ComptaAdmin, { VUES_COMPTA, type Vue as VueCompta } from "./ComptaAdmin.t
 import { NavSections, type Rubrique } from "./NavSections.tsx"
 import { TachesAdmin, RetroplanningAdmin, AlertesRetroplanning, preparerEditionSuivante, CONFIRMER_SUIVANT, salonPasse } from "./PlanningSalon.tsx"
 import PlanSalon from "./PlanSalon.tsx"
+import { etatSemestriels, protegerSemestriels, type EtatSemestriel } from "./SemestrielsAcces.tsx"
 import type { Champ, Question } from "./EspaceMembre.tsx"
 const { Msg, Aide, Editeur, ChampForm, ImportAdherents, ResultatsSondage } = UI
 
@@ -50,6 +51,33 @@ const RUBRIQUES: Rubrique[] = [
     { k: "guide", titre: "Guide et rappels", desc: "Mode d’emploi, rappels de l’année", icone: "guide", sous: [["guide", "Guide"]] },
 ]
 const rubriqueDe = (o: string) => RUBRIQUES.find((r) => r.sous!.some(([k]) => k.split(":")[0] === o))!
+// Semestriels : les pages au-delà de l'aperçu (et les PDF) sont dans un espace privé ; ce bloc montre l'état et fait ce qui manque
+// (copie des pages des anciens numéros, aperçu public des numéros en PDF). Il se lance tout seul quand quelque chose manque.
+function ProtectionSemestriels() {
+    const client = sb()!
+    const [etat, setEtat] = React.useState<{ ok: boolean; t?: string; l: EtatSemestriel[] } | null>(null)
+    const [suivi, setSuivi] = React.useState("")
+    const [enCours, setEnCours] = React.useState(false)
+    const deja = React.useRef(false)
+    const charger = async () => { const e = await etatSemestriels(client); setEtat(e); return e }
+    const lancer = async () => { setEnCours(true); const r = await protegerSemestriels(client, setSuivi); setSuivi(r); setEnCours(false); charger() }
+    React.useEffect(() => { charger().then((e) => { if (e.ok && e.l.some((x) => x.aFaire) && !deja.current) { deja.current = true; lancer() } }) }, [])
+    if (!etat) return null
+    const manque = etat.ok && etat.l.some((x) => x.aFaire)
+    return (
+        <div style={{ ...box, padding: 16, marginBottom: 14, display: "grid", gap: 8, borderColor: !etat.ok || manque ? C.danger : C.line }}>
+            <strong>Protection des numéros</strong>
+            {!etat.ok ? <p style={{ ...muted, color: C.danger, margin: 0 }}>{etat.t}</p> : <>
+                <p style={{ ...muted, margin: 0, fontSize: 14 }}>Les visiteurs ne reçoivent que les 5 premières pages ; la suite (et les PDF) est dans un espace privé, lisible des seuls adhérents par des liens temporaires.</p>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{etat.l.map((x) => <span key={x.n} style={{ fontSize: 13, padding: "4px 10px", border: `1px solid ${x.aFaire ? C.danger : C.accent}`, color: x.aFaire ? C.danger : C.accent }}>N°{x.n} · {x.aFaire ? "à protéger" : "protégé"}</span>)}</div>
+                {(manque || suivi) && <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                    {manque && <button style={small()} disabled={enCours} onClick={lancer}>{enCours ? "En cours…" : "Protéger maintenant"}</button>}
+                    {suivi && <span style={{ fontSize: 13, color: C.mute }}>{suivi}</span>}
+                </div>}
+            </>}
+        </div>
+    )
+}
 const CODE_BILLET = /ACS-[A-Z0-9]{4}-[A-Z0-9]{4}/i
 
 /**
@@ -130,7 +158,7 @@ export default function Administration(props: { pageMembre: string }) {
             {onglet === "sondages" && <SondagesAdmin moi={email} ouvrirCampagne={ouvrirCampagne} />}
             {onglet === "galerie" && <GalerieAdmin />}
             {onglet === "guide" && <><GuideAdmin /><Editeur table="rappels_admin" ordre="a_partir_du" titre="Rappels de l’administration" champs={CHAMPS_RAPPEL} nouveau={() => ({ chaque_annee: false, fait: false })} resume={(r) => `${r.titre} · affiché dès le ${dateFr(r.a_partir_du)}${r.fait ? " · fait" : ""}`} /></>}
-            {onglet === "semestriels" && <><AccesPage page="semestriels" nom="Semestriels" reservee="Adhérents (visiteurs : 5 pages d’aperçu)" /><Aide>Pour un nouveau numéro : choisissez le PDF final, ajoutez la couverture (image) et cochez « Publier ». Il apparaît aussitôt dans la liseuse du site.</Aide>
+            {onglet === "semestriels" && <><AccesPage page="semestriels" nom="Semestriels" reservee="Adhérents (visiteurs : 5 pages d’aperçu)" /><ProtectionSemestriels /><Aide>Pour un nouveau numéro : choisissez le PDF final, ajoutez la couverture (image) et cochez « Publier ». Il apparaît aussitôt dans la liseuse du site.</Aide>
                 <Editeur table="semestriels" ordre="numero" desc titre="Semestriels" champs={CHAMPS_SEM} nouveau={(l) => ({ numero: Math.max(0, ...l.map((r) => r.numero || 0)) + 1 })} resume={(r) => `N°${r.numero} · ${r.date_label}${r.publie ? "" : " (non publié)"}`} /></>}
             </NavSections>
             <Sauvegarde />

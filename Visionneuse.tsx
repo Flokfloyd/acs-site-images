@@ -2,6 +2,7 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { addPropertyControls, ControlType } from "framer"
 import { sb } from "./AcsBase.tsx"
+import { useLiensPrives, urlPage, useLienPdf, estPrive, apercuPdf } from "./SemestrielsAcces.tsx"
 
 // Numéros déjà en ligne (pages en images). Les numéros ajoutés par les admins
 // dans l'espace membre viennent de la base et s'affichent depuis leur PDF.
@@ -15,7 +16,7 @@ const STATIQUES: Issue[] = [
 ]
 const RATIO_IMG = 910 / 1287
 const APERCU = 5 // pages lisibles sans être adhérent
-const srcImg = (n: number, p: number) => BASE + "n" + n + "/p-" + String(p).padStart(2, "0") + ".jpg"
+void BASE // les pages se lisent par SemestrielsAcces (aperçu public, suite privée)
 const C = { bg: "#15100d", panel: "#241c17", line: "rgba(246,240,230,0.16)", txt: "#f6f0e6", mut: "#b9ab98", acc: "#9bbd8a", accTxt: "#1d1612" }
 const FONT = "Poppins, sans-serif"
 
@@ -90,6 +91,12 @@ export default function Visionneuse(props: { start: number }) {
   const n = cur.n
   const TOTAL = cur.total || 16
   const RATIO = cur.pdf ? (ratioPdf[cur.pdf] || RATIO_IMG) : RATIO_IMG
+  // pages 6 et suivantes : liens temporaires de l'espace privé (adhérents, ou page ouverte à tous)
+  const liens = useLiensPrives(n, TOTAL, limite === null && !cur.pdf)
+  const srcImg = (_n: number, p: number) => urlPage(n, p, liens)
+  // PDF privé : lien temporaire pour qui a le droit de lire ; les visiteurs voient l'aperçu en images
+  const pdfPrive = estPrive(cur.pdf)
+  const pdfUrl = useLienPdf(cur.pdf, !!cur.pdf && (limite === null || !pdfPrive))
 
   // numéros publiés dans la base (ajoutés par les admins)
   React.useEffect(() => {
@@ -112,14 +119,14 @@ export default function Visionneuse(props: { start: number }) {
 
   // nombre réel de pages et format d'un PDF
   React.useEffect(() => {
-    if (!open || !cur.pdf) return
-    const url = cur.pdf
-    ouvrirPdf(url).then(async (doc) => {
+    if (!open || !cur.pdf || !pdfUrl) return
+    const cle = cur.pdf
+    ouvrirPdf(pdfUrl).then(async (doc) => {
       const p1 = await doc.getPage(1); const v = p1.getViewport({ scale: 1 })
-      setRatioPdf((r) => ({ ...r, [url]: v.width / v.height }))
-      if (doc.numPages && doc.numPages !== cur.total) setIssues((l) => l.map((x) => (x.pdf === url ? { ...x, total: doc.numPages } : x)))
+      setRatioPdf((r) => ({ ...r, [cle]: v.width / v.height }))
+      if (doc.numPages && doc.numPages !== cur.total) setIssues((l) => l.map((x) => (x.pdf === cle ? { ...x, total: doc.numPages } : x)))
     }).catch(() => {})
-  }, [open, cur.pdf])
+  }, [open, cur.pdf, pdfUrl])
 
   // mesure de la scène
   React.useEffect(() => {
@@ -216,9 +223,9 @@ export default function Visionneuse(props: { start: number }) {
   React.useEffect(() => {
     if (!open) return
     const around = [page - 2, page - 1, page + 1, page + 2, page + 3].filter((p) => p >= 1 && p <= TOTAL)
-    if (cur.pdf) around.forEach((p) => { pagePdf(cur.pdf!, p).catch(() => {}) })
-    else around.forEach((p) => { const i = new Image(); i.src = srcImg(n, p) })
-  }, [page, issue, open, cur.pdf])
+    if (cur.pdf) { if (pdfUrl) around.forEach((p) => { pagePdf(pdfUrl, p).catch(() => {}) }) }
+    else around.forEach((p) => { const u = srcImg(n, p); if (u) { const i = new Image(); i.src = u } })
+  }, [page, issue, open, cur.pdf, pdfUrl, liens])
 
   // dimensions des pages
   const pad = full ? 12 : 16
@@ -297,7 +304,7 @@ export default function Visionneuse(props: { start: number }) {
         {issues.map((it, i) => (<button key={it.n} style={btn(i === issue)} onClick={() => pick(i)}>{single ? "N°" + it.n : "N°" + it.n + " · " + it.date}</button>))}
         <span style={{ flex: 1 }} />
         {cur.ch.length > 0 && <button style={btn(toc)} onClick={() => setToc((t) => !t)}>Sommaire</button>}
-        {cur.pdf && !single && <a style={btn(false)} href={cur.pdf} target="_blank" rel="noreferrer">PDF</a>}
+        {cur.pdf && pdfUrl && limite === null && !single && <a style={btn(false)} href={pdfUrl} target="_blank" rel="noreferrer">PDF</a>}
         <button style={ico} aria-label={nat ? "Quitter le plein écran" : "Plein écran"} onClick={toggleFull}>{nat ? "⤡" : "⛶"}</button>
         <button style={ico} aria-label="Fermer" onClick={close}>✕</button>
       </div>
@@ -311,9 +318,14 @@ export default function Visionneuse(props: { start: number }) {
         style={{ position: "relative", flex: 1, minHeight: 0, overflow: zoom > 1 ? "auto" : "hidden", cursor: zoom > 1 ? "grab" : "pointer", touchAction: zoom > 1 ? "none" : "pan-y", userSelect: "none", WebkitUserSelect: "none", scrollbarWidth: "none" }} className="acs-scroll">
         <div style={{ minWidth: "100%", minHeight: "100%", width: Math.max(contentW + pad * 2, size.w), height: Math.max(ph + pad * 2, size.h), display: "flex", alignItems: "center", justifyContent: "center" }}>
           <div key={n + "-" + page + "-" + (single ? "s" : "d")} style={{ display: "flex", width: contentW, height: ph, animation: anim, boxShadow: "0 18px 44px rgba(0,0,0,0.55)", flex: "0 0 auto" }}>
-            {pages.map((p) => cur.pdf
-              ? <PagePdf key={p} url={cur.pdf} p={p} alt={"Semestriel N°" + n + ", page " + p} style={pageStyle} />
-              : <img key={p} src={srcImg(n, p)} alt={"Semestriel N°" + n + ", page " + p} draggable={false} style={pageStyle} />)}
+            {pages.map((p) => {
+              const alt = "Semestriel N°" + n + ", page " + p
+              if (cur.pdf) return pdfUrl ? <PagePdf key={p} url={pdfUrl} p={p} alt={alt} style={pageStyle} />
+                : pdfPrive && limite ? <img key={p} src={apercuPdf(n, p)} alt={alt} draggable={false} style={pageStyle} />
+                : <div key={p} style={{ ...pageStyle, display: "flex", alignItems: "center", justifyContent: "center", color: "#8a7c6c", font: "500 13px " + FONT }}>Chargement…</div>
+              const u = srcImg(n, p)
+              return u ? <img key={p} src={u} alt={alt} draggable={false} style={pageStyle} /> : <div key={p} style={{ ...pageStyle, display: "flex", alignItems: "center", justifyContent: "center", color: "#8a7c6c", font: "500 13px " + FONT }}>Chargement…</div>
+            })}
           </div>
         </div>
         {bloque && (

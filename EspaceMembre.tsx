@@ -795,7 +795,7 @@ function Aide({ children }: { children: React.ReactNode }) {
 }
 
 // ---------- Éditeur générique (liste + formulaire) ----------
-export type Champ = { riche?: boolean; defaut?: string; k: string; t: string; type: "text" | "textarea" | "date" | "number" | "bool" | "admin" | "sommaire" | "fichier" | "choix"; options?: [string, string][]; requis?: boolean; aide?: string; dossier?: string; accept?: string; place?: string; taille?: number }
+export type Champ = { riche?: boolean; defaut?: string; k: string; t: string; type: "text" | "textarea" | "date" | "number" | "bool" | "admin" | "sommaire" | "fichier" | "choix"; options?: [string, string][]; requis?: boolean; aide?: string; dossier?: string; accept?: string; place?: string; taille?: number ; prive?: string }
 
 export const JOURS_MOIS = (d: string) => { try { return new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, (c) => c.toUpperCase()) } catch (e) { return d } }
 export function preparerEvenement(r: any): string | null {
@@ -820,7 +820,7 @@ export const CHAMPS_AGENDA: Champ[] = [
 export const CHAMPS_SEM: Champ[] = [
     { k: "numero", t: "Numéro", type: "number", requis: true },
     { k: "date_label", t: "Date de parution", type: "text", requis: true, place: "Mars 2027" },
-    { k: "pdf_url", t: "PDF du numéro", type: "fichier", dossier: "pdf", accept: "application/pdf", requis: true },
+    { k: "pdf_url", t: "PDF du numéro", type: "fichier", dossier: "pdf", accept: "application/pdf", requis: true, prive: "semestriels-complets", aide: "Le PDF est rangé dans un espace privé, lisible des seuls adhérents ; l’aperçu public (5 premières pages) se crée tout seul à l’ouverture de cet onglet." },
     { k: "couverture_url", t: "Couverture (image)", type: "fichier", dossier: "couvertures", accept: "image/*" },
     { k: "sommaire", t: "Sommaire (facultatif)", type: "sommaire", aide: "Une ligne par article : titre ; page" },
     { k: "resume", t: "Résumé (facultatif)", type: "textarea" },
@@ -967,7 +967,7 @@ function ChampForm({ c, v, set }: { c: Champ; v: any; set: (v: any) => void }) {
         : <textarea style={{ ...input, minHeight: 90, resize: "vertical" }} value={v ?? ""} onChange={(e) => set(e.target.value)} />
         else if (c.type === "sommaire") el = <SommaireForm v={v} set={set} />
     else if (c.type === "choix") el = <select style={input} value={v ?? ""} ref={(x) => { if (x && c.defaut && !(c.options || []).some(([k]) => k === v)) setTimeout(() => set(c.defaut), 0) }} onChange={(e) => set(e.target.value)}>{(c.options || []).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
-    else if (c.type === "fichier") el = <FichierForm v={v} set={set} dossier={c.dossier || "divers"} accept={c.accept} taille={c.taille} />
+    else if (c.type === "fichier") el = <FichierForm v={v} set={set} dossier={c.dossier || "divers"} accept={c.accept} taille={c.taille} prive={c.prive} />
     else el = <input style={input} type={c.type === "date" ? "date" : c.type === "number" ? "number" : "text"} placeholder={c.place} value={v ?? ""} onChange={(e) => set(e.target.value)} />
     return <div><span style={label}>{c.t}{c.requis ? " *" : ""}</span>{el}{aide}</div>
 }
@@ -1004,7 +1004,7 @@ export function FichierForm({ v, set, dossier, accept, taille, prive }: { v: any
         const nom = `${dossier}/${Date.now()}-${f.name.normalize("NFD").replace(/[^\w.-]+/g, "-").replace(/\.(png|webp|jpe?g)$/i, image ? ".jpg" : "$&")}`
         const { error } = await client.storage.from(prive || "semestriels").upload(nom, contenu, { upsert: false, contentType: image ? "image/jpeg" : f.type || undefined })
         if (error) return setEtat("Échec : " + error.message)
-        set(prive ? `prive:${prive}/${nom}` : client.storage.from("semestriels").getPublicUrl(nom).data.publicUrl); setEtat(prive ? "Fichier envoyé (privé, visible des seuls administrateurs)." : "Fichier envoyé.")
+        set(prive ? `prive:${prive}/${nom}` : client.storage.from("semestriels").getPublicUrl(nom).data.publicUrl); setEtat(prive ? (prive === "semestriels-complets" ? "Fichier envoyé (privé, lisible des seuls adhérents)." : "Fichier envoyé (privé, visible des seuls administrateurs).") : "Fichier envoyé.")
     }
     return (
         <div>
