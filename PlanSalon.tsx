@@ -19,6 +19,7 @@ export type El = {
     // rangée
     a?: string; c?: 1 | -1; cote?: 1 | -1; d?: number; e?: number; items?: Item[]; tt?: "p" | "g"
     // calculé pour l'affichage
+    maj?: number // version de la disposition (reprises automatiques déjà faites)
     rang?: string; item?: string; deb?: boolean; libre?: boolean; seps?: number[]; v?: number; obst?: boolean
 }
 type Demande = { id: string; nom: string; profil: string; zone_attribuee?: string | null; zone_1?: string; tables?: number | null; tables_attribuees?: number | null; metres?: number | null; metres_attribues?: number | null; stand?: string | null }
@@ -76,6 +77,10 @@ export const principale = (els: El[]) => els.find((e) => e.t === "allee4" && /pr
 // où une allée croise l'allée principale : position (le long de l'allée) et demi-largeur de l'allée principale
 export function croisement(al: El, els: El[]) {
     const ca = principale(els); if (!ca || ca.id === al.id) return null
+    return croiseAllee(al, ca)
+}
+// position (le long de « al ») où l'allée « ca » la traverse, et demi-largeur de « ca » le long de « al »
+function croiseAllee(al: El, ca: El) {
     const a = rad(al.r), U = [Math.cos(a), Math.sin(a)], b = rad(ca.r), V = [Math.cos(b), Math.sin(b)]
     const cr = U[0] * V[1] - U[1] * V[0]; if (Math.abs(cr) < 0.2) return null
     const s0 = [(al.x ?? 0) - (U[0] * (al.w ?? 0)) / 2, (al.y ?? 0) - (U[1] * (al.w ?? 0)) / 2]
@@ -107,8 +112,9 @@ export function libRang(rg: El, els: El[]) {
     return `${al ? al.l || "Allée " + (i + 1) : "Rangée"} · côté ${sensTxt(f.n, false)}${f.accroche ? " · vers " + sensTxt(f.u, true) : ""}`
 }
 // anciennes rangées de terrain (début + longueur) → rangées accrochées à l'allée principale
-function migrer(els: El[]): [El[], boolean] {
-    let fait = false
+function migrer(els0: El[]): [El[], boolean] {
+    let fait = els0.some((e) => e.t === "origine")
+    const els = els0.filter((e) => e.t !== "origine")
     const r = els.map((e) => {
         if (e.t !== "rang" || !e.a || e.cote != null) return e
         fait = true
@@ -117,7 +123,24 @@ function migrer(els: El[]): [El[], boolean] {
         const { d, w, ...reste } = e
         return { ...reste, cote, items: cote < 0 ? [...(e.items ?? [])].reverse() : e.items }
     })
-    return [r, fait]
+    // reprise du 30/11 : allées 1 et 2 prolongées de 10 m à l'ouest (place pour de nouveaux stands),
+    // allée principale arrêtée 4 m avant la première allée qu'elle croise (elle n'entre plus dans la buvette)
+    const r2 = r.map((e) => {
+        if (e.t !== "allee4" || (e.maj ?? 0) >= 2) return e
+        fait = true
+        const a = rad(e.r), u = [Math.cos(a), Math.sin(a)]
+        if (/^allée [12]$/i.test(e.l ?? "")) {
+            const ouest = u[0] >= 0 ? -1 : 1 // le bout ouest de l'allée
+            return { ...e, w: (e.w ?? 0) + 10, x: net((e.x ?? 0) + u[0] * ouest * 5), y: net((e.y ?? 0) + u[1] * ouest * 5), maj: 2 }
+        }
+        if (/principale/i.test(e.l ?? "")) {
+            const ts = r.filter((x) => x.t === "allee4" && x.id !== e.id).map((x) => croiseAllee(e, x)).filter(Boolean).map((x) => x!.t - x!.demi)
+            const trop = ts.length ? Math.min(...ts) - 4 : 0
+            if (trop > 0.25) return { ...e, w: net((e.w ?? 0) - trop), x: net((e.x ?? 0) + (u[0] * trop) / 2), y: net((e.y ?? 0) + (u[1] * trop) / 2), maj: 2 }
+        }
+        return { ...e, maj: 2 }
+    })
+    return [r2, fait]
 }
 const tailleItem = (it: Item): [number, number] => (it.tables ? [longueur(it.tables), PROF] : [it.w ?? 3, it.h ?? 3])
 // positions le long de la rangée : les obstacles fixes ne bougent pas, les stands passent par-dessus
@@ -168,19 +191,22 @@ function dessin(els: El[], noms: Record<string, string>, s: Style, o: { echelle:
     const k = 1 / o.echelle
     const out: React.ReactNode[] = []
     const tries = [...els].sort((a, b) => ORDRE.indexOf(a.t) - ORDRE.indexOf(b.t))
+    let alleesFaites = false
     for (const e of tries) {
+        if (e.t === "allee4") {
+            // toutes les allées en un seul contour : traits d'abord, puis l'intérieur par-dessus (les traits aux croisements disparaissent)
+            if (alleesFaites) continue
+            alleesFaites = true
+            const al = tries.filter((x) => x.t === "allee4")
+            for (const a of al) { const c = o.choisis?.has(a.id); out.push(<polygon key={"c" + a.id} points={coins(a).map((p) => p.join(",")).join(" ")} fill="none" stroke={c ? s.choix : s.trait} strokeWidth={(c ? 4 : 2) * k} strokeDasharray={`${6 * k} ${4 * k}`} style={{ pointerEvents: "none" }} />) }
+            for (const a of al) out.push(<polygon key={a.id} data-id={a.id} points={coins(a).map((p) => p.join(",")).join(" ")} fill={o.papier ? "#ffffff" : s.fond} stroke="none" />)
+            continue
+        }
         const ch = o.choisis?.has(e.id), sur = !!o.surbrillance && e.n === o.surbrillance
         const st = ch || sur ? s.choix : e.deb ? s.alerte : s.trait
         const sw = (ch || sur ? 2.4 : e.t === "salle" ? 1.8 : 1) * k
         const pts = coins(e).map((p) => p.join(",")).join(" ")
         if (e.t === "trait") { out.push(<polyline key={e.id} data-id={e.id} points={pts} fill="none" stroke={st} strokeWidth={sw * 1.4} />); continue }
-        if (e.t === "origine") {
-            const a = rad(e.r), L = 2, x = e.x ?? 0, y = e.y ?? 0, c = o.papier ? s.alerte : ch ? s.choix : s.trait
-            out.push(<g key={e.id} data-id={e.id}><circle cx={x} cy={y} r={Math.max(0.35, 6 * k)} fill="transparent" stroke={c} strokeWidth={sw * 1.5} />
-                <line x1={x} y1={y} x2={x + L * Math.cos(a)} y2={y + L * Math.sin(a)} stroke={c} strokeWidth={sw * 1.5} /><line x1={x} y1={y} x2={x - L * Math.sin(a)} y2={y + L * Math.cos(a)} stroke={c} strokeWidth={sw * 1.5} />
-                <text x={x + 0.6} y={y - 0.6} fill={c} fontSize={0.7} fontFamily="Poppins, sans-serif" textAnchor="start" style={{ pointerEvents: "none" }}>Origine des cotes (coin du terrain de foot)</text></g>)
-            continue
-        }
         if (e.t === "fleche") {
             const [a, b] = e.pts ?? [[0, 0], [1, 0]], ang = Math.atan2(b[1] - a[1], b[0] - a[0]), L = 0.9
             out.push(<g key={e.id} data-id={e.id}><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={st} strokeWidth={sw * 1.6} strokeDasharray="0.5 0.3" />
@@ -218,7 +244,14 @@ function dessin(els: El[], noms: Record<string, string>, s: Style, o: { echelle:
             lignes.push(`${nf(w)} × ${nf(h)} m`)
         } else if (e.t === "repere") { lignes.push(e.l || "Repère"); if (e.n) lignes.push(e.n + (noms[e.n] ? " · " + noms[e.n] : "")) }
         else if (e.t === "salle") { if (!e.l) continue; lignes.push(e.l) }
-        else if (e.t === "allee4") lignes.push((e.l ? e.l + " · " : "") + `${nf(Math.min(w, h))} m`)
+        else if (e.t === "allee4") {
+            const cuts = tries.filter((x) => x.t === "allee4" && x.id !== e.id).map((x) => croiseAllee(e, x)).filter(Boolean).flatMap((x) => [x!.t - x!.demi, x!.t + x!.demi]).sort((a, b) => a - b)
+            const bornes = [0, ...cuts, w]
+            let m = 0, g = 0; for (let i = 0; i + 1 < bornes.length; i += 2) if (bornes[i + 1] - bornes[i] > g) { g = bornes[i + 1] - bornes[i]; m = (bornes[i] + bornes[i + 1]) / 2 }
+            const a = rad(e.r), lx = (e.x ?? 0) + Math.cos(a) * (m - w / 2), ly = (e.y ?? 0) + Math.sin(a) * (m - w / 2)
+            out.push(<text key={"l" + e.id} x={lx} y={ly} fill={s.discret} fontSize={0.8} fontFamily="Poppins, sans-serif" textAnchor="middle" dominantBaseline="central" transform={`rotate(${rot} ${lx} ${ly})`} style={{ pointerEvents: "none" }}>{(e.l ? e.l + " · " : "") + `${nf(Math.min(w, h))} m`}</text>)
+            continue
+        }
         else continue
         if (!lignes.length) continue
         const discret = e.t === "salle" || e.t === "allee4" || e.libre
@@ -241,17 +274,15 @@ function imprimer(els: El[], vus: El[], noms: Record<string, string>, demandes: 
     const pages: { titre: string; els: El[]; cotes?: boolean }[] = []
     const visibles = vus.filter((e) => e.t !== "rail" && !(e.libre && e.t === "emp"))
     pages.push({ titre: "Vue d’ensemble", els: visibles })
-    const parZone = (z: string) => visibles.filter((e) => (e.t === "salle" ? e.l === z : zoneDe(e, vus) === z && e.t !== "allee4" && e.t !== "origine"))
+    const parZone = (z: string) => visibles.filter((e) => (e.t === "salle" ? e.l === z : zoneDe(e, vus) === z && e.t !== "allee4"))
     const petite = parZone("Petite salle"), entre = visibles.filter((e) => e.t === "emp" && zoneDe(e, vus) === "Entre les salles")
     if (petite.length) pages.push({ titre: "Petite salle et entre les salles", els: [...petite, ...entre] })
     const grande = parZone("Grande salle"); if (grande.length) pages.push({ titre: "Grande salle", els: grande })
     const surT = visibles.filter((e) => e.z === "Terrain de sport" && (e.rang || e.t === "emp"))
     const bt = boite([...surT, ...els.filter((e) => e.t === "allee4")])
-    const terrain = visibles.filter((e) => { if (e.t === "salle" || e.t === "table" || e.t === "allee") return false; const [x, y] = centre(e); return x > bt.x0 - 3 && x < bt.x1 + 3 && y > bt.y0 - 3 && y < bt.y1 + 3 || e.t === "origine" })
+    const terrain = visibles.filter((e) => { if (e.t === "salle" || e.t === "table" || e.t === "allee") return false; const [x, y] = centre(e); return x > bt.x0 - 3 && x < bt.x1 + 3 && y > bt.y0 - 3 && y < bt.y1 + 3 })
     if (surT.length) pages.push({ titre: "Terrain de sport", els: terrain, cotes: true })
     const W = 400, H = 260
-    const org = els.find((e) => e.t === "origine")
-    const dansOrigine = (p: [number, number]) => { if (!org) return p; const a = rad(org.r), dx = p[0] - org.x!, dy = p[1] - org.y!; return [dx * Math.cos(a) + dy * Math.sin(a), -dx * Math.sin(a) + dy * Math.cos(a)] as [number, number] }
     const svg = (p: { titre: string; els: El[]; cotes?: boolean }) => {
         const b = boite(p.els), m = 2
         const ech = Math.min(W / (b.x1 - b.x0 + 2 * m), (H - 14) / (b.y1 - b.y0 + 2 * m))
@@ -264,11 +295,6 @@ function imprimer(els: El[], vus: El[], noms: Record<string, string>, demandes: 
         if (p.cotes) {
             const allees = els.filter((e) => e.t === "allee4")
             const nomA = (al: El, i: number) => al.l || `Allée ${i + 1}`
-            const la = allees.map((al, i) => {
-                const a = rad(al.r), u = [Math.cos(a), Math.sin(a)], s0: [number, number] = [al.x! - (u[0] * al.w!) / 2, al.y! - (u[1] * al.w!) / 2]
-                const o = dansOrigine(s0)
-                return `<tr><td>${esc(nomA(al, i))}</td><td>${nf(r05(o[0]))}</td><td>${nf(r05(o[1]))}</td><td>${nf(al.w!)}</td><td>${nf(al.h!)}</td></tr>`
-            }).join("")
             const ls: { n: string; nom: string; al: string; cote: string; de: number; w: number; h: number }[] = []
             for (const rg of els.filter((e) => e.t === "rang" && e.a)) {
                 const i = allees.findIndex((x) => x.id === rg.a), f = cadreRang(rg, els); if (i < 0 || !f) continue
@@ -282,8 +308,7 @@ function imprimer(els: El[], vus: El[], noms: Record<string, string>, demandes: 
                 }
             }
             ls.sort((a, b) => a.al.localeCompare(b.al) || a.cote.localeCompare(b.cote) || a.de - b.de)
-            tableau = `<div class="cotes"><p><b>Traçage.</b> 1) Chaque allée part de l’origine (cercle rouge, coin du terrain de foot) : ↦ le long du bord du terrain, ↧ perpendiculaire, jusqu’au début de l’allée sur son axe. 2) Chaque lot s’accroche par son angle côté allée principale (point rouge sur le plan) : on mesure le long du bord de l’allée depuis le bord de l’allée principale, puis la façade en s’éloignant, et la profondeur vers l’extérieur.</p>
-<table><tr><th>Allée</th><th>Début ↦ (m)</th><th>Début ↧ (m)</th><th>Longueur (m)</th><th>Largeur (m)</th></tr>${la}</table><br>
+            tableau = `<div class="cotes"><p><b>Traçage.</b> Chaque lot s’accroche par son angle côté allée principale (point rouge sur le plan) : on mesure le long du bord de l’allée depuis le bord de l’allée principale, puis la façade en s’éloignant, et la profondeur vers l’extérieur.</p>
 <table><tr><th>Stand</th><th>Exposant</th><th>Allée</th><th>Côté</th><th>Accroche : à … m de l’allée principale</th><th>Façade (m)</th><th>Profondeur (m)</th></tr>${ls.map((l) => `<tr><td>${esc(l.n)}</td><td>${esc(l.nom)}</td><td>${esc(l.al)}</td><td>${l.cote}</td><td>${nf(l.de)}</td><td>${nf(l.w)}</td><td>${nf(l.h)}</td></tr>`).join("")}</table></div>`
         }
         const barre = `<g transform="translate(${b.x0 - m + 1} ${b.y1 + m - 1})"><rect width="5" height="0.25" fill="#111"/><rect x="5" width="5" height="0.25" fill="#fff" stroke="#111" stroke-width="${0.15 / ech}"/><text y="-0.4" font-size="${3 / ech}" font-family="Poppins">0</text><text x="5" y="-0.4" font-size="${3 / ech}" font-family="Poppins" text-anchor="middle">5 m</text><text x="10" y="-0.4" font-size="${3 / ech}" font-family="Poppins" text-anchor="middle">10 m</text></g>`
@@ -398,7 +423,8 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         const w = Math.max(20, b.x1 - b.x0 + 6, (b.y1 - b.y0 + 6) / ratio)
         setVue({ x: (b.x0 + b.x1) / 2 - w / 2, y: (b.y0 + b.y1) / 2 - (w * ratio) / 2, w })
     }
-    React.useEffect(() => { const t = setTimeout(() => cadrer(), 150); return () => clearTimeout(t) }, [plein])
+    // le plan est recentré à l'ouverture, au plein écran et quand la fenêtre change de taille
+    React.useEffect(() => { if (!els) return; const t = setTimeout(() => cadrer(), 120); return () => clearTimeout(t) }, [plein, taille.w, taille.h, els === null, edition])
 
     const enregistrer = (e: El[]) => {
         clearTimeout(minuterie.current); setEtat("Modifications…")
@@ -792,23 +818,39 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const precedente = editions.find((x) => x < edition) ?? edition - 1
     const terrainRang = !!rangDe?.a
     const infoRang = rangDe ? disposer(rangDe, els) : null
-    const nomType = un ? (un.rang ? (un.obst ? "Obstacle fixe" : un.t === "table" ? (un.libre ? "Table libre" : "Stand (tables)") : un.libre ? "Emplacement libre" : "Stand") : ({ table: "Table", emp: "Emplacement", allee: "Allée vendeurs", allee4: "Allée de 4 m", salle: "Salle", repere: "Repère", fleche: "Flèche", texte: "Texte", trait: "Trait", rail: terrainRang ? "Rangée le long de l’allée" : "Rangée de tables", origine: "Origine des cotes" } as any)[un.t]) : ""
+    const nomType = un ? (un.rang ? (un.obst ? "Obstacle fixe" : un.t === "table" ? (un.libre ? "Table libre" : "Stand (tables)") : un.libre ? "Emplacement libre" : "Stand") : ({ table: "Table", emp: "Emplacement", allee: "Allée vendeurs", allee4: "Allée de 4 m", salle: "Salle", repere: "Repère", fleche: "Flèche", texte: "Texte", trait: "Trait", rail: terrainRang ? "Rangée le long de l’allée" : "Rangée de tables" } as any)[un.t]) : ""
 
     const nomExp = (n?: string) => (n ? noms[n] : undefined)
     const exposantsTries = [...demandes].sort((a, b) => (a.stand && b.stand ? triStand(a.stand, b.stand) : a.stand ? -1 : b.stand ? 1 : a.nom.localeCompare(b.nom)))
     const enCours = aPlacer ? demandes.find((d) => d.id === aPlacer) : null
-    const hauteur = plein ? "calc(100vh - 86px)" : etroit ? 460 : "min(78vh, 820px)"
+    const hauteur = plein ? "calc(100vh - 200px)" : etroit ? 460 : "min(78vh, 820px)"
 
     return (
         <div ref={pleinRef} style={plein ? { position: "fixed", inset: 0, zIndex: 3000, background: C.bg, padding: 12, overflow: "auto", display: "grid", gap: 10, alignContent: "start" } : { display: "grid", gap: 14 }}>
-            <div style={{ ...box, padding: plein ? 10 : undefined, display: "grid", gap: 10 }}>
-                <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-                    {!plein && <h2 style={{ ...h2, margin: 0, marginRight: 8 }}>Plan du salon</h2>}
-                    <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...input, width: "auto", padding: "8px 10px" }}>{[...new Set([...editions, edition + 1])].sort((a, b) => b - a).map((x) => <option key={x} value={x}>{x}</option>)}</select>
-                    <div style={{ display: "flex", border: `1px solid ${C.line}` }}>
-                        {(["placer", "disposer"] as const).map((m) => <button key={m} onClick={() => { setMode(m); setChoix(new Set()); setAPlacer(null) }} style={{ ...small(), border: "none", background: mode === m ? C.accent : "transparent", color: mode === m ? C.bg : C.txt }}>{m === "placer" ? "Placer les exposants" : "Modifier la disposition"}</button>)}
+            <div style={{ ...box, display: "grid", gap: 12 }}>
+                <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
+                    <div><h2 style={{ ...h2, margin: 0 }}>Plan du salon</h2>
+                        <p style={muted}>Placez les exposants sur les tables et le long des allées ; tout est au 0,5 m. <span style={{ color: C.accent }}>{etat}</span></p></div>
+                    <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                        <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...input, width: "auto", padding: "8px 10px" }}>{[...new Set([...editions, edition + 1])].sort((a, b) => b - a).map((x) => <option key={x} value={x}>Édition {x}</option>)}</select>
+                        <button style={small()} onClick={() => imprimer(els, vus, noms, demandes, edition)}>Imprimer (A3 paysage)</button>
+                        <button style={{ ...small(), padding: "7px 9px", lineHeight: 0 }} title={plein ? "Quitter le plein écran" : "Plein écran"} aria-label={plein ? "Quitter le plein écran" : "Plein écran"} onClick={basculerPlein}>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">{plein
+                                ? <path d="M6 1v5H1M10 1v5h5M6 15v-5H1M10 15v-5h5" />
+                                : <path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" />}</svg></button>
                     </div>
-                    {mode === "placer" && <button style={btn()} onClick={repartir}>Placer tout automatiquement</button>}
+                </div>
+                {vide && <div style={{ border: `1px dashed ${C.accent}`, padding: 14, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+                    <span>Pas encore de plan pour {edition}.</span>
+                    <button style={btn()} onClick={() => copierDepuis(precedente)}>Repartir du plan {precedente}</button>
+                    <button style={small()} onClick={() => copierDepuis(null)}>Plan vide</button>
+                </div>}
+                {msg && <p style={{ ...muted, color: msg.err ? C.danger : C.accent }}>{msg.t}</p>}
+                <div style={groupe}>
+                    <button style={mode === "placer" ? { ...small(), background: C.accent, color: C.bg, borderColor: C.accent } : small()} onClick={() => { setMode("placer"); setChoix(new Set()); setAPlacer(null) }}>Placer les exposants</button>
+                    <button style={mode === "disposer" ? { ...small(), background: C.accent, color: C.bg, borderColor: C.accent } : small()} onClick={() => { setMode("disposer"); setChoix(new Set()); setAPlacer(null) }}>Modifier la disposition</button>
+                    <span style={{ flex: 1 }} />
+                    {mode === "placer" && <button style={small()} onClick={repartir}>Placer tout automatiquement</button>}
                     {mode === "disposer" && <select value="" onChange={(e) => {
                         const v = e.target.value; e.target.value = ""
                         if (v === "rangp") ajouter({ t: "rang", w: 10.8, h: PROF, tt: "p", e: 0 })
@@ -818,27 +860,16 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                         else if (v === "emp") ajouter({ t: "emp", w: 8, h: 5, r: 90, z: "Entre les salles" })
                         else if (v === "fleche") ajouter({ t: "fleche" })
                         else if (v === "texte") ajouter({ t: "texte", w: 4, h: 1, l: "Texte" })
-                        else if (v === "origine") ajouter({ t: "origine" })
                         else if (v) ajouter({ t: "repere", w: 3, h: 2, l: v })
                     }} style={{ ...small(), background: C.bg }}>
                         <option value="">+ Ajouter…</option>
                         <optgroup label="Salles"><option value="rangp">Rangée de petites tables (1,80)</option><option value="rangg">Rangée de grandes tables (2,25)</option><option value="allee">Allée vendeurs</option></optgroup>
-                        <optgroup label="Terrain"><option value="allee4">Allée de 4 m</option>{!els.some((e) => e.t === "origine") && <option value="origine">Origine des cotes (coin du terrain de foot)</option>}</optgroup>
+                        <optgroup label="Terrain"><option value="allee4">Allée de 4 m</option></optgroup>
                         <optgroup label="Entre les salles"><option value="emp">Emplacement</option></optgroup>
                         <optgroup label="Repères">{REPERES.map((r) => <option key={r}>{r}</option>)}<option value="fleche">Flèche (cheminement)</option><option value="texte">Texte</option></optgroup>
                     </select>}
                     {mode === "disposer" && <button style={small()} onClick={renumeroter}>Renuméroter dans l’ordre de visite</button>}
-                    <span style={{ flex: 1 }} />
-                    <span style={{ fontSize: 12, color: C.accent }}>{etat}</span>
-                    <button style={small()} onClick={() => imprimer(els, vus, noms, demandes, edition)}>Imprimer A3</button>
-                    <button style={small()} onClick={basculerPlein}>{plein ? "Quitter le plein écran" : "Plein écran"}</button>
                 </div>
-                {vide && <div style={{ border: `1px dashed ${C.accent}`, padding: 12, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-                    <span>Pas encore de plan pour {edition}.</span>
-                    <button style={btn()} onClick={() => copierDepuis(precedente)}>Repartir du plan {precedente}</button>
-                    <button style={small()} onClick={() => copierDepuis(null)}>Plan vide</button>
-                </div>}
-                {msg && <p style={{ ...muted, margin: 0, color: msg.err ? C.danger : C.accent }}>{msg.t} <button onClick={() => setMsg(null)} style={{ background: "none", border: "none", color: C.mute, cursor: "pointer" }}>✕</button></p>}
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0, 1fr) 320px", gap: 12, alignItems: "start" }}>
@@ -860,7 +891,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                     </div>
                 </div>
 
-                <div style={{ display: "grid", gap: 12, maxHeight: plein ? "calc(100vh - 86px)" : undefined, overflowY: plein ? "auto" : undefined }}>
+                <div style={{ display: "grid", gap: 12, maxHeight: plein ? "calc(100vh - 200px)" : undefined, overflowY: plein ? "auto" : undefined }}>
                     {sel.length > 0 && <div style={{ ...box, padding: 14, display: "grid", gap: 10 }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
                             <strong>{un ? (un.n ? `Stand ${un.n}` : nomType) : `${sel.length} éléments`}</strong>
@@ -923,16 +954,20 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                                     {champ("Angle (°)", stocke.r, (v) => majUn({ r: v }), { pas: 1 })}
                                 </div>
                                 <p style={{ ...muted, fontSize: 12, margin: 0 }}>L’allée nommée « Allée principale » sert d’accroche : les lots des autres allées partent de son bord. Déplacez une allée, ses rangées suivent.</p>
+                                {(() => { const a = rad(stocke.r), u = [Math.cos(a), Math.sin(a)]
+                                    const bout = (sens: -1 | 1, dl: number) => majUn({ w: Math.max(4, (stocke.w ?? 0) + dl), x: net((stocke.x ?? 0) + (u[0] * sens * dl) / 2), y: net((stocke.y ?? 0) + (u[1] * sens * dl) / 2) })
+                                    return ([-1, 1] as const).map((sens) => <div key={sens} style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                                        <span style={{ fontSize: 13, color: C.mute, flex: 1 }}>Bout côté {sensTxt([u[0] * sens, u[1] * sens], false)}</span>
+                                        <button style={small()} onClick={() => bout(sens, -1)}>− 1 m</button><button style={small()} onClick={() => bout(sens, 1)}>+ 1 m</button></div>) })()}
                                 <div style={groupe}><button style={small()} onClick={() => creerRangees(stocke)}>Créer ses rangées</button><button style={small(true)} onClick={supprimer}>Supprimer l’allée</button></div>
                             </div>}
                             {stocke && !rangDe && stocke.t !== "allee4" && !stocke.pts && stocke.t !== "emp" && <div style={{ display: "grid", gap: 8 }}>
                                 {(stocke.t === "repere" || stocke.t === "texte" || stocke.t === "salle" || stocke.t === "allee") && <label style={{ display: "block" }}><span style={label}>Libellé</span><input value={stocke.l ?? ""} onChange={(e) => majUn({ l: e.target.value })} style={{ ...input, padding: "8px 10px" }} /></label>}
                                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-                                    {stocke.t !== "texte" && stocke.t !== "origine" && champ("Longueur (m)", stocke.w, (v) => majUn({ w: v }), { min: 0.5 })}
-                                    {stocke.t !== "origine" && champ(stocke.t === "texte" ? "Taille (m)" : "Largeur (m)", stocke.h, (v) => majUn({ h: v }), { min: 0.5 })}
+                                    {stocke.t !== "texte" && champ("Longueur (m)", stocke.w, (v) => majUn({ w: v }), { min: 0.5 })}
+                                    {champ(stocke.t === "texte" ? "Taille (m)" : "Largeur (m)", stocke.h, (v) => majUn({ h: v }), { min: 0.5 })}
                                     {champ("Angle (°)", stocke.r, (v) => majUn({ r: v }), { pas: 1 })}
                                 </div>
-                                {stocke.t === "origine" && <p style={{ ...muted, fontSize: 12, margin: 0 }}>Posez-la sur le coin du terrain de foot, l’angle dans le sens du bord. Les allées se tracent depuis ce point.</p>}
                             </div>}
                             {stocke && !rangDe && stocke.t !== "allee4" && <div style={groupe}><button style={small()} onClick={() => tourner(90)}>Tourner 90°</button><button style={small(true)} onClick={supprimer}>Supprimer</button></div>}
                         </>}
