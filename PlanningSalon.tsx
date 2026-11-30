@@ -25,6 +25,35 @@ const iso = (x: Date) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart
 export const ajouterJours = (d: string, n: number) => { const x = dt(d); x.setDate(x.getDate() + n); return iso(x) }
 const aujourdhui = () => iso(new Date())
 const compact = (d: string, t?: string) => d.replace(/-/g, "") + (t ? "T" + String(t).slice(0, 5).replace(":", "") + "00" : "")
+// Passage au salon suivant, en un seul geste : tout le salon (inscriptions, exposants, plan, tâches des bénévoles,
+// rétroplanning) suit l'édition la plus récente des réglages ; on crée donc l'édition N+1 et on y recopie ce qui se reprend.
+export async function preparerEditionSuivante(client: any, edition: number): Promise<{ ok: boolean; t: string }> {
+    const suivante = edition + 1
+    const deja = await client.from("salon_reglages").select("edition").eq("edition", suivante).maybeSingle()
+    if (deja.error) return { ok: false, t: deja.error.message }
+    if (deja.data) return { ok: false, t: `Le salon ${suivante} existe déjà.` }
+    const cur = (await client.from("salon_reglages").select("*").eq("edition", edition).maybeSingle()).data ?? {}
+    // réglages : tarifs et message repris ; inscriptions et tâches des bénévoles fermées tant que les dates ne sont pas posées
+    const r1 = await client.from("salon_reglages").insert({ edition: suivante, ouvert: false, planning_ouvert: false, tarif_pro: cur.tarif_pro ?? null, tarif_amateur: cur.tarif_amateur ?? null, message: cur.message ?? null })
+    if (r1.error) return { ok: false, t: r1.error.message }
+    const fait: string[] = [`réglages ${suivante} créés (inscriptions fermées)`]
+    // rétroplanning : mêmes tâches, non faites, mêmes délais
+    const t = await client.from("salon_taches").select("*").eq("edition", edition)
+    if (t.data?.length) {
+        const e = await client.from("salon_taches").insert(t.data.map((x: any) => ({ edition: suivante, titre: x.titre, details: x.details, semaines_avant: x.semaines_avant, responsable: x.responsable, cle: x.cle })))
+        fait.push(e.error ? "rétroplanning NON recopié : " + e.error.message : `${t.data.length} tâches du rétroplanning recopiées`)
+    }
+    // plan : même disposition, sans les numéros d'exposants (les sous-stands 21a, 21b… restent)
+    const pl = await client.from("salon_plans").select("elements").eq("edition", edition).maybeSingle()
+    if (pl.data?.elements) {
+        const sous = (n?: string) => /^\d+[a-z]$/i.test(n ?? "")
+        const els = (pl.data.elements as any[]).map((x) => ({ ...x, n: sous(x.n) ? x.n : undefined, items: x.items?.map((i: any) => ({ ...i, n: sous(i.n) ? i.n : undefined })) }))
+        const e = await client.from("salon_plans").upsert({ edition: suivante, elements: els, maj_le: new Date().toISOString() })
+        fait.push(e.error ? "plan NON recopié : " + e.error.message : "plan recopié (sans les exposants)")
+    }
+    return { ok: true, t: `Salon ${suivante} prêt : ${fait.join(", ")}. Indiquez ses dates dans « Exposants et réglages », puis recopiez les tâches des bénévoles de ${edition} (onglet Tâches des bénévoles) et ouvrez les inscriptions quand vous le souhaitez.` }
+}
+export const CONFIRMER_SUIVANT = (ed: number) => `Préparer le salon ${ed + 1} ?\n\nTout le salon passe sur ${ed + 1} : formulaire d’inscription des exposants (fermé pour l’instant), liste des exposants, plan, tâches des bénévoles et rétroplanning. Le salon ${ed} reste consultable.\n\nÀ faire une fois le salon ${ed} passé.`
 export const echeanceTache = (dateSalon: string, semaines: number) => ajouterJours(dateSalon, -7 * semaines)
 
 // ---------- ajout à un agenda personnel ----------
@@ -546,15 +575,9 @@ export function RetroplanningAdmin({ client, etroit }: { client: any; etroit: bo
     }
     const supprimer = async (t: any) => { if (!window.confirm(`Supprimer la tâche « ${t.titre} » ?`)) return; await client.from("salon_taches").delete().eq("id", t.id); recharger() }
     const preparerSuivant = async () => {
-        const suivante = reg.edition + 1
-        const { count } = await client.from("salon_taches").select("id", { count: "exact", head: true }).eq("edition", suivante)
-        if (count) return setMsg({ t: `Le rétroplanning ${suivante} existe déjà.`, err: true })
-        if (!window.confirm(`Préparer le salon ${suivante} ?\n\nLes ${l.length} tâches sont recopiées (non faites), avec les mêmes délais. L’administration passe alors sur ${suivante} : pensez à indiquer ses dates dans Salon des plantes › Exposants et réglages.`)) return
-        const r1 = await client.from("salon_reglages").upsert({ edition: suivante, ouvert: false }, { onConflict: "edition", ignoreDuplicates: true })
-        if (r1.error) return setMsg({ t: r1.error.message, err: true })
-        const { error } = await client.from("salon_taches").insert(l.map((t) => ({ edition: suivante, titre: t.titre, details: t.details, semaines_avant: t.semaines_avant, responsable: t.responsable, cle: t.cle })))
-        if (error) return setMsg({ t: error.message, err: true })
-        setMsg({ t: `Rétroplanning ${suivante} créé.`, err: false }); recharger()
+        if (!window.confirm(CONFIRMER_SUIVANT(reg.edition))) return
+        const r = await preparerEditionSuivante(client, reg.edition)
+        setMsg({ t: r.t, err: !r.ok }); if (r.ok) recharger()
     }
     const faites = l.filter((t) => t.fait).length
     const cles = l.filter((t) => t.cle && !t.fait).length

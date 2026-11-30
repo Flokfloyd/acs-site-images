@@ -427,8 +427,10 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
             const r = await client.from("salon_reglages").select("edition").order("edition", { ascending: false }).limit(1)
             const p = await client.from("salon_plans").select("edition").order("edition", { ascending: false })
             if (p.error) return setMsg({ t: "Le plan n’est pas encore activé dans la base : " + p.error.message, err: true })
-            const eds = [...new Set([r.data?.[0]?.edition ?? new Date().getFullYear(), ...(p.data ?? []).map((x: any) => x.edition)])].sort((a, b) => b - a)
-            setEditions(eds); setEdition(eds[0])
+            // le plan suit l'édition en cours du salon (la plus récente des réglages) ; les plans des années passées restent consultables
+            const encours = r.data?.[0]?.edition ?? new Date().getFullYear()
+            const eds = [...new Set([encours, ...(p.data ?? []).map((x: any) => x.edition).filter((e: number) => e <= encours)])].sort((a, b) => b - a)
+            setEditions(eds); setEdition(encours)
         })()
     }, [client])
     React.useEffect(() => {
@@ -915,7 +917,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                 {msg && <p style={{ ...muted, margin: 0, color: msg.err ? C.danger : C.accent }}>{msg.t}</p>}
                 {/* une seule ligne de commandes, toutes à la même hauteur */}
                 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                    <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...case_, paddingRight: 8, background: C.bg, colorScheme: "dark" }}>{[...new Set([...editions, edition + 1])].sort((a, b) => b - a).map((x) => <option key={x} value={x}>{x}</option>)}</select>
+                    <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...case_, paddingRight: 8, background: C.bg, colorScheme: "dark" }}>{editions.map((x, i) => <option key={x} value={x}>{x}{i === 0 ? " (en cours)" : ""}</option>)}</select>
                     <div style={{ display: "inline-flex", gap: 6 }}>
                         <button title="Placer les exposants" style={mode === "placer" ? caseActive : case_} onClick={() => { setMode("placer"); setChoix(new Set()); setAPlacer(null) }}>Placer les exposants</button>
                         <button title="Modifier la disposition (allées, rangées, repères)" style={mode === "disposer" ? caseActive : case_} onClick={() => { setMode("disposer"); setChoix(new Set()); setAPlacer(null) }}>Modifier la disposition</button>
