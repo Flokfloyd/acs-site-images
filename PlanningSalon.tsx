@@ -53,6 +53,13 @@ export async function preparerEditionSuivante(client: any, edition: number): Pro
     }
     return { ok: true, t: `Salon ${suivante} prêt : ${fait.join(", ")}. Indiquez ses dates dans « Exposants et réglages », puis recopiez les tâches des bénévoles de ${edition} (onglet Tâches des bénévoles) et ouvrez les inscriptions quand vous le souhaitez.` }
 }
+// on ne prépare l'année suivante qu'une fois le salon passé (évite de basculer tout le salon par erreur pendant la préparation)
+export const salonPasse = (reg: { date_debut?: string | null; date_fin?: string | null }) => {
+    const fin = reg.date_fin || reg.date_debut
+    if (!fin) return false
+    const auj = new Date(); const j = `${auj.getFullYear()}-${String(auj.getMonth() + 1).padStart(2, "0")}-${String(auj.getDate()).padStart(2, "0")}`
+    return fin < j
+}
 export const CONFIRMER_SUIVANT = (ed: number) => `Préparer le salon ${ed + 1} ?\n\nTout le salon passe sur ${ed + 1} : formulaire d’inscription des exposants (fermé pour l’instant), liste des exposants, plan, tâches des bénévoles et rétroplanning. Le salon ${ed} reste consultable.\n\nÀ faire une fois le salon ${ed} passé.`
 export const echeanceTache = (dateSalon: string, semaines: number) => ajouterJours(dateSalon, -7 * semaines)
 
@@ -593,7 +600,7 @@ export function RetroplanningAdmin({ client, etroit }: { client: any; etroit: bo
                 <p style={{ ...discret, fontSize: 13, marginTop: 6 }}>{faites} / {l.length} tâches faites{cles ? ` · ${cles} étape${cles > 1 ? "s" : ""} clé${cles > 1 ? "s" : ""} restante${cles > 1 ? "s" : ""}` : ""}{retards ? ` · ` : ""}{retards ? <span style={{ color: C.danger }}>{retards} en retard</span> : null}</p>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
                     <button style={petit()} onClick={() => setMasquerFaits(!masquerFaits)}>{masquerFaits ? "Afficher les tâches faites" : "Masquer les tâches faites"}</button>
-                    <button style={petit()} onClick={preparerSuivant}>Préparer le salon {reg.edition + 1}</button>
+                    <button style={{ ...petit(), opacity: salonPasse(reg) ? 1 : 0.45 }} disabled={!salonPasse(reg)} title={salonPasse(reg) ? "" : "Possible une fois le salon passé"} onClick={preparerSuivant}>Préparer le salon {reg.edition + 1}{salonPasse(reg) ? "" : " (après le salon)"}</button>
                 </div>
                 {msg && <p style={{ margin: "12px 0 0", color: msg.err ? C.danger : C.accent, fontSize: 14 }}>{msg.t}</p>}
             </div>
