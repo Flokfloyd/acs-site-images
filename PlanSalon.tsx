@@ -17,7 +17,7 @@ export type El = {
     pts?: [number, number][]
     n?: string; l?: string; z?: string
     // rangée
-    a?: string; c?: 1 | -1; d?: number; e?: number; items?: Item[]; tt?: "p" | "g"
+    a?: string; c?: 1 | -1; cote?: 1 | -1; d?: number; e?: number; items?: Item[]; tt?: "p" | "g"
     // calculé pour l'affichage
     rang?: string; item?: string; deb?: boolean; libre?: boolean; seps?: number[]; v?: number; obst?: boolean
 }
@@ -72,22 +72,58 @@ function boite(els: El[]) {
 
 // ——— rangées ———
 // repère d'une rangée : S = début du bord avant, u = sens de la rangée, nv = vers le fond des stands
+export const principale = (els: El[]) => els.find((e) => e.t === "allee4" && /principale/i.test(e.l ?? ""))
+// où une allée croise l'allée principale : position (le long de l'allée) et demi-largeur de l'allée principale
+export function croisement(al: El, els: El[]) {
+    const ca = principale(els); if (!ca || ca.id === al.id) return null
+    const a = rad(al.r), U = [Math.cos(a), Math.sin(a)], b = rad(ca.r), V = [Math.cos(b), Math.sin(b)]
+    const cr = U[0] * V[1] - U[1] * V[0]; if (Math.abs(cr) < 0.2) return null
+    const s0 = [(al.x ?? 0) - (U[0] * (al.w ?? 0)) / 2, (al.y ?? 0) - (U[1] * (al.w ?? 0)) / 2]
+    const t = (((ca.x ?? 0) - s0[0]) * V[1] - ((ca.y ?? 0) - s0[1]) * V[0]) / cr
+    if (t <= 0 || t >= (al.w ?? 0)) return null
+    return { t, demi: (ca.h ?? 4) / 2 / Math.abs(cr) }
+}
+// une rangée de terrain part de l'allée principale (l'angle d'accroche) et s'en éloigne jusqu'au bout de l'allée
 export function cadreRang(rg: El, els: El[]) {
     if (rg.a) {
         const al = els.find((x) => x.id === rg.a && x.t === "allee4"); if (!al) return null
-        const a = rad(al.r), u: [number, number] = [Math.cos(a), Math.sin(a)], n: [number, number] = [-Math.sin(a) * (rg.c ?? 1), Math.cos(a) * (rg.c ?? 1)]
-        const s0 = [(al.x ?? 0) - (u[0] * (al.w ?? 0)) / 2, (al.y ?? 0) - (u[1] * (al.w ?? 0)) / 2]
-        const S: [number, number] = [s0[0] + u[0] * (rg.d ?? 0) + (n[0] * (al.h ?? 4)) / 2, s0[1] + u[1] * (rg.d ?? 0) + (n[1] * (al.h ?? 4)) / 2]
-        return { S, u, n, r: al.r ?? 0, L: rg.w ?? 0, al }
+        const a = rad(al.r), U: [number, number] = [Math.cos(a), Math.sin(a)], n: [number, number] = [-Math.sin(a) * (rg.c ?? 1), Math.cos(a) * (rg.c ?? 1)]
+        const s0 = [(al.x ?? 0) - (U[0] * (al.w ?? 0)) / 2, (al.y ?? 0) - (U[1] * (al.w ?? 0)) / 2]
+        const x = croisement(al, els)
+        let t0 = 0, dir = 1, L = al.w ?? 0
+        if (x) { if ((rg.cote ?? 1) < 0) { t0 = x.t - x.demi; dir = -1; L = t0 } else { t0 = x.t + x.demi; L = (al.w ?? 0) - t0 } }
+        const u: [number, number] = [U[0] * dir, U[1] * dir]
+        const S: [number, number] = [s0[0] + U[0] * t0 + (n[0] * (al.h ?? 4)) / 2, s0[1] + U[1] * t0 + (n[1] * (al.h ?? 4)) / 2]
+        return { S, u, n, r: al.r ?? 0, L: net(L), al, accroche: !!x }
     }
     const a = rad(rg.r), u: [number, number] = [Math.cos(a), Math.sin(a)], n: [number, number] = [-Math.sin(a), Math.cos(a)]
     const S: [number, number] = [(rg.x ?? 0) - (u[0] * (rg.w ?? 0)) / 2 - (n[0] * (rg.h ?? PROF)) / 2, (rg.y ?? 0) - (u[1] * (rg.w ?? 0)) / 2 - (n[1] * (rg.h ?? PROF)) / 2]
-    return { S, u, n, r: rg.r ?? 0, L: rg.w ?? 0, al: null as El | null }
+    return { S, u, n, r: rg.r ?? 0, L: rg.w ?? 0, al: null as El | null, accroche: false }
+}
+const sensTxt = (v: number[], m: boolean) => (Math.abs(v[0]) >= Math.abs(v[1]) ? (v[0] > 0 ? (m ? "la droite" : "droit") : (m ? "la gauche" : "gauche")) : v[1] > 0 ? (m ? "le bas" : "bas") : m ? "le haut" : "haut")
+export function libRang(rg: El, els: El[]) {
+    const f = cadreRang(rg, els); if (!f) return ""
+    const al = f.al, i = els.filter((e) => e.t === "allee4").findIndex((e) => e.id === al?.id)
+    return `${al ? al.l || "Allée " + (i + 1) : "Rangée"} · côté ${sensTxt(f.n, false)}${f.accroche ? " · vers " + sensTxt(f.u, true) : ""}`
+}
+// anciennes rangées de terrain (début + longueur) → rangées accrochées à l'allée principale
+function migrer(els: El[]): [El[], boolean] {
+    let fait = false
+    const r = els.map((e) => {
+        if (e.t !== "rang" || !e.a || e.cote != null) return e
+        fait = true
+        const al = els.find((x) => x.id === e.a), x = al && croisement(al, els)
+        const cote: 1 | -1 = x && (e.d ?? 0) + (e.w ?? 0) / 2 < x.t ? -1 : 1
+        const { d, w, ...reste } = e
+        return { ...reste, cote, items: cote < 0 ? [...(e.items ?? [])].reverse() : e.items }
+    })
+    return [r, fait]
 }
 const tailleItem = (it: Item): [number, number] => (it.tables ? [longueur(it.tables), PROF] : [it.w ?? 3, it.h ?? 3])
 // positions le long de la rangée : les obstacles fixes ne bougent pas, les stands passent par-dessus
-export function disposer(rg: El) {
+export function disposer(rg: El, els?: El[]) {
     const e = rg.e ?? 0, items = rg.items ?? []
+    const Lr = rg.a && els ? cadreRang(rg, els)?.L ?? 0 : rg.w ?? 0
     const fixes = items.filter((i) => i.fixe != null).map((i) => [i.fixe!, i.fixe! + tailleItem(i)[0]])
     let cur = 0
     const out = items.map((it) => {
@@ -99,7 +135,7 @@ export function disposer(rg: El) {
         return { it, s: net(s), w, h }
     })
     const fin = out.reduce((m, o) => Math.max(m, o.s + o.w), 0)
-    return { out, fin: net(fin), reste: net((rg.w ?? 0) - fin) }
+    return { out, fin: net(fin), reste: net(Lr - fin), L: Lr }
 }
 // remplace les rangées par leurs stands, pour l'affichage et les calculs
 export function deplier(els: El[]): El[] {
@@ -108,7 +144,7 @@ export function deplier(els: El[]): El[] {
         if (e.t === "terrain") continue
         if (e.t !== "rang") { res.push(e); continue }
         const f = cadreRang(e, els); if (!f) continue
-        const { out, fin } = disposer(e)
+        const { out, fin } = disposer(e, els)
         const prof = Math.max(e.a ? 1 : PROF, ...out.map((o) => o.h)), deb = fin > f.L + 0.001
         const rail = (L: number, h: number): El => ({ id: e.id, t: "rail", x: f.S[0] + (f.u[0] * L) / 2 + (f.n[0] * h) / 2, y: f.S[1] + (f.u[1] * L) / 2 + (f.n[1] * h) / 2, w: L, h, r: f.r, deb, z: e.a ? "Terrain de sport" : undefined })
         res.push(rail(Math.max(f.L, 0.5), e.a ? prof : PROF))
@@ -128,7 +164,7 @@ const ECRAN: Style = { fond: "#0b0b0b", trait: "#f2f2f2", table: "rgba(255,255,2
 const PAPIER: Style = { fond: "#ffffff", trait: "#111111", table: "#e6e6e6", allee: "#eef3f9", emp: "#ffffff", texte: "#111111", discret: "#555555", choix: "#111111", repere: "#f7efe2", alerte: "#c0392b" }
 const ORDRE = ["salle", "allee4", "allee", "rail", "emp", "repere", "table", "trait", "fleche", "texte", "origine"]
 
-function dessin(els: El[], noms: Record<string, string>, s: Style, o: { echelle: number; choisis?: Set<string>; surbrillance?: string | null; papier?: boolean }) {
+function dessin(els: El[], noms: Record<string, string>, s: Style, o: { echelle: number; choisis?: Set<string>; surbrillance?: string | null; papier?: boolean; rails?: boolean }) {
     const k = 1 / o.echelle
     const out: React.ReactNode[] = []
     const tries = [...els].sort((a, b) => ORDRE.indexOf(a.t) - ORDRE.indexOf(b.t))
@@ -154,7 +190,7 @@ function dessin(els: El[], noms: Record<string, string>, s: Style, o: { echelle:
         if (e.t === "texte") { out.push(<text key={e.id} data-id={e.id} x={e.x} y={e.y} fill={ch ? s.choix : s.texte} fontSize={e.h || 1.2} fontFamily="Poppins, sans-serif" textAnchor="middle" dominantBaseline="central" transform={`rotate(${e.r ?? 0} ${e.x} ${e.y})`}>{e.l || "Texte"}</text>); continue }
         if (e.t === "rail") {
             // la rangée : discrète, sauf si elle déborde ou si elle est choisie
-            out.push(<polygon key={e.id} data-id={e.id} points={pts} fill="transparent" stroke={ch ? s.choix : e.deb ? s.alerte : s.discret} strokeWidth={(ch ? 2 : 0.8) * k} strokeDasharray={`${4 * k} ${4 * k}`} opacity={ch || e.deb ? 1 : o.papier ? 0 : 0.45} />)
+            out.push(<polygon key={e.id} data-id={e.id} points={pts} fill="transparent" stroke={ch ? s.choix : e.deb ? s.alerte : s.discret} strokeWidth={(ch ? 2 : 0.8) * k} strokeDasharray={`${4 * k} ${4 * k}`} opacity={ch || e.deb ? 1 : o.papier || !o.rails ? 0 : 0.5} />)
             continue
         }
         const fill = e.libre ? "transparent" : e.t === "table" ? s.table : e.t === "allee" ? s.allee : e.t === "emp" ? s.emp : e.t === "repere" ? s.repere : "none"
@@ -224,7 +260,7 @@ function imprimer(els: El[], vus: El[], noms: Record<string, string>, demandes: 
         for (let x = Math.ceil(b.x0 - m); x <= b.x1 + m; x++) grille += `<line x1="${x}" y1="${b.y0 - m}" x2="${x}" y2="${b.y1 + m}" stroke="${x % 5 ? "#eee" : "#d4d4d4"}" stroke-width="${0.25 / ech}"/>`
         for (let y = Math.ceil(b.y0 - m); y <= b.y1 + m; y++) grille += `<line x1="${b.x0 - m}" y1="${y}" x2="${b.x1 + m}" y2="${y}" stroke="${y % 5 ? "#eee" : "#d4d4d4"}" stroke-width="${0.25 / ech}"/>`
         const corps = svgTexte(dessin(p.els, noms, PAPIER, { echelle: ech * 3.78, papier: true }))
-        let tableau = ""
+        let tableau = "", points = ""
         if (p.cotes) {
             const allees = els.filter((e) => e.t === "allee4")
             const nomA = (al: El, i: number) => al.l || `Allée ${i + 1}`
@@ -235,17 +271,24 @@ function imprimer(els: El[], vus: El[], noms: Record<string, string>, demandes: 
             }).join("")
             const ls: { n: string; nom: string; al: string; cote: string; de: number; w: number; h: number }[] = []
             for (const rg of els.filter((e) => e.t === "rang" && e.a)) {
-                const i = allees.findIndex((x) => x.id === rg.a); if (i < 0) continue
-                for (const o of disposer(rg).out) if (!o.it.tables) ls.push({ n: o.it.n || (o.it.l ?? "libre"), nom: o.it.n ? noms[o.it.n] || "" : "", al: nomA(allees[i], i), cote: (rg.c ?? 1) === 1 ? "côté droit" : "côté gauche", de: net((rg.d ?? 0) + o.s), w: o.w, h: o.h })
+                const i = allees.findIndex((x) => x.id === rg.a), f = cadreRang(rg, els); if (i < 0 || !f) continue
+                const lib = libRang(rg, els).split(" · ").slice(1).join(" · ")
+                for (const o of disposer(rg, els).out) {
+                    if (o.it.tables || (!o.it.n && !o.it.l)) continue
+                    ls.push({ n: o.it.n || o.it.l!, nom: o.it.n ? noms[o.it.n] || "" : "", al: nomA(allees[i], i), cote: lib, de: o.s, w: o.w, h: o.h })
+                    // point d'accroche du lot : son angle côté allée principale, au bord de l'allée
+                    const px = f.S[0] + f.u[0] * o.s, py = f.S[1] + f.u[1] * o.s
+                    points += `<circle cx="${px}" cy="${py}" r="0.3" fill="#c0392b"/><text x="${px + f.u[0] * 0.5 - f.n[0] * 0.5}" y="${py + f.u[1] * 0.5 - f.n[1] * 0.5}" font-size="0.6" fill="#c0392b" font-family="Poppins" text-anchor="middle" dominant-baseline="central">${nf(o.s)}</text>`
+                }
             }
             ls.sort((a, b) => a.al.localeCompare(b.al) || a.cote.localeCompare(b.cote) || a.de - b.de)
-            tableau = `<div class="cotes"><p><b>Traçage.</b> 1) Chaque allée part de l’origine (cercle rouge, coin du terrain de foot) : ↦ le long du bord du terrain, ↧ perpendiculaire, jusqu’au début de l’allée sur son axe. 2) Les stands se mesurent le long du bord de l’allée, depuis son début (côté droit / gauche en marchant du début vers la fin).</p>
+            tableau = `<div class="cotes"><p><b>Traçage.</b> 1) Chaque allée part de l’origine (cercle rouge, coin du terrain de foot) : ↦ le long du bord du terrain, ↧ perpendiculaire, jusqu’au début de l’allée sur son axe. 2) Chaque lot s’accroche par son angle côté allée principale (point rouge sur le plan) : on mesure le long du bord de l’allée depuis le bord de l’allée principale, puis la façade en s’éloignant, et la profondeur vers l’extérieur.</p>
 <table><tr><th>Allée</th><th>Début ↦ (m)</th><th>Début ↧ (m)</th><th>Longueur (m)</th><th>Largeur (m)</th></tr>${la}</table><br>
-<table><tr><th>Stand</th><th>Exposant</th><th>Allée</th><th>Côté</th><th>À partir de (m)</th><th>Façade (m)</th><th>Profondeur (m)</th></tr>${ls.map((l) => `<tr><td>${esc(l.n)}</td><td>${esc(l.nom)}</td><td>${esc(l.al)}</td><td>${l.cote}</td><td>${nf(l.de)}</td><td>${nf(l.w)}</td><td>${nf(l.h)}</td></tr>`).join("")}</table></div>`
+<table><tr><th>Stand</th><th>Exposant</th><th>Allée</th><th>Côté</th><th>Accroche : à … m de l’allée principale</th><th>Façade (m)</th><th>Profondeur (m)</th></tr>${ls.map((l) => `<tr><td>${esc(l.n)}</td><td>${esc(l.nom)}</td><td>${esc(l.al)}</td><td>${l.cote}</td><td>${nf(l.de)}</td><td>${nf(l.w)}</td><td>${nf(l.h)}</td></tr>`).join("")}</table></div>`
         }
         const barre = `<g transform="translate(${b.x0 - m + 1} ${b.y1 + m - 1})"><rect width="5" height="0.25" fill="#111"/><rect x="5" width="5" height="0.25" fill="#fff" stroke="#111" stroke-width="${0.15 / ech}"/><text y="-0.4" font-size="${3 / ech}" font-family="Poppins">0</text><text x="5" y="-0.4" font-size="${3 / ech}" font-family="Poppins" text-anchor="middle">5 m</text><text x="10" y="-0.4" font-size="${3 / ech}" font-family="Poppins" text-anchor="middle">10 m</text></g>`
         return `<section><h1>Salon des plantes ${edition} · ${esc(p.titre)}</h1><p class="s">Échelle ≈ 1/${Math.round(1000 / ech)} · grille de 1 m · cotes au 0,5 m · imprimé le ${new Date().toLocaleDateString("fr-FR")}</p>
-<svg viewBox="${vb}" width="${(b.x1 - b.x0 + 2 * m) * ech}mm" height="${(b.y1 - b.y0 + 2 * m) * ech}mm" xmlns="http://www.w3.org/2000/svg">${grille}${corps}${barre}</svg>${tableau}</section>`
+<svg viewBox="${vb}" width="${(b.x1 - b.x0 + 2 * m) * ech}mm" height="${(b.y1 - b.y0 + 2 * m) * ech}mm" xmlns="http://www.w3.org/2000/svg">${grille}${corps}${points}${barre}</svg>${tableau}</section>`
     }
     const liste = `<section><h1>Salon des plantes ${edition} · Exposants par stand</h1><table class="l"><tr><th>Stand</th><th>Exposant</th><th>Zone</th><th>Tables</th><th>m²</th></tr>${demandes.filter((d) => d.stand).sort((a, b) => triStand(a.stand!, b.stand!)).map((d) => `<tr><td>${esc(d.stand!)}</td><td>${esc(d.nom)}</td><td>${esc(d.zone_attribuee || d.zone_1 || "")}</td><td>${d.tables_attribuees ?? d.tables ?? ""}</td><td>${d.metres_attribues ?? d.metres ?? ""}</td></tr>`).join("")}</table></section>`
     const w = window.open("", "_blank"); if (!w) return
@@ -306,6 +349,10 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const [msg, setMsg] = React.useState<{ t: string; err?: boolean } | null>(null)
     const [etat, setEtat] = React.useState("")
     const [vue, setVue] = React.useState({ x: -2, y: -2, w: 110 })
+    const [mode, setMode] = React.useState<"placer" | "disposer">("placer")
+    const [plein, setPlein] = React.useState(false)
+    const [aPlacer, setAPlacer] = React.useState<string | null>(null)
+    const pleinRef = React.useRef<HTMLDivElement>(null)
     const histo = React.useRef<El[][]>([])
     const svgRef = React.useRef<SVGSVGElement>(null)
     const cadreRef = React.useRef<HTMLDivElement>(null)
@@ -330,15 +377,28 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                 client.from("demandes_salon").select("id,nom,profil,zone_attribuee,zone_1,tables,tables_attribuees,metres,metres_attribues,stand").eq("edition", edition).eq("statut", "acceptee").order("nom"),
             ])
             setDemandes(d.data ?? [])
-            const e = (p.data?.elements as El[]) ?? []
+            const [e, migre] = migrer((p.data?.elements as El[]) ?? [])
             setVide(!p.data); setEls(e); cadrer(deplier(e))
+            if (migre) enregistrer(e)
         })()
     }, [edition, client])
     React.useEffect(() => {
         const el = cadreRef.current; if (!el || typeof ResizeObserver === "undefined") return
         const ro = new ResizeObserver(() => setTaille({ w: el.clientWidth, h: el.clientHeight })); ro.observe(el); return () => ro.disconnect()
     }, [els === null])
-    const cadrer = (e: El[] = vus) => { const b = boite(e); setVue({ x: b.x0 - 3, y: b.y0 - 3, w: Math.max(20, b.x1 - b.x0 + 6) }) }
+    const basculerPlein = () => {
+        const el: any = pleinRef.current, doc: any = document
+        if (!plein) { setPlein(true); try { el?.requestFullscreen?.().catch(() => {}) } catch {} }
+        else { setPlein(false); try { if (doc.fullscreenElement) doc.exitFullscreen?.() } catch {} }
+    }
+    React.useEffect(() => { const f = () => { if (!(document as any).fullscreenElement) setPlein((p) => p && false) }; document.addEventListener("fullscreenchange", f); return () => document.removeEventListener("fullscreenchange", f) }, [])
+    const tailleRef = React.useRef(taille); tailleRef.current = taille
+    const cadrer = (e: El[] = vus) => {
+        const b = boite(e), t = tailleRef.current, ratio = t.h / Math.max(1, t.w)
+        const w = Math.max(20, b.x1 - b.x0 + 6, (b.y1 - b.y0 + 6) / ratio)
+        setVue({ x: (b.x0 + b.x1) / 2 - w / 2, y: (b.y0 + b.y1) / 2 - (w * ratio) / 2, w })
+    }
+    React.useEffect(() => { const t = setTimeout(() => cadrer(), 150); return () => clearTimeout(t) }, [plein])
 
     const enregistrer = (e: El[]) => {
         clearTimeout(minuterie.current); setEtat("Modifications…")
@@ -371,31 +431,63 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const prochainNumero = () => { const pris = new Set([...demandes.map((d) => d.stand), ...vus.map((e) => e.n)].filter(Boolean).map((s) => cleStand(s!)[0])); let n = 1; while (pris.has(n)) n++; return String(n) }
     const mapNumeros = (f: (n: string) => string | undefined) => changer((x) => x.map((e) => ({ ...e, n: e.n ? f(e.n) : e.n, items: e.items?.map((i) => ({ ...i, n: i.n ? f(i.n) : i.n })) })))
 
-    // ——— poser un exposant sur la sélection ———
-    const attribuer = async (id: string) => {
-        if (!choix.size) return
+    // ——— poser un exposant sur des places (tables, emplacements) ———
+    // s'il était déjà placé ailleurs, son ancienne place redevient libre
+    const attribuer = async (id: string, cibles: Set<string> = choix) => {
+        if (!cibles.size) return
         const d = id ? demandes.find((x) => x.id === id)! : null
         let n: string | undefined
         if (d) { n = d.stand ?? undefined; if (!n) { n = prochainNumero(); await majStand(d, n) } }
-        const choisis = vus.filter((v) => choix.has(v.id))
+        const choisis = vus.filter((v) => cibles.has(v.id))
+        const libererAilleurs = (its: Item[]) => n ? its.flatMap((i): Item[] => (i.n === n && !choisis.some((c) => c.item === i.id) ? (i.tables ? i.tables.map((t) => ({ id: uid(), tables: [t] })) : [{ ...i, n: undefined }]) : [i])) : its
         changer((x) => {
-            let r = x.map((e) => (choix.has(e.id) && !e.items ? { ...e, n } : e))
-            for (const rid of new Set(choisis.filter((v) => v.rang).map((v) => v.rang!))) {
-                r = r.map((rg) => {
-                    if (rg.id !== rid) return rg
-                    const ids = new Set(choisis.filter((v) => v.rang === rid).map((v) => v.item!))
-                    let items = rg.items!.map((i) => (ids.has(i.id) ? { ...i, n, l: undefined } : i))
-                    // en salle : les tables choisies d'une même rangée forment un seul stand
-                    const tab = items.filter((i) => ids.has(i.id) && i.tables)
-                    if (tab.length > 1) { const fus = { ...tab[0], tables: tab.flatMap((i) => i.tables!) }; items = items.filter((i) => !ids.has(i.id) || i.id === tab[0].id).map((i) => (i.id === tab[0].id ? fus : i)) }
-                    // un stand de salle a le nombre de tables demandé : on prend ou rend des tables libres voisines
-                    if (d && tab.length && !rg.a) items = ajusterTables(items, tab[0].id, besoinTables(d), rg)
-                    return { ...rg, items }
-                })
-            }
+            let r = x.map((e) => (cibles.has(e.id) && !e.items ? { ...e, n, w: d && e.t === "emp" ? Math.max(2, r05(besoinM2(d) / (e.h || 5))) : e.w } : n && e.n === n && !cibles.has(e.id) && e.t === "emp" ? { ...e, n: undefined } : e))
+            r = r.map((rg) => {
+                if (rg.t !== "rang") return rg
+                const ids = new Set(choisis.filter((v) => v.rang === rg.id).map((v) => v.item!))
+                let items = libererAilleurs(rg.items ?? [])
+                if (!ids.size) return { ...rg, items }
+                items = items.map((i) => (ids.has(i.id) ? { ...i, n, l: undefined, w: d && !i.tables ? Math.max(2, r05(besoinM2(d) / (i.h || rg.h || 5))) : i.w } : i))
+                // en salle : les tables choisies d'une même rangée forment un seul stand
+                const tab = items.filter((i) => ids.has(i.id) && i.tables)
+                if (tab.length > 1) { const fus = { ...tab[0], tables: tab.flatMap((i) => i.tables!) }; items = items.filter((i) => !ids.has(i.id) || i.id === tab[0].id).map((i) => (i.id === tab[0].id ? fus : i)) }
+                // le stand prend le nombre de tables demandé (tables libres voisines prises ou rendues)
+                if (d && tab.length && !rg.a) items = ajusterTables(items, tab[0].id, besoinTables(d), rg)
+                // sans exposant : les tables redeviennent des tables libres séparées
+                if (!d) items = items.flatMap((i) => (ids.has(i.id) && i.tables ? i.tables.map((t) => ({ id: uid(), tables: [t] })) : [i]))
+                return { ...rg, items }
+            })
             return r
         })
-        if (choisis.length) setChoix(new Set(choisis.filter((v) => !v.rang || v.item === choisis.find((c) => c.rang === v.rang)?.item).map((v) => v.id)))
+        if (choisis.length && d) setChoix(new Set(choisis.filter((v) => !v.rang || v.item === choisis.find((c) => c.rang === v.rang)?.item).map((v) => v.id)))
+        else setChoix(new Set())
+    }
+    // place l'exposant choisi dans la liste à l'endroit cliqué
+    const placerSur = (v: El, clic?: [number, number]) => {
+        const d = demandes.find((x) => x.id === aPlacer); if (!d) return
+        if (v.t === "rail") {
+            const rg = els!.find((e) => e.id === v.id)
+            if (!rg?.a) { setMsg({ t: "En salle, cliquez une table libre.", err: true }); return }
+            ;(async () => {
+                let n = d.stand ?? undefined; if (!n) { n = prochainNumero(); await majStand(d, n) }
+                const h = rg.h ?? 5, it: Item = { id: uid(), n, w: Math.max(2, r05(besoinM2(d) / h)), h }
+                changer((x) => x.map((e) => {
+                    const items = e.items?.flatMap((i): Item[] => (i.n === n ? (i.tables ? i.tables.map((t) => ({ id: uid(), tables: [t] })) : [{ ...i, n: undefined }]) : [i]))
+                    if (e.id === rg.id) {
+                        // inséré là où l'on a cliqué dans la rangée
+                        const f = cadreRang(e, x), its = items ?? []
+                        let k = its.length
+                        if (f && clic) { const sc = (clic[0] - f.S[0]) * f.u[0] + (clic[1] - f.S[1]) * f.u[1]; const av = disposer({ ...e, items: its }, x).out.filter((o) => o.it.fixe == null && o.s + o.w / 2 < sc).length; const mob = its.filter((i) => i.fixe == null); k = av >= mob.length ? its.length : its.indexOf(mob[av]) }
+                        return { ...e, items: [...its.slice(0, k), it, ...its.slice(k)] }
+                    }
+                    return { ...e, n: e.t === "emp" && e.n === n ? undefined : e.n, items }
+                }))
+                setChoix(new Set([rg.id + "/" + it.id]))
+            })()
+            setAPlacer(null); return
+        }
+        if (v.obst || (v.t !== "table" && v.t !== "emp")) return
+        attribuer(d.id, new Set([v.id])); setAPlacer(null)
     }
     // met un stand de salle à n tables (en unités de petites tables), en prenant/rendant des tables libres juste après
     function ajusterTables(items: Item[], iid: string, n: number, rg: El): Item[] {
@@ -429,13 +521,17 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         if (e.t === "rang") e.items = completer([], e)
         changer((x) => [...x, e]); setChoix(new Set([e.id]))
     }
-    const ajouterRang = (al: El, c: 1 | -1) => {
-        const e: El = { id: uid(), t: "rang", a: al.id, c, d: 0, w: al.w, e: 0.5, h: 5, items: [] }
-        changer((x) => [...x, e]); setChoix(new Set([e.id]))
+    // crée les rangées manquantes des deux côtés d'une allée (de part et d'autre de l'allée principale)
+    const creerRangees = (al: El) => {
+        const x = croisement(al, els ?? []), nouvelles: El[] = []
+        for (const c of [-1, 1] as const) for (const cote of (x ? [-1, 1] : [1]) as (1 | -1)[])
+            if (!(els ?? []).some((e) => e.t === "rang" && e.a === al.id && (e.c ?? 1) === c && (e.cote ?? 1) === cote)) nouvelles.push({ id: uid(), t: "rang", a: al.id, c, cote, e: 0.5, h: 5, items: [] })
+        if (nouvelles.length) changer((y) => [...y, ...nouvelles])
+        setMsg({ t: nouvelles.length ? `${nouvelles.length} rangée(s) créée(s) le long de l’allée.` : "Cette allée a déjà ses rangées." })
     }
     const ajouterItem = (rid: string, it: Partial<Item>, apres?: string) => majRang(rid, (its, rg) => {
         const n: Item = { id: uid(), ...(rg.a ? { w: 3, h: rg.h ?? 5 } : { tables: [rg.tt ?? "p"] }), ...it }
-        if (it.l) n.fixe = r05(Math.max(0, disposer(rg).fin + (rg.e ?? 0)))
+        if (it.l) n.fixe = r05(Math.max(0, disposer(rg, els ?? []).fin + (rg.e ?? 0)))
         const k = apres ? its.findIndex((i) => i.id === apres) + 1 : its.length
         return [...its.slice(0, k), n, ...its.slice(k)]
     })
@@ -445,12 +541,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         if (!dx && !dy) return
         changer((x) => x.map((e) => {
             if (!choix.has(e.id)) return e
-            if (e.t === "rang" && e.a) {
-                // une rangée de terrain glisse le long de son allée
-                const al = x.find((y) => y.id === e.a); if (!al) return e
-                const a = rad(al.r), p = dx * Math.cos(a) + dy * Math.sin(a)
-                return { ...e, d: r05((e.d ?? 0) + p) }
-            }
+            if (e.t === "rang" && e.a) return e // une rangée de terrain suit son allée
             if (e.pts) return { ...e, pts: e.pts.map(([a, b]) => [net(a + dx), net(b + dy)] as [number, number]) }
             return { ...e, x: net((e.x ?? 0) + dx), y: net((e.y ?? 0) + dy) }
         }), memo)
@@ -490,13 +581,14 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         const ordre: string[] = []
         for (const z of ZONES) {
             if (z === "Entre les salles") { for (const e of x.filter((e) => e.t === "emp" && zoneDe(e, x) === z).sort((a, b) => a.y! - b.y! || a.x! - b.x!)) if (e.n && !estSous(e.n) && !ordre.includes(e.n)) ordre.push(e.n); continue }
-            for (const rg of rangsEnOrdre(x, z)) for (const o of disposer(rg).out) if (o.it.n && !estSous(o.it.n) && !ordre.includes(o.it.n)) ordre.push(o.it.n)
+            for (const rg of rangsEnOrdre(x, z)) for (const o of disposer(rg, x).out) if (o.it.n && !estSous(o.it.n) && !ordre.includes(o.it.n)) ordre.push(o.it.n)
             for (const e of x.filter((e) => (e.t === "emp" || e.t === "table") && e.n && zoneDe(e, x) === z)) if (!estSous(e.n) && !ordre.includes(e.n!)) ordre.push(e.n!)
         }
         return ordre
     }
     const repartir = () => {
         if (!els) return
+        setAPlacer(null)
         if (!window.confirm("Répartir automatiquement les exposants acceptés ? Ceux qui ont déjà une place la gardent (redimensionnée à leur demande), les autres sont ajoutés dans les places libres, puis tout est numéroté dans l’ordre de visite.")) return
         let x = els.map((e) => ({ ...e, items: e.items?.map((i) => ({ ...i })) }))
         const manque: string[] = []
@@ -535,7 +627,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                     // (celui qui change le moins de taille, sans faire déborder sa rangée)
                     let mieux: { it: Item; w: number; ecart: number } | null = null
                     for (const rg of rangs) {
-                        const reste = disposer(rg).reste
+                        const reste = disposer(rg, x).reste
                         for (const it of rg.items!) {
                             if (it.n || it.l || it.tables) continue
                             const w = Math.max(2, r05(besoinM2(d) / (it.h || 5)))
@@ -546,7 +638,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                     }
                     if (mieux) { mieux.it.n = cle(d); mieux.it.w = mieux.w; fait = true }
                     // b) sinon au bout d'une rangée qui a la place
-                    if (!fait) for (const rg of rangs) { const h = rg.h ?? 5, w = Math.max(2, r05(besoinM2(d) / h)); if (disposer(rg).reste >= w + (rg.e ?? 0) - 0.001) { rg.items!.push({ id: uid(), n: cle(d), w, h }); fait = true; break } }
+                    if (!fait) for (const rg of rangs) { const h = rg.h ?? 5, w = Math.max(2, r05(besoinM2(d) / h)); if (disposer({ ...rg, items: rg.items!.filter((i) => i.n || i.l) }, x).reste >= w + (rg.e ?? 0) - 0.001) { rg.items!.push({ id: uid(), n: cle(d), w, h }); fait = true; break } }
                     if (!fait) manque.push(`${d.nom} (${nf(besoinM2(d), 0)} m²) : plus de place le long des allées`)
                 }
             } else {
@@ -572,6 +664,8 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
             }
         }
         for (const rg of x.filter((e) => e.t === "rang" && !e.a)) rg.items = completer(rg.items!, rg)
+        // sur le terrain, les lots restés libres sont retirés : les stands se resserrent contre l'allée principale
+        for (const rg of x.filter((e) => e.t === "rang" && e.a)) rg.items = rg.items!.filter((i) => i.n || i.l)
         // 3. numéros dans l'ordre de visite (en sautant les numéros des sous-stands)
         const ordre = ordreVisite(x).filter((n) => n.startsWith("D:"))
         const bases = new Set(x.flatMap((e) => [e.n, ...(e.items ?? []).map((i) => i.n)]).filter((n) => estSous(n)).map((n) => cleStand(n!)[0]))
@@ -598,7 +692,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         if (ed != null) {
             const p = await client.from("salon_plans").select("elements").eq("edition", ed).maybeSingle()
             const garde = (n?: string) => (estSous(n) ? n : undefined)
-            e = ((p.data?.elements as El[]) ?? []).map((x) => ({ ...x, n: garde(x.n), items: x.items?.map((i) => ({ ...i, n: garde(i.n) })) }))
+            e = migrer((p.data?.elements as El[]) ?? [])[0].map((x) => ({ ...x, n: garde(x.n), items: x.items?.map((i) => ({ ...i, n: garde(i.n) })) }))
         }
         setEls(e); setVide(false); cadrer(deplier(e)); enregistrer(e)
     }
@@ -609,16 +703,23 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const glisse = React.useRef<{ mode: "deplace" | "vue" | "point" | "item"; x: number; y: number; vx: number; vy: number; fait: number[]; memo: boolean; idx?: number; id?: string } | null>(null)
     const down = (ev: React.PointerEvent) => {
         if (!els) return
-        ;(ev.currentTarget as Element).setPointerCapture(ev.pointerId)
-        const id = (ev.target as Element).closest("[data-id]")?.getAttribute("data-id")
+        try { (ev.currentTarget as Element).setPointerCapture(ev.pointerId) } catch {}
+        let id = (ev.target as Element).closest("[data-id]")?.getAttribute("data-id")
         const [px, py] = versPlan(ev.clientX, ev.clientY)
         const poignee = (ev.target as Element).getAttribute("data-poignee")
         if (poignee != null && choix.size === 1) { glisse.current = { mode: "point", x: px, y: py, vx: 0, vy: 0, fait: [0, 0], memo: true, idx: Number(poignee), id: [...choix][0] }; return }
+        if (mode === "placer") {
+            // en placement, seuls les stands et les places libres réagissent ; le reste du plan est verrouillé
+            const v = id ? vus.find((x) => x.id === id) : undefined
+            if (aPlacer && v && ev.button === 0) { placerSur(v, [px, py]); return }
+            if (!(v && ((v.rang && !v.obst && v.t !== "rail") || v.t === "emp"))) id = null
+        }
         if (id && ev.button === 0) {
             const n = new Set(choix)
             if (ev.shiftKey || ev.ctrlKey || ev.metaKey) { n.has(id) ? n.delete(id) : n.add(id) } else if (!n.has(id)) { n.clear(); n.add(id) }
             setChoix(n)
-            glisse.current = { mode: id.includes("/") ? "item" : "deplace", x: px, y: py, vx: 0, vy: 0, fait: [0, 0], memo: true, id }
+            glisse.current = mode === "placer" && !id.includes("/") ? { mode: "vue", x: ev.clientX, y: ev.clientY, vx: vue.x, vy: vue.y, fait: [0, 0], memo: false }
+                : { mode: id.includes("/") ? "item" : "deplace", x: px, y: py, vx: 0, vy: 0, fait: [0, 0], memo: true, id }
         } else {
             if (!ev.shiftKey) setChoix(new Set())
             glisse.current = { mode: "vue", x: ev.clientX, y: ev.clientY, vx: vue.x, vy: vue.y, fait: [0, 0], memo: false }
@@ -638,7 +739,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
             const s = (px - f.S[0]) * f.u[0] + (py - f.S[1]) * f.u[1]
             const it = rg.items!.find((i) => i.id === iid)!
             if (it.fixe != null) { const nf_ = Math.max(0, r05(s - tailleItem(it)[0] / 2)); if (nf_ !== it.fixe) { majRang(rid, (its) => its.map((i) => (i.id === iid ? { ...i, fixe: nf_ } : i)), {}, g.memo); g.memo = false } return }
-            const pos = disposer(rg).out.filter((o) => o.it.id !== iid && o.it.fixe == null)
+            const pos = disposer(rg, els!).out.filter((o) => o.it.id !== iid && o.it.fixe == null)
             const k = pos.filter((o) => o.s + o.w / 2 < s).length
             const autres = rg.items!.filter((i) => i.id !== iid), mobiles = autres.filter((i) => i.fixe == null)
             const avant = mobiles[k - 1]?.id, idx = avant ? autres.findIndex((i) => i.id === avant) + 1 : autres.findIndex((i) => i.fixe == null) < 0 ? autres.length : autres.findIndex((i) => i.fixe == null)
@@ -663,12 +764,13 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         const t = (ev.target as HTMLElement).tagName; if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return
         const k = ev.key, pas = ev.shiftKey ? 2.5 : 0.5
         const item = choix.size === 1 ? vus.find((v) => choix.has(v.id) && v.rang) : undefined
-        if (item && (k === "ArrowLeft" || k === "ArrowRight")) decaler(item, k === "ArrowLeft" ? -1 : 1)
+        if (k === "Escape") { if (aPlacer) setAPlacer(null); else if (choix.size) setChoix(new Set()); else if (plein) basculerPlein(); }
+        else if (item && (k === "ArrowLeft" || k === "ArrowRight")) decaler(item, k === "ArrowLeft" ? -1 : 1)
+        else if (mode === "placer") { if (k === "Delete" || k === "Backspace") attribuer(""); else if ((ev.ctrlKey || ev.metaKey) && k.toLowerCase() === "z") annuler(); else return }
         else if (k === "ArrowLeft") deplacer(-pas, 0); else if (k === "ArrowRight") deplacer(pas, 0); else if (k === "ArrowUp") deplacer(0, -pas); else if (k === "ArrowDown") deplacer(0, pas)
         else if (k === "Delete" || k === "Backspace") supprimer()
         else if ((ev.ctrlKey || ev.metaKey) && k.toLowerCase() === "z") annuler()
         else if (k.toLowerCase() === "r") tourner(ev.shiftKey ? -90 : 90)
-        else if (k === "Escape") setChoix(new Set())
         else return
         ev.preventDefault()
     }
@@ -689,31 +791,25 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const exposantDe = (n?: string) => (n ? demandes.find((d) => d.stand === n) : undefined)
     const precedente = editions.find((x) => x < edition) ?? edition - 1
     const terrainRang = !!rangDe?.a
-    const infoRang = rangDe ? disposer(rangDe) : null
+    const infoRang = rangDe ? disposer(rangDe, els) : null
     const nomType = un ? (un.rang ? (un.obst ? "Obstacle fixe" : un.t === "table" ? (un.libre ? "Table libre" : "Stand (tables)") : un.libre ? "Emplacement libre" : "Stand") : ({ table: "Table", emp: "Emplacement", allee: "Allée vendeurs", allee4: "Allée de 4 m", salle: "Salle", repere: "Repère", fleche: "Flèche", texte: "Texte", trait: "Trait", rail: terrainRang ? "Rangée le long de l’allée" : "Rangée de tables", origine: "Origine des cotes" } as any)[un.t]) : ""
 
+    const nomExp = (n?: string) => (n ? noms[n] : undefined)
+    const exposantsTries = [...demandes].sort((a, b) => (a.stand && b.stand ? triStand(a.stand, b.stand) : a.stand ? -1 : b.stand ? 1 : a.nom.localeCompare(b.nom)))
+    const enCours = aPlacer ? demandes.find((d) => d.id === aPlacer) : null
+    const hauteur = plein ? "calc(100vh - 86px)" : etroit ? 460 : "min(78vh, 820px)"
+
     return (
-        <div style={{ display: "grid", gap: 14 }}>
-            <div style={{ ...box, display: "grid", gap: 12 }}>
-                <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
-                    <div><h2 style={{ ...h2, margin: 0 }}>Plan du salon</h2>
-                        <p style={muted}>Les stands se rangent dans les rangées : on règle les tables, la façade et la profondeur, tout au 0,5 m. <span style={{ color: C.accent }}>{etat}</span></p></div>
-                    <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                        <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...input, width: "auto", padding: "8px 10px" }}>{[...new Set([...editions, edition + 1])].sort((a, b) => b - a).map((x) => <option key={x} value={x}>Édition {x}</option>)}</select>
-                        <button style={small()} onClick={() => imprimer(els, vus, noms, demandes, edition)}>Imprimer (A3 paysage)</button>
+        <div ref={pleinRef} style={plein ? { position: "fixed", inset: 0, zIndex: 3000, background: C.bg, padding: 12, overflow: "auto", display: "grid", gap: 10, alignContent: "start" } : { display: "grid", gap: 14 }}>
+            <div style={{ ...box, padding: plein ? 10 : undefined, display: "grid", gap: 10 }}>
+                <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                    {!plein && <h2 style={{ ...h2, margin: 0, marginRight: 8 }}>Plan du salon</h2>}
+                    <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...input, width: "auto", padding: "8px 10px" }}>{[...new Set([...editions, edition + 1])].sort((a, b) => b - a).map((x) => <option key={x} value={x}>{x}</option>)}</select>
+                    <div style={{ display: "flex", border: `1px solid ${C.line}` }}>
+                        {(["placer", "disposer"] as const).map((m) => <button key={m} onClick={() => { setMode(m); setChoix(new Set()); setAPlacer(null) }} style={{ ...small(), border: "none", background: mode === m ? C.accent : "transparent", color: mode === m ? C.bg : C.txt }}>{m === "placer" ? "Placer les exposants" : "Modifier la disposition"}</button>)}
                     </div>
-                </div>
-                {vide && <div style={{ border: `1px dashed ${C.accent}`, padding: 14, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-                    <span>Pas encore de plan pour {edition}.</span>
-                    <button style={btn()} onClick={() => copierDepuis(precedente)}>Repartir du plan {precedente}</button>
-                    <button style={small()} onClick={() => copierDepuis(null)}>Plan vide</button>
-                </div>}
-                {msg && <p style={{ ...muted, color: msg.err ? C.danger : C.accent }}>{msg.t}</p>}
-                <div style={groupe}>
-                    <button style={btn()} onClick={repartir}>Répartir les exposants automatiquement</button>
-                    <button style={small()} onClick={renumeroter}>Renuméroter dans l’ordre de visite</button>
-                    <span style={{ flex: 1 }} />
-                    <select value="" onChange={(e) => {
+                    {mode === "placer" && <button style={btn()} onClick={repartir}>Placer tout automatiquement</button>}
+                    {mode === "disposer" && <select value="" onChange={(e) => {
                         const v = e.target.value; e.target.value = ""
                         if (v === "rangp") ajouter({ t: "rang", w: 10.8, h: PROF, tt: "p", e: 0 })
                         else if (v === "rangg") ajouter({ t: "rang", w: 9, h: PROF, tt: "g", e: 0 })
@@ -727,130 +823,144 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                     }} style={{ ...small(), background: C.bg }}>
                         <option value="">+ Ajouter…</option>
                         <optgroup label="Salles"><option value="rangp">Rangée de petites tables (1,80)</option><option value="rangg">Rangée de grandes tables (2,25)</option><option value="allee">Allée vendeurs</option></optgroup>
-                        <optgroup label="Terrain"><option value="allee4">Allée de 4 m (puis ses rangées)</option>{!els.some((e) => e.t === "origine") && <option value="origine">Origine des cotes (coin du terrain de foot)</option>}</optgroup>
+                        <optgroup label="Terrain"><option value="allee4">Allée de 4 m</option>{!els.some((e) => e.t === "origine") && <option value="origine">Origine des cotes (coin du terrain de foot)</option>}</optgroup>
                         <optgroup label="Entre les salles"><option value="emp">Emplacement</option></optgroup>
                         <optgroup label="Repères">{REPERES.map((r) => <option key={r}>{r}</option>)}<option value="fleche">Flèche (cheminement)</option><option value="texte">Texte</option></optgroup>
-                    </select>
+                    </select>}
+                    {mode === "disposer" && <button style={small()} onClick={renumeroter}>Renuméroter dans l’ordre de visite</button>}
+                    <span style={{ flex: 1 }} />
+                    <span style={{ fontSize: 12, color: C.accent }}>{etat}</span>
+                    <button style={small()} onClick={() => imprimer(els, vus, noms, demandes, edition)}>Imprimer A3</button>
+                    <button style={small()} onClick={basculerPlein}>{plein ? "Quitter le plein écran" : "Plein écran"}</button>
                 </div>
+                {vide && <div style={{ border: `1px dashed ${C.accent}`, padding: 12, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+                    <span>Pas encore de plan pour {edition}.</span>
+                    <button style={btn()} onClick={() => copierDepuis(precedente)}>Repartir du plan {precedente}</button>
+                    <button style={small()} onClick={() => copierDepuis(null)}>Plan vide</button>
+                </div>}
+                {msg && <p style={{ ...muted, margin: 0, color: msg.err ? C.danger : C.accent }}>{msg.t} <button onClick={() => setMsg(null)} style={{ background: "none", border: "none", color: C.mute, cursor: "pointer" }}>✕</button></p>}
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0, 1fr) 330px", gap: 14, alignItems: "start" }}>
-                <div ref={cadreRef} tabIndex={0} onKeyDown={clavier} style={{ position: "relative", height: etroit ? 460 : "min(78vh, 820px)", background: ECRAN.fond, border: `1px solid ${C.line}`, outline: "none", overflow: "hidden", touchAction: "none" }}>
-                    <svg ref={svgRef} width="100%" height="100%" viewBox={`${vue.x} ${vue.y} ${vue.w} ${(vue.w * taille.h) / taille.w}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} style={{ display: "block", userSelect: "none" }}>
-                        <Grille vue={vue} ratio={taille.h / taille.w} ech={ech} />
-                        {dessin(vus, noms, ECRAN, { echelle: ech, choisis: choix, surbrillance: surb })}
+            <div style={{ display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0, 1fr) 320px", gap: 12, alignItems: "start" }}>
+                <div ref={cadreRef} tabIndex={0} onKeyDown={clavier} style={{ position: "relative", height: hauteur, background: ECRAN.fond, border: `1px solid ${C.line}`, outline: "none", overflow: "hidden", touchAction: "none" }}>
+                    <svg ref={svgRef} width="100%" height="100%" viewBox={`${vue.x} ${vue.y} ${vue.w} ${(vue.w * taille.h) / taille.w}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} style={{ display: "block", userSelect: "none", cursor: aPlacer ? "crosshair" : "default" }}>
+                        {mode === "disposer" && <Grille vue={vue} ratio={taille.h / taille.w} ech={ech} />}
+                        {dessin(vus, noms, ECRAN, { echelle: ech, choisis: choix, surbrillance: surb, rails: mode === "disposer" || !!aPlacer })}
                         {un?.pts && un.pts.map((p, i) => <circle key={i} data-poignee={i} cx={p[0]} cy={p[1]} r={5 / ech} fill={C.accent} style={{ cursor: "move" }} />)}
                     </svg>
-                    <div style={{ position: "absolute", left: 10, bottom: 8, right: 10, color: "rgba(255,255,255,0.55)", fontSize: 12, fontFamily: "Poppins, sans-serif", pointerEvents: "none" }}>
-                        Clic : choisir (Maj : plusieurs) · glisser un stand : le changer de place dans sa rangée · flèches : 0,5 m · R : tourner · Suppr · Ctrl+Z · molette : zoom</div>
-                    <div style={{ position: "absolute", right: 8, top: 8, display: "flex", gap: 6 }}>
+                    {enCours && <div style={{ position: "absolute", left: 10, top: 10, right: 10, background: C.accent, color: C.bg, padding: "8px 12px", fontSize: 13, fontFamily: "Poppins, sans-serif", display: "flex", gap: 10, alignItems: "center" }}>
+                        <span style={{ flex: 1 }}>Placer <b>{enCours.nom}</b> : cliquez une table libre en salle ou une rangée le long d’une allée du terrain.</span>
+                        <button onClick={() => setAPlacer(null)} style={{ ...small(), background: C.bg, color: C.txt }}>Annuler</button></div>}
+                    <div style={{ position: "absolute", left: 10, bottom: 8, right: 10, color: "rgba(255,255,255,0.5)", fontSize: 12, fontFamily: "Poppins, sans-serif", pointerEvents: "none" }}>
+                        {mode === "placer" ? "Choisissez un exposant à droite puis cliquez sa place · glisser un stand : le changer de place dans sa rangée · molette : zoom · glisser le fond : se déplacer"
+                            : "Disposition : déplacer les allées, rangées et repères (au 0,5 m) · Maj + clic : plusieurs · R : tourner · Suppr · Ctrl+Z"}</div>
+                    <div style={{ position: "absolute", right: 8, top: enCours ? 54 : 8, display: "flex", gap: 6 }}>
                         <button style={{ ...small(), background: "#000" }} onClick={() => cadrer()}>Tout voir</button>
-                        <button style={{ ...small(), background: "#000" }} onClick={annuler} disabled={!histo.current.length}>Annuler</button>
+                        <button style={{ ...small(), background: "#000" }} onClick={annuler} disabled={!histo.current.length}>Défaire</button>
                     </div>
                 </div>
 
-                <div style={{ display: "grid", gap: 14 }}>
-                    <div style={{ ...box, padding: 16, display: "grid", gap: 10 }}>
-                        {!sel.length && <p style={muted}>Cliquez une table, un stand ou une allée. Pour poser un exposant : cliquez ses tables (Maj + clic) ou un emplacement libre, puis choisissez-le ci-dessous ; le nombre de tables s’ajuste tout seul.</p>}
-                        {sel.length > 0 && <>
-                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
-                                <strong>{un ? nomType : `${sel.length} éléments`}</strong>
-                                {sel.some((e) => e.t === "table") && <span style={{ fontSize: 13, color: C.mute }}>{sel.reduce((s, e) => s + (e.t === "table" ? e.v ?? 1 : 0), 0)} table(s)</span>}
-                            </div>
-                            {(sel.some((e) => e.t === "table" || e.t === "emp") || itemDe?.l) && !un?.obst && <label style={{ display: "block" }}><span style={label}>Exposant</span>
-                                <select value={(un && exposantDe(un.n)?.id) || ""} onChange={(e) => attribuer(e.target.value)} style={{ ...input, padding: "8px 10px" }}>
-                                    <option value="">— Aucun (libre) —</option>
-                                    {[...demandes].sort((a, b) => (a.stand && b.stand ? triStand(a.stand, b.stand) : a.nom.localeCompare(b.nom))).map((d) => <option key={d.id} value={d.id}>{d.stand ? d.stand + " · " : ""}{d.nom}</option>)}
-                                </select></label>}
-                            {un && (un.t === "table" || un.t === "emp" || un.t === "repere") && !un.libre && !un.obst && <label style={{ display: "block" }}><span style={label}>N° de stand (21a, 21b… pour un sous-stand)</span>
-                                <input value={un.n ?? ""} onChange={(e) => { const n = e.target.value.trim() || undefined; itemDe ? majItem(rangDe!.id, itemDe.id, { n }) : majUn({ n }) }} style={{ ...input, padding: "8px 10px" }} /></label>}
+                <div style={{ display: "grid", gap: 12, maxHeight: plein ? "calc(100vh - 86px)" : undefined, overflowY: plein ? "auto" : undefined }}>
+                    {sel.length > 0 && <div style={{ ...box, padding: 14, display: "grid", gap: 10 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
+                            <strong>{un ? (un.n ? `Stand ${un.n}` : nomType) : `${sel.length} éléments`}</strong>
+                            <button onClick={() => setChoix(new Set())} style={{ background: "none", border: "none", color: C.mute, cursor: "pointer" }}>✕</button>
+                        </div>
+                        {un?.n && nomExp(un.n) && <div style={{ fontSize: 15 }}>{nomExp(un.n)}</div>}
+                        {un?.rang && rangDe && <div style={{ fontSize: 12, color: C.mute }}>{terrainRang ? libRang(rangDe, els) : "Rangée de " + ((rangDe.tt ?? "p") === "g" ? "grandes" : "petites") + " tables"}{terrainRang && infoRang && itemDe && (() => { const o = infoRang.out.find((x) => x.it.id === itemDe.id); return o ? ` · accroche à ${nf(o.s)} m de l’allée principale` : "" })()}</div>}
 
-                            {itemDe?.tables && !un?.libre && <div style={{ display: "grid", gap: 6 }}>
-                                <span style={label}>Tables du stand : {itemDe.tables.map((t) => (t === "g" ? "G" : "P")).join(" + ")} = {valeur(itemDe.tables)} (petite = 1, grande = 2)</span>
-                                <div style={groupe}>
-                                    <button style={small()} onClick={() => majRang(rangDe!.id, (its) => ajusterTables(its, itemDe.id, valeur(itemDe.tables!) + 1, rangDe!))}>+ 1 table</button>
-                                    <button style={small()} disabled={valeur(itemDe.tables) <= 1} onClick={() => majRang(rangDe!.id, (its) => ajusterTables(its, itemDe.id, valeur(itemDe.tables!) - 1, rangDe!))}>− 1 table</button>
-                                    <button style={small()} onClick={() => majItem(rangDe!.id, itemDe.id, { tables: itemDe.tables!.map((t) => (t === "g" ? "p" : "g")) })}>Petites ⇄ grandes</button>
-                                </div></div>}
-                            {itemDe && !itemDe.tables && <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-                                {champ("Façade (m)", itemDe.w, (v) => majItem(rangDe!.id, itemDe.id, { w: v }), { min: 0.5 })}
-                                {champ("Profondeur (m)", itemDe.h, (v) => majItem(rangDe!.id, itemDe.id, { h: v }), { min: 0.5 })}
-                                {itemDe.l && <label style={{ display: "block" }}><span style={label}>Obstacle</span><input value={itemDe.l} onChange={(e) => majItem(rangDe!.id, itemDe.id, { l: e.target.value })} style={{ ...input, padding: "8px 10px" }} /></label>}
-                                {itemDe.l && champ("Position (m depuis le début)", itemDe.fixe, (v) => majItem(rangDe!.id, itemDe.id, { fixe: v }), { min: 0 })}
-                                {!itemDe.l && <div style={{ alignSelf: "end", fontSize: 13, color: C.mute }}>{nf((itemDe.w ?? 0) * (itemDe.h ?? 0))} m²</div>}
-                            </div>}
-                            {un?.rang && <div style={groupe}>
-                                <button style={small()} onClick={() => decaler(un, -1)}>◀ Avant</button>
-                                <button style={small()} onClick={() => decaler(un, 1)}>Après ▶</button>
-                                {!un.obst && <button style={small()} onClick={() => ajouterItem(rangDe!.id, terrainRang ? { w: itemDe!.w, h: itemDe!.h } : { tables: [rangDe!.tt ?? "p"] }, itemDe!.id)}>Insérer {terrainRang ? "un emplacement" : "une table"} après</button>}
-                                <button style={small(true)} onClick={supprimer}>{un.t === "table" && !un.libre ? "Libérer les tables" : "Supprimer"}</button>
-                            </div>}
+                        {(sel.some((e) => e.t === "table" || e.t === "emp") && !un?.obst) && <label style={{ display: "block" }}><span style={label}>Exposant</span>
+                            <select value={(un && exposantDe(un.n)?.id) || ""} onChange={(e) => attribuer(e.target.value)} style={{ ...input, padding: "8px 10px" }}>
+                                <option value="">— Libre —</option>
+                                {exposantsTries.map((d) => <option key={d.id} value={d.id}>{d.stand ? d.stand + " · " : ""}{d.nom}</option>)}
+                            </select></label>}
 
-                            {rangDe && infoRang && <div style={{ borderTop: `1px solid ${C.line}`, paddingTop: 10, display: "grid", gap: 8 }}>
-                                <span style={label}>{terrainRang ? "Rangée le long de l’allée" : "Rangée de tables"} · {nf(infoRang.fin)} / {nf(rangDe.w ?? 0)} m utilisés</span>
-                                {infoRang.reste < -0.001 && <p style={{ ...muted, color: C.danger, margin: 0 }}>Ça déborde de {nf(-infoRang.reste)} m : réduisez une façade ou rallongez la rangée.</p>}
+                        {itemDe?.tables && !un?.libre && <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                            <button style={small()} disabled={valeur(itemDe.tables) <= 1} onClick={() => majRang(rangDe!.id, (its) => ajusterTables(its, itemDe.id, valeur(itemDe.tables!) - 1, rangDe!))}>−</button>
+                            <strong style={{ fontSize: 18 }}>{valeur(itemDe.tables)}</strong><span style={{ color: C.mute, fontSize: 13 }}>table{valeur(itemDe.tables) > 1 ? "s" : ""} ({itemDe.tables.map((t) => (t === "g" ? "G" : "P")).join("+")})</span>
+                            <button style={small()} onClick={() => majRang(rangDe!.id, (its) => ajusterTables(its, itemDe.id, valeur(itemDe.tables!) + 1, rangDe!))}>+</button>
+                        </div>}
+                        {itemDe && !itemDe.tables && <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                            {champ("Façade (m)", itemDe.w, (v) => majItem(rangDe!.id, itemDe.id, { w: v }), { min: 0.5 })}
+                            {champ("Profondeur (m)", itemDe.h, (v) => majItem(rangDe!.id, itemDe.id, { h: v }), { min: 0.5 })}
+                            {itemDe.l && <label style={{ display: "block" }}><span style={label}>Obstacle</span><input value={itemDe.l} onChange={(e) => majItem(rangDe!.id, itemDe.id, { l: e.target.value })} style={{ ...input, padding: "8px 10px" }} /></label>}
+                            {itemDe.l && champ("À … m de l’accroche", itemDe.fixe, (v) => majItem(rangDe!.id, itemDe.id, { fixe: v }), { min: 0 })}
+                            {!itemDe.l && <div style={{ gridColumn: "1 / -1", fontSize: 13, color: C.mute }}>{nf((itemDe.w ?? 0) * (itemDe.h ?? 0))} m²{un?.n && exposantDe(un.n) ? ` (demandé : ${nf(besoinM2(exposantDe(un.n)!), 0)} m²)` : ""}</div>}
+                        </div>}
+                        {stocke?.t === "emp" && <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                            {champ("Façade (m)", stocke.w, (v) => majUn({ w: v }), { min: 0.5 })}
+                            {champ("Profondeur (m)", stocke.h, (v) => majUn({ h: v }), { min: 0.5 })}
+                        </div>}
+                        {infoRang && infoRang.reste < -0.001 && <p style={{ ...muted, color: C.danger, margin: 0 }}>La rangée déborde de {nf(-infoRang.reste)} m : réduisez une façade ou déplacez un stand.</p>}
+                        {un?.rang && <div style={groupe}>
+                            <button style={small()} title="Vers l’allée principale / le début de la rangée" onClick={() => decaler(un, -1)}>◀</button>
+                            <button style={small()} title="Vers le bout de la rangée" onClick={() => decaler(un, 1)}>▶</button>
+                            {un.n && exposantDe(un.n) && <button style={small()} onClick={() => { setAPlacer(exposantDe(un.n)!.id); setChoix(new Set()) }}>Déplacer ailleurs</button>}
+                            {!un.libre && !un.obst && <button style={small(true)} onClick={() => attribuer("")}>Libérer</button>}
+                            {(un.obst || (un.libre && !un.tables && un.t === "emp")) && <button style={small(true)} onClick={supprimer}>Supprimer</button>}
+                        </div>}
+
+                        {mode === "disposer" && <>
+                            {rangDe && <div style={{ borderTop: `1px solid ${C.line}`, paddingTop: 10, display: "grid", gap: 8 }}>
+                                <span style={label}>{terrainRang ? libRang(rangDe, els) : "Rangée de tables"} · {nf(infoRang!.fin)} / {nf(infoRang!.L)} m</span>
                                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-                                    {champ("Longueur (m)", rangDe.w, (v) => changer((x) => x.map((e) => (e.id === rangDe.id ? { ...e, w: v, items: e.a ? e.items : completer(e.items!, { ...e, w: v }) } : e))), { min: 0.5 })}
-                                    {terrainRang && champ("Début (m depuis le début de l’allée)", rangDe.d, (v) => majRang(rangDe.id, () => undefined, { d: v }), { min: 0 })}
-                                    {terrainRang && champ("Écart entre stands (m)", rangDe.e, (v) => majRang(rangDe.id, () => undefined, { e: v }), { min: 0 })}
-                                    {terrainRang && champ("Profondeur par défaut (m)", rangDe.h, (v) => majRang(rangDe.id, () => undefined, { h: v }), { min: 0.5 })}
+                                    {!terrainRang && champ("Longueur (m)", rangDe.w, (v) => changer((x) => x.map((e) => (e.id === rangDe.id ? { ...e, w: v, items: completer(e.items!, { ...e, w: v }) } : e))), { min: 0.5 })}
                                     {!terrainRang && <label style={{ display: "block" }}><span style={label}>Tables</span><select value={rangDe.tt ?? "p"} onChange={(e) => majRang(rangDe.id, (its, rg) => completer(its, { ...rg, tt: e.target.value as any }), { tt: e.target.value as any })} style={{ ...input, padding: "8px 10px" }}><option value="p">Petites (1,80)</option><option value="g">Grandes (2,25)</option></select></label>}
-                                    {!terrainRang && champ("Angle (°)", rangDe.r, (v) => majRang(rangDe.id, () => undefined, { r: v }), { pas: 1 })}
+                                    {terrainRang && champ("Profondeur des nouveaux lots (m)", rangDe.h, (v) => majRang(rangDe.id, () => undefined, { h: v }), { min: 0.5 })}
+                                    {terrainRang && champ("Écart entre lots (m)", rangDe.e, (v) => majRang(rangDe.id, () => undefined, { e: v }), { min: 0 })}
                                 </div>
                                 <div style={groupe}>
-                                    {terrainRang && <button style={small()} onClick={() => ajouterItem(rangDe.id, {})}>+ Emplacement au bout</button>}
+                                    {terrainRang && <button style={small()} onClick={() => ajouterItem(rangDe.id, {})}>+ Lot libre</button>}
                                     <select value="" onChange={(e) => e.target.value && ajouterItem(rangDe.id, terrainRang ? { l: e.target.value, w: 1, h: 1 } : { l: e.target.value, w: 1, h: PROF, tables: undefined })} style={{ ...small(), background: C.bg }}><option value="">+ Obstacle fixe…</option>{OBSTACLES.map((o) => <option key={o}>{o}</option>)}</select>
                                     {un?.t === "rail" && <button style={small(true)} onClick={supprimer}>Supprimer la rangée</button>}
                                 </div>
                             </div>}
-
                             {stocke?.t === "allee4" && <div style={{ display: "grid", gap: 8 }}>
-                                <label style={{ display: "block" }}><span style={label}>Nom</span><input value={stocke.l ?? ""} placeholder="Allée principale…" onChange={(e) => majUn({ l: e.target.value })} style={{ ...input, padding: "8px 10px" }} /></label>
+                                <label style={{ display: "block" }}><span style={label}>Nom</span><input value={stocke.l ?? ""} placeholder="Allée 1, Allée principale…" onChange={(e) => majUn({ l: e.target.value })} style={{ ...input, padding: "8px 10px" }} /></label>
                                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                                     {champ("Longueur (m)", stocke.w, (v) => majUn({ w: v }), { min: 1 })}
                                     {champ("Largeur (m)", stocke.h, (v) => majUn({ h: v }), { min: 1 })}
                                     {champ("Angle (°)", stocke.r, (v) => majUn({ r: v }), { pas: 1 })}
                                 </div>
-                                <p style={{ ...muted, fontSize: 12, margin: 0 }}>Les stands se rangent le long des bords de l’allée : déplacez l’allée, ses rangées suivent.</p>
-                                <div style={groupe}>
-                                    <button style={small()} onClick={() => ajouterRang(stocke, -1)}>+ Rangée côté gauche</button>
-                                    <button style={small()} onClick={() => ajouterRang(stocke, 1)}>+ Rangée côté droit</button>
-                                    <button style={small(true)} onClick={supprimer}>Supprimer l’allée et ses rangées</button>
-                                </div>
+                                <p style={{ ...muted, fontSize: 12, margin: 0 }}>L’allée nommée « Allée principale » sert d’accroche : les lots des autres allées partent de son bord. Déplacez une allée, ses rangées suivent.</p>
+                                <div style={groupe}><button style={small()} onClick={() => creerRangees(stocke)}>Créer ses rangées</button><button style={small(true)} onClick={supprimer}>Supprimer l’allée</button></div>
                             </div>}
-                            {stocke && !rangDe && stocke.t !== "allee4" && !stocke.pts && <div style={{ display: "grid", gap: 8 }}>
+                            {stocke && !rangDe && stocke.t !== "allee4" && !stocke.pts && stocke.t !== "emp" && <div style={{ display: "grid", gap: 8 }}>
                                 {(stocke.t === "repere" || stocke.t === "texte" || stocke.t === "salle" || stocke.t === "allee") && <label style={{ display: "block" }}><span style={label}>Libellé</span><input value={stocke.l ?? ""} onChange={(e) => majUn({ l: e.target.value })} style={{ ...input, padding: "8px 10px" }} /></label>}
                                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-                                    {stocke.t !== "texte" && stocke.t !== "origine" && champ(stocke.t === "emp" ? "Façade (m)" : "Longueur (m)", stocke.w, (v) => majUn({ w: v }), { min: 0.5 })}
-                                    {stocke.t !== "origine" && champ(stocke.t === "texte" ? "Taille (m)" : stocke.t === "emp" ? "Profondeur (m)" : "Largeur (m)", stocke.h, (v) => majUn({ h: v }), { min: 0.5 })}
+                                    {stocke.t !== "texte" && stocke.t !== "origine" && champ("Longueur (m)", stocke.w, (v) => majUn({ w: v }), { min: 0.5 })}
+                                    {stocke.t !== "origine" && champ(stocke.t === "texte" ? "Taille (m)" : "Largeur (m)", stocke.h, (v) => majUn({ h: v }), { min: 0.5 })}
                                     {champ("Angle (°)", stocke.r, (v) => majUn({ r: v }), { pas: 1 })}
-                                    {stocke.t === "emp" && <div style={{ alignSelf: "end", fontSize: 13, color: C.mute }}>{nf((stocke.w ?? 0) * (stocke.h ?? 0))} m²</div>}
                                 </div>
                                 {stocke.t === "origine" && <p style={{ ...muted, fontSize: 12, margin: 0 }}>Posez-la sur le coin du terrain de foot, l’angle dans le sens du bord. Les allées se tracent depuis ce point.</p>}
-                                <div style={groupe}><button style={small()} onClick={() => tourner(90)}>Tourner 90°</button><button style={small(true)} onClick={supprimer}>Supprimer</button></div>
                             </div>}
-                            {sel.length > 1 && <div style={groupe}><button style={small(true)} onClick={supprimer}>Supprimer / libérer</button></div>}
+                            {stocke && !rangDe && stocke.t !== "allee4" && <div style={groupe}><button style={small()} onClick={() => tourner(90)}>Tourner 90°</button><button style={small(true)} onClick={supprimer}>Supprimer</button></div>}
                         </>}
-                    </div>
+                    </div>}
 
-                    <div style={{ ...box, padding: 16 }}>
-                        <span style={label}>Exposants acceptés ({demandes.length})</span>
+                    <div style={{ ...box, padding: 14 }}>
+                        <span style={label}>Exposants acceptés ({demandes.length}) · {demandes.filter((d) => d.stand && (placees.t[d.stand] || placees.s[d.stand])).length} placés</span>
                         {!demandes.length && <p style={muted}>Aucun exposant accepté pour {edition}. Acceptez les demandes dans « Exposants et réglages ».</p>}
-                        <div style={{ display: "grid", gap: 2, maxHeight: etroit ? undefined : "46vh", overflowY: "auto" }}>
-                            {[...demandes].sort((a, b) => (a.stand && b.stand ? triStand(a.stand, b.stand) : a.stand ? -1 : b.stand ? 1 : a.nom.localeCompare(b.nom))).map((d) => {
+                        <div style={{ display: "grid", gap: 2, maxHeight: plein ? undefined : etroit ? undefined : "52vh", overflowY: "auto" }}>
+                            {exposantsTries.map((d) => {
                                 const z = d.zone_attribuee || d.zone_1 || "", dedans = z === "Petite salle" || z === "Grande salle"
                                 const voulu = dedans ? besoinTables(d) : besoinM2(d), pose = d.stand ? (dedans ? placees.t[d.stand] ?? 0 : placees.s[d.stand] ?? 0) : 0
                                 const ok = dedans ? pose === voulu : pose >= voulu - 0.01 && pose > 0
+                                const actif = aPlacer === d.id
                                 return <button key={d.id} onMouseEnter={() => setSurb(d.stand ?? null)} onMouseLeave={() => setSurb(null)}
-                                    onClick={() => { if (!d.stand) return; const ids = vus.filter((e) => e.n === d.stand).map((e) => e.id); setChoix(new Set(ids)); if (ids.length) { const b = boite(vus.filter((e) => ids.includes(e.id))); setVue((v) => ({ ...v, x: (b.x0 + b.x1) / 2 - v.w / 2, y: (b.y0 + b.y1) / 2 - (v.w * taille.h) / taille.w / 2 })) } }}
-                                    style={{ display: "grid", gridTemplateColumns: "40px 1fr auto", gap: 8, alignItems: "baseline", textAlign: "left", background: "transparent", border: "none", borderBottom: `1px solid ${C.line}`, padding: "7px 2px", color: C.txt, font: "inherit", fontSize: 13, cursor: d.stand ? "pointer" : "default" }}>
-                                    <strong>{d.stand || "—"}</strong>
-                                    <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.nom}<span style={{ color: C.mute }}> · {z || "zone ?"}</span></span>
-                                    <span style={{ color: ok ? C.accent : C.danger, whiteSpace: "nowrap" }}>{dedans ? `${pose}/${voulu} t.` : `${nf(pose, 0)}/${nf(voulu, 0)} m²`}</span>
+                                    onClick={() => {
+                                        if (!pose) { setMode("placer"); setChoix(new Set()); setAPlacer(actif ? null : d.id); return }
+                                        const ids = vus.filter((e) => e.n === d.stand && e.t !== "rail").map((e) => e.id); setChoix(new Set(ids)); setAPlacer(null)
+                                        if (ids.length) { const b = boite(vus.filter((e) => ids.includes(e.id))); setVue((v) => ({ ...v, x: (b.x0 + b.x1) / 2 - v.w / 2, y: (b.y0 + b.y1) / 2 - (v.w * taille.h) / taille.w / 2 })) }
+                                    }}
+                                    style={{ display: "grid", gridTemplateColumns: "38px 1fr auto", gap: 8, alignItems: "baseline", textAlign: "left", background: actif ? C.accent : "transparent", border: "none", borderBottom: `1px solid ${C.line}`, padding: "7px 4px", color: actif ? C.bg : C.txt, font: "inherit", fontSize: 13, cursor: "pointer" }}>
+                                    <strong>{pose ? d.stand : "—"}</strong>
+                                    <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.nom}<span style={{ opacity: 0.6 }}> · {z || "zone ?"}</span></span>
+                                    <span style={{ color: actif ? C.bg : ok ? C.accent : C.danger, whiteSpace: "nowrap" }}>{pose ? (dedans ? `${pose}/${voulu} t.` : `${nf(pose, 0)}/${nf(voulu, 0)} m²`) : "à placer"}</span>
                                 </button>
                             })}
                         </div>
-                        <p style={{ ...muted, fontSize: 12, marginTop: 8 }}>Tables : une grande compte pour deux petites. En vert : la place correspond à la demande.</p>
+                        <p style={{ ...muted, fontSize: 12, marginTop: 8 }}>Cliquez un exposant « à placer », puis sa place sur le plan. Une grande table compte pour deux petites.</p>
                     </div>
                 </div>
             </div>
