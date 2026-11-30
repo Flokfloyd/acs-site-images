@@ -413,6 +413,8 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const [mode, setMode] = React.useState<"placer" | "disposer">("placer")
     const [plein, setPlein] = React.useState(false)
     const [aPlacer, setAPlacer] = React.useState<string | null>(null)
+    const [nsExp, setNsExp] = React.useState("") // nouveau stand : exposant choisi
+    const [nsNb, setNsNb] = React.useState(1) // nouveau stand : nombre de tables
     const pleinRef = React.useRef<HTMLDivElement>(null)
     const histo = React.useRef<El[][]>([])
     const svgRef = React.useRef<SVGSVGElement>(null)
@@ -495,7 +497,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
 
     // ——— poser un exposant sur des places (tables, emplacements) ———
     // s'il était déjà placé ailleurs, son ancienne place redevient libre
-    const attribuer = async (id: string, cibles: Set<string> = choix) => {
+    const attribuer = async (id: string, cibles: Set<string> = choix, nbTables?: number) => {
         if (!cibles.size) return
         const d = id ? demandes.find((x) => x.id === id)! : null
         let n: string | undefined
@@ -514,7 +516,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                 const tab = items.filter((i) => ids.has(i.id) && i.tables)
                 if (tab.length > 1) { const fus = { ...tab[0], tables: tab.flatMap((i) => i.tables!) }; items = items.filter((i) => !ids.has(i.id) || i.id === tab[0].id).map((i) => (i.id === tab[0].id ? fus : i)) }
                 // le stand prend le nombre de tables demandé (tables libres voisines prises ou rendues)
-                if (d && tab.length && !rg.a) items = ajusterTables(items, tab[0].id, besoinTables(d), rg)
+                if (d && tab.length && !rg.a) items = ajusterTables(items, tab[0].id, nbTables ?? besoinTables(d), rg)
                 // sans exposant : les tables redeviennent des tables libres séparées
                 if (!d) items = items.flatMap((i) => (ids.has(i.id) && i.tables ? i.tables.map((t) => ({ id: uid(), tables: [t] })) : [i]))
                 return { ...rg, items }
@@ -562,6 +564,12 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         }
         return items
     }
+    // nombre de tables (en petites) que le stand peut avoir à sa place, sans toucher aux voisins
+    function maxTables(items: Item[], iid: string, rg: El): number {
+        let m = 1
+        for (let k = 1; k <= 40; k++) { const r = essaiTables(items, iid, k, rg); if (disposer({ ...rg, items: r }).fin <= (rg.w ?? 0) + 0.001) m = k; else break }
+        return m
+    }
     function essaiTables(items: Item[], iid: string, n: number, rg: El): Item[] {
         const i = items.findIndex((x) => x.id === iid); if (i < 0) return items
         const tables = tablesPour(n, rg.tt ?? "p"), avant = longueur(items[i].tables ?? [])
@@ -569,11 +577,11 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         let aRendre = net(longueur(tables) - avant)
         const prenable = (x: Item) => (x.tables && !x.n && !x.l) || x.vide
         const lg = (x: Item) => (x.vide ? x.w ?? LONG.p : longueur(x.tables!))
-        // on prend d'abord ce qui suit le stand, puis ce qui le précède
+        // il ne prend que les places libres collées à lui (d'abord après, puis avant) : les autres stands ne bougent pas
         while (aRendre > 0.001) {
             const pos = r.findIndex((y) => y.id === iid)
-            let k = r.findIndex((x, j) => j > pos && prenable(x))
-            if (k < 0) k = r.map((x, j) => j < pos && prenable(x)).lastIndexOf(true); if (k < 0) break
+            const k = r[pos + 1] && prenable(r[pos + 1]) ? pos + 1 : r[pos - 1] && prenable(r[pos - 1]) ? pos - 1 : -1
+            if (k < 0) break
             aRendre = net(aRendre - lg(r[k])); r = r.filter((_, j) => j !== k)
         }
         if (aRendre < -0.001) {
@@ -859,6 +867,8 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         ev.preventDefault()
     }
 
+    const cleChoix = [...choix].join()
+    React.useEffect(() => { setNsExp(""); setNsNb(1) }, [cleChoix])
     if (msg?.err && !els) return <div style={box}><p style={muted}>{msg.t}</p></div>
     if (!els || edition == null) return <div style={box}><p style={muted}>Chargement du plan…</p></div>
 
@@ -886,6 +896,10 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     // les cases de la barre de commandes : même hauteur, même police
     const case_: React.CSSProperties = { ...small(), height: 32, boxSizing: "border-box", display: "inline-flex", alignItems: "center", padding: "0 12px", lineHeight: 1, whiteSpace: "nowrap" }
     const caseActive: React.CSSProperties = { ...case_, background: C.accent, color: C.accentDark, borderColor: C.accent, fontWeight: 600 }
+    // en salle : combien de tables le stand choisi peut avoir ici ; pour une place libre, combien un nouveau stand peut en avoir
+    const maxIci = itemDe?.tables && rangDe && !rangDe.a && !un?.libre ? maxTables(rangDe.items!, itemDe.id, rangDe) : 0
+    const nouveauIci = un && un.libre && un.t === "table" && rangDe && !rangDe.a && itemDe
+        ? { max: maxTables(rangDe.items!.map((i) => (i.id === itemDe.id ? { id: i.id, n: "?", tables: [i.vide ? ((i.w ?? 0) >= LONG.g - 0.001 ? "g" : "p") : (i.tables?.[0] ?? "p")] as ("p" | "g")[] } : i)), itemDe.id, rangDe) } : null
     const hauteur = plein ? "calc(100vh - 200px)" : etroit ? 460 : "min(78vh, 820px)"
 
     return (
@@ -965,7 +979,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                             {un?.rang && rangDe && <p style={T.info}>{terrainRang ? libRang(rangDe, els) : "Rangée de " + ((rangDe.tt ?? "p") === "g" ? "grandes" : "petites") + " tables"}{terrainRang && infoRang && itemDe && (() => { const o = infoRang.out.find((x) => x.it.id === itemDe.id); return o && !rangDe.bout ? ` · accroche à ${nf(o.s)} m de l’allée principale` : "" })()}</p>}
                         </div>
 
-                        {(sel.some((e) => e.t === "table" || e.t === "emp") && !un?.obst) && <label style={{ display: "block" }}><span style={label}>Exposant</span>
+                        {(sel.some((e) => e.t === "table" || e.t === "emp") && !un?.obst && !nouveauIci) && <label style={{ display: "block" }}><span style={label}>Exposant</span>
                             <select value={(un && exposantDe(un.n)?.id) || ""} onChange={(e) => attribuer(e.target.value)} style={{ ...input, padding: "8px 10px", fontSize: 14 }}>
                                 <option value="">— Libre —</option>
                                 {exposantsTries.map((d) => <option key={d.id} value={d.id}>{d.stand ? d.stand + " · " : ""}{d.nom}</option>)}
@@ -974,7 +988,23 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                         {itemDe?.tables && !un?.libre && <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                             <button style={small()} disabled={valeur(itemDe.tables) <= 1} onClick={() => majRang(rangDe!.id, (its) => ajusterTables(its, itemDe.id, valeur(itemDe.tables!) - 1, rangDe!))}>−</button>
                             <span style={{ ...T.titre, minWidth: 18, textAlign: "center" }}>{valeur(itemDe.tables)}</span><span style={T.info}>table{valeur(itemDe.tables) > 1 ? "s" : ""} ({itemDe.tables.map((t) => (t === "g" ? "G" : "P")).join("+")})</span>
-                            <button style={small()} onClick={() => majRang(rangDe!.id, (its) => ajusterTables(its, itemDe.id, valeur(itemDe.tables!) + 1, rangDe!))}>+</button>
+                            <button style={small()} disabled={valeur(itemDe.tables) >= maxIci} onClick={() => majRang(rangDe!.id, (its) => ajusterTables(its, itemDe.id, valeur(itemDe.tables!) + 1, rangDe!))}>+</button>
+                            <span style={T.info}>{valeur(itemDe.tables) >= maxIci ? "rangée pleine ici" : `jusqu’à ${maxIci} ici`}{un?.n && exposantDe(un.n) ? ` · demandé : ${besoinTables(exposantDe(un.n)!)}` : ""}</span>
+                        </div>}
+                        {nouveauIci && <div style={{ display: "grid", gap: 10, borderTop: `1px solid ${C.line}`, paddingTop: 12 }}>
+                            <span style={T.corps}>Nouveau stand ici <span style={T.info}>· jusqu’à {nouveauIci.max} table{nouveauIci.max > 1 ? "s" : ""} à cet endroit</span></span>
+                            <select value={nsExp} onChange={(e) => { setNsExp(e.target.value); const d = demandes.find((x) => x.id === e.target.value); if (d) setNsNb(Math.min(nouveauIci.max, besoinTables(d))) }} style={{ ...input, padding: "8px 10px", fontSize: 14 }}>
+                                <option value="">Choisir l’exposant…</option>
+                                {[...demandes].filter((d) => (d.zone_attribuee || d.zone_1) === zoneDe(un!, vus)).sort((a, b) => Number(!!(a.stand && placees.t[a.stand])) - Number(!!(b.stand && placees.t[b.stand])) || a.nom.localeCompare(b.nom)).map((d) => <option key={d.id} value={d.id}>{d.nom}{d.stand && placees.t[d.stand] ? ` (déjà au ${d.stand} : il sera déplacé)` : ` · ${besoinTables(d)} table(s) demandée(s)`}</option>)}
+                                <optgroup label="Autres zones">{demandes.filter((d) => (d.zone_attribuee || d.zone_1) !== zoneDe(un!, vus)).map((d) => <option key={d.id} value={d.id}>{d.nom} · {d.zone_attribuee || d.zone_1 || "zone ?"}</option>)}</optgroup>
+                            </select>
+                            <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                                <button style={small()} disabled={nsNb <= 1} onClick={() => setNsNb(nsNb - 1)}>−</button>
+                                <span style={{ ...T.titre, minWidth: 18, textAlign: "center" }}>{nsNb}</span><span style={T.info}>table{nsNb > 1 ? "s" : ""}</span>
+                                <button style={small()} disabled={nsNb >= nouveauIci.max} onClick={() => setNsNb(nsNb + 1)}>+</button>
+                                <span style={{ flex: 1 }} />
+                                <button style={{ ...small(), background: C.accent, color: C.accentDark, borderColor: C.accent }} disabled={!nsExp} onClick={() => { attribuer(nsExp, new Set([un!.id]), nsNb); setNsExp("") }}>Créer le stand</button>
+                            </div>
                         </div>}
                         {itemDe && !itemDe.tables && <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                             {champ("Façade (m)", itemDe.w, (v) => majItem(rangDe!.id, itemDe.id, { w: v }), { min: 0.5 })}
