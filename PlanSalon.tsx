@@ -9,7 +9,7 @@ import { box, input, label, btn, small, h2, muted } from "./EspaceMembre.tsx"
 // On règle seulement le nombre de tables ou la façade et la profondeur ; les voisins se décalent.
 // Les obstacles fixes (arbre, poteau…) restent à leur place dans la rangée. Tout est au 0,5 m.
 
-type Item = { id: string; n?: string; w?: number; h?: number; l?: string; fixe?: number; tables?: ("p" | "g")[] }
+type Item = { id: string; n?: string; w?: number; h?: number; l?: string; fixe?: number; tables?: ("p" | "g")[]; vide?: boolean /* place sans table (table manquante) */ }
 export type El = {
     id: string
     t: "table" | "emp" | "allee" | "allee4" | "salle" | "repere" | "fleche" | "texte" | "trait" | "rang" | "origine" | "terrain" | "rail"
@@ -20,13 +20,13 @@ export type El = {
     a?: string; c?: 1 | -1; cote?: 1 | -1; bout?: 1 | -1; d?: number; e?: number; items?: Item[]; tt?: "p" | "g"
     // calculé pour l'affichage
     maj?: number // version de la disposition (reprises automatiques déjà faites)
-    rang?: string; item?: string; deb?: boolean; libre?: boolean; seps?: number[]; v?: number; obst?: boolean
+    rang?: string; item?: string; deb?: boolean; vide?: boolean; libre?: boolean; seps?: number[]; v?: number; obst?: boolean
 }
 type Demande = { id: string; nom: string; profil: string; zone_attribuee?: string | null; zone_1?: string; tables?: number | null; tables_attribuees?: number | null; metres?: number | null; metres_attribues?: number | null; stand?: string | null }
 
 const ZONES = ["Petite salle", "Entre les salles", "Grande salle", "Terrain de sport"]
 const LONG = { p: 1.8, g: 2.25 }, PROF = 0.8
-const REPERES = ["Entrée", "Sortie", "Accueil", "Caisse", "Bar", "Buvette", "Toilettes", "Barnum", "Point d’eau", "Électricité", "Parking exposants"]
+const REPERES = ["Entrée", "Sortie", "Accueil", "Caisse", "Bar", "Buvette", "Toilettes", "Point d’eau", "Électricité", "Parking exposants"]
 const OBSTACLES = ["Arbre", "Poteau", "Regard", "Banc", "Réservé"]
 
 const uid = () => "e" + Math.random().toString(36).slice(2, 9)
@@ -170,6 +170,7 @@ function migrer(els0: El[]): [El[], boolean] {
         for (const al of allees) r3 = [...r3, ...boutsManquants(al, r3)]
         r3 = r3.map((e) => (e.t === "allee4" ? { ...e, maj: 3 } : e))
     }
+    if (r3.some((e) => e.t === "repere" && /barnum/i.test(e.l ?? ""))) { fait = true; r3 = r3.filter((e) => !(e.t === "repere" && /barnum/i.test(e.l ?? ""))) }
     return [r3, fait]
 }
 const tailleItem = (it: Item): [number, number] => (it.tables ? [longueur(it.tables), PROF] : [it.w ?? 3, it.h ?? 3])
@@ -195,7 +196,7 @@ export function deplier(els: El[]): El[] {
     const res: El[] = []
     for (const e of els) {
         if (e.t === "terrain") continue
-        if (e.t !== "rang") { res.push(e); continue }
+        if (e.t !== "rang") { res.push(e.t === "emp" && !e.n ? { ...e, libre: true } : e); continue }
         const f = cadreRang(e, els); if (!f) continue
         const { out, fin } = disposer(e, els)
         const prof = Math.max(e.a ? 1 : PROF, ...out.map((o) => o.h)), deb = fin > f.L + 0.001
@@ -203,7 +204,7 @@ export function deplier(els: El[]): El[] {
         res.push(rail(Math.max(f.Lr, 0.5), e.a ? prof : PROF))
         for (const o of out) {
             const it = o.it, cx = f.S[0] + f.u[0] * (o.s + o.w / 2) + (f.n[0] * o.h) / 2, cy = f.S[1] + f.u[1] * (o.s + o.w / 2) + (f.n[1] * o.h) / 2
-            const v: El = { id: e.id + "/" + it.id, t: it.tables ? "table" : it.l ? "repere" : "emp", x: cx, y: cy, w: o.w, h: o.h, r: f.r, n: it.n, l: it.l, rang: e.id, item: it.id, z: e.a ? "Terrain de sport" : undefined, deb: deb && o.s + o.w > f.L + 0.001, libre: !it.n && !it.l, obst: !!it.l }
+            const v: El = { id: e.id + "/" + it.id, t: it.tables || it.vide ? "table" : it.l ? "repere" : "emp", vide: it.vide, x: cx, y: cy, w: o.w, h: o.h, r: f.r, n: it.n, l: it.l, rang: e.id, item: it.id, z: e.a ? "Terrain de sport" : undefined, deb: deb && o.s + o.w > f.L + 0.001, libre: !it.n && !it.l, obst: !!it.l }
             if (it.tables) { v.v = valeur(it.tables); let s = 0; v.seps = it.tables.slice(0, -1).map((t) => (s = net(s + LONG[t]))) }
             res.push(v)
         }
@@ -251,7 +252,7 @@ function dessin(els: El[], noms: Record<string, string>, s: Style, o: { echelle:
         }
         const fill = e.libre ? "transparent" : e.t === "table" ? s.table : e.t === "allee" ? s.allee : e.t === "emp" ? s.emp : e.t === "repere" ? s.repere : "none"
         const dash = e.t === "allee4" ? "0.6 0.4" : e.t === "allee" ? "0.25 0.2" : e.libre ? `${3 * k} ${3 * k}` : undefined
-        out.push(<polygon key={e.id} data-id={e.id} points={pts} fill={fill} stroke={e.libre && !ch ? s.discret : st} strokeWidth={sw} strokeDasharray={dash} />)
+        out.push(<polygon key={e.id} data-id={e.id} points={pts} fill={e.vide ? "transparent" : fill} stroke={e.libre && !ch ? s.discret : st} strokeWidth={sw} strokeDasharray={dash} opacity={e.vide && !ch ? (o.papier ? 0 : 0.45) : 1} />)
         // limites entre les tables d'un même stand : pointillé
         if (e.seps?.length) {
             const a = rad(e.r), u = [Math.cos(a), Math.sin(a)], n = [-Math.sin(a), Math.cos(a)], h = (e.h ?? 0) / 2
@@ -267,7 +268,7 @@ function dessin(els: El[], noms: Record<string, string>, s: Style, o: { echelle:
         const lignes: string[] = []
         let taille = Math.max(0.35, Math.min(0.9, Math.min(Math.max(w, h) / 9, Math.min(w, h) / 3.2)))
         if (e.t === "table") {
-            if (e.libre) { if (o.papier) continue; lignes.push("libre"); taille = 0.3 }
+            if (e.libre) { if (o.papier) continue; lignes.push(e.vide ? "sans table" : "libre"); taille = 0.3 }
             else if (e.n) { lignes.push(e.n); taille = 0.45 }
         } else if (e.t === "emp") {
             if (e.n) lignes.push(e.n); if (e.n && noms[e.n]) lignes.push(noms[e.n]); else if (e.libre) lignes.push("libre")
@@ -505,7 +506,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                 const ids = new Set(choisis.filter((v) => v.rang === rg.id).map((v) => v.item!))
                 let items = libererAilleurs(rg.items ?? [])
                 if (!ids.size) return { ...rg, items }
-                items = items.map((i) => (ids.has(i.id) ? { ...i, n, l: undefined, w: d && !i.tables ? Math.max(2, r05(besoinM2(d) / (i.h || rg.h || 5))) : i.w } : i))
+                items = items.map((i) => (!ids.has(i.id) ? i : i.vide ? { id: i.id, n, tables: [(i.w ?? 0) >= LONG.g - 0.001 ? "g" : "p"] as ("p" | "g")[] } : { ...i, n, l: undefined, w: d && !i.tables ? Math.max(2, r05(besoinM2(d) / (i.h || rg.h || 5))) : i.w }))
                 // en salle : les tables choisies d'une même rangée forment un seul stand
                 const tab = items.filter((i) => ids.has(i.id) && i.tables)
                 if (tab.length > 1) { const fus = { ...tab[0], tables: tab.flatMap((i) => i.tables!) }; items = items.filter((i) => !ids.has(i.id) || i.id === tab[0].id).map((i) => (i.id === tab[0].id ? fus : i)) }
@@ -548,27 +549,48 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         attribuer(d.id, new Set([v.id])); setAPlacer(null)
     }
     // met un stand de salle à n tables (en unités de petites tables), en prenant/rendant des tables libres juste après
+    // met un stand de salle à n tables (en petites tables) en prenant les tables libres ou les places vides de la rangée,
+    // ou en rendant des tables libres ; la rangée ne dépasse jamais son emprise (il prend ce qui tient)
+    const manqueRef = React.useRef(0)
     function ajusterTables(items: Item[], iid: string, n: number, rg: El): Item[] {
+        for (let m = n; m >= 1; m--) {
+            const r = essaiTables(items, iid, m, rg)
+            if (disposer({ ...rg, items: r }).fin <= (rg.w ?? 0) + 0.001 || m === 1) { manqueRef.current = n - m; return r }
+        }
+        return items
+    }
+    function essaiTables(items: Item[], iid: string, n: number, rg: El): Item[] {
         const i = items.findIndex((x) => x.id === iid); if (i < 0) return items
         const tables = tablesPour(n, rg.tt ?? "p"), avant = longueur(items[i].tables ?? [])
-        let r = items.map((x, k) => (k === i ? { ...x, tables } : x))
+        let r = items.map((x, k) => (k === i ? { ...x, tables, vide: undefined } : x))
         let aRendre = net(longueur(tables) - avant)
-        // on consomme les tables libres qui suivent (ou qui précèdent s'il n'y en a pas après)
-        const libre = (x: Item) => x.tables && !x.n && !x.l
+        const prenable = (x: Item) => (x.tables && !x.n && !x.l) || x.vide
+        const lg = (x: Item) => (x.vide ? x.w ?? LONG.p : longueur(x.tables!))
+        // on prend d'abord ce qui suit le stand, puis ce qui le précède
         while (aRendre > 0.001) {
-            let k = r.findIndex((x, j) => j > r.findIndex((y) => y.id === iid) && libre(x))
-            if (k < 0) k = r.findIndex((x) => libre(x)); if (k < 0) break
-            aRendre = net(aRendre - longueur(r[k].tables!)); r = r.filter((_, j) => j !== k)
+            const pos = r.findIndex((y) => y.id === iid)
+            let k = r.findIndex((x, j) => j > pos && prenable(x))
+            if (k < 0) k = r.map((x, j) => j < pos && prenable(x)).lastIndexOf(true); if (k < 0) break
+            aRendre = net(aRendre - lg(r[k])); r = r.filter((_, j) => j !== k)
         }
         if (aRendre < -0.001) {
             const pos = r.findIndex((y) => y.id === iid) + 1, ajout: Item[] = []
             let manque = -aRendre; const tt = rg.tt ?? "p"
             while (manque >= LONG[tt] - 0.001) { ajout.push({ id: uid(), tables: [tt] }); manque = net(manque - LONG[tt]) }
-            if (manque >= LONG.p - 0.001) ajout.push({ id: uid(), tables: ["p"] })
+            if (manque >= LONG.p - 0.001) { ajout.push({ id: uid(), tables: ["p"] }); manque = net(manque - LONG.p) }
+            if (manque > 0.001) ajout.push({ id: uid(), vide: true, w: manque, h: PROF })
             r = [...r.slice(0, pos), ...ajout, ...r.slice(pos)]
         }
         return r
     }
+    React.useEffect(() => { if (manqueRef.current > 0) { setMsg({ t: `Plus de place dans cette rangée : il manque ${manqueRef.current} table(s). Libérez ou retirez des tables, ou mettez l’exposant ailleurs.`, err: true }); manqueRef.current = 0 } }, [els])
+    // retirer / remettre une table (la place reste dans l'emprise de la rangée)
+    const retirerTable = (v: El) => majRang(v.rang!, (its) => its.map((i) => (i.id === v.item ? { id: i.id, vide: true, w: longueur(i.tables ?? ["p"]), h: PROF } : i)))
+    const remettreTable = (v: El, t: "p" | "g") => majRang(v.rang!, (its) => its.flatMap((i): Item[] => {
+        if (i.id !== v.item) return [i]
+        const place = i.w ?? LONG.p, reste = net(place - LONG[t])
+        return [{ id: i.id, tables: [t] }, ...(reste > 0.001 ? [{ id: uid(), vide: true, w: reste, h: PROF }] : [])]
+    }))
 
     // ——— ajout d'éléments ———
     const centreVue = (): [number, number] => [r05(vue.x + vue.w / 2), r05(vue.y + (vue.w * taille.h) / taille.w / 2)]
@@ -851,7 +873,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const precedente = editions.find((x) => x < edition) ?? edition - 1
     const terrainRang = !!rangDe?.a
     const infoRang = rangDe ? disposer(rangDe, els) : null
-    const nomType = un ? (un.rang ? (un.obst ? "Obstacle fixe" : un.t === "table" ? (un.libre ? "Table libre" : "Stand (tables)") : un.libre ? "Emplacement libre" : "Stand") : ({ table: "Table", emp: "Emplacement", allee: "Allée vendeurs", allee4: "Allée de 4 m", salle: "Salle", repere: "Repère", fleche: "Flèche", texte: "Texte", trait: "Trait", rail: terrainRang ? "Rangée le long de l’allée" : "Rangée de tables" } as any)[un.t]) : ""
+    const nomType = un ? (un.rang ? (un.obst ? "Obstacle fixe" : un.t === "table" ? (un.vide ? "Place sans table" : un.libre ? "Table libre" : "Stand (tables)") : un.libre ? "Emplacement libre" : "Stand") : ({ table: "Table", emp: "Emplacement", allee: "Allée vendeurs", allee4: "Allée de 4 m", salle: "Salle", repere: "Repère", fleche: "Flèche", texte: "Texte", trait: "Trait", rail: terrainRang ? "Rangée le long de l’allée" : "Rangée de tables" } as any)[un.t]) : ""
 
     const nomExp = (n?: string) => (n ? noms[n] : undefined)
     const exposantsTries = [...demandes].sort((a, b) => (a.stand && b.stand ? triStand(a.stand, b.stand) : a.stand ? -1 : b.stand ? 1 : a.nom.localeCompare(b.nom)))
@@ -968,6 +990,8 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                             <button style={small()} title="Vers le bout de la rangée" onClick={() => decaler(un, 1)}>▶</button>
                             {un.n && exposantDe(un.n) && <button style={small()} onClick={() => { setAPlacer(exposantDe(un.n)!.id); setChoix(new Set()) }}>Déplacer ailleurs</button>}
                             {!un.libre && !un.obst && <button style={small(true)} onClick={() => attribuer("")}>Libérer</button>}
+                            {un.libre && un.t === "table" && !un.vide && <button style={small()} onClick={() => retirerTable(un)}>Retirer la table (manquante)</button>}
+                            {un.vide && <><button style={small()} disabled={(un.w ?? 0) < LONG.p - 0.001} onClick={() => remettreTable(un, "p")}>Remettre une petite table</button>{(un.w ?? 0) >= LONG.g - 0.001 && <button style={small()} onClick={() => remettreTable(un, "g")}>Remettre une grande table</button>}</>}
                             {(un.obst || (un.libre && !un.tables && un.t === "emp")) && <button style={small(true)} onClick={supprimer}>Supprimer</button>}
                         </div>}
 
