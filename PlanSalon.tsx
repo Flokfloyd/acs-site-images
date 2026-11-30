@@ -858,34 +858,30 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const enCours = aPlacer ? demandes.find((d) => d.id === aPlacer) : null
     // typographie des panneaux : titre 16, texte 14, informations 12,5 en gris
     const T = { titre: { fontSize: 16, fontWeight: 600, color: C.txt } as React.CSSProperties, corps: { fontSize: 14, color: C.txt } as React.CSSProperties, info: { fontSize: 12.5, color: C.mute, lineHeight: 1.45, margin: 0 } as React.CSSProperties }
+    // les cases de la barre de commandes : même hauteur, même police
+    const case_: React.CSSProperties = { height: 38, boxSizing: "border-box", display: "inline-flex", alignItems: "center", padding: "0 10px", fontSize: 13.5, fontFamily: "inherit", lineHeight: 1, background: "transparent", color: C.txt, border: `1px solid ${C.line}`, borderRadius: 0, cursor: "pointer", whiteSpace: "nowrap" }
+    const caseActive: React.CSSProperties = { ...case_, background: C.accent, color: C.accentDark, borderColor: C.accent, fontWeight: 600 }
     const hauteur = plein ? "calc(100vh - 200px)" : etroit ? 460 : "min(78vh, 820px)"
 
     return (
         <div ref={pleinRef} style={plein ? { position: "fixed", inset: 0, zIndex: 3000, background: C.bg, padding: 12, overflow: "auto", display: "grid", gap: 10, alignContent: "start" } : { display: "grid", gap: 14 }}>
-            <div style={{ ...box, display: "grid", gap: 12 }}>
-                <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
-                    <div><h2 style={{ ...h2, margin: 0 }}>Plan du salon</h2>
-                        <p style={muted}>Placez les exposants sur les tables et le long des allées ; tout est au 0,5 m. <span style={{ color: C.accent }}>{etat}</span></p></div>
-                    <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                        <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...input, width: "auto", padding: "8px 10px" }}>{[...new Set([...editions, edition + 1])].sort((a, b) => b - a).map((x) => <option key={x} value={x}>Édition {x}</option>)}</select>
-                        <button style={small()} onClick={() => imprimer(els, vus, noms, demandes, edition)}>Imprimer (A3 paysage)</button>
-                        <button style={{ ...small(), padding: "7px 9px", lineHeight: 0 }} title={plein ? "Quitter le plein écran" : "Plein écran"} aria-label={plein ? "Quitter le plein écran" : "Plein écran"} onClick={basculerPlein}>
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">{plein
-                                ? <path d="M6 1v5H1M10 1v5h5M6 15v-5H1M10 15v-5h5" />
-                                : <path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" />}</svg></button>
-                    </div>
-                </div>
+            <div style={{ ...box, display: "grid", gap: 14 }}>
+                <div><h2 style={{ ...h2, margin: 0 }}>Plan du salon</h2>
+                    <p style={muted}>Placez les exposants sur les tables et le long des allées ; tout est au 0,5 m. <span style={{ color: C.accent }}>{etat}</span></p></div>
                 {vide && <div style={{ border: `1px dashed ${C.accent}`, padding: 14, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
                     <span>Pas encore de plan pour {edition}.</span>
-                    <button style={btn()} onClick={() => copierDepuis(precedente)}>Repartir du plan {precedente}</button>
-                    <button style={small()} onClick={() => copierDepuis(null)}>Plan vide</button>
+                    <button style={caseActive} onClick={() => copierDepuis(precedente)}>Repartir du plan {precedente}</button>
+                    <button style={case_} onClick={() => copierDepuis(null)}>Plan vide</button>
                 </div>}
-                {msg && <p style={{ ...muted, color: msg.err ? C.danger : C.accent }}>{msg.t}</p>}
-                <div style={groupe}>
-                    <button style={mode === "placer" ? { ...small(), background: C.accent, color: C.bg, borderColor: C.accent } : small()} onClick={() => { setMode("placer"); setChoix(new Set()); setAPlacer(null) }}>Placer les exposants</button>
-                    <button style={mode === "disposer" ? { ...small(), background: C.accent, color: C.bg, borderColor: C.accent } : small()} onClick={() => { setMode("disposer"); setChoix(new Set()); setAPlacer(null) }}>Modifier la disposition</button>
-                    <span style={{ flex: 1 }} />
-                    {mode === "placer" && <button style={small()} onClick={repartir}>Placer tout automatiquement</button>}
+                {msg && <p style={{ ...muted, margin: 0, color: msg.err ? C.danger : C.accent }}>{msg.t}</p>}
+                {/* une seule ligne de commandes, toutes à la même hauteur */}
+                <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                    <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...case_, paddingRight: 8, background: C.bg, colorScheme: "dark" }}>{[...new Set([...editions, edition + 1])].sort((a, b) => b - a).map((x) => <option key={x} value={x}>{x}</option>)}</select>
+                    <div style={{ display: "inline-flex" }}>
+                        <button title="Placer les exposants" style={mode === "placer" ? caseActive : case_} onClick={() => { setMode("placer"); setChoix(new Set()); setAPlacer(null) }}>Placement</button>
+                        <button title="Modifier la disposition (allées, rangées, repères)" style={{ ...(mode === "disposer" ? caseActive : case_), marginLeft: -1 }} onClick={() => { setMode("disposer"); setChoix(new Set()); setAPlacer(null) }}>Disposition</button>
+                    </div>
+                    {mode === "placer" && <button style={case_} title="Placer automatiquement tous les exposants" onClick={repartir}>Tout placer</button>}
                     {mode === "disposer" && <select value="" onChange={(e) => {
                         const v = e.target.value; e.target.value = ""
                         if (v === "rangp") ajouter({ t: "rang", w: 10.8, h: PROF, tt: "p", e: 0 })
@@ -896,14 +892,20 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                         else if (v === "fleche") ajouter({ t: "fleche" })
                         else if (v === "texte") ajouter({ t: "texte", w: 4, h: 1, l: "Texte" })
                         else if (v) ajouter({ t: "repere", w: 3, h: 2, l: v })
-                    }} style={{ ...small(), background: C.bg }}>
+                    }} style={{ ...case_, background: C.bg, colorScheme: "dark" }}>
                         <option value="">+ Ajouter…</option>
                         <optgroup label="Salles"><option value="rangp">Rangée de petites tables (1,80)</option><option value="rangg">Rangée de grandes tables (2,25)</option><option value="allee">Allée vendeurs</option></optgroup>
                         <optgroup label="Terrain"><option value="allee4">Allée de 4 m</option></optgroup>
                         <optgroup label="Entre les salles"><option value="emp">Emplacement</option></optgroup>
                         <optgroup label="Repères">{REPERES.map((r) => <option key={r}>{r}</option>)}<option value="fleche">Flèche (cheminement)</option><option value="texte">Texte</option></optgroup>
                     </select>}
-                    {mode === "disposer" && <button style={small()} onClick={renumeroter}>Renuméroter dans l’ordre de visite</button>}
+                    {mode === "disposer" && <button style={case_} onClick={renumeroter}>Renuméroter</button>}
+                    <span style={{ flex: 1 }} />
+                    <button style={case_} title="Imprimer en A3 paysage" onClick={() => imprimer(els, vus, noms, demandes, edition)}>Imprimer</button>
+                    <button style={{ ...case_, width: 38, padding: 0, justifyContent: "center" }} title={plein ? "Quitter le plein écran" : "Plein écran"} aria-label={plein ? "Quitter le plein écran" : "Plein écran"} onClick={basculerPlein}>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">{plein
+                            ? <path d="M6 1v5H1M10 1v5h5M6 15v-5H1M10 15v-5h5" />
+                            : <path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" />}</svg></button>
                 </div>
             </div>
 
