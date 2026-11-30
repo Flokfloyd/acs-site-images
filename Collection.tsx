@@ -1531,7 +1531,7 @@ export function pagesEtiquettes(plantes: Plante[], o: OptEtq) {
         const bloc: (Plante | null)[] = file.slice(pg * places.length, (pg + 1) * places.length)
         while (bloc.length < places.length) bloc.push(null)
         svg += `<section class="feuille"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595.28 841.89" width="210mm" height="297mm">${ico}
-<g font-family="'Roboto Condensed','Arial Narrow',sans-serif" fill="#111">
+<g class="etq" fill="#111">
 <text x="18" y="22" font-size="7" font-weight="700" letter-spacing="0.4">${echXml(o.auteur.toUpperCase())}</text>
 <text x="18" y="32" font-size="6.3">${echXml(o.titre)} · ${date}</text>
 <line x1="18" y1="36.5" x2="250" y2="36.5" stroke="#111" stroke-width="0.4"/>
@@ -1555,8 +1555,11 @@ export function ouvrirImpression(plantes: Plante[], o: OptEtq) {
     if (!w) return false
     w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Étiquettes ${echXml(o.titre)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,500;0,700;1,300;1,500&display=swap" rel="stylesheet">
 <style>
+/* polices du gabarit LINAD : Swis721 Lt BT (et son italique) si elle est installée sur l'ordinateur qui imprime ;
+   sinon Roboto Light, la plus proche disponible partout */
+.etq { font-family: 'Swis721 Lt BT', 'Swiss721BT-Light', 'Swiss 721 Light', 'Roboto', 'Helvetica Neue', Arial, sans-serif; font-weight: 300 }
 @page { size: A4; margin: 0 }
 html, body { margin: 0; padding: 0; background: #e9e5df }
 .feuille { width: 210mm; height: 297mm; margin: 10mm auto; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); page-break-after: always; break-after: page; overflow: hidden }
