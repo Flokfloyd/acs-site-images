@@ -1038,21 +1038,28 @@ const subEtiquette = (p: Plante, genres: Genres): number | null => {
     return g >= 1 && g <= 5 ? g : null
 }
 type SourceEtq = "collection" | "tout" | "semis" | "affichee"
+const Etape = ({ n, titre, children }: { n: number; titre: string; children: React.ReactNode }) => (
+    <div style={{ marginTop: 18 }}>
+        <div style={{ display: "flex", gap: 10, alignItems: "baseline", marginBottom: 10 }}><span style={{ fontFamily: serif, fontSize: 20, color: C.accent, lineHeight: 1 }}>{n}</span><span style={{ fontWeight: 600, fontSize: 16 }}>{titre}</span></div>
+        {children}
+    </div>
+)
 function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj, onFermer }: { liste: Plante[]; plantes: Plante[]; vue: Vue; auteur: string; genres: Genres; client: any; onMaj: () => void; onFermer: () => void }) {
-    const [source, setSource] = React.useState<SourceEtq>(vue === "semis" ? "semis" : "collection")
+    // une seule sélection, qui se garde quand on change d'onglet : on peut mélanger collection et semis sur une planche
+    const [onglet, setOnglet] = React.useState<SourceEtq>(vue === "semis" ? "semis" : "collection")
+    const [recherche, setRecherche] = React.useState("")
     const parNom = (l: Plante[]) => [...l].sort((a, b) => a.espece.localeCompare(b.espece))
-    const src = source === "affichee" ? liste
-        : source === "semis" ? plantes.filter((p) => p.statut === "semis").sort((a, b) => cleDate(b.semis).localeCompare(cleDate(a.semis)) || a.espece.localeCompare(b.espece))
-        : source === "tout" ? parNom(plantes.filter(enCollection))
-        : parNom(plantes.filter((p) => p.statut !== "semis"))
+    const semisTries = React.useMemo(() => plantes.filter((p) => p.statut === "semis").sort((a, b) => cleDate(b.semis).localeCompare(cleDate(a.semis)) || a.espece.localeCompare(b.espece)), [plantes])
+    const collectionTriee = React.useMemo(() => parNom(plantes.filter((p) => p.statut !== "semis")), [plantes])
+    const src = onglet === "affichee" ? liste : onglet === "semis" ? semisTries : collectionTriee
     const [paysForce, setPaysForce] = React.useState<Record<string, string>>({})
     const [verifPays, setVerifPays] = React.useState(false)
     const [garderPays, setGarderPays] = React.useState(false)
     const lots = React.useMemo(() => {
         const m = new Map<string, number>()
-        for (const p of src) if (p.statut === "semis" && p.semis) m.set(p.semis, (m.get(p.semis) || 0) + 1)
+        for (const p of semisTries) if (p.semis) m.set(p.semis, (m.get(p.semis) || 0) + 1)
         return [...m.entries()].sort((a, b) => cleDate(b[0]).localeCompare(cleDate(a[0])))
-    }, [src])
+    }, [semisTries])
     const [lot, setLot] = React.useState("")
     const [sansLevee, setSansLevee] = React.useState(true)
     const [selon, setSelon] = React.useState(false)
@@ -1060,19 +1067,26 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
     const [contours, setContours] = React.useState(true)
     const [police, setPolice] = React.useState(() => { try { return localStorage.getItem("acs-etiquettes-police") || "swiss" } catch { return "swiss" } })
     const choisirPolice = (v: string) => { setPolice(v); try { localStorage.setItem("acs-etiquettes-police", v) } catch {} }
-    const [choix, setChoix] = React.useState<Set<string> | null>(null)
+    const [choix, setChoix] = React.useState<Set<string>>(() => new Set())
     const [msg, setMsg] = React.useState("")
-    const base = src.filter((p) => (!lot || p.semis === lot) && !(sansLevee && p.statut === "semis" && ((p.nb_vivants != null && p.nb_vivants === 0) || (p.nb_vivants == null && p.nb_leves === 0))))
-    const coches = base.filter((p) => !choix || choix.has(p.id!))
+    const mort = (p: Plante) => p.statut === "semis" && ((p.nb_vivants != null && p.nb_vivants === 0) || (p.nb_vivants == null && p.nb_leves === 0))
+    const rq = recherche.trim().toLowerCase()
+    // ce qui est affiché dans la liste à cocher (onglet, lot, recherche)
+    const base = src.filter((p) => (onglet !== "semis" || !lot || p.semis === lot) && !(sansLevee && mort(p)) && (!rq || [p.espece, p.n_collecte, p.code, p.origine].some((v) => (v || "").toLowerCase().includes(rq))))
+    // ce qui sera imprimé : toutes les plantes cochées, collection puis semis, quel que soit l'onglet affiché
+    const coches = [...collectionTriee, ...semisTries].filter((p) => choix.has(p.id!))
+    const nbCol = coches.filter((p) => p.statut !== "semis").length, nbSem = coches.length - nbCol
     const items = coches.map((p) => ({ ...p, _pays: paysForce[p.id!] ?? paysPlante(p, genres), _sub: subEtiquette(p, genres) } as Plante)).flatMap((p) => Array(Math.max(1, Math.min(50, selon ? (p.statut === "semis" ? p.nb_vivants ?? p.nb_leves ?? 1 : p.exemplaires ?? 1) : 1))).fill(p))
     const manques = coches.filter((p) => tempEtiquette(p) == null || !paysPlante(p, genres))
-    const bascule = (id: string) => setChoix((c) => { const n = new Set(c ?? base.map((p) => p.id!)); n.has(id) ? n.delete(id) : n.add(id); return n })
+    const bascule = (id: string) => setChoix((c) => { const n = new Set(c); n.has(id) ? n.delete(id) : n.add(id); return n })
+    const cocherAffiches = (oui: boolean) => setChoix((c) => { const n = new Set(c); for (const p of base) oui ? n.add(p.id!) : n.delete(p.id!); return n })
+    const tousCoches = base.length > 0 && base.every((p) => choix.has(p.id!))
     // pays absents de la localité : complétés d’après le genre, à vérifier avant impression
     const aVerifier = coches.filter((p) => !paysDe(p.origine))
     const imprimer = (confirme = false) => {
         if (!items.length) return setMsg("Aucune étiquette à imprimer.")
         if (aVerifier.length && !confirme) return setVerifPays(true)
-        const titre = lot ? `Semis du ${lot}` : source === "semis" ? "Semis" : "Collection"
+        const titre = nbCol && nbSem ? "Collection et semis" : nbSem ? (lots.length && coches.every((p) => p.semis === coches[0].semis) ? `Semis du ${coches[0].semis}` : "Semis") : "Collection"
         if (!ouvrirImpression(items, { debut, contours, titre, auteur, police })) setMsg("Le navigateur a bloqué la fenêtre d’impression : autorisez les fenêtres pour ce site.")
         else setMsg("")
     }
@@ -1119,36 +1133,50 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
                 <h3 style={{ fontFamily: serif, fontSize: 22, margin: 0, fontWeight: 600 }}>Étiquettes à piquer</h3>
                 <button onClick={onFermer} style={{ background: "none", border: "none", color: C.mute, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
             </div>
-            <p style={{ margin: "6px 0 0", fontSize: 14, color: C.mute }}>Planche A4 de 44 étiquettes (gabarit LINAD) : n° de substrat dans le rond, nom latin, n° de collecte, température minimale, pays, date et exposition. Le mélange 6 (semis) n’est jamais imprimé : la plante prend le mélange 1 à 5 de son genre.</p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 230px), 1fr))", gap: 12, marginTop: 14 }}>
-                <div><label style={etiquette}>Plantes</label><select value={source} onChange={(e) => { setSource(e.target.value as SourceEtq); setLot(""); setChoix(null) }} style={champ}>
-                    <option value="collection">Collection, sans les semis ({plantes.filter((p) => p.statut !== "semis").length})</option>
-                    <option value="tout">Collection et semis levés ({plantes.filter(enCollection).length})</option>
-                    <option value="semis">Semis ({plantes.filter((p) => p.statut === "semis").length})</option>
-                    <option value="affichee">Liste affichée, avec recherche et filtres ({liste.length})</option>
-                </select></div>
-                {lots.length > 0 && <div><label style={etiquette}>Lot de semis</label><select value={lot} onChange={(e) => { setLot(e.target.value); setChoix(null) }} style={champ}><option value="">Tous les lots affichés</option>{lots.map(([d, n]) => <option key={d} value={d}>Semis du {d} ({n})</option>)}</select></div>}
-                <div><label style={etiquette}>Commencer à l’étiquette</label><input type="number" min={1} max={44} value={debut} onChange={(e) => setDebut(Math.max(1, Math.min(44, Number(e.target.value) || 1)))} style={champ} /><div style={{ fontSize: 12, color: C.mute, marginTop: 4 }}>Pour finir une planche entamée (1 à 22 à gauche, 23 à 44 à droite).</div></div>
-                <div><label style={etiquette}>Police du texte</label><select value={police} onChange={(e) => choisirPolice(e.target.value)} style={champ}>{POLICES_ETQ.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select><div style={{ fontSize: 12, color: C.mute, marginTop: 4 }}>Le reste de l’étiquette (tailles, rond du substrat, pictos) ne change pas.</div></div>
-                <div style={{ display: "grid", gap: 8, alignContent: "start", paddingTop: 18 }}>
-                    <label style={ligne}><input type="checkbox" style={coche} checked={sansLevee} onChange={(e) => setSansLevee(e.target.checked)} />Ignorer les semis sans plant vivant</label>
-                    <label style={ligne}><input type="checkbox" style={coche} checked={selon} onChange={(e) => setSelon(e.target.checked)} />Une étiquette par plant (exemplaires ou vivants)</label>
-                    <label style={ligne}><input type="checkbox" style={coche} checked={contours} onChange={(e) => setContours(e.target.checked)} />Imprimer les traits de découpe</label>
+            <p style={{ margin: "6px 0 0", fontSize: 14, color: C.mute }}>Planche A4 de 44 étiquettes (gabarit LINAD). Cochez les plantes à imprimer, de la collection comme des semis : la sélection se garde quand on change d’onglet.</p>
+
+            <Etape n={1} titre="Choisir les plantes">
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                    {([["collection", `Collection (${collectionTriee.length})`], ["semis", `Semis (${semisTries.length})`], ["affichee", `Liste affichée (${liste.length})`]] as [SourceEtq, string][]).map(([k, t]) => (
+                        <button key={k} onClick={() => { setOnglet(k); setLot("") }} style={{ ...petit(), background: onglet === k ? C.accent : "transparent", color: onglet === k ? C.accentDark : C.txt, borderColor: onglet === k ? C.accent : C.line, fontWeight: onglet === k ? 600 : 400 }}>{t}</button>))}
                 </div>
-            </div>
-            <div style={{ marginTop: 14, border: `1px solid ${C.line}`, maxHeight: 240, overflowY: "auto" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 8, padding: "8px 12px", borderBottom: `1px solid ${C.line}`, fontSize: 13, color: C.mute, position: "sticky", top: 0, background: C.panel }}>
-                    <span>{coches.length} plante{coches.length > 1 ? "s" : ""} sur {base.length}</span>
-                    <span><button style={{ ...petit(), padding: "3px 8px" }} onClick={() => setChoix(null)}>Tout</button> <button style={{ ...petit(), padding: "3px 8px" }} onClick={() => setChoix(new Set())}>Aucune</button></span>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 230px), 1fr))", gap: 10, marginTop: 10 }}>
+                    <input value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher (nom, n° de collecte, localité…)" style={champ} aria-label="Rechercher une plante" />
+                    {onglet === "semis" && lots.length > 0 && <select value={lot} onChange={(e) => setLot(e.target.value)} style={champ} aria-label="Lot de semis"><option value="">Tous les lots</option>{lots.map(([d, n]) => <option key={d} value={d}>Semis du {d} ({n})</option>)}</select>}
+                    <label style={{ ...ligne, alignSelf: "center" }}><input type="checkbox" style={coche} checked={sansLevee} onChange={(e) => setSansLevee(e.target.checked)} />Masquer les semis sans plant vivant</label>
                 </div>
-                {base.slice(0, 600).map((p) => (
-                    <label key={p.id} style={{ ...ligne, padding: "6px 12px", borderBottom: `1px solid ${C.line}` }}>
-                        <input type="checkbox" style={coche} checked={!choix || choix.has(p.id!)} onChange={() => bascule(p.id!)} />
-                        <span style={{ flex: 1, minWidth: 0 }}><NomEspece p={p} /></span>
-                        <span style={{ fontSize: 12, color: C.mute, whiteSpace: "nowrap" }}>{[p.n_collecte, p.statut === "semis" ? p.semis : p.code].filter(Boolean).join(" · ")}</span>
-                    </label>
-                ))}
+                <div style={{ marginTop: 10, border: `1px solid ${C.line}`, maxHeight: 300, overflowY: "auto" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, padding: "8px 12px", borderBottom: `1px solid ${C.line}`, fontSize: 13, color: C.mute, position: "sticky", top: 0, background: C.panel, zIndex: 1 }}>
+                        <label style={{ ...ligne, fontSize: 13 }}><input type="checkbox" style={coche} checked={tousCoches} onChange={(e) => cocherAffiches(e.target.checked)} />Tout cocher ({base.length} affichée{base.length > 1 ? "s" : ""})</label>
+                    </div>
+                    {!base.length && <p style={{ margin: 0, padding: "10px 12px", fontSize: 14, color: C.mute }}>Aucune plante ne correspond.</p>}
+                    {base.slice(0, 800).map((p) => (
+                        <label key={p.id} style={{ ...ligne, padding: "6px 12px", borderBottom: `1px solid ${C.line}`, background: choix.has(p.id!) ? "rgba(155,189,138,0.10)" : undefined }}>
+                            <input type="checkbox" style={coche} checked={choix.has(p.id!)} onChange={() => bascule(p.id!)} />
+                            <span style={{ flex: 1, minWidth: 0 }}><NomEspece p={p} /></span>
+                            <span style={{ fontSize: 12, color: C.mute, whiteSpace: "nowrap" }}>{[p.n_collecte, p.statut === "semis" ? "semis " + (p.semis || "") : p.code].filter(Boolean).join(" · ")}</span>
+                        </label>
+                    ))}
+                </div>
+            </Etape>
+
+            <div style={{ marginTop: 14, padding: "12px 14px", border: `1px solid ${coches.length ? C.accent : C.line}`, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+                <span style={{ fontSize: 15, flex: 1, minWidth: 200 }}>{coches.length
+                    ? <><b>{coches.length} plante{coches.length > 1 ? "s" : ""} sélectionnée{coches.length > 1 ? "s" : ""}</b><span style={{ color: C.mute }}>{" · "}{[nbCol ? `${nbCol} de la collection` : "", nbSem ? `${nbSem} semis` : ""].filter(Boolean).join(" et ")}{" → "}{items.length} étiquette{items.length > 1 ? "s" : ""}</span></>
+                    : <span style={{ color: C.mute }}>Aucune plante sélectionnée : cochez-les dans la liste ci-dessus.</span>}</span>
+                {coches.length > 0 && <button style={petit()} onClick={() => setChoix(new Set())}>Vider la sélection</button>}
             </div>
+
+            <Etape n={2} titre="Mise en page">
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 230px), 1fr))", gap: 12 }}>
+                    <div><label style={etiquette}>Commencer à l’étiquette</label><input type="number" min={1} max={44} value={debut} onChange={(e) => setDebut(Math.max(1, Math.min(44, Number(e.target.value) || 1)))} style={champ} /><div style={{ fontSize: 12, color: C.mute, marginTop: 4 }}>Pour finir une planche entamée (1 à 22 à gauche, 23 à 44 à droite).</div></div>
+                    <div><label style={etiquette}>Police du texte</label><select value={police} onChange={(e) => choisirPolice(e.target.value)} style={champ}>{POLICES_ETQ.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select><div style={{ fontSize: 12, color: C.mute, marginTop: 4 }}>Le reste de l’étiquette ne change pas.</div></div>
+                    <div style={{ display: "grid", gap: 8, alignContent: "start", paddingTop: 18 }}>
+                        <label style={ligne}><input type="checkbox" style={coche} checked={selon} onChange={(e) => setSelon(e.target.checked)} />Une étiquette par plant (exemplaires ou vivants)</label>
+                        <label style={ligne}><input type="checkbox" style={coche} checked={contours} onChange={(e) => setContours(e.target.checked)} />Imprimer les traits de découpe</label>
+                    </div>
+                </div>
+            </Etape>
             {manques.length > 0 && (
                 <details style={{ marginTop: 12, fontSize: 13 }}>
                     <summary style={{ cursor: "pointer", color: C.danger }}>{manques.length} étiquette{manques.length > 1 ? "s" : ""} à compléter (température ou pays manquant)</summary>
@@ -1516,7 +1544,7 @@ function etiquetteSVG(p: Plante, x0: number, y0: number, droite: boolean, contou
     // mesures relevées sur le PDF du gabarit InDesign (planche LINAD du 18/07/2026)
     return `<g transform="${tr}">
 ${contours ? `<path d="${forme}" fill="none" stroke="#9a9a9a" stroke-width="0.35"/>` : ""}
-${sub ? `<circle cx="16.95" cy="16.15" r="4.29" fill="#111"/><text x="16.95" y="${(16.15 + 2.85).toFixed(2)}" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" font-style="normal" fill="#fff" text-anchor="middle" transform="rotate(-90 16.95 16.15)">${sub}</text>` : ""}
+${sub ? `<circle cx="16.95" cy="16.15" r="4.29" fill="#111"/><text x="16.95" y="${(16.15 + 2.85).toFixed(2)}" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif" font-size="8" font-weight="600" font-style="normal" fill="#fff" text-anchor="middle" transform="rotate(-90 16.95 16.15)">${sub}</text>` : ""}
 <text class="l1" x="28.07" y="12.65" font-size="11" font-style="italic">${echXml(l1)}</text>
 <text class="l2" x="28.07" y="27.05" font-size="11">${l2 ? `<tspan font-style="italic">${echXml(l2)}</tspan><tspan> </tspan>` : ""}${p.n_collecte ? `<tspan>${echXml(p.n_collecte)} </tspan>` : ""}<tspan font-size="6">${echXml(t)} </tspan><tspan>${echXml(pays)}</tspan>${date ? `<tspan font-size="6"> ${echXml(date)}</tspan>` : ""}</text>
 <use class="ico" href="#ico-${expo === "Ombre" ? "ombre" : expo === "Mi-ombre" ? "miombre" : "soleil"}" x="0" y="27.05"/>
@@ -1566,7 +1594,7 @@ export function ouvrirImpression(plantes: Plante[], o: OptEtq) {
     if (!w) return false
     w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Étiquettes ${echXml(o.titre)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,700;1,300&family=Open+Sans:wght@600&display=swap" rel="stylesheet">
 <style>
 /* police choisie par le membre (par défaut Swiss 721 Light Condensed du gabarit LINAD si elle est installée,
    sinon Roboto Condensed Light, la plus proche disponible partout) */
