@@ -865,7 +865,7 @@ function Especes({ n, l, q, source }: { n: string; l: [string, number, number, s
             </button>
             <div style={{ fontSize: 12.5, opacity: 0.6, marginTop: 3 }}>{source ? "Liste : " + source : `Taxonomie des Cactaceae, ${ref}${obs ? " · genre observé par l’auteur dans la nature" : ""}`}</div>
             {montrer && (
-                <div style={{ marginTop: 10, maxHeight: 10 * 23 + 4, overflowY: "auto", overscrollBehavior: "contain", paddingRight: 6, borderBottom: sp.length > 10 ? "1px solid rgba(29,22,18,0.12)" : "none" }}>
+                <div className="acs-defil" style={{ marginTop: 10, maxHeight: 10 * 23 + 4, overflowY: "auto", overscrollBehavior: "contain", paddingRight: 6, borderBottom: sp.length > 10 ? "1px solid rgba(29,22,18,0.12)" : "none" }}>
                     {sp.map((e) => {
                         const vu = q.length >= 3 && sansAccent(e).includes(q)
                         return <div key={e} style={{ fontFamily: serif, fontSize: 14.5, lineHeight: "23px", height: 23, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontStyle: "italic", fontWeight: vu ? 700 : 400 }}>{n.charAt(0)}. {e.split(" subsp. ").map((m, i) => i ? <React.Fragment key={i}><span style={{ fontStyle: "normal", fontFamily: sans, fontSize: 12.5 }}> subsp. </span>{m}</React.Fragment> : m)}</div>
@@ -1008,6 +1008,15 @@ export default function CarteMonde(props) {
     }, [sel])
     const echelle = vue.w / BW // pour garder points et textes à taille constante à l'écran
     const ficheRef = React.useRef<HTMLDivElement>(null)
+    // la fiche reste collée en haut seulement si elle tient dans l'écran (sinon on ne verrait jamais son bas)
+    const [tient, setTient] = React.useState(true)
+    React.useEffect(() => {
+        const el = ficheRef.current
+        if (!el || typeof ResizeObserver === "undefined") return
+        const maj = () => setTient(el.offsetHeight <= window.innerHeight - 120)
+        const ro = new ResizeObserver(maj); ro.observe(el); window.addEventListener("resize", maj); maj()
+        return () => { ro.disconnect(); window.removeEventListener("resize", maj) }
+    }, [])
 
     const puce = (actif: boolean): React.CSSProperties => ({
         fontFamily: sans, fontSize: 13, fontWeight: 500, padding: "7px 13px", cursor: "pointer", whiteSpace: "nowrap",
@@ -1069,7 +1078,7 @@ export default function CarteMonde(props) {
                 {bouton("⤢", etroit ? "Revenir à la vue de départ" : "Voir le monde entier", () => setVue(VUE0), !zoomee && Math.abs(vue.x - VUE0.x) < 1)}
             </div>
             <div style={{ position: "absolute", left: 10, bottom: 8, fontFamily: sans, fontSize: 11.5, color: encre, opacity: 0.6, pointerEvents: "none" }}>
-                {etroit ? "Pincez pour zoomer, glissez pour vous déplacer" : "Molette pour zoomer, cliquer-glisser pour se déplacer"}
+                {etroit ? "Pincez pour zoomer, glissez pour vous déplacer" : "Cliquez puis molette (ou Ctrl + molette) pour zoomer, cliquer-glisser pour se déplacer"}
             </div>
         </div>
     )
@@ -1083,7 +1092,7 @@ export default function CarteMonde(props) {
                 style={{ width: "100%", boxSizing: "border-box", fontFamily: sans, fontSize: 15, color: encre, background: carteFond, border: `1px solid rgba(29,22,18,0.3)`, borderRadius: 0, padding: "10px 34px 10px 36px", outline: "none" }} />
             {q && <button aria-label="Effacer" onClick={() => setQ("")} style={{ all: "unset", cursor: "pointer", position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", fontFamily: sans, fontSize: 18, lineHeight: 1, opacity: 0.6, padding: 4 }}>×</button>}
             {suggOuv && qq && (
-                <div style={{ position: "absolute", left: 0, right: 0, top: "100%", zIndex: 5, background: carteFond, border: `1px solid rgba(29,22,18,0.3)`, borderTop: "none", maxHeight: 280, overflowY: "auto", boxShadow: "0 10px 24px rgba(29,22,18,0.12)" }}>
+                <div className="acs-defil" style={{ position: "absolute", left: 0, right: 0, top: "100%", zIndex: 5, background: carteFond, border: `1px solid rgba(29,22,18,0.3)`, borderTop: "none", maxHeight: 280, overflowY: "auto", boxShadow: "0 10px 24px rgba(29,22,18,0.12)" }}>
                     {visibles.length === 0 && <div style={{ fontFamily: sans, fontSize: 14, padding: "10px 14px", opacity: 0.65 }}>Aucun genre trouvé.</div>}
                     {visibles.slice(0, 12).map((x) => (
                         <button key={x.n} onMouseDown={(e) => e.preventDefault()} onClick={() => { choisir(x.n); ficheRef.current?.scrollIntoView?.({ behavior: "smooth", block: "nearest" }) }}
@@ -1199,15 +1208,20 @@ export default function CarteMonde(props) {
 
     return (
         <div ref={ref} style={{ width: "100%", minWidth: 0, contain: "inline-size", display: "flex", flexDirection: "column", gap: etroit ? 18 : 24 }}>
+            <style>{`.acs-defil{scrollbar-width:thin;scrollbar-color:rgba(29,22,18,0.28) transparent}
+.acs-defil::-webkit-scrollbar{width:6px;height:6px}
+.acs-defil::-webkit-scrollbar-track{background:transparent}
+.acs-defil::-webkit-scrollbar-thumb{background:rgba(29,22,18,0.28);border-radius:3px}
+.acs-defil::-webkit-scrollbar-thumb:hover{background:rgba(29,22,18,0.45)}`}</style>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
                 {recherche}
-                <div style={{ display: "flex", gap: 6, flexWrap: etroit ? "nowrap" : "wrap", overflowX: etroit ? "auto" : "visible", maxWidth: "100%" }}>
+                <div className="acs-defil" style={{ display: "flex", gap: 6, flexWrap: etroit ? "nowrap" : "wrap", overflowX: etroit ? "auto" : "visible", maxWidth: "100%" }}>
                     {CATS.map(([c, t]) => <button key={c} style={puce(cat === c)} onClick={() => { setCat(c); if (g && c !== "Tous" && g.c !== c) setSel(null) }}>{t}</button>)}
                 </div>
             </div>
             {carte}
             <div style={{ display: "flex", flexDirection: etroit ? "column" : "row", gap: etroit ? 28 : 48, alignItems: "flex-start", marginTop: etroit ? 0 : 8 }}>
-                <div style={{ flex: etroit ? "none" : "1 1 0", width: etroit ? "100%" : undefined, minWidth: 0, position: etroit ? "static" : "sticky", top: 96, maxHeight: etroit ? undefined : "calc(100vh - 112px)", overflowY: etroit ? undefined : "auto", overscrollBehavior: "contain" }}>{fiche}</div>
+                <div style={{ flex: etroit ? "none" : "1 1 0", width: etroit ? "100%" : undefined, minWidth: 0, position: etroit || !tient ? "static" : "sticky", top: 96 }}>{fiche}</div>
                 <div style={{ flex: etroit ? "none" : "1.25 1 0", width: etroit ? "100%" : undefined, minWidth: 0 }}>{liste}</div>
             </div>
         </div>
