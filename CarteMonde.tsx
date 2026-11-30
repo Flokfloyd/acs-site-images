@@ -937,11 +937,19 @@ export default function CarteMonde(props) {
         const el = svgRef.current!, b = el.getBoundingClientRect(), v = vueRef.current
         return [v.x + ((clientX - b.left) / b.width) * v.w, v.y + ((clientY - b.top) / b.height) * (v.w * R)]
     }
+    const actifRef = React.useRef(false)
+    const [aide, setAide] = React.useState(false)
+    const minuterie = React.useRef<any>(null)
+    const montrerAide = () => { setAide(true); clearTimeout(minuterie.current); minuterie.current = setTimeout(() => setAide(false), 1400) }
+    React.useEffect(() => () => clearTimeout(minuterie.current), [])
     React.useEffect(() => {
         const el = svgRef.current
         if (!el) return
         const roue = (e: WheelEvent) => {
             const v = vueRef.current
+            // la molette ne zoome que si on a cliqué dans la carte (ou avec Ctrl / pincement) :
+            // sinon, en faisant défiler la page, la carte « attrapait » la molette au passage
+            if (!actifRef.current && !e.ctrlKey && !e.metaKey) { if (v.w < WMAX - 1) montrerAide(); return }
             if (e.deltaY > 0 && v.w >= WMAX - 1) return // tout dézoomé : on laisse la page défiler
             e.preventDefault()
             const [cx, cy] = versCarte(e.clientX, e.clientY)
@@ -954,6 +962,7 @@ export default function CarteMonde(props) {
     const geste = React.useRef<{ d0: number; v0: Vue; c0: [number, number] } | null>(null)
     const bouge = React.useRef(0)
     const pDown = (e: React.PointerEvent) => {
+        actifRef.current = true
         if (e.pointerType === "mouse" && e.button !== 0) return
         pointeurs.current.set(e.pointerId, [e.clientX, e.clientY])
         bouge.current = 0
@@ -1035,7 +1044,7 @@ export default function CarteMonde(props) {
     const deplacable = vue.w < BW - 1
     const carte = (
         <div style={{ position: "relative", border: `1px solid ${trait}`, background: fond, overflow: "hidden" }}>
-            <svg ref={svgRef} viewBox={`${vue.x} ${vue.y} ${vue.w} ${vue.w * R}`} onPointerDown={pDown} onPointerMove={pMove} onPointerUp={pUp} onPointerCancel={pUp} onPointerLeave={(e) => { if (e.pointerType === "mouse") pUp(e) }}
+            <svg ref={svgRef} viewBox={`${vue.x} ${vue.y} ${vue.w} ${vue.w * R}`} onPointerDown={pDown} onPointerMove={pMove} onPointerUp={pUp} onPointerCancel={pUp} onPointerLeave={(e) => { actifRef.current = false; if (e.pointerType === "mouse") pUp(e) }}
                 style={{ width: "100%", height: "auto", display: "block", touchAction: zoomee ? "none" : "pan-y", cursor: deplacable ? "grab" : "default", userSelect: "none" }}
                 role="img" aria-label="Carte du monde des régions d'origine de genres de cactus, succulentes et bulbes">
                 <path d={COTE_MONDE} fill="none" stroke={encre} strokeOpacity={0.8} strokeWidth={1} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
@@ -1053,6 +1062,7 @@ export default function CarteMonde(props) {
                     })
                 })()}
             </svg>
+            {aide && !etroit && <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", background: "rgba(29,22,18,0.82)", color: "#fff", fontFamily: sans, fontSize: 13, padding: "6px 12px", pointerEvents: "none", whiteSpace: "nowrap" }}>Cliquez sur la carte (ou Ctrl + molette) pour zoomer</div>}
             <div style={{ position: "absolute", top: 10, right: 10, display: "flex", flexDirection: "column", gap: 6 }}>
                 {bouton("+", "Zoomer", () => zoomer(1.8), vue.w <= WMIN + 0.5)}
                 {bouton("−", "Dézoomer", () => zoomer(1 / 1.8), !zoomee)}
@@ -1197,7 +1207,7 @@ export default function CarteMonde(props) {
             </div>
             {carte}
             <div style={{ display: "flex", flexDirection: etroit ? "column" : "row", gap: etroit ? 28 : 48, alignItems: "flex-start", marginTop: etroit ? 0 : 8 }}>
-                <div style={{ flex: etroit ? "none" : "1 1 0", width: etroit ? "100%" : undefined, minWidth: 0, position: etroit ? "static" : "sticky", top: 96 }}>{fiche}</div>
+                <div style={{ flex: etroit ? "none" : "1 1 0", width: etroit ? "100%" : undefined, minWidth: 0, position: etroit ? "static" : "sticky", top: 96, maxHeight: etroit ? undefined : "calc(100vh - 112px)", overflowY: etroit ? undefined : "auto", overscrollBehavior: "contain" }}>{fiche}</div>
                 <div style={{ flex: etroit ? "none" : "1.25 1 0", width: etroit ? "100%" : undefined, minWidth: 0 }}>{liste}</div>
             </div>
         </div>
