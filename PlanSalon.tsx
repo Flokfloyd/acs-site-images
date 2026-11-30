@@ -170,6 +170,9 @@ function migrer(els0: El[]): [El[], boolean] {
         for (const al of allees) r3 = [...r3, ...boutsManquants(al, r3)]
         r3 = r3.map((e) => (e.t === "allee4" ? { ...e, maj: 3 } : e))
     }
+    // petits traits parasites du DXF (moins de 1,5 m), visibles entre les tables
+    const court = (e: El) => e.t === "trait" && !!e.pts && e.pts.length === 2 && Math.hypot(e.pts[1][0] - e.pts[0][0], e.pts[1][1] - e.pts[0][1]) < 1.5
+    if (r3.some(court)) { fait = true; r3 = r3.filter((e) => !court(e)) }
     if (r3.some((e) => e.t === "repere" && /barnum/i.test(e.l ?? ""))) { fait = true; r3 = r3.filter((e) => !(e.t === "repere" && /barnum/i.test(e.l ?? ""))) }
     return [r3, fait]
 }
