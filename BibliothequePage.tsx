@@ -29,8 +29,9 @@ function Fiche({ l, fermer }: { l: Livre; fermer: () => void }) {
     }, [])
     const ligne = (t: string, v: any) => v ? <div style={{ display: "flex", gap: 10, fontSize: 14, padding: "5px 0", borderTop: `1px solid ${C.line}` }}><span style={{ color: C.mute, minWidth: 90 }}>{t}</span><span>{v}</span></div> : null
     return createPortal(
-        <div onClick={fermer} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(10,8,6,0.78)", overflowY: "auto", padding: "40px 16px", fontFamily: "Poppins, sans-serif" }}>
-            <div role="dialog" aria-label={l.titre} onClick={(e) => e.stopPropagation()} style={{ maxWidth: 720, margin: "0 auto", background: C.panel, color: C.txt, border: `1px solid ${C.line}`, padding: "clamp(18px, 4vw, 30px)" }}>
+        <div onClick={fermer} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(10,8,6,0.78)", overflowY: "auto", fontFamily: "Poppins, sans-serif" }}>
+            <div style={{ minHeight: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px 16px", boxSizing: "border-box" }}>
+            <div role="dialog" aria-label={l.titre} onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 720, background: C.panel, color: C.txt, border: `1px solid ${C.line}`, padding: "clamp(18px, 4vw, 30px)" }}>
                 <div style={{ display: "flex", justifyContent: "flex-end" }}><button onClick={fermer} aria-label="Fermer" style={{ ...small(), width: 36, height: 36, padding: 0, fontSize: 18 }}>×</button></div>
                 <div style={{ display: "flex", gap: 22, flexWrap: "wrap", alignItems: "flex-start" }}>
                     <Couverture l={l} hauteur={240} />
@@ -43,6 +44,7 @@ function Fiche({ l, fermer }: { l: Livre; fermer: () => void }) {
                 </div>
                 {l.caracteristiques && <><h3 style={{ fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, margin: "22px 0 6px" }}>Caractéristiques</h3><p style={{ margin: 0, lineHeight: 1.6, whiteSpace: "pre-line" }}>{l.caracteristiques}</p></>}
                 {l.avis && <><h3 style={{ fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, margin: "22px 0 6px" }}>Pourquoi on le recommande</h3><p style={{ margin: 0, lineHeight: 1.6, whiteSpace: "pre-line" }}>{l.avis}</p></>}
+            </div>
             </div>
         </div>,
         document.body,
