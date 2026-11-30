@@ -987,7 +987,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
 
                         {itemDe?.tables && !un?.libre && <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                             <button style={small()} disabled={valeur(itemDe.tables) <= 1} onClick={() => majRang(rangDe!.id, (its) => ajusterTables(its, itemDe.id, valeur(itemDe.tables!) - 1, rangDe!))}>−</button>
-                            <span style={{ ...T.titre, minWidth: 18, textAlign: "center" }}>{valeur(itemDe.tables)}</span><span style={T.info}>table{valeur(itemDe.tables) > 1 ? "s" : ""} ({itemDe.tables.map((t) => (t === "g" ? "G" : "P")).join("+")})</span>
+                            <span style={{ ...T.titre, minWidth: 18, textAlign: "center" }}>{valeur(itemDe.tables)}</span><span style={T.info}>table{valeur(itemDe.tables) > 1 ? "s" : ""}</span>
                             <button style={small()} disabled={valeur(itemDe.tables) >= maxIci} onClick={() => majRang(rangDe!.id, (its) => ajusterTables(its, itemDe.id, valeur(itemDe.tables!) + 1, rangDe!))}>+</button>
                             <span style={T.info}>{valeur(itemDe.tables) >= maxIci ? "rangée pleine ici" : `jusqu’à ${maxIci} ici`}{un?.n && exposantDe(un.n) ? ` · demandé : ${besoinTables(exposantDe(un.n)!)}` : ""}</span>
                         </div>}
