@@ -162,7 +162,7 @@ export default function Administration(props: { pageMembre: string }) {
             {onglet === "campagnes" && <Campagnes moi={email} ouverte={campagneOuverte} setOuverte={setCampagneOuverte} />}
             {onglet === "sondages" && <SondagesAdmin moi={email} ouvrirCampagne={ouvrirCampagne} />}
             {onglet === "galerie" && <><PhotosPagesAdmin /><GalerieAdmin /></>}
-            {onglet === "guide" && <><GuideAdmin /><Editeur table="rappels_admin" ordre="a_partir_du" titre="Rappels de l’administration" champs={CHAMPS_RAPPEL} nouveau={() => ({ chaque_annee: false, fait: false })} resume={(r) => `${r.titre} · affiché dès le ${dateFr(r.a_partir_du)}${r.fait ? " · fait" : ""}`} /></>}
+            {onglet === "guide" && <><StatistiquesSite /><GuideAdmin /><Editeur table="rappels_admin" ordre="a_partir_du" titre="Rappels de l’administration" champs={CHAMPS_RAPPEL} nouveau={() => ({ chaque_annee: false, fait: false })} resume={(r) => `${r.titre} · affiché dès le ${dateFr(r.a_partir_du)}${r.fait ? " · fait" : ""}`} /></>}
             {onglet === "semestriels" && <><AccesPage page="semestriels" nom="Semestriels" reservee="Adhérents (visiteurs : 5 pages d’aperçu)" /><ProtectionSemestriels /><Aide>Pour un nouveau numéro : choisissez le PDF final et cochez « Publier ». La couverture est prise automatiquement sur la première page du PDF (vous pouvez la remplacer par une image). Il apparaît aussitôt dans la liseuse du site.</Aide>
                 <Editeur table="semestriels" ordre="numero" desc titre="Semestriels" champs={CHAMPS_SEM} nouveau={(l) => ({ numero: Math.max(0, ...l.map((r) => r.numero || 0)) + 1 })} resume={(r) => `N°${r.numero} · ${r.date_label}${r.publie ? "" : " (non publié)"}`} /></>}
             </NavSections>
@@ -438,6 +438,59 @@ function AccesPage({ page, nom, reservee = "Réservée aux adhérents" }: { page
                 {([[true, reservee], [false, "Ouverte à tous"]] as const).map(([v, t]) => <button key={t} onClick={() => changer(v)} style={{ ...small(), border: "none", padding: "8px 14px", fontWeight: 600, background: reserve === v ? C.accent : "transparent", color: reserve === v ? C.accentDark : C.txt }}>{t}</button>)}
             </span>
             {msg && <span style={{ fontSize: 13, color: C.mute }}>{msg}</span>}
+        </div>
+    )
+}
+
+// ---------- Statistiques du site ----------
+// Limites des offres utilisées (à revoir si l'abonnement change)
+const LIMITES = { framer: 50e9, supabaseTransfert: 5e9, supabaseFichiers: 1e9, supabaseBase: 500e6 }
+const MOIS_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+const moisFr = (m: string) => `${MOIS_FR[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`
+const taille = (o: number) => o >= 1e9 ? `${(o / 1e9).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} Go` : o >= 1e6 ? `${(o / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo` : `${Math.round(o / 1e3).toLocaleString("fr-FR")} Ko`
+function Jauge({ titre, val, max, note }: { titre: string; val: number; max: number; note?: string }) {
+    const pc = Math.min(100, (val / max) * 100)
+    const coul = pc >= 90 ? C.danger : pc >= 70 ? "#e0b05a" : C.accent
+    return <div style={{ border: `1px solid ${C.line}`, padding: 14, background: C.panel2 }}>
+        <div style={{ fontSize: 13, color: C.mute }}>{titre}</div>
+        <div style={{ fontSize: 18, fontWeight: 600, margin: "4px 0 8px" }}>{taille(val)} <span style={{ fontSize: 13, fontWeight: 400, color: C.mute }}>sur {taille(max)} · {pc < 1 ? "moins de 1" : Math.round(pc)} %</span></div>
+        <div style={{ height: 8, background: C.line }}><div style={{ width: `${Math.max(pc, 0.5)}%`, height: "100%", background: coul }} /></div>
+        {note && <div style={{ fontSize: 12, color: C.mute, marginTop: 6 }}>{note}</div>}
+    </div>
+}
+function StatistiquesSite() {
+    const client = sb()!
+    const [d, setD] = React.useState<any>(null)
+    const [err, setErr] = React.useState("")
+    React.useEffect(() => { client.rpc("stats_site").then(({ data, error }: any) => error ? setErr(error.message) : setD(data)) }, [])
+    if (err) return <div style={{ ...box, marginBottom: 18 }}><Msg text={"Statistiques indisponibles : " + err} err /></div>
+    if (!d) return <div style={{ ...box, marginBottom: 18, color: C.mute }}>Chargement des statistiques…</div>
+    const mois: any[] = d.mois || []
+    const ce = mois[0] && mois[0].mois === new Date().toISOString().slice(0, 7) ? mois[0] : { vues: 0, visites: 0, site: 0, base: 0, autres: 0, adherents: 0, connexions: 0 }
+    const n = (x: any) => Number(x || 0).toLocaleString("fr-FR")
+    const cell = { padding: "8px 10px", borderTop: `1px solid ${C.line}`, textAlign: "right" as const, whiteSpace: "nowrap" as const }
+    return (
+        <div style={{ ...box, marginBottom: 18 }}>
+            <h4 style={{ fontFamily: serif, fontSize: 20, margin: "0 0 4px" }}>Statistiques du site</h4>
+            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Mesure faite par le site lui-même, sans cookie ni donnée personnelle sur les visiteurs{d.depuis ? `, depuis le ${dateFr(d.depuis)}` : ""}. La bande passante est une estimation : ce que les navigateurs ont réellement téléchargé. Chiffres officiels : <a href="https://framer.com/projects" target="_blank" rel="noreferrer" style={{ color: C.accent }}>Framer</a> (onglet Analytics) et <a href="https://supabase.com/dashboard/project/ofpouorpbhnnxwuihyyu/settings/billing/usage" target="_blank" rel="noreferrer" style={{ color: C.accent }}>Supabase</a> (Usage).</p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, marginBottom: 14 }}>
+                {[["Visites ce mois-ci", n(ce.visites)], ["Pages vues", n(ce.vues)], ["Adhérents connectés", n(ce.adherents)], ["Jours de connexion", n(ce.connexions)]].map(([t, v]) =>
+                    <div key={t} style={{ border: `1px solid ${C.line}`, padding: 14, background: C.panel2 }}><div style={{ fontSize: 13, color: C.mute }}>{t}</div><div style={{ fontSize: 24, fontWeight: 600, marginTop: 4 }}>{v}</div></div>)}
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginBottom: 16 }}>
+                <Jauge titre="Bande passante du site (Framer), ce mois-ci" val={Number(ce.site)} max={LIMITES.framer} note="Formule Basic : 50 Go par mois." />
+                <Jauge titre="Transfert de la base (Supabase), ce mois-ci" val={Number(ce.base)} max={LIMITES.supabaseTransfert} note="Offre gratuite : 5 Go par mois (plus 5 Go servis depuis le cache)." />
+                <Jauge titre="Photos et documents stockés" val={Number(d.fichiers_octets)} max={LIMITES.supabaseFichiers} note="Offre gratuite : 1 Go en tout." />
+                <Jauge titre="Taille de la base de données" val={Number(d.base_octets)} max={LIMITES.supabaseBase} note="Offre gratuite : 500 Mo." />
+            </div>
+            {mois.length > 0 && <div style={{ overflowX: "auto" }}>
+                <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 14 }}>
+                    <thead><tr style={{ color: C.mute, fontSize: 12 }}>{["Mois", "Visites", "Pages vues", "Adhérents connectés", "Site (Framer)", "Base (Supabase)"].map((h, i) => <th key={h} style={{ ...cell, borderTop: "none", textAlign: i ? "right" : "left", fontWeight: 600 }}>{h}</th>)}</tr></thead>
+                    <tbody>{mois.map((m) => <tr key={m.mois}><td style={{ ...cell, textAlign: "left" }}>{moisFr(m.mois)}</td><td style={cell}>{n(m.visites)}</td><td style={cell}>{n(m.vues)}</td><td style={cell}>{n(m.adherents)}</td><td style={cell}>{taille(Number(m.site))}</td><td style={cell}>{taille(Number(m.base))}</td></tr>)}</tbody>
+                </table>
+            </div>}
+            {(d.pages || []).length > 0 && <p style={{ fontSize: 13, color: C.mute, margin: "12px 0 0" }}>Pages les plus vues ce mois-ci : {d.pages.map((p: any) => `${p.chemin === "/" ? "accueil" : p.chemin.slice(1)} (${n(p.vues)})`).join(", ")}.</p>}
+            {!mois.length && <p style={{ fontSize: 13, color: C.mute, margin: 0 }}>Les premières visites apparaîtront ici dès qu’il y en aura.</p>}
         </div>
     )
 }
@@ -1647,8 +1700,8 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
             <div style={box}>
                 <h3 style={{ ...h2, fontSize: 22 }}>Salon {reg.edition}</h3>
                 <div style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr)" : "repeat(4, minmax(0,1fr))", gap: 12, marginTop: 10 }}>
-                    <div><span style={label}>Édition en cours</span><div style={{ ...input, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}><span>{reg.edition}</span>
-                        <button style={{ ...small(), opacity: salonPasse(reg) ? 1 : 0.45 }} disabled={!salonPasse(reg)} title={salonPasse(reg) ? "Crée le salon suivant et y fait passer tout le salon (inscriptions, plan, bénévoles, rétroplanning)" : "Possible une fois le salon " + reg.edition + " passé"} onClick={async () => { if (!window.confirm(CONFIRMER_SUIVANT(reg.edition))) return; const r = await preparerEditionSuivante(sb()!, reg.edition); setMsg(r.t); if (r.ok) charger() }}>Préparer {reg.edition + 1}</button></div></div>
+                    <div><span style={label}>Édition en cours</span><div style={{ ...input, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, padding: "4px 4px 4px 14px", minHeight: 48, boxSizing: "border-box" }}><span style={{ flexShrink: 0, whiteSpace: "nowrap", fontWeight: 600 }}>{reg.edition}</span>
+                        <button style={{ ...small(), whiteSpace: "nowrap", flexShrink: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", opacity: salonPasse(reg) ? 1 : 0.45 }} disabled={!salonPasse(reg)} title={salonPasse(reg) ? "Crée le salon suivant et y fait passer tout le salon (inscriptions, plan, bénévoles, rétroplanning)" : "Possible une fois le salon " + reg.edition + " passé"} onClick={async () => { if (!window.confirm(CONFIRMER_SUIVANT(reg.edition))) return; const r = await preparerEditionSuivante(sb()!, reg.edition); setMsg(r.t); if (r.ok) charger() }}>Préparer {reg.edition + 1}</button></div></div>
                     <div><span style={label}>Date limite</span><input style={input} type="date" value={reg.date_limite || ""} onChange={(e) => majReg("date_limite", e.target.value || null)} /></div>
                     <div><span style={label}>Tarif pro (€ / m²)</span><input style={input} type="number" min={0} step={0.5} value={reg.tarif_pro ?? ""} onChange={(e) => majReg("tarif_pro", e.target.value === "" ? null : Number(e.target.value))} /></div>
                     <div><span style={label}>Tarif amateur (€ / m²)</span><input style={input} type="number" min={0} step={0.5} value={reg.tarif_amateur ?? ""} onChange={(e) => majReg("tarif_amateur", e.target.value === "" ? null : Number(e.target.value))} /></div>
