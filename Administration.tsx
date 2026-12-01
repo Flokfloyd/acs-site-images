@@ -9,6 +9,7 @@ import {
     CHAMPS_AGENDA, CHAMPS_SEM, CHAMPS_ADH, CHAMPS_ADHESION, CHAMPS_INSCR, CHAMPS_PHOTO, FichierForm,
 } from "./EspaceMembre.tsx"
 import { GALERIE } from "./GalerieAccueil.tsx"
+import { EMPLACEMENTS } from "./PhotosPages.tsx"
 import { ZONES_SALON, ouvrirFormulairePapier } from "./InscriptionSalon.tsx"
 import GuideAdmin from "./GuideAdmin.tsx"
 import ComptaAdmin, { VUES_COMPTA, type Vue as VueCompta } from "./ComptaAdmin.tsx"
@@ -156,7 +157,7 @@ export default function Administration(props: { pageMembre: string }) {
                 <Editeur table="produits" ordre="ordre" titre="Articles" champs={CHAMPS_PROD} nouveau={(l) => ({ actif: true, ordre: (l.length + 1) * 10 })} resume={(r) => `${r.categorie ? r.categorie + " · " : ""}${r.nom} · ${euros(r.prix)}${r.stock != null ? ` · stock ${r.stock}` : ""}${r.actif ? "" : " (retiré)"}`} /></>}
             {onglet === "campagnes" && <Campagnes moi={email} ouverte={campagneOuverte} setOuverte={setCampagneOuverte} />}
             {onglet === "sondages" && <SondagesAdmin moi={email} ouvrirCampagne={ouvrirCampagne} />}
-            {onglet === "galerie" && <GalerieAdmin />}
+            {onglet === "galerie" && <><PhotosPagesAdmin /><GalerieAdmin /></>}
             {onglet === "guide" && <><GuideAdmin /><Editeur table="rappels_admin" ordre="a_partir_du" titre="Rappels de l’administration" champs={CHAMPS_RAPPEL} nouveau={() => ({ chaque_annee: false, fait: false })} resume={(r) => `${r.titre} · affiché dès le ${dateFr(r.a_partir_du)}${r.fait ? " · fait" : ""}`} /></>}
             {onglet === "semestriels" && <><AccesPage page="semestriels" nom="Semestriels" reservee="Adhérents (visiteurs : 5 pages d’aperçu)" /><ProtectionSemestriels /><Aide>Pour un nouveau numéro : choisissez le PDF final, ajoutez la couverture (image) et cochez « Publier ». Il apparaît aussitôt dans la liseuse du site.</Aide>
                 <Editeur table="semestriels" ordre="numero" desc titre="Semestriels" champs={CHAMPS_SEM} nouveau={(l) => ({ numero: Math.max(0, ...l.map((r) => r.numero || 0)) + 1 })} resume={(r) => `N°${r.numero} · ${r.date_label}${r.publie ? "" : " (non publié)"}`} /></>}
@@ -433,6 +434,62 @@ function AccesPage({ page, nom, reservee = "Réservée aux adhérents" }: { page
                 {([[true, reservee], [false, "Ouverte à tous"]] as const).map(([v, t]) => <button key={t} onClick={() => changer(v)} style={{ ...small(), border: "none", padding: "8px 14px", fontWeight: 600, background: reserve === v ? C.accent : "transparent", color: reserve === v ? C.accentDark : C.txt }}>{t}</button>)}
             </span>
             {msg && <span style={{ fontSize: 13, color: C.mute }}>{msg}</span>}
+        </div>
+    )
+}
+
+// ---------- Photos des pages (accueil, en-têtes) ----------
+function PhotosPagesAdmin() {
+    const client = sb()!
+    const [lignes, setLignes] = React.useState<Record<string, any>>({})
+    const [etat, setEtat] = React.useState<{ t: string; err: boolean } | null>(null)
+    const charger = React.useCallback(() => { client.from("images_site").select("*").then(({ data }: any) => setLignes(Object.fromEntries((data ?? []).map((r: any) => [r.cle, r])))) }, [])
+    React.useEffect(charger, [])
+    const envoyer = async (cle: string, f?: File | null) => {
+        if (!f || !f.type.startsWith("image/")) return
+        setEtat({ t: "Envoi de la photo…", err: false })
+        try {
+            const nom = `pages/${cle}-${Date.now()}.jpg`
+            const up = await client.storage.from("semestriels").upload(nom, await GALERIE.reduireImage(f, 2000, 0.85), { contentType: "image/jpeg", upsert: false })
+            if (up.error) throw up.error
+            const url = client.storage.from("semestriels").getPublicUrl(nom).data.publicUrl
+            const ancien = lignes[cle]?.url
+            const r = await client.from("images_site").upsert({ cle, url, alt: lignes[cle]?.alt ?? null, maj_le: new Date().toISOString() })
+            if (r.error) throw r.error
+            if (ancien && ancien.includes("/semestriels/pages/")) await client.storage.from("semestriels").remove([decodeURIComponent(ancien.split("/semestriels/")[1])])
+            setEtat({ t: "Photo remplacée : elle s’affiche sur le site au prochain chargement de la page.", err: false }); charger()
+        } catch (e) { setEtat({ t: "Échec : " + String((e as any).message || e), err: true }) }
+    }
+    const retablir = async (cle: string) => {
+        const ancien = lignes[cle]?.url
+        if (!window.confirm("Revenir à la photo d’origine du site ?")) return
+        const r = await client.from("images_site").delete().eq("cle", cle)
+        if (r.error) return setEtat({ t: r.error.message, err: true })
+        if (ancien && ancien.includes("/semestriels/pages/")) await client.storage.from("semestriels").remove([decodeURIComponent(ancien.split("/semestriels/")[1])])
+        setEtat({ t: "Photo d’origine rétablie.", err: false }); charger()
+    }
+    const majAlt = async (cle: string, alt: string) => { if (!lignes[cle]) return; await client.from("images_site").update({ alt: alt.trim() || null }).eq("cle", cle); charger() }
+    return (
+        <div style={{ ...box, marginBottom: 18 }}>
+            <h4 style={{ fontFamily: serif, fontSize: 20, margin: "0 0 4px" }}>Photos des pages</h4>
+            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Le grand visuel d’accueil et les photos d’en-tête des sections. Choisissez une photo pour remplacer celle du site ; « Photo d’origine » remet celle de départ. Pas de personne reconnaissable sans son accord.</p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 14 }}>
+                {EMPLACEMENTS.map((e) => { const l = lignes[e.cle]; return (
+                    <div key={e.cle} style={{ border: `1px solid ${C.line}`, borderRadius: 10, overflow: "hidden", background: "#fff" }}>
+                        <div style={{ height: 130, background: `#eee url("${l?.url || e.defaut}") center / cover no-repeat` }} />
+                        <div style={{ padding: 10 }}>
+                            <div style={{ fontWeight: 600, fontSize: 14 }}>{e.nom}</div>
+                            <div style={{ color: C.mute, fontSize: 12, marginBottom: 8 }}>{e.ou} · {l ? "photo choisie" : "photo d’origine"}</div>
+                            {l && <input style={{ ...input, fontSize: 13, padding: "6px 9px", marginBottom: 8 }} placeholder="Description (pour l’accessibilité)" defaultValue={l.alt || ""} onBlur={(x) => majAlt(e.cle, x.target.value)} />}
+                            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                                <label style={{ ...small(), cursor: "pointer" }}>Changer la photo<input type="file" accept="image/*" style={{ display: "none" }} onChange={(x) => { envoyer(e.cle, x.target.files?.[0]); x.target.value = "" }} /></label>
+                                {l && <button style={small(true)} onClick={() => retablir(e.cle)}>Photo d’origine</button>}
+                            </div>
+                        </div>
+                    </div>
+                ) })}
+            </div>
+            {etat && <Msg text={etat.t} err={etat.err} />}
         </div>
     )
 }
