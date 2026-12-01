@@ -1,0 +1,1 @@
+TextesPages.tsx est généré directement dans Framer (196 textes, une surcharge par texte) : ne pas le recréer depuis ce dépôt.
