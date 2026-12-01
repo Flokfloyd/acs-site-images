@@ -820,7 +820,7 @@ export const CHAMPS_SEM: Champ[] = [
     { k: "numero", t: "Numéro", type: "number", requis: true },
     { k: "date_label", t: "Date de parution", type: "text", requis: true, place: "Mars 2027" },
     { k: "pdf_url", t: "PDF du numéro", type: "fichier", dossier: "pdf", accept: "application/pdf", requis: true, prive: "semestriels-complets", aide: "Le PDF est rangé dans un espace privé, lisible des seuls adhérents ; l’aperçu public (5 premières pages) se crée tout seul à l’ouverture de cet onglet." },
-    { k: "couverture_url", t: "Couverture (image)", type: "fichier", dossier: "couvertures", accept: "image/*" },
+    { k: "couverture_url", t: "Couverture (facultatif)", type: "fichier", dossier: "couvertures", accept: "image/*", aide: "Laissez vide : la première page du PDF sert de couverture. Ajoutez une image seulement pour en mettre une autre." },
     { k: "sommaire", t: "Sommaire (facultatif)", type: "sommaire", aide: "Une ligne par article : titre ; page" },
     { k: "resume", t: "Résumé (facultatif)", type: "textarea" },
     { k: "publie", t: "Publier sur le site", type: "bool" },

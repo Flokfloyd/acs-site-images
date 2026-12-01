@@ -107,7 +107,7 @@ export default function Semestriels(props: { hauteurMax: number }) {
                     const base = parN.get(r.numero)
                     const ch = Array.isArray(r.sommaire) && r.sommaire.length ? r.sommaire : base?.ch || []
                     if (base) parN.set(r.numero, { ...base, date: r.date_label || base.date, resume: r.resume || base.resume, ch })
-                    else if (r.pdf_url) parN.set(r.numero, { n: r.numero, date: r.date_label, resume: r.resume || "", ch, couv: r.couverture_url || "", pdf: r.pdf_url, total: r.nb_pages || 16 })
+                    else if (r.pdf_url) parN.set(r.numero, { n: r.numero, date: r.date_label, resume: r.resume || "", ch, couv: r.couverture_url || apercuPdf(r.numero, 1), pdf: r.pdf_url, total: r.nb_pages || 16 })
                 }
                 const l = Array.from(parN.values()).sort((a, b) => a.n - b.n)
                 setIssues(l)
