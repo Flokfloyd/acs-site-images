@@ -21,19 +21,47 @@ export function lancerStatistiques() {
     lance = true
     if (!SITES.includes(location.hostname) || (navigator as any).webdriver) return
     try { performance.setResourceTimingBufferSize(2000) } catch (e) {}
+    // Supabase n'indique pas au navigateur le poids de ses réponses (pas d'en-tête Timing-Allow-Origin) :
+    // les données lues par le site sont comptées ici, à la réception ; les fichiers affichés (photos, pages)
+    // sont listés et la base additionne leur taille réelle.
+    let octetsBase = 0
+    try {
+        const f0 = window.fetch.bind(window)
+        window.fetch = (async (...a: any[]) => {
+            const r = await f0(...(a as [any, any]))
+            try {
+                const u = typeof a[0] === "string" ? a[0] : a[0]?.url || ""
+                if (u.includes("supabase.co") && !u.includes("/rpc/noter_visite")) {
+                    const n = Number(r.headers.get("content-length"))
+                    if (n > 0) octetsBase += n
+                    else r.clone().arrayBuffer().then((b) => { octetsBase += b.byteLength }, () => {})
+                }
+            } catch (e) {}
+            return r
+        }) as any
+    } catch (e) {}
     let courant: { chemin: string; t0: number; entree: boolean } | null = null
     const envoyer = () => {
         if (!courant) return
         const v = courant; courant = null
-        const o = { site: 0, base: 0, autres: 0 }
+        const o = { site: 0, base: octetsBase, autres: 0 }
+        octetsBase = 0
+        const fichiers = new Set<string>()
         try {
             if (v.entree) { const n: any = performance.getEntriesByType("navigation")[0]; if (n) o.site += n.transferSize || 0 }
-            for (const e of performance.getEntriesByType("resource") as any[]) if (e.startTime >= v.t0) o[classer(e.name)] += e.transferSize || 0
+            for (const e of performance.getEntriesByType("resource") as any[]) {
+                if (e.startTime < v.t0) continue
+                const k = classer(e.name)
+                if (k !== "base") { o[k] += e.transferSize || 0; continue }
+                // fichier du stockage affiché par le navigateur (pas déjà compté par fetch, pas servi par son cache)
+                const m = e.initiatorType !== "fetch" && e.duration >= 5 && /\/storage\/v1\/object\/(?:public|sign|authenticated)\/([^?]+)/.exec(e.name)
+                if (m) fichiers.add(decodeURIComponent(m[1]))
+            }
         } catch (e) {}
         fetch(`${SUPABASE_URL}/rest/v1/rpc/noter_visite`, {
             method: "POST", keepalive: true,
             headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json" },
-            body: JSON.stringify({ p_chemin: v.chemin, p_entree: v.entree, p_site: Math.round(o.site), p_base: Math.round(o.base), p_autres: Math.round(o.autres) }),
+            body: JSON.stringify({ p_chemin: v.chemin, p_entree: v.entree, p_site: Math.round(o.site), p_base: Math.round(o.base), p_autres: Math.round(o.autres), p_fichiers: [...fichiers].slice(0, 150) }),
         }).catch(() => {})
     }
     const vue = (entree: boolean) => {
