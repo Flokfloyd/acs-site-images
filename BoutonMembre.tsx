@@ -36,7 +36,7 @@ function Deroulant({ titre, href, liens, compact, style, deconnexion, admin, sou
         document.addEventListener("click", f)
         return () => document.removeEventListener("click", f)
     }, [ouvert])
-    const item: React.CSSProperties = { display: "block", width: "100%", textAlign: "left", padding: "11px 16px", color: "#f6f0e6", background: "transparent", border: "none", borderBottom: "1px solid rgba(246,240,230,0.08)", borderRadius: 0, textDecoration: "none", font: `500 14px ${POLICE}`, cursor: "pointer", boxSizing: "border-box" }
+    const item: React.CSSProperties = { display: "block", width: "100%", textAlign: "center", padding: "11px 16px", color: "#f6f0e6", background: "transparent", border: "none", borderBottom: "1px solid rgba(246,240,230,0.08)", borderRadius: 0, textDecoration: "none", font: `500 14px ${POLICE}`, cursor: "pointer", boxSizing: "border-box" }
     const survol = { onMouseEnter: (e: any) => (e.currentTarget.style.background = "rgba(155,189,138,0.14)"), onMouseLeave: (e: any) => (e.currentTarget.style.background = "transparent") }
     return (
         <div ref={ref} style={{ position: sousLesBoutons ? "static" : "relative", display: "inline-block" }} onMouseEnter={() => setOuvert(true)} onMouseLeave={() => setOuvert(false)}>
