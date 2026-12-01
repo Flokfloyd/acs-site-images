@@ -865,7 +865,7 @@ export const CHAMPS_MSG: Champ[] = [
     { k: "contenu", t: "Message", type: "textarea", requis: true },
 ]
 
-function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, preparer, avant }: { table: string; ordre: string; desc?: boolean; titre: string; champs: Champ[]; resume: (r: any) => string; fixes?: any; nouveau?: (lignes: any[]) => any; preparer?: (r: any) => string | null; avant?: (row: any, ancien: any) => Promise<void> }) {
+function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, preparer, avant, trier }: { table: string; ordre: string; desc?: boolean; trier?: (a: any, b: any) => number; titre: string; champs: Champ[]; resume: (r: any) => string; fixes?: any; nouveau?: (lignes: any[]) => any; preparer?: (r: any) => string | null; avant?: (row: any, ancien: any) => Promise<void> }) {
     const client = sb()!
     const [lignes, setLignes] = React.useState<any[]>([])
     const [edit, setEdit] = React.useState<any | null>(null)
@@ -875,7 +875,7 @@ function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, pr
     const charger = React.useCallback(async () => {
         const { data, error } = await client.from(table).select("*").order(ordre, { ascending: !desc, nullsFirst: false })
         if (error) setMsg({ t: error.message, err: true })
-        else setLignes(data ?? [])
+        else setLignes(trier ? [...(data ?? [])].sort(trier) : data ?? [])
     }, [table])
     React.useEffect(() => { charger() }, [charger])
 

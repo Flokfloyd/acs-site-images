@@ -33,6 +33,10 @@ function useEtroit(seuil = 640): [(el: HTMLElement | null) => void, boolean] {
     return [setEl, etroit]
 }
 
+// listes triées par nom de famille : NOM Prénom
+const nomPrenom = (a: any) => [a?.nom ? String(a.nom).toUpperCase() : "", a?.prenom].filter(Boolean).join(" ")
+const parNom = (x: any, y: any) => (nomPrenom(x) || x.email || "").localeCompare(nomPrenom(y) || y.email || "", "fr", { sensitivity: "base" })
+
 const ONGLETS = [["agenda", "Agenda"], ["billets", "Contrôle des billets"], ["paiements", "Adhésions et paiements"], ["adherents", "Adhérents"], ["compta", "Comptabilité"], ["salon", "Salon"], ["boutique", "Boutique"], ["campagnes", "Campagnes e-mail"], ["sondages", "Sondages"], ["galerie", "Galerie"], ["semestriels", "Semestriels"], ["cultiver", "Cultiver"], ["guide", "Guide"]] as const
 type O = (typeof ONGLETS)[number][0]
 const lireHash = (): O => {
@@ -686,7 +690,7 @@ function AdherentsAdmin({ moi, sous }: { moi: string; sous: "fichier" | "acces" 
     return <>
         <Aide>Seules les adresses de cette liste peuvent se connecter. Pour le bureau, remplissez « Fonction au bureau » : la personne apparaît alors dans les contacts du bureau.</Aide>
         <ImportAdherents />
-        <Editeur key={cle} table="adherents" ordre="nom" titre="Adhérents" champs={CHAMPS_ADH} avant={localiserAdherent} resume={(r) => `${[r.prenom, r.nom].filter(Boolean).join(" ") || "—"} · ${r.email}${r.fonction_bureau ? " · " + r.fonction_bureau : ""}${r.role === "admin" ? " · admin" : ""}${r.cotisation_annee && r.cotisation_annee < annee ? " · cotisation " + r.cotisation_annee : ""}${r.actif ? "" : " (désactivé)"}`} />
+        <Editeur key={cle} table="adherents" ordre="nom" trier={parNom} titre="Adhérents" champs={CHAMPS_ADH} avant={localiserAdherent} resume={(r) => `${nomPrenom(r) || "—"} · ${r.email}${r.fonction_bureau ? " · " + r.fonction_bureau : ""}${r.role === "admin" ? " · admin" : ""}${r.cotisation_annee && r.cotisation_annee < annee ? " · cotisation " + r.cotisation_annee : ""}${r.actif ? "" : " (désactivé)"}`} />
     </>
 }
 
@@ -696,12 +700,12 @@ function Administrateurs({ moi, changer }: { moi: string; changer: () => void })
     const [choix, setChoix] = React.useState("")
     const [msg, setMsg] = React.useState({ t: "", err: false })
     const charger = React.useCallback(async () => {
-        const { data } = await client.from("adherents").select("id,email,prenom,nom,role,actif").order("nom")
+        const { data: d0 } = await client.from("adherents").select("id,email,prenom,nom,role,actif").order("nom"); const data = (d0 ?? []).sort(parNom)
         setTous(data ?? [])
     }, [])
     React.useEffect(() => { charger() }, [charger])
     const admins = tous.filter((a) => a.role === "admin")
-    const nom = (a: any) => [a.prenom, a.nom].filter(Boolean).join(" ") || a.email
+    const nom = (a: any) => nomPrenom(a) || a.email
     const definir = async (a: any, role: "admin" | "membre") => {
         if (role === "membre") {
             if (a.email === moi) return setMsg({ t: "Vous ne pouvez pas retirer vos propres droits : demandez à un autre administrateur.", err: true })
@@ -880,12 +884,12 @@ function CodesConnexion({ moi }: { moi: string }) {
     const [occupe, setOccupe] = React.useState("")
     const [msg, setMsg] = React.useState({ t: "", err: false })
     const charger = React.useCallback(async () => {
-        const { data } = await client.from("adherents").select("id,email,prenom,nom,actif,code_envoye_le").eq("actif", true).order("nom")
+        const { data: d0 } = await client.from("adherents").select("id,email,prenom,nom,actif,code_envoye_le").eq("actif", true).order("nom"); const data = (d0 ?? []).sort(parNom)
         setListe(data ?? [])
     }, [])
     React.useEffect(() => { charger() }, [charger])
     const sans = liste.filter((a) => !a.code_envoye_le)
-    const nom = (a: any) => [a.prenom, a.nom].filter(Boolean).join(" ") || a.email
+    const nom = (a: any) => nomPrenom(a) || a.email
     const lancer = async (emails: string[], quoi: string) => {
         setOccupe(quoi); setMsg({ t: "", err: false })
         const r = await envoyerCodes(emails)
@@ -1089,7 +1093,7 @@ function Inscrits({ evt, moi, ouvrirCampagne }: { evt: any; moi: string; ouvrirC
         const { data } = await client.from("inscriptions").select("*").eq("evenement_id", evt.id).order("cree_le")
         setListe((data ?? []).filter((r: any) => r.statut !== "abandonne"))
     }, [evt.id])
-    React.useEffect(() => { charger(); client.from("adherents").select("email,prenom,nom").eq("actif", true).order("nom").then(({ data }: any) => setAdh(data ?? [])) }, [charger])
+    React.useEffect(() => { charger(); client.from("adherents").select("email,prenom,nom").eq("actif", true).order("nom").then(({ data }: any) => setAdh((data ?? []).sort(parNom))) }, [charger])
     const nom = (email: string) => { const a = adh.find((x) => x.email === email); return a ? [a.prenom, a.nom].filter(Boolean).join(" ") : "" }
     const total = (liste ?? []).reduce((s, r) => s + (r.nb_personnes || 1), 0)
 
@@ -1135,7 +1139,7 @@ function Inscrits({ evt, moi, ouvrirCampagne }: { evt: any; moi: string; ouvrirC
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, marginTop: 14, alignItems: "end" }}>
                 <div><span style={label}>Ajouter un inscrit</span><input style={input} list="acs-adh" placeholder="adresse e-mail" value={f.email} onChange={(x) => setF({ ...f, email: x.target.value })} />
-                    <datalist id="acs-adh">{adh.map((a) => <option key={a.email} value={a.email}>{[a.prenom, a.nom].filter(Boolean).join(" ")}</option>)}</datalist></div>
+                    <datalist id="acs-adh">{adh.map((a) => <option key={a.email} value={a.email}>{nomPrenom(a)}</option>)}</datalist></div>
                 <div><span style={label}>Pers.</span><input style={input} type="number" min={1} value={f.nb} onChange={(x) => setF({ ...f, nb: Math.max(1, Number(x.target.value) || 1) })} /></div>
                 <div><span style={label}>Règlement</span><select style={input} value={f.statut} onChange={(x) => setF({ ...f, statut: x.target.value })}><option value="valide">Réglé / gratuit</option><option value="en_attente">À régler</option></select></div>
             </div>
@@ -1435,7 +1439,7 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
         client.from("evenements").select("id,titre,date_label,date_debut").order("date_debut", { ascending: false }).then(({ data }: any) => setEvts(data ?? []))
         client.from("salon_reglages").select("edition").order("edition", { ascending: false }).then(({ data }: any) => setEditions((data ?? []).map((r: any) => r.edition)))
         client.from("adherents").select("email,prenom,nom,actif,recoit_emails").order("nom").then(({ data }: any) => setGens((data ?? []).filter((a: any) => a.actif && a.recoit_emails !== false && a.email)
-            .sort((x: any, y: any) => ([x.prenom, x.nom].filter(Boolean).join(" ") || x.email).localeCompare([y.prenom, y.nom].filter(Boolean).join(" ") || y.email, "fr", { sensitivity: "base" }))))
+            .sort(parNom)))
     }, [])
     React.useEffect(() => {
         setNb(null)
@@ -1526,7 +1530,7 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
                             <div style={{ maxHeight: 260, overflowY: "auto", border: `1px solid ${C.line}` }}>
                                 {vus.map((a) => <label key={a.email} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderBottom: `1px solid ${C.line}`, cursor: "pointer", fontSize: 14, background: estChoisi(a.email) ? "rgba(155,189,138,0.10)" : "transparent" }}>
                                     <input type="checkbox" checked={estChoisi(a.email)} onChange={() => basculer(a.email)} style={{ width: 16, height: 16, accentColor: C.accent, flex: "0 0 auto" }} />
-                                    <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{[a.prenom, a.nom].filter(Boolean).join(" ") || a.email}<span style={{ color: C.mute }}> · {a.email}</span></span>
+                                    <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{nomPrenom(a) || a.email}<span style={{ color: C.mute }}> · {a.email}</span></span>
                                 </label>)}
                                 {vus.length === 0 && <p style={{ ...muted, fontSize: 14, padding: 10, margin: 0 }}>Personne ne correspond.</p>}
                             </div></div>
