@@ -1424,7 +1424,13 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
         setMsg({ t: r.texte, err: !r.ok })
         const l = await charger(); setC(l.find((x: any) => x.id === d.id) || null)
     }
-    const supprimer = async (r: any) => { if (!window.confirm(`Supprimer le brouillon « ${r.sujet} » ?`)) return; await client.from("campagnes").delete().eq("id", r.id); setC(null); charger() }
+    const supprimer = async (r: any) => {
+        const q = r.statut === "envoyee" ? `Supprimer la campagne « ${r.sujet} » de l’historique ?\n\nLes e-mails déjà partis ne sont pas rappelés ; seuls la campagne et son suivi (ouvertures, clics) disparaissent du site.` : `Supprimer le brouillon « ${r.sujet} » ?`
+        if (!window.confirm(q)) return
+        const { error } = await client.from("campagnes").delete().eq("id", r.id)
+        if (error) return setMsg({ t: error.message, err: true })
+        setC(null); charger()
+    }
     const STAT: Record<string, string> = { brouillon: "Brouillon", envoyee: "Envoyée", erreur: "Erreur" }
 
     if (c) {
@@ -1435,7 +1441,7 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
                     <h3 style={{ ...h2, fontSize: 22, margin: 0 }}>{envoyee ? "Campagne envoyée" : c.id ? "Brouillon" : "Nouvelle campagne"}</h3>
                     <button style={small()} onClick={() => { setC(null); setMsg({ t: "", err: false }) }}>Retour à la liste</button>
                 </div>
-                {envoyee && <p style={{ ...muted, marginBottom: 16 }}>Envoyée le {dateFr(c.envoyee_le, true)} à {c.nb_envois} personne(s).</p>}
+                {envoyee && <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap", marginBottom: 16 }}><p style={{ ...muted, margin: 0 }}>Envoyée le {dateFr(c.envoyee_le, true)} à {c.nb_envois} personne(s).</p><button style={small(true)} onClick={() => supprimer(c)}>Supprimer de l’historique</button></div>}
                 {envoyee && c.cible !== "test" && <StatsCampagne c={c} majListe={charger} />}
                 {!c.id && !envoyee && <div style={{ marginBottom: 16 }}><span style={label}>Partir d’un modèle</span>
                     <select style={input} value="" onChange={(e) => { const m = MODELES_EMAIL[Number(e.target.value)]; if (!m) return; const site = typeof window !== "undefined" ? window.location.origin : ""; setC({ ...c, cible: m.cible, sujet: m.sujet, contenu: m.contenu.replace(/\[SITE\]/g, site) }) }}>
