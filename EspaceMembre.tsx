@@ -1067,13 +1067,66 @@ const sansAccent = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g,
 
 // ---------- Discussion : petit salon en direct entre adhérents ----------
 type MsgDisc = { id: string; email: string; auteur: string; texte: string; cree_le: string }
-// sections de la discussion : la Générale pour tous, les autres pour les administrateurs du site
-const SECTIONS_DISC: [string, string][] = [["generale", "Générale"], ["semestriel", "Semestriel"], ["site", "Site internet"], ["finances", "Finances"], ["salon", "Salon"], ["organisation", "Organisation"]]
+// sections de la discussion (table discussion_sections) : réglées par les administrateurs
+type SectionDisc = { cle: string; nom: string; acces: "membres" | "admin"; ordre: number; whatsapp: string | null; masquee: boolean }
+const SECTIONS_SECOURS: SectionDisc[] = [{ cle: "generale", nom: "Générale", acces: "membres", ordre: 0, whatsapp: null, masquee: false }]
+const lienWhatsapp = (u?: string | null) => !!u && /^https:\/\/(chat\.whatsapp\.com|wa\.me|whatsapp\.com)\//.test(u.trim())
+
+// réglage discret des sections, pour les administrateurs
+function ReglageSections({ sections, recharger, fermer }: { sections: SectionDisc[]; recharger: () => void; fermer: () => void }) {
+    const client = sb()!
+    const [msg, setMsg] = React.useState<{ t: string; err?: boolean } | null>(null)
+    const [nouveau, setNouveau] = React.useState({ nom: "", acces: "membres" })
+    const maj = async (cle: string, champs: Partial<SectionDisc>) => {
+        const { error } = await client.from("discussion_sections").update(champs).eq("cle", cle)
+        if (error) setMsg({ t: error.message, err: true }); else { setMsg({ t: "Enregistré." }); recharger() }
+    }
+    const ajouter = async () => {
+        const nom = nouveau.nom.trim(); if (!nom) return
+        const cle = nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) + "-" + Math.random().toString(36).slice(2, 6)
+        const ordre = Math.max(0, ...sections.map((x) => x.ordre)) + 10
+        const { error } = await client.from("discussion_sections").insert({ cle, nom: nom.slice(0, 40), acces: nouveau.acces, ordre })
+        if (error) setMsg({ t: error.message, err: true }); else { setNouveau({ nom: "", acces: nouveau.acces }); setMsg({ t: `Section « ${nom} » ajoutée.` }); recharger() }
+    }
+    const deplacer = (i: number, d: number) => {
+        const l = [...sections]; const j = i + d; if (j < 0 || j >= l.length) return
+        maj(l[i].cle, { ordre: l[j].ordre }).then(() => maj(l[j].cle, { ordre: l[i].ordre }))
+    }
+    const champ: React.CSSProperties = { ...input, padding: "7px 9px", fontSize: 13 }
+    return (
+        <div style={{ padding: "12px 18px", borderBottom: `1px solid ${C.line}`, background: C.panel2, display: "grid", gap: 8 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+                <b style={{ fontSize: 14 }}>Sections de la discussion</b>
+                <button style={{ ...small(), padding: "5px 10px" }} onClick={fermer}>Fermer</button>
+            </div>
+            <p style={{ ...muted, fontSize: 12, margin: 0 }}>« Tous les adhérents » : visible de chaque adhérent connecté. « Administrateurs » : réservé aux administrateurs du site. Une section masquée garde ses messages mais disparaît de la barre. Le lien WhatsApp (facultatif) est celui d’invitation d’un groupe : il s’affiche dans la section.</p>
+            {sections.map((x, i) => (
+                <div key={x.cle} style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", opacity: x.masquee ? 0.55 : 1, paddingBottom: 6, borderBottom: `1px solid ${C.line}` }}>
+                    <span style={{ display: "flex", gap: 2 }}><button style={{ ...small(), padding: "4px 7px" }} onClick={() => deplacer(i, -1)} disabled={i === 0} aria-label="Monter">↑</button><button style={{ ...small(), padding: "4px 7px" }} onClick={() => deplacer(i, 1)} disabled={i === sections.length - 1} aria-label="Descendre">↓</button></span>
+                    <input style={{ ...champ, flex: "1 1 140px", width: "auto" }} defaultValue={x.nom} maxLength={40} onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== x.nom) maj(x.cle, { nom: v }) }} />
+                    <select style={{ ...champ, flex: "0 1 170px", width: "auto" }} value={x.acces} disabled={x.cle === "generale"} onChange={(e) => maj(x.cle, { acces: e.target.value as any })}><option value="membres">Tous les adhérents</option><option value="admin">Administrateurs</option></select>
+                    <input style={{ ...champ, flex: "1 1 200px", width: "auto" }} defaultValue={x.whatsapp || ""} placeholder="Lien du groupe WhatsApp" onBlur={(e) => { const v = e.target.value.trim(); if (v === (x.whatsapp || "")) return; if (v && !lienWhatsapp(v)) return setMsg({ t: "Collez un lien d’invitation WhatsApp (https://chat.whatsapp.com/…).", err: true }); maj(x.cle, { whatsapp: v || null }) }} />
+                    {x.cle === "generale" ? null : <button style={{ ...small(), padding: "6px 10px" }} onClick={() => maj(x.cle, { masquee: !x.masquee })}>{x.masquee ? "Afficher" : "Masquer"}</button>}
+                </div>
+            ))}
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", marginTop: 4 }}>
+                <input style={{ ...champ, flex: "1 1 180px", width: "auto" }} placeholder="Nouvelle section (ex. Sorties, Bourse aux plantes)" value={nouveau.nom} maxLength={40} onChange={(e) => setNouveau({ ...nouveau, nom: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") ajouter() }} />
+                <select style={{ ...champ, width: "auto" }} value={nouveau.acces} onChange={(e) => setNouveau({ ...nouveau, acces: e.target.value })}><option value="membres">Tous les adhérents</option><option value="admin">Administrateurs</option></select>
+                <button style={{ ...small(), padding: "7px 12px", borderColor: C.accent, color: C.accent }} onClick={ajouter} disabled={!nouveau.nom.trim()}>Ajouter</button>
+            </div>
+            {msg && <Msg text={msg.t} err={msg.err} />}
+        </div>
+    )
+}
 function Discussion({ moi }: { moi: Adherent }) {
     const client = sb()!
     const moiEmail = moi.email.toLowerCase()
     const admin = moi.role === "admin"
     const [section, setSection] = React.useState("generale")
+    const [sections, setSections] = React.useState<SectionDisc[]>(SECTIONS_SECOURS)
+    const [reglage, setReglage] = React.useState(false)
+    const chargerSections = React.useCallback(() => { client.from("discussion_sections").select("*").order("ordre").then(({ data, error }: any) => { if (!error && data?.length) setSections(data) }) }, [])
+    React.useEffect(() => { chargerSections() }, [])
     const sectionRef = React.useRef("generale")
     const [nonLus, setNonLus] = React.useState<Record<string, number>>({})
     const compter = React.useCallback(() => { client.rpc("discussion_non_lus_sections").then(({ data }: any) => setNonLus({ ...(data || {}), [sectionRef.current]: 0 })) }, [])
@@ -1133,25 +1186,29 @@ function Discussion({ moi }: { moi: Adherent }) {
         const { error } = await client.from("discussion").delete().eq("id", m.id)
         if (error) setErreur(error.message); else setMsgs((l) => (l ? l.filter((x) => x.id !== m.id) : l))
     }
+    const visibles = sections.filter((x) => !x.masquee && (x.acces === "membres" || admin)).sort((a, b) => (a.acces === "admin" ? 1 : 0) - (b.acces === "admin" ? 1 : 0) || a.ordre - b.ordre)
+    const courante = sections.find((x) => x.cle === section)
     if (inactif) return <div style={box}><h2 style={h2}>Discussion</h2><p style={muted}>Le salon de discussion n’est pas encore activé. Un administrateur doit d’abord l’installer.</p></div>
     const jour = (d: string) => new Date(d).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })
     const heure = (d: string) => new Date(d).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
     return (
         <div style={{ ...box, padding: 0, display: "flex", flexDirection: "column", height: "min(70vh, 640px)", minHeight: 380 }}>
-            {admin && <div style={{ padding: "12px 18px 10px", borderBottom: `1px solid ${C.line}`, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-                {SECTIONS_DISC.map(([k, t], i) => {
+            {(visibles.length > 1 || admin) && <div style={{ padding: "12px 18px 10px", borderBottom: `1px solid ${C.line}`, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                {visibles.map(({ cle: k, nom: t, acces }, i) => {
                     const actif = section === k, n = nonLus[k] || 0
                     return <React.Fragment key={k}>
-                        {i === 1 && <span style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: C.mute, margin: "0 4px 0 10px" }}>Administration</span>}
+                        {acces === "admin" && visibles[i - 1]?.acces !== "admin" && <span style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: C.mute, margin: "0 4px 0 10px" }}>Administration</span>}
                         <button onClick={() => changerSection(k)} style={{ ...small(), padding: "7px 12px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, borderColor: actif ? C.accent : C.line }}>
                             {t}{n > 0 && !actif && <span style={{ background: "#0b0806", color: C.accent, border: `1px solid ${C.accent}`, fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
                         </button>
                     </React.Fragment>
                 })}
+                {admin && <button onClick={() => setReglage(!reglage)} title="Régler les sections" aria-label="Régler les sections" style={{ marginLeft: "auto", background: "transparent", border: "none", color: C.mute, cursor: "pointer", fontSize: 12, textDecoration: "underline", padding: 4 }}>Régler</button>}
             </div>}
+            {admin && reglage && <ReglageSections sections={sections} recharger={chargerSections} fermer={() => setReglage(false)} />}
             <div style={{ padding: "14px 18px", borderBottom: `1px solid ${C.line}`, display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
-                <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{section === "generale" ? "Discussion des adhérents" : "Administration · " + (SECTIONS_DISC.find(([k]) => k === section)?.[1] || "")}</span>
-                <span style={{ ...muted, fontSize: 12 }}>{section === "generale" ? "Visible par tous les adhérents · restons courtois" : "Réservé aux administrateurs du site"}</span>
+                <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{section === "generale" ? "Discussion des adhérents" : (courante?.acces === "admin" ? "Administration · " : "") + (courante?.nom || "")}</span>
+                <span style={{ ...muted, fontSize: 12, display: "inline-flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>{courante?.acces === "admin" ? "Réservé aux administrateurs du site" : "Visible par tous les adhérents · restons courtois"}{lienWhatsapp(courante?.whatsapp) && <a href={courante!.whatsapp!} target="_blank" rel="noreferrer" style={{ color: C.accent }}>Groupe WhatsApp ↗</a>}</span>
             </div>
             <div ref={fil} onScroll={(e) => { const el = e.currentTarget; enBas.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60 }} style={{ flex: "1 1 auto", overflowY: "auto", padding: "12px 18px", display: "flex", flexDirection: "column", gap: 4 }}>
                 {msgs === null && <p style={muted}>Chargement…</p>}
