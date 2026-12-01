@@ -107,7 +107,7 @@ export default function GuideAdmin() {
             <Partie titre="Le calendrier de l’année">
                 <ul style={{ paddingLeft: 20, margin: "0 0 10px" }}>
                     <li style={li}><b>Chaque mois</b> : import AssoConnect, sauvegarde.</li>
-                    <li style={li}><b>Automne</b> : créer la campagne d’adhésion de l’année suivante sur AssoConnect, puis l’ajouter ici avec son lien. Elle s’affiche le 1er décembre (date modifiable).</li>
+                    <li style={li}><b>Automne</b> : créer la campagne d’adhésion de l’année suivante sur AssoConnect, puis l’ajouter ici avec son lien. Elle s’affiche à partir de sa date d’ouverture (le 1er janvier par défaut, modifiable).</li>
                     <li style={li}><b>Février</b> : assemblée générale. Mettre à jour la composition du bureau sur la page L’association (Framer) si elle change.</li>
                     <li style={li}><b>Hiver – printemps</b> : ouvrir les demandes d’exposants (Salon des plantes › Exposants et réglages), traiter les demandes au fil de l’eau, fixer les dates dans l’agenda. Quand le dépliant est prêt : charger le PDF et publier la liste des exposants.</li>
                     <li style={li}><b>Après le salon</b> : fermer les demandes, mettre à jour les chiffres de l’accueil (exposants, visiteurs) dans Framer.</li>
