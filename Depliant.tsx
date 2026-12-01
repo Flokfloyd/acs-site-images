@@ -37,6 +37,21 @@ async function voletsDuPdf(url: string): Promise<{ img: Record<string, string>; 
     }
     return { img: out, ratio }
 }
+
+// Administration : découpe le PDF une fois pour toutes en 6 images légères, rangées dans le stockage.
+// La page Salon n'affiche plus que ces images (environ 1 Mo) au lieu de télécharger le PDF (environ 10 Mo) à chaque visite.
+export async function preparerVoletsDepliant(client: any, url: string, edition: number): Promise<{ img: Record<string, string>; ratio: number }> {
+    const r = await voletsDuPdf(url)
+    const dossier = `depliant/volets-${edition}-${Date.now()}`
+    const img: Record<string, string> = {}
+    for (const k of "ABCDEF") {
+        const blob = await (await fetch(r.img[k])).blob()
+        const up = await client.storage.from("semestriels").upload(`${dossier}/${k}.jpg`, blob, { contentType: "image/jpeg", upsert: true })
+        if (up.error) throw up.error
+        img[k] = client.storage.from("semestriels").getPublicUrl(`${dossier}/${k}.jpg`).data.publicUrl
+    }
+    return { img, ratio: r.ratio }
+}
 // Recto (page 1, de gauche à droite) : A volet rabattu, B dos, C couverture
 // Verso (page 2) : D, E, F — l'intérieur ; C est derrière D, B derrière E, A derrière F
 const RATIO_2026 = 280.63 / 595.28
@@ -63,8 +78,11 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
     React.useEffect(() => {
         const client = sb()
         if (!client) return
-        client.from("salon_reglages").select("depliant_url").eq("depliant_publie", true).not("depliant_url", "is", null).order("edition", { ascending: false }).limit(1)
+        client.from("salon_reglages").select("depliant_url,depliant_volets").eq("depliant_publie", true).not("depliant_url", "is", null).order("edition", { ascending: false }).limit(1)
             .then(({ data }: any) => {
+                const v = data?.[0]?.depliant_volets
+                if (v?.img && v?.ratio) { setImg(v.img); setRatio(v.ratio); return }
+                // volets pas encore préparés par l'administration : lecture du PDF (plus lourd)
                 const url = data?.[0]?.depliant_url
                 if (url) voletsDuPdf(url).then((r) => { setImg(r.img); setRatio(r.ratio) }).catch(() => {})
             })

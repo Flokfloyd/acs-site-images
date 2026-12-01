@@ -17,7 +17,8 @@ import ComptaAdmin, { VUES_COMPTA, type Vue as VueCompta } from "./ComptaAdmin.t
 import { NavSections, type Rubrique } from "./NavSections.tsx"
 import { TachesAdmin, RetroplanningAdmin, AlertesRetroplanning, preparerEditionSuivante, CONFIRMER_SUIVANT, salonPasse } from "./PlanningSalon.tsx"
 import PlanSalon from "./PlanSalon.tsx"
-import { etatSemestriels, protegerSemestriels, type EtatSemestriel } from "./SemestrielsAcces.tsx"
+import { preparerVoletsDepliant } from "./Depliant.tsx"
+import { etatSemestriels, protegerSemestriels, lienPdf, type EtatSemestriel } from "./SemestrielsAcces.tsx"
 import type { Champ, Question } from "./EspaceMembre.tsx"
 const { Msg, Aide, Editeur, ChampForm, ImportAdherents, ResultatsSondage } = UI
 
@@ -1720,11 +1721,22 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
         if (d.error) setErr(d.error.message); else setL(d.data ?? [])
     }, [])
     React.useEffect(() => { charger() }, [charger])
+    // dépliant : volets préparés en images une fois pour toutes (la page Salon ne télécharge plus le PDF)
+    const [voletsEtat, setVoletsEtat] = React.useState("")
+    React.useEffect(() => {
+        if (!reg?.depliant_url || reg?.depliant_volets || voletsEtat === "en cours") return
+        setVoletsEtat("en cours")
+        lienPdf(reg.depliant_url).catch(() => null)
+            .then((url) => preparerVoletsDepliant(sb()!, url || reg.depliant_url, reg.edition))
+            .then((v) => sb()!.from("salon_reglages").update({ depliant_volets: v }).eq("edition", reg.edition).then(({ error }: any) => { if (error) throw error; setReg((x: any) => ({ ...x, depliant_volets: v })); setVoletsEtat("prêt") }))
+            .catch((e: any) => setVoletsEtat("Volets du dépliant non préparés : " + String(e?.message || e)))
+    }, [reg?.depliant_url, reg?.depliant_volets])
     if (err) return <div style={box}><p style={muted}>{err}</p></div>
     if (!reg || !l) return <div style={box}><p style={muted}>Chargement…</p></div>
 
     const tarif = (d: any) => Number(d.profil === "Professionnel" ? reg.tarif_pro : reg.tarif_amateur) || 0
     const suggere = (d: any) => Math.round((Number(d.metres_attribues ?? d.metres) || 0) * tarif(d) * 100) / 100
+    const majRegs = async (o: any) => { setReg((x: any) => ({ ...x, ...o })); const { error } = await sb()!.from("salon_reglages").upsert({ ...reg, ...o, maj_le: new Date().toISOString() }); if (error) setMsg("Réglage non enregistré : " + error.message) }
     const majReg = async (k: string, v: any) => { setReg((x: any) => ({ ...x, [k]: v })); const { error } = await sb()!.from("salon_reglages").upsert({ ...reg, [k]: v, maj_le: new Date().toISOString() }); if (error) setMsg("Réglage non enregistré : " + error.message) }
     const maj = async (d: any, champs: any) => {
         setL((x) => x && x.map((y) => (y.id === d.id ? { ...y, ...champs } : y)))
@@ -1784,7 +1796,8 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
                     </div>
                     <div>
                         <span style={label}>Page Salon · dépliant (PDF de 2 pages : recto puis verso)</span>
-                        <FichierForm v={reg.depliant_url || ""} set={(u: string) => majReg("depliant_url", u || null)} dossier="depliant" accept="application/pdf" />
+                        <FichierForm v={reg.depliant_url || ""} set={(u: string) => { setVoletsEtat(""); majRegs({ depliant_url: u || null, depliant_volets: null }) }} dossier="depliant" accept="application/pdf" />
+                        {reg.depliant_url && <div style={{ fontSize: 12, color: voletsEtat.startsWith("Volets") ? C.danger : C.mute, marginTop: 6 }}>{reg.depliant_volets ? "Volets prêts : la page Salon affiche 6 images légères, pas le PDF." : voletsEtat === "en cours" ? "Préparation des volets du dépliant…" : voletsEtat}</div>}
                         <label style={{ display: "flex", gap: 10, alignItems: "center", cursor: "pointer", fontSize: 14, marginTop: 8 }}><input type="checkbox" checked={!!reg.depliant_publie} disabled={!reg.depliant_url} onChange={(e) => majReg("depliant_publie", e.target.checked)} style={{ width: 18, height: 18, flex: "none", accentColor: C.accent }} />Afficher ce dépliant sur la page Salon</label>
                     </div>
                 </div>
