@@ -475,8 +475,8 @@ function PhotosPagesAdmin() {
             <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Le grand visuel d’accueil et les photos d’en-tête des sections. Choisissez une photo pour remplacer celle du site ; « Photo d’origine » remet celle de départ. Pas de personne reconnaissable sans son accord.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 14 }}>
                 {EMPLACEMENTS.map((e) => { const l = lignes[e.cle]; return (
-                    <div key={e.cle} style={{ border: `1px solid ${C.line}`, borderRadius: 10, overflow: "hidden", background: "#fff" }}>
-                        <div style={{ height: 130, background: `#eee url("${l?.url || e.defaut}") center / cover no-repeat` }} />
+                    <div key={e.cle} style={{ border: `1px solid ${C.line}`, borderRadius: 10, overflow: "hidden", background: C.panel2 }}>
+                        <div style={{ height: 130, background: `${C.panel} url("${l?.url || e.defaut}") center / cover no-repeat` }} />
                         <div style={{ padding: 10 }}>
                             <div style={{ fontWeight: 600, fontSize: 14 }}>{e.nom}</div>
                             <div style={{ color: C.mute, fontSize: 12, marginBottom: 8 }}>{e.ou} · {l ? "photo choisie" : "photo d’origine"}</div>
