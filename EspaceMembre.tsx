@@ -1070,7 +1070,6 @@ type MsgDisc = { id: string; email: string; auteur: string; texte: string; cree_
 // sections de la discussion (table discussion_sections) : réglées par les administrateurs
 type SectionDisc = { cle: string; nom: string; acces: "membres" | "admin"; ordre: number; whatsapp: string | null; masquee: boolean }
 const SECTIONS_SECOURS: SectionDisc[] = [{ cle: "generale", nom: "Générale", acces: "membres", ordre: 0, whatsapp: null, masquee: false }]
-const lienWhatsapp = (u?: string | null) => !!u && /^https:\/\/(chat\.whatsapp\.com|wa\.me|whatsapp\.com)\//.test(u.trim())
 
 // réglage discret des sections, pour les administrateurs
 function ReglageSections({ sections, recharger, fermer }: { sections: SectionDisc[]; recharger: () => void; fermer: () => void }) {
@@ -1099,13 +1098,12 @@ function ReglageSections({ sections, recharger, fermer }: { sections: SectionDis
                 <b style={{ fontSize: 14 }}>Sections de la discussion</b>
                 <button style={{ ...small(), padding: "5px 10px" }} onClick={fermer}>Fermer</button>
             </div>
-            <p style={{ ...muted, fontSize: 12, margin: 0 }}>« Tous les adhérents » : visible de chaque adhérent connecté. « Administrateurs » : réservé aux administrateurs du site. Une section masquée garde ses messages mais disparaît de la barre. Le lien WhatsApp (facultatif) est celui d’invitation d’un groupe : il s’affiche dans la section.</p>
+            <p style={{ ...muted, fontSize: 12, margin: 0 }}>« Tous les adhérents » : visible de chaque adhérent connecté. « Administrateurs » : réservé aux administrateurs du site. Une section masquée garde ses messages mais disparaît de la barre.</p>
             {sections.map((x, i) => (
                 <div key={x.cle} style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", opacity: x.masquee ? 0.55 : 1, paddingBottom: 6, borderBottom: `1px solid ${C.line}` }}>
                     <span style={{ display: "flex", gap: 2 }}><button style={{ ...small(), padding: "4px 7px" }} onClick={() => deplacer(i, -1)} disabled={i === 0} aria-label="Monter">↑</button><button style={{ ...small(), padding: "4px 7px" }} onClick={() => deplacer(i, 1)} disabled={i === sections.length - 1} aria-label="Descendre">↓</button></span>
                     <input style={{ ...champ, flex: "1 1 140px", width: "auto" }} defaultValue={x.nom} maxLength={40} onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== x.nom) maj(x.cle, { nom: v }) }} />
                     <select style={{ ...champ, flex: "0 1 170px", width: "auto" }} value={x.acces} disabled={x.cle === "generale"} onChange={(e) => maj(x.cle, { acces: e.target.value as any })}><option value="membres">Tous les adhérents</option><option value="admin">Administrateurs</option></select>
-                    <input style={{ ...champ, flex: "1 1 200px", width: "auto" }} defaultValue={x.whatsapp || ""} placeholder="Lien du groupe WhatsApp" onBlur={(e) => { const v = e.target.value.trim(); if (v === (x.whatsapp || "")) return; if (v && !lienWhatsapp(v)) return setMsg({ t: "Collez un lien d’invitation WhatsApp (https://chat.whatsapp.com/…).", err: true }); maj(x.cle, { whatsapp: v || null }) }} />
                     {x.cle === "generale" ? null : <button style={{ ...small(), padding: "6px 10px" }} onClick={() => maj(x.cle, { masquee: !x.masquee })}>{x.masquee ? "Afficher" : "Masquer"}</button>}
                 </div>
             ))}
@@ -1208,7 +1206,7 @@ function Discussion({ moi }: { moi: Adherent }) {
             {admin && reglage && <ReglageSections sections={sections} recharger={chargerSections} fermer={() => setReglage(false)} />}
             <div style={{ padding: "14px 18px", borderBottom: `1px solid ${C.line}`, display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
                 <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{section === "generale" ? "Discussion des adhérents" : (courante?.acces === "admin" ? "Administration · " : "") + (courante?.nom || "")}</span>
-                <span style={{ ...muted, fontSize: 12, display: "inline-flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>{courante?.acces === "admin" ? "Réservé aux administrateurs du site" : "Visible par tous les adhérents · restons courtois"}{lienWhatsapp(courante?.whatsapp) && <a href={courante!.whatsapp!} target="_blank" rel="noreferrer" style={{ color: C.accent }}>Groupe WhatsApp ↗</a>}</span>
+                <span style={{ ...muted, fontSize: 12, display: "inline-flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>{courante?.acces === "admin" ? "Réservé aux administrateurs du site" : "Visible par tous les adhérents · restons courtois"}</span>
             </div>
             <div ref={fil} onScroll={(e) => { const el = e.currentTarget; enBas.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60 }} style={{ flex: "1 1 auto", overflowY: "auto", padding: "12px 18px", display: "flex", flexDirection: "column", gap: 4 }}>
                 {msgs === null && <p style={muted}>Chargement…</p>}
