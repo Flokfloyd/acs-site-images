@@ -1672,3 +1672,8 @@ end $$;
 revoke all on function public.noter_visite(text, boolean, bigint, bigint, bigint, text[]) from public;
 grant execute on function public.noter_visite(text, boolean, bigint, bigint, bigint, text[]) to anon, authenticated;
 select 'ok';
+-- ============================================================
+-- 49. Dépliant du salon : volets préparés en images (le PDF n'est plus téléchargé à chaque visite)
+-- ============================================================
+alter table public.salon_reglages add column if not exists depliant_volets jsonb;
+select 'ok';
