@@ -10,6 +10,7 @@ import {
 } from "./EspaceMembre.tsx"
 import { GALERIE } from "./GalerieAccueil.tsx"
 import { EMPLACEMENTS } from "./PhotosPages.tsx"
+import { TEXTES } from "./TextesPages.tsx"
 import { ZONES_SALON, ouvrirFormulairePapier } from "./InscriptionSalon.tsx"
 import GuideAdmin from "./GuideAdmin.tsx"
 import ComptaAdmin, { VUES_COMPTA, type Vue as VueCompta } from "./ComptaAdmin.tsx"
@@ -37,7 +38,7 @@ function useEtroit(seuil = 640): [(el: HTMLElement | null) => void, boolean] {
 const nomPrenom = (a: any) => [a?.nom ? String(a.nom).toUpperCase() : "", a?.prenom].filter(Boolean).join(" ")
 const parNom = (x: any, y: any) => (nomPrenom(x) || x.email || "").localeCompare(nomPrenom(y) || y.email || "", "fr", { sensitivity: "base" })
 
-const ONGLETS = [["agenda", "Agenda"], ["billets", "Contrôle des billets"], ["paiements", "Adhésions et paiements"], ["adherents", "Adhérents"], ["compta", "Comptabilité"], ["salon", "Salon"], ["boutique", "Boutique"], ["campagnes", "Campagnes e-mail"], ["sondages", "Sondages"], ["galerie", "Galerie"], ["semestriels", "Semestriels"], ["cultiver", "Cultiver"], ["guide", "Guide"]] as const
+const ONGLETS = [["agenda", "Agenda"], ["billets", "Contrôle des billets"], ["paiements", "Adhésions et paiements"], ["adherents", "Adhérents"], ["compta", "Comptabilité"], ["salon", "Salon"], ["boutique", "Boutique"], ["campagnes", "Campagnes e-mail"], ["sondages", "Sondages"], ["galerie", "Galerie"], ["pages", "Photos et textes des pages"], ["semestriels", "Semestriels"], ["cultiver", "Cultiver"], ["guide", "Guide"]] as const
 type O = (typeof ONGLETS)[number][0]
 const lireHash = (): O => {
     if (typeof window === "undefined") return "agenda"
@@ -51,7 +52,7 @@ const RUBRIQUES: Rubrique[] = [
     { k: "membres", titre: "Adhérents", desc: "Fichier, adhésions et paiements, accès", icone: "adherents", sous: [["adherents:fichier", "Fichier des adhérents"], ["paiements", "Adhésions et paiements"], ["adherents:acces", "Accès et codes"]] },
     { k: "compta", titre: "Comptabilité", desc: "Tableau de bord, journal, états, budget", icone: "compta", sous: VUES_COMPTA.map(([k, t]) => ["compta:" + k, t] as [string, string]) },
     { k: "salon", titre: "Salon des plantes", desc: "Exposants, producteurs, plan, bénévoles, rétroplanning", icone: "salon", sous: [["salon:exposants", "Exposants et réglages"], ["salon:fiches", "Fiches producteurs"], ["salon:plan", "Plan du salon"], ["salon:planning", "Tâches des bénévoles"], ["salon:retro", "Rétroplanning"]] },
-    { k: "communication", titre: "Communication", desc: "E-mails, galerie photos, semestriels", icone: "communication", sous: [["campagnes", "Campagnes e-mail"], ["galerie", "Galerie"], ["semestriels", "Semestriels"]] },
+    { k: "communication", titre: "Communication", desc: "E-mails, galerie, photos et textes des pages, semestriels", icone: "communication", sous: [["campagnes", "Campagnes e-mail"], ["galerie", "Galerie"], ["pages", "Photos et textes des pages"], ["semestriels", "Semestriels"]] },
     { k: "site", titre: "Site et boutique", desc: "Articles et livres de Cultiver, boutique", icone: "site", sous: [["cultiver:articles", "Articles"], ["cultiver:livres", "Bibliothèque"], ["boutique", "Boutique"]] },
     { k: "guide", titre: "Guide et rappels", desc: "Mode d’emploi, rappels de l’année", icone: "guide", sous: [["guide", "Guide"]] },
 ]
@@ -161,8 +162,9 @@ export default function Administration(props: { pageMembre: string }) {
                 <Editeur table="produits" ordre="ordre" titre="Articles" champs={CHAMPS_PROD} nouveau={(l) => ({ actif: true, ordre: (l.length + 1) * 10 })} resume={(r) => `${r.categorie ? r.categorie + " · " : ""}${r.nom} · ${euros(r.prix)}${r.stock != null ? ` · stock ${r.stock}` : ""}${r.actif ? "" : " (retiré)"}`} /></>}
             {onglet === "campagnes" && <Campagnes moi={email} ouverte={campagneOuverte} setOuverte={setCampagneOuverte} />}
             {onglet === "sondages" && <SondagesAdmin moi={email} ouvrirCampagne={ouvrirCampagne} />}
-            {onglet === "galerie" && <><PhotosPagesAdmin /><GalerieAdmin /></>}
-            {onglet === "guide" && <><StatistiquesSite /><GuideAdmin /><Editeur table="rappels_admin" ordre="a_partir_du" titre="Rappels de l’administration" champs={CHAMPS_RAPPEL} nouveau={() => ({ chaque_annee: false, fait: false })} resume={(r) => `${r.titre} · affiché dès le ${dateFr(r.a_partir_du)}${r.fait ? " · fait" : ""}`} /></>}
+            {onglet === "galerie" && <GalerieAdmin />}
+            {onglet === "pages" && <><PhotosPagesAdmin /><TextesPagesAdmin /></>}
+            {onglet === "guide" && <><GuideAdmin /><Editeur table="rappels_admin" ordre="a_partir_du" titre="Rappels de l’administration" champs={CHAMPS_RAPPEL} nouveau={() => ({ chaque_annee: false, fait: false })} resume={(r) => `${r.titre} · affiché dès le ${dateFr(r.a_partir_du)}${r.fait ? " · fait" : ""}`} /><StatistiquesSite /></>}
             {onglet === "semestriels" && <><AccesPage page="semestriels" nom="Semestriels" reservee="Adhérents (visiteurs : 5 pages d’aperçu)" /><ProtectionSemestriels /><Aide>Pour un nouveau numéro : choisissez le PDF final et cochez « Publier ». La couverture est prise automatiquement sur la première page du PDF (vous pouvez la remplacer par une image). Il apparaît aussitôt dans la liseuse du site.</Aide>
                 <Editeur table="semestriels" ordre="numero" desc titre="Semestriels" champs={CHAMPS_SEM} nouveau={(l) => ({ numero: Math.max(0, ...l.map((r) => r.numero || 0)) + 1 })} resume={(r) => `N°${r.numero} · ${r.date_label}${r.publie ? "" : " (non publié)"}`} /></>}
             </NavSections>
@@ -463,14 +465,14 @@ function StatistiquesSite() {
     const [d, setD] = React.useState<any>(null)
     const [err, setErr] = React.useState("")
     React.useEffect(() => { client.rpc("stats_site").then(({ data, error }: any) => error ? setErr(error.message) : setD(data)) }, [])
-    if (err) return <div style={{ ...box, marginBottom: 18 }}><Msg text={"Statistiques indisponibles : " + err} err /></div>
-    if (!d) return <div style={{ ...box, marginBottom: 18, color: C.mute }}>Chargement des statistiques…</div>
+    if (err) return <div style={{ ...box, marginTop: 18 }}><Msg text={"Statistiques indisponibles : " + err} err /></div>
+    if (!d) return <div style={{ ...box, marginTop: 18, color: C.mute }}>Chargement des statistiques…</div>
     const mois: any[] = d.mois || []
     const ce = mois[0] && mois[0].mois === new Date().toISOString().slice(0, 7) ? mois[0] : { vues: 0, visites: 0, site: 0, base: 0, autres: 0, adherents: 0, connexions: 0 }
     const n = (x: any) => Number(x || 0).toLocaleString("fr-FR")
     const cell = { padding: "8px 10px", borderTop: `1px solid ${C.line}`, textAlign: "right" as const, whiteSpace: "nowrap" as const }
     return (
-        <div style={{ ...box, marginBottom: 18 }}>
+        <div style={{ ...box, marginTop: 18 }}>
             <h4 style={{ fontFamily: serif, fontSize: 20, margin: "0 0 4px" }}>Statistiques du site</h4>
             <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Mesure faite par le site lui-même, sans cookie ni donnée personnelle sur les visiteurs{d.depuis ? `, depuis le ${dateFr(d.depuis)}` : ""}. La bande passante est une estimation : ce que les navigateurs ont réellement téléchargé. Chiffres officiels : <a href="https://framer.com/projects" target="_blank" rel="noreferrer" style={{ color: C.accent }}>Framer</a> (onglet Analytics) et <a href="https://supabase.com/dashboard/project/ofpouorpbhnnxwuihyyu/settings/billing/usage" target="_blank" rel="noreferrer" style={{ color: C.accent }}>Supabase</a> (Usage).</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, marginBottom: 14 }}>
@@ -491,6 +493,67 @@ function StatistiquesSite() {
             </div>}
             {(d.pages || []).length > 0 && <p style={{ fontSize: 13, color: C.mute, margin: "12px 0 0" }}>Pages les plus vues ce mois-ci : {d.pages.map((p: any) => `${p.chemin === "/" ? "accueil" : p.chemin.slice(1)} (${n(p.vues)})`).join(", ")}.</p>}
             {!mois.length && <p style={{ fontSize: 13, color: C.mute, margin: 0 }}>Les premières visites apparaîtront ici dès qu’il y en aura.</p>}
+        </div>
+    )
+}
+
+// ---------- Textes des pages ----------
+// Tous les textes fixes des pages publiques ; un texte modifié remplace celui du site, « Texte d’origine » le rétablit.
+function TextesPagesAdmin() {
+    const client = sb()!
+    const pages = Array.from(new Set(TEXTES.map((t) => t[0])))
+    const [page, setPage] = React.useState(pages[0] || "")
+    const [q, setQ] = React.useState("")
+    const [perso, setPerso] = React.useState<Record<string, string>>({})
+    const [brouillon, setBrouillon] = React.useState<Record<string, string>>({})
+    const [etat, setEtat] = React.useState<{ t: string; err: boolean } | null>(null)
+    const charger = React.useCallback(() => { client.from("textes_site").select("cle,texte").then(({ data }: any) => setPerso(Object.fromEntries((data ?? []).map((r: any) => [r.cle, r.texte])))) }, [])
+    React.useEffect(charger, [])
+    const sa = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    const liste = TEXTES.filter((t) => q.trim() ? sa(perso[t[1]] ?? t[3]).includes(sa(q.trim())) || sa(t[3]).includes(sa(q.trim())) : t[0] === page)
+    const enregistrer = async (cle: string, defaut: string) => {
+        const v = brouillon[cle]
+        if (v === undefined) return
+        const r = v.trim() === "" || v === defaut ? await client.from("textes_site").delete().eq("cle", cle) : await client.from("textes_site").upsert({ cle, texte: v, maj_le: new Date().toISOString() })
+        if (r.error) return setEtat({ t: r.error.message, err: true })
+        setBrouillon((b) => { const n = { ...b }; delete n[cle]; return n })
+        setEtat({ t: v.trim() === "" || v === defaut ? "Texte d’origine rétabli." : "Texte enregistré : il s’affiche sur le site au prochain chargement de la page.", err: false }); charger()
+    }
+    const retablir = async (cle: string) => {
+        const r = await client.from("textes_site").delete().eq("cle", cle)
+        if (r.error) return setEtat({ t: r.error.message, err: true })
+        setBrouillon((b) => { const n = { ...b }; delete n[cle]; return n }); setEtat({ t: "Texte d’origine rétabli.", err: false }); charger()
+    }
+    const nbPerso = (p: string) => TEXTES.filter((t) => t[0] === p && perso[t[1]] != null).length
+    let sec = ""
+    return (
+        <div style={{ ...box }}>
+            <h4 style={{ fontFamily: serif, fontSize: 20, margin: "0 0 4px" }}>Textes des pages</h4>
+            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Tous les textes fixes du site, page par page, dans l’ordre où ils apparaissent. Modifiez un texte puis cliquez ailleurs : il est enregistré. « Texte d’origine » remet celui de départ. Le texte remplacé perd sa mise en forme interne (gras, lien dans la phrase) : gardez-le simple.</p>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
+                {pages.map((p) => { const n = nbPerso(p); return <button key={p} onClick={() => { setPage(p); setQ("") }} style={{ ...small(), background: !q && page === p ? C.accent : "transparent", color: !q && page === p ? C.accentDark : C.txt, borderColor: !q && page === p ? C.accent : C.line }}>{p}{n ? ` · ${n} modifié${n > 1 ? "s" : ""}` : ""}</button> })}
+            </div>
+            <input style={{ ...input, marginBottom: 12 }} placeholder="Chercher un texte sur toutes les pages…" value={q} onChange={(e) => setQ(e.target.value)} />
+            {etat && <Msg text={etat.t} err={etat.err} />}
+            <div style={{ display: "grid", gap: 10 }}>
+                {liste.map(([pg, cle, section, defaut]) => {
+                    const titreSec = (q ? pg + " · " : "") + (section || "Page")
+                    const entete = titreSec !== sec ? (sec = titreSec, <div style={{ font: "600 11px Poppins, sans-serif", letterSpacing: "0.1em", textTransform: "uppercase", color: C.accent, marginTop: 8 }}>{titreSec}</div>) : null
+                    const v = brouillon[cle] ?? perso[cle] ?? defaut
+                    const modifie = perso[cle] != null
+                    return <React.Fragment key={cle}>{entete}
+                        <div style={{ border: `1px solid ${modifie ? C.accent : C.line}`, padding: 10, background: C.panel2 }}>
+                            <textarea value={v} rows={Math.min(8, Math.max(1, Math.ceil(v.length / 90)))} onChange={(e) => setBrouillon((b) => ({ ...b, [cle]: e.target.value }))} onBlur={() => enregistrer(cle, defaut)}
+                                style={{ ...input, resize: "vertical", padding: "8px 10px", fontSize: 14, lineHeight: 1.5 }} />
+                            {modifie && <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "baseline", marginTop: 6, flexWrap: "wrap" }}>
+                                <span style={{ fontSize: 12, color: C.mute }}>D’origine : {defaut.length > 140 ? defaut.slice(0, 140) + "…" : defaut}</span>
+                                <button style={small(true)} onClick={() => retablir(cle)}>Texte d’origine</button>
+                            </div>}
+                        </div>
+                    </React.Fragment>
+                })}
+                {!liste.length && <p style={{ ...muted, margin: 0 }}>Aucun texte ne correspond.</p>}
+            </div>
         </div>
     )
 }
