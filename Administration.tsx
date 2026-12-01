@@ -500,6 +500,7 @@ function StatistiquesSite() {
 
 // ---------- Textes des pages ----------
 // Tous les textes fixes des pages publiques ; un texte modifié remplace celui du site, « Texte d’origine » le rétablit.
+const CHEMINS_PAGES: Record<string, string> = { "Accueil": "/", "Salon": "/salon", "L’association": "/association", "Adhésion": "/adhesion", "Boutique": "/boutique", "Cultiver": "/cultiver", "Semestriels": "/semestriels", "Galerie": "/galerie", "Agenda": "/agenda", "Contact": "/contact" }
 function TextesPagesAdmin() {
     const client = sb()!
     const pages = Array.from(new Set(TEXTES.map((t) => t[0])))
@@ -530,11 +531,15 @@ function TextesPagesAdmin() {
     return (
         <div style={{ ...box }}>
             <h4 style={{ fontFamily: serif, fontSize: 20, margin: "0 0 4px" }}>Textes des pages</h4>
-            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Tous les textes fixes du site, page par page, dans l’ordre où ils apparaissent. Modifiez un texte puis cliquez ailleurs : il est enregistré. « Texte d’origine » remet celui de départ. Le texte garde la police, la taille et la couleur de son emplacement.</p>
+            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Tous les textes fixes du site, page par page, dans l’ordre où ils apparaissent. Dans la liste ci-dessous : modifiez un texte puis cliquez ailleurs, il est enregistré. « Texte d’origine » remet celui de départ. Le texte garde la police, la taille et la couleur de son emplacement.</p>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
                 {pages.map((p) => { const n = nbPerso(p); return <button key={p} onClick={() => { setPage(p); setQ("") }} style={{ ...small(), background: !q && page === p ? C.accent : "transparent", color: !q && page === p ? C.accentDark : C.txt, borderColor: !q && page === p ? C.accent : C.line }}>{p}{n ? ` · ${n} modifié${n > 1 ? "s" : ""}` : ""}</button> })}
             </div>
-            <input style={{ ...input, marginBottom: 12 }} placeholder="Chercher un texte sur toutes les pages…" value={q} onChange={(e) => setQ(e.target.value)} />
+            <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", margin: "4px 0 12px", padding: 12, border: `1px solid ${C.accent}`, background: C.panel2 }}>
+                <span style={{ flex: "1 1 260px", fontSize: 14 }}>Le plus simple : ouvrir la page et cliquer sur le texte à changer. Le nouveau texte s’affiche en place pendant la frappe.</span>
+                <a href={(CHEMINS_PAGES[page] || "/") + "?edition=textes"} target="_blank" rel="noreferrer" style={{ ...btn(), textDecoration: "none" }}>Modifier sur la page {page} ↗</a>
+            </div>
+            <input style={{ ...input, marginBottom: 12 }} placeholder="Ou chercher un texte sur toutes les pages…" value={q} onChange={(e) => setQ(e.target.value)} />
             {etat && <Msg text={etat.t} err={etat.err} />}
             <div style={{ display: "grid", gap: 10 }}>
                 {liste.map(([pg, cle, section, defaut]) => {

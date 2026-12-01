@@ -3,6 +3,7 @@ import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 import { sb } from "./AcsBase.tsx"
 import { lancerStatistiques } from "./StatsSite.tsx"
+import { PanneauEdition } from "./EditionTextes.tsx"
 
 const LIENS_MEMBRE: [string, string][] = [["Vue d’ensemble", ""], ["Profil", "#profil"], ["Collection", "#collection"], ["Sondages", "#sondages"], ["Discussion", "#discussion"], ["Annuaire", "#annuaire"]]
 const POLICE = "Poppins, sans-serif"
@@ -108,6 +109,7 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
             {!connecte ? <a href={page} style={style}>Connexion</a>
                 : <Deroulant titre="Membres" href={page} liens={LIENS_MEMBRE} compact={props.compact} style={style} deconnexion admin={moi?.role === "admin" ? pageAdmin : undefined} />}
             {adh}
+            <PanneauEdition />
         </div>
     )
 }
