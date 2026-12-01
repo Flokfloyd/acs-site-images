@@ -8,7 +8,7 @@ import { sb } from "./AcsBase.tsx"
 type Campagne = { annee: number; ouverture: string; tarif: number; lien: string | null; message: string | null }
 const SECOURS: Campagne[] = [
     { annee: 2026, ouverture: "2025-12-01", tarif: 20, lien: "https://www.armorique-cactus-succulentes.com/collect/choice/649064-n-campagne-d-adhesion-2026", message: null },
-    { annee: 2027, ouverture: "2026-12-01", tarif: 20, lien: null, message: null },
+    { annee: 2027, ouverture: "2027-01-01", tarif: 20, lien: null, message: null },
 ]
 const MAIL = "asso-acs@laposte.net"
 const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` }
