@@ -27,7 +27,7 @@ if (typeof document !== "undefined" && !document.getElementById("acs-menu-visite
     document.head.appendChild(st)
 }
 
-function Deroulant({ titre, href, liens, compact, style, deconnexion, admin }: { titre: string; href: string; liens: [string, string][]; compact: boolean; style: React.CSSProperties; deconnexion?: boolean; admin?: string }) {
+function Deroulant({ titre, href, liens, compact, style, deconnexion, admin, sousLesBoutons }: { titre: string; href: string; liens: [string, string][]; compact: boolean; style: React.CSSProperties; deconnexion?: boolean; admin?: string; sousLesBoutons?: boolean }) {
     const [ouvert, setOuvert] = React.useState(false)
     const ref = React.useRef<HTMLDivElement>(null)
     React.useEffect(() => {
@@ -39,13 +39,13 @@ function Deroulant({ titre, href, liens, compact, style, deconnexion, admin }: {
     const item: React.CSSProperties = { display: "block", width: "100%", textAlign: "left", padding: "11px 16px", color: "#f6f0e6", background: "transparent", border: "none", borderBottom: "1px solid rgba(246,240,230,0.08)", borderRadius: 0, textDecoration: "none", font: `500 14px ${POLICE}`, cursor: "pointer", boxSizing: "border-box" }
     const survol = { onMouseEnter: (e: any) => (e.currentTarget.style.background = "rgba(155,189,138,0.14)"), onMouseLeave: (e: any) => (e.currentTarget.style.background = "transparent") }
     return (
-        <div ref={ref} style={{ position: "relative", display: "inline-block" }} onMouseEnter={() => setOuvert(true)} onMouseLeave={() => setOuvert(false)}>
+        <div ref={ref} style={{ position: sousLesBoutons ? "static" : "relative", display: "inline-block" }} onMouseEnter={() => setOuvert(true)} onMouseLeave={() => setOuvert(false)}>
             <a href={href} style={style} onClick={(e) => { if (compact && !ouvert) { e.preventDefault(); setOuvert(true) } }}>
                 {titre} <span aria-hidden style={{ fontSize: 10, opacity: 0.8 }}>▾</span>
             </a>
             {ouvert && (
-                <div style={{ position: "absolute", top: "100%", right: 0, paddingTop: 6, zIndex: 50 }}>
-                    <div style={{ background: "#16120f", border: "1px solid rgba(246,240,230,0.2)", minWidth: 210, boxShadow: "0 12px 30px rgba(0,0,0,0.35)" }}>
+                <div style={{ position: "absolute", top: "100%", right: 0, left: sousLesBoutons ? 0 : undefined, paddingTop: 6, zIndex: 50 }}>
+                    <div style={{ background: "#16120f", border: "1px solid rgba(246,240,230,0.2)", minWidth: sousLesBoutons ? 0 : 210, boxShadow: "0 12px 30px rgba(0,0,0,0.35)" }}>
                         {liens.map(([t, h]) => <a key={t} href={h.startsWith("/") ? h : href + h} onClick={() => setOuvert(false)} style={item} {...survol}>{t}</a>)}
                         {admin && <a href={admin} onClick={() => setOuvert(false)} style={{ ...item, color: "#9bbd8a", fontWeight: 600 }} {...survol}>Administration</a>}
                         {deconnexion && <button onClick={() => { setOuvert(false); sb()?.auth.signOut().finally(() => { window.location.href = "/" }) }} style={{ ...item, color: "rgba(246,240,230,0.7)", borderBottom: "none" }} {...survol}>Se déconnecter</button>}
@@ -105,9 +105,9 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
         : <a href="/adhesion" style={plein}>Adhérer · 20 €</a>
 
     return (
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+        <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 10 }}>
             {!connecte ? <a href={page} style={style}>Connexion</a>
-                : <Deroulant titre="Membres" href={page} liens={LIENS_MEMBRE} compact={props.compact} style={style} deconnexion admin={moi?.role === "admin" ? pageAdmin : undefined} />}
+                : <Deroulant titre="Membres" href={page} liens={LIENS_MEMBRE} compact={props.compact} style={style} deconnexion admin={moi?.role === "admin" ? pageAdmin : undefined} sousLesBoutons={!!adh} />}
             {adh}
             <PanneauEdition />
         </div>
