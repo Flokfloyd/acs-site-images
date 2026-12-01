@@ -1067,10 +1067,16 @@ const sansAccent = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g,
 
 // ---------- Discussion : petit salon en direct entre adhérents ----------
 type MsgDisc = { id: string; email: string; auteur: string; texte: string; cree_le: string }
+// sections de la discussion : la Générale pour tous, les autres pour les administrateurs du site
+const SECTIONS_DISC: [string, string][] = [["generale", "Générale"], ["semestriel", "Semestriel"], ["site", "Site internet"], ["finances", "Finances"], ["salon", "Salon"], ["organisation", "Organisation"]]
 function Discussion({ moi }: { moi: Adherent }) {
     const client = sb()!
     const moiEmail = moi.email.toLowerCase()
     const admin = moi.role === "admin"
+    const [section, setSection] = React.useState("generale")
+    const sectionRef = React.useRef("generale")
+    const [nonLus, setNonLus] = React.useState<Record<string, number>>({})
+    const compter = React.useCallback(() => { client.rpc("discussion_non_lus_sections").then(({ data }: any) => setNonLus({ ...(data || {}), [sectionRef.current]: 0 })) }, [])
     const [msgs, setMsgs] = React.useState<MsgDisc[] | null>(null)
     const [inactif, setInactif] = React.useState(false)
     const [texte, setTexte] = React.useState("")
@@ -1080,25 +1086,35 @@ function Discussion({ moi }: { moi: Adherent }) {
     const enBas = React.useRef(true)
     const auteur = [moi.prenom, moi.nom ? moi.nom.charAt(0).toUpperCase() + "." : ""].filter(Boolean).join(" ") || moi.email.split("@")[0]
     const minuterieVu = React.useRef<any>(null)
-    const marquerVu = () => { clearTimeout(minuterieVu.current); minuterieVu.current = setTimeout(() => client.rpc("discussion_vue").then(() => {}), 1500) }
+    const marquerVu = () => { const sec = sectionRef.current; clearTimeout(minuterieVu.current); minuterieVu.current = setTimeout(() => client.rpc("discussion_vue", { p_section: sec }).then(() => {}), 1500) }
     const charger = React.useCallback(async () => {
-        const { data, error } = await client.from("discussion").select("*").order("cree_le", { ascending: false }).limit(300)
+        const sec = sectionRef.current
+        const { data, error } = await client.from("discussion").select("*").eq("section", sec).order("cree_le", { ascending: false }).limit(300)
+        if (sec !== sectionRef.current) return
         if (error) { setInactif(true); setMsgs([]); return }
         setMsgs((data ?? []).reverse()); marquerVu()
     }, [])
+    const changerSection = (sec: string) => { if (sec === sectionRef.current) return; sectionRef.current = sec; setSection(sec); setMsgs(null); enBas.current = true; setNonLus((n) => ({ ...n, [sec]: 0 })); charger() }
+    React.useEffect(() => { compter() }, [])
     React.useEffect(() => {
         charger()
         let canal: any = null
         try {
             canal = client.channel?.("acs-discussion")
                 ?.on("postgres_changes", { event: "*", schema: "public", table: "discussion" }, (p: any) => {
+                    const sec = (p.new && p.new.section) || (p.old && p.old.section) || "generale"
+                    if (sec !== sectionRef.current) {
+                        // message dans une autre section : on l'ajoute à son compteur
+                        if (p.eventType === "INSERT" && String(p.new.email || "").toLowerCase() !== moiEmail) setNonLus((n) => ({ ...n, [sec]: (n[sec] || 0) + 1 }))
+                        return
+                    }
                     if (p.eventType === "INSERT") setMsgs((l) => (l && !l.some((m) => m.id === p.new.id) ? [...l, p.new] : l))
                     if (p.eventType === "DELETE") setMsgs((l) => (l ? l.filter((m) => m.id !== p.old.id) : l))
                     marquerVu()
                 })
                 ?.subscribe()
         } catch (e) {}
-        const minuterie = setInterval(charger, 30000) // filet de sécurité si le direct est coupé
+        const minuterie = setInterval(() => { charger(); if (admin) compter() }, 30000) // filet de sécurité si le direct est coupé
         return () => { clearInterval(minuterie); try { canal && client.removeChannel(canal) } catch (e) {} }
     }, [])
     React.useEffect(() => { const el = fil.current; if (el && enBas.current) el.scrollTop = el.scrollHeight }, [msgs])
@@ -1106,7 +1122,7 @@ function Discussion({ moi }: { moi: Adherent }) {
         const t = texte.trim()
         if (!t || envoi) return
         setEnvoi(true); setErreur("")
-        const { data, error } = await client.from("discussion").insert({ auteur, texte: t.slice(0, 1000) }).select().single()
+        const { data, error } = await client.from("discussion").insert({ auteur, texte: t.slice(0, 1000), section: sectionRef.current }).select().single()
         setEnvoi(false)
         if (error) { setErreur("Envoi impossible : " + error.message); return }
         setTexte(""); enBas.current = true
@@ -1122,9 +1138,20 @@ function Discussion({ moi }: { moi: Adherent }) {
     const heure = (d: string) => new Date(d).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
     return (
         <div style={{ ...box, padding: 0, display: "flex", flexDirection: "column", height: "min(70vh, 640px)", minHeight: 380 }}>
+            {admin && <div style={{ padding: "12px 18px 10px", borderBottom: `1px solid ${C.line}`, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                {SECTIONS_DISC.map(([k, t], i) => {
+                    const actif = section === k, n = nonLus[k] || 0
+                    return <React.Fragment key={k}>
+                        {i === 1 && <span style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: C.mute, margin: "0 4px 0 10px" }}>Administration</span>}
+                        <button onClick={() => changerSection(k)} style={{ ...small(), padding: "7px 12px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, borderColor: actif ? C.accent : C.line }}>
+                            {t}{n > 0 && !actif && <span style={{ background: "#0b0806", color: C.accent, border: `1px solid ${C.accent}`, fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
+                        </button>
+                    </React.Fragment>
+                })}
+            </div>}
             <div style={{ padding: "14px 18px", borderBottom: `1px solid ${C.line}`, display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
-                <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>Discussion des adhérents</span>
-                <span style={{ ...muted, fontSize: 12 }}>Visible par tous les adhérents · restons courtois</span>
+                <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{section === "generale" ? "Discussion des adhérents" : "Administration · " + (SECTIONS_DISC.find(([k]) => k === section)?.[1] || "")}</span>
+                <span style={{ ...muted, fontSize: 12 }}>{section === "generale" ? "Visible par tous les adhérents · restons courtois" : "Réservé aux administrateurs du site"}</span>
             </div>
             <div ref={fil} onScroll={(e) => { const el = e.currentTarget; enBas.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60 }} style={{ flex: "1 1 auto", overflowY: "auto", padding: "12px 18px", display: "flex", flexDirection: "column", gap: 4 }}>
                 {msgs === null && <p style={muted}>Chargement…</p>}
