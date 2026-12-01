@@ -45,9 +45,21 @@ function remplacer(cle: string) {
     }
 }
 
-export const PhotoAccueilHero = remplacer("accueil-hero")
-export const PhotoAccueilSalon = remplacer("accueil-salon")
-export const PhotoAccueilAssociation = remplacer("accueil-association")
-export const PhotoPageSalon = remplacer("page-salon")
-export const PhotoPageAssociation = remplacer("page-association")
-export const PhotoPageBoutique = remplacer("page-boutique")
+export function withPhotoAccueilHero(Component): ComponentType {
+    return remplacer("accueil-hero")(Component)
+}
+export function withPhotoAccueilSalon(Component): ComponentType {
+    return remplacer("accueil-salon")(Component)
+}
+export function withPhotoAccueilAssociation(Component): ComponentType {
+    return remplacer("accueil-association")(Component)
+}
+export function withPhotoPageSalon(Component): ComponentType {
+    return remplacer("page-salon")(Component)
+}
+export function withPhotoPageAssociation(Component): ComponentType {
+    return remplacer("page-association")(Component)
+}
+export function withPhotoPageBoutique(Component): ComponentType {
+    return remplacer("page-boutique")(Component)
+}
