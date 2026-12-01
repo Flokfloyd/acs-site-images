@@ -288,9 +288,8 @@ function Tableau({ moi, lienSemestriels }: { moi: Adherent; lienSemestriels: str
     const [nonLus, setNonLus] = React.useState(0)
     React.useEffect(() => {
         if (onglet === "discussion") { setNonLus(0); return }
-        let vu = "1970-01-01"; try { vu = localStorage.getItem("acs-discussion-vu") || vu } catch (e) {}
-        client.from("discussion").select("id", { count: "exact", head: true }).gt("cree_le", vu).neq("email", moi.email.toLowerCase())
-            .then(({ count, error }: any) => setNonLus(error ? 0 : count || 0))
+        // « déjà lu » gardé dans la base : le même sur tous les appareils
+        client.rpc("discussion_non_lus").then(({ data, error }: any) => setNonLus(error ? 0 : Number(data) || 0))
     }, [onglet])
     const rubriques: Rubrique[] = [
         { k: "accueil", titre: "Vue d’ensemble", desc: "Adhésion, prochains rendez-vous", icone: "accueil" },
@@ -1080,7 +1079,8 @@ function Discussion({ moi }: { moi: Adherent }) {
     const fil = React.useRef<HTMLDivElement>(null)
     const enBas = React.useRef(true)
     const auteur = [moi.prenom, moi.nom ? moi.nom.charAt(0).toUpperCase() + "." : ""].filter(Boolean).join(" ") || moi.email.split("@")[0]
-    const marquerVu = () => { try { localStorage.setItem("acs-discussion-vu", new Date().toISOString()) } catch (e) {} }
+    const minuterieVu = React.useRef<any>(null)
+    const marquerVu = () => { clearTimeout(minuterieVu.current); minuterieVu.current = setTimeout(() => client.rpc("discussion_vue").then(() => {}), 1500) }
     const charger = React.useCallback(async () => {
         const { data, error } = await client.from("discussion").select("*").order("cree_le", { ascending: false }).limit(300)
         if (error) { setInactif(true); setMsgs([]); return }
