@@ -1,8 +1,7 @@
 // Photos des pages : remplace l'image d'origine d'un cadre par celle choisie dans l'administration (table images_site).
-// Sans photo choisie, l'image posée dans Framer reste affichée.
-import * as React from "react"
+// Sans photo choisie, l'image posée dans Framer reste affichée. En mode édition (administrateurs), un clic sur la photo permet de la changer.
 import type { ComponentType } from "react"
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./AcsBase.tsx"
+import { remplacerPhoto, enregistrerPhotos } from "./EditionTextes.tsx"
 
 export const EMPLACEMENTS: { cle: string; nom: string; ou: string; defaut: string }[] = [
     { cle: "accueil-hero", nom: "Grand visuel d’accueil", ou: "Accueil, en haut de page (format portrait)", defaut: "https://framerusercontent.com/images/CTYtkJRIUC4IhBjE3svg2JvSAw.jpg?scale-down-to=512" },
@@ -13,37 +12,9 @@ export const EMPLACEMENTS: { cle: string; nom: string; ou: string; defaut: strin
     { cle: "page-boutique", nom: "En-tête Boutique", ou: "Page Boutique", defaut: "https://framerusercontent.com/images/KmFcDxc11rk1WE1FhaJdflWYfs.jpg?scale-down-to=512" },
 ]
 
-const CACHE = "acs-images-site"
-let memoire: Record<string, { url: string; alt?: string }> | null = null
-try { memoire = JSON.parse(localStorage.getItem(CACHE) || "null") } catch (e) {}
-let enCours: Promise<Record<string, { url: string; alt?: string }>> | null = null
-function charger() {
-    if (!enCours) enCours = fetch(`${SUPABASE_URL}/rest/v1/images_site?select=cle,url,alt`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } })
-        .then((r) => (r.ok ? r.json() : []))
-        .then((rows: any[]) => {
-            const m: Record<string, { url: string; alt?: string }> = {}
-            for (const r of rows || []) if (r.url) m[r.cle] = { url: r.url, alt: r.alt || undefined }
-            memoire = m; try { localStorage.setItem(CACHE, JSON.stringify(m)) } catch (e) {}
-            return m
-        })
-        .catch(() => memoire || {})
-    return enCours
-}
-
-function usePhoto(cle: string) {
-    const [p, setP] = React.useState(memoire?.[cle] ?? null)
-    React.useEffect(() => { let vivant = true; charger().then((m) => vivant && setP(m[cle] ?? null)); return () => { vivant = false } }, [cle])
-    return p
-}
-
-function remplacer(cle: string) {
-    return (Component: ComponentType<any>): ComponentType<any> => (props: any) => {
-        const p = usePhoto(cle)
-        if (!p) return <Component {...props} />
-        const bg = props.background && typeof props.background === "object" ? props.background : { fit: "fill" }
-        return <Component {...props} background={{ ...bg, src: p.url, srcSet: undefined, alt: p.alt ?? bg.alt ?? "" }} />
-    }
-}
+// le remplacement et l'édition sur la page sont faits par EditionTextes.tsx (même panneau que les textes)
+enregistrerPhotos(EMPLACEMENTS)
+const remplacer = remplacerPhoto
 
 export function withPhotoAccueilHero(Component): ComponentType {
     return remplacer("accueil-hero")(Component)
