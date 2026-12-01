@@ -504,61 +504,22 @@ const CHEMINS_PAGES: Record<string, string> = { "Accueil": "/", "Salon": "/salon
 function TextesPagesAdmin() {
     const client = sb()!
     const pages = Array.from(new Set(TEXTES.map((t) => t[0])))
-    const [page, setPage] = React.useState(pages[0] || "")
-    const [q, setQ] = React.useState("")
     const [perso, setPerso] = React.useState<Record<string, string>>({})
-    const [brouillon, setBrouillon] = React.useState<Record<string, string>>({})
-    const [etat, setEtat] = React.useState<{ t: string; err: boolean } | null>(null)
-    const charger = React.useCallback(() => { client.from("textes_site").select("cle,texte").then(({ data }: any) => setPerso(Object.fromEntries((data ?? []).map((r: any) => [r.cle, r.texte])))) }, [])
-    React.useEffect(charger, [])
-    const sa = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    const liste = TEXTES.filter((t) => q.trim() ? sa(perso[t[1]] ?? t[3]).includes(sa(q.trim())) || sa(t[3]).includes(sa(q.trim())) : t[0] === page)
-    const enregistrer = async (cle: string, defaut: string) => {
-        const v = brouillon[cle]
-        if (v === undefined) return
-        const r = v.trim() === "" || v === defaut ? await client.from("textes_site").delete().eq("cle", cle) : await client.from("textes_site").upsert({ cle, texte: v, maj_le: new Date().toISOString() })
-        if (r.error) return setEtat({ t: r.error.message, err: true })
-        setBrouillon((b) => { const n = { ...b }; delete n[cle]; return n })
-        setEtat({ t: v.trim() === "" || v === defaut ? "Texte d’origine rétabli." : "Texte enregistré : il s’affiche sur le site au prochain chargement de la page.", err: false }); charger()
-    }
-    const retablir = async (cle: string) => {
-        const r = await client.from("textes_site").delete().eq("cle", cle)
-        if (r.error) return setEtat({ t: r.error.message, err: true })
-        setBrouillon((b) => { const n = { ...b }; delete n[cle]; return n }); setEtat({ t: "Texte d’origine rétabli.", err: false }); charger()
-    }
+    React.useEffect(() => { client.from("textes_site").select("cle,texte").then(({ data }: any) => setPerso(Object.fromEntries((data ?? []).map((r: any) => [r.cle, r.texte])))) }, [])
+    const nb = (p: string) => TEXTES.filter((t) => t[0] === p).length
     const nbPerso = (p: string) => TEXTES.filter((t) => t[0] === p && perso[t[1]] != null).length
-    let sec = ""
     return (
         <div style={{ ...box }}>
             <h4 style={{ fontFamily: serif, fontSize: 20, margin: "0 0 4px" }}>Textes des pages</h4>
-            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Tous les textes fixes du site, page par page, dans l’ordre où ils apparaissent. Dans la liste ci-dessous : modifiez un texte puis cliquez ailleurs, il est enregistré. « Texte d’origine » remet celui de départ. Le texte garde la police, la taille et la couleur de son emplacement.</p>
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
-                {pages.map((p) => { const n = nbPerso(p); return <button key={p} onClick={() => { setPage(p); setQ("") }} style={{ ...small(), background: !q && page === p ? C.accent : "transparent", color: !q && page === p ? C.accentDark : C.txt, borderColor: !q && page === p ? C.accent : C.line }}>{p}{n ? ` · ${n} modifié${n > 1 ? "s" : ""}` : ""}</button> })}
-            </div>
-            <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", margin: "4px 0 12px", padding: 12, border: `1px solid ${C.accent}`, background: C.panel2 }}>
-                <span style={{ flex: "1 1 260px", fontSize: 14 }}>Le plus simple : ouvrir la page et cliquer sur le texte à changer. Le nouveau texte s’affiche en place pendant la frappe.</span>
-                <a href={(CHEMINS_PAGES[page] || "/") + "?edition=textes"} target="_blank" rel="noreferrer" style={{ ...btn(), textDecoration: "none" }}>Modifier sur la page {page} ↗</a>
-            </div>
-            <input style={{ ...input, marginBottom: 12 }} placeholder="Ou chercher un texte sur toutes les pages…" value={q} onChange={(e) => setQ(e.target.value)} />
-            {etat && <Msg text={etat.t} err={etat.err} />}
-            <div style={{ display: "grid", gap: 10 }}>
-                {liste.map(([pg, cle, section, defaut]) => {
-                    const titreSec = (q ? pg + " · " : "") + (section || "Page")
-                    const entete = titreSec !== sec ? (sec = titreSec, <div style={{ font: "600 11px Poppins, sans-serif", letterSpacing: "0.1em", textTransform: "uppercase", color: C.accent, marginTop: 8 }}>{titreSec}</div>) : null
-                    const v = brouillon[cle] ?? perso[cle] ?? defaut
-                    const modifie = perso[cle] != null
-                    return <React.Fragment key={cle}>{entete}
-                        <div style={{ border: `1px solid ${modifie ? C.accent : C.line}`, padding: 10, background: C.panel2 }}>
-                            <textarea value={v} rows={Math.min(8, Math.max(1, Math.ceil(v.length / 90)))} onChange={(e) => setBrouillon((b) => ({ ...b, [cle]: e.target.value }))} onBlur={() => enregistrer(cle, defaut)}
-                                style={{ ...input, resize: "vertical", padding: "8px 10px", fontSize: 14, lineHeight: 1.5 }} />
-                            {modifie && <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "baseline", marginTop: 6, flexWrap: "wrap" }}>
-                                <span style={{ fontSize: 12, color: C.mute }}>D’origine : {defaut.length > 140 ? defaut.slice(0, 140) + "…" : defaut}</span>
-                                <button style={small(true)} onClick={() => retablir(cle)}>Texte d’origine</button>
-                            </div>}
-                        </div>
-                    </React.Fragment>
-                })}
-                {!liste.length && <p style={{ ...muted, margin: 0 }}>Aucun texte ne correspond.</p>}
+            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Ouvrez une page : les textes et les photos modifiables sont entourés de vert. Cliquez dessus, changez-les et voyez le résultat en place avant d’enregistrer. « Texte d’origine » ou « Photo d’origine » remet ceux de départ.</p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 10 }}>
+                {pages.map((p) => { const n = nbPerso(p); return (
+                    <a key={p} href={(CHEMINS_PAGES[p] || "/") + "?edition=textes"} target="_blank" rel="noreferrer"
+                        style={{ display: "block", textDecoration: "none", color: C.txt, border: `1px solid ${n ? C.accent : C.line}`, background: C.panel2, padding: "12px 14px" }}>
+                        <div style={{ fontWeight: 600, fontSize: 15 }}>{p} <span style={{ color: C.accent }}>↗</span></div>
+                        <div style={{ fontSize: 12, color: C.mute, marginTop: 2 }}>{nb(p)} textes{n ? ` · ${n} modifié${n > 1 ? "s" : ""}` : ""}</div>
+                    </a>
+                ) })}
             </div>
         </div>
     )
@@ -598,7 +559,7 @@ function PhotosPagesAdmin() {
     return (
         <div style={{ ...box, marginBottom: 18 }}>
             <h4 style={{ fontFamily: serif, fontSize: 20, margin: "0 0 4px" }}>Photos des pages</h4>
-            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Le grand visuel d’accueil et les photos d’en-tête des sections. Choisissez une photo pour remplacer celle du site ; « Photo d’origine » remet celle de départ. Pas de personne reconnaissable sans son accord.</p>
+            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Le grand visuel d’accueil et les photos d’en-tête des sections. Choisissez une photo pour remplacer celle du site ; « Photo d’origine » remet celle de départ. Vous pouvez aussi cliquer sur la photo directement sur la page, depuis les boutons « Textes des pages » ci-dessous. Pas de personne reconnaissable sans son accord.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 14 }}>
                 {EMPLACEMENTS.map((e) => { const l = lignes[e.cle]; return (
                     <div key={e.cle} style={{ border: `1px solid ${C.line}`, overflow: "hidden", background: C.panel2 }}>

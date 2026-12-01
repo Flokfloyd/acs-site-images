@@ -14,9 +14,13 @@ const CACHE = "acs-textes-site"
 const CLE_EDITION = "acs-edition-textes"
 
 // ——— magasin partagé : textes enregistrés, brouillon en cours, mode édition, texte choisi ———
-type Etat = { textes: Record<string, string>; brouillon: Record<string, string>; edition: boolean; choisi: string | null }
-let etat: Etat = { textes: {}, brouillon: {}, edition: false, choisi: null }
+type Photo = { url: string; alt?: string }
+type Etat = { textes: Record<string, string>; brouillon: Record<string, string>; photos: Record<string, Photo>; apercus: Record<string, string>; edition: boolean; choisi: string | null }
+let etat: Etat = { textes: {}, brouillon: {}, photos: {}, apercus: {}, edition: false, choisi: null }
+const CACHE_PHOTOS = "acs-images-site"
 try { etat.textes = JSON.parse(localStorage.getItem(CACHE) || "null") || {} } catch (e) {}
+try { etat.photos = JSON.parse(localStorage.getItem(CACHE_PHOTOS) || "null") || {} } catch (e) {}
+const fichiersChoisis = new Map<string, File>()
 const abonnes = new Set<() => void>()
 const changer = (m: Partial<Etat>) => { etat = { ...etat, ...m }; abonnes.forEach((f) => f()) }
 function useEtat() {
@@ -29,6 +33,26 @@ function useEtat() {
 const ORIGINES: Record<string, { page: string; section: string; defaut: string }> = {}
 export function enregistrerTextes(liste: [string, string, string, string][]) {
     for (const [page, cle, section, defaut] of liste) ORIGINES[cle] = { page, section, defaut }
+}
+
+// emplacements de photos (fournis par PhotosPages.tsx)
+const PHOTOS: Record<string, { nom: string; ou: string; defaut: string }> = {}
+export function enregistrerPhotos(liste: { cle: string; nom: string; ou: string; defaut: string }[]) {
+    for (const p of liste) PHOTOS[p.cle] = { nom: p.nom, ou: p.ou, defaut: p.defaut }
+}
+let chargePhotos: Promise<void> | null = null
+export function chargerPhotos() {
+    if (!chargePhotos) chargePhotos = fetch(`${SUPABASE_URL}/rest/v1/images_site?select=cle,url,alt`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rows: any[] | null) => {
+            if (!rows) return
+            const m: Record<string, Photo> = {}
+            for (const r of rows) if (r.url) m[r.cle] = { url: r.url, alt: r.alt || undefined }
+            try { localStorage.setItem(CACHE_PHOTOS, JSON.stringify(m)) } catch (e) {}
+            changer({ photos: m })
+        })
+        .catch(() => {})
+    return chargePhotos
 }
 
 let charge: Promise<void> | null = null
@@ -63,7 +87,7 @@ function verifierEdition() {
 }
 export function quitterEdition() {
     try { sessionStorage.removeItem(CLE_EDITION) } catch (e) {}
-    changer({ edition: false, choisi: null, brouillon: {} })
+    changer({ edition: false, choisi: null, brouillon: {}, apercus: {} })
     try { const u = new URL(location.href); u.searchParams.delete("edition"); history.replaceState(history.state, "", u.toString()) } catch (e) {}
 }
 
@@ -82,6 +106,35 @@ export function remplacer(cle: string) {
     }
 }
 
+// ——— surcharge appliquée à chaque photo de page ———
+export function remplacerPhoto(cle: string) {
+    return (Component: ComponentType<any>): ComponentType<any> => (props: any) => {
+        const e = useEtat()
+        React.useEffect(() => { chargerPhotos(); verifierEdition() }, [])
+        const url = e.apercus[cle] ?? e.photos[cle]?.url
+        const bg = props.background && typeof props.background === "object" ? props.background : { fit: "fill" }
+        const fond = url ? { background: { ...bg, src: url, srcSet: undefined, alt: e.photos[cle]?.alt ?? bg.alt ?? "" } } : {}
+        if (!e.edition) return <Component {...props} {...fond} />
+        const choisi = e.choisi === "photo:" + cle
+        const ouvrir = (ev: any) => { ev.preventDefault(); ev.stopPropagation(); changer({ choisi: "photo:" + cle }) }
+        const marquer = (el: any) => { if (!el || !el.classList) return; el.classList.add("acs-editable-photo"); el.classList.toggle("acs-editable-choisi", choisi); el.setAttribute("title", "Cliquer pour changer cette photo") }
+        return <Component {...props} {...fond} ref={marquer} onClick={ouvrir} />
+    }
+}
+
+// photo réduite avant envoi (côté le plus long 2000 px, JPEG)
+async function reduire(f: File, max = 2000, q = 0.85): Promise<Blob> {
+    const u = URL.createObjectURL(f)
+    try {
+        const img = await new Promise<HTMLImageElement>((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = u })
+        const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight))
+        const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k)
+        c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height)
+        return await new Promise<Blob>((ok) => c.toBlob((b) => ok(b || f), "image/jpeg", q))
+    } finally { URL.revokeObjectURL(u) }
+}
+const cheminStockage = (url?: string) => url && url.includes("/semestriels/pages/") ? decodeURIComponent(url.split("/semestriels/")[1].split("?")[0]) : null
+
 // ——— panneau d'édition (affiché par le bouton membre, présent sur toutes les pages) ———
 let hote: symbol | null = null
 export function PanneauEdition() {
@@ -93,8 +146,10 @@ export function PanneauEdition() {
     React.useEffect(() => { verifierEdition() }, [])
     React.useEffect(() => { setEtatMsg("") }, [e.choisi])
     if (!actif || !e.edition || typeof document === "undefined") return null
-    const cle = e.choisi
+    const photoCle = e.choisi?.startsWith("photo:") ? e.choisi.slice(6) : null
+    const cle = photoCle ? null : e.choisi
     const o = cle ? ORIGINES[cle] : null
+    const ph = photoCle ? PHOTOS[photoCle] : null
     const valeur = cle ? (e.brouillon[cle] ?? e.textes[cle] ?? o?.defaut ?? "") : ""
     const modifie = !!cle && e.textes[cle] != null
     const enCours = !!cle && e.brouillon[cle] != null && e.brouillon[cle] !== (e.textes[cle] ?? o?.defaut)
@@ -113,17 +168,74 @@ export function PanneauEdition() {
     }
     const annuler = () => { if (!cle) return; const b = { ...e.brouillon }; delete b[cle]; changer({ brouillon: b, choisi: null }) }
     const origine = () => { if (!cle || !o) return; changer({ brouillon: { ...e.brouillon, [cle]: o.defaut } }) }
+    const choisirPhoto = (f?: File | null) => {
+        if (!photoCle || !f || !f.type.startsWith("image/")) return
+        fichiersChoisis.set(photoCle, f)
+        const ancien = e.apercus[photoCle]; if (ancien && ancien.startsWith("blob:")) URL.revokeObjectURL(ancien)
+        changer({ apercus: { ...e.apercus, [photoCle]: URL.createObjectURL(f) } })
+        setEtatMsg("")
+    }
+    const enregistrerPhoto = async () => {
+        if (!photoCle) return
+        const c = sb(); if (!c) return
+        const f = fichiersChoisis.get(photoCle); if (!f) return
+        setEtatMsg("Envoi de la photo…")
+        try {
+            const nom = `pages/${photoCle}-${Date.now()}.jpg`
+            const up = await c.storage.from("semestriels").upload(nom, await reduire(f), { contentType: "image/jpeg", upsert: false })
+            if (up.error) throw up.error
+            const url = c.storage.from("semestriels").getPublicUrl(nom).data.publicUrl
+            const ancien = cheminStockage(e.photos[photoCle]?.url)
+            const r = await c.from("images_site").upsert({ cle: photoCle, url, alt: e.photos[photoCle]?.alt ?? null, maj_le: new Date().toISOString() })
+            if (r.error) throw r.error
+            if (ancien) await c.storage.from("semestriels").remove([ancien])
+            fichiersChoisis.delete(photoCle)
+            const photos = { ...e.photos, [photoCle]: { url, alt: e.photos[photoCle]?.alt } }
+            const apercus = { ...e.apercus }; delete apercus[photoCle]
+            try { localStorage.setItem(CACHE_PHOTOS, JSON.stringify(photos)) } catch (err) {}
+            changer({ photos, apercus })
+            setEtatMsg("Enregistrée : les visiteurs la voient dès maintenant.")
+        } catch (err: any) { setEtatMsg("Non enregistrée : " + String(err?.message || err)) }
+    }
+    const photoOrigine = async () => {
+        if (!photoCle) return
+        const c = sb(); if (!c) return
+        if (!window.confirm("Revenir à la photo d’origine du site ?")) return
+        const ancien = cheminStockage(e.photos[photoCle]?.url)
+        const r = await c.from("images_site").delete().eq("cle", photoCle)
+        if (r.error) return setEtatMsg("Non enregistré : " + r.error.message)
+        if (ancien) await c.storage.from("semestriels").remove([ancien])
+        fichiersChoisis.delete(photoCle)
+        const photos = { ...e.photos }; delete photos[photoCle]
+        const apercus = { ...e.apercus }; delete apercus[photoCle]
+        try { localStorage.setItem(CACHE_PHOTOS, JSON.stringify(photos)) } catch (err) {}
+        changer({ photos, apercus })
+        setEtatMsg("Photo d’origine rétablie.")
+    }
+    const annulerPhoto = () => { if (!photoCle) return; fichiersChoisis.delete(photoCle); const a = { ...e.apercus }; delete a[photoCle]; changer({ apercus: a, choisi: null }) }
     const bouton = (plein: boolean): React.CSSProperties => ({ all: "unset", cursor: "pointer", padding: "9px 14px", font: "600 13px Poppins, sans-serif", border: `1px solid ${plein ? VERT : LIGNE}`, background: plein ? VERT : "transparent", color: plein ? SOMBRE : ENCRE, whiteSpace: "nowrap" })
     return createPortal(
         <>
         <style>{`.acs-editable { outline: 1px dashed ${VERT} !important; outline-offset: 3px; cursor: text !important; }
 .acs-editable:hover { outline-style: solid !important; }
-.acs-editable-choisi { outline: 2px solid ${VERT} !important; background: rgba(155,189,138,0.12); }`}</style>
+.acs-editable-photo { outline: 2px dashed ${VERT} !important; outline-offset: -6px; cursor: pointer !important; }
+.acs-editable-photo:hover { outline-style: solid !important; }
+.acs-editable-choisi { outline: 2px solid ${VERT} !important; background-color: rgba(155,189,138,0.12); }`}</style>
         <div onClick={(ev) => ev.stopPropagation()} style={{ position: "fixed", left: 16, right: 16, bottom: 16, zIndex: 2000, maxWidth: 720, margin: "0 auto", background: PANNEAU, color: ENCRE, border: `1px solid ${VERT}`, boxShadow: "0 12px 40px rgba(0,0,0,0.45)", padding: 16, font: "400 14px/1.5 Poppins, sans-serif" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: cle ? 10 : 0 }}>
-                <div><b style={{ color: VERT }}>Modification des textes</b>{o ? <span style={{ color: MUTE }}> · {o.page}{o.section ? " · " + o.section : ""}</span> : <span style={{ color: MUTE }}> · cliquez sur un texte entouré de pointillés</span>}</div>
+                <div><b style={{ color: VERT }}>Modification de la page</b>{o ? <span style={{ color: MUTE }}> · {o.page}{o.section ? " · " + o.section : ""}</span> : ph ? <span style={{ color: MUTE }}> · {ph.nom}</span> : <span style={{ color: MUTE }}> · cliquez sur un texte ou une photo entourés de vert</span>}</div>
                 <button style={bouton(false)} onClick={quitterEdition}>Quitter</button>
             </div>
+            {photoCle && ph && <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", marginTop: 10 }}>
+                <div style={{ width: 96, height: 72, flex: "none", border: `1px solid ${LIGNE}`, background: `${SOMBRE} url("${e.apercus[photoCle] ?? e.photos[photoCle]?.url ?? ph.defaut}") center / cover no-repeat` }} />
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", flex: 1 }}>
+                    <label style={{ ...bouton(!e.apercus[photoCle]), display: "inline-block" }}>Choisir une photo…<input type="file" accept="image/*" style={{ display: "none" }} onChange={(ev) => { choisirPhoto(ev.target.files?.[0]); ev.target.value = "" }} /></label>
+                    {e.apercus[photoCle] && <button style={bouton(true)} onClick={enregistrerPhoto}>Enregistrer</button>}
+                    <button style={bouton(false)} onClick={annulerPhoto}>Annuler</button>
+                    {e.photos[photoCle] && <button style={bouton(false)} onClick={photoOrigine}>Photo d’origine</button>}
+                    <span style={{ fontSize: 12.5, color: etatMsg.startsWith("Non") ? "#e08a73" : MUTE, flexBasis: "100%" }}>{etatMsg || (e.apercus[photoCle] ? "Aperçu sur la page : pas encore enregistrée." : "Pas de personne reconnaissable sans son accord. La photo est réduite automatiquement.")}</span>
+                </div>
+            </div>}
             {cle && <>
                 <textarea autoFocus value={valeur} onChange={(ev) => changer({ brouillon: { ...e.brouillon, [cle]: ev.target.value } })}
                     rows={Math.min(7, Math.max(2, Math.ceil(valeur.length / 80)))}
