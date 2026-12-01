@@ -2,6 +2,7 @@
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 import { sb } from "./AcsBase.tsx"
+import { lancerStatistiques } from "./StatsSite.tsx"
 
 const LIENS_MEMBRE: [string, string][] = [["Vue d’ensemble", ""], ["Profil", "#profil"], ["Collection", "#collection"], ["Sondages", "#sondages"], ["Discussion", "#discussion"], ["Annuaire", "#annuaire"]]
 const POLICE = "Poppins, sans-serif"
@@ -59,6 +60,7 @@ function Deroulant({ titre, href, liens, compact, style, deconnexion, admin }: {
  * @framerSupportedLayoutHeight auto
  */
 export default function BoutonMembre(props: { page: string; pageAdmin: string; compact: boolean; adhesion: boolean; accent: string }) {
+    React.useEffect(() => { lancerStatistiques() }, [])
     const page = props.page || "/espace-membre"
     const pageAdmin = props.pageAdmin || "/admin"
     const [connecte, setConnecte] = React.useState(false)
