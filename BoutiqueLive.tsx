@@ -39,6 +39,14 @@ function Quantite({ v, max, onChange }: { v: number; max?: number | null; onChan
     </span>
 }
 
+// deux libellés superposés : le bouton garde la largeur du plus long, rien ne bouge quand il change
+function Bascule({ oui, a, b }: { oui: boolean; a: string; b: string }) {
+    return <span style={{ display: "inline-grid" }}>
+        <span style={{ gridArea: "1 / 1", visibility: oui ? "hidden" : "visible" }}>{a}</span>
+        <span style={{ gridArea: "1 / 1", visibility: oui ? "visible" : "hidden" }}>{b}</span>
+    </span>
+}
+
 function Fiche({ p, email, accent, fermer, ajouter, voirPanier }: { p: Produit; email: string; accent: string; fermer: () => void; ajouter: (l: Ligne) => void; voirPanier: () => void }) {
     const [qtes, setQtes] = React.useState<Record<string, number>>({})
     const [ajoute, setAjoute] = React.useState("")
@@ -75,7 +83,7 @@ function Fiche({ p, email, accent, fermer, ajouter, voirPanier }: { p: Produit; 
                                     <span style={{ flex: 1, fontSize: 15, minWidth: 90 }}>{f.nom}</span>
                                     <span style={{ fontWeight: 600, fontSize: 15 }}>{f.prix > 0 ? euros(f.prix) : ""}</span>
                                     <Quantite v={q(f.nom)} max={max} onChange={(n) => setQtes((x) => ({ ...x, [f.nom]: n }))} />
-                                    <button onClick={() => poser(f.nom, f.prix > 0 ? f.prix : Number(p.prix))} style={{ all: "unset", cursor: "pointer", font: `600 14px ${sans}`, color: accent }}>{ajoute === f.nom ? "Ajouté ✓" : "Ajouter au panier"}</button>
+                                    <button onClick={() => poser(f.nom, f.prix > 0 ? f.prix : Number(p.prix))} style={{ all: "unset", cursor: "pointer", font: `600 14px ${sans}`, color: accent }}><Bascule oui={ajoute === f.nom} a="Ajouter au panier" b="Ajouté ✓" /></button>
                                 </div>
                             ))}
                         </div>
@@ -83,9 +91,10 @@ function Fiche({ p, email, accent, fermer, ajouter, voirPanier }: { p: Produit; 
                     {rupture && <a href={lienMail(email, p)} style={{ marginTop: "auto", alignSelf: "flex-start", background: accent, color: "#fbf7f0", font: `600 15px ${sans}`, padding: "13px 22px", textDecoration: "none" }}>Être prévenu du retour</a>}
                     {!rupture && formats(p).length === 0 && <div style={{ marginTop: "auto", display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
                         <Quantite v={q("")} max={max} onChange={(n) => setQtes((x) => ({ ...x, "": n }))} />
-                        <button onClick={() => poser()} style={{ all: "unset", cursor: "pointer", background: accent, color: "#fbf7f0", font: `600 15px ${sans}`, padding: "13px 22px" }}>{ajoute ? "Ajouté au panier ✓" : "Ajouter au panier"}</button>
+                        <button onClick={() => poser()} style={{ all: "unset", cursor: "pointer", background: accent, color: "#fbf7f0", font: `600 15px ${sans}`, padding: "13px 22px" }}><Bascule oui={!!ajoute} a="Ajouter au panier" b="Ajouté au panier ✓" /></button>
                     </div>}
-                    {ajoute && <button onClick={voirPanier} style={{ all: "unset", cursor: "pointer", alignSelf: "flex-start", font: `600 14px ${sans}`, color: accent }}>Voir le panier →</button>}
+                    {/* place réservée dès l’ouverture : la fiche ne grandit pas au premier ajout */}
+                    {!rupture && <button onClick={voirPanier} disabled={!ajoute} aria-hidden={!ajoute} tabIndex={ajoute ? 0 : -1} style={{ all: "unset", cursor: ajoute ? "pointer" : "default", alignSelf: "flex-start", font: `600 14px ${sans}`, color: accent, visibility: ajoute ? "visible" : "hidden" }}>Voir le panier →</button>}
                     <span style={{ fontSize: 13, color: "#5e5247" }}>Retrait au stand de l’association pendant le salon de Bédée ou lors d’une sortie.</span>
                 </div>
             </div>
