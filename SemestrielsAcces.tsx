@@ -106,6 +106,9 @@ export async function protegerSemestriels(client: any, suivi: (t: string) => voi
     const e = await etatSemestriels(client)
     if (!e.ok) return e.t || "Impossible."
     let copies = 0, apercus = 0
+    // couverture laissée vide : la page 1 de l'aperçu en tient lieu
+    const couvrir = (n: number) => client.from("semestriels").update({ couverture_url: client.storage.from("semestriels").getPublicUrl("apercu/" + nomPage(n, 1)).data.publicUrl }).eq("numero", n).is("couverture_url", null)
+    for (const s of e.l.filter((x) => x.pdf && !x.aFaire && x.apercus > 0)) await couvrir(s.n)
     for (const s of e.l.filter((x) => x.aFaire)) {
         if (!s.pdf) {
             // numéro en images : pages 6+ copiées dans l'espace privé
@@ -141,6 +144,7 @@ export async function protegerSemestriels(client: any, suivi: (t: string) => voi
             if (up.error) return "Aperçu interrompu : " + up.error.message
             apercus++
         }
+        await couvrir(s.n)
     }
     return copies || apercus ? `Fait : ${copies} page${copies > 1 ? "s" : ""} mise${copies > 1 ? "s" : ""} à l’abri, ${apercus} page${apercus > 1 ? "s" : ""} d’aperçu créée${apercus > 1 ? "s" : ""}.` : "Tout est déjà à l’abri."
 }
