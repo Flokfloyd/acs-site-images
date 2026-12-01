@@ -75,9 +75,10 @@ export function remplacer(cle: string) {
         const t = e.brouillon[cle] ?? e.textes[cle] ?? null
         if (!e.edition) return t == null ? <Component {...props} /> : <Component {...props} text={t} />
         const choisi = e.choisi === cle
-        const style = { ...(props.style || {}), outline: choisi ? `2px solid ${VERT}` : `1px dashed ${VERT}`, outlineOffset: 3, cursor: "text" }
         const ouvrir = (ev: any) => { ev.preventDefault(); ev.stopPropagation(); changer({ choisi: cle }) }
-        return <Component {...props} {...(t == null ? {} : { text: t })} style={style} onClickCapture={ouvrir} onClick={ouvrir} title="Cliquer pour modifier ce texte" />
+        // Framer ne transmet ni style ni classe aux textes : on marque l'élément affiché directement
+        const marquer = (el: any) => { if (!el || !el.classList) return; el.classList.add("acs-editable"); el.classList.toggle("acs-editable-choisi", choisi); el.setAttribute("title", "Cliquer pour modifier ce texte") }
+        return <Component {...props} {...(t == null ? {} : { text: t })} ref={marquer} onClickCapture={ouvrir} onClick={ouvrir} />
     }
 }
 
@@ -114,6 +115,10 @@ export function PanneauEdition() {
     const origine = () => { if (!cle || !o) return; changer({ brouillon: { ...e.brouillon, [cle]: o.defaut } }) }
     const bouton = (plein: boolean): React.CSSProperties => ({ all: "unset", cursor: "pointer", padding: "9px 14px", font: "600 13px Poppins, sans-serif", border: `1px solid ${plein ? VERT : LIGNE}`, background: plein ? VERT : "transparent", color: plein ? SOMBRE : ENCRE, whiteSpace: "nowrap" })
     return createPortal(
+        <>
+        <style>{`.acs-editable { outline: 1px dashed ${VERT} !important; outline-offset: 3px; cursor: text !important; }
+.acs-editable:hover { outline-style: solid !important; }
+.acs-editable-choisi { outline: 2px solid ${VERT} !important; background: rgba(155,189,138,0.12); }`}</style>
         <div onClick={(ev) => ev.stopPropagation()} style={{ position: "fixed", left: 16, right: 16, bottom: 16, zIndex: 2000, maxWidth: 720, margin: "0 auto", background: PANNEAU, color: ENCRE, border: `1px solid ${VERT}`, boxShadow: "0 12px 40px rgba(0,0,0,0.45)", padding: 16, font: "400 14px/1.5 Poppins, sans-serif" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: cle ? 10 : 0 }}>
                 <div><b style={{ color: VERT }}>Modification des textes</b>{o ? <span style={{ color: MUTE }}> · {o.page}{o.section ? " · " + o.section : ""}</span> : <span style={{ color: MUTE }}> · cliquez sur un texte entouré de pointillés</span>}</div>
@@ -130,7 +135,8 @@ export function PanneauEdition() {
                     <span style={{ fontSize: 12.5, color: etatMsg.startsWith("Non") ? "#e08a73" : MUTE }}>{etatMsg || (enCours ? "Aperçu sur la page : pas encore enregistré." : modifie ? "Texte déjà modifié." : "Texte d’origine.")}</span>
                 </div>
             </>}
-        </div>,
+        </div>
+        </>,
         document.body
     )
 }
