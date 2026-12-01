@@ -29,7 +29,7 @@ export function Icone({ nom, taille = 26 }: { nom: string; taille?: number }) {
 
 function Badge({ v }: { v?: number | string }) {
     if (!v) return null
-    return <span style={{ marginLeft: "auto", alignSelf: "flex-start", background: "#0b0806", color: C.accent, border: `1px solid ${C.accent}`, fontSize: 12, fontWeight: 700, borderRadius: 0, padding: "0 7px", lineHeight: 1.6, minWidth: 22, textAlign: "center", boxSizing: "border-box" }}>{v}</span>
+    return <span style={{ marginLeft: "auto", alignSelf: "flex-start", background: "#0b0806", color: C.accent, border: `1px solid ${C.accent}`, fontSize: 12, fontWeight: 700, borderRadius: 0, padding: "0 4px", lineHeight: 1, height: 22, minWidth: 22, display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", flexShrink: 0 }}>{v}</span>
 }
 
 function Tuile({ r, actif, onClick, compacte }: { r: Rubrique; actif: boolean; onClick: () => void; compacte?: boolean }) {
