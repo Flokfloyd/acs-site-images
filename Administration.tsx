@@ -529,7 +529,7 @@ function TextesPagesAdmin() {
     return (
         <div style={{ ...box }}>
             <h4 style={{ fontFamily: serif, fontSize: 20, margin: "0 0 4px" }}>Textes des pages</h4>
-            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Tous les textes fixes du site, page par page, dans l’ordre où ils apparaissent. Modifiez un texte puis cliquez ailleurs : il est enregistré. « Texte d’origine » remet celui de départ. Le texte remplacé perd sa mise en forme interne (gras, lien dans la phrase) : gardez-le simple.</p>
+            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Tous les textes fixes du site, page par page, dans l’ordre où ils apparaissent. Modifiez un texte puis cliquez ailleurs : il est enregistré. « Texte d’origine » remet celui de départ. Le texte garde la police, la taille et la couleur de son emplacement.</p>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
                 {pages.map((p) => { const n = nbPerso(p); return <button key={p} onClick={() => { setPage(p); setQ("") }} style={{ ...small(), background: !q && page === p ? C.accent : "transparent", color: !q && page === p ? C.accentDark : C.txt, borderColor: !q && page === p ? C.accent : C.line }}>{p}{n ? ` · ${n} modifié${n > 1 ? "s" : ""}` : ""}</button> })}
             </div>
@@ -595,7 +595,7 @@ function PhotosPagesAdmin() {
             <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Le grand visuel d’accueil et les photos d’en-tête des sections. Choisissez une photo pour remplacer celle du site ; « Photo d’origine » remet celle de départ. Pas de personne reconnaissable sans son accord.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 14 }}>
                 {EMPLACEMENTS.map((e) => { const l = lignes[e.cle]; return (
-                    <div key={e.cle} style={{ border: `1px solid ${C.line}`, borderRadius: 10, overflow: "hidden", background: C.panel2 }}>
+                    <div key={e.cle} style={{ border: `1px solid ${C.line}`, overflow: "hidden", background: C.panel2 }}>
                         <div style={{ height: 130, background: `${C.panel} url("${l?.url || e.defaut}") center / cover no-repeat` }} />
                         <div style={{ padding: 10 }}>
                             <div style={{ fontWeight: 600, fontSize: 14 }}>{e.nom}</div>
