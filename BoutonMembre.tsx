@@ -60,6 +60,20 @@ function Deroulant({ titre, href, liens, compact, style, deconnexion, admin, sou
  * @framerSupportedLayoutWidth auto
  * @framerSupportedLayoutHeight auto
  */
+// connexion déjà mémorisée par le navigateur : lue avant le premier affichage, pour ne pas montrer « Connexion » puis se corriger
+const CLE_MOI = "acs-moi"
+function etatMemorise(): { email: string | null; moi: any } {
+    try {
+        const k = Object.keys(localStorage).find((x) => /^sb-.+-auth-token$/.test(x))
+        const s = k ? JSON.parse(localStorage.getItem(k) || "null") : null
+        const email = s?.user?.email || s?.currentSession?.user?.email || null
+        if (!email) return { email: null, moi: null }
+        const m = JSON.parse(localStorage.getItem(CLE_MOI) || "null")
+        return { email, moi: m && m.email === email.toLowerCase() ? m.moi : null }
+    } catch (e) { return { email: null, moi: null } }
+}
+const useAvantAffichage = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
+
 export default function BoutonMembre(props: { page: string; pageAdmin: string; compact: boolean; adhesion: boolean; accent: string }) {
     React.useEffect(() => { lancerStatistiques() }, [])
     const page = props.page || "/espace-membre"
@@ -67,20 +81,30 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
     const [connecte, setConnecte] = React.useState(false)
     const [email, setEmail] = React.useState<string | null>(null)
     const [moi, setMoi] = React.useState<{ prenom?: string; nom?: string; cotisation_annee?: number; role?: string } | null>(null)
+    const [pret, setPret] = React.useState(false)
+    useAvantAffichage(() => {
+        const m = etatMemorise()
+        if (m.email) { setConnecte(true); setEmail(m.email); if (m.moi) setMoi(m.moi) }
+        setPret(true)
+    }, [])
 
     React.useEffect(() => {
         const c = sb()
         if (!c) return
-        const maj = (s: any) => { setConnecte(!!s); setEmail(s?.user?.email ?? null) }
+        const maj = (s: any) => { setConnecte(!!s); setEmail(s?.user?.email ?? null); if (!s) { try { localStorage.removeItem(CLE_MOI) } catch (e) {} } }
         c.auth.getSession().then(({ data }: any) => maj(data.session))
         const { data } = c.auth.onAuthStateChange((_e: any, s: any) => maj(s))
         return () => data.subscription.unsubscribe()
     }, [])
     React.useEffect(() => {
         const c = sb()
-        if (!c || !email) { setMoi(null); return }
+        if (!c || !email) { if (pret) setMoi(null); return }
         let fini = false
-        c.from("adherents").select("prenom,nom,cotisation_annee,role").eq("email", email.toLowerCase()).maybeSingle().then(({ data }: any) => { if (!fini) setMoi(data ?? null) })
+        c.from("adherents").select("prenom,nom,cotisation_annee,role").eq("email", email.toLowerCase()).maybeSingle().then(({ data }: any) => {
+            if (fini) return
+            setMoi(data ?? null)
+            try { localStorage.setItem(CLE_MOI, JSON.stringify({ email: email.toLowerCase(), moi: data ?? null })) } catch (e) {}
+        })
         return () => { fini = true }
     }, [email])
     // menu du haut : un visiteur non connecté ne voit que L'association, Salon, Cultiver et Contact
@@ -105,7 +129,7 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
         : <a href="/adhesion" style={plein}>Adhérer · 20 €</a>
 
     return (
-        <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 10 }}>
+        <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 10, visibility: pret ? "visible" : "hidden" }}>
             {!connecte ? <a href={page} style={style}>Connexion</a>
                 : <Deroulant titre="Membres" href={page} liens={LIENS_MEMBRE} compact={props.compact} style={style} deconnexion admin={moi?.role === "admin" ? pageAdmin : undefined} sousLesBoutons={!!adh} />}
             {adh}
