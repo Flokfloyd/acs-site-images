@@ -511,7 +511,16 @@ function Billet({ r, e }: { r: any; e: any }) {
     )
 }
 
+// écran étroit (téléphone) : les boutons passent sous le texte
+function useEcranEtroit(max = 640) {
+    const q = typeof window !== "undefined" && window.matchMedia ? window.matchMedia(`(max-width: ${max}px)`) : null
+    const [etroit, setEtroit] = React.useState(!!q?.matches)
+    React.useEffect(() => { if (!q) return; const f = () => setEtroit(q.matches); f(); q.addEventListener?.("change", f); return () => q.removeEventListener?.("change", f) }, [])
+    return etroit
+}
+
 export function Evenements({ moi }: { moi: any }) {
+    const etroit = useEcranEtroit()
     const client = sb()!
     const [evts, setEvts] = React.useState<any[] | null>(null)
     const [mes, setMes] = React.useState<any[]>([])
@@ -554,7 +563,7 @@ export function Evenements({ moi }: { moi: any }) {
                 const moiInscrit = mes.find((r) => r.evenement_id === e.id)
                 const restantes = e.places ? Math.max(0, e.places - (prises[e.id] ?? 0)) : null
                 return (
-                    <div key={e.id} style={{ ...box, display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: 20, alignItems: "start" }}>
+                    <div key={e.id} style={{ ...box, display: "grid", gridTemplateColumns: etroit ? "minmax(0, 1fr)" : "minmax(0, 1fr) auto", gap: etroit ? 14 : 20, alignItems: "start" }}>
                         <div>
                             <span style={label}>{e.date_label}</span>
                             <h3 style={{ ...h2, fontSize: 22, margin: "2px 0 6px" }}>{e.titre}</h3>
@@ -563,7 +572,7 @@ export function Evenements({ moi }: { moi: any }) {
                             {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginBottom: 8 }}>Un sondage accompagne cette sortie : y répondre →</a>}
                             <p style={{ ...muted, fontSize: 14 }}>{e.prix > 0 ? `${euros(e.prix)} par personne` : "Gratuit"}{restantes != null ? ` · ${restantes} place${restantes > 1 ? "s" : ""} restante${restantes > 1 ? "s" : ""}` : ""}</p>
                         </div>
-                        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, minWidth: 180 }}>
+                        <div style={{ display: "flex", flexDirection: "column", alignItems: etroit ? "flex-start" : "flex-end", gap: 8, minWidth: etroit ? 0 : 180, ...(etroit ? { borderTop: `1px solid ${C.line}`, paddingTop: 14 } : {}) }}>
                             {!e.inscription_ouverte ? <span style={{ ...muted, fontSize: 14 }}>Inscriptions bientôt</span> : <>
                                 {moiInscrit && <span style={{ fontSize: 13, padding: "3px 10px", border: `1px solid ${C.accent}`, color: C.accent }}>Inscrit · {moiInscrit.nb_personnes} pers.{moiInscrit.statut === "en_attente" ? " · à régler" : ""}</span>}
                                 <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, color: C.mute }}>Personnes
