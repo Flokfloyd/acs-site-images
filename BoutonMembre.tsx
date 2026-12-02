@@ -76,6 +76,25 @@ const useAvantAffichage = typeof window !== "undefined" ? React.useLayoutEffect 
 
 export default function BoutonMembre(props: { page: string; pageAdmin: string; compact: boolean; adhesion: boolean; accent: string }) {
     React.useEffect(() => { lancerStatistiques() }, [])
+    // anciens liens des guides (/guides/xxx, accueil et Cultiver) : on va directement à /article#xxx par un vrai chargement,
+    // sans passer par la page intermédiaire (qui, ouverte sans recharger, laissait l'article sans sa mise en page)
+    React.useEffect(() => {
+        const f = (e: MouseEvent) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            const a = (e.target as HTMLElement)?.closest?.("a") as HTMLAnchorElement | null
+            if (!a || !a.href || a.target === "_blank") return
+            try {
+                const u = new URL(a.href, location.href)
+                if (u.origin !== location.origin || !u.pathname.startsWith("/guides/")) return
+                const s = u.pathname.split("/").filter(Boolean).pop()
+                if (!s) return
+                e.preventDefault(); e.stopPropagation()
+                location.assign("/article#" + s)
+            } catch (x) {}
+        }
+        document.addEventListener("click", f, true)
+        return () => document.removeEventListener("click", f, true)
+    }, [])
     const page = props.page || "/espace-membre"
     const pageAdmin = props.pageAdmin || "/admin"
     const [connecte, setConnecte] = React.useState(false)
