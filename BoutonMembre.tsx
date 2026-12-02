@@ -89,7 +89,7 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
                 const s = u.pathname.split("/").filter(Boolean).pop()
                 if (!s) return
                 e.preventDefault(); e.stopPropagation()
-                location.assign("/article#" + s)
+                history.pushState(null, "", "/article#" + s); location.reload()
             } catch (x) {}
         }
         document.addEventListener("click", f, true)
