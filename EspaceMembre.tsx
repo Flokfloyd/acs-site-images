@@ -575,7 +575,7 @@ export function Evenements({ moi }: { moi: any }) {
                         <div style={{ display: "flex", flexDirection: "column", alignItems: etroit ? "flex-start" : "flex-end", gap: 8, minWidth: etroit ? 0 : 180, ...(etroit ? { borderTop: `1px solid ${C.line}`, paddingTop: 14 } : {}) }}>
                             {!e.inscription_ouverte ? <span style={{ ...muted, fontSize: 14 }}>Inscriptions bientôt</span> : <>
                                 {moiInscrit && <span style={{ fontSize: 13, padding: "3px 10px", border: `1px solid ${C.accent}`, color: C.accent }}>Inscrit · {moiInscrit.nb_personnes} pers.{moiInscrit.statut === "en_attente" ? " · à régler" : ""}</span>}
-                                <label title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, color: C.mute }}>Personnes (vous + conjoint)
+                                <label title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, color: C.mute }}>Personnes
                                     <select value={nb[e.id] ?? Math.min(2, moiInscrit?.nb_personnes ?? 1)} onChange={(x) => setNb({ ...nb, [e.id]: Number(x.target.value) })} style={{ ...input, width: 70, padding: "8px 10px" }}>{[1, 2].map((n) => <option key={n} value={n}>{n}</option>)}</select>
                                 </label>
                                 <button style={btn()} onClick={() => inscrire(e)}>{moiInscrit ? "Modifier" : "S’inscrire"}</button>
