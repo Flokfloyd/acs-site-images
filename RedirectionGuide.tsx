@@ -1,12 +1,28 @@
 // Ancienne page des guides (CMS) : renvoie vers la page article correspondante, désormais modifiable dans l'administration.
-// Rechargement complet : Framer intercepte location.replace et garderait l'ancienne page affichée sous la nouvelle adresse.
+// Framer intercepte les changements d'adresse (location.replace, reload…) : on passe donc par son propre routeur
+// pour qu'il affiche réellement la page /article ; à défaut, rechargement complet.
 import * as React from "react"
+import { useRouter } from "framer"
 
 /**
  * @framerSupportedLayoutWidth any
  * @framerSupportedLayoutHeight any
  */
 export default function RedirectionGuide(props: any) {
-    React.useEffect(() => { try { const s = location.pathname.split("/").filter(Boolean).pop(); if (s && location.pathname.startsWith("/guides/")) { history.replaceState(null, "", "/article#" + s); location.reload() } } catch (e) {} }, [])
+    const router: any = useRouter()
+    React.useEffect(() => {
+        let s = ""
+        try { s = location.pathname.split("/").filter(Boolean).pop() || "" } catch (e) {}
+        if (!s || !location.pathname.startsWith("/guides/")) return
+        const t = setTimeout(() => {
+            try {
+                const routes = router?.routes || {}
+                const id = Object.keys(routes).find((k) => routes[k]?.path === "/article")
+                if (id && router?.navigate) { router.navigate(id, s); return }
+            } catch (e) {}
+            location.href = "/article#" + s
+        }, 0)
+        return () => clearTimeout(t)
+    }, [])
     return <div style={{ width: 1, height: 1, overflow: "hidden" }} aria-hidden />
 }
