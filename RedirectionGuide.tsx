@@ -15,7 +15,11 @@ export default function RedirectionGuide(props: any) {
         try { s = location.pathname.split("/").filter(Boolean).pop() || "" } catch (e) {}
         if (!s || !location.pathname.startsWith("/guides/")) return
         // retour arrière depuis l'article : on saute cette page intermédiaire au lieu de renvoyer vers l'article
-        try { if (sessionStorage.getItem("acs-guide-redir") === s) { sessionStorage.removeItem("acs-guide-redir"); history.back(); return } sessionStorage.setItem("acs-guide-redir", s) } catch (e) {}
+        // (repéré par l'identifiant de l'entrée d'historique : un nouveau clic crée une nouvelle entrée)
+        try {
+            const cle = (window as any).navigation?.currentEntry?.key
+            if (cle) { if (sessionStorage.getItem("acs-guide-redir") === cle) { history.back(); return } sessionStorage.setItem("acs-guide-redir", cle) }
+        } catch (e) {}
         const t = setTimeout(() => {
             try {
                 const routes = router?.routes || {}
