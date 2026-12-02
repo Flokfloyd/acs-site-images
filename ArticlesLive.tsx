@@ -49,14 +49,16 @@ export function Corps({ a }: { a: Article }) {
     </div>
 }
 
-function useArticles(slug?: string) {
+function useArticles(slug?: string, attendre = false) {
     const [liste, setListe] = React.useState<Article[] | null>(null)
     React.useEffect(() => {
+        if (attendre) return
+        setListe(null)
         const c = sb(); if (!c) return setListe([])
         let q = c.from("articles").select("*").eq("publie", true).order("ordre").order("cree_le")
         if (slug) q = q.eq("slug", slug)
         q.then(({ data }: any) => setListe(data ?? []))
-    }, [slug])
+    }, [slug, attendre])
     return liste
 }
 
@@ -89,10 +91,32 @@ function Liste({ lien }: { lien: string }) {
     )
 }
 
+// polices de l'article chargées explicitement (graisses 400/600/700) : sans cela le gras du lexique
+// dépend des polices déjà chargées par la page précédente
+function chargerPolices() {
+    try {
+        if (document.getElementById("acs-polices-article")) return
+        const l = document.createElement("link"); l.id = "acs-polices-article"; l.rel = "stylesheet"
+        l.href = "https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        document.head.appendChild(l)
+    } catch (e) {}
+}
+const CSS_ARTICLE = `.acs-article strong,.acs-article dt{font-weight:700!important;color:#1d1612!important}
+.acs-article em{font-style:italic!important}
+.acs-article dl{display:grid!important;grid-template-columns:minmax(110px,max-content) minmax(0,1fr)!important}`
+
 function Page({ retour }: { retour: string }) {
-    const [slug, setSlug] = React.useState(() => (typeof location !== "undefined" ? decodeURIComponent(location.hash.slice(1)) : ""))
-    React.useEffect(() => { const f = () => setSlug(decodeURIComponent(location.hash.slice(1))); window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f) }, [])
-    const liste = useArticles(slug || "__aucun__")
+    // l'article n'est dessiné qu'une fois la page montée dans le navigateur, avec l'adresse réelle
+    // (à l'ouverture depuis un autre écran, l'ancre #article n'est pas toujours encore en place au premier rendu)
+    const [slug, setSlug] = React.useState<string | null>(null)
+    React.useEffect(() => {
+        chargerPolices()
+        const f = () => setSlug(decodeURIComponent(location.hash.slice(1)))
+        f(); const t = setTimeout(f, 300)
+        window.addEventListener("hashchange", f); window.addEventListener("popstate", f)
+        return () => { clearTimeout(t); window.removeEventListener("hashchange", f); window.removeEventListener("popstate", f) }
+    }, [])
+    const liste = useArticles(slug === null ? undefined : slug || "__aucun__", slug === null)
     const a = liste?.[0]
     React.useEffect(() => { if (a) document.title = `${a.titre} | A.C.S.` }, [a])
     if (!liste) return <div style={{ minHeight: "60vh", background: "#16120f" }} />
@@ -102,7 +126,8 @@ function Page({ retour }: { retour: string }) {
         </div>
     )
     return (
-        <article style={{ width: "100%" }}>
+        <article key={a.slug} className="acs-article" style={{ width: "100%" }}>
+            <style>{CSS_ARTICLE}</style>
             <header style={{ background: "#16120f", padding: "clamp(56px, 8vw, 80px) clamp(20px, 4vw, 40px) clamp(48px, 6vw, 64px)" }}>
                 <div style={{ maxWidth: 880, margin: "0 auto", fontFamily: sans }}>
                     <a href={retour} style={{ color: "#b9d4a8", fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none" }}>← Cultiver{a.source ? ` · ${a.source}` : ""}</a>
