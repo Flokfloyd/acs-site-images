@@ -21,13 +21,20 @@ export function liensPrives(n: number, total: number): Promise<Record<number, st
     if (!cache.has(k)) cache.set(k, (async () => {
         const c = sb(); if (!c) return {}
         const pages = Array.from({ length: Math.max(0, total - APERCU) }, (_, i) => APERCU + 1 + i)
-        const { data, error } = await c.storage.from(ESPACE_PRIVE).createSignedUrls(pages.map((p) => nomPage(n, p)), 3600)
+        // liens gardés 20 h dans le navigateur (valables 24 h) : même adresse d'une visite à l'autre,
+        // donc les pages déjà vues sont reprises du cache du navigateur au lieu d'être retéléchargées
+        const cleLs = "acs-liens-sem-" + k
+        try {
+            const m = JSON.parse(localStorage.getItem(cleLs) || "null")
+            if (m && m.fin > Date.now() && m.r && Object.keys(m.r).length === pages.length) return m.r as Record<number, string>
+        } catch (e) {}
+        const { data, error } = await c.storage.from(ESPACE_PRIVE).createSignedUrls(pages.map((p) => nomPage(n, p)), 86400)
         const r: Record<number, string> = {}
         // transition : une page pas encore copiée dans l'espace privé se lit encore à son ancienne adresse
         pages.forEach((p, i) => { const d: any = data?.[i]; r[p] = d?.signedUrl || pagePublique(n, p) })
         if (error || !data) cache.delete(k)
-        // valable une heure : on redemande ensuite
-        setTimeout(() => cache.delete(k), 50 * 60 * 1000)
+        else { try { localStorage.setItem(cleLs, JSON.stringify({ fin: Date.now() + 20 * 3600 * 1000, r })) } catch (e) {} }
+        setTimeout(() => cache.delete(k), 20 * 3600 * 1000)
         return r
     })())
     return cache.get(k)!
@@ -115,7 +122,7 @@ export async function protegerSemestriels(client: any, suivi: (t: string) => voi
             for (let p = APERCU + 1; p <= s.total; p++) {
                 suivi(`N°${s.n} : page ${p}/${s.total}`)
                 const r = await fetch(pagePublique(s.n, p)); if (!r.ok) continue
-                const up = await client.storage.from(ESPACE_PRIVE).upload(nomPage(s.n, p), await r.blob(), { contentType: "image/jpeg", upsert: true })
+                const up = await client.storage.from(ESPACE_PRIVE).upload(nomPage(s.n, p), await r.blob(), { cacheControl: "86400", contentType: "image/jpeg", upsert: true })
                 if (up.error) return "Copie interrompue : " + up.error.message
                 copies++
             }
@@ -127,7 +134,7 @@ export async function protegerSemestriels(client: any, suivi: (t: string) => voi
             suivi(`N°${s.n} : mise à l’abri du PDF`)
             const r = await fetch(v); if (!r.ok) return `PDF du N°${s.n} introuvable.`
             const chemin = `pdf/n${s.n}-${Date.now()}.pdf`
-            const up = await client.storage.from(ESPACE_PRIVE).upload(chemin, await r.blob(), { contentType: "application/pdf", upsert: true })
+            const up = await client.storage.from(ESPACE_PRIVE).upload(chemin, await r.blob(), { cacheControl: "86400", contentType: "application/pdf", upsert: true })
             if (up.error) return "Copie interrompue : " + up.error.message
             const nv = `prive:${ESPACE_PRIVE}/${chemin}`
             const m = await client.from("semestriels").update({ pdf_url: nv }).eq("numero", s.n)
@@ -140,7 +147,7 @@ export async function protegerSemestriels(client: any, suivi: (t: string) => voi
         const url = await lienPdf(v); if (!url) return `Lecture du PDF du N°${s.n} impossible.`
         for (let p = 1; p <= Math.min(APERCU, s.total); p++) {
             suivi(`N°${s.n} : aperçu, page ${p}/${APERCU}`)
-            const up = await client.storage.from("semestriels").upload("apercu/" + nomPage(s.n, p), await rendrePage(url, p), { contentType: "image/jpeg", upsert: true })
+            const up = await client.storage.from("semestriels").upload("apercu/" + nomPage(s.n, p), await rendrePage(url, p), { cacheControl: "86400", contentType: "image/jpeg", upsert: true })
             if (up.error) return "Aperçu interrompu : " + up.error.message
             apercus++
         }

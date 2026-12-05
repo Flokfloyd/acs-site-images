@@ -55,7 +55,8 @@ function useArticles(slug?: string, attendre = false) {
         if (attendre) return
         setListe(null)
         const c = sb(); if (!c) return setListe([])
-        let q = c.from("articles").select("*").eq("publie", true).order("ordre").order("cree_le")
+        // liste des cartes : sans le corps des articles (le plus lourd), chargé seulement sur la page de l'article
+        let q = c.from("articles").select(slug ? "*" : "id,slug,titre,source,chapo,photo_url,auteur_nom").eq("publie", true).order("ordre").order("cree_le")
         if (slug) q = q.eq("slug", slug)
         q.then(({ data }: any) => setListe(data ?? []))
     }, [slug, attendre])

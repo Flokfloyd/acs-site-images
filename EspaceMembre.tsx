@@ -281,7 +281,13 @@ function Tableau({ moi, lienSemestriels }: { moi: Adherent; lienSemestriels: str
     // téléphone : sans rubrique demandée dans l'adresse, on affiche d'abord la liste des rubriques
     const [ouvert, setOuvert] = React.useState(() => typeof window !== "undefined" && !!window.location.hash)
     const admin = moi.role === "admin"
-    React.useEffect(() => { const f = () => { setO(lireHash()); setOuvert(true) }; window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f) }, [])
+    // rubrique demandée par l’adresse : changement d’ancre, ou lien du menu « Membres » vers cette même page (sans ancre = vue d’ensemble)
+    React.useEffect(() => {
+        const f = () => { setO(lireHash()); setOuvert(!!location.hash) }
+        const nav: any = (window as any).navigation
+        window.addEventListener("hashchange", f); nav?.addEventListener?.("currententrychange", f)
+        return () => { window.removeEventListener("hashchange", f); nav?.removeEventListener?.("currententrychange", f) }
+    }, [])
     const setOnglet = (o: O) => { setO(o); try { history.replaceState(null, "", o === "accueil" ? location.pathname : "#" + o) } catch (e) {} }
     const [aRepondre, setARepondre] = React.useState(0)
     React.useEffect(() => { compterSondages().then(setARepondre) }, [onglet])
@@ -1010,7 +1016,7 @@ export function FichierForm({ v, set, dossier, accept, taille, prive }: { v: any
         const image = /^image\/(jpeg|png|webp)$/.test(f.type)
         const contenu: Blob = image ? await GALERIE.reduireImage(f, taille || 2000, taille && taille <= 800 ? 0.8 : 0.85) : f
         const nom = `${dossier}/${Date.now()}-${f.name.normalize("NFD").replace(/[^\w.-]+/g, "-").replace(/\.(png|webp|jpe?g)$/i, image ? ".jpg" : "$&")}`
-        const { error } = await client.storage.from(prive || "semestriels").upload(nom, contenu, { upsert: false, contentType: image ? "image/jpeg" : f.type || undefined })
+        const { error } = await client.storage.from(prive || "semestriels").upload(nom, contenu, { cacheControl: "31536000", upsert: false, contentType: image ? "image/jpeg" : f.type || undefined })
         if (error) return setEtat("Échec : " + error.message)
         set(prive ? `prive:${prive}/${nom}` : client.storage.from("semestriels").getPublicUrl(nom).data.publicUrl); setEtat(prive ? (prive === "semestriels-complets" ? "Fichier envoyé (privé, lisible des seuls adhérents)." : "Fichier envoyé (privé, visible des seuls administrateurs).") : "Fichier envoyé.")
     }
@@ -1174,7 +1180,7 @@ function Discussion({ moi }: { moi: Adherent }) {
                 })
                 ?.subscribe()
         } catch (e) {}
-        const minuterie = setInterval(() => { charger(); if (admin) compter() }, 30000) // filet de sécurité si le direct est coupé
+        const minuterie = setInterval(() => { if (document.hidden) return; charger(); if (admin) compter() }, 60000) // filet de sécurité si le direct est coupé (pas quand l’onglet est en arrière-plan)
         return () => { clearInterval(minuterie); try { canal && client.removeChannel(canal) } catch (e) {} }
     }, [])
     React.useEffect(() => { const el = fil.current; if (el && enBas.current) el.scrollTop = el.scrollHeight }, [msgs])

@@ -182,7 +182,7 @@ export function PanneauEdition() {
         setEtatMsg("Envoi de la photo…")
         try {
             const nom = `pages/${photoCle}-${Date.now()}.jpg`
-            const up = await c.storage.from("semestriels").upload(nom, await reduire(f), { contentType: "image/jpeg", upsert: false })
+            const up = await c.storage.from("semestriels").upload(nom, await reduire(f), { cacheControl: "31536000", contentType: "image/jpeg", upsert: false })
             if (up.error) throw up.error
             const url = c.storage.from("semestriels").getPublicUrl(nom).data.publicUrl
             const ancien = cheminStockage(e.photos[photoCle]?.url)
