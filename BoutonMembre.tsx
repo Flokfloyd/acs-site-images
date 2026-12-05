@@ -31,12 +31,12 @@ function Deroulant({ titre, href, liens, compact, style, deconnexion, admin, sou
     const ref = React.useRef<HTMLDivElement>(null)
     const bouton = React.useRef<HTMLAnchorElement>(null)
     // téléphone : la liste prend la largeur allant du bouton menu (hamburger) au bouton « Membres »
-    const [cadre, setCadre] = React.useState<{ top: number; left: number; right: number } | null>(null)
+    const [cadre, setCadre] = React.useState<{ top: number; left: number; right: number; ecart: number } | null>(null)
     React.useLayoutEffect(() => {
         if (!ouvert || !compact) { setCadre(null); return }
         const b = bouton.current?.getBoundingClientRect(); if (!b) return
         const burger = [...document.querySelectorAll('button[aria-label="Ouvrir le menu"]')].map((x) => x.getBoundingClientRect()).find((r) => r.width > 0 && Math.abs(r.top - b.top) < 40 && r.right <= b.left + 1)
-        setCadre({ top: b.bottom, left: burger ? burger.left : b.left, right: Math.max(0, window.innerWidth - b.right) })
+        setCadre({ top: b.bottom, left: burger ? burger.left : b.left, right: Math.max(0, window.innerWidth - b.right), ecart: burger ? Math.max(4, Math.round(b.left - burger.right)) : 6 })
     }, [ouvert, compact])
     React.useEffect(() => {
         if (!ouvert) return
@@ -52,7 +52,7 @@ function Deroulant({ titre, href, liens, compact, style, deconnexion, admin, sou
                 {titre} <span aria-hidden style={{ fontSize: 10, opacity: 0.8 }}>▾</span>
             </a>
             {ouvert && (
-                <div style={cadre ? { position: "fixed", top: cadre.top, left: cadre.left, right: cadre.right, paddingTop: 6, zIndex: 50 } : { position: "absolute", top: "100%", right: 0, left: sousLesBoutons ? 0 : undefined, paddingTop: 6, zIndex: 50 }}>
+                <div style={cadre ? { position: "fixed", top: cadre.top, left: cadre.left, right: cadre.right, paddingTop: cadre.ecart, zIndex: 50 } : { position: "absolute", top: "100%", right: 0, left: sousLesBoutons ? 0 : undefined, paddingTop: 6, zIndex: 50 }}>
                     <div style={{ background: "#16120f", border: "1px solid rgba(246,240,230,0.2)", minWidth: sousLesBoutons || cadre ? 0 : 210, boxShadow: "0 12px 30px rgba(0,0,0,0.35)" }}>
                         {liens.map(([t, h]) => <a key={t} href={h.startsWith("/") ? h : href + h} onClick={() => setOuvert(false)} style={item} {...survol}>{t}</a>)}
                         {admin && <a href={admin} onClick={() => setOuvert(false)} style={{ ...item, color: "#9bbd8a", fontWeight: 600 }} {...survol}>Administration</a>}
