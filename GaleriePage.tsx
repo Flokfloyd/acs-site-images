@@ -3,7 +3,7 @@
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 import { C, font } from "./AcsBase.tsx"
-import { sb, box, btn, h2, muted, GalerieMembres } from "./EspaceMembre.tsx"
+import { sb, box, btn, h2, muted, GalerieMembres } from "./GalerieMembres.tsx"
 
 // Page réservée aux adhérents connectés : sinon, invitation à se connecter (retour automatique ensuite)
 export function ReserveAdherents({ pageConnexion, texte, contenu }: { pageConnexion?: string; texte: string; contenu: (moi: any) => React.ReactNode }) {

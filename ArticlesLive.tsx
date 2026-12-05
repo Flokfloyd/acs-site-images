@@ -13,7 +13,7 @@ type Article = { id: string; slug: string; titre: string; source?: string; chapo
 function enLigne(t: string, k: string) {
     // **gras**, _italique_ et liens
     return t.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+|(?<![\w])_[^_\n]+_(?![\w]))/g).map((x, i) =>
-        !x ? null : /^\*\*.+\*\*$/.test(x) ? <strong key={k + i} style={{ color: "#1d1612" }}>{x.slice(2, -2)}</strong>
+        !x ? null : /^\*\*.+\*\*$/.test(x) ? <strong key={k + i} style={{ color: "#1d1612", fontWeight: 600 }}>{x.slice(2, -2)}</strong>
             : /^_.+_$/.test(x) ? <em key={k + i}>{x.slice(1, -1)}</em>
             : /^https?:\/\//.test(x) ? <a key={k + i} href={x} target="_blank" rel="noopener" style={{ color: "#3f6b2c" }}>{x.replace(/^https?:\/\//, "")}</a>
                 : x)
@@ -39,7 +39,7 @@ export function Corps({ a }: { a: Article }) {
             const defs = l.map((x) => x.match(/^[-•] \*\*(.+?)\*\*\s*:\s*(.+)$/))
             if (l.length > 1 && defs.every(Boolean)) return <dl key={i} style={{ margin: "0 0 22px", display: "grid", gridTemplateColumns: "minmax(110px, max-content) minmax(0, 1fr)", columnGap: 20, rowGap: 0, borderTop: "1px solid #e2d8c8" }}>
                 {defs.map((d, j) => <React.Fragment key={j}>
-                    <dt style={{ fontWeight: 700, color: "#1d1612", padding: "10px 0", borderBottom: "1px solid #e2d8c8" }}>{d![1]}</dt>
+                    <dt style={{ fontWeight: 600, color: "#1d1612", padding: "10px 0", borderBottom: "1px solid #e2d8c8" }}>{d![1]}</dt>
                     <dd style={{ margin: 0, padding: "10px 0", borderBottom: "1px solid #e2d8c8" }}>{enLigne(d![2], `${i}-${j}-`)}</dd>
                 </React.Fragment>)}
             </dl>
@@ -92,17 +92,8 @@ function Liste({ lien }: { lien: string }) {
     )
 }
 
-// polices de l'article chargées explicitement (graisses 400/600/700) : sans cela le gras du lexique
-// dépend des polices déjà chargées par la page précédente
-function chargerPolices() {
-    try {
-        if (document.getElementById("acs-polices-article")) return
-        const l = document.createElement("link"); l.id = "acs-polices-article"; l.rel = "stylesheet"
-        l.href = "https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-        document.head.appendChild(l)
-    } catch (e) {}
-}
-const CSS_ARTICLE = `.acs-article strong,.acs-article dt{font-weight:700!important;color:#1d1612!important}
+// le site fournit Poppins en 400, 500 et 600 : le gras des articles utilise 600 (pas de police externe à charger)
+const CSS_ARTICLE = `.acs-article strong,.acs-article dt{font-weight:600!important;color:#1d1612!important}
 .acs-article em{font-style:italic!important}
 .acs-article dl{display:grid!important;grid-template-columns:minmax(110px,max-content) minmax(0,1fr)!important}`
 
@@ -111,7 +102,6 @@ function Page({ retour }: { retour: string }) {
     // (à l'ouverture depuis un autre écran, l'ancre #article n'est pas toujours encore en place au premier rendu)
     const [slug, setSlug] = React.useState<string | null>(null)
     React.useEffect(() => {
-        chargerPolices()
         const f = () => setSlug(decodeURIComponent(location.hash.slice(1)))
         f(); const t = setTimeout(f, 300)
         window.addEventListener("hashchange", f); window.addEventListener("popstate", f)
