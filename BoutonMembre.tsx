@@ -1,11 +1,10 @@
 // BoutonMembre.tsx — barre de navigation : « Connexion », ou une fois connecté « Membres ▾ » (avec « Administration » pour les admins), puis Adhérer / nom du membre
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb } from "./AcsBase.tsx"
+import { sb, LIENS_MEMBRE } from "./AcsBase.tsx"
 import { lancerStatistiques } from "./StatsSite.tsx"
 import { PanneauEdition } from "./EditionTextes.tsx"
 
-const LIENS_MEMBRE: [string, string][] = [["Vue d’ensemble", ""], ["Profil", "#profil"], ["Collection", "#collection"], ["Sondages", "#sondages"], ["Discussion", "#discussion"], ["Annuaire", "#annuaire"]]
 const POLICE = "Poppins, sans-serif"
 
 // Barre de défilement aux couleurs du site (injectée une fois : ce composant est dans la barre de navigation de toutes les pages)
@@ -91,7 +90,7 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
     React.useEffect(() => {
         const c = sb()
         if (!c) return
-        const maj = (s: any) => { setConnecte(!!s); setEmail(s?.user?.email ?? null); if (!s) { try { localStorage.removeItem(CLE_MOI) } catch (e) {} } }
+        const maj = (s: any) => { setConnecte(!!s); setEmail(s?.user?.email ?? null); if (!s) { try { localStorage.removeItem(CLE_MOI); Object.keys(localStorage).filter((x) => x.startsWith("acs-liens-sem-")).forEach((x) => localStorage.removeItem(x)) } catch (e) {} } }
         c.auth.getSession().then(({ data }: any) => maj(data.session))
         const { data } = c.auth.onAuthStateChange((_e: any, s: any) => maj(s))
         return () => data.subscription.unsubscribe()

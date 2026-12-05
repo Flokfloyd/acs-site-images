@@ -537,7 +537,7 @@ function PhotosPagesAdmin() {
         setEtat({ t: "Envoi de la photo…", err: false })
         try {
             const nom = `pages/${cle}-${Date.now()}.jpg`
-            const up = await client.storage.from("semestriels").upload(nom, await GALERIE.reduireImage(f, 2000, 0.85), { contentType: "image/jpeg", upsert: false })
+            const up = await client.storage.from("semestriels").upload(nom, await GALERIE.reduireImage(f, 2000, 0.85), { cacheControl: "31536000", contentType: "image/jpeg", upsert: false })
             if (up.error) throw up.error
             const url = client.storage.from("semestriels").getPublicUrl(nom).data.publicUrl
             const ancien = lignes[cle]?.url
@@ -599,12 +599,12 @@ function GalerieAdmin() {
             try {
                 const blob = await GALERIE.reduireImage(f)
                 const nom = `galerie/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`
-                const up = await client.storage.from("semestriels").upload(nom, blob, { contentType: "image/jpeg", upsert: false })
+                const up = await client.storage.from("semestriels").upload(nom, blob, { cacheControl: "31536000", contentType: "image/jpeg", upsert: false })
                 if (up.error) throw up.error
                 const url = client.storage.from("semestriels").getPublicUrl(nom).data.publicUrl
                 // petite version (800 px) pour les vignettes : la grande ne se charge qu’à l’agrandissement
                 const nomV = nom.replace(/\.jpg$/, "-v.jpg")
-                const upV = await client.storage.from("semestriels").upload(nomV, await GALERIE.reduireImage(f, 800, 0.8), { contentType: "image/jpeg", upsert: false })
+                const upV = await client.storage.from("semestriels").upload(nomV, await GALERIE.reduireImage(f, 800, 0.8), { cacheControl: "31536000", contentType: "image/jpeg", upsert: false })
                 const vignette = upV.error ? null : client.storage.from("semestriels").getPublicUrl(nomV).data.publicUrl
                 const legende = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/^(img|dsc|pxl|photo)\s*\d.*$/i, "").trim() || null
                 const ins = await client.from("photos").insert({ image_url: url, vignette_url: vignette, legende, album, serie: serieEnvoi.trim() || null, accueil: false, ordre: 100 })
