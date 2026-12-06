@@ -63,7 +63,9 @@ const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toL
 // semis avec au moins une levée et au moins un plant vivant : il compte aussi dans la collection
 // un semis entre en collection quand il a plus d'un an et au moins un plant vivant (il reste aussi dans la liste Semis)
 const unAn = () => { const d = new Date(); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0, 10) }
-export const semisVivant = (p: Plante) => p.statut === "semis" && (p.nb_vivants ?? 0) >= 1 && !!p.semis && cleDate(p.semis).replace(/-00/g, "-01") <= unAn()
+// vivants pas encore comptés : on se fie au nombre de levées
+export const vivantsSemis = (p: Plante) => p.nb_vivants ?? p.nb_leves ?? 0
+export const semisVivant = (p: Plante) => p.statut === "semis" && vivantsSemis(p) >= 1 && !!p.semis && cleDate(p.semis).replace(/-00/g, "-01") <= unAn()
 export const enCollection = (p: Plante) => p.statut === "collection" || semisVivant(p)
 const genreDe = (espece: string) => { const m = espece.trim().match(/^([A-Z][a-zé-]+)/); return m ? m[1] : "" }
 const taux = (p: Plante) => (p.nb_graines ? Math.round(((p.nb_leves ?? 0) / p.nb_graines) * 100) : null)
@@ -126,7 +128,7 @@ const COLS: Record<Exclude<Vue, "echanges" | "synthese">, Col[]> = {
         { k: "substrat", w: 178, t: "Substrat", v: (p) => subAff(p.substrat), tri: (p) => p.substrat ?? null },
         { k: "t_min", w: 72, t: "T min", v: (p) => (p.t_min != null ? `${p.t_min} °C` : ""), tri: (p) => p.t_min ?? null },
         { k: "arrosage", w: 92, t: "Eau", v: (p) => <IcoEau e={p.arrosage} />, tri: (p) => (p.arrosage ? ARROSAGES.indexOf(p.arrosage) : null) },
-        { k: "semis", w: 100, t: "Semis", v: (p) => p.semis, tri: (p) => cleDate(p.semis) },
+        { k: "semis", w: 112, t: "Semis", v: (p) => <span style={{ whiteSpace: "nowrap" }}>{p.semis}</span>, tri: (p) => cleDate(p.semis) },
         { k: "acquis", w: 84, t: "Acquis", v: (p) => p.acquis, tri: (p) => cleDate(p.acquis) },
         { k: "rempotage", w: 100, t: "Rempotage", v: (p) => p.rempotage, tri: (p) => cleDate(p.rempotage) },
         { k: "fournisseur", w: 140, t: "Achat", v: (p) => p.fournisseur },
@@ -134,7 +136,7 @@ const COLS: Record<Exclude<Vue, "echanges" | "synthese">, Col[]> = {
     ],
     semis: [
         { k: "espece", w: 270, t: "Espèce", v: (p) => <NomEspece p={p} />, tri: (p) => p.espece },
-        { k: "semis", w: 100, t: "Semis", v: (p) => p.semis, tri: (p) => cleDate(p.semis) },
+        { k: "semis", w: 112, t: "Semis", v: (p) => <span style={{ whiteSpace: "nowrap" }}>{p.semis}</span>, tri: (p) => cleDate(p.semis) },
         { k: "taux", w: 78, t: "Levées", v: (p) => (p.nb_graines ? `${p.nb_leves ?? 0}/${p.nb_graines}` : ""), tri: (p) => taux(p) ?? null },
         { k: "pct", w: 62, t: "%", v: (p) => (taux(p) != null ? `${taux(p)} %` : ""), tri: (p) => taux(p) ?? null },
         { k: "nb_vivants", w: 76, t: "Vivants", v: (p) => p.nb_vivants },
@@ -464,32 +466,41 @@ function Barres({ titre, sous, lignes, unite = "", max: maxImpose, fmt }: { titr
     )
 }
 
-// courbe : une série, axe des ordonnées à zéro, points survolables
-function Courbe({ titre, sous, points, unite = "", max: maxImpose }: { titre: string; sous?: string; points: [string, number, string?][]; unite?: string; max?: number }) {
+// courbes : une ou deux séries sur le même axe (zéro en bas), légende, survol avec repère vertical
+type Serie = { nom: string; couleur: string; v: (number | null)[] }
+const COUL2 = "#d9a86c" // ocre, second trait (distinct du vert, lisible sur fond sombre)
+function Courbe({ titre, sous, etiquettes, series, aides, unite = "", max: maxImpose }: { titre: string; sous?: string; etiquettes: string[]; series: Serie[]; aides?: string[]; unite?: string; max?: number }) {
     const [sel, setSel] = React.useState<number | null>(null)
-    const W = 560, H = 230, g = 40, d = 14, h = 14, b = 30
-    const max = maxImpose ?? Math.max(1, ...points.map(([, v]) => v))
+    const W = 560, H = 240, g = 42, d = 16, h = 14, b = 30
+    const tous = series.flatMap((x) => x.v.filter((v): v is number => v != null))
+    const max = maxImpose ?? Math.max(1, ...tous)
     const pas = (() => { const brut = max / 4, p10 = Math.pow(10, Math.floor(Math.log10(brut))); return [1, 2, 2.5, 5, 10].map((m) => m * p10).find((m) => m >= brut) || brut })()
     const haut = maxImpose ?? Math.ceil(max / pas) * pas
-    const X = (i: number) => g + (points.length < 2 ? (W - g - d) / 2 : (i * (W - g - d)) / (points.length - 1))
+    const n = etiquettes.length
+    const X = (i: number) => g + (n < 2 ? (W - g - d) / 2 : (i * (W - g - d)) / (n - 1))
     const Y = (v: number) => h + (H - h - b) * (1 - v / haut)
     const graduations: number[] = []; for (let v = 0; v <= haut + 1e-9; v += pas) graduations.push(v)
-    const chemin = points.map(([, v], i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("")
-    const cur = sel != null ? points[sel] : null
-    const tousLes = Math.ceil(points.length / 9)
+    const chemin = (v: (number | null)[]) => { let o = "", lev = true; v.forEach((y, i) => { if (y == null) { lev = true; return } o += `${lev ? "M" : "L"}${X(i).toFixed(1)},${Y(y).toFixed(1)}`; lev = false }); return o }
+    const tousLes = Math.ceil(n / 10)
+    const fmt = (v: number | null) => (v == null ? "—" : `${Math.round(v * 10) / 10}${unite}`)
     return (
         <div style={{ ...box, padding: "clamp(14px, 3vw, 20px)" }}>
             <h4 style={{ fontFamily: serif, fontSize: 18, fontWeight: 600, margin: 0 }}>{titre}</h4>
             {sous && <p style={{ margin: "3px 0 0", fontSize: 12.5, color: C.mute }}>{sous}</p>}
-            <div style={{ marginTop: 10, minHeight: 20, fontSize: 13, color: C.txt }}>{cur ? <><strong style={{ fontWeight: 600 }}>{cur[0]}</strong> · {cur[1]}{unite}{cur[2] ? <span style={{ color: C.mute }}> · {cur[2]}</span> : null}</> : <span style={{ color: C.mute }}>{points.length ? "Survolez ou touchez un point." : "Pas encore de données."}</span>}</div>
-            {points.length > 0 && <svg viewBox={`0 0 ${W} ${H}`} style={{ display: "block", width: "100%", height: "auto", marginTop: 4, touchAction: "manipulation" }} onMouseLeave={() => setSel(null)} role="img" aria-label={`${titre} : ${points.map(([l, v]) => `${l} ${v}${unite}`).join(", ")}`}>
-                {graduations.map((v) => <g key={v}><line x1={g} x2={W - d} y1={Y(v)} y2={Y(v)} stroke="rgba(246,240,230,0.09)" /><text x={g - 6} y={Y(v) + 4} textAnchor="end" fontSize="11" fill="rgba(246,240,230,0.55)" style={{ fontVariantNumeric: "tabular-nums" }}>{Math.round(v)}{unite.trim() === "%" ? "%" : ""}</text></g>)}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 10, fontSize: 12.5, color: C.txt }}>
+                {series.map((x) => <span key={x.nom} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 14, height: 2, background: x.couleur, display: "inline-block" }} />{x.nom}</span>)}
+            </div>
+            <div style={{ marginTop: 6, minHeight: 20, fontSize: 13, color: C.txt }}>{sel != null
+                ? <><strong style={{ fontWeight: 600 }}>{etiquettes[sel]}</strong>{series.map((x) => <span key={x.nom}> · <span style={{ color: C.mute }}>{x.nom}</span> {fmt(x.v[sel])}</span>)}{aides?.[sel] ? <span style={{ color: C.mute }}> · {aides[sel]}</span> : null}</>
+                : <span style={{ color: C.mute }}>Survolez ou touchez un point pour le détail.</span>}</div>
+            {n > 0 && <svg viewBox={`0 0 ${W} ${H}`} style={{ display: "block", width: "100%", height: "auto", marginTop: 4, touchAction: "manipulation" }} onMouseLeave={() => setSel(null)} role="img" aria-label={`${titre} : ${series.map((x) => x.nom + " " + etiquettes.map((e, i) => `${e} ${fmt(x.v[i])}`).join(", ")).join(" ; ")}`}>
+                {graduations.map((v) => <g key={v}><line x1={g} x2={W - d} y1={Y(v)} y2={Y(v)} stroke="rgba(246,240,230,0.08)" /><text x={g - 6} y={Y(v) + 4} textAnchor="end" fontSize="11" fill="rgba(246,240,230,0.55)" style={{ fontVariantNumeric: "tabular-nums" }}>{Math.round(v * 10) / 10}{unite.trim() === "%" ? " %" : ""}</text></g>)}
                 <line x1={g} x2={W - d} y1={Y(0)} y2={Y(0)} stroke="rgba(246,240,230,0.3)" />
-                {points.map(([l], i) => (i % tousLes === 0 || i === points.length - 1) && <text key={l} x={X(i)} y={H - b + 18} textAnchor="middle" fontSize="11" fill="rgba(246,240,230,0.55)">{l}</text>)}
+                {etiquettes.map((l, i) => (i % tousLes === 0 || i === n - 1) && <text key={l + i} x={X(i)} y={H - b + 18} textAnchor="middle" fontSize="11" fill="rgba(246,240,230,0.55)">{l}</text>)}
                 {sel != null && <line x1={X(sel)} x2={X(sel)} y1={h} y2={Y(0)} stroke="rgba(246,240,230,0.25)" strokeDasharray="3 3" />}
-                <path d={chemin} fill="none" stroke={C.accent} strokeWidth={2} strokeLinejoin="round" />
-                {points.map(([l, v], i) => <circle key={l} cx={X(i)} cy={Y(v)} r={sel === i ? 5.5 : 4} fill={C.accent} stroke={C.panel} strokeWidth={2} />)}
-                {points.map(([l], i) => <rect key={"z" + l} x={X(i) - (W - g - d) / Math.max(1, points.length - 1) / 2} y={0} width={(W - g - d) / Math.max(1, points.length - 1)} height={H} fill="transparent" onMouseEnter={() => setSel(i)} onClick={() => setSel(i)} />)}
+                {series.map((x) => <path key={x.nom} d={chemin(x.v)} fill="none" stroke={x.couleur} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />)}
+                {series.map((x) => x.v.map((v, i) => v != null && <circle key={x.nom + i} cx={X(i)} cy={Y(v)} r={sel === i ? 5 : 3.2} fill={x.couleur} stroke={C.panel} strokeWidth={2} />))}
+                {etiquettes.map((l, i) => <rect key={"z" + i} x={X(i) - (W - g - d) / Math.max(1, n - 1) / 2} y={0} width={(W - g - d) / Math.max(1, n - 1)} height={H} fill="transparent" onMouseEnter={() => setSel(i)} onClick={() => setSel(i)} />)}
             </svg>}
         </div>
     )
@@ -523,8 +534,24 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
         let cumul = coll.filter((p) => !entree(p)).length
         const evol: [string, number, string][] = []
         if (ans.length) for (let a = Number(ans[0]); a <= Number(ans[ans.length - 1]); a++) { const n = coll.filter((p) => entree(p) === String(a)).length; cumul += n; evol.push([String(a), cumul, `+${n} cette année`]) }
+        // évolution sur un même axe : plantes en collection et lots semés, cumulés par année
+        const anSemis = semis.map(an).filter(Boolean)
+        const a0 = Math.min(...[...ans, ...anSemis].map(Number)), a1 = Math.max(new Date().getFullYear(), ...[...ans, ...anSemis].map(Number))
+        const evo = { ans: [] as string[], coll: [] as number[], semis: [] as number[], aides: [] as string[] }
+        if (isFinite(a0)) { let c = coll.filter((p) => !entree(p)).length, sm = 0; for (let a = a0; a <= a1; a++) { const nc = coll.filter((p) => entree(p) === String(a)).length, ns = anSemis.filter((x) => x === String(a)).length; c += nc; sm += ns; evo.ans.push(String(a)); evo.coll.push(c); evo.semis.push(sm); evo.aides.push(`+${nc} plantes, +${ns} lots cette année`) } }
+        // réussite par semis (dates dans l’ordre = n° du semis) : levée = levées / graines ; survie = vivants / levées, lots comptés seulement
+        const dates = [...new Set(semis.map((p) => p.semis || "").filter(Boolean))].sort((a, b) => cleDate(a).localeCompare(cleDate(b)))
+        const reussite = { n: [] as string[], levee: [] as (number | null)[], survie: [] as (number | null)[], aides: [] as string[] }
+        dates.forEach((dt, i) => {
+            const l = semis.filter((p) => p.semis === dt), x = lev(l)
+            const comptes = l.filter((p) => p.nb_vivants != null && (p.nb_leves ?? 0) > 0)
+            const lv = comptes.reduce((a, p) => a + (p.nb_leves || 0), 0), vv = comptes.reduce((a, p) => a + (p.nb_vivants || 0), 0)
+            reussite.n.push(`n°${i + 1}`); reussite.levee.push(x.g ? x.t : null); reussite.survie.push(lv ? Math.min(100, Math.round((vv / lv) * 100)) : null)
+            reussite.aides.push(`semé le ${dt} · ${l.length} lots · ${x.v} levées sur ${x.g} graines${lv ? ` · ${vv} vivants` : " · vivants pas encore comptés"}`)
+        })
+        const genresLev = compte(semis.map((p) => genreDe(p.espece))).filter(([, n]) => n >= 3).map(([gn]) => { const l = semis.filter((p) => genreDe(p.espece) === gn); const x = lev(l); return [gn, x.t, `${l.length} lots · ${x.v} levées sur ${x.g} graines`, x.g] as [string, number, string, number] }).filter((x) => x[3] >= 20).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([gn, t, a]) => [gn, t, a] as [string, number, string])
         return {
-            coll, semis, evol, nVivants: coll.filter((p) => p.statut === "semis").length, especes: new Set(coll.map((p) => taxon(p.espece))).size, genresL, pays, types, rust, sansT, expo, sub, parAn, prods, tot,
+            coll, semis, evol, evo, reussite, genresLev, nVivants: coll.filter((p) => p.statut === "semis").length, especes: new Set(coll.map((p) => taxon(p.espece))).size, genresL, pays, types, rust, sansT, expo, sub, parAn, prods, tot,
             bourse: plantes.filter((p) => p.a_echanger || p.graines_a_donner).length,
         }
     }, [plantes, genres])
@@ -567,14 +594,11 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
                 </div>
             </div>
             <div style={grille2}>
-                <Courbe titre="Évolution de la collection" sous="Plantes vivantes cumulées selon l’année d’acquisition ou de semis" points={d.evol} unite=" plantes" />
-                <Barres titre="Genres les plus présents" sous={`${d.genresL.length} genres au total`} lignes={autres(d.genresL)} />
-                <Barres titre="Pays d’origine" sous="D’après la localité, sinon le premier pays du genre" lignes={autres(d.pays)} />
-                <Barres titre="Types de plantes" lignes={d.types} />
-                <Barres titre="Rusticité" sous={`Température minimale supportée${d.sansT ? ` · ${d.sansT} fiche${d.sansT > 1 ? "s" : ""} sans température` : ""}`} lignes={d.rust} />
-                <Barres titre="Exposition" sous="Plantes installées, hors semis" lignes={d.expo} />
-                <Barres titre="Substrats" sous="Plantes installées, hors semis · mélanges de l’article « Des substrats à composer »" lignes={d.sub} />
-                <Courbe titre="Taux de levée par année de semis" sous="Levées sur graines semées, lots renseignés" points={d.parAn} unite=" %" max={100} />
+                <Courbe titre="Évolution de la collection et des semis" sous="Cumul par année : plantes vivantes (achat, ou année de semis) et lots semés" etiquettes={d.evo.ans} aides={d.evo.aides}
+                    series={[{ nom: "Plantes en collection", couleur: C.accent, v: d.evo.coll }, { nom: "Lots semés", couleur: COUL2, v: d.evo.semis }]} />
+                <Courbe titre="Réussite par semis" sous="Levée : levées sur graines semées · survie : vivants sur levées, quand les vivants sont comptés" etiquettes={d.reussite.n} aides={d.reussite.aides} unite=" %" max={100}
+                    series={[{ nom: "Levée", couleur: C.accent, v: d.reussite.levee }, { nom: "Survie", couleur: COUL2, v: d.reussite.survie }]} />
+                <Barres titre="Taux de levée par genre" sous="Genres d’au moins 3 lots et 20 graines, les 12 meilleurs" lignes={d.genresLev} unite=" %" max={100} />
                 <Barres titre="Taux de levée par producteur" sous="Producteurs d’au moins 3 lots et 20 graines" lignes={d.prods} unite=" %" max={100} />
             </div>
         </div>
