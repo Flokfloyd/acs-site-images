@@ -551,6 +551,8 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
         })
         const genresLev = compte(semis.map((p) => genreDe(p.espece))).filter(([, n]) => n >= 3).map(([gn]) => { const l = semis.filter((p) => genreDe(p.espece) === gn); const x = lev(l); return [gn, x.t, `${l.length} lots · ${x.v} levées sur ${x.g} graines`, x.g] as [string, number, string, number] }).filter((x) => x[3] >= 20).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([gn, t, a]) => [gn, t, a] as [string, number, string])
         return {
+            nbPlantes: coll.reduce((a, p) => a + (p.statut === "semis" ? vivantsSemis(p) : p.exemplaires ?? 1), 0),
+            nbPlantesSemis: coll.filter((p) => p.statut === "semis").reduce((a, p) => a + vivantsSemis(p), 0),
             coll, semis, evol, evo, reussite, genresLev, nVivants: coll.filter((p) => p.statut === "semis").length, especes: new Set(coll.map((p) => taxon(p.espece))).size, genresL, pays, types, rust, sansT, expo, sub, parAn, prods, tot,
             bourse: plantes.filter((p) => p.a_echanger || p.graines_a_donner).length,
         }
@@ -574,7 +576,7 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
     return (
         <div style={{ display: "grid", gap: 16, gridTemplateColumns: "minmax(0, 1fr)" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 160px), 1fr))", gap: 12 }}>
-                {tuile(d.coll.length, "plantes vivantes", d.nVivants ? `dont ${d.nVivants} issues de semis` : undefined)}
+                {tuile(d.nbPlantes, "plantes vivantes", `${d.coll.length} fiches${d.nbPlantesSemis ? ` · dont ${d.nbPlantesSemis} plants issus de semis` : ""}`)}
                 {tuile(d.especes, "espèces et taxons")}
                 {tuile(d.genresL.length, "genres")}
                 {tuile(d.pays.length, "pays d’origine")}
