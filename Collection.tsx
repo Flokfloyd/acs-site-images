@@ -32,7 +32,7 @@ const CERCLES = ["", "❶", "❷", "❸", "❹", "❺", "❻"]
 // valeurs des fiches de genre (« Lumière vive ») ramenées aux trois expositions du club
 export const normExpo = (e?: string | null) => (!e ? null : /soleil|☀/i.test(e) ? "Soleil" : /☁|^ombre/i.test(e) ? "Ombre" : "Mi-ombre")
 const expoAff = (e?: string | null) => (e ? `${ICONE_EXPO[e] ?? ""} ${e}`.trim() : "")
-const eauAff = (e?: string | null) => (e ? GOUTTES[e] ?? e : "")
+const eauAff = (e?: string | null) => e || ""
 // icônes au trait du site (blanc cassé), plutôt que les emojis en couleur
 const svgIco: React.CSSProperties = { width: 15, height: 15, verticalAlign: "-2px", flex: "0 0 auto" }
 export function IcoExpo({ e }: { e?: string | null }) {
@@ -298,8 +298,8 @@ export default function Collection({ client, email, auteur }: { client: any; ema
         const X: any = await import(/* @vite-ignore */ URL_XLSX)
         const wb = X.utils.book_new()
         const lignes = [
-            { "N°": "0-01", Espèce: "Ariocarpus retusus", Type: "Cactus", Liste: "Collection", Origine: "Mexique : San Luis Potosi", "N° collecte": "SB 127", Exposition: "☀️", Substrat: 3, "T(°C)": -4, Arrosage: "💧", Semis: "", Méthode: "", Graines: "", Levées: "", Vivants: "", "Réf.": "", Acquis: 2023, Rempotage: 2024, Achat: "Pépinière X", Exemplaires: 1, "À échanger": "", "Graines à donner": "oui", Notes: "" },
-            { "N°": "1", Espèce: "Lithops lesliei var. albinica", Type: "Aizoacées", Liste: "Semis", Origine: "Afrique du Sud", "N° collecte": "C 141", Exposition: "⛅", Substrat: 6, "T(°C)": 5, Arrosage: "💧💧", Semis: "14/04/2025", Méthode: "Sachet", Graines: 20, Levées: 13, Vivants: 9, "Réf.": "[PR/20]", Acquis: "", Rempotage: "", Achat: "Producteur Y", Exemplaires: 1, "À échanger": "", "Graines à donner": "", Notes: "Semis en sachet de congélation" },
+            { "N°": "0-01", Espèce: "Ariocarpus retusus", Type: "Cactus", Liste: "Collection", Origine: "Mexique : San Luis Potosi", "N° collecte": "SB 127", Exposition: "☀️", Substrat: 3, "T(°C)": -4, Arrosage: "Faible", Semis: "", Méthode: "", Graines: "", Levées: "", Vivants: "", "Réf.": "", Acquis: 2023, Rempotage: 2024, Achat: "Pépinière X", Exemplaires: 1, "À échanger": "", "Graines à donner": "oui", Notes: "" },
+            { "N°": "1", Espèce: "Lithops lesliei var. albinica", Type: "Aizoacées", Liste: "Semis", Origine: "Afrique du Sud", "N° collecte": "C 141", Exposition: "⛅", Substrat: 6, "T(°C)": 5, Arrosage: "Modéré", Semis: "14/04/2025", Méthode: "Sachet", Graines: 20, Levées: 13, Vivants: 9, "Réf.": "[PR/20]", Acquis: "", Rempotage: "", Achat: "Producteur Y", Exemplaires: 1, "À échanger": "", "Graines à donner": "", Notes: "Semis en sachet de congélation" },
         ]
         const ws = X.utils.json_to_sheet(lignes)
         ws["!cols"] = Object.keys(lignes[0]).map((k) => ({ wch: k === "Espèce" ? 38 : k === "Origine" || k === "Notes" ? 28 : 12 }))
@@ -319,7 +319,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             ["Substrat", "Numéro du mélange de l’article « Des substrats à composer » : 1 à 6."],
             ["", "1 Classique cactée · 2 Cactée gourmande · 3 Cactée délicate et sud-africaine · 4 Classique succulente · 5 Cactée épiphyte · 6 Semis"],
             ["T(°C)", "Température minimale supportée (rusticité), par exemple -4."],
-            ["Arrosage", "💧 faible · 💧💧 modéré · 💧💧💧 régulier (ou 1, 2, 3)."],
+            ["Arrosage", "Faible, Modéré ou Régulier (les gouttes 💧 ou 1, 2, 3 sont aussi comprises)."],
             ["Semis, Acquis, Rempotage", "Une année (2024) ou une date (14/04/2024)."],
             ["Graines, Levées, Vivants", "Pour les semis : nombre de graines semées, de levées, de plants encore vivants."],
             ["Réf., N° collecte, Achat", "Référence du lot, numéro de terrain (SB 127…), vendeur ou donateur."],
@@ -998,7 +998,7 @@ function Fiche({ p, genres, client, email, auteur, onFermer }: { p: Plante; genr
             <div style={grille}>
                 {T("t_min", "Température minimale (°C)", "-5", "number")}
                 {S("exposition", "Exposition", EXPOS.map((e) => [e, e]))}
-                {S("arrosage", "Besoin en eau", ARROSAGES.map((e, i) => [e, `${e} (${i + 1} goutte${i ? "s" : ""})`]))}
+                {S("arrosage", "Besoin en eau", ARROSAGES.map((e) => [e, e]))}
                 {S("substrat", "Substrat", SUBSTRATS.slice(1).map((s, i) => [i + 1, s]))}
             </div>
             {info?.[2] && <p style={{ margin: "8px 0 0", fontSize: 12, color: C.mute }}>Pré-rempli d’après la fiche du genre {g} : modifiable selon votre expérience.</p>}
