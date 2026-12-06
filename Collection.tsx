@@ -1284,8 +1284,12 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
                     {base.slice(0, 800).map((p) => (
                         <label key={p.id} style={{ ...ligne, padding: "6px 12px", borderBottom: `1px solid ${C.line}`, background: choix.has(p.id!) ? "rgba(155,189,138,0.10)" : undefined }}>
                             <input type="checkbox" style={coche} checked={choix.has(p.id!)} onChange={() => bascule(p.id!)} />
-                            <span style={{ flex: 1, minWidth: 0 }}><NomEspece p={p} /></span>
-                            <span style={{ fontSize: 12, color: C.mute, whiteSpace: "nowrap" }}>{[p.n_collecte, p.statut === "semis" ? "semis " + (p.semis || "") : p.code].filter(Boolean).join(" · ")}</span>
+                            {/* nom sur toute la largeur, détails en dessous, numéro à droite */}
+                            <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 1 }}>
+                                <NomEspece p={p} />
+                                {(() => { const d = [p.n_collecte, p.statut === "semis" ? "semé le " + (p.semis || "?") : p.acquis ? "acquise en " + p.acquis : "", paysPlante(p, genres)].filter(Boolean).join(" · "); return d ? <span style={{ fontSize: 12, color: C.mute }}>{d}</span> : null })()}
+                            </span>
+                            {p.code && <span style={{ fontSize: 12.5, color: C.mute, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", alignSelf: "flex-start", paddingTop: 2 }}>{p.code}</span>}
                         </label>
                     ))}
                 </div>
