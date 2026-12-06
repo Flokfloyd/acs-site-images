@@ -188,7 +188,7 @@ export function ZoneTexte({ v, set, place, photos, hauteur = 260 }: { v: string;
     }
     const b: React.CSSProperties = { ...small(), padding: "6px 10px", fontSize: 14, minWidth: 36 }
     return <div>
-        <div role="toolbar" aria-label="Mise en forme" style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
+        <div role="toolbar" aria-label="Mise en forme" className="acs-em-barre" style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
             <button type="button" style={{ ...b, fontWeight: 800 }} onMouseDown={(e) => e.preventDefault()} onClick={() => entourer("**", "**", "texte en gras")} title="Gras : sélectionnez des mots puis cliquez">G</button>
             <button type="button" style={{ ...b, fontStyle: "italic", fontFamily: "Georgia, serif" }} onMouseDown={(e) => e.preventDefault()} onClick={() => entourer("_", "_", "texte en italique")} title="Italique : sélectionnez des mots puis cliquez">I</button>
             <button type="button" style={b} onMouseDown={(e) => e.preventDefault()} onClick={() => ligne("## ", "Intertitre")} title="Transformer la ligne en intertitre">Intertitre</button>
@@ -205,6 +205,20 @@ export function ZoneTexte({ v, set, place, photos, hauteur = 260 }: { v: string;
 // L'adhérent dépose un brouillon (jamais publié directement) ; le bureau le relit dans
 // Administration › Site et boutique › Articles et coche « Publié ». Photos dans le dossier « propositions/ ».
 type Proposition = { id?: string; titre: string; chapo: string; corps: string; photo_url?: string | null; photo2_url?: string | null; legende2?: string; photo3_url?: string | null; legende3?: string; auteur_nom: string; publie?: boolean; slug?: string; message_bureau?: string | null; cree_le?: string }
+// téléphone : boutons du haut à parts égales, actions en pleine largeur, sections de discussion sur une ligne qui défile,
+// sous-onglets et barres d'outils à parts égales
+const CSS_MOBILE = `@media (max-width: 640px) {
+.acs-em .acs-em-duo { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+.acs-em .acs-em-duo > * { text-align: center; justify-content: center; }
+.acs-em .acs-em-action { width: 100%; justify-content: center; }
+.acs-em .acs-em-defile { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.acs-em .acs-em-defile::-webkit-scrollbar { display: none; }
+.acs-em .acs-em-defile > * { flex: none; white-space: nowrap; }
+.acs-em [role="tablist"].acs-em-sous { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.acs-em .acs-em-barre { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.acs-em .acs-em-nombre { max-width: none !important; }
+}`
+
 function ProposerArticle({ moi }: { moi: Adherent }) {
     const client = sb()!
     const signature = [moi.prenom, moi.nom].filter(Boolean).join(" ")
@@ -249,7 +263,7 @@ function ProposerArticle({ moi }: { moi: Adherent }) {
                 <p style={{ ...muted, fontSize: 12.5 }}>Merci de n’envoyer que vos propres photos, sans personne reconnaissable sans son accord.</p>
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
-                <button style={btn()} onClick={envoyer}>{f.id ? "Enregistrer les modifications" : "Envoyer au bureau"}</button>
+                <button className="acs-em-action" style={btn()} onClick={envoyer}>{f.id ? "Enregistrer les modifications" : "Envoyer au bureau"}</button>
                 {f.id && <button style={btn(false)} onClick={() => { setF(vide()); setMsg({ t: "", err: false }) }}>Annuler</button>}
             </div>
             <Msg t={msg.t} err={msg.err} />
@@ -312,13 +326,14 @@ function Tableau({ moi, lienSemestriels }: { moi: Adherent; lienSemestriels: str
         { k: "annuaire", titre: "Annuaire", desc: "Trouver un adhérent près de chez soi", icone: "annuaire" },
     ]
     return (
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div className="acs-em" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <style>{CSS_MOBILE}</style>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
                 <div>
                     <h2 style={{ ...h2, marginBottom: 2 }}>Bonjour{moi.prenom ? " " + moi.prenom : ""}</h2>
                     <p style={muted}>{moi.email}{admin ? " · administrateur" : ""}</p>
                 </div>
-                <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                <div className="acs-em-duo" style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                     {admin && <a href="/admin" style={{ ...btn(), textDecoration: "none" }}>Administration</a>}
                     <button style={btn(false)} onClick={() => client.auth.signOut()}>Se déconnecter</button>
                 </div>
@@ -442,12 +457,12 @@ function FormulaireSondage({ so, rep, moi, fini }: { so: any; rep: any; moi: Adh
                 <div key={q.id}>
                     <span style={{ display: "block", fontWeight: 600, marginBottom: 8 }}>{q.intitule}{q.obligatoire ? " *" : ""}{q.type === "multiple" ? <span style={{ color: C.mute, fontWeight: 400, fontSize: 13 }}> (plusieurs choix possibles)</span> : null}</span>
                     {(q.type === "unique" || q.type === "multiple") && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 8 }}>{(q.options || []).map((o) => choix(q, o))}</div>}
-                    {q.type === "nombre" && <input style={{ ...input, maxWidth: 160 }} inputMode="decimal" value={v[q.id] ?? ""} onChange={(e) => set(q.id, e.target.value)} />}
+                    {q.type === "nombre" && <input className="acs-em-nombre" style={{ ...input, maxWidth: 160 }} inputMode="decimal" value={v[q.id] ?? ""} onChange={(e) => set(q.id, e.target.value)} />}
                     {q.type === "texte" && <textarea style={{ ...input, minHeight: 80, resize: "vertical" }} value={v[q.id] ?? ""} onChange={(e) => set(q.id, e.target.value)} />}
                 </div>
             ))}
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <button style={btn()} disabled={occupe} onClick={envoyer}>{occupe ? "Envoi…" : rep ? "Enregistrer ma réponse" : "Envoyer ma réponse"}</button>
+                <button className="acs-em-action" style={btn()} disabled={occupe} onClick={envoyer}>{occupe ? "Envoi…" : rep ? "Enregistrer ma réponse" : "Envoyer ma réponse"}</button>
                 {rep && <button style={btn(false)} onClick={fini}>Annuler</button>}
             </div>
             <Msg text={msg.t} err={msg.err} />
@@ -584,9 +599,9 @@ export function Evenements({ moi }: { moi: any }) {
                             {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginBottom: 8 }}>Un sondage accompagne cette sortie : y répondre →</a>}
                             <p style={{ ...muted, fontSize: 14 }}>{e.prix > 0 ? `${euros(e.prix)} par personne` : "Gratuit"}{restantes != null ? ` · ${restantes} place${restantes > 1 ? "s" : ""} restante${restantes > 1 ? "s" : ""}` : ""}</p>
                         </div>
-                        <div style={{ display: "flex", flexDirection: "column", alignItems: etroit ? "flex-start" : "flex-end", gap: 8, minWidth: etroit ? 0 : 180, ...(etroit ? { borderTop: `1px solid ${C.line}`, paddingTop: 14 } : {}) }}>
+                        <div style={{ display: "flex", flexDirection: "column", alignItems: etroit ? "stretch" : "flex-end", gap: 8, minWidth: etroit ? 0 : 180, ...(etroit ? { borderTop: `1px solid ${C.line}`, paddingTop: 14 } : {}) }}>
                             {!e.inscription_ouverte ? <span style={{ ...muted, fontSize: 14 }}>Inscriptions bientôt</span> : <>
-                                {moiInscrit && <span style={{ fontSize: 13, padding: "3px 10px", border: `1px solid ${C.accent}`, color: C.accent }}>Inscrit · {moiInscrit.nb_personnes} pers.{moiInscrit.statut === "en_attente" ? " · à régler" : ""}</span>}
+                                {moiInscrit && <span style={{ fontSize: 13, padding: "3px 10px", border: `1px solid ${C.accent}`, color: C.accent, alignSelf: etroit ? "flex-start" : undefined }}>Inscrit · {moiInscrit.nb_personnes} pers.{moiInscrit.statut === "en_attente" ? " · à régler" : ""}</span>}
                                 <label title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, color: C.mute }}>Personnes
                                     <select value={nb[e.id] ?? Math.min(2, moiInscrit?.nb_personnes ?? 1)} onChange={(x) => setNb({ ...nb, [e.id]: Number(x.target.value) })} style={{ ...input, width: 70, padding: "8px 10px" }}>{[1, 2].map((n) => <option key={n} value={n}>{n}</option>)}</select>
                                 </label>
@@ -646,18 +661,18 @@ function VueEnsemble({ moi, aller }: { moi: Adherent; aller: (o: any) => void })
                 <div style={box}>
                     <span style={label}>Mon adhésion</span>
                     <p style={{ margin: "0 0 6px", fontSize: 20, fontWeight: 600, color: aJour ? C.txt : C.danger }}>{aJour ? `À jour pour ${annee}` : "À renouveler"}</p>
-                    <p style={muted}>{derniere ? `${derniere.formule} · du ${dateFr(derniere.debut)} au ${dateFr(derniere.fin)}` : `Dernière cotisation : ${moi.cotisation_annee ?? "—"}.`}</p>
+                    <p style={muted}>{derniere ? [derniere.formule, derniere.debut && derniere.fin ? `du ${dateFr(derniere.debut)} au ${dateFr(derniere.fin)}` : derniere.fin ? `jusqu’au ${dateFr(derniere.fin)}` : ""].filter(Boolean).join(" · ") : `Dernière cotisation : ${moi.cotisation_annee ?? "—"}.`}</p>
                     <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
                         {!aJour && <a href="/adhesion" style={{ ...btn(), textDecoration: "none" }}>Renouveler · 20 €</a>}
                         {derniere?.recu_url && <a href={derniere.recu_url} target="_blank" rel="noreferrer" style={{ ...btn(false), textDecoration: "none" }}>Reçu {derniere.annee}</a>}
-                        <button style={btn(false)} onClick={() => aller("profil")}>Mon profil</button>
+                        <button className="acs-em-action" style={btn(false)} onClick={() => aller("profil")}>Mon profil</button>
                     </div>
                 </div>
                 <div style={box}>
                     <span style={label}>Mes prochaines sorties</span>
                     {inscr === null ? <p style={muted}>…</p> : prochaines.length === 0 ? <p style={muted}>Aucune inscription en cours.</p> :
                         prochaines.map((r) => <div key={r.id} style={{ padding: "8px 0", borderTop: `1px solid ${C.line}` }}><div style={{ fontWeight: 600 }}>{r.formulaire}</div><div style={{ ...muted, fontSize: 13 }}>{r.nb_personnes} pers.{r.statut === "en_attente" ? " · à régler" : ""}</div></div>)}
-                    <button style={{ ...btn(false), marginTop: 12 }} onClick={() => { window.location.href = "/agenda" }}>Voir les sorties</button>
+                    <button className="acs-em-action" style={{ ...btn(false), marginTop: 12 }} onClick={() => { window.location.href = "/agenda" }}>Voir les sorties</button>
                 </div>
             </div>
             <SondagesEnCours aller={aller} />
@@ -714,7 +729,7 @@ function Profil({ moi }: { moi: any }) {
                 <p style={{ ...muted, fontSize: 13, marginTop: 18 }}>Le site ne mesure ni l’ouverture des e-mails ni les clics. Pour faire supprimer vos données, écrivez au bureau.</p>
             </div>
             <div style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-                <button style={btn()} onClick={enregistrer}>Enregistrer mes choix</button>
+                <button className="acs-em-action" style={btn()} onClick={enregistrer}>Enregistrer mes choix</button>
                 <Msg text={msg.t} err={msg.err} />
             </div>
             <MonCode />
@@ -742,7 +757,7 @@ function MonCode() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12, alignItems: "end" }}>
                 <div><span style={label}>Nouveau code</span><input style={{ ...input, textTransform: "uppercase" }} type="password" autoComplete="new-password" value={a} onChange={(e) => setA(e.target.value)} /></div>
                 <div><span style={label}>Confirmer</span><input style={{ ...input, textTransform: "uppercase" }} type="password" autoComplete="new-password" value={b} onChange={(e) => setB(e.target.value)} /></div>
-                <div><button style={btn()} onClick={changer}>Changer mon code</button></div>
+                <div><button className="acs-em-action" style={btn()} onClick={changer}>Changer mon code</button></div>
             </div>
             <Msg text={msg.t} err={msg.err} />
         </div>
@@ -1031,7 +1046,10 @@ export function FichierForm({ v, set, dossier, accept, taille, prive }: { v: any
             {v && String(v).startsWith("prive:") && <OuvrirPrive v={v} />}
             {v && !String(v).startsWith("prive:") && /\.(jpe?g|png|webp)$/i.test(v) && <img src={v} alt="" style={{ display: "block", maxWidth: 140, marginBottom: 10, border: `1px solid ${C.line}` }} />}
             {v && !String(v).startsWith("prive:") && !/\.(jpe?g|png|webp)$/i.test(v) && <a href={v} target="_blank" rel="noreferrer" style={{ color: C.accent, display: "block", marginBottom: 10, wordBreak: "break-all" }}>{v.split("/").pop()}</a>}
-            <input type="file" accept={accept} onChange={(e) => e.target.files?.[0] && envoyer(e.target.files[0])} style={{ color: C.mute, font: "inherit" }} />
+            <label style={{ ...btn(false), display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
+                {/image/.test(accept || "") ? (v ? "Changer la photo" : "Choisir une photo") : v ? "Changer le fichier" : "Choisir un fichier"}
+                <input type="file" accept={accept} onChange={(e) => { e.target.files?.[0] && envoyer(e.target.files[0]); e.target.value = "" }} style={{ position: "absolute", width: 1, height: 1, opacity: 0, overflow: "hidden" }} />
+            </label>
             {etat && <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>{etat}</span>}
         </div>
     )
@@ -1212,7 +1230,7 @@ function Discussion({ moi }: { moi: Adherent }) {
     const heure = (d: string) => new Date(d).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
     return (
         <div style={{ ...box, padding: 0, display: "flex", flexDirection: "column", height: "min(70vh, 640px)", minHeight: 380 }}>
-            {(visibles.length > 1 || admin) && <div style={{ padding: "12px 18px 10px", borderBottom: `1px solid ${C.line}`, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+            {(visibles.length > 1 || admin) && <div className="acs-em-defile" style={{ padding: "12px 18px 10px", borderBottom: `1px solid ${C.line}`, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
                 {visibles.map(({ cle: k, nom: t, acces }, i) => {
                     const actif = section === k, n = nonLus[k] || 0
                     return <React.Fragment key={k}>
@@ -1325,8 +1343,8 @@ function Annuaire() {
             <span style={{ fontFamily: serif, fontSize: 18, fontWeight: 600, lineHeight: 1.25 }}>{[f.prenom, f.nom].filter(Boolean).join(" ")}</span>
             {f.conjoint && <span style={{ color: C.mute, fontSize: 13 }}>et {f.conjoint}</span>}
             <span style={{ color: C.accent, fontSize: 13, letterSpacing: "0.02em" }}>{f.ville}{f.code_postal ? ` (${f.code_postal.slice(0, 2)})` : ""}</span>
-            <a href={`mailto:${f.email}`} style={{ color: C.txt, textDecoration: "none", fontSize: 14, wordBreak: "break-all", marginTop: 6 }}>{f.email}</a>
-            {f.telephone && <a href={`tel:${f.telephone.replace(/\s/g, "")}`} style={{ color: C.txt, textDecoration: "none", fontSize: 14, opacity: 0.85 }}>{f.telephone}</a>}
+            <a href={`mailto:${f.email}`} style={{ color: C.accent, textDecoration: "none", fontSize: 14, wordBreak: "break-all", marginTop: 6 }}>{f.email}</a>
+            {f.telephone && <a href={`tel:${f.telephone.replace(/\s/g, "")}`} style={{ color: C.accent, textDecoration: "none", fontSize: 14 }}>{f.telephone}</a>}
         </div>
     )
     const grille = (fs: Fiche[]) => <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12 }}>{fs.map(fiche)}</div>

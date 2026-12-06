@@ -49,7 +49,7 @@ function Tuile({ r, actif, onClick, compacte }: { r: Rubrique; actif: boolean; o
 }
 
 export function SousOnglets({ items, actif, choisir }: { items: [string, string][]; actif: string; choisir: (k: string) => void }) {
-    return <div role="tablist" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+    return <div role="tablist" className="acs-em-sous" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
         {items.map(([k, t]) => <button key={k} role="tab" aria-selected={actif === k} onClick={() => choisir(k)} style={{ background: actif === k ? C.accent : "transparent", color: actif === k ? C.accentDark : C.txt, border: `1px solid ${actif === k ? C.accent : C.line}`, borderRadius: 0, padding: "8px 14px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>{t}</button>)}
     </div>
 }

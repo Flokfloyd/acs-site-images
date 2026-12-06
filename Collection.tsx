@@ -398,13 +398,13 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                         </span>
                     </div>
                 </>}
-                {(plantes.length > 0 || vue === "echanges") && <div style={etroit ? { display: "grid", gridTemplateColumns: outils ? "minmax(0, 1.6fr) minmax(0, 1fr)" : "minmax(0, 1fr)", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}` } : { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}`, alignItems: "center" }}>
+                {plantes.length > 0 && vue !== "echanges" && <div style={etroit ? { display: "grid", gridTemplateColumns: outils ? "minmax(0, 1.6fr) minmax(0, 1fr)" : "minmax(0, 1fr)", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}` } : { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}`, alignItems: "center" }}>
                     {outils && <button style={{ ...bouton(), ...(etroit ? { width: "100%", padding: "10px 8px", whiteSpace: "nowrap" } : {}) }} onClick={() => setEdit(nouvelle())}>{vue === "semis" ? "+ Nouveau semis" : "+ Ajouter une plante"}</button>}
-                    <Menu id="importer" titre="Importer" plein={etroit} ouvert={menu} setOuvert={setMenu} items={[
+                    {vue !== "echanges" && <Menu id="importer" titre="Importer" plein={etroit} ouvert={menu} setOuvert={setMenu} items={[
                         { t: "Fichier Excel…", d: "Votre tableau de collection ou de semis", fichier: (f: File) => importer(f) },
                         { t: "Commande de graines…", d: "Facture ADBLPS, SuccSeed, Köhres, Cono, Uhlig", f: () => { setCmd(true); setEtq(false); setPdf(false) } },
                         { t: "Mode d’emploi et modèle", d: "Fichier Excel à remplir", f: () => setAide(true) },
-                    ]} />
+                    ]} />}
                     {outils && !etroit && liste.length >= 15 && <Menu id="colonnes" titre="Colonnes" discret ouvert={menu} setOuvert={setMenu} cases={COLS[vue as "collection"].filter((c) => c.k !== "espece").map((c) => ({ t: c.t, actif: !(cachees[vue] || []).includes(c.k), f: () => cacher(vue, c.k) }))} />}
                 </div>}
                 {aide && <AideImport onModele={() => modele().catch((e: any) => setMsg("Téléchargement impossible : " + (e?.message || e)))} onFermer={() => setAide(false)} />}
@@ -1179,7 +1179,9 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
     const [recherche, setRecherche] = React.useState("")
     const parNom = (l: Plante[]) => [...l].sort((a, b) => a.espece.localeCompare(b.espece))
     const semisTries = React.useMemo(() => plantes.filter((p) => p.statut === "semis").sort((a, b) => cleDate(b.semis).localeCompare(cleDate(a.semis)) || a.espece.localeCompare(b.espece)), [plantes])
-    const collectionTriee = React.useMemo(() => parNom(plantes.filter((p) => p.statut !== "semis")), [plantes])
+    // même collection que la liste : plantes achetées + semis de plus d’un an avec un vivant, dans l’ordre des numéros
+    const parNumero = (l: Plante[]) => [...l].sort((a, b) => (a.code || "~").localeCompare(b.code || "~", "fr", { numeric: true }) || a.espece.localeCompare(b.espece))
+    const collectionTriee = React.useMemo(() => parNumero(plantes.filter((p) => p.statut !== "semis" || semisVivant(p))), [plantes])
     const src = onglet === "affichee" ? liste : onglet === "semis" ? semisTries : collectionTriee
     const [paysForce, setPaysForce] = React.useState<Record<string, string>>({})
     const [verifPays, setVerifPays] = React.useState(false)
@@ -1203,7 +1205,7 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
     // ce qui est affiché dans la liste à cocher (onglet, lot, recherche)
     const base = src.filter((p) => (onglet !== "semis" || !lot || p.semis === lot) && !(sansLevee && mort(p)) && (!rq || [p.espece, p.n_collecte, p.code, p.origine].some((v) => (v || "").toLowerCase().includes(rq))))
     // ce qui sera imprimé : toutes les plantes cochées, collection puis semis, quel que soit l'onglet affiché
-    const coches = [...collectionTriee, ...semisTries].filter((p) => choix.has(p.id!))
+    const coches = [...new Map([...collectionTriee, ...semisTries].filter((p) => choix.has(p.id!)).map((p) => [p.id, p])).values()]
     const nbCol = coches.filter((p) => p.statut !== "semis").length, nbSem = coches.length - nbCol
     const items = coches.map((p) => ({ ...p, _pays: paysForce[p.id!] ?? paysPlante(p, genres), _sub: subEtiquette(p, genres) } as Plante)).flatMap((p) => Array(Math.max(1, Math.min(50, selon ? (p.statut === "semis" ? p.nb_vivants ?? p.nb_leves ?? 1 : p.exemplaires ?? 1) : 1))).fill(p))
     const manques = coches.filter((p) => tempEtiquette(p) == null || !paysPlante(p, genres))
@@ -1265,9 +1267,9 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
             <p style={{ margin: "6px 0 0", fontSize: 14, color: C.mute }}>Planche A4 de 44 étiquettes (gabarit LINAD). Cochez les plantes à imprimer, de la collection comme des semis : la sélection se garde quand on change d’onglet.</p>
 
             <Etape n={1} titre="Choisir les plantes">
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6 }}>
                     {([["collection", `Collection (${collectionTriee.length})`], ["semis", `Semis (${semisTries.length})`], ["affichee", `Liste affichée (${liste.length})`]] as [SourceEtq, string][]).map(([k, t]) => (
-                        <button key={k} onClick={() => { setOnglet(k); setLot("") }} style={{ ...petit(), background: onglet === k ? C.accent : "transparent", color: onglet === k ? C.accentDark : C.txt, borderColor: onglet === k ? C.accent : C.line, fontWeight: onglet === k ? 600 : 400 }}>{t}</button>))}
+                        <button key={k} onClick={() => { setOnglet(k); setLot("") }} style={{ ...petit(), background: onglet === k ? C.accent : "transparent", color: onglet === k ? C.accentDark : C.txt, borderColor: onglet === k ? C.accent : C.line, fontWeight: onglet === k ? 600 : 400 , width: "100%", justifyContent: "center", textAlign: "center", padding: "8px 4px", lineHeight: 1.25, whiteSpace: "normal"}}>{t}</button>))}
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 230px), 1fr))", gap: 10, marginTop: 10 }}>
                     <input value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher (nom, n° de collecte, localité…)" style={champ} aria-label="Rechercher une plante" />
@@ -1539,8 +1541,8 @@ function Bourse({ client, email }: { client: any; email: string }) {
         <div style={box}>
             <p style={{ margin: "0 0 12px", color: C.mute, fontSize: 14 }}>Plantes et graines proposées par les adhérents. L’adresse de contact n’apparaît que pour les membres inscrits dans l’annuaire ; sinon, retrouvez-les dans la discussion ou lors d’une sortie.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une espèce, un adhérent…" style={{ ...champ, flex: "1 1 220px", width: "auto" }} />
-                {([["", "Tout"], ["plantes", "Plantes à échanger"], ["graines", "Graines à donner"]] as const).map(([k, t]) => <button key={k} style={petit(quoi === k)} onClick={() => setQuoi(k)}>{t}</button>)}
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une espèce, un adhérent…" style={{ ...champ, flex: "1 1 100%", width: "auto" }} />
+                {([["", "Tout"], ["plantes", "Plantes à échanger"], ["graines", "Graines à donner"]] as const).map(([k, t]) => <button key={k} style={{ ...petit(quoi === k), flex: "1 1 0", minWidth: 0, padding: "8px 4px", lineHeight: 1.25, whiteSpace: "normal", textAlign: "center" }} onClick={() => setQuoi(k)}>{t}</button>)}
             </div>
             {vis.length === 0 ? <p style={{ margin: 0, color: C.mute }}>Rien de proposé pour l’instant. Cochez « À échanger » ou « Graines à donner » dans votre collection pour lancer le troc.</p> : (
                 <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)" }}>
