@@ -1236,24 +1236,18 @@ function Discussion({ moi }: { moi: Adherent }) {
         <div style={{ ...box, padding: 0, display: "flex", flexDirection: "column", height: "min(70vh, 640px)", minHeight: 380 }}>
             {/* sections : ligne 1 pour les adhérents (+ réglage), ligne 2 réservée aux administrateurs ; chaque ligne défile au doigt */}
             {(() => {
-                const puce = ({ cle: k, nom: t }: SectionDisc) => {
+                const puce = ({ cle: k, nom: t, acces }: SectionDisc) => {
                     const actif = section === k, n = nonLus[k] || 0
-                    return <button key={k} onClick={() => changerSection(k)} style={{ ...small(), flex: "none", whiteSpace: "nowrap", padding: "7px 12px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, borderColor: actif ? C.accent : C.line }}>
+                    return <button key={k} onClick={() => changerSection(k)} title={acces === "admin" ? "Section réservée aux administrateurs" : undefined} style={{ ...small(), flex: "1 1 auto", whiteSpace: "nowrap", padding: "7px 10px", justifyContent: "center", borderStyle: acces === "admin" ? "dashed" : "solid", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, borderColor: actif ? C.accent : C.line }}>
                         {t}{n > 0 && !actif && <span style={{ background: "#0b0806", color: C.accent, border: `1px solid ${C.accent}`, fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
                     </button>
                 }
-                const membres = visibles.filter((x) => x.acces !== "admin"), adm = visibles.filter((x) => x.acces === "admin")
-                const ligne: React.CSSProperties = { display: "flex", gap: 6, alignItems: "center", overflowX: "auto", scrollbarWidth: "none", padding: "10px 16px 0" }
-                if (membres.length < 2 && !admin) return null
-                return <div style={{ borderBottom: `1px solid ${C.line}`, paddingBottom: 10 }}>
-                    <div style={ligne}>
-                        {membres.map(puce)}
-                        {admin && <button onClick={() => setReglage(!reglage)} title="Régler les sections" aria-label="Régler les sections" style={{ marginLeft: "auto", flex: "none", background: "transparent", border: `1px solid ${reglage ? C.accent : "transparent"}`, color: C.mute, cursor: "pointer", fontSize: 16, padding: "4px 8px", lineHeight: 1 }}>⚙</button>}
-                    </div>
-                    {admin && adm.length > 0 && <div style={ligne}>
-                        <span style={{ flex: "none", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: C.mute, marginRight: 4 }}>Admin</span>
-                        {adm.map(puce)}
-                    </div>}
+                // une seule liste qui passe à la ligne (pas de défilement) : sections des adhérents, puis celles des administrateurs ;
+                // chaque bouton s'élargit au prorata de son texte pour remplir les lignes
+                if (visibles.length < 2 && !admin) return null
+                return <div style={{ borderBottom: `1px solid ${C.line}`, padding: "10px 16px", display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
+                    {visibles.map((x) => <React.Fragment key={x.cle}>{puce(x)}</React.Fragment>)}
+                    {admin && <button onClick={() => setReglage(!reglage)} title="Régler les sections" aria-label="Régler les sections" style={{ flex: "none", background: "transparent", border: `1px solid ${reglage ? C.accent : "transparent"}`, color: C.mute, cursor: "pointer", fontSize: 16, padding: "4px 8px", lineHeight: 1 }}>⚙</button>}
                 </div>
             })()}
             {admin && reglage && <ReglageSections sections={sections} recharger={chargerSections} fermer={() => setReglage(false)} />}
