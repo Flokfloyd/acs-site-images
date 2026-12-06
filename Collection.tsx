@@ -645,10 +645,10 @@ function Menu({ id, titre, items, cases, ouvert, setOuvert, discret, droite, ple
     const ouv = ouvert === id
     // le menu s’affiche au-dessus de la page (portail en position fixe) : jamais rogné par un cadre parent, sur mobile comme sur ordinateur
     const btn = React.useRef<HTMLButtonElement>(null)
-    const [pos, setPos] = React.useState<{ top: number; left: number; right: number; bas: number } | null>(null)
+    const [pos, setPos] = React.useState<{ top: number; left: number; right: number; bas: number; haut: number } | null>(null)
     React.useLayoutEffect(() => {
         if (!ouv) return setPos(null)
-        const calc = () => { const r = btn.current?.getBoundingClientRect(); if (r) setPos({ top: r.bottom + 4, left: r.left, right: window.innerWidth - r.right, bas: window.innerHeight - r.bottom - 16 }) }
+        const calc = () => { const r = btn.current?.getBoundingClientRect(); if (r) setPos({ top: r.bottom + 4, left: r.left, right: window.innerWidth - r.right, bas: window.innerHeight - r.bottom - 16, haut: r.top - 16 }) }
         calc(); window.addEventListener("scroll", calc, true); window.addEventListener("resize", calc)
         return () => { window.removeEventListener("scroll", calc, true); window.removeEventListener("resize", calc) }
     }, [ouv])
@@ -658,7 +658,7 @@ function Menu({ id, titre, items, cases, ouvert, setOuvert, discret, droite, ple
         <div data-menu style={{ position: "relative", marginLeft: discret ? "auto" : 0, height: plein ? "100%" : undefined }}>
             <button ref={btn} style={{ ...bouton(false), ...(discret ? { borderColor: "transparent", color: C.mute } : {}), ...(plein ? { width: "100%", height: "100%", padding: "10px 12px" } : {}) }} aria-haspopup="menu" aria-expanded={ouv} onClick={() => setOuvert(ouv ? "" : id)}>{titre}<span aria-hidden style={{ fontSize: 9, marginLeft: 8, display: "inline-block", transform: ouv ? "rotate(180deg)" : "none" }}>▼</span></button>
             {ouv && pos && createPortal(
-                <div data-menu role="menu" style={{ position: "fixed", top: pos.top, ...(discret || droite ? { right: Math.max(8, pos.right) } : { left: Math.max(8, pos.left) }), zIndex: 1000, width: discret ? 220 : 300, maxWidth: "calc(100vw - 16px)", maxHeight: Math.max(160, pos.bas), overflowY: "auto", boxSizing: "border-box", background: C.panel2, border: `1px solid ${C.line}`, boxShadow: "0 10px 30px rgba(0,0,0,.45)", color: C.txt, ...font }}>
+                <div data-menu role="menu" style={{ position: "fixed", ...(pos.bas < 220 && pos.haut > pos.bas ? { bottom: window.innerHeight - pos.haut - 12 } : { top: pos.top }), ...(discret || droite || pos.left + (discret ? 220 : 300) > window.innerWidth - 8 ? { right: Math.max(8, pos.right) } : { left: Math.max(8, pos.left) }), zIndex: 1000, width: discret ? 220 : 300, maxWidth: "calc(100vw - 16px)", maxHeight: Math.max(160, pos.bas < 220 && pos.haut > pos.bas ? pos.haut : pos.bas), overflowY: "auto", boxSizing: "border-box", background: C.panel2, border: `1px solid ${C.line}`, boxShadow: "0 10px 30px rgba(0,0,0,.45)", color: C.txt, ...font }}>
                     <style>{`.acs-item:hover{background:${C.panel}}`}</style>
                     {items?.map((it) => it.fichier
                         ? <label key={it.t} role="menuitem" style={ligne} className="acs-item">{it.t}{sous(it.d)}<input type="file" accept=".xlsx,.xls,.ods,.csv" style={{ display: "none" }} onChange={(e) => { const f = e.target.files?.[0]; if (f) it.fichier!(f); e.target.value = ""; setOuvert("") }} /></label>
