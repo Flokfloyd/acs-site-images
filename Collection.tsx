@@ -1289,7 +1289,7 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
                                 <NomEspece p={p} />
                                 {(() => { const d = [p.n_collecte, p.statut === "semis" ? "semé le " + (p.semis || "?") : p.acquis ? "acquise en " + p.acquis : "", paysPlante(p, genres)].filter(Boolean).join(" · "); return d ? <span style={{ fontSize: 12, color: C.mute }}>{d}</span> : null })()}
                             </span>
-                            {p.code && <span style={{ fontSize: 12.5, color: C.mute, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", alignSelf: "flex-start", paddingTop: 2 }}>{p.code}</span>}
+                            {p.code && <span style={{ fontSize: 12.5, color: C.mute, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", alignSelf: "stretch", display: "flex", alignItems: "center", paddingLeft: 10, marginLeft: 2, borderLeft: `1px solid ${C.line}`, minWidth: 44, justifyContent: "flex-end" }}>{p.code}</span>}
                         </label>
                     ))}
                 </div>
