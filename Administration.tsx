@@ -4,7 +4,7 @@ import { addPropertyControls, ControlType } from "framer"
 import { C, font, serif } from "./AcsBase.tsx"
 import * as XLSX from "https://esm.sh/xlsx@0.18.5"
 import {
-    sb, box, input, label, btn, small, h2, muted, euros, dateFr, STATUTS, exporter, UI,
+    sb, box, input, label, btn, small, h2, muted, euros, dateFr, STATUTS, exporter, UI, CSS_MOBILE,
     localiserAdherent, preparerEvenement, JOURS_MOIS,
     CHAMPS_AGENDA, CHAMPS_SEM, CHAMPS_ADH, CHAMPS_ADHESION, CHAMPS_INSCR, CHAMPS_PHOTO, FichierForm,
 } from "./EspaceMembre.tsx"
@@ -137,7 +137,8 @@ export default function Administration(props: { pageMembre: string }) {
     if (etat === "refuse") return wrap(<div style={box}><h2 style={h2}>Accès réservé</h2><p style={muted}>{email} n’est pas administrateur de l’association.</p></div>)
 
     return wrap(
-        <div ref={ref} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div ref={ref} className="acs-em" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <style>{CSS_MOBILE}</style>
             <RappelsEnCours />
             <AlertesRetroplanning client={client} ouvrir={() => { setSousSalon("retro"); aller("salon") }} onNombre={setNRetro} />
             <NavSections rubriques={RUBRIQUES.map((r) => (r.k === "site" && aRelire ? { ...r, badge: aRelire } : r.k === "salon" && nRetro ? { ...r, badge: nRetro } : r))} actif={ouvert ? rubriqueDe(onglet).k : null} choisir={choisirRubrique} etroit={etroit}
@@ -169,7 +170,7 @@ export default function Administration(props: { pageMembre: string }) {
             {onglet === "semestriels" && <><AccesPage page="semestriels" nom="Semestriels" reservee="Adhérents (visiteurs : 5 pages d’aperçu)" /><ProtectionSemestriels /><Aide>Pour un nouveau numéro : choisissez le PDF final et cochez « Publier ». La couverture est prise automatiquement sur la première page du PDF (vous pouvez la remplacer par une image). Il apparaît aussitôt dans la liseuse du site.</Aide>
                 <Editeur table="semestriels" ordre="numero" desc titre="Semestriels" champs={CHAMPS_SEM} nouveau={(l) => ({ numero: Math.max(0, ...l.map((r) => r.numero || 0)) + 1 })} resume={(r) => `N°${r.numero} · ${r.date_label}${r.publie ? "" : " (non publié)"}`} /></>}
             </NavSections>
-            <Sauvegarde />
+            {(!ouvert || onglet === "guide") && <Sauvegarde />}
         </div>
     )
 }
@@ -633,7 +634,7 @@ function GalerieAdmin() {
                         <datalist id="acs-series-envoi">{series.map((a) => <option key={a} value={a} />)}</datalist>
                     </label>
                 </div>
-                <label style={{ ...btn(), display: "inline-block", marginTop: 16, cursor: album ? "pointer" : "not-allowed", opacity: album ? 1 : 0.45 }}>
+                <label className="acs-em-action" style={{ ...btn(), display: "inline-block", textAlign: "center", marginTop: 16, cursor: album ? "pointer" : "not-allowed", opacity: album ? 1 : 0.45 }}>
                     Choisir des photos…
                     <input type="file" accept="image/*" multiple disabled={!album} style={{ display: "none" }} onChange={(e) => { envoyer(e.target.files); e.target.value = "" }} />
                 </label>
@@ -1278,7 +1279,7 @@ function SondagesAdmin({ moi, ouvrirCampagne }: { moi: string; ouvrirCampagne: (
             <div style={box}>
                 <span style={label}>Nouveau sondage</span>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 6 }}>
-                    {modeles.map(([t, m]) => <button key={t} style={t === "Vide" ? btn() : btn(false)} onClick={() => nouveau(m)}>{t === "Vide" ? "Sondage vierge" : "Modèle : " + t}</button>)}
+                    {modeles.map(([t, m]) => <button key={t} className="acs-em-action" style={t === "Vide" ? btn() : btn(false)} onClick={() => nouveau(m)}>{t === "Vide" ? "Sondage vierge" : "Modèle : " + t}</button>)}
                 </div>
             </div>
             <div style={box}>
@@ -1651,7 +1652,7 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
             <div style={box}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 12 }}>
                     <h3 style={{ ...h2, fontSize: 20, margin: 0 }}>Campagnes <span style={{ color: C.mute, fontWeight: 400 }}>({liste.length})</span></h3>
-                    <button style={btn()} onClick={() => { setMsg({ t: "", err: false }); setC({ sujet: "", contenu: "Bonjour,\n\n\n\nLe bureau de l’ACS", cible: "tous", dans_espace: true, statut: "brouillon" }) }}>Nouvelle campagne</button>
+                    <button className="acs-em-action" style={btn()} onClick={() => { setMsg({ t: "", err: false }); setC({ sujet: "", contenu: "Bonjour,\n\n\n\nLe bureau de l’ACS", cible: "tous", dans_espace: true, statut: "brouillon" }) }}>Nouvelle campagne</button>
                 </div>
                 {liste.length === 0 && <p style={muted}>Aucune campagne pour l’instant.</p>}
                 {liste.map((r) => (

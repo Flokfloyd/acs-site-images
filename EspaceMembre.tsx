@@ -207,7 +207,7 @@ export function ZoneTexte({ v, set, place, photos, hauteur = 260 }: { v: string;
 type Proposition = { id?: string; titre: string; chapo: string; corps: string; photo_url?: string | null; photo2_url?: string | null; legende2?: string; photo3_url?: string | null; legende3?: string; auteur_nom: string; publie?: boolean; slug?: string; message_bureau?: string | null; cree_le?: string }
 // téléphone : boutons du haut à parts égales, actions en pleine largeur, sections de discussion sur une ligne qui défile,
 // sous-onglets et barres d'outils à parts égales
-const CSS_MOBILE = `@media (max-width: 640px) {
+export const CSS_MOBILE = `@media (max-width: 640px) {
 .acs-em .acs-em-duo { width: 100%; flex-wrap: nowrap !important; }
 .acs-em .acs-em-duo > * { flex: 1 1 auto; text-align: center; justify-content: center; }
 .acs-em .acs-em-action { width: 100%; justify-content: center; }
@@ -934,14 +934,14 @@ function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, pr
         if (error) return setMsg({ t: error.message.includes("duplicate") ? "Cette entrée existe déjà." : error.message, err: true })
         setMsg({ t: "Enregistré.", err: false }); setEdit(null); charger()
     }
-    const supprimer = async (r: any) => {
-        if (!window.confirm(`Supprimer définitivement : ${resume(r)} ?`)) return
+    const supprimer = async (r: any): Promise<boolean> => {
+        if (!window.confirm(`Supprimer définitivement : ${resume(r)} ?`)) return false
         const { error } = await client.from(table).delete().eq("id", r.id)
-        if (error) return setMsg({ t: error.message, err: true })
+        if (error) { setMsg({ t: error.message, err: true }); return false }
         // libère aussi la place : les photos et fichiers envoyés pour cette fiche sont effacés du stockage
         const chemins = [r.image_url, r.vignette_url, r.couverture_url].filter((u: any) => typeof u === "string" && u.includes("/object/public/semestriels/")).map((u: string) => decodeURIComponent(u.split("/object/public/semestriels/")[1].split("?")[0]))
         if (chemins.length) await client.storage.from("semestriels").remove(chemins)
-        setMsg({ t: "Supprimé.", err: false }); charger()
+        setMsg({ t: "Supprimé.", err: false }); charger(); return true
     }
 
     const visibles = lignes.filter((r) => !filtre || resume(r).toLowerCase().includes(filtre.toLowerCase()))
@@ -952,9 +952,10 @@ function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, pr
             <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16, marginTop: 16 }}>
                 {champs.map((c) => <ChampForm key={c.k} c={c} v={edit[c.k]} set={(v) => setEdit({ ...edit, [c.k]: v, ...(c.k === "date_debut" && edit.date_debut && edit.date_label === JOURS_MOIS(edit.date_debut) ? { __auto: true } : {}) })} />)}
             </div>
-            <div style={{ display: "flex", gap: 10, marginTop: 22, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 10, marginTop: 22, flexWrap: "wrap", alignItems: "center" }}>
                 <button style={btn()} onClick={enregistrer}>Enregistrer</button>
                 <button style={btn(false)} onClick={() => { setEdit(null); setMsg({ t: "", err: false }) }}>Annuler</button>
+                {edit.id && <button style={{ ...small(true), marginLeft: "auto" }} onClick={async () => { if (await supprimer(edit)) setEdit(null) }}>Supprimer</button>}
             </div>
             <Msg text={msg.t} err={msg.err} />
         </div>
@@ -969,14 +970,15 @@ function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, pr
             {lignes.length > 8 && <input style={{ ...input, marginBottom: 12 }} placeholder="Rechercher…" value={filtre} onChange={(e) => setFiltre(e.target.value)} />}
             <div>
                 {visibles.map((r) => (
-                    <div key={r.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px 12px", padding: "12px 0", borderTop: `1px solid ${C.line}`, flexWrap: "wrap" }}>
+                    // un appui sur la ligne ouvre la fiche (la suppression est dans la fiche) : nom en clair, détails dessous
+                    <button key={r.id} onClick={() => { setEdit({ ...vide(), ...r }); setMsg({ t: "", err: false }) }} title="Modifier" style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "11px 0", border: "none", borderTop: `1px solid ${C.line}`, background: "transparent", color: C.txt, font: "inherit", textAlign: "left", cursor: "pointer" }}>
                         {table === "photos" && r.image_url && <img src={r.image_url} alt="" loading="lazy" style={{ width: 56, height: 42, objectFit: "cover", flex: "none", display: "block" }} />}
-                        <span style={{ flex: "1 1 220px", minWidth: 0, overflowWrap: "anywhere" }}>{resume(r)}</span>
-                        <span style={{ display: "flex", gap: 8, flex: "0 0 auto" }}>
-                            <button style={small()} onClick={() => setEdit({ ...vide(), ...r })}>Modifier</button>
-                            <button style={small(true)} onClick={() => supprimer(r)}>Supprimer</button>
-                        </span>
-                    </div>
+                        {(() => { const t = resume(r), i = t.indexOf(" · "); return <span style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
+                            <span style={{ display: "block", fontSize: 15 }}>{i > 0 ? t.slice(0, i) : t}</span>
+                            {i > 0 && <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 2 }}>{t.slice(i + 3)}</span>}
+                        </span> })()}
+                        <span aria-hidden style={{ flex: "none", color: C.mute, fontSize: 18 }}>›</span>
+                    </button>
                 ))}
                 {visibles.length === 0 && <p style={muted}>Aucune entrée.</p>}
             </div>

@@ -266,7 +266,7 @@ function Bord(c: Ctx & { exporterAssoConnect: () => void }) {
     return <>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: -6 }}>
             <p style={{ ...muted, fontSize: 13.5 }}>Chiffres {periode}.</p>
-            {c.peut && <button style={btn()} onClick={() => c.ouvrirJournal({ nouveau: true })}>+ Nouvelle écriture</button>}
+            {c.peut && <button className="acs-em-action" style={btn()} onClick={() => c.ouvrirJournal({ nouveau: true })}>+ Nouvelle écriture</button>}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 1, background: C.line, border: `1px solid ${C.line}` }}>
             {tuile("Recettes", rec, rec1)}{tuile("Dépenses", dep, dep1, true)}{tuile("Résultat", rec - dep, rec1 - dep1, false, true)}{tuile(enCours ? "Trésorerie aujourd’hui" : "Trésorerie au 31 décembre", tresoTot, tresoN1)}
@@ -656,7 +656,7 @@ function Saisie(c: Ctx) {
                 </div>}
                 <Msg t={msg.t} err={msg.err} />
             </div>
-        ) : peut && <div><button style={btn()} onClick={() => { setMsg({ t: "", err: false }); setF(vide()) }}>Nouvelle écriture</button><Msg t={msg.t} err={msg.err} /></div>}
+        ) : peut && <div><button className="acs-em-action" style={btn()} onClick={() => { setMsg({ t: "", err: false }); setF(vide()) }}>Nouvelle écriture</button><Msg t={msg.t} err={msg.err} /></div>}
 
         <div style={box}>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", marginBottom: 10 }}>
