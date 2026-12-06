@@ -721,12 +721,12 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
             <p style={{ margin: "0 0 10px", fontSize: 13.5, color: C.mute }}>{semis
                 ? "Indiquez le nombre de plants vivants de chaque lot : la fiche passe en collection quand le semis a plus d’un an."
                 : "Seuls les champs vides sont à remplir ; chaque saisie est enregistrée en quittant le champ. En gris clair, la valeur que l’étiquette utiliserait par défaut (d’après le genre) : « OK » la retient."}</p>
-            <div style={{ overflowX: "auto" }}>
-                <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13.5, minWidth: etroit ? 640 : 0 }}>
+            {!etroit && <div style={{ overflowX: "auto" }}>
+                <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13.5 }}>
                     <thead><tr style={{ textAlign: "left", color: C.mute, fontSize: 12 }}>
                         {(semis ? ["N°", "Espèce", "Semé le", "Levées", "Vivants"] : ["N°", "Espèce", "Pays / localité", "Rusticité °C", "Exposition", "Substrat", "Acquise en"]).map((t) => <th key={t} style={{ ...cell, fontWeight: 500 }}>{t}</th>)}
                     </tr></thead>
-                    <tbody>{lignes.map((p) => {
+                    <tbody>{!etroit && lignes.map((p) => {
                         const tDef = p.t_min == null ? tempEtiquette(p) : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
                         const ok = (k: string, v: any) => <button style={{ ...petit(), marginLeft: 6, padding: "3px 8px" }} title="Retenir cette valeur" onClick={() => enregistrer(p, k, v)}>OK</button>
                         return <tr key={p.id}>
@@ -746,7 +746,28 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
                         </tr>
                     })}</tbody>
                 </table>
-            </div>
+            </div>}
+            {etroit && <div style={{ display: "grid", gap: 10 }}>{lignes.map((p) => {
+                // téléphone : une carte par fiche, un champ par ligne (libellé à gauche, saisie à droite)
+                const tDef = p.t_min == null ? tempEtiquette(p) : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
+                const ok = (k: string, v: any) => <button style={{ ...petit(), marginLeft: 6, padding: "6px 10px", flex: "none" }} onClick={() => enregistrer(p, k, v)}>OK</button>
+                const ligne = (lib: string, contenu: React.ReactNode) => <div style={{ display: "grid", gridTemplateColumns: "96px minmax(0, 1fr)", alignItems: "center", gap: 8, padding: "6px 0", borderTop: `1px solid ${C.line}` }}><span style={{ fontSize: 12.5, color: C.mute }}>{lib}</span><span style={{ display: "flex", alignItems: "center", minWidth: 0 }}>{contenu}</span></div>
+                const plein = (el: React.ReactElement) => React.cloneElement(el, { style: { ...(el.props as any).style, width: "100%", minWidth: 0, fontSize: 16 } })
+                return <div key={p.id} style={{ background: C.panel, border: `1px solid ${C.line}`, padding: "10px 12px" }}>
+                    <button onClick={() => onOuvrir(p)} style={{ background: "none", border: "none", padding: "0 0 6px", color: C.txt, cursor: "pointer", textAlign: "left", font: "inherit", display: "block", width: "100%" }}><span style={{ color: C.mute, fontSize: 12.5, marginRight: 8 }}>{p.code}</span><NomEspece p={p} /></button>
+                    {semis ? <>
+                        {ligne("Semé le", fait(p.semis))}
+                        {ligne("Levées", fait(p.nb_leves ?? "—"))}
+                        {ligne("Vivants", p.nb_vivants != null ? fait(p.nb_vivants) : plein(texte(p, "nb_vivants", String(p.nb_leves ?? ""), "number")))}
+                    </> : <>
+                        {!p.origine && ligne("Pays", <>{plein(texte(p, "origine", paysDef || "Pays ?"))}{paysDef && ok("origine", paysDef)}</>)}
+                        {p.t_min == null && ligne("Rusticité °C", <>{plein(texte(p, "t_min", tDef != null ? String(tDef) : "?", "number"))}{tDef != null && ok("t_min", tDef)}</>)}
+                        {!p.exposition && ligne("Exposition", <><select defaultValue="" style={{ ...entree, width: "100%", fontSize: 16 }} onChange={(e) => e.target.value && enregistrer(p, "exposition", e.target.value)}><option value="">{eDef ? `(${eDef})` : "—"}</option>{EXPOS.map((x) => <option key={x}>{x}</option>)}</select>{eDef && ok("exposition", eDef)}</>)}
+                        {!p.substrat && ligne("Substrat", <select defaultValue="" style={{ ...entree, width: "100%", fontSize: 16 }} onChange={(e) => e.target.value && enregistrer(p, "substrat", Number(e.target.value))}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{CERCLES[n]} {SUB_COURT[n]}</option>)}</select>)}
+                        {p.statut === "collection" && !p.acquis && ligne("Acquise en", plein(texte(p, "acquis", "Année", "number")))}
+                    </>}
+                </div>
+            })}</div>}
             {l.length > lignes.length && <p style={{ margin: "10px 0 0", fontSize: 13, color: C.mute }}>{l.length - lignes.length} autres fiches : elles apparaîtront à mesure que celles-ci seront complétées.</p>}
         </div>
     )
