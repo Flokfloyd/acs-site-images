@@ -243,6 +243,8 @@ const D: [string, Cat, string, string, string, string][] = [
     ["Matelea", "Caudex", "-98.4,18.4", "Mexique (espèces à caudex)", "Mexique", "Asclépiadacées surtout grimpantes ; M. cyclophylla forme un caudex aplati qui se couvre de lianes l'été."],
     ["Ibervillea", "Caudex", "-100.4,28.6", "Texas et nord du Mexique", "États-Unis|Mexique", "Cucurbitacées à gros caudex et tiges grimpantes saisonnières."],
     ["Dorstenia", "Caudex", "53.9,12.5;39.6,-3.4", "Socotra, Arabie, Corne et est de l'Afrique (espèces succulentes)", "Yémen|Somalie|Kenya", "Moracées aux inflorescences étonnantes ; D. gigas est un petit arbre bouteille de Socotra."],
+    ["Pseudobombax", "Caudex", "-92.6,16.6;-44.0,-12.0", "Mexique, Amérique centrale et Brésil", "Mexique|Guatemala|Brésil", "Arbres à tronc renflé de la famille des fromagers ; P. ellipticum fleurit en pinceaux roses sur bois nu."],
+    ["Momordica", "Caudex", "38.0,-2.6", "Afrique de l'Est (espèces à caudex)", "Kenya|Tanzanie|Éthiopie|Somalie", "Cucurbitacées grimpantes ; M. rostrata forme un gros caudex à la peau lisse."],
     ["Bursera", "Caudex", "-103.4,18.4", "Ouest du Mexique", "Mexique", "Petits arbres à écorce qui pèle, très parfumés."],
     // ---- Autres succulentes
     ["Echeveria", "Succulentes", "-98.2,19.2;-78.6,-1.6", "Mexique, Amérique centrale, Andes", "Mexique|Guatemala|Équateur|Pérou|Bolivie", "Rosettes de crassulacées très cultivées."],
@@ -279,6 +281,7 @@ const D: [string, Cat, string, string, string, string][] = [
     ["Ledebouria", "Bulbes", "29.4,-25.0;77.4,15.2", "Afrique subsaharienne et Inde", "Afrique du Sud|Inde", "Petits bulbes aux feuilles tachetées."],
     ["Bowiea", "Bulbes", "30.2,-28.6", "Afrique australe et de l'Est", "Afrique du Sud|Kenya", "Gros bulbe vert à tiges grimpantes."],
     ["Albuca", "Bulbes", "20.0,-33.4", "Afrique et péninsule Arabique", "Afrique du Sud|Namibie", "Comprend les albucas aux feuilles en tire-bouchon."],
+    ["Cyrtanthus", "Bulbes", "26.6,-33.4;30.4,-28.8", "Afrique australe et de l'Est", "Afrique du Sud|Lesotho|Eswatini", "Amaryllidacées aux fleurs en trompette, souvent rouges ; certaines fleurissent après les feux."],
 ]
 // Index des espèces et sous-espèces : Joël Lodé, Taxonomie des Cactaceae, vol. 3 à 6 (référence, nombre, genre observé dans l'habitat par l'auteur, espèces)
 const LODE: Record<string, [string, number, number, string]> = {
@@ -509,6 +512,9 @@ const AUTRES: Record<string, [string, string]> = {
     "Ibervillea": ["sélection des espèces à caudex cultivées", "lindheimeri|sonorae|tenuisecta"],
     "Dorstenia": ["sélection des espèces succulentes cultivées", "barnimiana|crispa|foetida|gigas|gypsophila|hildebrandtii|lavrani"],
     "Dioscorea": ["sélection des espèces à caudex cultivées (le genre en compte des centaines)", "elephantipes|hemicrypta|mexicana|strydomiana|sylvatica"],
+    "Pseudobombax": ["sélection des espèces à caudex cultivées", "ellipticum|palmeri|septenatum"],
+    "Momordica": ["sélection des espèces à caudex cultivées (le genre compte surtout des lianes)", "rostrata|sessilifolia"],
+    "Cyrtanthus": ["sélection des espèces cultivées", "brachyscyphus|elatus|falcatus|labiatus|mackenii|obliquus|sanguineus"],
     "Sinningia": ["Wikipédia", "aggregata|aghensis|allagophylla|amambayensis|araneosa|barbata|bragae|brasiliensis|bulbosa|bullata|calcaria|canastrensis|canescens|carangolensis|cardinalis|carolinae|cochlearis|concinna|conspicua|cooperi|curtiflora|defoliata|douglasii|elatior|eumorpha|flammea|ganevii|gerdtiana|gesnerifolia|gigantifolia|glazioviana|globulosa|guttata|harleyi|hatschbachii|helioana|helleri|hirsuta|hoehnei|iarae|incarnata|insularis|kautskyi|lateritia|leopoldii|leucotricha|lindleyi|lineata|lutea|macrophylla|macropoda|macrostachya|magnifica|mauroana|micans|minima|muscicola|nivalis|nordestina|piresiana|polyantha|punctata|pusilla|ramboi|reitzii|richii|rupicola|sceptrum|schiffneri|schomburgkiana|sellovii|speciosa|stapelioides|striata|sulcata|sulphurea|tuberosa|tubiflora|valsuganensis|velutina|villosa|warmingii"],
     "Drimiopsis": ["Wikipédia", "atropurpurea|barteri|botryoides|burkei|comptonii|davidsoniae|fischeri|linioseta|maculata|pusilla|reilleyana|rosea|seretii|spicata"],
     "Lithops": ["Cole & Cole (2006)", "amicorum|aucampiae|bromfieldii|coleorum|comptonii|dinteri|divergens|dorotheae|francisci|fulviceps|gesineae|geyeri|gracilidelineata|hallii|helmutii|hermetica|herrei|hookeri|julii|karasmontana|lesliei|lesliei subsp. burchellii|lesliei subsp. lesliei|localis|marmorata|meyeri|naureeniae|olivacea|optica|otzeniana|pseudotruncatella|ruschiorum|salicola|schwantesii|vallis-mariae|verruculosa|villetii|viridis|werneri"],
@@ -636,6 +642,9 @@ const CULTURE: Record<string, [string, string, string, string, string, number, s
     Beaucarnea: ["Été",  "Hiver plus au sec",  "Plein soleil",  "5 °C",  "Modéré, laisser sécher",  4, "Semis",  "Rare en culture",  1],
     Fouquieria: ["Été",  "Hiver au sec",  "Plein soleil",  "5 à 10 °C selon espèces",  "Parcimonieux",  3, "Semis",  "Printemps, été",  3],
     Dioscorea: ["Automne à printemps (D. elephantipes)",  "Été (tiges sèches)",  "Plein soleil",  "5 °C",  "En croissance seulement",  3, "Semis",  "Automne",  2],
+    Pseudobombax: ["Été",  "Hiver au sec (perte des feuilles)",  "Plein soleil",  "10 °C",  "Généreux en été",  4, "Semis, bouture",  "Fin d’hiver, sur bois nu",  2],
+    Momordica: ["Été",  "Hiver au sec (tiges sèches)",  "Soleil ou mi-ombre",  "12 °C",  "Laisser sécher entre deux arrosages",  4, "Semis, bouture",  "Été",  2],
+    Cyrtanthus: ["Printemps et été (selon espèces)",  "Hiver plus sec",  "Plein soleil ou lumière vive",  "5 °C",  "Modéré en croissance",  4, "Semis, caïeux",  "Été",  2],
     Sinningia: ["Printemps, été",  "Hiver (tubercule au sec)",  "Lumière vive sans soleil brûlant",  "10 °C",  "Régulier en croissance",  4, "Semis, bouture",  "Été",  1],
     Bursera: ["Été",  "Hiver au sec (perte des feuilles)",  "Plein soleil",  "10 °C",  "Modéré en été",  3, "Bouture, semis",  "Printemps",  2],
     Dorstenia: ["Été",  "Hiver tiède, moins d’eau",  "Lumière vive",  "15 °C",  "Régulier en été",  4, "Semis (graines projetées), bouture",  "Toute l’année en serre chaude",  2],
@@ -754,6 +763,9 @@ const BOTA: Record<string, [string, string, string, string, string, string]> = {
     Beaucarnea: ["Forêts sèches, pentes rocheuses", "Tropical à saison sèche marquée", "env. 0 à 40 °C", "0 à 2 000 m", "Annexe II", "Plusieurs espèces menacées"],
     Fouquieria: ["Déserts et forêts sèches", "Désert, pluies rares et irrégulières", "env. −10 à 45 °C", "0 à 2 000 m", "Certaines espèces en annexes I et II", "Peu menacé dans l’ensemble"],
     Dioscorea: ["Pentes rocheuses, fourrés", "Pluies d’hiver, été sec (D. elephantipes)", "env. −5 à 35 °C", "0 à 1 500 m", "", "Peu menacé dans l’ensemble"],
+    Pseudobombax: ["Forêts sèches tropicales, pentes rocheuses", "Saison sèche marquée", "env. 10 à 38 °C", "0 à 1 500 m", "", "Peu menacé dans l’ensemble"],
+    Momordica: ["Brousse sèche, fourrés", "Deux saisons des pluies, saisons sèches marquées", "env. 12 à 35 °C", "0 à 1 800 m", "", "Peu menacé dans l’ensemble"],
+    Cyrtanthus: ["Prairies, falaises, sous-bois clairs", "Pluies d’été ou d’hiver selon espèces", "env. −2 à 32 °C", "0 à 2 500 m", "", "Quelques espèces menacées"],
     Sinningia: ["Rochers et falaises humides", "Pluies d’été, hiver plus sec", "env. 5 à 35 °C", "0 à 2 000 m", "", "Espèces souvent très localisées, plusieurs menacées"],
     Bursera: ["Forêts sèches", "Tropical à saison sèche marquée", "env. 5 à 40 °C", "0 à 2 000 m", "", "Peu menacé dans l’ensemble"],
     Dorstenia: ["Rochers calcaires, fourrés secs", "Saison sèche longue", "env. 15 à 40 °C", "0 à 1 500 m", "", "Espèces souvent très localisées, plusieurs menacées"],
