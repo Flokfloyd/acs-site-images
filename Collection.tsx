@@ -61,7 +61,9 @@ const chargerEspeces = () => (ESPECES ??= fetch(URL_ESPECES).then((r) => r.json(
 
 const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
 // semis avec au moins une levée et au moins un plant vivant : il compte aussi dans la collection
-export const semisVivant = (p: Plante) => p.statut === "semis" && (p.nb_vivants ?? 0) >= 1
+// un semis entre en collection quand il a plus d'un an et au moins un plant vivant (il reste aussi dans la liste Semis)
+const unAn = () => { const d = new Date(); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0, 10) }
+export const semisVivant = (p: Plante) => p.statut === "semis" && (p.nb_vivants ?? 0) >= 1 && !!p.semis && cleDate(p.semis).replace(/-00/g, "-01") <= unAn()
 export const enCollection = (p: Plante) => p.statut === "collection" || semisVivant(p)
 const genreDe = (espece: string) => { const m = espece.trim().match(/^([A-Z][a-zé-]+)/); return m ? m[1] : "" }
 const taux = (p: Plante) => (p.nb_graines ? Math.round(((p.nb_leves ?? 0) / p.nb_graines) * 100) : null)
@@ -368,7 +370,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                             <button style={{ ...petit(), padding: "6px 10px" }} onClick={() => setTri({ k: tri.k, sens: tri.sens > 0 ? -1 : 1 })} title={tri.sens > 0 ? "Ordre croissant (cliquer pour inverser)" : "Ordre décroissant (cliquer pour inverser)"} aria-label="Inverser l’ordre">{tri.sens > 0 ? "↑ A→Z" : "↓ Z→A"}</button>
                         </span>}
                         <span style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-                            {vue === "collection" && nVivants > 0 && <label title="Semis dont au moins un plant a levé et vit encore" style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: C.mute, cursor: "pointer" }}><input type="checkbox" checked={avecSemis} onChange={(e) => setAvecSemis(e.target.checked)} style={coche} />Avec les semis levés ({nVivants})</label>}
+                            {vue === "collection" && nVivants > 0 && <label title="Semis de plus d’un an dont au moins un plant vit encore" style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: C.mute, cursor: "pointer" }}><input type="checkbox" checked={avecSemis} onChange={(e) => setAvecSemis(e.target.checked)} style={coche} />Avec les semis de plus d’un an ({nVivants})</label>}
                             {vue !== "rusticite" && nTypes > 1 && <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: C.mute, cursor: "pointer" }}><input type="checkbox" checked={grouper} onChange={(e) => setGrouper(e.target.checked)} style={coche} />Classer par type</label>}
                         </span>
                     </div>
@@ -583,7 +585,7 @@ const SEUIL_SYNTHESE = 10
 const TRI_NOM: Record<string, string> = { espece: "Nom", code: "N°", origine: "Pays, origine", n_collecte: "N° de collecte", t_min: "Rusticité (T min)", semis: "Date de semis", acquis: "Date d’acquisition", rempotage: "Rempotage", taux: "Levées", pct: "Taux de levée", nb_vivants: "Vivants", fournisseur: "Fournisseur", exemplaires: "Exemplaires", exposition: "Exposition", substrat: "Substrat", arrosage: "Besoin en eau", methode: "Méthode", reference: "Référence" }
 // une ligne sur deux légèrement éclaircie (opaque, pour la colonne Espèce figée)
 const ZEBRE = "#2c231d"
-const COLS_CACHEES: Record<string, string[]> = { collection: ["rempotage", "fournisseur", "exemplaires"], semis: ["origine", "code"], rusticite: [] }
+const COLS_CACHEES: Record<string, string[]> = { collection: ["rempotage", "fournisseur", "exemplaires"], semis: ["origine"], rusticite: [] }
 
 // ---------- menu déroulant (Importer, Exporter, Colonnes) ----------
 type ItemMenu = { t: string; d?: string; f?: () => void; fichier?: (f: File) => void }
