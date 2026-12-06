@@ -555,6 +555,39 @@ const MELANGES = [
 ]
 // [croissance, repos, exposition, minimum hivernal, arrosage, mélange (1 à 5), multiplication, floraison, difficulté 1 à 3]
 const CULTURE: Record<string, [string, string, string, string, string, number, string, string, number]> = {
+    Pediocactus: ["Printemps", "Été chaud et hiver, au sec", "Plein soleil, air frais", "−10 °C au sec (rustique)", "Très prudent, au printemps seulement", 3, "Semis, souvent greffé", "Début de printemps", 3],
+    Sclerocactus: ["Printemps", "Été chaud et hiver, au sec", "Plein soleil", "−10 °C au sec (rustique)", "Très prudent, au printemps seulement", 3, "Semis, souvent greffé", "Printemps", 3],
+    Carnegiea: ["Été", "Hiver, au sec", "Plein soleil", "5 °C au sec", "Modéré en été", 1, "Semis (très lent)", "Rare en culture (plantes très âgées)", 2],
+    Pachycereus: ["Été", "Hiver, au sec", "Plein soleil", "8 °C au sec", "Régulier en été", 1, "Bouture, semis", "Été (plantes adultes)", 1],
+    Cephalocereus: ["Été", "Hiver, au sec", "Plein soleil", "8 °C au sec", "Modéré en été, ne pas mouiller les poils", 3, "Semis", "Rare en culture (céphalium des plantes âgées)", 2],
+    Acanthocalycium: ["Printemps et été", "Hiver frais et sec", "Plein soleil", "0 °C au sec", "Modéré en croissance", 1, "Semis", "Printemps, été", 1],
+    Austrocactus: ["Printemps et été", "Hiver froid et sec", "Plein soleil", "−5 °C au sec", "Prudent, laisser bien sécher", 3, "Semis, greffe", "Printemps", 3],
+    Lophophora: ["Été", "Hiver, au sec", "Soleil tamisé", "5 °C au sec", "Modéré en été", 3, "Semis, rejets", "Printemps à fin d’été", 1],
+    Mila: ["Été", "Hiver, au sec", "Plein soleil", "5 °C au sec", "Modéré en été", 1, "Bouture de tiges, semis", "Été", 1],
+    Oroya: ["Printemps et été", "Hiver froid et sec", "Plein soleil, air frais", "0 °C au sec", "Modéré, laisser sécher", 3, "Semis", "Été", 2],
+    Geohintonia: ["Été", "Hiver, au sec complet", "Plein soleil", "5 °C au sec", "Prudent, laisser bien sécher", 3, "Semis (lent), greffe", "Printemps", 3],
+    Ortegocactus: ["Été", "Hiver, au sec", "Plein soleil", "5 °C au sec", "Prudent, laisser sécher", 3, "Semis, rejets", "Printemps", 2],
+    Neolloydia: ["Été", "Hiver, au sec", "Plein soleil", "5 °C au sec", "Prudent, laisser sécher", 3, "Semis", "Printemps, été", 2],
+    Stetsonia: ["Été", "Hiver, au sec", "Plein soleil", "5 °C au sec", "Régulier en été", 1, "Semis", "Été (plantes adultes)", 1],
+    Neowerdermannia: ["Été", "Hiver froid et sec", "Plein soleil", "0 °C au sec", "Prudent, racine charnue", 3, "Semis", "Printemps", 3],
+    Browningia: ["Été", "Hiver, au sec", "Plein soleil", "5 °C au sec", "Modéré en été", 1, "Semis", "Rare en culture (plantes âgées)", 2],
+    Haageocereus: ["Été", "Hiver, au sec", "Plein soleil", "5 °C au sec", "Modéré en été", 1, "Bouture, semis", "Été", 1],
+    Eulychnia: ["Été", "Hiver, au sec", "Plein soleil", "5 °C au sec", "Prudent, laisser sécher", 3, "Semis (lent)", "Rare en culture", 2],
+    Corryocactus: ["Été", "Hiver, au sec", "Plein soleil", "0 °C au sec", "Modéré en été", 1, "Bouture, semis", "Été", 2],
+    Escontria: ["Été", "Hiver, au sec", "Plein soleil", "8 °C au sec", "Modéré en été", 1, "Semis, bouture", "Rare en culture (plantes âgées)", 1],
+    Polaskia: ["Été", "Hiver, au sec", "Plein soleil", "8 °C au sec", "Modéré en été", 1, "Semis, bouture", "Rare en culture (plantes âgées)", 1],
+    Maihuenia: ["Printemps et été", "Hiver froid, au sec", "Plein soleil", "−15 °C au sec (rustique)", "Modéré en été", 1, "Bouture, semis", "Été", 2],
+    Yavia: ["Été", "Hiver, au sec complet", "Plein soleil", "0 °C au sec", "Très prudent, racine charnue", 3, "Semis, greffe", "Printemps", 3],
+    Denmoza: ["Été", "Hiver frais et sec", "Plein soleil", "0 °C au sec", "Modéré en été", 1, "Semis", "Été (plantes adultes)", 2],
+    Peniocereus: ["Été", "Hiver, au sec (racine tubéreuse)", "Plein soleil", "5 °C au sec", "Modéré en été, sec en hiver", 3, "Semis, bouture, greffe", "Été (fleurs nocturnes)", 2],
+    Harrisia: ["Été", "Hiver, au sec", "Plein soleil", "8 °C", "Régulier en été", 2, "Bouture, semis", "Été (fleurs nocturnes)", 1],
+    Neoraimondia: ["Été", "Hiver, au sec", "Plein soleil", "5 °C au sec", "Prudent, laisser sécher", 1, "Semis (lent)", "Rare en culture", 2],
+    Armatocereus: ["Été", "Hiver, au sec", "Plein soleil", "8 °C au sec", "Modéré en été", 1, "Bouture, semis", "Rare en culture", 1],
+    Weberbauerocereus: ["Été", "Hiver, au sec", "Plein soleil", "5 °C au sec", "Modéré en été", 1, "Semis, bouture", "Été (plantes adultes)", 1],
+    Jasminocereus: ["Été", "Hiver tiède et sec", "Plein soleil", "10 °C", "Modéré en été", 1, "Semis, bouture", "Rare en culture", 2],
+    Brachycereus: ["Été", "Hiver tiède et sec", "Plein soleil", "10 °C", "Prudent", 3, "Semis", "Rare en culture", 3],
+    Calymmanthium: ["Été", "Hiver tiède et sec", "Lumière vive", "10 °C", "Modéré en été", 1, "Bouture, semis", "Rare en culture", 2],
+    Carpobrotus: ["Printemps et été", "Hiver, plus sec", "Plein soleil", "−5 °C (rustique en bord de mer)", "Peu, résiste à la sécheresse", 4, "Bouture", "Printemps, été", 1],
     Lithops: ["Fin d’été à automne", "Hiver et printemps (mue), plein été", "Plein soleil", "5 °C au sec", "Léger à l’automne, aucun pendant la mue", 3, "Semis", "Automne", 2],
     Conophytum: ["Automne et hiver", "Été (dormance)", "Lumière vive, ombre légère l’été", "5 °C", "Automne-hiver, rien l’été", 3, "Semis, division", "Automne", 2],
     Pleiospilos: ["Automne à printemps", "Été", "Plein soleil", "5 °C au sec", "Modéré en croissance, très peu l’été", 3, "Semis", "Fin d’hiver, printemps", 2],
@@ -675,7 +708,139 @@ const CULTURE: Record<string, [string, string, string, string, string, number, s
     Boophone: ["Printemps, été",  "Hiver au sec complet",  "Plein soleil",  "5 °C",  "En croissance seulement",  3, "Semis",  "Fin d’été, avant les feuilles",  3],
 }
 // [milieu, climat, températures du milieu naturel, altitude, CITES, état des populations]
+// genres sans fiche propre : synonymes ou proches parents, fiche reprise d’un genre de culture comparable
+const FICHE_COMME: Record<string, string> = {
+    Acanthocephala: "Notocactus",
+    Bergerocactus: "Cereus",
+    Castellanosia: "Cereus",
+    Floribunda: "Pilosocereus",
+    Morangaya: "Echinocereus",
+    Aylostera: "Rebutia",
+    Chamaecereus: "Echinopsis",
+    Setiechinopsis: "Echinopsis",
+    Soehrensia: "Trichocereus",
+    Leucostele: "Trichocereus",
+    Brasiliparodia: "Notocactus",
+    Eriocephala: "Notocactus",
+    Wigginsia: "Notocactus",
+    Pyrrhocactus: "Eriosyce",
+    Horridocactus: "Eriosyce",
+    Reicheocactus: "Eriosyce",
+    Rimacactus: "Eriosyce",
+    Kroenleinia: "Echinocactus",
+    Homalocephala: "Echinocactus",
+    Rapicactus: "Turbinicarpus",
+    Kadenicarpus: "Turbinicarpus",
+    Cochemiea: "Mammillaria",
+    Cumarinia: "Coryphantha",
+    Lepidocoryphantha: "Coryphantha",
+    Acharagma: "Escobaria",
+    Neobesseya: "Escobaria",
+    Glandulicactus: "Ferocactus",
+    Hamatocactus: "Thelocactus",
+    Grusonia: "Opuntia",
+    Corynopuntia: "Opuntia",
+    Micropuntia: "Opuntia",
+    Cylindropuntia: "Opuntia",
+    Austrocylindropuntia: "Opuntia",
+    Brasiliopuntia: "Opuntia",
+    Consolea: "Opuntia",
+    Salmonopuntia: "Opuntia",
+    Tacinga: "Opuntia",
+    Airampoa: "Tephrocactus",
+    Cumulopuntia: "Tephrocactus",
+    Maihueniopsis: "Tephrocactus",
+    Sphaeropuntia: "Tephrocactus",
+    Punotia: "Tephrocactus",
+    Miqueliopuntia: "Tephrocactus",
+    Borzicactus: "Cleistocactus",
+    Loxanthocereus: "Cleistocactus",
+    Bolivicereus: "Cleistocactus",
+    Cephalocleistocactus: "Cleistocactus",
+    Vatricania: "Espostoa",
+    Espostoopsis: "Espostoa",
+    Thrixanthocereus: "Espostoa",
+    Lemaireocereus: "Stenocereus",
+    Isolatocereus: "Stenocereus",
+    Marshallocereus: "Stenocereus",
+    Deamia: "Selenicereus",
+    Strophocactus: "Selenicereus",
+    Weberocereus: "Selenicereus",
+    Nyctocereus: "Selenicereus",
+    Lepismium: "Rhipsalis",
+    Pfeiffera: "Rhipsalis",
+    Lymanbensonia: "Rhipsalis",
+    Pseudorhipsalis: "Disocactus",
+    Kimnachia: "Disocactus",
+    Aporocactus: "Disocactus",
+    Lophocereus: "Pachycereus",
+    Backebergia: "Pachycereus",
+    Mitrocereus: "Pachycereus",
+    Pterocereus: "Pachycereus",
+    Coleocephalocereus: "Pilosocereus",
+    Micranthocereus: "Pilosocereus",
+    Stephanocereus: "Pilosocereus",
+    Arrojadoa: "Pilosocereus",
+    Arrojadoopsis: "Pilosocereus",
+    Pierrebraunia: "Pilosocereus",
+    Xiquexique: "Pilosocereus",
+    Facheiroa: "Pilosocereus",
+    Brasilicereus: "Pilosocereus",
+    Cipocereus: "Pilosocereus",
+    Sicobaccatus: "Pilosocereus",
+    Estevesia: "Pilosocereus",
+    Bragaia: "Pilosocereus",
+    Serrulatocereus: "Pilosocereus",
+    Azureocereus: "Browningia",
+    Caerulocereus: "Browningia",
+    Pereskiopsis: "Pereskia",
+    Quiabentia: "Pereskia",
+    Leuenbergeria: "Pereskia",
+    Acanthocereus: "Cereus",
+    Leptocereus: "Cereus",
+    Arthrocereus: "Cereus",
+    Monvillea: "Cereus",
+    Praecereus: "Cereus",
+    Rauhocereus: "Browningia",
+    Lasiocereus: "Haageocereus",
+    Samaipaticereus: "Cereus",
+    Yungasocereus: "Cereus",
+}
+
 const BOTA: Record<string, [string, string, string, string, string, string]> = {
+    Pediocactus: ["Plateaux et collines arides, steppes à armoise", "Hiver froid et enneigé, été sec", "env. −25 à 35 °C", "1 200 à 2 800 m", "Annexe II (plusieurs espèces Annexe I)", "Plusieurs espèces menacées"],
+    Sclerocactus: ["Collines et plateaux désertiques, sols rocailleux", "Hiver froid, pluies d’été irrégulières", "env. −20 à 40 °C", "500 à 2 400 m", "Annexe II (plusieurs espèces Annexe I)", "Plusieurs espèces menacées"],
+    Carnegiea: ["Désert de Sonora, pentes rocheuses", "Pluies d’hiver et de mousson, été très chaud", "env. −5 à 45 °C", "0 à 1 400 m", "Annexe II", "Peu menacé"],
+    Pachycereus: ["Forêts sèches, déserts côtiers", "Saison sèche marquée", "env. 5 à 42 °C", "0 à 1 800 m", "Annexe II (P. militaris Annexe I)", "Peu menacé dans l’ensemble"],
+    Cephalocereus: ["Pentes calcaires de vallées sèches", "Pluies d’été, hiver sec", "env. 5 à 38 °C", "500 à 2 000 m", "Annexe II", "Plusieurs espèces localisées"],
+    Acanthocalycium: ["Prairies et pentes rocheuses", "Pluies d’été, hiver frais", "env. −5 à 35 °C", "500 à 2 500 m", "Annexe II", "Peu menacé dans l’ensemble"],
+    Austrocactus: ["Steppes de Patagonie, éboulis", "Froid, venteux, pluies faibles", "env. −15 à 30 °C", "0 à 2 000 m", "Annexe II", "Peu connu"],
+    Lophophora: ["Broussailles sur calcaire, plaines", "Pluies d’été, hiver sec", "env. −5 à 40 °C", "100 à 1 900 m", "Annexe II", "Menacé par la récolte"],
+    Mila: ["Vallées sèches et pentes rocheuses", "Très sec, brouillards", "env. 5 à 30 °C", "500 à 2 800 m", "Annexe II", "Peu menacé"],
+    Oroya: ["Prairies d’altitude (puna)", "Froid, pluies d’été", "env. −10 à 25 °C", "3 000 à 4 200 m", "Annexe II", "Peu menacé"],
+    Geohintonia: ["Falaises de gypse", "Pluies d’été, hiver sec", "env. 0 à 35 °C", "1 000 à 1 300 m", "Annexe II", "Très localisé, menacé"],
+    Ortegocactus: ["Rochers calcaires", "Pluies d’été, hiver sec", "env. 5 à 30 °C", "1 500 à 1 700 m", "Annexe II", "Très localisé, menacé"],
+    Neolloydia: ["Plaines et collines calcaires", "Pluies d’été, hiver sec", "env. −5 à 38 °C", "500 à 1 800 m", "Annexe II", "Peu menacé dans l’ensemble"],
+    Stetsonia: ["Forêts sèches du Chaco", "Pluies d’été, hiver sec et frais", "env. −5 à 45 °C", "0 à 1 500 m", "Annexe II", "Peu menacé"],
+    Neowerdermannia: ["Prairies d’altitude, pierriers", "Froid, pluies d’été", "env. −10 à 25 °C", "2 500 à 4 000 m", "Annexe II", "Peu connu"],
+    Browningia: ["Pentes et vallées arides des Andes", "Très sec", "env. 0 à 35 °C", "500 à 3 000 m", "Annexe II", "Plusieurs espèces localisées"],
+    Haageocereus: ["Déserts côtiers et vallées sèches", "Très sec, brouillards d’hiver", "env. 10 à 32 °C", "0 à 2 500 m", "Annexe II", "Plusieurs espèces menacées"],
+    Eulychnia: ["Côtes désertiques, brouillards (camanchaca)", "Très sec, brouillards", "env. 5 à 30 °C", "0 à 1 500 m", "Annexe II", "Peu menacé"],
+    Corryocactus: ["Pentes rocheuses des Andes", "Sec, pluies d’été", "env. −5 à 30 °C", "1 500 à 4 000 m", "Annexe II", "Peu menacé"],
+    Escontria: ["Forêts sèches", "Pluies d’été, saison sèche marquée", "env. 8 à 38 °C", "1 000 à 2 000 m", "Annexe II", "Peu menacé"],
+    Polaskia: ["Vallées sèches", "Pluies d’été, saison sèche marquée", "env. 5 à 35 °C", "1 400 à 2 200 m", "Annexe II", "Peu menacé"],
+    Maihuenia: ["Steppes et éboulis andins et patagoniens", "Froid, neige, sec", "env. −20 à 30 °C", "0 à 3 500 m", "Annexe II", "Peu menacé"],
+    Yavia: ["Pentes rocheuses d’altitude", "Froid et sec, pluies d’été", "env. −10 à 25 °C", "3 500 à 3 700 m", "Annexe II", "Très localisé, menacé"],
+    Denmoza: ["Pentes rocheuses des Andes", "Sec, pluies d’été", "env. −5 à 35 °C", "800 à 2 500 m", "Annexe II", "Peu menacé"],
+    Peniocereus: ["Broussailles désertiques", "Pluies d’été, hiver sec", "env. 0 à 45 °C", "0 à 1 500 m", "Annexe II", "Plusieurs espèces menacées"],
+    Harrisia: ["Forêts sèches, côtes, broussailles", "Tropical à saison sèche", "env. 10 à 38 °C", "0 à 1 000 m", "Annexe II", "Plusieurs espèces menacées"],
+    Neoraimondia: ["Vallées et pentes désertiques", "Très sec", "env. 5 à 35 °C", "0 à 2 500 m", "Annexe II", "Peu menacé"],
+    Armatocereus: ["Forêts sèches et vallées andines", "Saison sèche marquée", "env. 5 à 35 °C", "0 à 2 500 m", "Annexe II", "Peu menacé"],
+    Weberbauerocereus: ["Pentes rocheuses des Andes", "Sec, pluies d’été", "env. 0 à 30 °C", "1 000 à 3 500 m", "Annexe II", "Peu menacé"],
+    Jasminocereus: ["Laves et côtes des îles Galápagos", "Sec, brouillards (garúa)", "env. 15 à 32 °C", "0 à 800 m", "Annexe II", "Endémique, localisé"],
+    Brachycereus: ["Coulées de lave récentes des Galápagos", "Sec, chaud", "env. 18 à 35 °C", "0 à 300 m", "Annexe II", "Endémique, localisé"],
+    Calymmanthium: ["Forêts sèches de vallées", "Saison sèche marquée", "env. 10 à 32 °C", "1 000 à 2 000 m", "Annexe II", "Très localisé"],
+    Carpobrotus: ["Dunes et falaises littorales", "Méditerranéen, embruns", "env. −5 à 40 °C", "0 à 500 m", "", "Peu menacé ; envahissant hors de son aire"],
     Lithops: ["Plaines caillouteuses, graviers de quartz", "Pluies faibles, d’hiver ou d’été selon les régions", "env. 0 à 40 °C", "0 à 2 000 m", "", "Espèces souvent très localisées, plusieurs menacées"],
     Conophytum: ["Fissures de rochers, plaques de quartz", "Pluies d’hiver, été sec, brouillards", "env. 0 à 35 °C", "0 à 1 500 m", "", "Espèces souvent très localisées, plusieurs menacées"],
     Pleiospilos: ["Plaines caillouteuses du Karoo", "Pluies faibles, surtout d’été", "env. −5 à 40 °C", "500 à 1 500 m", "", "Peu menacé dans l’ensemble"],
@@ -1132,8 +1297,11 @@ export default function CarteMonde(props) {
                     {infos && typeof infos === "object" && infos.nomFr && <div style={{ fontSize: 14, opacity: 0.7, marginTop: 2 }}>{infos.nomFr}</div>}
                     <div style={{ fontSize: 15, marginTop: 12, lineHeight: 1.5 }}><span style={{ opacity: 0.6 }}>Origine · </span>{g.zone}</div>
                     <div style={{ fontSize: 14, marginTop: 4, lineHeight: 1.5, opacity: 0.75 }}>{g.pays.join(", ")}</div>
-                    {BOTA[g.n] && <Botanique b={BOTA[g.n]} />}
-                    {CULTURE[g.n] && <Culture c={CULTURE[g.n]} />}
+                    {(() => { const r = CULTURE[g.n] || BOTA[g.n] ? g.n : FICHE_COMME[g.n]; if (!r) return null; return <>
+                        {r !== g.n && <div style={{ fontSize: 13, marginTop: 14, opacity: 0.7, fontStyle: "italic" }}>Fiches reprises du genre <span style={{ fontFamily: serif }}>{r}</span>, auquel {g.n} est rattaché ou dont la culture est comparable.</div>}
+                        {BOTA[r] && <Botanique b={BOTA[r]} />}
+                        {CULTURE[r] && <Culture c={CULTURE[r]} />}
+                    </> })()}
                     {LODE[g.n] && <Especes n={g.n} l={LODE[g.n]} q={qq} />}
                     {!LODE[g.n] && AUTRES[g.n] && <Especes n={g.n} l={["", AUTRES[g.n][1].split("|").length, 0, AUTRES[g.n][1]]} source={AUTRES[g.n][0]} q={qq} />}
                     <div style={{ marginTop: 18 }}>
@@ -1167,7 +1335,7 @@ export default function CarteMonde(props) {
                     <p style={{ fontSize: 16, lineHeight: 1.65, margin: "12px 0 0", opacity: 0.85 }}>
                         {etroit ? "Touchez" : "Cliquez sur"} un point de la carte, cherchez un nom ou ouvrez un continent : la fiche affiche l'aire d'origine, une photo et les observations faites dans la nature, grâce aux données ouvertes d'iNaturalist.
                     </p>
-                    <p style={{ fontSize: 14, lineHeight: 1.6, margin: "10px 0 0", opacity: 0.8 }}>{Object.keys(CULTURE).length} genres ont une fiche botanique (milieu, climat, protection) et une fiche de culture (saisons, arrosage, substrat).</p>
+                    <p style={{ fontSize: 14, lineHeight: 1.6, margin: "10px 0 0", opacity: 0.8 }}>{GENRES.filter((x) => CULTURE[x.n] || FICHE_COMME[x.n]).length} genres ont une fiche botanique (milieu, climat, protection) et une fiche de culture (saisons, arrosage, substrat) ; les autres affichent leur aire d’origine et les observations iNaturalist.</p>
                     <div style={{ fontSize: 13, opacity: 0.65, marginTop: 18 }}>Pour commencer :</div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
                         {["Lithops", "Ariocarpus", "Massonia", "Pachypodium", "Copiapoa", "Turbinicarpus"].map((n) => (
@@ -1182,7 +1350,7 @@ export default function CarteMonde(props) {
     const liste = (
         <div style={{ fontFamily: sans, color: encre }}>
             {CONTINENTS.map(([cont, pays]) => {
-                const lignes = pays.map((p) => [p, visibles.filter((x) => x.pays.includes(p))] as const).filter(([, l]) => l.length)
+                const lignes = [...pays].sort((a, b) => a.localeCompare(b, "fr")).map((p) => [p, visibles.filter((x) => x.pays.includes(p)).sort((a, b) => a.n.localeCompare(b.n))] as const).filter(([, l]) => l.length)
                 if (!lignes.length) return null
                 const nbG = new Set(lignes.flatMap(([, l]) => l.map((x) => x.n))).size
                 const ouvert = !!qq || !!ouverts[cont]
