@@ -189,13 +189,34 @@ export default function Collection({ client, email, auteur }: { client: any; ema
 
     React.useEffect(() => { const el = ref.current; if (!el) return; const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth); return () => ro.disconnect() }, [])
     React.useEffect(() => { chargerEspeces().then(setGenres) }, [])
-    const charger = React.useCallback(() => {
-        client.from("plantes").select("*").eq("email", email.toLowerCase()).order("espece").limit(5000).then(({ data, error }: any) => {
-            if (error) setErr(/plantes/.test(error.message || "") && /exist|schema cache|not find/i.test(error.message || "") ? "La collection sera disponible dès que la base aura été mise à jour par le bureau." : error.message)
-            else setPlantes(data ?? [])
-        })
+    // collection gardée dans le navigateur : affichage immédiat, puis seules les fiches ajoutées ou modifiées depuis sont redemandées
+    const cleCache = "acs-collection-" + email.toLowerCase()
+    const charger = React.useCallback(async () => {
+        const erreur = (error: any) => setErr(/plantes/.test(error.message || "") && /exist|schema cache|not find/i.test(error.message || "") ? "La collection sera disponible dès que la base aura été mise à jour par le bureau." : error.message)
+        const trier = (l: Plante[]) => l.sort((a, b) => a.espece.localeCompare(b.espece))
+        let cache: Plante[] | null = null
+        try { const c = JSON.parse(localStorage.getItem(cleCache) || "null"); if (Array.isArray(c?.rows)) cache = c.rows } catch (e) {}
+        const garder = (l: Plante[]) => { try { localStorage.setItem(cleCache, JSON.stringify({ rows: l })) } catch (e) {} }
+        if (cache) {
+            setPlantes((p) => p ?? cache)
+            const dernier = cache.reduce((m, p: any) => { const t = p.modifie_le || p.cree_le || ""; return t > m ? t : m }, "")
+            const [ids, maj] = await Promise.all([
+                client.from("plantes").select("id").eq("email", email.toLowerCase()).limit(5000),
+                dernier ? client.from("plantes").select("*").eq("email", email.toLowerCase()).or(`modifie_le.gt.${dernier},cree_le.gt.${dernier}`).limit(5000) : Promise.resolve({ data: null, error: { message: "" } }),
+            ])
+            if (!ids.error && !maj.error) {
+                const present = new Set((ids.data || []).map((x: any) => x.id)), neuf = new Map((maj.data || []).map((x: any) => [x.id, x]))
+                const l = trier([...cache.filter((p) => present.has(p.id) && !neuf.has(p.id)), ...neuf.values()] as Plante[])
+                if (l.length === present.size) { setPlantes(l); garder(l); return }
+            }
+        }
+        const { data, error } = await client.from("plantes").select("*").eq("email", email.toLowerCase()).order("espece").limit(5000)
+        if (error) return erreur(error)
+        setPlantes(data ?? []); garder(data ?? [])
     }, [client, email])
     React.useEffect(() => { charger() }, [charger])
+    // modifications faites ici : reportées dans la copie du navigateur (la prochaine visite redemandera quand même ces fiches à la base)
+    React.useEffect(() => { if (!plantes) return; const t = setTimeout(() => { try { localStorage.setItem(cleCache, JSON.stringify({ rows: plantes })) } catch (e) {} }, 800); return () => clearTimeout(t) }, [plantes, cleCache])
     // onglet devenu sans objet (dernier semis supprimé…) : retour à la collection
     React.useEffect(() => {
         if (!plantes) return

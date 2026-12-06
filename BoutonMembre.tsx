@@ -99,7 +99,7 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
     React.useEffect(() => {
         const c = sb()
         if (!c) return
-        const maj = (s: any) => { setConnecte(!!s); setEmail(s?.user?.email ?? null); if (!s) { try { localStorage.removeItem(CLE_MOI); Object.keys(localStorage).filter((x) => x.startsWith("acs-liens-sem-")).forEach((x) => localStorage.removeItem(x)) } catch (e) {} } }
+        const maj = (s: any) => { setConnecte(!!s); setEmail(s?.user?.email ?? null); if (!s) { try { localStorage.removeItem(CLE_MOI); Object.keys(localStorage).filter((x) => x.startsWith("acs-liens-sem-") || x.startsWith("acs-collection-")).forEach((x) => localStorage.removeItem(x)) } catch (e) {} } }
         c.auth.getSession().then(({ data }: any) => maj(data.session))
         const { data } = c.auth.onAuthStateChange((_e: any, s: any) => maj(s))
         return () => data.subscription.unsubscribe()
