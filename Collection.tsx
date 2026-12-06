@@ -51,7 +51,7 @@ export function IcoEau({ e }: { e?: string | null }) {
     return <span style={{ display: "inline-flex", gap: 1 }} title={e || ""}>{Array.from({ length: n }, (_, i) => <svg key={i} viewBox="0 0 10 14" style={{ width: 9, height: 13, verticalAlign: "-2px" }} fill="currentColor" aria-hidden="true"><path d="M5 0.8 C5 0.8 1 5.6 1 8.6 a4 4 0 0 0 8 0 C9 5.6 5 0.8 5 0.8 Z" /></svg>)}</span>
 }
 const ExpoTxt = ({ e }: { e?: string | null }) => (e ? <span style={{ display: "inline-flex", gap: 6, alignItems: "center", whiteSpace: "nowrap" }}><IcoExpo e={e} />{e}</span> : null)
-const subAff = (n?: number | null, court = true) => (n ? `${CERCLES[n]} ${(court ? SUB_COURT : SUBSTRATS)[n]}` : "")
+const subAff = (n?: number | null, court = true) => (n ? (court ? SUB_COURT : SUBSTRATS)[n] : "")
 type Genres = Record<string, [string, string, [number | null, number, string, string] | null, string]>
 let ESPECES: Promise<Genres> | null = null
 type Lode = { acc: string[]; syn: Record<string, string>; nd: string[] }
@@ -547,7 +547,7 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
         const sansT = coll.filter((p) => p.t_min == null).length
         const inst = plantes.filter((p) => p.statut === "collection")
         const expo = EXPOS.map((e) => [e, inst.filter((p) => p.exposition === e).length] as [string, number])
-        const sub = [1, 2, 3, 4, 5].map((n) => [`${CERCLES[n]} ${SUB_COURT[n]}`, inst.filter((p) => p.substrat === n).length] as [string, number])
+        const sub = [1, 2, 3, 4, 5].map((n) => [SUB_COURT[n], inst.filter((p) => p.substrat === n).length] as [string, number])
         const an = (p: Plante) => (cleDate(p.semis).match(/^\d{4}/) || [""])[0]
         const lev = (l: Plante[]) => { const g = l.reduce((a, p) => a + (p.nb_graines || 0), 0), v = l.filter((p) => p.nb_graines).reduce((a, p) => a + (p.nb_leves || 0), 0); return { g, v, t: g ? Math.round((v / g) * 100) : 0 } }
         const annees = [...new Set(semis.map(an).filter(Boolean))].sort()
@@ -761,7 +761,7 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
                                 <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.origine ? fait(p.origine) : <>{texte(p, "origine", paysDef || "Pays ?", "text", 130)}{paysDef && ok("origine", paysDef)}</>}</td>
                                 <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.t_min != null ? fait(`${p.t_min} °C`) : <>{texte(p, "t_min", tDef != null ? String(tDef) : "?", "number", 70)}{tDef != null && ok("t_min", tDef)}</>}</td>
                                 <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.exposition ? fait(p.exposition) : <><select defaultValue="" style={{ ...entree, width: 120 }} onChange={(e) => e.target.value && enregistrer(p, "exposition", e.target.value)}><option value="">{eDef ? `(${eDef})` : "—"}</option>{EXPOS.map((x) => <option key={x}>{x}</option>)}</select>{eDef && ok("exposition", eDef)}</>}</td>
-                                <td style={cell}>{p.substrat ? fait(`${CERCLES[p.substrat]} ${SUB_COURT[p.substrat]}`) : <select defaultValue="" style={{ ...entree, width: 160 }} onChange={(e) => e.target.value && enregistrer(p, "substrat", Number(e.target.value))}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{CERCLES[n]} {SUB_COURT[n]}</option>)}</select>}</td>
+                                <td style={cell}>{p.substrat ? fait(SUB_COURT[p.substrat]) : <select defaultValue="" style={{ ...entree, width: 160 }} onChange={(e) => e.target.value && enregistrer(p, "substrat", Number(e.target.value))}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{SUB_COURT[n]}</option>)}</select>}</td>
                                 <td style={cell}>{p.statut === "semis" ? fait("semis " + (p.semis || "")) : p.acquis ? fait(p.acquis) : texte(p, "acquis", "Année", "text", 80)}</td>
                             </>}
                         </tr>
@@ -784,7 +784,7 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
                         {!p.origine && ligne("Pays", <>{plein(texte(p, "origine", paysDef || "Pays ?"))}{paysDef && ok("origine", paysDef)}</>)}
                         {p.t_min == null && ligne("Rusticité °C", <>{plein(texte(p, "t_min", tDef != null ? String(tDef) : "?", "number"))}{tDef != null && ok("t_min", tDef)}</>)}
                         {!p.exposition && ligne("Exposition", <><select defaultValue="" style={{ ...entree, width: "100%", fontSize: 16 }} onChange={(e) => e.target.value && enregistrer(p, "exposition", e.target.value)}><option value="">{eDef ? `(${eDef})` : "—"}</option>{EXPOS.map((x) => <option key={x}>{x}</option>)}</select>{eDef && ok("exposition", eDef)}</>)}
-                        {!p.substrat && ligne("Substrat", <select defaultValue="" style={{ ...entree, width: "100%", fontSize: 16 }} onChange={(e) => e.target.value && enregistrer(p, "substrat", Number(e.target.value))}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{CERCLES[n]} {SUB_COURT[n]}</option>)}</select>)}
+                        {!p.substrat && ligne("Substrat", <select defaultValue="" style={{ ...entree, width: "100%", fontSize: 16 }} onChange={(e) => e.target.value && enregistrer(p, "substrat", Number(e.target.value))}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{SUB_COURT[n]}</option>)}</select>)}
                         {p.statut === "collection" && !p.acquis && ligne("Acquise en", plein(texte(p, "acquis", "Année", "number")))}
                     </>}
                 </div>
@@ -999,7 +999,7 @@ function Fiche({ p, genres, client, email, auteur, onFermer }: { p: Plante; genr
                 {T("t_min", "Température minimale (°C)", "-5", "number")}
                 {S("exposition", "Exposition", EXPOS.map((e) => [e, e]))}
                 {S("arrosage", "Besoin en eau", ARROSAGES.map((e, i) => [e, `${e} (${i + 1} goutte${i ? "s" : ""})`]))}
-                {S("substrat", "Substrat", SUBSTRATS.slice(1).map((s, i) => [i + 1, `${CERCLES[i + 1]} ${s}`]))}
+                {S("substrat", "Substrat", SUBSTRATS.slice(1).map((s, i) => [i + 1, s]))}
             </div>
             {info?.[2] && <p style={{ margin: "8px 0 0", fontSize: 12, color: C.mute }}>Pré-rempli d’après la fiche du genre {g} : modifiable selon votre expérience.</p>}
 
