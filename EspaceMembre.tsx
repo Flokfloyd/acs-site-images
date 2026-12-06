@@ -1174,6 +1174,10 @@ function Discussion({ moi }: { moi: Adherent }) {
     const [envoi, setEnvoi] = React.useState(false)
     const fil = React.useRef<HTMLDivElement>(null)
     const enBas = React.useRef(true)
+    const [action, setAction] = React.useState<string | null>(null)
+    const zone = React.useRef<HTMLTextAreaElement>(null)
+    // la zone d'écriture grandit avec le texte (jusqu'à 5 lignes environ)
+    React.useEffect(() => { const el = zone.current; if (!el) return; el.style.height = "auto"; el.style.height = Math.min(140, Math.max(44, el.scrollHeight)) + "px" }, [texte])
     const auteur = [moi.prenom, moi.nom ? moi.nom.charAt(0).toUpperCase() + "." : ""].filter(Boolean).join(" ") || moi.email.split("@")[0]
     const minuterieVu = React.useRef<any>(null)
     const marquerVu = () => { const sec = sectionRef.current; clearTimeout(minuterieVu.current); minuterieVu.current = setTimeout(() => client.rpc("discussion_vue", { p_section: sec }).then(() => {}), 1500) }
@@ -1230,22 +1234,31 @@ function Discussion({ moi }: { moi: Adherent }) {
     const heure = (d: string) => new Date(d).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
     return (
         <div style={{ ...box, padding: 0, display: "flex", flexDirection: "column", height: "min(70vh, 640px)", minHeight: 380 }}>
-            {(visibles.length > 1 || admin) && <div style={{ padding: "12px 18px 10px", borderBottom: `1px solid ${C.line}`, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-                {visibles.map(({ cle: k, nom: t, acces }, i) => {
+            {/* sections : ligne 1 pour les adhérents (+ réglage), ligne 2 réservée aux administrateurs ; chaque ligne défile au doigt */}
+            {(() => {
+                const puce = ({ cle: k, nom: t }: SectionDisc) => {
                     const actif = section === k, n = nonLus[k] || 0
-                    return <React.Fragment key={k}>
-                        {acces === "admin" && visibles[i - 1]?.acces !== "admin" && <span style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: C.mute, margin: "0 4px 0 10px" }}>Administration</span>}
-                        <button onClick={() => changerSection(k)} style={{ ...small(), padding: "7px 12px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, borderColor: actif ? C.accent : C.line }}>
-                            {t}{n > 0 && !actif && <span style={{ background: "#0b0806", color: C.accent, border: `1px solid ${C.accent}`, fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
-                        </button>
-                    </React.Fragment>
-                })}
-                {admin && <button onClick={() => setReglage(!reglage)} title="Régler les sections" aria-label="Régler les sections" style={{ marginLeft: "auto", background: "transparent", border: "none", color: C.mute, cursor: "pointer", fontSize: 12, textDecoration: "underline", padding: 4 }}>Régler</button>}
-            </div>}
+                    return <button key={k} onClick={() => changerSection(k)} style={{ ...small(), flex: "none", whiteSpace: "nowrap", padding: "7px 12px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, borderColor: actif ? C.accent : C.line }}>
+                        {t}{n > 0 && !actif && <span style={{ background: "#0b0806", color: C.accent, border: `1px solid ${C.accent}`, fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
+                    </button>
+                }
+                const membres = visibles.filter((x) => x.acces !== "admin"), adm = visibles.filter((x) => x.acces === "admin")
+                const ligne: React.CSSProperties = { display: "flex", gap: 6, alignItems: "center", overflowX: "auto", scrollbarWidth: "none", padding: "10px 16px 0" }
+                if (membres.length < 2 && !admin) return null
+                return <div style={{ borderBottom: `1px solid ${C.line}`, paddingBottom: 10 }}>
+                    <div style={ligne}>
+                        {membres.map(puce)}
+                        {admin && <button onClick={() => setReglage(!reglage)} title="Régler les sections" aria-label="Régler les sections" style={{ marginLeft: "auto", flex: "none", background: "transparent", border: `1px solid ${reglage ? C.accent : "transparent"}`, color: C.mute, cursor: "pointer", fontSize: 16, padding: "4px 8px", lineHeight: 1 }}>⚙</button>}
+                    </div>
+                    {admin && adm.length > 0 && <div style={ligne}>
+                        <span style={{ flex: "none", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: C.mute, marginRight: 4 }}>Admin</span>
+                        {adm.map(puce)}
+                    </div>}
+                </div>
+            })()}
             {admin && reglage && <ReglageSections sections={sections} recharger={chargerSections} fermer={() => setReglage(false)} />}
-            <div style={{ padding: "14px 18px", borderBottom: `1px solid ${C.line}`, display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
-                <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{section === "generale" ? "Discussion des adhérents" : (courante?.acces === "admin" ? "Administration · " : "") + (courante?.nom || "")}</span>
-                <span style={{ ...muted, fontSize: 12, display: "inline-flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>{courante?.acces === "admin" ? "Réservé aux administrateurs du site" : "Visible par tous les adhérents · restons courtois"}</span>
+            <div style={{ padding: "7px 16px", borderBottom: `1px solid ${C.line}`, fontSize: 12, color: C.mute }}>
+                {courante?.acces === "admin" ? "Réservé aux administrateurs du site" : "Visible par tous les adhérents · restons courtois"}
             </div>
             <div ref={fil} onScroll={(e) => { const el = e.currentTarget; enBas.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60 }} style={{ flex: "1 1 auto", overflowY: "auto", padding: "12px 18px", display: "flex", flexDirection: "column", gap: 4 }}>
                 {msgs === null && <p style={muted}>Chargement…</p>}
@@ -1260,20 +1273,21 @@ function Discussion({ moi }: { moi: Adherent }) {
                             {nouveauJour && <div style={{ textAlign: "center", fontSize: 12, color: C.mute, margin: "14px 0 6px" }}>{jour(m.cree_le).replace(/^./, (c) => c.toUpperCase())}</div>}
                             <div style={{ display: "flex", flexDirection: "column", alignItems: mien ? "flex-end" : "flex-start", marginTop: suite ? 0 : 8 }}>
                                 {!suite && <div style={{ fontSize: 12, color: C.mute, margin: "0 2px 3px" }}>{mien ? "Vous" : m.auteur} · {heure(m.cree_le)}</div>}
-                                <div style={{ display: "flex", alignItems: "center", gap: 6, flexDirection: mien ? "row-reverse" : "row", maxWidth: "88%" }}>
-                                    <div style={{ background: mien ? C.accent : C.bg, color: mien ? C.accentDark : C.txt, border: mien ? "none" : `1px solid ${C.line}`, padding: "8px 12px", fontSize: 15, lineHeight: 1.45, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{m.texte}</div>
-                                    {(mien || admin) && <button onClick={() => supprimer(m)} title="Supprimer" aria-label="Supprimer ce message" style={{ background: "transparent", border: "none", color: C.mute, cursor: "pointer", fontSize: 16, padding: 2, opacity: 0.6 }}>×</button>}
-                                </div>
+                                {/* bulle : les vôtres à droite sur vert sombre ; un appui sur un message que vous pouvez retirer propose « Supprimer » */}
+                                <div onClick={() => (mien || admin) && setAction(action === m.id ? null : m.id)} style={{ maxWidth: "84%", background: mien ? "#2f3a29" : "#2a221c", color: C.txt, border: `1px solid ${mien ? "#4d6340" : C.line}`, padding: "8px 12px", fontSize: 15, lineHeight: 1.45, whiteSpace: "pre-wrap", overflowWrap: "anywhere", cursor: mien || admin ? "pointer" : "default" }}>{m.texte}</div>
+                                {action === m.id && (mien || admin) && <button onClick={() => { setAction(null); supprimer(m) }} style={{ background: "transparent", border: "none", color: C.danger, cursor: "pointer", fontSize: 12.5, padding: "4px 2px", textDecoration: "underline" }}>Supprimer ce message</button>}
                             </div>
                         </React.Fragment>
                     )
                 })}
             </div>
-            <div style={{ borderTop: `1px solid ${C.line}`, padding: 12, display: "flex", gap: 8, alignItems: "flex-end" }}>
-                <textarea value={texte} onChange={(e) => setTexte(e.target.value)} maxLength={1000} rows={1} placeholder="Votre message…"
+            <div style={{ borderTop: `1px solid ${C.line}`, padding: "10px 12px", display: "flex", gap: 8, alignItems: "flex-end", background: C.bg }}>
+                <textarea ref={zone} value={texte} onChange={(e) => setTexte(e.target.value)} maxLength={1000} rows={1} placeholder="Votre message…"
                     onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); envoyer() } }}
-                    style={{ ...input, resize: "none", minHeight: 46, maxHeight: 140, fontSize: 15 }} />
-                <button style={{ ...btn(), flex: "none", opacity: texte.trim() && !envoi ? 1 : 0.5 }} onClick={envoyer} disabled={!texte.trim() || envoi}>Envoyer</button>
+                    style={{ ...input, resize: "none", minHeight: 44, maxHeight: 140, fontSize: 16, lineHeight: 1.4 }} />
+                <button style={{ ...btn(), flex: "none", width: 46, height: 44, padding: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", opacity: texte.trim() && !envoi ? 1 : 0.5 }} onClick={envoyer} disabled={!texte.trim() || envoi} aria-label="Envoyer" title="Envoyer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </button>
             </div>
             {erreur && <div style={{ padding: "0 14px 12px" }}><Msg text={erreur} err /></div>}
         </div>
