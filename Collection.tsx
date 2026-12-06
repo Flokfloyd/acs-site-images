@@ -377,7 +377,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                         </span>
                     </div>
                 </>}
-                {(plantes.length > 0 || vue === "echanges") && <div style={etroit ? { display: "grid", gridTemplateColumns: outils ? "repeat(2, minmax(0, 1fr))" : "minmax(0, 1fr)", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}` } : { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}`, alignItems: "center" }}>
+                {(plantes.length > 0 || vue === "echanges") && <div style={etroit ? { display: "grid", gridTemplateColumns: outils ? "minmax(0, 1.6fr) minmax(0, 1fr)" : "minmax(0, 1fr)", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}` } : { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}`, alignItems: "center" }}>
                     {outils && <button style={{ ...bouton(), ...(etroit ? { width: "100%", padding: "10px 8px", whiteSpace: "nowrap" } : {}) }} onClick={() => setEdit(nouvelle())}>{vue === "semis" ? "+ Nouveau semis" : "+ Ajouter une plante"}</button>}
                     <Menu id="importer" titre="Importer" plein={etroit} ouvert={menu} setOuvert={setMenu} items={[
                         { t: "Fichier Excel…", d: "Votre tableau de collection ou de semis", fichier: (f: File) => importer(f) },
