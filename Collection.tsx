@@ -1245,9 +1245,9 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
                             {aVerifier.map((p, i) => {
                                 const choix = paysGenre(p), v = paysForce[p.id!] ?? paysPlante(p, genres) ?? ""
                                 return (
-                                    <div key={p.id} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(130px, 200px)", gap: 10, alignItems: "center", padding: "8px 12px", borderTop: i ? `1px solid ${C.line}` : "none", background: i % 2 ? ZEBRE : undefined }}>
-                                        <span style={{ fontSize: 14, minWidth: 0 }}><NomEspece p={p} />{p.origine ? <span style={{ display: "block", fontSize: 12, color: C.mute }}>Localité : {p.origine}</span> : null}{choix.length > 1 ? <span style={{ display: "block", fontSize: 12, color: C.mute }}>Genre présent en : {choix.join(", ")}</span> : null}</span>
-                                        <input list={`pays-${p.id}`} value={v} placeholder="Pays ?" onChange={(e) => setPaysForce((f) => ({ ...f, [p.id!]: e.target.value }))} style={{ ...champ, padding: "7px 10px", fontSize: 14, borderColor: v ? C.line : C.danger }} aria-label={`Pays pour ${p.espece}`} />
+                                    <div key={p.id} style={{ display: "flex", flexWrap: "wrap", gap: "6px 10px", alignItems: "center", padding: "10px 12px", borderTop: i ? `1px solid ${C.line}` : "none", background: i % 2 ? ZEBRE : undefined }}>
+                                        <span style={{ fontSize: 14, minWidth: 0, flex: "1 1 260px" }}><NomEspece p={p} />{p.origine ? <span style={{ display: "block", fontSize: 12, color: C.mute }}>Localité : {p.origine}</span> : null}{choix.length > 1 ? <span style={{ display: "block", fontSize: 12, color: C.mute }}>Genre présent en : {choix.join(", ")}</span> : null}</span>
+                                        <input list={`pays-${p.id}`} value={v} placeholder="Pays ?" onChange={(e) => setPaysForce((f) => ({ ...f, [p.id!]: e.target.value }))} style={{ ...champ, flex: "1 1 160px", width: "auto", minWidth: 0, padding: "7px 10px", fontSize: 16, borderColor: v ? C.line : C.danger }} aria-label={`Pays pour ${p.espece}`} />
                                         <datalist id={`pays-${p.id}`}>{choix.map((c) => <option key={c} value={c} />)}</datalist>
                                     </div>
                                 )
@@ -1255,8 +1255,8 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
                         </div>
                         <label style={{ ...ligne, marginTop: 12 }}><input type="checkbox" style={coche} checked={garderPays} onChange={(e) => setGarderPays(e.target.checked)} />Enregistrer ces pays dans les fiches sans localité</label>
                         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 16 }}>
-                            <button style={bouton()} onClick={validerPays}>Valider et imprimer</button>
-                            <button style={bouton(false)} onClick={() => setVerifPays(false)}>Revenir</button>
+                            <button style={{ ...bouton(), flex: "1 1 auto" }} onClick={validerPays}>Valider et imprimer</button>
+                            <button style={{ ...bouton(false), flex: "1 1 auto" }} onClick={() => setVerifPays(false)}>Revenir</button>
                         </div>
                     </div>
                 </div>, document.body)}
