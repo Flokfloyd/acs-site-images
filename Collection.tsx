@@ -344,15 +344,15 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             <div style={box}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
                     <h2 style={{ fontFamily: serif, fontSize: 26, lineHeight: 1.2, margin: 0, fontWeight: 600 }}>Collection</h2>
-                    {plantes.length > 0 && <span style={{ fontSize: 13, color: C.mute }}>{[`${plantes.length - nSemis} plante${plantes.length - nSemis > 1 ? "s" : ""}`, nSemis ? `${nSemis} semis` : "", nEch ? `${nEch} au troc` : ""].filter(Boolean).join(" · ")}</span>}
+                    {plantes.length > 0 && <span style={{ fontSize: 13, color: C.mute }}>{[(() => { const n = plantes.filter(enCollection).length; return `${n} fiche${n > 1 ? "s" : ""} en collection` })(), nSemis ? `${nSemis} lot${nSemis > 1 ? "s" : ""} de semis` : "", nEch ? `${nEch} au troc` : ""].filter(Boolean).join(" · ")}</span>}
                 </div>
                 <p style={{ margin: "6px 0 0", color: C.mute, fontSize: 14 }}>Visible de vous seul. {etroit ? "Touchez" : "Cliquez sur"} une plante pour ouvrir sa fiche. « À échanger » et « Graines à donner » la proposent aux autres adhérents dans l’onglet Troc.</p>
                 {/* volets : même présentation en onglets-pastilles que le reste de l'espace membre */}
-                <div role="tablist" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 16 }}>
+                <div role="tablist" style={etroit ? { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6, marginTop: 16 } : { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 16 }}>
                     <>
-                        {onglets.map(([k, t]) => <button key={k} role="tab" aria-selected={vue === k} onClick={() => { setVue(k); setEdit(null); setImp(null); setPdf(false); setTri({ k: k === "rusticite" ? "t_min" : k === "semis" ? "semis" : "espece", sens: 1 }) }} style={{ background: vue === k ? C.accent : "transparent", color: vue === k ? C.accentDark : C.txt, border: `1px solid ${vue === k ? C.accent : C.line}`, borderRadius: 0, padding: "8px 14px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}>{t}</button>)}
+                        {onglets.map(([k, t]) => <button key={k} role="tab" aria-selected={vue === k} onClick={() => { setVue(k); setEdit(null); setImp(null); setPdf(false); setTri({ k: k === "rusticite" ? "t_min" : k === "semis" ? "semis" : "espece", sens: 1 }) }} style={{ background: vue === k ? C.accent : "transparent", color: vue === k ? C.accentDark : C.txt, border: `1px solid ${vue === k ? C.accent : C.line}`, borderRadius: 0, padding: etroit ? "10px 6px" : "8px 14px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", ...(etroit ? { width: "100%", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" } : {}) }}>{t}</button>)}
                     </>
-                    {plantes.length > 0 && <div role="presentation" style={{ marginLeft: "auto" }}>{menuExport}</div>}
+                    {plantes.length > 0 && <div role="presentation" style={etroit ? { gridColumn: `span ${3 - (onglets.length % 3)}` } : { marginLeft: "auto" }}>{menuExport}</div>}
                 </div>
                 {outils && plantes.length > 0 && <>
                     {(plantes.length >= 8 || q || type) && <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14, alignItems: "center" }}>
@@ -363,7 +363,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                         {(new Set(plantes.map((p) => p.type || "Autre")).size > 1 || type) && <select value={type} onChange={(e) => setType(e.target.value)} style={{ ...champ, flex: etroit ? "1 1 100%" : "0 1 190px", width: "auto" }} aria-label="Type"><option value="">Tous les types</option>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>}
                     </div>}
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10, alignItems: "center" }}>
-                        {puces.length > 1 && puces.map(([k, t]) => <button key={k} title={k === "incomplete" ? (vue === "semis" ? "Semis levés dont le nombre de plants vivants n’est pas renseigné" : "Température, substrat, exposition ou origine manquants") : undefined} style={{ ...petit(drapeau === k), padding: "6px 11px" }} aria-pressed={drapeau === k} onClick={() => setDrapeau(k)}>{t}</button>)}
+                        {puces.length > 1 && puces.map(([k, t]) => <button key={k} title={k === "incomplete" ? (vue === "semis" ? "Semis levés dont le nombre de plants vivants n’est pas renseigné" : "Température, substrat, exposition ou origine manquants") : undefined} style={{ ...petit(drapeau === k), padding: etroit ? "9px 6px" : "6px 11px", ...(etroit ? { flex: puces.length > 2 ? "1 1 calc(50% - 3px)" : "1 1 0", minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } : {}) }} aria-pressed={drapeau === k} onClick={() => setDrapeau(k)}>{t}</button>)}
                         {deVue.length > 1 && <span style={{ display: "flex", alignItems: "center", gap: 6, flex: etroit ? "1 1 100%" : "0 0 auto", marginLeft: etroit ? 0 : "auto" }}>
                             <label htmlFor="acs-tri" style={{ fontSize: 13, color: C.mute, whiteSpace: "nowrap" }}>Trier par</label>
                             <select id="acs-tri" value={tri.k} onChange={(e) => setTri({ k: e.target.value, sens: tri.sens })} style={{ ...champ, width: "auto", flex: etroit ? "1 1 auto" : "0 0 auto", padding: "6px 10px", fontSize: 14 }}>
@@ -377,9 +377,9 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                         </span>
                     </div>
                 </>}
-                {(plantes.length > 0 || vue === "echanges") && <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}`, alignItems: "center" }}>
-                    {outils && <button style={bouton()} onClick={() => setEdit(nouvelle())}>{vue === "semis" ? "+ Nouveau semis" : "+ Ajouter une plante"}</button>}
-                    <Menu id="importer" titre="Importer" ouvert={menu} setOuvert={setMenu} items={[
+                {(plantes.length > 0 || vue === "echanges") && <div style={etroit ? { display: "grid", gridTemplateColumns: outils ? "repeat(2, minmax(0, 1fr))" : "minmax(0, 1fr)", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}` } : { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.line}`, alignItems: "center" }}>
+                    {outils && <button style={{ ...bouton(), ...(etroit ? { width: "100%", padding: "10px 8px", whiteSpace: "nowrap" } : {}) }} onClick={() => setEdit(nouvelle())}>{vue === "semis" ? "+ Nouveau semis" : "+ Ajouter une plante"}</button>}
+                    <Menu id="importer" titre="Importer" plein={etroit} ouvert={menu} setOuvert={setMenu} items={[
                         { t: "Fichier Excel…", d: "Votre tableau de collection ou de semis", fichier: (f: File) => importer(f) },
                         { t: "Commande de graines…", d: "Facture ADBLPS, SuccSeed, Köhres, Cono, Uhlig", f: () => { setCmd(true); setEtq(false); setPdf(false) } },
                         { t: "Mode d’emploi et modèle", d: "Fichier Excel à remplir", f: () => setAide(true) },
