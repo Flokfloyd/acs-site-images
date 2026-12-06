@@ -223,7 +223,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
     const outils = vue !== "echanges" && vue !== "synthese"
 
     const cherche = (p: Plante) => !q || sansAccent([p.espece, p.origine, p.n_collecte, p.code, p.fournisseur, p.reference, p.notes].join(" ")).includes(sansAccent(q))
-    const incomplete = (p: Plante) => (p.statut === "semis" ? (p.nb_leves ?? 0) >= 1 && p.nb_vivants == null : p.t_min == null || !p.substrat || !p.exposition || !p.origine)
+    const incomplete = (p: Plante) => (p.statut === "semis" ? (p.nb_leves ?? 0) >= 1 && p.nb_vivants == null : p.t_min == null || !p.substrat || !p.exposition || !p.origine || (p.statut === "collection" && !p.acquis))
     const garde = (p: Plante) => (!type || (p.type || "Autre") === type) && cherche(p) && (drapeau === "echange" ? !!p.a_echanger : drapeau === "graines" ? !!p.graines_a_donner : drapeau === "incomplete" ? incomplete(p) : true)
     const dansVue = (p: Plante, v: Vue) => (v === "collection" ? (avecSemis ? enCollection(p) : p.statut === "collection") : v === "semis" ? p.statut === "semis" : enCollection(p))
     const liste = plantes.filter((p) => dansVue(p, vue) && garde(p))
@@ -408,7 +408,12 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                                 <button style={{ ...bouton(false), border: "none", textDecoration: "underline", textUnderlineOffset: 3 }} onClick={() => setAide(true)}>Mode d’emploi et modèle à remplir</button>
                             </div>
                         </div>
-                    ) : liste.length === 0 ? <p style={{ margin: 0, color: C.mute, padding: etroit ? 16 : 0, background: etroit ? C.panel : undefined }}>Aucune plante ne correspond.{drapeau || q || type ? <> <button style={{ ...petit(), marginLeft: 8 }} onClick={() => { setDrapeau(""); setQ(""); setType("") }}>Effacer les filtres</button></> : null}</p>
+                    ) : drapeau === "incomplete" && liste.length ? <Completer l={triee} vue={vue} genres={genres} etroit={etroit} enregistrer={async (p, k, v) => {
+                        setPlantes((l) => l && l.map((x) => (x.id === p.id ? { ...x, [k]: v } : x)))
+                        const { error } = await client.from("plantes").update({ [k]: v }).eq("id", p.id)
+                        if (error) { setMsg("Modification impossible : " + error.message); charger() }
+                    }} onOuvrir={setEdit} />
+                    : liste.length === 0 ? <p style={{ margin: 0, color: C.mute, padding: etroit ? 16 : 0, background: etroit ? C.panel : undefined }}>Aucune plante ne correspond.{drapeau || q || type ? <> <button style={{ ...petit(), marginLeft: 8 }} onClick={() => { setDrapeau(""); setQ(""); setType("") }}>Effacer les filtres</button></> : null}</p>
                         : groupes.map(([g, l]) => {
                             let reste = limite
                             const vis = l.slice(0, Math.max(0, reste))
@@ -693,6 +698,60 @@ function PanneauPDF({ plantes, vue, garde, filtreTxt, grouper, auteur, onFermer 
 }
 
 // ---------- tableau (ordinateur) ----------
+// COMPLÉTER LES FICHES — un tableau avec seulement les champs vides, à remplir directement (enregistré à chaque champ)
+// les valeurs proposées par défaut (genre) sont celles que les étiquettes utiliseraient : on peut les valider d’un clic
+function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plante[]; vue: Vue; genres: Genres; etroit: boolean; enregistrer: (p: Plante, k: string, v: any) => Promise<void>; onOuvrir: (p: Plante) => void }) {
+    const semis = vue === "semis"
+    const cell: React.CSSProperties = { padding: "6px 8px", borderBottom: `1px solid ${C.line}`, verticalAlign: "middle" }
+    const entree: React.CSSProperties = { ...champ, padding: "6px 8px", fontSize: 13.5 }
+    const valider = (p: Plante, k: string, brut: string) => {
+        const t = brut.trim(); if (!t) return
+        const v = k === "t_min" || k === "nb_vivants" ? Number(t.replace(",", ".").replace("−", "-")) : t
+        if (typeof v === "number" && isNaN(v)) return
+        enregistrer(p, k, v)
+    }
+    // appelée comme fonction (et non comme composant) : le champ n’est pas recréé à chaque enregistrement, le curseur reste en place
+    const texte = (p: Plante, k: string, ph?: string, type = "text", larg = 110) => (
+        <input key={p.id + k} type={type} defaultValue="" placeholder={ph} style={{ ...entree, width: larg }} onBlur={(e) => valider(p, k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur() }} />
+    )
+    const fait = (v: React.ReactNode) => <span style={{ color: C.mute, fontSize: 13 }}>{v}</span>
+    const lignes = l.slice(0, 400)
+    return (
+        <div>
+            <p style={{ margin: "0 0 10px", fontSize: 13.5, color: C.mute }}>{semis
+                ? "Indiquez le nombre de plants vivants de chaque lot : la fiche passe en collection quand le semis a plus d’un an."
+                : "Seuls les champs vides sont à remplir ; chaque saisie est enregistrée en quittant le champ. En gris clair, la valeur que l’étiquette utiliserait par défaut (d’après le genre) : « OK » la retient."}</p>
+            <div style={{ overflowX: "auto" }}>
+                <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13.5, minWidth: etroit ? 640 : 0 }}>
+                    <thead><tr style={{ textAlign: "left", color: C.mute, fontSize: 12 }}>
+                        {(semis ? ["N°", "Espèce", "Semé le", "Levées", "Vivants"] : ["N°", "Espèce", "Pays / localité", "Rusticité °C", "Exposition", "Substrat", "Acquise en"]).map((t) => <th key={t} style={{ ...cell, fontWeight: 500 }}>{t}</th>)}
+                    </tr></thead>
+                    <tbody>{lignes.map((p) => {
+                        const tDef = p.t_min == null ? tempEtiquette(p) : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
+                        const ok = (k: string, v: any) => <button style={{ ...petit(), marginLeft: 6, padding: "3px 8px" }} title="Retenir cette valeur" onClick={() => enregistrer(p, k, v)}>OK</button>
+                        return <tr key={p.id}>
+                            <td style={{ ...cell, whiteSpace: "nowrap", color: C.mute }}>{p.code || "—"}</td>
+                            <td style={cell}><button onClick={() => onOuvrir(p)} title="Ouvrir la fiche complète" style={{ background: "none", border: "none", padding: 0, color: C.txt, cursor: "pointer", textAlign: "left", font: "inherit" }}><NomEspece p={p} /></button></td>
+                            {semis ? <>
+                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{fait(p.semis)}</td>
+                                <td style={cell}>{fait(p.nb_leves ?? "—")}</td>
+                                <td style={cell}>{p.nb_vivants != null ? fait(p.nb_vivants) : texte(p, "nb_vivants", String(p.nb_leves ?? ""), "number", 80)}</td>
+                            </> : <>
+                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.origine ? fait(p.origine) : <>{texte(p, "origine", paysDef || "Pays ?", "text", 130)}{paysDef && ok("origine", paysDef)}</>}</td>
+                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.t_min != null ? fait(`${p.t_min} °C`) : <>{texte(p, "t_min", tDef != null ? String(tDef) : "?", "number", 70)}{tDef != null && ok("t_min", tDef)}</>}</td>
+                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.exposition ? fait(p.exposition) : <><select defaultValue="" style={{ ...entree, width: 120 }} onChange={(e) => e.target.value && enregistrer(p, "exposition", e.target.value)}><option value="">{eDef ? `(${eDef})` : "—"}</option>{EXPOS.map((x) => <option key={x}>{x}</option>)}</select>{eDef && ok("exposition", eDef)}</>}</td>
+                                <td style={cell}>{p.substrat ? fait(`${CERCLES[p.substrat]} ${SUB_COURT[p.substrat]}`) : <select defaultValue="" style={{ ...entree, width: 160 }} onChange={(e) => e.target.value && enregistrer(p, "substrat", Number(e.target.value))}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{CERCLES[n]} {SUB_COURT[n]}</option>)}</select>}</td>
+                                <td style={cell}>{p.statut === "semis" ? fait("semis " + (p.semis || "")) : p.acquis ? fait(p.acquis) : texte(p, "acquis", "Année", "text", 80)}</td>
+                            </>}
+                        </tr>
+                    })}</tbody>
+                </table>
+            </div>
+            {l.length > lignes.length && <p style={{ margin: "10px 0 0", fontSize: 13, color: C.mute }}>{l.length - lignes.length} autres fiches : elles apparaîtront à mesure que celles-ci seront complétées.</p>}
+        </div>
+    )
+}
+
 function Tableau({ l, cols, tri, setTri, onOuvrir, basculer, vue }: { l: Plante[]; cols: Col[]; tri: { k: string; sens: 1 | -1 }; setTri: (t: any) => void; onOuvrir: (p: Plante) => void; basculer: (p: Plante, k: "a_echanger" | "graines_a_donner") => void; vue: Vue }) {
     const cases = vue !== "rusticite"
     const largeur = cols.reduce((a, c) => a + (c.w || 100), 0) + (cases ? 176 : 0)
