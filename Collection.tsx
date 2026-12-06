@@ -384,7 +384,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                         {(new Set(plantes.map((p) => p.type || "Autre")).size > 1 || type) && <select value={type} onChange={(e) => setType(e.target.value)} style={{ ...champ, flex: etroit ? "1 1 100%" : "0 1 190px", width: "auto" }} aria-label="Type"><option value="">Tous les types</option>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>}
                     </div>}
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10, alignItems: "center" }}>
-                        {puces.length > 1 && puces.map(([k, t]) => <button key={k} title={k === "incomplete" ? (vue === "semis" ? "Semis levés dont le nombre de plants vivants n’est pas renseigné" : "Température, substrat, exposition ou origine manquants") : undefined} style={{ ...petit(drapeau === k), padding: etroit ? "9px 6px" : "6px 11px", ...(etroit ? { flex: puces.length > 2 ? "1 1 calc(50% - 3px)" : "1 1 0", minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } : {}) }} aria-pressed={drapeau === k} onClick={() => setDrapeau(k)}>{t}</button>)}
+                        {puces.length > 1 && puces.map(([k, t]) => <button key={k} title={k === "incomplete" ? (vue === "semis" ? "Semis levés dont le nombre de plants vivants n’est pas renseigné" : "Température, substrat, exposition ou origine manquants") : undefined} style={{ ...petit(drapeau === k), padding: etroit ? "9px 6px" : "6px 11px", ...(etroit ? { flex: "1 1 auto", whiteSpace: "nowrap" } : {}) }} aria-pressed={drapeau === k} onClick={() => setDrapeau(k)}>{t}</button>)}
                         {deVue.length > 1 && <span style={{ display: "flex", alignItems: "center", gap: 6, flex: etroit ? "1 1 100%" : "0 0 auto", marginLeft: etroit ? 0 : "auto" }}>
                             <label htmlFor="acs-tri" style={{ fontSize: 13, color: C.mute, whiteSpace: "nowrap" }}>Trier par</label>
                             <select id="acs-tri" value={tri.k} onChange={(e) => setTri({ k: e.target.value, sens: tri.sens })} style={{ ...champ, width: "auto", flex: etroit ? "1 1 auto" : "0 0 auto", padding: "6px 10px", fontSize: 14 }}>
@@ -1267,9 +1267,9 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
             <p style={{ margin: "6px 0 0", fontSize: 14, color: C.mute }}>Planche A4 de 44 étiquettes (gabarit LINAD). Cochez les plantes à imprimer, de la collection comme des semis : la sélection se garde quand on change d’onglet.</p>
 
             <Etape n={1} titre="Choisir les plantes">
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6 }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {([["collection", `Collection (${collectionTriee.length})`], ["semis", `Semis (${semisTries.length})`], ["affichee", `Liste affichée (${liste.length})`]] as [SourceEtq, string][]).map(([k, t]) => (
-                        <button key={k} onClick={() => { setOnglet(k); setLot("") }} style={{ ...petit(), background: onglet === k ? C.accent : "transparent", color: onglet === k ? C.accentDark : C.txt, borderColor: onglet === k ? C.accent : C.line, fontWeight: onglet === k ? 600 : 400 , width: "100%", justifyContent: "center", textAlign: "center", padding: "8px 4px", lineHeight: 1.25, whiteSpace: "normal"}}>{t}</button>))}
+                        <button key={k} onClick={() => { setOnglet(k); setLot("") }} style={{ ...petit(), background: onglet === k ? C.accent : "transparent", color: onglet === k ? C.accentDark : C.txt, borderColor: onglet === k ? C.accent : C.line, fontWeight: onglet === k ? 600 : 400 , flex: "1 1 auto", justifyContent: "center", textAlign: "center", padding: "8px 10px", lineHeight: 1.25}}>{t}</button>))}
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 230px), 1fr))", gap: 10, marginTop: 10 }}>
                     <input value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher (nom, n° de collecte, localité…)" style={champ} aria-label="Rechercher une plante" />
@@ -1542,7 +1542,7 @@ function Bourse({ client, email }: { client: any; email: string }) {
             <p style={{ margin: "0 0 12px", color: C.mute, fontSize: 14 }}>Plantes et graines proposées par les adhérents. L’adresse de contact n’apparaît que pour les membres inscrits dans l’annuaire ; sinon, retrouvez-les dans la discussion ou lors d’une sortie.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une espèce, un adhérent…" style={{ ...champ, flex: "1 1 100%", width: "auto" }} />
-                {([["", "Tout"], ["plantes", "Plantes à échanger"], ["graines", "Graines à donner"]] as const).map(([k, t]) => <button key={k} style={{ ...petit(quoi === k), flex: "1 1 0", minWidth: 0, padding: "8px 4px", lineHeight: 1.25, whiteSpace: "normal", textAlign: "center" }} onClick={() => setQuoi(k)}>{t}</button>)}
+                <div style={{ display: "flex", gap: 6, width: "100%" }}>{([["", "Tout"], ["plantes", "Plantes à échanger"], ["graines", "Graines à donner"]] as const).map(([k, t]) => <button key={k} style={{ ...petit(quoi === k), flex: k ? "1 1 0" : "none", minWidth: 0, padding: k ? "8px 8px" : "8px 16px", lineHeight: 1.25, textAlign: "center", whiteSpace: "normal" }} onClick={() => setQuoi(k)}>{t}</button>)}</div>
             </div>
             {vis.length === 0 ? <p style={{ margin: 0, color: C.mute }}>Rien de proposé pour l’instant. Cochez « À échanger » ou « Graines à donner » dans votre collection pour lancer le troc.</p> : (
                 <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)" }}>

@@ -208,13 +208,13 @@ type Proposition = { id?: string; titre: string; chapo: string; corps: string; p
 // téléphone : boutons du haut à parts égales, actions en pleine largeur, sections de discussion sur une ligne qui défile,
 // sous-onglets et barres d'outils à parts égales
 const CSS_MOBILE = `@media (max-width: 640px) {
-.acs-em .acs-em-duo { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
-.acs-em .acs-em-duo > * { text-align: center; justify-content: center; }
+.acs-em .acs-em-duo { width: 100%; flex-wrap: nowrap !important; }
+.acs-em .acs-em-duo > * { flex: 1 1 auto; text-align: center; justify-content: center; }
 .acs-em .acs-em-action { width: 100%; justify-content: center; }
 .acs-em .acs-em-defile { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .acs-em .acs-em-defile::-webkit-scrollbar { display: none; }
 .acs-em .acs-em-defile > * { flex: none; white-space: nowrap; }
-.acs-em [role="tablist"].acs-em-sous { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.acs-em [role="tablist"].acs-em-sous > * { flex: 1 1 auto; }
 .acs-em .acs-em-barre { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .acs-em .acs-em-nombre { max-width: none !important; }
 }`
@@ -1230,7 +1230,7 @@ function Discussion({ moi }: { moi: Adherent }) {
     const heure = (d: string) => new Date(d).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
     return (
         <div style={{ ...box, padding: 0, display: "flex", flexDirection: "column", height: "min(70vh, 640px)", minHeight: 380 }}>
-            {(visibles.length > 1 || admin) && <div className="acs-em-defile" style={{ padding: "12px 18px 10px", borderBottom: `1px solid ${C.line}`, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+            {(visibles.length > 1 || admin) && <div style={{ padding: "12px 18px 10px", borderBottom: `1px solid ${C.line}`, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
                 {visibles.map(({ cle: k, nom: t, acces }, i) => {
                     const actif = section === k, n = nonLus[k] || 0
                     return <React.Fragment key={k}>
@@ -1343,8 +1343,8 @@ function Annuaire() {
             <span style={{ fontFamily: serif, fontSize: 18, fontWeight: 600, lineHeight: 1.25 }}>{[f.prenom, f.nom].filter(Boolean).join(" ")}</span>
             {f.conjoint && <span style={{ color: C.mute, fontSize: 13 }}>et {f.conjoint}</span>}
             <span style={{ color: C.accent, fontSize: 13, letterSpacing: "0.02em" }}>{f.ville}{f.code_postal ? ` (${f.code_postal.slice(0, 2)})` : ""}</span>
-            <a href={`mailto:${f.email}`} style={{ color: C.accent, textDecoration: "none", fontSize: 14, wordBreak: "break-all", marginTop: 6 }}>{f.email}</a>
-            {f.telephone && <a href={`tel:${f.telephone.replace(/\s/g, "")}`} style={{ color: C.accent, textDecoration: "none", fontSize: 14 }}>{f.telephone}</a>}
+            <a href={`mailto:${f.email}`} style={{ color: C.txt, textDecoration: "none", fontSize: 14, wordBreak: "break-all", marginTop: 6 }}>{f.email}</a>
+            {f.telephone && <a href={`tel:${f.telephone.replace(/\s/g, "")}`} style={{ color: C.txt, textDecoration: "none", fontSize: 14, opacity: 0.85 }}>{f.telephone}</a>}
         </div>
     )
     const grille = (fs: Fiche[]) => <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12 }}>{fs.map(fiche)}</div>
