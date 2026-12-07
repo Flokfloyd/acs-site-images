@@ -7,7 +7,7 @@
 import * as React from "react"
 import type { ComponentType } from "react"
 import { createPortal } from "react-dom"
-import { sb, SUPABASE_URL, SUPABASE_ANON_KEY } from "./AcsBase.tsx"
+import { sb, SUPABASE_URL, SUPABASE_ANON_KEY, estAdmin } from "./AcsBase.tsx"
 
 const VERT = "#9bbd8a", SOMBRE = "#15100d", PANNEAU = "#241c17", ENCRE = "#f6f0e6", MUTE = "rgba(246,240,230,0.66)", LIGNE = "rgba(246,240,230,0.16)"
 const CACHE = "acs-textes-site"
@@ -83,7 +83,7 @@ function verifierEdition() {
     } catch (e) {}
     if (!demande) return
     const c = sb(); if (!c) return
-    c.rpc("est_admin").then(({ data }: any) => { if (data === true) changer({ edition: true }) }, () => {})
+    c.auth.getSession().then(({ data: d }: any) => estAdmin(String(d?.session?.user?.email || ""))).then((ok: boolean) => { if (ok) changer({ edition: true }) }, () => {})
 }
 export function quitterEdition() {
     try { sessionStorage.removeItem(CLE_EDITION) } catch (e) {}

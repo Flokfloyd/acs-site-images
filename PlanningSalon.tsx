@@ -302,7 +302,8 @@ export function TachesBenevoles({ client, moi, evenement, seul, evenements }: { 
     const [msg, setMsg] = React.useState<{ t: string; err: boolean } | null>(null)
     const [occupe, setOccupe] = React.useState(false)
     React.useEffect(() => {
-        if (!cacheReglage) cacheReglage = client.from("salon_reglages").select("*").order("edition", { ascending: false }).limit(1)
+        // une vraie promesse (une requête Supabase se relancerait à chaque .then())
+        if (!cacheReglage) cacheReglage = client.from("salon_reglages").select("*").order("edition", { ascending: false }).limit(1).then((r: any) => r)
         cacheReglage.then((r: any) => setReg(r?.data?.[0] ?? null))
     }, [])
     const recharger = React.useCallback(async () => setD(await chargerPlanning(client)), [client])

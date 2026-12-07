@@ -3,7 +3,7 @@
 // Les numéros ajoutés par les admins dans l’espace membre viennent de la base et se lisent depuis leur PDF.
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb } from "./AcsBase.tsx"
+import { sb, pagesAcces, estMembre, memoLire, memoEcrire } from "./AcsBase.tsx"
 import { useLiensPrives, urlPage, useLienPdf, estPrive, apercuPdf } from "./SemestrielsAcces.tsx"
 
 const APERCU = 5 // pages lisibles sans être adhérent (les suivantes sont dans un espace privé : voir SemestrielsAcces)
@@ -74,12 +74,14 @@ export default function Semestriels(props: { hauteurMax: number }) {
     const [bloque, setBloque] = React.useState(false)
     React.useEffect(() => {
         const c = sb(); if (!c) return
+        if (memoLire("porte:semestriels-lecture")) setLimite(null)
         const verifier = async (se: any) => {
-            const { data: a } = await c.from("pages_acces").select("reserve").eq("page", "semestriels").maybeSingle()
-            if (a && a.reserve === false) return setLimite(null)
-            if (!se) return setLimite(APERCU)
-            const { data } = await c.rpc("est_membre")
-            setLimite(data === true ? null : APERCU)
+            const a = (await pagesAcces()).find((r) => r.page === "semestriels")
+            if (a && a.reserve === false) { memoEcrire("porte:semestriels-lecture", 1); return setLimite(null) }
+            if (!se) { memoEcrire("porte:semestriels-lecture", null); return setLimite(APERCU) }
+            const ok = await estMembre(String(se.user?.email || ""))
+            memoEcrire("porte:semestriels-lecture", ok ? 1 : null)
+            setLimite(ok ? null : APERCU)
         }
         c.auth.getSession().then(({ data }: any) => verifier(data.session))
         const { data } = c.auth.onAuthStateChange((_e: any, se: any) => verifier(se))

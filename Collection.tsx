@@ -2,7 +2,7 @@
 // Utilisé comme onglet de l’espace membre. Base d’espèces légère chargée à la demande depuis un CDN.
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { C, font, serif } from "./AcsBase.tsx"
+import { C, font, serif, Squelette } from "./AcsBase.tsx"
 import { COTE_MONDE, GENRES as GENRES_CARTE, pt } from "./CarteMonde.tsx"
 
 const URL_ESPECES = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@c2a171f/data/especes.json"
@@ -236,7 +236,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
     }
 
     if (err) return <div ref={ref} style={box}><p style={{ margin: 0, color: C.mute }}>{err}</p></div>
-    if (!plantes) return <div ref={ref} style={box}><p style={{ margin: 0, color: C.mute }}>Chargement de votre collection…</p></div>
+    if (!plantes) return <div ref={ref} style={box}><Squelette lignes={10} hauteur={420} /></div>
 
     const nSemis = plantes.filter((p) => p.statut === "semis").length
     const nEch = plantes.filter((p) => p.a_echanger || p.graines_a_donner).length

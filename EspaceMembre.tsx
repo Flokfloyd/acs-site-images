@@ -1,9 +1,8 @@
 // EspaceMembre.tsx — connexion par e-mail + code, espace adhérent, gestion admin
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb as sbReel, C, font, serif } from "./AcsBase.tsx"
+import { sb as sbReel, C, font, serif, partage, memoLire, memoEcrire, Squelette } from "./AcsBase.tsx"
 import { demoClient } from "./AcsDemo.tsx"
-import { COTE, pt } from "./CarteBretagne.tsx"
 import { GALERIE, type Photo } from "./GalerieAccueil.tsx"
 // la collection (et sa carte du monde) n'est chargée qu'à l'ouverture de « Ma collection »
 const Collection = React.lazy(() => import("./Collection.tsx"))
@@ -13,7 +12,9 @@ class ErreurChargement extends React.Component<{ children: any }, { err: boolean
     render() { return this.state.err ? <div style={{ ...box, textAlign: "center" }}><p style={muted}>La collection n’a pas pu se charger.</p><button style={{ ...btn(), marginTop: 12 }} onClick={() => location.reload()}>Recharger la page</button></div> : this.props.children }
 }
 import { NavSections, type Rubrique } from "./NavSections.tsx"
-import { TachesBenevoles } from "./PlanningSalon.tsx"
+// chargés seulement quand ils s’affichent (carte du salon, planning des bénévoles) : l’espace membre s’ouvre plus vite
+const TachesBenevolesDiffere = React.lazy(() => import("./PlanningSalon.tsx").then((m) => ({ default: m.TachesBenevoles })))
+const TachesBenevoles = (p: any) => <React.Suspense fallback={null}><TachesBenevolesDiffere {...p} /></React.Suspense>
 
 // En mode démo (aperçu dans l’éditeur), toutes les fonctions utilisent un faux client en mémoire
 let clientDemo: any = null
@@ -40,11 +41,13 @@ export default function EspaceMembre(props: { lienSemestriels: string; demo: "no
     const demoRef = React.useRef<any>(null)
     if (props.demo && props.demo !== "non") { if (!demoRef.current || demoRef.current.mode !== props.demo) demoRef.current = { mode: props.demo, c: demoClient(props.demo) }; clientDemo = demoRef.current.c } else clientDemo = null
     const client = sb()
-    const [ready, setReady] = React.useState(false)
+    // session gardée par le navigateur : connue dès le premier affichage, sans attendre la bibliothèque
+    const sessionLocale = React.useMemo(() => { try { if (props.demo && props.demo !== "non") return null; const v = JSON.parse(localStorage.getItem("acs-auth") || "null"); return (v?.user?.email || v?.currentSession?.user?.email || null) as string | null } catch (e) { return null } }, [])
+    const [ready, setReady] = React.useState(!!sessionLocale)
     const [email, setEmail] = React.useState("")
     const [moi, setMoi] = React.useState<Adherent | null | undefined>(undefined)
     const [erreur, setErreur] = React.useState<string | null>(null)
-    const [sessionEmail, setSessionEmail] = React.useState<string | null>(null)
+    const [sessionEmail, setSessionEmail] = React.useState<string | null>(sessionLocale)
 
     React.useEffect(() => {
         if (!client) { setReady(true); return }
@@ -56,14 +59,17 @@ export default function EspaceMembre(props: { lienSemestriels: string; demo: "no
     React.useEffect(() => {
         if (!client || !sessionEmail) { setMoi(null); return }
         let fini = false
-        setMoi(undefined)
+        // profil de la dernière visite : l’espace s’affiche tout de suite, la fiche à jour arrive juste après
+        const cleMoi = "moi:" + sessionEmail.toLowerCase()
+        setMoi(props.demo && props.demo !== "non" ? undefined : memoLire<Adherent>(cleMoi) ?? undefined)
         const essai = async (n: number) => {
             const delai = new Promise<any>((r) => setTimeout(() => r({ data: null, error: { message: "délai dépassé" } }), 6000))
             const { data, error } = await Promise.race([client.from("adherents").select("*").eq("email", sessionEmail.toLowerCase()).maybeSingle(), delai])
             if (error) { console.warn("[ACS] lecture adhérent :", error); setErreur([error.code, error.message, error.details, error.hint].filter(Boolean).join(" · ")) } else setErreur(null)
             if (fini) return
             if ((error || !data) && n < 3) { setTimeout(() => essai(n + 1), 700 * (n + 1)); return }
-            setMoi((data as Adherent) ?? null)
+            setMoi((data as Adherent) ?? (error ? memoLire<Adherent>(cleMoi) : null) ?? null)
+            if (data && !(props.demo && props.demo !== "non")) memoEcrire(cleMoi, data)
         }
         essai(0)
         return () => { fini = true }
@@ -71,10 +77,11 @@ export default function EspaceMembre(props: { lienSemestriels: string; demo: "no
 
     const wrap = (children: React.ReactNode) => <div className="acs-large" style={{ width: "100%", maxWidth: "100%", minWidth: 0, contain: "inline-size", overflowWrap: "anywhere", overflowX: "clip", color: C.txt, ...font }}><style>{".acs-large input,.acs-large select,.acs-large textarea{max-width:100%;min-width:0;box-sizing:border-box}.acs-large img{max-width:100%}.acs-large *{scrollbar-width:thin;scrollbar-color:rgba(246,240,230,.32) transparent}.acs-large ::-webkit-scrollbar{width:8px;height:8px}.acs-large ::-webkit-scrollbar-track{background:transparent}.acs-large ::-webkit-scrollbar-thumb{background:rgba(246,240,230,.28);border-radius:0}.acs-large ::-webkit-scrollbar-thumb:hover{background:rgba(246,240,230,.5)}.acs-large ::-webkit-scrollbar-corner{background:transparent}.acs-large select option{background:#15100d;color:#f6f0e6}"}</style>{children}</div>
 
-    if (!client) return wrap(<div style={box}><p style={muted}>Chargement…</p></div>) // page pré-générée côté serveur : la base se branche dans le navigateur
-    if (!ready) return wrap(<div style={box}><p style={muted}>Chargement…</p></div>)
+    const attente = wrap(<div style={box}><Squelette lignes={6} hauteur="40vh" /></div>)
+    if (!client) return attente // page pré-générée côté serveur : la base se branche dans le navigateur
+    if (!ready) return attente
     if (!sessionEmail) return wrap(<Connexion email={email} setEmail={setEmail} />)
-    if (moi === undefined) return wrap(<div style={box}><p style={muted}>Chargement de votre espace…</p></div>)
+    if (moi === undefined) return attente
     if (!moi) return wrap(<div style={box}><h2 style={h2}>Adresse non reconnue</h2><p style={muted}>{sessionEmail} ne figure pas (ou plus) dans la liste des adhérents. Contactez le bureau de l’association.</p>{erreur && <p style={{ ...muted, fontSize: 12, marginTop: 12, opacity: 0.7 }}>Détail technique : {erreur}</p>}<div style={{ marginTop: 20 }}><button style={btn(false)} onClick={() => client.auth.signOut()}>Se déconnecter</button></div></div>)
     return wrap(<Tableau moi={moi} lienSemestriels={props.lienSemestriels} />)
 }
@@ -362,6 +369,9 @@ async function monEmail(): Promise<string> {
 }
 const filtreEmail = (e: string) => e.replace(/([\\%_])/g, "\\$1")
 async function compterSondages(): Promise<number> {
+    return partage("sondages-a-faire", compterSondagesBase, 4000)
+}
+async function compterSondagesBase(): Promise<number> {
     const c = sb(); if (!c) return 0
     const em = filtreEmail(await monEmail())
     const [{ data: so }, { data: re }] = await Promise.all([c.from("sondages").select("id,ouvert,cloture_le"), c.from("reponses").select("sondage_id").ilike("email", em)])
@@ -395,7 +405,7 @@ function Sondages({ moi }: { moi: Adherent }) {
         if (ids.length) { const { data: ev } = await client.from("evenements").select("id,titre,date_label").in("id", ids); setEvts(Object.fromEntries((ev ?? []).map((e: any) => [e.id, e]))) }
     }, [])
     React.useEffect(() => { charger() }, [charger])
-    if (!liste) return <div style={box}><p style={muted}>Chargement…</p></div>
+    if (!liste) return <div style={box}><Squelette lignes={4} /></div>
     if (!liste.length) return <div style={box}><p style={muted}>Aucun sondage en cours pour le moment.</p></div>
     return (
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
@@ -566,9 +576,12 @@ function PaveDate({ e, vert, etroit }: { e: any; vert: boolean; etroit: boolean 
 export function Evenements({ moi }: { moi: any }) {
     const etroit = useEcranEtroit()
     const client = sb()!
-    const [evts, setEvts] = React.useState<any[] | null>(null)
-    const [mes, setMes] = React.useState<any[]>([])
-    const [prises, setPrises] = React.useState<Record<string, number>>({})
+    // agenda de la dernière visite : affiché tout de suite, rafraîchi juste après
+    const cleAgenda = clientDemo ? "" : "agenda:" + (memoLire<string>("derniere-session") || "")
+    const vu = cleAgenda ? memoLire<any>(cleAgenda) : null
+    const [evts, setEvts] = React.useState<any[] | null>(vu?.evts ?? null)
+    const [mes, setMes] = React.useState<any[]>(vu?.mes ?? [])
+    const [prises, setPrises] = React.useState<Record<string, number>>(vu?.prises ?? {})
     const [nb, setNb] = React.useState<Record<string, number>>({})
     const [msg, setMsg] = React.useState<Record<string, { t: string; err: boolean }>>({})
     const [sondagesEvt, setSondagesEvt] = React.useState<Record<string, boolean>>({})
@@ -576,14 +589,20 @@ export function Evenements({ moi }: { moi: any }) {
     React.useEffect(() => { client.from("sondages").select("evenement_id").not("evenement_id", "is", null).then(({ data }: any) => setSondagesEvt(Object.fromEntries((data ?? []).map((x: any) => [x.evenement_id, true])))) }, [])
     const charger = React.useCallback(async () => {
         const auj = new Date().toISOString().slice(0, 10)
-        const { data } = await client.from("evenements").select("*").order("date_debut", { ascending: true, nullsFirst: false })
+        // événements, mes inscriptions et places prises : demandés en même temps, pas l’un après l’autre
+        const em = await monEmail()
+        const [{ data }, { data: m }] = await Promise.all([
+            client.from("evenements").select("*").order("date_debut", { ascending: true, nullsFirst: false }),
+            em ? client.from("inscriptions").select("*").ilike("email", filtreEmail(em)).order("cree_le", { ascending: false }) : Promise.resolve({ data: [] }),
+        ])
         const futurs = (data ?? []).filter((e: any) => e.publie !== false && (!e.date_debut || e.date_debut >= auj))
         setEvts(futurs)
-        const { data: m } = await client.from("inscriptions").select("*").ilike("email", filtreEmail(await monEmail())).order("cree_le", { ascending: false })
-        setMes((m ?? []).filter((r: any) => r.evenement_id && r.statut !== "abandonne"))
+        const mien = (m ?? []).filter((r: any) => r.evenement_id && r.statut !== "abandonne")
+        setMes(mien)
         const p: Record<string, number> = {}
-        for (const e of futurs) if (e.inscription_ouverte && e.places) { const { data: n } = await client.rpc("places_prises", { evt: e.id }); p[e.id] = n ?? 0 }
+        await Promise.all(futurs.filter((e: any) => e.inscription_ouverte && e.places).map(async (e: any) => { const { data: n } = await client.rpc("places_prises", { evt: e.id }); p[e.id] = n ?? 0 }))
         setPrises(p)
+        if (!clientDemo) { const k = "agenda:" + em.toLowerCase(); memoEcrire("derniere-session", em.toLowerCase()); memoEcrire(k, { evts: futurs, mes: mien, prises: p }) }
     }, [])
     React.useEffect(() => { charger() }, [charger])
     const inscrire = async (e: any) => {
@@ -598,7 +617,7 @@ export function Evenements({ moi }: { moi: any }) {
         setMsg({ ...msg, [e.id]: { t, err: !!error || data !== "ok" } }); charger()
     }
     const desinscrire = async (e: any) => { if (!window.confirm("Annuler votre inscription ?")) return; await client.rpc("se_desinscrire", { evt: e.id }); setMsg({ ...msg, [e.id]: { t: "Inscription annulée.", err: false } }); charger() }
-    if (!evts) return <div style={box}><p style={muted}>Chargement…</p></div>
+    if (!evts) return <div style={{ display: "grid", gap: 14 }}>{[0, 1, 2].map((k) => <div key={k} style={box}><Squelette lignes={3} /></div>)}</div>
     return (
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
             <TachesBenevoles client={client} moi={moi} seul evenements={evts} />
@@ -660,11 +679,13 @@ export const STATUTS: Record<string, string> = { valide: "Validé", en_attente: 
 export const lien: React.CSSProperties = { color: C.accent, textDecoration: "none" }
 // email : ne garde que les lignes de ce membre (indispensable pour un administrateur, qui voit toutes les lignes)
 export function useTable(table: string, ordre: string, email?: string) {
-    const [rows, setRows] = React.useState<any[] | null>(null)
+    // dernière lecture gardée dans le navigateur : affichée tout de suite, puis remplacée par la lecture à jour
+    const cle = clientDemo ? "" : `t:${table}:${(email || "").toLowerCase()}`
+    const [rows, setRows] = React.useState<any[] | null>(() => (cle ? memoLire<any[]>(cle) : null))
     React.useEffect(() => {
         let q = sb()!.from(table).select("*")
         if (email) q = q.ilike("email", email.trim().replace(/([\\%_])/g, "\\$1"))
-        q.order(ordre, { ascending: false }).then(({ data }: any) => setRows(data ?? []))
+        q.order(ordre, { ascending: false }).then(({ data, error }: any) => { if (error && rows) return; setRows(data ?? []); if (cle && data) memoEcrire(cle, data) })
     }, [table, email])
     return rows
 }
@@ -1341,10 +1362,14 @@ function Annuaire() {
     const ref = React.useRef<HTMLDivElement>(null)
     const [w, setW] = React.useState(900)
     React.useEffect(() => { client.rpc("annuaire").then(({ data, error }: any) => { if (error) setErr(error.message); else setListe(data ?? []) }) }, [])
+    // tracé de la côte bretonne (≈ 60 Ko) chargé seulement à l’ouverture de l’annuaire
+    const [geo, setGeo] = React.useState<{ COTE: string; pt: (lon: number, lat: number) => [number, number] } | null>(null)
+    React.useEffect(() => { import("./CarteBretagne.tsx").then((m: any) => setGeo({ COTE: m.COTE, pt: m.pt })) }, [])
     React.useEffect(() => { const el = ref.current; if (!el) return; const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth); return () => ro.disconnect() }, [liste])
 
     if (err) return <div style={box}><p style={{ ...muted, color: C.danger }}>{err}</p></div>
-    if (!liste) return <div style={box}><p style={muted}>Chargement de l’annuaire…</p></div>
+    if (!liste || !geo) return <div style={box}><Squelette lignes={8} hauteur={320} /></div>
+    const { COTE, pt } = geo
 
     const cle = (f: Fiche) => `${f.code_postal || ""} ${f.ville || ""}`
     const bzh = (f: Fiche) => DEPTS_BZH.includes((f.code_postal || "").slice(0, 2))

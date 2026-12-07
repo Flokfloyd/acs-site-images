@@ -2,7 +2,7 @@
 // le reste de la page est masqué et remplacé par une invitation à se connecter (retour automatique ensuite).
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb, C, font, serif } from "./AcsBase.tsx"
+import { sb, C, font, serif, pagesAcces, estMembre, memoLire, memoEcrire, Squelette } from "./AcsBase.tsx"
 
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed
@@ -13,15 +13,20 @@ export default function PorteAdherents(props: { page: string; titre: string; tex
     React.useEffect(() => {
         const c = sb()
         if (!c) return
+        // accès déjà confirmé à la dernière visite : la page s’ouvre tout de suite, la vérification suit en silence
+        const cle = "porte:" + (props.page || "?")
+        const vu = memoLire<string>(cle)
+        if (vu) setEtat("ok")
         const verifier = async (s: any) => {
             // la page peut être rendue publique dans l'administration
             if (props.page) {
-                const { data: a } = await c.from("pages_acces").select("reserve").eq("page", props.page).maybeSingle()
-                if (a && a.reserve === false) return setEtat("ok")
+                const a = (await pagesAcces()).find((r) => r.page === props.page)
+                if (a && a.reserve === false) { memoEcrire(cle, "public"); return setEtat("ok") }
             }
-            if (!s) return setEtat("deconnecte")
-            const { data } = await c.rpc("est_membre")
-            setEtat(data === true ? "ok" : "refuse")
+            if (!s) { memoEcrire(cle, null); return setEtat("deconnecte") }
+            const ok = await estMembre(String(s.user?.email || ""))
+            memoEcrire(cle, ok ? "membre" : null)
+            setEtat(ok ? "ok" : "refuse")
         }
         c.auth.getSession().then(({ data }: any) => verifier(data.session))
         const { data } = c.auth.onAuthStateChange((_e: any, s: any) => { if (!s) setEtat("deconnecte") })
@@ -38,7 +43,7 @@ export default function PorteAdherents(props: { page: string; titre: string; tex
                 <div style={{ fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: C.accent, fontWeight: 600 }}>Réservé aux adhérents</div>
                 <h1 style={{ fontFamily: serif, fontSize: "clamp(34px, 5vw, 52px)", lineHeight: 1.1, fontWeight: 600, margin: "14px 0 28px" }}>{props.titre}</h1>
                 <div style={{ background: C.panel, border: `1px solid ${C.line}`, padding: "clamp(18px, 4vw, 28px)", maxWidth: 720 }}>
-                    {etat === "chargement" ? <p style={{ margin: 0, color: C.mute }}>Chargement…</p> : etat === "refuse" ? (
+                    {etat === "chargement" ? <Squelette lignes={3} /> : etat === "refuse" ? (
                         <p style={{ margin: 0, color: C.mute }}>Votre adresse ne figure pas dans la liste des adhérents. Contactez le bureau de l’association.</p>
                     ) : <>
                         <p style={{ margin: "0 0 18px", color: C.mute }}>{props.texte}</p>

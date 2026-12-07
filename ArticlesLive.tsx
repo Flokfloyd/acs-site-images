@@ -4,7 +4,7 @@
 // « - » = liste à puces ; **gras** ; _italique_ ; [photo 2] et [photo 3] placent les photos supplémentaires.
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb } from "./AcsBase.tsx"
+import { sb, memoLire, memoEcrire } from "./AcsBase.tsx"
 
 const serif = "'Fraunces', Georgia, serif"
 const sans = "'Poppins', system-ui, sans-serif"
@@ -50,15 +50,16 @@ export function Corps({ a }: { a: Article }) {
 }
 
 function useArticles(slug?: string, attendre = false) {
-    const [liste, setListe] = React.useState<Article[] | null>(null)
+    const cle = "articles:" + (slug || "")
+    const [liste, setListe] = React.useState<Article[] | null>(() => (attendre ? null : memoLire<Article[]>(cle)))
     React.useEffect(() => {
         if (attendre) return
-        setListe(null)
+        setListe(memoLire<Article[]>(cle))
         const c = sb(); if (!c) return setListe([])
         // liste des cartes : sans le corps des articles (le plus lourd), chargé seulement sur la page de l'article
         let q = c.from("articles").select(slug ? "*" : "id,slug,titre,source,chapo,photo_url,auteur_nom").eq("publie", true).order("ordre").order("cree_le")
         if (slug) q = q.eq("slug", slug)
-        q.then(({ data }: any) => setListe(data ?? []))
+        q.then(({ data, error }: any) => { if (error) return; setListe(data ?? []); memoEcrire(cle, data ?? []) })
     }, [slug, attendre])
     return liste
 }

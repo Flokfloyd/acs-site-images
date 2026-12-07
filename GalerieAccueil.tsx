@@ -2,7 +2,7 @@
 // Seules les photos cochées « Page d'accueil » sont publiques ; les autres sont réservées aux adhérents.
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb, imgLeger } from "./AcsBase.tsx"
+import { sb, imgLeger, memoLire, memoEcrire } from "./AcsBase.tsx"
 
 export type Photo = { id: string; image_url: string; vignette_url?: string | null; legende?: string | null; album?: string | null; serie?: string | null; accueil?: boolean; ordre?: number }
 
@@ -84,13 +84,13 @@ export const GALERIE = { Diaporama, Vignette, reduireImage, SECOURS, CATEGORIES,
  */
 export default function GalerieAccueil(props: { nombre?: number; lien?: string }) {
     const { lien = "/galerie" } = props
-    const [photos, setPhotos] = React.useState<Photo[]>([])
+    const [photos, setPhotos] = React.useState<Photo[]>(() => memoLire<Photo[]>("galerie-accueil") ?? [])
     const [ouverte, setOuverte] = React.useState<{ liste: Photo[]; i: number } | null>(null)
     React.useEffect(() => {
         const c = sb()
         if (!c) return
         c.from("photos").select("id,image_url,vignette_url,legende,album,ordre").eq("accueil", true).order("ordre").order("cree_le", { ascending: false }).limit(60)
-            .then(({ data, error }: any) => { if (!error && data) setPhotos(data) })
+            .then(({ data, error }: any) => { if (!error && data) { setPhotos(data); memoEcrire("galerie-accueil", data) } })
     }, [])
     // une vignette par catégorie : seule la photo de couverture est publique (la première cochée « page d'accueil »,
     // ordre 1 en premier) ; toutes les autres photos restent dans la galerie des adhérents

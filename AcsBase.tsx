@@ -20,6 +20,60 @@ export function sb(): SupabaseClient | null {
     return w.__acsSupabase
 }
 
+// ---- lectures partagées : une seule demande à la base par information et par page ----
+// (le bouton Membres, le menu mobile, les portes d’accès… demandent la même chose : la première demande sert à tous)
+// Attention : une requête Supabase se relance à chaque .then() ; on garde donc une vraie promesse.
+export function partage<T = any>(cle: string, lire: () => PromiseLike<T>, dureeMs = 30000): Promise<T> {
+    if (typeof window === "undefined") return Promise.resolve(lire())
+    const w = window as any, m: Map<string, { t: number; p: Promise<T> }> = (w.__acsPartage ||= new Map())
+    const e = m.get(cle)
+    if (e && Date.now() - e.t < dureeMs) return e.p
+    const p = Promise.resolve().then(lire).then((v) => v)
+    m.set(cle, { t: Date.now(), p })
+    p.catch(() => m.delete(cle))
+    return p
+}
+export function oublierPartage(prefixe = "") { const m = (typeof window !== "undefined" && (window as any).__acsPartage) as Map<string, any> | undefined; if (m) for (const k of [...m.keys()]) if (k.startsWith(prefixe)) m.delete(k) }
+// mémoire de la dernière visite (dans ce navigateur) : on affiche tout de suite, puis on met à jour en silence
+export function memoLire<T = any>(cle: string): T | null { try { const v = localStorage.getItem("acs-m-" + cle); return v == null ? null : (JSON.parse(v) as T) } catch (e) { return null } }
+export function memoEcrire(cle: string, v: any) { try { localStorage.setItem("acs-m-" + cle, JSON.stringify(v)) } catch (e) {} }
+// pages réservées aux adhérents ou ouvertes à tous (réglage de l’administration)
+export function pagesAcces(): Promise<{ page: string; reserve: boolean }[]> {
+    const c = sb(); if (!c) return Promise.resolve([])
+    return partage("pages_acces", () => c.from("pages_acces").select("page,reserve").then(({ data }: any) => { if (data) memoEcrire("pages_acces", data); return data ?? memoLire("pages_acces") ?? [] }))
+}
+export function estMembre(email: string): Promise<boolean> {
+    const c = sb(); if (!c || !email) return Promise.resolve(false)
+    return partage("est_membre:" + email.toLowerCase(), () => c.rpc("est_membre").then(({ data }: any) => data === true))
+}
+export function estAdmin(email: string): Promise<boolean> {
+    const c = sb(); if (!c || !email) return Promise.resolve(false)
+    return partage("est_admin:" + email.toLowerCase(), () => c.rpc("est_admin").then(({ data }: any) => data === true))
+}
+// prénom, nom, cotisation et rôle de la personne connectée (bouton Membres, menu mobile)
+export function adherentLeger(email: string): Promise<{ prenom?: string; nom?: string; cotisation_annee?: number; role?: string } | null> {
+    const c = sb(); if (!c || !email) return Promise.resolve(null)
+    return partage("adh:" + email.toLowerCase(), () => c.from("adherents").select("prenom,nom,cotisation_annee,role").eq("email", email.toLowerCase()).maybeSingle().then(({ data }: any) => data ?? null))
+}
+// à la déconnexion : rien de la personne ne reste dans ce navigateur
+export function oublierMemoires() {
+    oublierPartage()
+    try { Object.keys(localStorage).filter((x) => x.startsWith("acs-m-") && x !== "acs-m-pages_acces").forEach((x) => localStorage.removeItem(x)) } catch (e) {}
+}
+
+// bloc gris pulsé à la place de « Chargement… » : la page garde sa forme pendant le chargement, sans saut à l’arrivée
+export function Squelette({ lignes = 3, titre = true, hauteur, clair }: { lignes?: number; titre?: boolean; hauteur?: number | string; clair?: boolean }) {
+    const fond = clair ? "rgba(29,22,18,0.08)" : "rgba(246,240,230,0.08)"
+    const barre = (h: number, w: string, k: number): any => <div key={k} style={{ height: h, width: w, background: fond, animation: "acsPouls 1.4s ease-in-out infinite", animationDelay: `${k * 0.08}s` }} />
+    return (
+        <div role="status" aria-label="Chargement" style={{ display: "grid", gap: 12, minHeight: hauteur }}>
+            <style>{"@keyframes acsPouls{0%,100%{opacity:.5}50%{opacity:1}}@media (prefers-reduced-motion: reduce){[role=status] div{animation:none!important}}"}</style>
+            {titre && barre(24, "38%", 0)}
+            {Array.from({ length: lignes }, (_, i) => barre(14, `${92 - (i % 3) * 14}%`, i + 1))}
+        </div>
+    )
+}
+
 export const C = {
     bg: "#15100d",
     panel: "#241c17",

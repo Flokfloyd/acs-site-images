@@ -1,7 +1,7 @@
 // BoutonMembre.tsx — barre de navigation : « Connexion », ou une fois connecté « Membres ▾ » (avec « Administration » pour les admins), puis Adhérer / nom du membre
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb, LIENS_MEMBRE } from "./AcsBase.tsx"
+import { sb, LIENS_MEMBRE, adherentLeger, pagesAcces, memoLire, oublierMemoires } from "./AcsBase.tsx"
 import { lancerStatistiques } from "./StatsSite.tsx"
 import { PanneauEdition } from "./EditionTextes.tsx"
 
@@ -99,7 +99,7 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
     React.useEffect(() => {
         const c = sb()
         if (!c) return
-        const maj = (s: any) => { setConnecte(!!s); setEmail(s?.user?.email ?? null); if (!s) { try { localStorage.removeItem(CLE_MOI); Object.keys(localStorage).filter((x) => x.startsWith("acs-liens-sem-") || x.startsWith("acs-collection-")).forEach((x) => localStorage.removeItem(x)) } catch (e) {} } }
+        const maj = (s: any) => { setConnecte(!!s); setEmail(s?.user?.email ?? null); if (!s) { oublierMemoires(); try { localStorage.removeItem(CLE_MOI); Object.keys(localStorage).filter((x) => x.startsWith("acs-liens-sem-") || x.startsWith("acs-collection-")).forEach((x) => localStorage.removeItem(x)) } catch (e) {} } }
         c.auth.getSession().then(({ data }: any) => maj(data.session))
         const { data } = c.auth.onAuthStateChange((_e: any, s: any) => maj(s))
         return () => data.subscription.unsubscribe()
@@ -108,7 +108,7 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
         const c = sb()
         if (!c || !email) { if (pret) setMoi(null); return }
         let fini = false
-        c.from("adherents").select("prenom,nom,cotisation_annee,role").eq("email", email.toLowerCase()).maybeSingle().then(({ data }: any) => {
+        adherentLeger(email).then((data: any) => {
             if (fini) return
             setMoi(data ?? null)
             try { localStorage.setItem(CLE_MOI, JSON.stringify({ email: email.toLowerCase(), moi: data ?? null })) } catch (e) {}
@@ -122,7 +122,9 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
         h.classList.toggle("acs-membre", !!moi)
         const c = sb(); if (!c || (window as any).__acsPagesLues) return
         ;(window as any).__acsPagesLues = true
-        c.from("pages_acces").select("page,reserve").then(({ data }: any) => { for (const r of data ?? []) h.classList.toggle("acs-pub-" + r.page, r.reserve === false) })
+        const appliquer = (l: any[] | null) => { for (const r of l ?? []) h.classList.toggle("acs-pub-" + r.page, r.reserve === false) }
+        appliquer(memoLire("pages_acces"))
+        pagesAcces().then(appliquer)
     }, [moi])
 
     const style: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, border: "1px solid rgba(246,240,230,0.4)", background: "transparent", color: "#f6f0e6", padding: props.compact ? "10px 14px" : "10px 20px", font: `600 14px ${POLICE}`, textDecoration: "none", cursor: "pointer", whiteSpace: "nowrap", borderRadius: 0 }

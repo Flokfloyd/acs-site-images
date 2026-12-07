@@ -1,7 +1,7 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { addPropertyControls, ControlType } from "framer"
-import { sb, LIENS_MEMBRE } from "./AcsBase.tsx"
+import { sb, LIENS_MEMBRE, pagesAcces, adherentLeger, memoLire } from "./AcsBase.tsx"
 
 // [titre, lien, accès] : "public", "membre", ou le nom de la page réglable dans l'administration
 const LINKS: [string, string, string][] = [
@@ -15,13 +15,13 @@ export default function MenuMobile(props: { accent: string }) {
   const [connecte, setConnecte] = React.useState(false)
   const [admin, setAdmin] = React.useState(false)
   const [publiques, setPubliques] = React.useState<string[]>([])
-  React.useEffect(() => { const c = sb(); if (!c) return; c.from("pages_acces").select("page,reserve").then(({ data }: any) => setPubliques((data ?? []).filter((r: any) => r.reserve === false).map((r: any) => r.page))) }, [])
+  React.useEffect(() => { const pub = (l: any[] | null) => (l ?? []).filter((r: any) => r.reserve === false).map((r: any) => r.page); setPubliques(pub(memoLire("pages_acces"))); pagesAcces().then((l) => setPubliques(pub(l))) }, [])
   React.useEffect(() => {
     const c = sb(); if (!c) return
     const maj = (s: any) => {
       setConnecte(!!s)
       if (!s) return setAdmin(false)
-      c.from("adherents").select("role").eq("email", String(s.user.email).toLowerCase()).maybeSingle().then(({ data }: any) => setAdmin(data?.role === "admin"))
+      adherentLeger(String(s.user.email)).then((data: any) => setAdmin(data?.role === "admin"))
     }
     c.auth.getSession().then(({ data }: any) => maj(data.session))
     const { data } = c.auth.onAuthStateChange((_e: any, s: any) => maj(s))

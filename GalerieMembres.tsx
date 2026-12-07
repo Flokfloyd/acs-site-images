@@ -1,7 +1,7 @@
 // GalerieMembres.tsx — galerie réservée aux adhérents (page Galerie), séparée de l'espace membre
 // pour que la page Galerie ne charge pas tout l'espace membre (collection, carte du monde…).
 import * as React from "react"
-import { sb, C, font, serif } from "./AcsBase.tsx"
+import { sb, C, font, serif, memoLire, memoEcrire, Squelette } from "./AcsBase.tsx"
 import { GALERIE, type Photo } from "./GalerieAccueil.tsx"
 export { sb }
 
@@ -15,15 +15,16 @@ export const muted: React.CSSProperties = { color: C.mute, margin: 0 }
 // ---------- Galerie (réservée aux adhérents) ----------
 export function GalerieMembres() {
     const client = sb()!
-    const [photos, setPhotos] = React.useState<Photo[] | null>(null)
+    // photos de la dernière visite d’abord (affichage immédiat), puis la liste à jour
+    const [photos, setPhotos] = React.useState<Photo[] | null>(() => memoLire<Photo[]>("galerie"))
     const [vue, setVue] = React.useState<"tout" | "section" | "album">("album")
     const [albumOuvert, setAlbumOuvert] = React.useState<string | null>(null)
     const [ouverte, setOuverte] = React.useState<{ liste: Photo[]; i: number } | null>(null)
     React.useEffect(() => {
         client.from("photos").select("*").order("ordre").order("cree_le", { ascending: false })
-            .then(({ data, error }: any) => setPhotos(error ? GALERIE.SECOURS : data ?? []))
+            .then(({ data, error }: any) => { if (error) return setPhotos((p) => p ?? GALERIE.SECOURS); setPhotos(data ?? []); memoEcrire("galerie", data ?? []) })
     }, [])
-    if (!photos) return <div style={{ ...box, ...muted }}>Chargement de la galerie…</div>
+    if (!photos) return <div style={box}><Squelette lignes={6} hauteur={360} /></div>
     const puce = (actif: boolean): React.CSSProperties => ({ ...small(), padding: "8px 14px", fontWeight: 600, background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, borderColor: actif ? C.accent : C.line })
     // groupes affichés selon la vue choisie
     const groupes: { titre: string; sous?: string; liste: Photo[] }[] =

@@ -3,7 +3,7 @@
 // Mode « Prochain événement public » : une seule carte (en pratique le salon), avec ajout à l'agenda.
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb, C, font, serif } from "./AcsBase.tsx"
+import { sb, C, font, serif, memoLire, memoEcrire } from "./AcsBase.tsx"
 import { lienGoogle, telechargerIcs } from "./PlanningSalon.tsx"
 
 type Evt = { id: string; date_label?: string | null; date_debut: string | null; date_fin?: string | null; heure?: string | null; titre: string; lieu?: string | null; description?: string | null; reserve_membres?: boolean; inscription_ouverte?: boolean }
@@ -34,7 +34,7 @@ export default function AgendaLive(props: { max: number; lienMembre: string; mod
     const { max = 6, lienMembre = "/agenda", mode = "liste", lienSalon = "/salon" } = props
     if (mode === "salon") return <ProchainPublic lienSalon={lienSalon} />
     if (mode === "boutons") return <ProchainPublic lienSalon={lienSalon} boutonsSeuls />
-    const [evts, setEvts] = React.useState<Evt[]>(SECOURS)
+    const [evts, setEvts] = React.useState<Evt[]>(() => memoLire<Evt[]>("accueil-agenda") ?? SECOURS)
     const ref = React.useRef<HTMLDivElement>(null)
     const [w, setW] = React.useState(1000)
     React.useEffect(() => {
@@ -51,7 +51,7 @@ export default function AgendaLive(props: { max: number; lienMembre: string; mod
             .or(`date_debut.gte.${auj},date_fin.gte.${auj},date_debut.is.null`)
             .order("date_debut", { ascending: true, nullsFirst: false })
             .limit(max)
-            .then(({ data, error }: any) => { if (!error && data && data.length) setEvts(data.filter((e: any) => e.publie !== false)) })
+            .then(({ data, error }: any) => { if (!error && data && data.length) { const l = data.filter((e: any) => e.publie !== false); setEvts(l); memoEcrire("accueil-agenda", l) } })
     }, [max])
     const etroit = w < 640
     return (
@@ -76,7 +76,7 @@ export default function AgendaLive(props: { max: number; lienMembre: string; mod
 }
 
 function ProchainPublic({ lienSalon, boutonsSeuls }: { lienSalon: string; boutonsSeuls?: boolean }) {
-    const [e, setE] = React.useState<Evt>(SECOURS[0])
+    const [e, setE] = React.useState<Evt>(() => memoLire<Evt>("prochaine-sortie") ?? SECOURS[0])
     React.useEffect(() => {
         const client = sb()
         if (!client) return
@@ -84,7 +84,7 @@ function ProchainPublic({ lienSalon, boutonsSeuls }: { lienSalon: string; bouton
         client.from("evenements").select("*").eq("reserve_membres", false)
             .or(`date_debut.gte.${auj},date_fin.gte.${auj}`)
             .order("date_debut", { ascending: true }).limit(3)
-            .then(({ data, error }: any) => { const l = (data ?? []).filter((x: any) => x.publie !== false); if (!error && l.length) setE(l[0]) })
+            .then(({ data, error }: any) => { const l = (data ?? []).filter((x: any) => x.publie !== false); if (!error && l.length) { setE(l[0]); memoEcrire("prochaine-sortie", l[0]) } })
     }, [])
     const agenda = e.date_debut ? { titre: e.titre, jour: e.date_debut, jourFin: e.date_fin || undefined, lieu: e.lieu || "Bédée (35)", details: [e.heure, e.description, "https://acs-armorique-cactus-succulentes.framer.website" + lienSalon].filter(Boolean).join("\n") } : null
     const bouton: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 18px", border: `1px solid ${C.line}`, color: C.txt, textDecoration: "none", background: "transparent", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer", borderRadius: 0 }
