@@ -283,8 +283,8 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             const X: any = M.utils ? M : M.default
             const TITRE = "Swis721 BlkCn BT", TEXTE = "Swis721 Lt BT  Cond"
             const bord = { bottom: { style: "thin", color: { rgb: "1A1A1A" } } }
-            const st = (o: { titre?: boolean; al?: string; police?: string; sz?: number; gris?: boolean; fmt?: string; bas?: boolean } = {}) => ({
-                font: { name: o.police || (o.titre ? TITRE : TEXTE), sz: o.sz || 12, color: { rgb: o.gris ? "666666" : "1A1A1A" } },
+            const st = (o: { titre?: boolean; al?: string; police?: string; sz?: number; gris?: boolean; fmt?: string; bas?: boolean; it?: boolean } = {}) => ({
+                font: { name: o.police || (o.titre ? TITRE : TEXTE), sz: o.sz || 12, italic: !!o.it, color: { rgb: o.gris ? "666666" : "1A1A1A" } },
                 alignment: { horizontal: o.al || "center", vertical: "center", wrapText: false },
                 ...(o.bas ? { border: bord } : {}),
             })
@@ -311,7 +311,26 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                 void lettres
                 return ws
             }
+            // une ligne sur deux grisée (gris clair du classeur d’origine : blanc assombri de 5 %)
+            const zebre = (f: any, r: number, derniere: string) => {
+                if ((r + 1) % 2) return
+                for (let i = 0; i <= X.utils.decode_col(derniere); i++) {
+                    const k = X.utils.encode_col(i) + (r + 1), c = f.cells[k]
+                    if (!c) f.cells[k] = { t: "s", v: "", s: { fill: { patternType: "solid", fgColor: { rgb: "F2F2F2" } } } }
+                    else if (!c.s?.fill) c.s = { ...c.s, fill: { patternType: "solid", fgColor: { rgb: "F2F2F2" } } }
+                }
+            }
+            // échelle de couleurs de la rusticité, comme la mise en forme conditionnelle du classeur : bleu (le plus rustique), blanc (médiane), rouge (le plus frileux)
+            const echelle = (vals: number[]) => {
+                const t = [...vals].sort((a, b) => a - b); if (!t.length) return () => null
+                const mini = t[0], maxi = t[t.length - 1], med = t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2
+                const B = [0x5a, 0x8a, 0xc6], W = [0xfc, 0xfc, 0xff], Rg = [0xf8, 0x69, 0x6b]
+                const mix = (a: number[], b: number[], k: number) => a.map((x, i) => Math.round(x + (b[i] - x) * Math.max(0, Math.min(1, k)))).map((x) => x.toString(16).padStart(2, "0")).join("").toUpperCase()
+                return (v: number) => (v <= med ? mix(B, W, med === mini ? 1 : (v - mini) / (med - mini)) : mix(W, Rg, maxi === med ? 0 : (v - med) / (maxi - med)))
+            }
+            const couleurT = (f: any, k: string, v: number | null, coul: (v: number) => string | null) => { if (v == null) return; const c = coul(v); if (c && f.cells[k]) f.cells[k].s = { ...f.cells[k].s, fill: { patternType: "solid", fgColor: { rgb: c } } } }
             const enCol = plantes.filter((p) => p.statut !== "semis" || semisVivant(p))
+            const coulT = echelle(enCol.map((p) => p.t_min).filter((v): v is number => v != null).map(Number))
             const parNom = (l: Plante[]) => [...l].sort((a, b) => a.espece.localeCompare(b.espece))
 
             // ---- Collection : une section par type ----
@@ -326,7 +345,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                 fc.r = r + 2
                 for (const p of l) {
                     const R = fc.r
-                    put(fc, "A", R, p.espece, st({ al: "right" }))
+                    put(fc, "A", R, p.espece, st({ al: "right", it: true }))
                     put(fc, "D", R, p.exposition ? EXPO_ICO[normExpo(p.exposition) || "Soleil"] : "/", st({ police: "Segoe UI Symbol" }))
                     put(fc, "E", R, val(paysDe(p.origine) || p.origine), st())
                     put(fc, "F", R, rond(p.substrat) || "/", rond(p.substrat) ? st({ police: "Wingdings" }) : st())
@@ -339,6 +358,8 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                     put(fc, "M", R, p.fournisseur || "", st())
                     put(fc, "N", R, p.code || "", st({ gris: true }))
                     put(fc, "P", R, p.notes || "", st({ al: "left", sz: 11 }))
+                    zebre(fc, R, "P")
+                    couleurT(fc, "G" + (R + 1), nb(p.t_min), coulT)
                     fc.r++
                 }
                 fc.r += 2
@@ -364,7 +385,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                 fs.r = r + 2
                 for (const p of l) {
                     const R = fs.r, n = R + 1
-                    put(fs, "B", R, p.espece, st({ al: "right" }))
+                    put(fs, "B", R, p.espece, st({ al: "right", it: true }))
                     put(fs, "E", R, vide(p.nb_graines) ? "" : `${p.nb_leves ?? 0}/${p.nb_graines}`, st(), `IF(O${n}="","",P${n}&"/"&O${n})`)
                     put(fs, "F", R, nb(p.nb_vivants) ?? "", st())
                     put(fs, "G", R, p.methode || "", st())
@@ -401,8 +422,10 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             put(fr, "D", 1, "T(°C)", st({ titre: true, bas: true }))
             fr.r = 3
             for (const p of [...enCol].sort((a, b) => (a.t_min ?? 99) - (b.t_min ?? 99) || a.espece.localeCompare(b.espece))) {
-                put(fr, "A", fr.r, p.espece, st({ al: "right" }))
+                put(fr, "A", fr.r, p.espece, st({ al: "right", it: true }))
                 put(fr, "D", fr.r, nb(p.t_min) ?? "/", st())
+                zebre(fr, fr.r, "D")
+                couleurT(fr, "D" + (fr.r + 1), nb(p.t_min), coulT)
                 fr.r++
             }
             const wsRus = finir(fr, { A: 70, B: 2.3, C: 2.8, D: 7 }, "D")
