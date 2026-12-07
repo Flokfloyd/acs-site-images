@@ -139,8 +139,21 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
         : connecte && moi ? <a href="/adhesion" style={plein}>Renouveler · 20 €</a>
         : <a href="/adhesion" style={plein}>Adhérer · 20 €</a>
 
+    // Avant que le JavaScript du site soit chargé (page dessinée par le serveur), on affiche déjà les deux versions de l'encart :
+    // le petit script placé dans l'en-tête du site (« Vitesse · encart membre immédiat ») ajoute la classe acs-co si une connexion
+    // est mémorisée et indique le texte du bouton vert ; le CSS de ce script masque la version qui ne convient pas.
+    if (!pret) {
+        return (
+            <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 10 }}>
+                <a href={page} className="acs-pre-deco" style={style}>Connexion</a>
+                <a href={page} className="acs-pre-co" style={style}>Membres <span aria-hidden style={{ fontSize: 10, opacity: 0.8 }}>▾</span></a>
+                {props.adhesion && <a href="/adhesion" className="acs-pre-deco" style={plein}>Adhérer · 20 €</a>}
+                {props.adhesion && <a href={page + "#profil"} className="acs-pre-co acs-pre-adh" style={plein}></a>}
+            </div>
+        )
+    }
     return (
-        <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 10, visibility: pret ? "visible" : "hidden" }}>
+        <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 10 }}>
             {!connecte ? <a href={page} style={style}>Connexion</a>
                 : <Deroulant titre="Membres" href={page} liens={LIENS_MEMBRE} compact={props.compact} style={style} deconnexion admin={moi?.role === "admin" ? pageAdmin : undefined} sousLesBoutons={!!adh} />}
             {adh}
