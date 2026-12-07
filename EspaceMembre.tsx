@@ -555,11 +555,12 @@ function PaveDate({ e, vert, etroit }: { e: any; vert: boolean; etroit: boolean 
     if (!e.date_debut) return <div style={cadre}><div style={{ ...petit, fontSize: 10, letterSpacing: 0, padding: "6px 4px", whiteSpace: "normal" }}>{e.date_label || "À venir"}</div></div>
     const d = new Date(e.date_debut + "T12:00:00"); const f = e.date_fin && e.date_fin !== e.date_debut ? new Date(e.date_fin + "T12:00:00") : null
     const autreMois = f && f.getMonth() !== d.getMonth()
+    const jours = f ? `${JOUR_COURT[d.getDay()]}–${JOUR_COURT[f.getDay()]}`.replace(/\./g, "") : JOUR_COURT[d.getDay()]
     return (
         <div style={cadre} aria-label={e.date_label}>
-            <div style={petit}>{f ? (autreMois ? `${d.getDate()} ${MOIS_COURT[d.getMonth()]}` : `du ${d.getDate()}`) : JOUR_COURT[d.getDay()]}</div>
-            <div style={{ fontFamily: serif, fontSize: etroit ? 22 : 26, fontWeight: 600, color: C.txt, margin: "2px 0" }}>{(f ?? d).getDate()}</div>
-            <div style={petit}>{MOIS_COURT[(f ?? d).getMonth()]}</div>
+            <div style={petit}>{jours}</div>
+            <div style={{ fontFamily: serif, fontSize: f ? (etroit ? 17 : 20) : (etroit ? 22 : 26), fontWeight: 600, color: C.txt, margin: f ? "4px 0 3px" : "2px 0", whiteSpace: "nowrap" }}>{f ? `${d.getDate()}–${f.getDate()}` : d.getDate()}</div>
+            <div style={petit}>{autreMois ? `${MOIS_COURT[d.getMonth()].replace(".", "")}–${MOIS_COURT[f!.getMonth()].replace(".", "")}` : MOIS_COURT[d.getMonth()]}</div>
         </div>
     )
 }
