@@ -8,6 +8,8 @@ import { COTE_MONDE, GENRES as GENRES_CARTE, pt } from "./CarteMonde.tsx"
 const URL_ESPECES = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@c2a171f/data/especes.json"
 const URL_LODE = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@509be86/data/lode-index.json"
 const URL_XLSX = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm"
+// même bibliothèque, avec la mise en forme des cellules (polices, bordures) pour l’export « comme mon classeur »
+const URL_XLSX_STYLE = "https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/+esm"
 
 export type Plante = {
     id?: string; email?: string; auteur?: string | null
@@ -273,23 +275,138 @@ export default function Collection({ client, email, auteur }: { client: any; ema
 
     const nouvelle = (): Plante => ({ espece: "", statut: vue === "semis" ? "semis" : "collection", exemplaires: 1, a_echanger: false, graines_a_donner: false, substrat: vue === "semis" ? 6 : null })
 
+    // export Excel mis en page comme le classeur de l’adhérent (gabarit LINAD) : feuilles Collection, Semis (une section par semis, totaux en formules), Rusticité
     const exporter = async () => {
         setMsg("Préparation du fichier…")
         try {
-            const X: any = await import(/* @vite-ignore */ URL_XLSX)
-            const ligne = (p: Plante) => ({
-                "N°": p.code ?? "", Espèce: p.espece, Type: p.type ?? "", Liste: p.statut === "semis" ? "Semis" : "Collection",
-                Origine: p.origine ?? "", "N° collecte": p.n_collecte ?? "", Exposition: expoAff(p.exposition), Substrat: subAff(p.substrat, false),
-                "T(°C)": p.t_min ?? "", Arrosage: eauAff(p.arrosage), Semis: p.semis ?? "", Méthode: p.methode ?? "", Graines: p.nb_graines ?? "", Levées: p.nb_leves ?? "",
-                "%": taux(p) ?? "", Vivants: p.nb_vivants ?? "", "Réf.": p.reference ?? "", Acquis: p.acquis ?? "", Rempotage: p.rempotage ?? "", Achat: p.fournisseur ?? "",
-                Exemplaires: p.exemplaires ?? "", "À échanger": p.a_echanger ? "oui" : "", "Graines à donner": p.graines_a_donner ? "oui" : "", Notes: p.notes ?? "",
+            const X: any = await import(/* @vite-ignore */ URL_XLSX_STYLE)
+            const TITRE = "Swis721 BlkCn BT", TEXTE = "Swis721 Lt BT  Cond"
+            const bord = { bottom: { style: "thin", color: { rgb: "1A1A1A" } } }
+            const st = (o: { titre?: boolean; al?: string; police?: string; sz?: number; gris?: boolean; fmt?: string; bas?: boolean } = {}) => ({
+                font: { name: o.police || (o.titre ? TITRE : TEXTE), sz: o.sz || 12, color: { rgb: o.gris ? "666666" : "1A1A1A" } },
+                alignment: { horizontal: o.al || "center", vertical: "center", wrapText: false },
+                ...(o.bas ? { border: bord } : {}),
             })
-            const tri2 = (l: Plante[]) => [...l].sort((a, b) => a.espece.localeCompare(b.espece))
+            const vide = (v: any) => v == null || v === ""
+            const val = (v: any) => (vide(v) ? "/" : v)
+            const nb = (v: any) => (vide(v) ? null : Number(v))
+            // ronds chiffrés ❶ à ❻ et gouttes de la police Wingdings, comme dans le classeur d’origine
+            const rond = (n?: number | null) => (n && n >= 1 && n <= 6 ? String.fromCharCode(0x8b + n) : "")
+            const gouttes = (a?: string | null) => (a ? "S".repeat(Math.max(1, ARROSAGES.indexOf(a) + 1)) : "")
+            const EXPO_ICO: Record<string, string> = { Soleil: "☀", "Mi-ombre": "⛅", Ombre: "☁" }
+            const feuille = () => ({ cells: {} as Record<string, any>, r: 0, merges: [] as any[] })
+            const put = (f: any, col: string, r: number, v: any, s: any, formule?: string) => {
+                const c: any = formule ? { t: "n", f: formule, s } : typeof v === "number" ? { t: "n", v, s } : { t: "s", v: v == null ? "" : String(v), s }
+                if (s?.z) c.z = s.z
+                f.cells[col + (r + 1)] = c
+            }
+            const finir = (f: any, cols: Record<string, number>, derniereCol: string) => {
+                const ws: any = { ...f.cells, "!ref": `A1:${derniereCol}${Math.max(1, f.r)}` }
+                const lettres = Object.keys(cols)
+                ws["!cols"] = Array.from({ length: X.utils.decode_col(derniereCol) + 1 }, (_, i) => { const l = X.utils.encode_col(i); return { wch: cols[l] ?? 3 } })
+                ws["!rows"] = Array.from({ length: f.r }, () => ({ hpt: 15.6 }))
+                ws["!margins"] = { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 }
+                void lettres
+                return ws
+            }
+            const enCol = plantes.filter((p) => p.statut !== "semis" || semisVivant(p))
+            const parNom = (l: Plante[]) => [...l].sort((a, b) => a.espece.localeCompare(b.espece))
+
+            // ---- Collection : une section par type ----
+            const fc = feuille()
+            fc.r = 1
+            const groupesCol = TYPES.map((t) => [t, parNom(enCol.filter((p) => (p.type || "Autre") === t))] as [string, Plante[]]).filter(([, l]) => l.length)
+            groupesCol.forEach(([type, l], gi) => {
+                const r = fc.r, H = st({ titre: true, bas: true })
+                put(fc, "A", r, `${gi + 1}.  ${type.toUpperCase()}`, { ...H, alignment: { horizontal: "left", vertical: "center" } })
+                ;[["D", "EXPOSITION"], ["E", "ORIGINE"], ["F", "SUBSTRAT"], ["G", "T(°C)"], ["H", "ARROSAGE"], ["I", "SEMIS"], ["J", "ACQUIS"], ["K", "N° COLLECT"], ["L", "REMPOTAGE"], ["M", "ACHAT"], ["N", "N°"], ["P", "NOTE"]].forEach(([c, t]) => put(fc, c, r, t, { ...H, alignment: { horizontal: c === "P" ? "left" : "center", vertical: "center" } }))
+                ;["B", "C", "O"].forEach((c) => put(fc, c, r, "", H))
+                fc.r = r + 2
+                for (const p of l) {
+                    const R = fc.r
+                    put(fc, "A", R, p.espece, st({ al: "right" }))
+                    put(fc, "D", R, p.exposition ? EXPO_ICO[normExpo(p.exposition) || "Soleil"] : "/", st({ police: "Segoe UI Symbol" }))
+                    put(fc, "E", R, val(paysDe(p.origine) || p.origine), st())
+                    put(fc, "F", R, rond(p.substrat) || "/", rond(p.substrat) ? st({ police: "Wingdings" }) : st())
+                    put(fc, "G", R, nb(p.t_min) ?? "/", st())
+                    put(fc, "H", R, gouttes(p.arrosage) || "/", gouttes(p.arrosage) ? st({ police: "Wingdings" }) : st())
+                    put(fc, "I", R, val(p.statut === "semis" ? p.semis : null), st())
+                    put(fc, "J", R, p.statut === "semis" ? "/" : /^\d{4}$/.test(p.acquis || "") ? Number(p.acquis) : val(p.acquis), st())
+                    put(fc, "K", R, p.n_collecte || "", st({ al: "left" }))
+                    put(fc, "L", R, /^\d{4}$/.test(p.rempotage || "") ? Number(p.rempotage) : p.rempotage || "", st())
+                    put(fc, "M", R, p.fournisseur || "", st())
+                    put(fc, "N", R, p.code || "", st({ gris: true }))
+                    put(fc, "P", R, p.notes || "", st({ al: "left", sz: 11 }))
+                    fc.r++
+                }
+                fc.r += 2
+            })
+            const wsCol = finir(fc, { A: 68, B: 2.3, C: 2.8, D: 14.8, E: 30, F: 12, G: 7, H: 12.3, I: 11.5, J: 8.8, K: 14.8, L: 12, M: 18, N: 8, O: 1.5, P: 40 }, "P")
+
+            // ---- Semis : une section par date de semis, avec la ligne TOTAL ----
+            const fs = feuille()
+            fs.r = 1
+            const parDate = new Map<string, Plante[]>()
+            for (const p of plantes.filter((x) => x.statut === "semis")) { const k = p.semis || "?"; parDate.set(k, [...(parDate.get(k) || []), p]) }
+            const sessions = [...parDate.entries()].sort((a, b) => cleDate(a[0]).localeCompare(cleDate(b[0])))
+            const rang = (p: Plante) => { const m = (p.code || "").match(/-(\d+)$/); return m ? Number(m[1]) : null }
+            sessions.forEach(([date, l0], si) => {
+                const l = [...l0].sort((a, b) => (rang(a) ?? 999) - (rang(b) ?? 999) || a.espece.localeCompare(b.espece))
+                const num = Number((l.find((p) => /^\d+-/.test(p.code || ""))?.code || "").split("-")[0]) || si + 1
+                const r = fs.r, H = st({ titre: true, bas: true })
+                put(fs, "A", r, `${num}.`, H)
+                put(fs, "B", r, `SEMIS ${date}`, { ...H, alignment: { horizontal: "right", vertical: "center" } })
+                ;[["E", "TAUX"], ["F", "VIVANTS"], ["G", "METHODE"], ["H", "REF."], ["I", "N° COLLECT"], ["J", "LOCALISATION"], ["M", "PRODUCTEUR"], ["N", "N°"], ["O", "GRAINES"], ["P", "LEVÉES"], ["Q", "%"]].forEach(([c, t]) => put(fs, c, r, t, { ...H, alignment: { horizontal: c === "J" ? "left" : "center", vertical: "center" } }))
+                ;["C", "D", "K", "L"].forEach((c) => put(fs, c, r, "", H))
+                const d1 = r + 3
+                fs.r = r + 2
+                for (const p of l) {
+                    const R = fs.r, n = R + 1
+                    put(fs, "B", R, p.espece, st({ al: "right" }))
+                    put(fs, "E", R, null, st(), `IF(O${n}="","",P${n}&"/"&O${n})`)
+                    put(fs, "F", R, nb(p.nb_vivants) ?? "", st())
+                    put(fs, "G", R, p.methode || "", st())
+                    put(fs, "H", R, p.reference || "", st({ al: "left" }))
+                    put(fs, "I", R, p.n_collecte || "", st())
+                    put(fs, "J", R, p.origine || "", st({ al: "left", sz: 11 }))
+                    put(fs, "M", R, p.fournisseur || "", st())
+                    put(fs, "N", R, rang(p) ?? (p.code || ""), st({ al: "left", gris: true }))
+                    put(fs, "O", R, nb(p.nb_graines) ?? "", st())
+                    put(fs, "P", R, nb(p.nb_leves) ?? "", st())
+                    put(fs, "Q", R, null, { ...st(), numFmt: "0%" }, `IF(N(O${n})=0,"",P${n}/O${n})`)
+                    fs.r++
+                }
+                const d2 = fs.r
+                fs.r++
+                const R = fs.r, n = R + 1
+                put(fs, "B", R, "TOTAL", st({ titre: true, al: "right" }))
+                put(fs, "E", R, null, st(), `P${n}&"/"&O${n}`)
+                put(fs, "F", R, null, st(), `SUM(F${d1}:F${d2})`)
+                put(fs, "O", R, null, st(), `SUM(O${d1}:O${d2})`)
+                put(fs, "P", R, null, st(), `SUM(P${d1}:P${d2})`)
+                put(fs, "Q", R, null, { ...st(), numFmt: "0%" }, `IF(N(O${n})=0,"",P${n}/O${n})`)
+                fs.r += 3
+            })
+            const wsSem = finir(fs, { A: 5.3, B: 70.8, C: 2.3, D: 2.8, E: 11.6, F: 9, G: 14, H: 21.8, I: 16, J: 40, K: 2, L: 2, M: 15.8, N: 5.3, O: 9, P: 8, Q: 7.4 }, "Q")
+
+            // ---- Rusticité : de la plus rustique à la plus frileuse ----
+            const fr = feuille()
+            fr.r = 1
+            put(fr, "A", 1, "RUSTICITÉ", { ...st({ titre: true, bas: true }), alignment: { horizontal: "left", vertical: "center" } })
+            ;["B", "C"].forEach((c) => put(fr, c, 1, "", st({ titre: true, bas: true })))
+            put(fr, "D", 1, "T(°C)", st({ titre: true, bas: true }))
+            fr.r = 3
+            for (const p of [...enCol].sort((a, b) => (a.t_min ?? 99) - (b.t_min ?? 99) || a.espece.localeCompare(b.espece))) {
+                put(fr, "A", fr.r, p.espece, st({ al: "right" }))
+                put(fr, "D", fr.r, nb(p.t_min) ?? "/", st())
+                fr.r++
+            }
+            const wsRus = finir(fr, { A: 70, B: 2.3, C: 2.8, D: 7 }, "D")
+
             const wb = X.utils.book_new()
-            const feuille = (nom: string, l: any[]) => { const ws = X.utils.json_to_sheet(l); ws["!cols"] = Object.keys(l[0] || { a: 1 }).map((k) => ({ wch: k === "Espèce" ? 42 : k === "Notes" || k === "Origine" ? 30 : 12 })); X.utils.book_append_sheet(wb, ws, nom) }
-            feuille("Collection", tri2(plantes.filter((p) => p.statut === "collection")).map(ligne))
-            feuille("Semis", [...plantes.filter((p) => p.statut === "semis")].sort((a, b) => cleDate(a.semis).localeCompare(cleDate(b.semis)) || a.espece.localeCompare(b.espece)).map(ligne))
-            feuille("Rusticité", [...plantes].sort((a, b) => (a.t_min ?? 99) - (b.t_min ?? 99) || a.espece.localeCompare(b.espece)).map((p) => ({ Espèce: p.espece, "T(°C)": p.t_min ?? "", Exposition: expoAff(p.exposition), Arrosage: eauAff(p.arrosage), Substrat: subAff(p.substrat, false) })))
+            X.utils.book_append_sheet(wb, wsCol, "Collection")
+            X.utils.book_append_sheet(wb, wsSem, "Semis")
+            X.utils.book_append_sheet(wb, wsRus, "Rusticité")
             X.writeFile(wb, `Collection ACS ${new Date().toISOString().slice(0, 10)}.xlsx`)
             setMsg("")
         } catch (e: any) { setMsg("Export impossible : " + (e?.message || e)) }
