@@ -761,7 +761,7 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
             {!etroit && <div style={{ overflowX: "auto" }}>
                 <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13.5 }}>
                     <thead><tr style={{ textAlign: "left", color: C.mute, fontSize: 12 }}>
-                        {(semis ? ["N°", "Espèce", "Semé le", "Levées", "Vivants"] : ["N°", "Espèce", "Pays / localité", "Rusticité °C", "Exposition", "Substrat", "Acquise en"]).map((t) => <th key={t} style={{ ...cell, fontWeight: 500 }}>{t}</th>)}
+                        {(semis ? ["N°", "Espèce", "Semé le", "Levées", "Vivants"] : ["N°", "Espèce", "Pays / localité", "Rusticité °C", "Exposition", "Substrat", "Acquise en"]).map((t) => <th key={t} style={{ ...cell, fontWeight: 500, whiteSpace: "nowrap" }}>{t}</th>)}
                     </tr></thead>
                     <tbody>{!etroit && lignes.map((p) => {
                         const tDef = p.t_min == null ? tempEtiquette(p) ?? genres[genreDe(p.espece)]?.[2]?.[0] ?? null : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
@@ -774,11 +774,11 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
                                 <td style={cell}>{fait(p.nb_leves ?? "—")}</td>
                                 <td style={cell}>{p.nb_vivants != null ? fait(p.nb_vivants) : texte(p, "nb_vivants", String(p.nb_leves ?? ""), "number", 80)}</td>
                             </> : <>
-                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.origine ? fait(p.origine) : <>{texte(p, "origine", paysDef || "Pays ?", "text", 130)}{paysDef && ok("origine", paysDef)}</>}</td>
+                                <td style={{ ...cell, whiteSpace: p.origine ? "normal" : "nowrap", minWidth: 150, maxWidth: 240 }}>{p.origine ? fait(p.origine) : <>{texte(p, "origine", paysDef || "Pays ?", "text", 130)}{paysDef && ok("origine", paysDef)}</>}</td>
                                 <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.t_min != null ? fait(`${p.t_min} °C`) : <>{texte(p, "t_min", tDef != null ? String(tDef) : "?", "number", 70)}{tDef != null && ok("t_min", tDef)}</>}</td>
                                 <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.exposition ? fait(p.exposition) : <><select defaultValue="" style={{ ...entree, width: 120 }} onChange={(e) => e.target.value && enregistrer(p, "exposition", e.target.value)}><option value="">{eDef ? `(${eDef})` : "—"}</option>{EXPOS.map((x) => <option key={x}>{x}</option>)}</select>{eDef && ok("exposition", eDef)}</>}</td>
-                                <td style={cell}>{p.substrat ? fait(SUB_COURT[p.substrat]) : <select defaultValue="" style={{ ...entree, width: 160 }} onChange={(e) => e.target.value && enregistrer(p, "substrat", Number(e.target.value))}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{SUB_COURT[n]}</option>)}</select>}</td>
-                                <td style={cell}>{p.statut === "semis" ? fait("semis " + (p.semis || "")) : p.acquis ? fait(p.acquis) : texte(p, "acquis", "Année", "text", 80)}</td>
+                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.substrat ? fait(SUB_COURT[p.substrat]) : <select defaultValue="" style={{ ...entree, width: 160 }} onChange={(e) => e.target.value && enregistrer(p, "substrat", Number(e.target.value))}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{SUB_COURT[n]}</option>)}</select>}</td>
+                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.statut === "semis" ? fait("semé le " + (p.semis || "")) : p.acquis ? fait(p.acquis) : texte(p, "acquis", "Année", "text", 80)}</td>
                             </>}
                         </tr>
                     })}</tbody>
