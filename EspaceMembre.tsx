@@ -557,7 +557,7 @@ function PaveDate({ e, vert, etroit }: { e: any; vert: boolean; etroit: boolean 
     const autreMois = f && f.getMonth() !== d.getMonth()
     return (
         <div style={cadre} aria-label={e.date_label}>
-            <div style={{ ...petit, whiteSpace: "nowrap" }}>{f ? (autreMois ? `${d.getDate()} ${MOIS_COURT[d.getMonth()].replace(".", "")} au` : `du ${d.getDate()} au`) : JOUR_COURT[d.getDay()]}</div>
+            <div style={{ ...petit, whiteSpace: "nowrap" }}>{f ? (autreMois ? `${d.getDate()} ${MOIS_COURT[d.getMonth()].replace(".", "")} au` : `${d.getDate()} au`) : JOUR_COURT[d.getDay()]}</div>
             <div style={{ fontFamily: serif, fontSize: etroit ? 22 : 26, fontWeight: 600, color: C.txt, margin: "2px 0" }}>{(f ?? d).getDate()}</div>
             <div style={petit}>{MOIS_COURT[(f ?? d).getMonth()]}</div>
         </div>
