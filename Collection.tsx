@@ -1682,14 +1682,16 @@ const PAYS: [RegExp, string][] = [
     [/paraguay/i, "Paraguay"], [/uruguay/i, "Uruguay"], [/[ée]quateur|ecuador/i, "Équateur"], [/cuba\b/i, "Cuba"],
     [/afrique du sud|south africa|\brsa\b|cape|namaqualand|karoo|kwazulu|limpopo|mpumalanga/i, "Afrique du Sud"],
     [/namibi/i, "Namibie"], [/madagascar/i, "Madagascar"], [/y[ée]men|socotra/i, "Yémen"], [/somali/i, "Somalie"],
-    [/kenya/i, "Kenya"], [/tanzani/i, "Tanzanie"], [/maroc|morocco/i, "Maroc"], [/canaries|canary/i, "Canaries"],
+    [/kenya/i, "Kenya"], [/canada/i, "Canada"], [/tanzani/i, "Tanzanie"], [/maroc|morocco/i, "Maroc"], [/canaries|canary/i, "Canaries"],
 ]
+const PAYS_CONNUS = new Set(["mexique", "usa", "argentine", "bolivie", "chili", "perou", "bresil", "paraguay", "uruguay", "equateur", "cuba", "afrique du sud", "namibie", "madagascar", "yemen", "somalie", "kenya", "tanzanie", "maroc", "canaries", "horticole", "canada", "colombie", "venezuela", "jamaique", "haiti", "republique dominicaine", "porto rico", "guatemala", "honduras", "costa rica", "nicaragua", "salvador", "panama", "botswana", "zimbabwe", "lesotho", "eswatini", "mozambique", "angola", "zambie", "malawi", "ethiopie", "erythree", "soudan", "arabie saoudite", "oman", "inde", "chine", "japon", "espagne", "portugal", "cap-vert", "australie", "mauritanie", "senegal", "nigeria", "cameroun", "ouganda", "rwanda", "burundi", "congo", "gabon", "egypte", "libye", "tunisie", "algerie"])
 export function paysDe(origine?: string | null): string | null {
     const t = (origine || "").trim()
     if (!t) return null
     for (const [re, p] of PAYS) if (re.test(t)) return p
+    // sinon, la fin de la localité seulement si c’est un pays connu : un lieu (« Campo Cocucci ») n’est jamais pris pour un pays
     const dernier = t.split(/[\/,:]/).map((s) => s.trim()).filter(Boolean).pop() || ""
-    return dernier.length <= 22 && !/\d/.test(dernier) && /^[A-ZÉ]/.test(dernier) ? dernier : null
+    return PAYS_CONNUS.has(dernier.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()) ? dernier : null
 }
 // pays de la plante : localité, sinon pays d’origine du genre quand il n’y en a qu’un
 export const paysPlante = (p: Plante, genres?: Genres) => {
