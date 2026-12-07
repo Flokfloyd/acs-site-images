@@ -1131,6 +1131,14 @@ function ReglageSections({ sections, recharger, fermer }: { sections: SectionDis
         const { error } = await client.from("discussion_sections").insert({ cle, nom: nom.slice(0, 40), acces: nouveau.acces, ordre })
         if (error) setMsg({ t: error.message, err: true }); else { setNouveau({ nom: "", acces: nouveau.acces }); setMsg({ t: `Section « ${nom} » ajoutée.` }); recharger() }
     }
+    const supprimerSection = async (x: SectionDisc) => {
+        const { count } = await client.from("discussion").select("id", { count: "exact", head: true }).eq("section", x.cle)
+        if (!window.confirm(`Supprimer la section « ${x.nom} »${count ? ` et ses ${count} message${count > 1 ? "s" : ""}` : ""} ? C’est définitif.`)) return
+        const r1 = await client.from("discussion").delete().eq("section", x.cle)
+        if (r1.error) { setMsg({ t: r1.error.message, err: true }); return }
+        const r2 = await client.from("discussion_sections").delete().eq("cle", x.cle)
+        if (r2.error) setMsg({ t: r2.error.message, err: true }); else { setMsg({ t: `Section « ${x.nom} » supprimée.` }); recharger() }
+    }
     const deplacer = (i: number, d: number) => {
         const l = [...sections]; const j = i + d; if (j < 0 || j >= l.length) return
         maj(l[i].cle, { ordre: l[j].ordre }).then(() => maj(l[j].cle, { ordre: l[i].ordre }))
@@ -1149,6 +1157,7 @@ function ReglageSections({ sections, recharger, fermer }: { sections: SectionDis
                     <input style={{ ...champ, flex: "1 1 140px", width: "auto" }} defaultValue={x.nom} maxLength={40} onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== x.nom) maj(x.cle, { nom: v }) }} />
                     <select style={{ ...champ, flex: "0 1 170px", width: "auto" }} value={x.acces} disabled={x.cle === "generale"} onChange={(e) => maj(x.cle, { acces: e.target.value as any })}><option value="membres">Tous les adhérents</option><option value="admin">Administrateurs</option></select>
                     {x.cle === "generale" ? null : <button style={{ ...small(), padding: "6px 10px" }} onClick={() => maj(x.cle, { masquee: !x.masquee })}>{x.masquee ? "Afficher" : "Masquer"}</button>}
+                    {x.cle === "generale" ? null : <button style={{ ...small(), padding: "6px 10px", color: C.danger }} onClick={() => supprimerSection(x)}>Supprimer</button>}
                 </div>
             ))}
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", marginTop: 4 }}>
@@ -1193,6 +1202,7 @@ function Discussion({ moi }: { moi: Adherent }) {
         if (error) { setInactif(true); setMsgs([]); return }
         setMsgs((data ?? []).reverse()); marquerVu()
     }, [])
+    React.useEffect(() => { if (!sections.some((x) => x.cle === section)) changerSection("generale") }, [sections])
     const changerSection = (sec: string) => { if (sec === sectionRef.current) return; sectionRef.current = sec; setSection(sec); setMsgs(null); enBas.current = true; setNonLus((n) => ({ ...n, [sec]: 0 })); charger() }
     React.useEffect(() => { compter() }, [])
     React.useEffect(() => {
