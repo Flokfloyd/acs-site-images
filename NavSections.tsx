@@ -35,8 +35,8 @@ function Badge({ v }: { v?: number | string }) {
 function Tuile({ r, actif, onClick, compacte }: { r: Rubrique; actif: boolean; onClick: () => void; compacte?: boolean }) {
     return (
         <button onClick={onClick} aria-current={actif ? "page" : undefined}
-            style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", gap: 14, alignItems: compacte ? "center" : "flex-start", width: "100%", padding: compacte ? "14px 16px" : "16px 16px 16px 14px",
-                background: actif ? C.panel2 : C.panel, border: `1px solid ${actif ? C.accent : C.line}`, borderLeft: `4px solid ${actif ? C.accent : "transparent"}`, color: C.txt, transition: "background .15s, border-color .15s" }}
+            style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", gap: 14, alignItems: compacte ? "center" : "flex-start", width: "100%", padding: compacte ? "14px 16px" : "16px 16px 16px 17px",
+                background: actif ? C.panel2 : C.panel, border: `1px solid ${actif ? C.accent : C.line}`, boxShadow: actif ? `inset 3px 0 0 ${C.accent}` : "none", color: C.txt, transition: "background .15s, border-color .15s" }}
             onMouseEnter={(e) => { if (!actif) e.currentTarget.style.background = C.panel2 }} onMouseLeave={(e) => { if (!actif) e.currentTarget.style.background = C.panel }}>
             <span style={{ color: actif ? C.accent : C.txt, opacity: actif ? 1 : 0.85, paddingTop: compacte ? 0 : 2 }}><Icone nom={r.icone} /></span>
             <span style={{ minWidth: 0, flex: 1 }}>
