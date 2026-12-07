@@ -279,7 +279,8 @@ export default function Collection({ client, email, auteur }: { client: any; ema
     const exporter = async () => {
         setMsg("Préparation du fichier…")
         try {
-            const X: any = await import(/* @vite-ignore */ URL_XLSX_STYLE)
+            const M: any = await import(/* @vite-ignore */ URL_XLSX_STYLE)
+            const X: any = M.utils ? M : M.default
             const TITRE = "Swis721 BlkCn BT", TEXTE = "Swis721 Lt BT  Cond"
             const bord = { bottom: { style: "thin", color: { rgb: "1A1A1A" } } }
             const st = (o: { titre?: boolean; al?: string; police?: string; sz?: number; gris?: boolean; fmt?: string; bas?: boolean } = {}) => ({
