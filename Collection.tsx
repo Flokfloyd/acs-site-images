@@ -516,9 +516,8 @@ function Courbe({ titre, sous, etiquettes, series, aides, unite = "", max: maxIm
             <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 10, fontSize: 12.5, color: C.txt }}>
                 {series.map((x) => <span key={x.nom} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 14, height: 2, background: x.couleur, display: "inline-block" }} />{x.nom}</span>)}
             </div>
-            <div style={{ marginTop: 6, minHeight: 20, fontSize: 13, color: C.txt }}>{sel != null
-                ? <><strong style={{ fontWeight: 600 }}>{etiquettes[sel]}</strong>{series.map((x) => <span key={x.nom}> · <span style={{ color: C.mute }}>{x.nom}</span> {fmt(x.v[sel])}</span>)}{aides?.[sel] ? <span style={{ color: C.mute }}> · {aides[sel]}</span> : null}</>
-                : <span style={{ color: C.mute }}>Survolez ou touchez un point pour le détail.</span>}</div>
+            <div style={{ marginTop: 6, fontSize: 12.5, color: C.mute }}>Survolez ou touchez un point pour le détail.</div>
+            <div style={{ position: "relative" }}>
             {n > 0 && <svg viewBox={`0 0 ${W} ${H}`} style={{ display: "block", width: "100%", height: "auto", marginTop: 4, touchAction: "manipulation" }} onMouseLeave={() => setSel(null)} role="img" aria-label={`${titre} : ${series.map((x) => x.nom + " " + etiquettes.map((e, i) => `${e} ${fmt(x.v[i])}`).join(", ")).join(" ; ")}`}>
                 {graduations.map((v) => <g key={v}><line x1={g} x2={W - d} y1={Y(v)} y2={Y(v)} stroke="rgba(246,240,230,0.08)" /><text x={g - 6} y={Y(v) + 4} textAnchor="end" fontSize="11" fill="rgba(246,240,230,0.55)" style={{ fontVariantNumeric: "tabular-nums" }}>{Math.round(v * 10) / 10}{unite.trim() === "%" ? " %" : ""}</text></g>)}
                 <line x1={g} x2={W - d} y1={Y(0)} y2={Y(0)} stroke="rgba(246,240,230,0.3)" />
@@ -528,6 +527,13 @@ function Courbe({ titre, sous, etiquettes, series, aides, unite = "", max: maxIm
                 {series.map((x) => x.v.map((v, i) => v != null && <circle key={x.nom + i} cx={X(i)} cy={Y(v)} r={sel === i ? 5 : 3.2} fill={x.couleur} stroke={C.panel} strokeWidth={2} />))}
                 {etiquettes.map((l, i) => <rect key={"z" + i} x={X(i) - (W - g - d) / Math.max(1, n - 1) / 2} y={0} width={(W - g - d) / Math.max(1, n - 1)} height={H} fill="transparent" onMouseEnter={() => setSel(i)} onClick={() => setSel(i)} />)}
             </svg>}
+            {sel != null && (() => { const px = X(sel) / W, cote = px < 0.3 ? "0%" : px > 0.7 ? "-100%" : "-50%"; return (
+                <div style={{ position: "absolute", top: 0, left: `${px * 100}%`, transform: `translateX(${cote})`, background: C.panel2, border: `1px solid ${C.line}`, padding: "6px 10px", fontSize: 12.5, lineHeight: 1.45, color: C.txt, pointerEvents: "none", whiteSpace: "nowrap", zIndex: 2 }}>
+                    <strong style={{ fontWeight: 600 }}>{etiquettes[sel]}</strong>
+                    {series.map((x) => <div key={x.nom} style={{ display: "flex", alignItems: "center", gap: 6 }}><span style={{ width: 10, height: 2, background: x.couleur, display: "inline-block" }} /><span style={{ color: C.mute }}>{x.nom}</span> {fmt(x.v[sel])}</div>)}
+                    {aides?.[sel] ? <div style={{ color: C.mute }}>{aides[sel]}</div> : null}
+                </div>) })()}
+            </div>
         </div>
     )
 }
@@ -832,7 +838,7 @@ function Cartes({ l, vue, onOuvrir }: { l: Plante[]; vue: Vue; onOuvrir: (p: Pla
                 const infos = vue === "semis"
                     ? [p.semis, p.nb_graines ? `${p.nb_leves ?? 0}/${p.nb_graines} levées` : "", p.nb_vivants != null ? `${p.nb_vivants} viv.` : "", p.n_collecte]
                     : vue === "rusticite" ? [p.exposition ? <ExpoTxt e={p.exposition} /> : "", p.arrosage ? <IcoEau e={p.arrosage} /> : "", subAff(p.substrat)]
-                        : [p.code, p.origine, p.n_collecte]
+                        : [p.code, p.statut === "semis" ? (p.semis ? `semé le ${p.semis}` : "") : p.acquis ? `acquise en ${p.acquis}` : "", p.origine, p.n_collecte]
                 const droite = vue === "semis" ? (taux(p) != null ? `${taux(p)} %` : "") : p.t_min != null ? `${p.t_min} °C` : ""
                 return (
                     <button key={p.id} onClick={() => onOuvrir(p)} style={{ display: "flex", gap: 10, alignItems: "center", width: "100%", textAlign: "left", background: i % 2 ? ZEBRE : "none", border: "none", borderTop: i ? `1px solid ${C.line}` : "none", color: C.txt, padding: "10px 12px", font: "inherit", cursor: "pointer" }}>
