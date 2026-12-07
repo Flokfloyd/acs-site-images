@@ -87,7 +87,7 @@ const bouton = (plein = true): React.CSSProperties => ({ background: plein ? C.a
 const petit = (actif = false): React.CSSProperties => ({ background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, border: `1px solid ${actif ? C.accent : C.line}`, borderRadius: 0, padding: "7px 12px", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" })
 const th: React.CSSProperties = { textAlign: "left", fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: C.mute, fontWeight: 600, padding: "8px 10px", borderBottom: `1px solid ${C.line}`, whiteSpace: "nowrap", cursor: "pointer", userSelect: "none", background: C.panel, position: "sticky", top: 0 }
 const td: React.CSSProperties = { padding: "8px 10px", borderBottom: `1px solid ${C.line}`, fontSize: 14, whiteSpace: "nowrap", verticalAlign: "middle" }
-const coche: React.CSSProperties = { width: 18, height: 18, accentColor: C.accent, cursor: "pointer", margin: 0 }
+const coche: React.CSSProperties = { width: 18, height: 18, flex: "none", accentColor: C.accent, cursor: "pointer", margin: 0 }
 
 type Vue = "collection" | "semis" | "rusticite" | "synthese" | "echanges"
 type Col = { k: string; t: string; v: (p: Plante) => any; tri?: (p: Plante) => any; w?: number }
@@ -1863,8 +1863,8 @@ ${svg}
 type ColPdf = [string, (p: Plante) => string, number?]
 const nomHtml = (s: string) => morceauxNom(s).map(([t, it]) => (it ? `<i>${echXml(t)}</i>` : echXml(t))).join("")
 const COLS_PDF: Record<"collection" | "semis" | "rusticite", ColPdf[]> = {
-    collection: [["N°", (p) => p.code ?? "", 6], ["Espèce", (p) => p.espece, 29], ["Origine", (p) => p.origine ?? "", 15], ["N° collecte", (p) => p.n_collecte ?? "", 9], ["Expo.", (p) => p.exposition ?? "", 7.5], ["Substrat", (p) => (p.substrat ? `${CERCLES[p.substrat]} ${SUB_COURT[p.substrat] ?? ""}` : ""), 14], ["T min", (p) => (p.t_min != null ? `${p.t_min} °C` : ""), 5.5], ["Eau", (p) => p.arrosage ?? "", 6.5], ["Depuis", (p) => p.acquis || p.semis || "", 6.5], ["Bourse", (p) => [p.a_echanger ? "échange" : "", p.graines_a_donner ? "graines" : ""].filter(Boolean).join(", "), 6]],
-    semis: [["N°", (p) => p.code ?? "", 5], ["Espèce", (p) => p.espece, 28], ["Semé le", (p) => p.semis ?? "", 9], ["Méthode", (p) => p.methode ?? "", 8], ["Graines", (p) => (p.nb_graines ?? "") + "", 6], ["Levées", (p) => (p.nb_leves ?? "") + "", 6], ["%", (p) => (taux(p) != null ? `${taux(p)} %` : ""), 5], ["Vivants", (p) => (p.nb_vivants ?? "") + "", 6], ["N° collecte", (p) => p.n_collecte ?? "", 9], ["Réf.", (p) => p.reference ?? "", 10], ["Producteur", (p) => p.fournisseur ?? "", 10]],
+    collection: [["N°", (p) => p.code ?? "", 5.5], ["Espèce", (p) => p.espece, 27], ["Origine", (p) => p.origine ?? "", 15], ["N° collecte", (p) => p.n_collecte ?? "", 9], ["Expo.", (p) => p.exposition ?? "", 7], ["Substrat", (p) => (p.substrat ? `${CERCLES[p.substrat]} ${SUB_COURT[p.substrat] ?? ""}` : ""), 13.5], ["T min", (p) => (p.t_min != null ? `${p.t_min} °C` : ""), 5.5], ["Eau", (p) => p.arrosage ?? "", 6.5], ["Depuis", (p) => p.acquis || p.semis || "", 6], ["Bourse", (p) => [p.a_echanger ? "échange" : "", p.graines_a_donner ? "graines" : ""].filter(Boolean).join(", "), 5]],
+    semis: [["N°", (p) => p.code ?? "", 5], ["Espèce", (p) => p.espece, 27], ["Semé le", (p) => p.semis ?? "", 8], ["Méthode", (p) => p.methode ?? "", 11], ["Graines", (p) => (p.nb_graines ?? "") + "", 5.5], ["Levées", (p) => (p.nb_leves ?? "") + "", 5.5], ["%", (p) => (taux(p) != null ? `${taux(p)} %` : ""), 5], ["Vivants", (p) => (p.nb_vivants ?? "") + "", 5.5], ["N° collecte", (p) => p.n_collecte ?? "", 9], ["Réf.", (p) => p.reference ?? "", 9], ["Producteur", (p) => p.fournisseur ?? "", 9.5]],
     rusticite: [["T min", (p) => (p.t_min != null ? `${p.t_min} °C` : "—"), 7], ["Espèce", (p) => p.espece, 36], ["Liste", (p) => (p.statut === "semis" ? "Semis" : "Collection"), 9], ["Expo.", (p) => p.exposition ?? "", 9], ["Eau", (p) => p.arrosage ?? "", 9], ["Substrat", (p) => (p.substrat ? `${CERCLES[p.substrat]} ${SUB_COURT[p.substrat] ?? ""}` : ""), 15], ["Origine", (p) => p.origine ?? "", 15]],
 }
 export type SectionPdf = { titre: string; vue: "collection" | "semis" | "rusticite"; groupes: [string, Plante[]][] }
@@ -1875,7 +1875,7 @@ export function htmlListes(sections: SectionPdf[], o: { auteur: string; filtre: 
         const cols = COLS_PDF[sec.vue]
         const tete = `<tr>${cols.map(([t, , w]) => `<th style="width:${w}%">${echXml(t)}</th>`).join("")}</tr>`
         return `<section class="liste"><h2${sections.length === 1 ? ' class="seul"' : ""}>${echXml(sec.titre)} <span>${total(sec)} ligne${total(sec) > 1 ? "s" : ""}</span></h2>${sec.groupes.map(([g, l]) => `
-${g ? `<h3>${echXml(g)} <span>${l.length}</span></h3>` : ""}<table><thead>${tete}</thead><tbody>${l.map((p) => `<tr>${cols.map(([t, f]) => `<td${t === "Espèce" ? ' class="nom"' : ["Origine", "Substrat", "Réf.", "Producteur", "N° collecte", "Bourse"].includes(t) ? "" : ' class="court"'}>${t === "Espèce" ? nomHtml(f(p)) : echXml(f(p))}</td>`).join("")}</tr>`).join("")}</tbody></table>`).join("")}</section>`
+${g ? `<h3>${echXml(g)} <span>${l.length}</span></h3>` : ""}<table><thead>${tete}</thead><tbody>${l.map((p) => `<tr>${cols.map(([t, f]) => `<td${t === "Espèce" ? ' class="nom"' : ["Origine", "Substrat", "Réf.", "Producteur", "N° collecte", "Bourse", "Méthode"].includes(t) ? "" : ' class="court"'}>${t === "Espèce" ? nomHtml(f(p)) : echXml(f(p))}</td>`).join("")}</tr>`).join("")}</tbody></table>`).join("")}</section>`
     }).join("")
     return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${echXml(sections.map((s) => s.titre).join(", "))} · ${echXml(o.auteur)}</title>
 <style>
