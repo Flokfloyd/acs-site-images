@@ -1538,7 +1538,8 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
     const sauver = async (silencieux = false) => {
         if (!c.sujet || !c.contenu) { setMsg({ t: "Objet et message sont obligatoires.", err: true }); return null }
         if (c.cible === "choix" && !(c.emails || []).length) { setMsg({ t: "Cochez au moins une personne.", err: true }); return null }
-        const row = { sujet: c.sujet, contenu: c.contenu, cible: c.cible, evenement_id: c.cible === "evenement" ? c.evenement_id || null : null, edition: CIBLES_SALON.includes(c.cible) ? c.edition || editions[0] || null : null, emails: c.cible === "choix" ? c.emails : null, dans_espace: CIBLES_ESPACE.includes(c.cible) && !!c.dans_espace, auteur: moi }
+        if (c.cible === "evenement" && !c.evenement_id) { setMsg({ t: "Choisissez l’événement dont les inscrits recevront le message.", err: true }); return null }
+        const row = { sujet: c.sujet, contenu: c.contenu, cible: c.cible, evenement_id: c.evenement_id || null, edition: CIBLES_SALON.includes(c.cible) ? c.edition || editions[0] || null : null, emails: c.cible === "choix" ? c.emails : null, dans_espace: CIBLES_ESPACE.includes(c.cible) && !!c.dans_espace, auteur: moi }
         const { data, error } = c.id ? await client.from("campagnes").update(row).eq("id", c.id).select().single() : await client.from("campagnes").insert(row).select().single()
         if (error) { setMsg({ t: error.message, err: true }); return null }
         setC({ ...data, __enr: Date.now() }); charger()
@@ -1549,7 +1550,7 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
     React.useEffect(() => setAConfirmer(null), [c?.id, c?.cible, c?.sujet, c?.contenu, (c?.emails || []).join(",")])
     const test = async () => {
         const d = await sauver(true); if (!d) return
-        setOccupe(true); const r = await envoyer({ a: [moi], sujet: "[Test] " + d.sujet, contenu: d.contenu }); setOccupe(false)
+        setOccupe(true); const r = await envoyer({ a: [moi], sujet: "[Test] " + d.sujet, contenu: d.contenu, titre: d.sujet, evenement_id: d.evenement_id || null, exposant: String(d.cible).startsWith("exposants") }); setOccupe(false)
         setMsg({ t: r.ok ? `Test envoyé à ${moi}.` : r.texte, err: !r.ok })
     }
     const envoyerTout = async () => {
@@ -1619,11 +1620,12 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
                                 {vus.length === 0 && <p style={{ ...muted, fontSize: 14, padding: 10, margin: 0 }}>Personne ne correspond.</p>}
                             </div></div>
                     })()}
-                    {c.cible === "evenement" && <div><span style={label}>Événement</span>
-                        <select style={input} value={c.evenement_id || ""} onChange={(e) => setC({ ...c, evenement_id: e.target.value })}><option value="">— choisir —</option>{evts.map((e) => <option key={e.id} value={e.id}>{e.date_label} — {e.titre}</option>)}</select></div>}
+                    <div><span style={label}>{c.cible === "evenement" ? "Événement *" : "Événement présenté dans l’e-mail"}</span>
+                        <select style={input} value={c.evenement_id || ""} onChange={(e) => setC({ ...c, evenement_id: e.target.value })}><option value="">{c.cible === "evenement" ? "— choisir —" : "— aucun —"}</option>{evts.map((e) => <option key={e.id} value={e.id}>{e.date_label} — {e.titre}</option>)}</select>
+                        <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>{c.cible === "evenement" ? "Le message part à ses inscrits. " : "Facultatif. "}{c.evenement_id ? "Une carte avec la date, l’heure, le lieu et les boutons « Je m’inscris » et « Ajouter à l’agenda » s’affiche sous le message." : "Choisissez un événement pour ajouter sous le message une carte avec sa date et les boutons « Je m’inscris » et « Ajouter à l’agenda »."}</span></div>
                     <div><span style={label}>Objet *</span><input style={input} value={c.sujet} onChange={(e) => setC({ ...c, sujet: e.target.value })} placeholder="Sortie du printemps, assemblée générale…" /></div>
                     <div><span style={label}>Message *</span><textarea style={{ ...input, minHeight: 260, resize: "vertical", lineHeight: 1.6 }} value={c.contenu} onChange={(e) => setC({ ...c, contenu: e.target.value })} placeholder={"Bonjour,\n\n…\n\nLe bureau de l’ACS"} />
-                        <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>Texte simple : laissez une ligne vide entre les paragraphes. Les liens (https://…) deviennent cliquables. Un pied de page pour se désabonner est ajouté automatiquement.</span></div>
+                        <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>Texte simple : laissez une ligne vide entre les paragraphes. Les liens (https://…) deviennent cliquables. L’objet s’affiche en titre en haut de l’e-mail ; le logo et le pied de page sont ajoutés automatiquement.</span></div>
                     {CIBLES_ESPACE.includes(c.cible) && <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}><input type="checkbox" checked={!!c.dans_espace} onChange={(e) => setC({ ...c, dans_espace: e.target.checked })} style={{ width: 18, height: 18, accentColor: C.accent }} />Afficher aussi ce message dans l’espace membre (rubrique Messages)</label>}
                 </fieldset>
                 {!envoyee && !aConfirmer && <div style={{ display: "flex", gap: 10, marginTop: 22, flexWrap: "wrap" }}>
