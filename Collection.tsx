@@ -391,7 +391,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                 put(fs, "Q", R, G ? L / G : "", { ...st(), numFmt: "0%" }, `IF(N(O${n})=0,"",P${n}/O${n})`)
                 fs.r += 3
             })
-            const wsSem = finir(fs, { A: 5.3, B: 70.8, C: 2.3, D: 2.8, E: 11.6, F: 9, G: 14, H: 21.8, I: 16, J: 40, K: 2, L: 2, M: 15.8, N: 5.3, O: 9, P: 8, Q: 7.4 }, "Q")
+            const wsSem = finir(fs, { A: 5.3, B: 70.8, C: 2.3, D: 2.8, E: 11.6, F: 9, G: 17, H: 21.8, I: 16, J: 40, K: 2, L: 2, M: 15.8, N: 5.3, O: 9, P: 8, Q: 7.4 }, "Q")
 
             // ---- Rusticité : de la plus rustique à la plus frileuse ----
             const fr = feuille()
@@ -411,7 +411,24 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             X.utils.book_append_sheet(wb, wsCol, "Collection")
             X.utils.book_append_sheet(wb, wsSem, "Semis")
             X.utils.book_append_sheet(wb, wsRus, "Rusticité")
-            X.writeFile(wb, `Collection ACS ${new Date().toISOString().slice(0, 10)}.xlsx`, { compression: true })
+            // mise en page d’impression comme le classeur d’origine : paysage, ajusté à la largeur d’une page (non géré par la bibliothèque : ajouté dans le fichier)
+            const brut = X.write(wb, { type: "array", bookType: "xlsx", compression: true })
+            let sortie: any = brut
+            try {
+                const C = X.CFB, zip = C.read(new Uint8Array(brut), { type: "array" })
+                const dec = new TextDecoder(), enc = new TextEncoder()
+                for (const e of zip.FileIndex as any[]) {
+                    if (!/sheet\d+\.xml$/.test(e.name) || !e.content) continue
+                    let x = dec.decode(e.content)
+                    if (!/<sheetPr/.test(x)) x = x.replace(/<dimension /, '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ')
+                    if (!/<pageSetup/.test(x)) x = x.replace(/(<pageMargins[^>]*\/>)/, '$1<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>')
+                    e.content = enc.encode(x)
+                }
+                sortie = C.write(zip, { type: "array", fileType: "zip", compression: true })
+            } catch { sortie = brut }
+            const url = URL.createObjectURL(new Blob([sortie], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }))
+            const lien = document.createElement("a"); lien.href = url; lien.download = `Collection ACS ${new Date().toISOString().slice(0, 10)}.xlsx`
+            document.body.appendChild(lien); lien.click(); lien.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000)
             setMsg("")
         } catch (e: any) { setMsg("Export impossible : " + (e?.message || e)) }
     }
