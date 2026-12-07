@@ -72,7 +72,8 @@ function Deroulant({ titre, href, liens, compact, style, deconnexion, admin, sou
 const CLE_MOI = "acs-moi"
 function etatMemorise(): { email: string | null; moi: any } {
     try {
-        const k = Object.keys(localStorage).find((x) => /^sb-.+-auth-token$/.test(x))
+        // la session Supabase est rangée sous « acs-auth » (voir AcsBase) ; l'ancien nom sb-…-auth-token reste lu au cas où
+        const k = localStorage.getItem("acs-auth") ? "acs-auth" : Object.keys(localStorage).find((x) => /^sb-.+-auth-token$/.test(x))
         const s = k ? JSON.parse(localStorage.getItem(k) || "null") : null
         const email = s?.user?.email || s?.currentSession?.user?.email || null
         if (!email) return { email: null, moi: null }
