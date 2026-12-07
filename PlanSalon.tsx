@@ -1,5 +1,5 @@
 import * as React from "react"
-import { C } from "./AcsBase.tsx"
+import { C, CH } from "./AcsBase.tsx"
 import { box, input, label, btn, small, h2, muted } from "./EspaceMembre.tsx"
 
 // Plan du salon (administration) : une version par édition, en mètres (y vers le bas, angles en degrés).
@@ -956,7 +956,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                     <svg ref={svgRef} width="100%" height="100%" viewBox={`${vue.x} ${vue.y} ${vue.w} ${(vue.w * taille.h) / taille.w}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} style={{ display: "block", userSelect: "none", cursor: aPlacer ? "crosshair" : "default" }}>
                         {mode === "disposer" && <Grille vue={vue} ratio={taille.h / taille.w} ech={ech} />}
                         {dessin(vus, noms, ECRAN, { echelle: ech, choisis: choix, surbrillance: surb, rails: mode === "disposer" || !!aPlacer })}
-                        {un?.pts && un.pts.map((p, i) => <circle key={i} data-poignee={i} cx={p[0]} cy={p[1]} r={5 / ech} fill={C.accent} style={{ cursor: "move" }} />)}
+                        {un?.pts && un.pts.map((p, i) => <circle key={i} data-poignee={i} cx={p[0]} cy={p[1]} r={5 / ech} fill={CH.accent} style={{ cursor: "move" }} />)}
                     </svg>
                     {enCours && <div style={{ position: "absolute", left: 10, top: 10, right: 10, background: C.accent, color: C.bg, padding: "8px 12px", fontSize: 13, fontFamily: "Poppins, sans-serif", display: "flex", gap: 10, alignItems: "center" }}>
                         <span style={{ flex: 1 }}>Placer <b>{enCours.nom}</b> : cliquez une table libre en salle ou une rangée le long d’une allée du terrain.</span>

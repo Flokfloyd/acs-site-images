@@ -1,7 +1,7 @@
 // EspaceMembre.tsx — connexion par e-mail + code, espace adhérent, gestion admin
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb as sbReel, C, font, serif, partage, memoLire, memoEcrire, Squelette } from "./AcsBase.tsx"
+import { sb as sbReel, C, font, serif, partage, memoLire, memoEcrire, Squelette, CH } from "./AcsBase.tsx"
 import { demoClient } from "./AcsDemo.tsx"
 import { GALERIE, type Photo } from "./GalerieAccueil.tsx"
 // la collection (et sa carte du monde) n'est chargée qu'à l'ouverture de « Ma collection »
@@ -1392,14 +1392,14 @@ function Annuaire() {
         <div style={{ position: "relative", flex: etroit ? "none" : "1.3 1 0", width: etroit ? "100%" : undefined, minWidth: 0, overflow: "visible" }}>
             <div style={{ width: "100%", aspectRatio: "272 / 196", position: "relative", overflow: "visible" }}>
             <svg viewBox="-24 -4 272 196" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", overflow: "visible" }} role="img" aria-label="Carte des adhérents en Bretagne">
-                <path d={COTE} fill="none" stroke={C.txt} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-                {REPERES.map(([n, lo, la]) => { const [x, y] = pt(lo, la); return <text key={n} x={x} y={y + 1.6} textAnchor="middle" fontFamily="Poppins, sans-serif" fontSize={4.4} letterSpacing={0.6} fill={C.txt} fillOpacity={0.35}>{n.toUpperCase()}</text> })}
+                <path d={COTE} fill="none" stroke={CH.txt} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                {REPERES.map(([n, lo, la]) => { const [x, y] = pt(lo, la); return <text key={n} x={x} y={y + 1.6} textAnchor="middle" fontFamily="Poppins, sans-serif" fontSize={4.4} letterSpacing={0.6} fill={CH.txt} fillOpacity={0.35}>{n.toUpperCase()}</text> })}
                 {[...communes.entries()].map(([k, c]) => {
                     const actif = commune === k, eteint = !allumees.has(k)
                     return (
                         <g key={k} style={{ cursor: "pointer" }} onClick={() => setCommune(actif ? null : k)} onMouseEnter={() => setSurvol(k)} onMouseLeave={() => setSurvol(null)}>
                             <circle cx={c.x} cy={c.y} r={7} fill="transparent" />
-                            <circle cx={c.x} cy={c.y} r={2.4 + 1 * Math.sqrt(c.n - 1)} fill={actif ? "#d9805f" : C.accent} fillOpacity={eteint ? 0.2 : 0.95} stroke={C.bg} strokeWidth={0.5} />
+                            <circle cx={c.x} cy={c.y} r={2.4 + 1 * Math.sqrt(c.n - 1)} fill={actif ? "#d9805f" : CH.accent} fillOpacity={eteint ? 0.2 : 0.95} stroke={CH.bg} strokeWidth={0.5} />
                         </g>
                     )
                 })}
@@ -1407,7 +1407,7 @@ function Annuaire() {
                     // nom de la commune : placé pour rester entier dans le cadre de la carte (la carte ne bouge pas)
                     const t = `${infos.ville}${infos.n > 1 ? ` · ${infos.n}` : ""}`, larg = t.length * 3.5 + 2
                     const x = Math.min(Math.max(infos.x + 4, -22), 246 - larg), y = infos.y - 4 < 4 ? infos.y + 10 : infos.y - 4
-                    return <text x={x} y={y} fontFamily="Poppins, sans-serif" fontSize={6} fontWeight={600} fill={C.txt} stroke={C.bg} strokeWidth={2} paintOrder="stroke" style={{ pointerEvents: "none" }}>{t}</text>
+                    return <text x={x} y={y} fontFamily="Poppins, sans-serif" fontSize={6} fontWeight={600} fill={CH.txt} stroke={CH.bg} strokeWidth={2} paintOrder="stroke" style={{ pointerEvents: "none" }}>{t}</text>
                 })()}
             </svg>
             </div>

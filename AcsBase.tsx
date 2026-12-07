@@ -74,7 +74,12 @@ export function Squelette({ lignes = 3, titre = true, hauteur, clair }: { lignes
     )
 }
 
-export const C = {
+// Couleurs de l’espace membre et de l’administration.
+// CH : valeurs brutes, pour les endroits qui exigent une vraie couleur (dessins SVG, impressions, calculs).
+// C : les mêmes couleurs, reliées aux styles de couleur du site dans Framer (--token-…) ; la valeur
+// entre parenthèses est utilisée telle quelle si le style n’existe pas. Rendu identique aujourd’hui ;
+// c’est ce qui permettra plus tard un thème clair automatique.
+export const CH = {
     bg: "#15100d",
     panel: "#241c17",
     panel2: "#2e241e",
@@ -85,6 +90,8 @@ export const C = {
     accentDark: "#1d1612",
     danger: "#e08a73",
 }
+const TOKENS: Record<keyof typeof CH, string> = { bg: "DhFyvqA2j", panel: "JbaoOeCjO", panel2: "vu8GhVPKL", line: "sFXcVgPbv", txt: "E8mvkF4lo", mute: "uURXXwZn3", accent: "MiHhg4nfF", accentDark: "SyM5YMWPl", danger: "prYr71iZc" }
+export const C = Object.fromEntries(Object.entries(CH).map(([k, v]) => [k, `var(--token-${TOKENS[k as keyof typeof CH]}, ${v})`])) as typeof CH
 
 export const font = { fontFamily: "Poppins, sans-serif", fontSize: 15, lineHeight: 1.5 }
 export const serif = "Fraunces, Georgia, serif"

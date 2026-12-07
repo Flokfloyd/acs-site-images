@@ -3,7 +3,7 @@
 // barres horizontales (répartition par poste). Survol : info-bulle ; au clavier : focus sur chaque groupe.
 // Couleurs validées pour fond sombre (daltonisme compris) : recettes bleu, dépenses orange.
 import * as React from "react"
-import { C } from "./AcsBase.tsx"
+import { C, CH } from "./AcsBase.tsx"
 
 export const SERIE = { recettes: "#3987e5", depenses: "#d95926", treso: "#9bbd8a" }
 const GRILLE = "rgba(246,240,230,0.12)"
@@ -58,7 +58,7 @@ export function Colonnes({ cats, series, hauteur = 220, titreBulle, clic }: { ca
     return (
         <div ref={ref} style={{ position: "relative", width: "100%" }} onMouseLeave={() => setSel(null)}>
             <svg width={L} height={hauteur} role="img" aria-label={series.map((s) => s.nom).join(" et ")} style={{ display: "block", overflow: "visible" }}>
-                {ticks.map((t) => <g key={t}><line x1={g} x2={L - d} y1={y(t)} y2={y(t)} stroke={GRILLE} strokeWidth={1} /><text x={g - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill={C.mute}>{court(t, haut)}</text></g>)}
+                {ticks.map((t) => <g key={t}><line x1={g} x2={L - d} y1={y(t)} y2={y(t)} stroke={GRILLE} strokeWidth={1} /><text x={g - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill={CH.mute}>{court(t, haut)}</text></g>)}
                 {cats.map((c, i) => {
                     const x0 = g + i * bande + (bande - (ep * series.length + 2 * (series.length - 1))) / 2
                     return <g key={c}>
@@ -67,7 +67,7 @@ export function Colonnes({ cats, series, hauteur = 220, titreBulle, clic }: { ca
                             const v = s.valeurs[i] || 0, yy = y(v), hh = Math.max(0, h + H - yy), x = x0 + k * (ep + 2), r = Math.min(4, ep / 2, hh)
                             return hh > 0 ? <path key={s.nom} d={`M${x},${h + H} L${x},${yy + r} Q${x},${yy} ${x + r},${yy} L${x + ep - r},${yy} Q${x + ep},${yy} ${x + ep},${yy + r} L${x + ep},${h + H} Z`} fill={s.couleur} /> : null
                         })}
-                        {i % etiq === 0 && <text x={g + i * bande + bande / 2} y={hauteur - 6} textAnchor="middle" fontSize={11} fill={C.mute}>{c}</text>}
+                        {i % etiq === 0 && <text x={g + i * bande + bande / 2} y={hauteur - 6} textAnchor="middle" fontSize={11} fill={CH.mute}>{c}</text>}
                         <rect x={g + i * bande} y={h} width={bande} height={H + b} fill="transparent" tabIndex={0} aria-label={`${titreBulle ? titreBulle(i) : c} : ${series.map((s) => `${s.nom} ${eur(s.valeurs[i] || 0)}`).join(", ")}`}
                             onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} onBlur={() => setSel(null)} onClick={() => clic && clic(i)} onKeyDown={(e) => { if (clic && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); clic(i) } }} style={{ outline: "none", cursor: clic ? "pointer" : "default" }} />
                     </g>
@@ -101,12 +101,12 @@ export function Courbe({ points, n, mois, hauteur = 200, couleur = SERIE.treso, 
         <div ref={ref} style={{ position: "relative", width: "100%" }}>
             <svg width={L} height={hauteur} role="img" aria-label={etiquette || "Évolution"} style={{ display: "block", overflow: "visible" }}
                 onMouseMove={(e) => { const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect(); setSel(proche(e.clientX - r.left)) }} onMouseLeave={() => setSel(null)}>
-                {ticks.map((t) => <g key={t}><line x1={g} x2={L - d} y1={y(t)} y2={y(t)} stroke={t === 0 ? "rgba(246,240,230,0.3)" : GRILLE} strokeWidth={1} /><text x={g - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill={C.mute}>{court(t, Math.max(Math.abs(bas), Math.abs(haut)))}</text></g>)}
-                {mois.map((m, i) => <text key={m} x={x((i * (n - 1)) / 12 + (n - 1) / 24)} y={hauteur - 6} textAnchor="middle" fontSize={11} fill={C.mute}>{L < 520 && i % 2 ? "" : m}</text>)}
+                {ticks.map((t) => <g key={t}><line x1={g} x2={L - d} y1={y(t)} y2={y(t)} stroke={t === 0 ? "rgba(246,240,230,0.3)" : GRILLE} strokeWidth={1} /><text x={g - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill={CH.mute}>{court(t, Math.max(Math.abs(bas), Math.abs(haut)))}</text></g>)}
+                {mois.map((m, i) => <text key={m} x={x((i * (n - 1)) / 12 + (n - 1) / 24)} y={hauteur - 6} textAnchor="middle" fontSize={11} fill={CH.mute}>{L < 520 && i % 2 ? "" : m}</text>)}
                 <path d={`${dd} V${y(Math.max(bas, 0))} H${x(points[0].j)} Z`} fill={couleur} opacity={0.1} />
                 <path d={dd} fill="none" stroke={couleur} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-                <circle cx={x(der.j)} cy={y(der.v)} r={4.5} fill={couleur} stroke={C.panel} strokeWidth={2} />
-                {sel != null && <><line x1={x(points[sel].j)} x2={x(points[sel].j)} y1={h} y2={h + H} stroke="rgba(246,240,230,0.35)" strokeWidth={1} /><circle cx={x(points[sel].j)} cy={y(points[sel].v)} r={4.5} fill={couleur} stroke={C.panel} strokeWidth={2} /></>}
+                <circle cx={x(der.j)} cy={y(der.v)} r={4.5} fill={couleur} stroke={CH.panel} strokeWidth={2} />
+                {sel != null && <><line x1={x(points[sel].j)} x2={x(points[sel].j)} y1={h} y2={h + H} stroke="rgba(246,240,230,0.35)" strokeWidth={1} /><circle cx={x(points[sel].j)} cy={y(points[sel].v)} r={4.5} fill={couleur} stroke={CH.panel} strokeWidth={2} /></>}
             </svg>
             {sel != null && <Bulle x={x(points[sel].j)} y={h} l={L}><b style={{ display: "block" }}>{points[sel].date}</b>{etiquette || "Solde"} : <span style={{ fontVariantNumeric: "tabular-nums" }}>{eur(points[sel].v)}</span></Bulle>}
         </div>

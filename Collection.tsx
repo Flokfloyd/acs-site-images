@@ -2,7 +2,7 @@
 // Utilisé comme onglet de l’espace membre. Base d’espèces légère chargée à la demande depuis un CDN.
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { C, font, serif, Squelette } from "./AcsBase.tsx"
+import { C, font, serif, Squelette, CH } from "./AcsBase.tsx"
 import { COTE_MONDE, GENRES as GENRES_CARTE, pt } from "./CarteMonde.tsx"
 
 const URL_ESPECES = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@c2a171f/data/especes.json"
@@ -42,7 +42,7 @@ export function IcoExpo({ e }: { e?: string | null }) {
     return (
         <svg viewBox="0 0 16 16" style={svgIco} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden="true">
             {e === "Soleil" && <><circle cx="8" cy="8" r="3" />{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1="8" y1="1.2" x2="8" y2="2.8" transform={`rotate(${a} 8 8)`} />)}</>}
-            {e === "Mi-ombre" && <><circle cx="6" cy="6" r="2.4" /><line x1="6" y1="1" x2="6" y2="1.9" /><line x1="1" y1="6" x2="1.9" y2="6" /><line x1="2.5" y1="2.5" x2="3.1" y2="3.1" /><path d="M5.2 14 a2.4 2.4 0 0 1 0.6-4.7 a3.2 3.2 0 0 1 6.1 0.8 a2 2 0 0 1 0.3 3.9 Z" fill={C.panel} /></>}
+            {e === "Mi-ombre" && <><circle cx="6" cy="6" r="2.4" /><line x1="6" y1="1" x2="6" y2="1.9" /><line x1="1" y1="6" x2="1.9" y2="6" /><line x1="2.5" y1="2.5" x2="3.1" y2="3.1" /><path d="M5.2 14 a2.4 2.4 0 0 1 0.6-4.7 a3.2 3.2 0 0 1 6.1 0.8 a2 2 0 0 1 0.3 3.9 Z" fill={CH.panel} /></>}
             {e === "Ombre" && <path d="M4.4 13 a2.7 2.7 0 0 1 0.6-5.3 a3.7 3.7 0 0 1 7 0.9 a2.3 2.3 0 0 1 0.3 4.4 Z" />}
         </svg>
     )
@@ -698,7 +698,7 @@ function Courbe({ titre, sous, etiquettes, series, aides, unite = "", max: maxIm
                 {etiquettes.map((l, i) => (i % tousLes === 0 || i === n - 1) && <text key={l + i} x={X(i)} y={H - b + 18} textAnchor="middle" fontSize="11" fill="rgba(246,240,230,0.55)">{l}</text>)}
                 {sel != null && <line x1={X(sel)} x2={X(sel)} y1={h} y2={Y(0)} stroke="rgba(246,240,230,0.25)" strokeDasharray="3 3" />}
                 {series.map((x) => <path key={x.nom} d={chemin(x.v)} fill="none" stroke={x.couleur} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />)}
-                {series.map((x) => x.v.map((v, i) => v != null && <circle key={x.nom + i} cx={X(i)} cy={Y(v)} r={sel === i ? 5 : 3.2} fill={x.couleur} stroke={C.panel} strokeWidth={2} />))}
+                {series.map((x) => x.v.map((v, i) => v != null && <circle key={x.nom + i} cx={X(i)} cy={Y(v)} r={sel === i ? 5 : 3.2} fill={x.couleur} stroke={CH.panel} strokeWidth={2} />))}
                 {etiquettes.map((l, i) => <rect key={"z" + i} x={X(i) - (W - g - d) / Math.max(1, n - 1) / 2} y={0} width={(W - g - d) / Math.max(1, n - 1)} height={H} fill="transparent" onMouseEnter={() => setSel(i)} onClick={() => setSel(i)} />)}
             </svg>}
             {sel != null && <BulleCourbe px={X(sel) / W}>
@@ -796,15 +796,15 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
                         : carte === null ? <p style={{ margin: 0, padding: 20, color: C.mute, fontSize: 13 }}>Carte indisponible.</p>
                         : <svg viewBox="80 20 870 420" style={{ display: "block", width: "100%", height: "auto" }} role="img" aria-label="Carte de l’aire naturelle des genres de la collection">
                             <path d={carte.COTE_MONDE} fill="none" stroke="rgba(246,240,230,0.28)" strokeWidth={0.8} />
-                            {points.sort((a, b) => b.n - a.n).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={2.2 + Math.sqrt(p.n) * 1.6} fill="rgba(155,189,138,0.55)" stroke={C.bg} strokeWidth={0.8}><title>{`${p.g} : ${p.n} plante${p.n > 1 ? "s" : ""}`}</title></circle>)}
+                            {points.sort((a, b) => b.n - a.n).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={2.2 + Math.sqrt(p.n) * 1.6} fill="rgba(155,189,138,0.55)" stroke={CH.bg} strokeWidth={0.8}><title>{`${p.g} : ${p.n} plante${p.n > 1 ? "s" : ""}`}</title></circle>)}
                         </svg>}
                 </div>
             </div>
             <div style={grille2}>
                 <Courbe titre="Évolution de la collection et des semis" sous="Cumul par année : plantes vivantes (achat, ou année de semis) et lots semés" etiquettes={d.evo.ans} aides={d.evo.aides}
-                    series={[{ nom: "Plantes en collection", couleur: C.accent, v: d.evo.coll }, { nom: "Lots semés", couleur: COUL2, v: d.evo.semis }]} />
+                    series={[{ nom: "Plantes en collection", couleur: CH.accent, v: d.evo.coll }, { nom: "Lots semés", couleur: COUL2, v: d.evo.semis }]} />
                 <Courbe titre="Réussite par semis" sous="Levée : levées sur graines semées · survie : vivants sur levées, quand les vivants sont comptés" etiquettes={d.reussite.n} aides={d.reussite.aides} unite=" %" max={100}
-                    series={[{ nom: "Levée", couleur: C.accent, v: d.reussite.levee }, { nom: "Survie", couleur: COUL2, v: d.reussite.survie }]} />
+                    series={[{ nom: "Levée", couleur: CH.accent, v: d.reussite.levee }, { nom: "Survie", couleur: COUL2, v: d.reussite.survie }]} />
                 <Barres titre="Taux de levée par genre" sous="Genres d’au moins 3 lots et 20 graines, les 12 meilleurs" lignes={d.genresLev} unite=" %" max={100} />
                 <Barres titre="Taux de levée par producteur" sous="Producteurs d’au moins 3 lots et 20 graines" lignes={d.prods} unite=" %" max={100} />
             </div>
