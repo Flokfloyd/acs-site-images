@@ -599,17 +599,20 @@ export function Evenements({ moi }: { moi: any }) {
                             {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginBottom: 8 }}>Un sondage accompagne cette sortie : y répondre →</a>}
                             <p style={{ ...muted, fontSize: 14 }}>{e.prix > 0 ? `${euros(e.prix)} par personne` : "Gratuit"}{restantes != null ? ` · ${restantes} place${restantes > 1 ? "s" : ""} restante${restantes > 1 ? "s" : ""}` : ""}</p>
                         </div>
-                        <div style={{ display: "flex", flexDirection: "column", alignItems: etroit ? "stretch" : "flex-end", gap: 8, minWidth: etroit ? 0 : 180, ...(etroit ? { borderTop: `1px solid ${C.line}`, paddingTop: 14 } : {}) }}>
+                        <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 8, width: etroit ? "auto" : 230, flex: "none", ...(etroit ? { borderTop: `1px solid ${C.line}`, paddingTop: 14 } : {}) }}>
                             {!e.inscription_ouverte ? <span style={{ ...muted, fontSize: 14 }}>Inscriptions bientôt</span> : <>
-                                {moiInscrit && <span style={{ fontSize: 13, padding: "3px 10px", border: `1px solid ${C.accent}`, color: C.accent, alignSelf: etroit ? "flex-start" : undefined }}>Inscrit · {moiInscrit.nb_personnes} pers.{moiInscrit.statut === "en_attente" ? " · à régler" : ""}</span>}
-                                <label title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, color: C.mute }}>Personnes
+                                {moiInscrit && <span style={{ fontSize: 13, padding: "5px 10px", border: `1px solid ${C.accent}`, color: C.accent, textAlign: "center" }}>Inscrit · {moiInscrit.nb_personnes} pers.{moiInscrit.statut === "en_attente" ? " · à régler" : ""}</span>}
+                                <label title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, fontSize: 14, color: C.mute }}>Personnes
                                     <select value={nb[e.id] ?? Math.min(2, moiInscrit?.nb_personnes ?? 1)} onChange={(x) => setNb({ ...nb, [e.id]: Number(x.target.value) })} style={{ ...input, width: 70, padding: "8px 10px" }}>{[1, 2].map((n) => <option key={n} value={n}>{n}</option>)}</select>
                                 </label>
                                 <button style={btn()} onClick={() => inscrire(e)}>{moiInscrit ? "Modifier" : "S’inscrire"}</button>
-                                {moiInscrit && <button style={small(true)} onClick={() => desinscrire(e)}>Annuler mon inscription</button>}
+                                {moiInscrit && <div style={{ display: "flex", gap: 8 }}>
+                                    <button style={{ ...small(true), flex: "1 1 0", justifyContent: "center", textAlign: "center" }} onClick={() => desinscrire(e)}>Annuler</button>
+                                    {moiInscrit.billet && <button style={{ ...small(), flex: "1 1 0", justifyContent: "center", textAlign: "center" }} onClick={() => setOuvert({ ...ouvert, [e.id]: !ouvert[e.id] })}>{ouvert[e.id] ? "Masquer le billet" : "Mon billet"}</button>}
+                                </div>}
                             </>}
                             {msg[e.id] && <Msg text={msg[e.id].t} err={msg[e.id].err} />}
-                            {moiInscrit?.billet && <button style={{ ...small(), marginTop: 2 }} onClick={() => setOuvert({ ...ouvert, [e.id]: !ouvert[e.id] })}>{ouvert[e.id] ? "Masquer mon billet" : "Voir mon billet"}</button>}
+                            {!e.inscription_ouverte && moiInscrit?.billet && <button style={small()} onClick={() => setOuvert({ ...ouvert, [e.id]: !ouvert[e.id] })}>{ouvert[e.id] ? "Masquer le billet" : "Mon billet"}</button>}
                         </div>
                         {moiInscrit?.billet && ouvert[e.id] && <div style={{ gridColumn: "1 / -1" }}><Billet r={moiInscrit} e={e} /></div>}
                         <TachesBenevoles client={client} moi={moi} evenement={e} />
@@ -1241,7 +1244,7 @@ function Discussion({ moi }: { moi: Adherent }) {
                 const puce = ({ cle: k, nom: t, acces }: SectionDisc) => {
                     const actif = section === k, n = nonLus[k] || 0
                     return <button key={k} onClick={() => changerSection(k)} title={acces === "admin" ? "Section réservée aux administrateurs" : undefined} style={{ ...small(), flex: "1 1 auto", whiteSpace: "nowrap", padding: "7px 10px", justifyContent: "center", borderStyle: acces === "admin" ? "dashed" : "solid", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, borderColor: actif ? C.accent : C.line }}>
-                        {t}{n > 0 && !actif && <span style={{ background: "#0b0806", color: C.accent, border: `1px solid ${C.accent}`, fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
+                        {t}{n > 0 && !actif && <span style={{ background: "#0b0806", color: "#ffffff", border: "1px solid #ffffff", fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
                     </button>
                 }
                 // une seule liste qui passe à la ligne (pas de défilement) : sections des adhérents, puis celles des administrateurs ;
