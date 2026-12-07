@@ -36,7 +36,7 @@ export default function MenuMobile(props: { accent: string }) {
     window.addEventListener("keydown", k)
     return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", k) }
   }, [open])
-  const bar: React.CSSProperties = { display: "block", width: 22, height: 2, background: "var(--cb-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))" }
+  const bar: React.CSSProperties = { display: "block", width: 22, height: 2, background: "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))" }
   return (
     <div style={{ width: "100%", height: 44, display: "flex", justifyContent: "flex-end" }}>
       <button aria-label="Ouvrir le menu" aria-expanded={open} onClick={() => setOpen(true)}

@@ -1330,7 +1330,7 @@ function Discussion({ moi }: { moi: Adherent }) {
                 const puce = ({ cle: k, nom: t, acces }: SectionDisc) => {
                     const actif = section === k, n = nonLus[k] || 0
                     return <button key={k} onClick={() => changerSection(k)} title={acces === "admin" ? "Section réservée aux administrateurs" : undefined} style={{ ...small(), flex: "1 1 auto", whiteSpace: "nowrap", padding: "7px 10px", justifyContent: "center", borderStyle: acces === "admin" ? "dashed" : "solid", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: actif ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: actif ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: actif ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})` }}>
-                        {t}{n > 0 && !actif && <span style={{ background: "var(--cb-0b0806, #0b0806)", color: "var(--ct-ffffff, #ffffff)", border: "1px solid var(--cl-ffffff, #ffffff)", fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
+                        {t}{n > 0 && !actif && <span style={{ background: "var(--cb-0b0806, #0b0806)", color: "var(--ct-ffffff, #ffffff)", border: "1px solid var(--cl-badge, #ffffff)", fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
                     </button>
                 }
                 // une seule liste qui passe à la ligne (pas de défilement) : sections des adhérents, puis celles des administrateurs ;
