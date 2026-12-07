@@ -23,7 +23,7 @@ export function ReserveAdherents({ pageConnexion, texte, contenu }: { pageConnex
         return () => data.subscription.unsubscribe()
     }, [])
     const seConnecter = () => { try { sessionStorage.setItem("acs-retour", location.pathname) } catch (e) {} ; window.location.href = connexion }
-    const wrap = (x: React.ReactNode) => <div style={{ width: "100%", minWidth: 0, color: C.txt, ...font }}>{x}</div>
+    const wrap = (x: React.ReactNode) => <div style={{ width: "100%", minWidth: 0, color: `var(--ct-C-txt, ${C.txt})`, ...font }}>{x}</div>
     if (etat === "chargement") return wrap(<div style={box}><p style={muted}>Chargement…</p></div>)
     if (etat === "deconnecte") return wrap(
         <div style={box}>

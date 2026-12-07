@@ -95,7 +95,7 @@ function FicheProducteur({ f, c, fermer }: { f: Fiche; c: any; fermer: () => voi
     }, [])
     const lien = f.site_web ? (/^https?:\/\//.test(f.site_web) ? f.site_web : "https://" + f.site_web) : null
     return createPortal(
-        <div onClick={fermer} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(10,8,6,0.72)", overflowY: "auto", fontFamily: "Poppins, sans-serif" }}>
+        <div onClick={fermer} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "var(--cb-rgba-10-8-6-0p72, rgba(10,8,6,0.72))", overflowY: "auto", fontFamily: "Poppins, sans-serif" }}>
             <div style={{ minHeight: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px 16px", boxSizing: "border-box" }}>
             <div role="dialog" aria-label={f.nom} onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 640, background: c.bg, color: c.txt, border: `1px solid ${c.line}` }}>
                 {f.photo_url && <img src={f.photo_url} alt="" style={{ display: "block", width: "100%", maxHeight: 340, objectFit: "cover" }} />}

@@ -117,8 +117,8 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
     const anim = "transform 950ms cubic-bezier(.62,.04,.24,1)"
     // au dos, les volets repliés passent derrière : on les masque une fois retournés (évite un liseré)
     const cache: React.CSSProperties = { opacity: retourne ? 0 : 1, transition: retourne ? `${anim}, opacity 0s linear 950ms` : anim }
-    const face = (k: string, dos = false): React.CSSProperties => ({ position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: dos ? "rotateY(180deg)" : "none", backgroundImage: `url(${img[k]})`, backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "#3c4a3a" })
-    const ombre = (actif: boolean, sens: "g" | "d"): React.CSSProperties => ({ position: "absolute", inset: 0, pointerEvents: "none", background: `linear-gradient(${sens === "g" ? "90deg" : "270deg"}, rgba(0,0,0,0) 70%, rgba(0,0,0,0.22))`, opacity: actif ? 1 : 0, transition: "opacity 950ms" })
+    const face = (k: string, dos = false): React.CSSProperties => ({ position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: dos ? "rotateY(180deg)" : "none", backgroundImage: `url(${img[k]})`, backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "var(--cb-3c4a3a, #3c4a3a)" })
+    const ombre = (actif: boolean, sens: "g" | "d"): React.CSSProperties => ({ position: "absolute", inset: 0, pointerEvents: "none", background: `linear-gradient(${sens === "g" ? "90deg" : "270deg"}, var(--cb-rgba-0-0-0-0, rgba(0,0,0,0)) 70%, var(--cb-rgba-0-0-0-0p22, rgba(0,0,0,0.22)))`, opacity: actif ? 1 : 0, transition: "opacity 950ms" })
 
     const suivant = () => setEtape((e) => (e + 1) % 4)
     const precedent = () => setEtape((e) => (e + 3) % 4)
@@ -153,13 +153,13 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
         )
     }
 
-    const bouton = (plein_: boolean, sombre = false): React.CSSProperties => ({ font: `600 14px ${FONT}`, color: plein_ ? coul.accTxt : sombre ? "var(--token-E8mvkF4lo, #f6f0e6)" : coul.txt, background: plein_ ? coul.acc : "transparent", border: `1px solid ${plein_ ? coul.acc : sombre ? "rgba(246,240,230,0.35)" : coul.line}`, borderRadius: 0, padding: "10px 16px", cursor: "pointer", minHeight: 44 })
+    const bouton = (plein_: boolean, sombre = false): React.CSSProperties => ({ font: `600 14px ${FONT}`, color: plein_ ? coul.accTxt : sombre ? "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))" : coul.txt, background: plein_ ? coul.acc : "transparent", border: `1px solid ${plein_ ? coul.acc : sombre ? "var(--cl-rgba-246-240-230-0p35, rgba(246,240,230,0.35))" : coul.line}`, borderRadius: 0, padding: "10px 16px", cursor: "pointer", minHeight: 44 })
     const commandes = (sombre: boolean) => (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
             <button style={{ ...bouton(false, sombre), width: 44, padding: 0 }} aria-label="Étape précédente" onClick={precedent}>‹</button>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", minWidth: 180 }}>
-                <span style={{ fontSize: 15, fontWeight: 600, color: sombre ? "var(--token-E8mvkF4lo, #f6f0e6)" : coul.txt }}>{ETAPES[etape].titre}</span>
-                <span style={{ display: "flex", gap: 6, marginTop: 6 }}>{ETAPES.map((_, i) => <span key={i} onClick={() => setEtape(i)} style={{ width: 22, height: 3, background: i === etape ? coul.acc : sombre ? "rgba(246,240,230,0.35)" : coul.line, cursor: "pointer" }} />)}</span>
+                <span style={{ fontSize: 15, fontWeight: 600, color: sombre ? "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))" : coul.txt }}>{ETAPES[etape].titre}</span>
+                <span style={{ display: "flex", gap: 6, marginTop: 6 }}>{ETAPES.map((_, i) => <span key={i} onClick={() => setEtape(i)} style={{ width: 22, height: 3, background: i === etape ? coul.acc : sombre ? "var(--cb-rgba-246-240-230-0p35, rgba(246,240,230,0.35))" : coul.line, cursor: "pointer" }} />)}</span>
             </div>
             <button style={{ ...bouton(true), width: 44, padding: 0 }} aria-label="Étape suivante" onClick={suivant}>›</button>
             {sombre ? <button style={bouton(false, true)} onClick={fermer}>Fermer</button> : <button style={bouton(false)} onClick={ouvrir}>Voir en grand</button>}
@@ -171,7 +171,7 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
             {scene(W, Math.min(props.hauteurMax || 760, vh * 0.78))}
             <div style={{ marginTop: 22 }}>{commandes(false)}</div>
             {plein && typeof document !== "undefined" && createPortal(
-                <div ref={overlay} style={{ position: "fixed", inset: 0, zIndex: 99999, background: "var(--token-DhFyvqA2j, #15100d)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18, padding: 16, boxSizing: "border-box", fontFamily: FONT }}>
+                <div ref={overlay} style={{ position: "fixed", inset: 0, zIndex: 99999, background: "var(--cb-tok-DhFyvqA2j, var(--token-DhFyvqA2j, #15100d))", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18, padding: 16, boxSizing: "border-box", fontFamily: FONT }}>
                     {scene(vw - 32, vh - 130)}
                     {commandes(true)}
                 </div>, document.body)}

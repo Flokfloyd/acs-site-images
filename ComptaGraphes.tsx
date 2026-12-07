@@ -34,14 +34,14 @@ function useLargeur(min = 280) {
 }
 
 export function Legende({ items }: { items: [string, string][] }) {
-    return <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 13, color: C.mute, margin: "2px 0 8px" }}>
+    return <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, margin: "2px 0 8px" }}>
         {items.map(([t, c]) => <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 12, height: 12, borderRadius: 3, background: c, display: "inline-block" }} />{t}</span>)}
     </div>
 }
 
 function Bulle({ x, y, l, children }: { x: number; y: number; l: number; children: React.ReactNode }) {
     const gauche = x > l - 200
-    return <div role="status" style={{ position: "absolute", top: Math.max(0, y), left: gauche ? undefined : x + 12, right: gauche ? l - x + 12 : undefined, background: "var(--token-DhFyvqA2j, #15100d)", border: `1px solid ${C.line}`, padding: "8px 10px", fontSize: 12.5, lineHeight: 1.5, color: C.txt, pointerEvents: "none", whiteSpace: "nowrap", zIndex: 2, boxShadow: "0 6px 20px rgba(0,0,0,0.35)" }}>{children}</div>
+    return <div role="status" style={{ position: "absolute", top: Math.max(0, y), left: gauche ? undefined : x + 12, right: gauche ? l - x + 12 : undefined, background: "var(--cb-tok-DhFyvqA2j, var(--token-DhFyvqA2j, #15100d))", border: `1px solid var(--cl-C-line, ${C.line})`, padding: "8px 10px", fontSize: 12.5, lineHeight: 1.5, color: `var(--ct-C-txt, ${C.txt})`, pointerEvents: "none", whiteSpace: "nowrap", zIndex: 2, boxShadow: "0 6px 20px rgba(0,0,0,0.35)" }}>{children}</div>
 }
 
 // Colonnes groupées : une catégorie (mois, année) = un groupe de deux barres
@@ -77,7 +77,7 @@ export function Colonnes({ cats, series, hauteur = 220, titreBulle, clic }: { ca
             {sel != null && <Bulle x={g + sel * bande + bande / 2} y={h} l={L}>
                 <b style={{ display: "block", marginBottom: 2 }}>{titreBulle ? titreBulle(sel) : cats[sel]}</b>
                 {series.map((s) => <div key={s.nom} style={{ display: "flex", gap: 8, alignItems: "center" }}><span style={{ width: 9, height: 9, borderRadius: 2, background: s.couleur }} />{s.nom}<span style={{ marginLeft: "auto", paddingLeft: 12, fontVariantNumeric: "tabular-nums" }}>{eur(s.valeurs[sel] || 0)}</span></div>)}
-                {series.length === 2 && <div style={{ borderTop: `1px solid ${C.line}`, marginTop: 4, paddingTop: 4, display: "flex" }}>Solde<span style={{ marginLeft: "auto", paddingLeft: 12, fontVariantNumeric: "tabular-nums" }}>{eur((series[0].valeurs[sel] || 0) - (series[1].valeurs[sel] || 0))}</span></div>}
+                {series.length === 2 && <div style={{ borderTop: `1px solid var(--cl-C-line, ${C.line})`, marginTop: 4, paddingTop: 4, display: "flex" }}>Solde<span style={{ marginLeft: "auto", paddingLeft: 12, fontVariantNumeric: "tabular-nums" }}>{eur((series[0].valeurs[sel] || 0) - (series[1].valeurs[sel] || 0))}</span></div>}
             </Bulle>}
         </div>
     )
@@ -119,10 +119,10 @@ export function Barres({ lignes, couleur, total, clic }: { lignes: { t: string; 
     return <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 9 }}>
         {lignes.map((l) => <div key={l.t} title={`${l.t} : ${eur(l.v)}${clic ? " · cliquer pour voir les écritures" : ""}`} role={clic ? "button" : undefined} tabIndex={clic ? 0 : undefined} onClick={() => clic && clic(l)} onKeyDown={(e) => { if (clic && e.key === "Enter") clic(l) }} style={{ cursor: clic ? "pointer" : "default" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 13.5, marginBottom: 3 }}>
-                <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.t}{l.sous && <span style={{ color: C.mute }}> · {l.sous}</span>}</span>
-                <span style={{ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{eur0(l.v)}<span style={{ color: C.mute, fontSize: 12, marginLeft: 6 }}>{tot ? Math.round((100 * l.v) / tot) : 0} %</span></span>
+                <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.t}{l.sous && <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> · {l.sous}</span>}</span>
+                <span style={{ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{eur0(l.v)}<span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12, marginLeft: 6 }}>{tot ? Math.round((100 * l.v) / tot) : 0} %</span></span>
             </div>
-            <div style={{ height: 8, background: "rgba(246,240,230,0.06)", borderRadius: 4 }}><div style={{ width: `${(100 * l.v) / max}%`, height: "100%", background: couleur, borderRadius: "0 4px 4px 0", minWidth: l.v > 0 ? 3 : 0 }} /></div>
+            <div style={{ height: 8, background: "var(--cb-rgba-246-240-230-0p06, rgba(246,240,230,0.06))", borderRadius: 4 }}><div style={{ width: `${(100 * l.v) / max}%`, height: "100%", background: couleur, borderRadius: "0 4px 4px 0", minWidth: l.v > 0 ? 3 : 0 }} /></div>
         </div>)}
     </div>
 }

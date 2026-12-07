@@ -5,12 +5,12 @@ import { sb, C, font, serif, memoLire, memoEcrire, Squelette } from "./AcsBase.t
 import { GALERIE, type Photo } from "./GalerieAccueil.tsx"
 export { sb }
 
-export const box: React.CSSProperties = { background: C.panel, border: `1px solid ${C.line}`, padding: "clamp(18px, 4vw, 28px)", color: C.txt, ...font }
-export const label: React.CSSProperties = { display: "block", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, margin: "0 0 6px" }
-export const btn = (primary = true): React.CSSProperties => ({ background: primary ? C.accent : "transparent", color: primary ? C.accentDark : C.txt, border: primary ? "none" : `1px solid ${C.line}`, borderRadius: 0, padding: "12px 20px", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer" })
-export const small = (danger = false): React.CSSProperties => ({ background: "transparent", color: danger ? C.danger : C.txt, border: `1px solid ${danger ? C.danger : C.line}`, borderRadius: 0, padding: "6px 12px", font: "inherit", fontSize: 13, cursor: "pointer" })
+export const box: React.CSSProperties = { background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "clamp(18px, 4vw, 28px)", color: `var(--ct-C-txt, ${C.txt})`, ...font }
+export const label: React.CSSProperties = { display: "block", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: `var(--ct-C-accent, ${C.accent})`, margin: "0 0 6px" }
+export const btn = (primary = true): React.CSSProperties => ({ background: primary ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: primary ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, border: primary ? "none" : `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "12px 20px", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer" })
+export const small = (danger = false): React.CSSProperties => ({ background: "transparent", color: danger ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-txt, ${C.txt})`, border: `1px solid ${danger ? `var(--cl-C-danger, ${C.danger})` : `var(--cl-C-line, ${C.line})`}`, borderRadius: 0, padding: "6px 12px", font: "inherit", fontSize: 13, cursor: "pointer" })
 export const h2: React.CSSProperties = { fontFamily: serif, fontSize: 26, lineHeight: 1.2, margin: "0 0 8px", fontWeight: 600 }
-export const muted: React.CSSProperties = { color: C.mute, margin: 0 }
+export const muted: React.CSSProperties = { color: `var(--ct-C-mute, ${C.mute})`, margin: 0 }
 
 // ---------- Galerie (réservée aux adhérents) ----------
 export function GalerieMembres() {
@@ -25,7 +25,7 @@ export function GalerieMembres() {
             .then(({ data, error }: any) => { if (error) return setPhotos((p) => p ?? GALERIE.SECOURS); setPhotos(data ?? []); memoEcrire("galerie", data ?? []) })
     }, [])
     if (!photos) return <div style={box}><Squelette lignes={6} hauteur={360} /></div>
-    const puce = (actif: boolean): React.CSSProperties => ({ ...small(), padding: "8px 14px", fontWeight: 600, background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, borderColor: actif ? C.accent : C.line })
+    const puce = (actif: boolean): React.CSSProperties => ({ ...small(), padding: "8px 14px", fontWeight: 600, background: actif ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: actif ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: actif ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})` })
     // groupes affichés selon la vue choisie
     const groupes: { titre: string; sous?: string; liste: Photo[] }[] =
         vue === "tout" ? [{ titre: "", liste: photos }]
@@ -47,7 +47,7 @@ export function GalerieMembres() {
                 {/* téléphone : sans le mot « Affichage », les trois boutons occupent toute la ligne (chacun selon son texte) */}
                 <style>{`@media (max-width: 600px){.acs-gal-vues{flex:1 1 100%;flex-wrap:nowrap!important}.acs-gal-vues button{flex:1 1 auto;padding-left:8px!important;padding-right:8px!important}.acs-gal-lib{display:none}}`}</style>
                 <div className="acs-gal-vues" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-                    <span className="acs-gal-lib" style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: C.mute, marginRight: 4 }}>Affichage</span>
+                    <span className="acs-gal-lib" style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: `var(--ct-C-mute, ${C.mute})`, marginRight: 4 }}>Affichage</span>
                     <button style={puce(vue === "album")} onClick={() => { setVue("album"); setAlbumOuvert(null) }}>Par album</button>
                     <button style={puce(vue === "section")} onClick={() => { setVue("section"); setAlbumOuvert(null) }}>Par section</button>
                     <button style={puce(vue === "tout")} onClick={() => { setVue("tout"); setAlbumOuvert(null) }}>Tout</button>
@@ -58,11 +58,11 @@ export function GalerieMembres() {
                 // vue album : une vignette par album (sa première photo) ; un clic ouvre l'album
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 14 }}>
                     {groupes.map((g) => (
-                        <button key={g.titre} onClick={() => setAlbumOuvert(g.titre)} style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", flexDirection: "column", justifyContent: "flex-start", alignItems: "stretch", background: C.panel, border: `1px solid ${C.line}` }}>
-                            <div role="img" aria-label={g.titre} style={{ height: 170, backgroundColor: "var(--token-vu8GhVPKL, #2e241e)", backgroundImage: `url("${g.liste[0].vignette_url || g.liste[0].image_url}")`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
+                        <button key={g.titre} onClick={() => setAlbumOuvert(g.titre)} style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", flexDirection: "column", justifyContent: "flex-start", alignItems: "stretch", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})` }}>
+                            <div role="img" aria-label={g.titre} style={{ height: 170, backgroundColor: "var(--cb-tok-vu8GhVPKL, var(--token-vu8GhVPKL, #2e241e))", backgroundImage: `url("${g.liste[0].vignette_url || g.liste[0].image_url}")`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
                             <div style={{ padding: "10px 12px" }}>
                                 <div style={{ fontWeight: 600, fontSize: 15, lineHeight: 1.3 }}>{g.titre}</div>
-                                <div style={{ fontSize: 12.5, color: C.mute, marginTop: 2 }}>{g.sous ? g.sous + " · " : ""}{g.liste.length} photo{g.liste.length > 1 ? "s" : ""}</div>
+                                <div style={{ fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 2 }}>{g.sous ? g.sous + " · " : ""}{g.liste.length} photo{g.liste.length > 1 ? "s" : ""}</div>
                             </div>
                         </button>
                     ))}
@@ -71,7 +71,7 @@ export function GalerieMembres() {
             {photos.length === 0 ? <div style={{ ...box, ...muted }}>Aucune photo pour l’instant.</div> : (vue === "album" ? (albumOuvert ? groupes.filter((g) => g.titre === albumOuvert) : []) : groupes).map((g) => (
                 <div key={g.titre || "tout"} style={{ display: "grid", gap: 10 }}>
                     {vue === "album" && <div><button style={small()} onClick={() => setAlbumOuvert(null)}>← Tous les albums</button></div>}
-                    {g.titre && <h3 style={{ ...h2, fontSize: 22, margin: "8px 0 0", display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>{g.titre}<span style={{ fontFamily: "Poppins, sans-serif", fontSize: 13, fontWeight: 400, color: C.mute }}>{g.sous ? g.sous + " · " : ""}{g.liste.length} photo{g.liste.length > 1 ? "s" : ""}</span></h3>}
+                    {g.titre && <h3 style={{ ...h2, fontSize: 22, margin: "8px 0 0", display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>{g.titre}<span style={{ fontFamily: "Poppins, sans-serif", fontSize: 13, fontWeight: 400, color: `var(--ct-C-mute, ${C.mute})` }}>{g.sous ? g.sous + " · " : ""}{g.liste.length} photo{g.liste.length > 1 ? "s" : ""}</span></h3>}
                     {grille(g.liste)}
                 </div>
             ))}

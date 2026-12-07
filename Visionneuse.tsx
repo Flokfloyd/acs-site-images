@@ -50,7 +50,7 @@ function pagePdf(url: string, p: number): Promise<string> {
 function PagePdf({ url, p, style, alt }: { url: string; p: number; style: React.CSSProperties; alt: string }) {
   const [s, setS] = React.useState<string | null>(null)
   React.useEffect(() => { let vivant = true; setS(null); pagePdf(url, p).then((u) => vivant && setS(u)).catch(() => {}); return () => { vivant = false } }, [url, p])
-  return s ? <img src={s} alt={alt} draggable={false} style={style} /> : <div style={{ ...style, display: "flex", alignItems: "center", justifyContent: "center", color: "#8a7c6c", font: "500 13px " + FONT }}>Chargement…</div>
+  return s ? <img src={s} alt={alt} draggable={false} style={style} /> : <div style={{ ...style, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ct-8a7c6c, #8a7c6c)", font: "500 13px " + FONT }}>Chargement…</div>
 }
 
 export default function Visionneuse(props: { start: number }) {
@@ -287,20 +287,20 @@ export default function Visionneuse(props: { start: number }) {
     if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom((z) => Math.max(1, Math.min(4, +(z - e.deltaY * 0.01).toFixed(2)))) }
   }
 
-  const btn = (active: boolean): React.CSSProperties => ({ font: "500 13px " + FONT, color: active ? C.accTxt : C.txt, background: active ? C.acc : "transparent", border: "1px solid " + (active ? C.acc : C.line), borderRadius: 0, padding: "8px 14px", cursor: "pointer", whiteSpace: "nowrap", flex: "0 0 auto", textDecoration: "none" })
-  const ico: React.CSSProperties = { font: "500 18px " + FONT, color: C.txt, background: "transparent", border: "1px solid " + C.line, borderRadius: 0, width: 44, height: 44, cursor: "pointer", flex: "0 0 auto" }
+  const btn = (active: boolean): React.CSSProperties => ({ font: "500 13px " + FONT, color: active ? `var(--ct-C-accTxt, ${C.accTxt})` : `var(--ct-C-txt, ${C.txt})`, background: active ? `var(--cb-C-acc, ${C.acc})` : "transparent", border: "1px solid " + (active ? `var(--cl-C-acc, ${C.acc})` : `var(--cl-C-line, ${C.line})`), borderRadius: 0, padding: "8px 14px", cursor: "pointer", whiteSpace: "nowrap", flex: "0 0 auto", textDecoration: "none" })
+  const ico: React.CSSProperties = { font: "500 18px " + FONT, color: `var(--ct-C-txt, ${C.txt})`, background: "transparent", border: "1px solid " + `var(--cl-C-line, ${C.line})`, borderRadius: 0, width: 44, height: 44, cursor: "pointer", flex: "0 0 auto" }
   const anim = dir === 0 ? "none" : "acsSlide" + (dir > 0 ? "R" : "L") + (tick % 2) + " 320ms ease"
   const wrapStyle: React.CSSProperties = full
     ? { position: "fixed", top: 0, left: 0, width: "100vw", height: "100dvh", zIndex: 99999 }
     : { position: "relative", width: "100%", height: "100%" }
-  const pageStyle: React.CSSProperties = { width: pw, height: ph, display: "block", background: "var(--token-m5lT7anRs, #fffdf9)", pointerEvents: "none" }
+  const pageStyle: React.CSSProperties = { width: pw, height: ph, display: "block", background: "var(--cb-tok-m5lT7anRs, var(--token-m5lT7anRs, #fffdf9))", pointerEvents: "none" }
 
   if (!open || typeof document === "undefined") return <div style={{ width: 1, height: 1 }} />
   return createPortal(
-    <div ref={root} tabIndex={0} style={{ ...wrapStyle, background: C.bg, color: C.txt, fontFamily: FONT, display: "flex", flexDirection: "column", overflow: "hidden", outline: "none", touchAction: "manipulation" }}>
+    <div ref={root} tabIndex={0} style={{ ...wrapStyle, background: `var(--cb-C-bg, ${C.bg})`, color: `var(--ct-C-txt, ${C.txt})`, fontFamily: FONT, display: "flex", flexDirection: "column", overflow: "hidden", outline: "none", touchAction: "manipulation" }}>
       <style>{"@keyframes acsSlideR0{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}@keyframes acsSlideR1{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}@keyframes acsSlideL0{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}@keyframes acsSlideL1{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}.acs-scroll::-webkit-scrollbar{display:none}"}</style>
       {/* barre du haut */}
-      <div className="acs-scroll" style={{ display: "flex", gap: 8, alignItems: "center", padding: "10px 12px", background: C.panel, borderBottom: "1px solid " + C.line, overflowX: "auto", scrollbarWidth: "none" }}>
+      <div className="acs-scroll" style={{ display: "flex", gap: 8, alignItems: "center", padding: "10px 12px", background: `var(--cb-C-panel, ${C.panel})`, borderBottom: "1px solid " + `var(--cl-C-line, ${C.line})`, overflowX: "auto", scrollbarWidth: "none" }}>
         {issues.map((it, i) => (<button key={it.n} style={btn(i === issue)} onClick={() => pick(i)}>{single ? "N°" + it.n : "N°" + it.n + " · " + it.date}</button>))}
         <span style={{ flex: 1 }} />
         {cur.ch.length > 0 && <button style={btn(toc)} onClick={() => setToc((t) => !t)}>Sommaire</button>}
@@ -309,7 +309,7 @@ export default function Visionneuse(props: { start: number }) {
         <button style={ico} aria-label="Fermer" onClick={close}>✕</button>
       </div>
       {toc && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, padding: "10px 12px", background: C.panel, borderBottom: "1px solid " + C.line }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, padding: "10px 12px", background: `var(--cb-C-panel, ${C.panel})`, borderBottom: "1px solid " + `var(--cl-C-line, ${C.line})` }}>
           {cur.ch.map(([t, p]) => (<button key={t + p} style={{ ...btn(pages.includes(p)), padding: "6px 10px", fontSize: 12 }} onClick={() => { go(p); setToc(false) }}>{t} · p.{p}</button>))}
         </div>
       )}
@@ -322,36 +322,36 @@ export default function Visionneuse(props: { start: number }) {
               const alt = "Semestriel N°" + n + ", page " + p
               if (cur.pdf) return pdfUrl ? <PagePdf key={p} url={pdfUrl} p={p} alt={alt} style={pageStyle} />
                 : pdfPrive && limite ? <img key={p} src={apercuPdf(n, p)} alt={alt} draggable={false} style={pageStyle} />
-                : <div key={p} style={{ ...pageStyle, display: "flex", alignItems: "center", justifyContent: "center", color: "#8a7c6c", font: "500 13px " + FONT }}>Chargement…</div>
+                : <div key={p} style={{ ...pageStyle, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ct-8a7c6c, #8a7c6c)", font: "500 13px " + FONT }}>Chargement…</div>
               const u = srcImg(n, p)
-              return u ? <img key={p} src={u} alt={alt} draggable={false} style={pageStyle} /> : <div key={p} style={{ ...pageStyle, display: "flex", alignItems: "center", justifyContent: "center", color: "#8a7c6c", font: "500 13px " + FONT }}>Chargement…</div>
+              return u ? <img key={p} src={u} alt={alt} draggable={false} style={pageStyle} /> : <div key={p} style={{ ...pageStyle, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ct-8a7c6c, #8a7c6c)", font: "500 13px " + FONT }}>Chargement…</div>
             })}
           </div>
         </div>
         {bloque && (
-          <div onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} style={{ position: "absolute", inset: 0, zIndex: 5, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(21,16,13,0.88)", padding: 20, cursor: "default" }}>
-            <div style={{ background: C.panel, border: "1px solid " + C.line, padding: "26px 24px", maxWidth: 440, textAlign: "center", font: "400 15px/1.55 " + FONT, color: C.txt }}>
-              <div style={{ font: "600 12px " + FONT, letterSpacing: "0.12em", textTransform: "uppercase", color: C.acc }}>Fin de l’aperçu</div>
+          <div onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} style={{ position: "absolute", inset: 0, zIndex: 5, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--cb-rgba-21-16-13-0p88, rgba(21,16,13,0.88))", padding: 20, cursor: "default" }}>
+            <div style={{ background: `var(--cb-C-panel, ${C.panel})`, border: "1px solid " + `var(--cl-C-line, ${C.line})`, padding: "26px 24px", maxWidth: 440, textAlign: "center", font: "400 15px/1.55 " + FONT, color: `var(--ct-C-txt, ${C.txt})` }}>
+              <div style={{ font: "600 12px " + FONT, letterSpacing: "0.12em", textTransform: "uppercase", color: `var(--ct-C-acc, ${C.acc})` }}>Fin de l’aperçu</div>
               <div style={{ fontFamily: "Fraunces, Georgia, serif", fontSize: 24, fontWeight: 600, margin: "8px 0 10px" }}>La suite est réservée aux adhérents</div>
-              <p style={{ margin: "0 0 18px", color: C.mut }}>Vous avez lu les {limite} premières pages. Connectez-vous pour lire le numéro en entier, ou adhérez à l’association (20 € par an).</p>
+              <p style={{ margin: "0 0 18px", color: `var(--ct-C-mut, ${C.mut})` }}>Vous avez lu les {limite} premières pages. Connectez-vous pour lire le numéro en entier, ou adhérez à l’association (20 € par an).</p>
               <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
                 <button style={{ ...btn(true), padding: "11px 18px", fontSize: 14 }} onClick={() => { try { sessionStorage.setItem("acs-retour", location.pathname + "#n" + n) } catch (e) {} ; location.href = "/espace-membre" }}>Se connecter</button>
                 <a href="/adhesion" style={{ ...btn(false), padding: "11px 18px", fontSize: 14, textDecoration: "none" }}>Adhérer</a>
               </div>
-              <button onClick={() => setBloque(false)} style={{ marginTop: 14, background: "transparent", border: "none", color: C.mut, font: "500 13px " + FONT, cursor: "pointer", textDecoration: "underline" }}>Revenir à l’aperçu</button>
+              <button onClick={() => setBloque(false)} style={{ marginTop: 14, background: "transparent", border: "none", color: `var(--ct-C-mut, ${C.mut})`, font: "500 13px " + FONT, cursor: "pointer", textDecoration: "underline" }}>Revenir à l’aperçu</button>
             </div>
           </div>
         )}
-        {zoom <= 1.05 && page > 1 && (<div style={{ position: "absolute", left: 8, top: "50%", transform: "translateY(-50%)", color: C.txt, background: "rgba(21,16,13,0.55)", width: 40, height: 56, display: "flex", alignItems: "center", justifyContent: "center", font: "500 24px " + FONT, pointerEvents: "none" }}>‹</div>)}
-        {zoom <= 1.05 && pages[pages.length - 1] < TOTAL && (<div style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", color: C.txt, background: "rgba(21,16,13,0.55)", width: 40, height: 56, display: "flex", alignItems: "center", justifyContent: "center", font: "500 24px " + FONT, pointerEvents: "none" }}>›</div>)}
+        {zoom <= 1.05 && page > 1 && (<div style={{ position: "absolute", left: 8, top: "50%", transform: "translateY(-50%)", color: `var(--ct-C-txt, ${C.txt})`, background: "var(--cb-rgba-21-16-13-0p55, rgba(21,16,13,0.55))", width: 40, height: 56, display: "flex", alignItems: "center", justifyContent: "center", font: "500 24px " + FONT, pointerEvents: "none" }}>‹</div>)}
+        {zoom <= 1.05 && pages[pages.length - 1] < TOTAL && (<div style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", color: `var(--ct-C-txt, ${C.txt})`, background: "var(--cb-rgba-21-16-13-0p55, rgba(21,16,13,0.55))", width: 40, height: 56, display: "flex", alignItems: "center", justifyContent: "center", font: "500 24px " + FONT, pointerEvents: "none" }}>›</div>)}
       </div>
       {/* barre du bas */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "8px 12px", background: C.panel, borderTop: "1px solid " + C.line }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "8px 12px", background: `var(--cb-C-panel, ${C.panel})`, borderTop: "1px solid " + `var(--cl-C-line, ${C.line})` }}>
         <div style={{ display: "flex", gap: 8 }}>
           <button style={{ ...ico, opacity: page <= 1 ? 0.35 : 1 }} aria-label="Page précédente" onClick={prev} disabled={page <= 1}>‹</button>
           <button style={{ ...ico, opacity: pages[pages.length - 1] >= TOTAL ? 0.35 : 1 }} aria-label="Page suivante" onClick={next} disabled={pages[pages.length - 1] >= TOTAL}>›</button>
         </div>
-        <span style={{ font: "500 13px " + FONT, color: C.mut, textAlign: "center" }}>{pages.length === 1 ? "Page " + pages[0] : "Pages " + pages[0] + "–" + pages[1]} / {TOTAL}{limite ? ` · aperçu de ${limite} pages` : ""}</span>
+        <span style={{ font: "500 13px " + FONT, color: `var(--ct-C-mut, ${C.mut})`, textAlign: "center" }}>{pages.length === 1 ? "Page " + pages[0] : "Pages " + pages[0] + "–" + pages[1]} / {TOTAL}{limite ? ` · aperçu de ${limite} pages` : ""}</span>
         <div style={{ display: "flex", gap: 8 }}>
           <button style={ico} aria-label="Zoom arrière" onClick={() => setZoom((z) => Math.max(1, +(z - 0.5).toFixed(1)))}>−</button>
           <button style={ico} aria-label="Zoom avant" onClick={() => setZoom((z) => Math.min(4, +(z + 0.5).toFixed(1)))}>+</button>

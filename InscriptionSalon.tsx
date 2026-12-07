@@ -8,10 +8,10 @@ export const ZONES_SALON = ["Petite salle", "Entre les salles", "Grande salle", 
 const SURFACES = [4, 6, 8, 10, 12]   // m² ; une case libre permet d’en demander plus
 const TABLES = [0, 1, 2, 3, 4]          // tables de 0,80 × 1,80 m, selon le stock
 
-const champ: React.CSSProperties = { width: "100%", boxSizing: "border-box", colorScheme: "dark", background: "#0f0c0a", color: C.txt, border: `1px solid ${C.line}`, borderRadius: 0, padding: "11px 13px", font: "inherit", fontSize: 15, outline: "none" }
-const etiq: React.CSSProperties = { display: "block", fontSize: 11.5, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, margin: "0 0 6px" }
-const aide: React.CSSProperties = { fontSize: 12.5, color: C.mute, margin: "5px 0 0" }
-const bouton = (plein = true): React.CSSProperties => ({ background: plein ? C.accent : "transparent", color: plein ? C.accentDark : C.txt, border: plein ? `1px solid ${C.accent}` : `1px solid ${C.line}`, borderRadius: 0, padding: "13px 22px", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer" })
+const champ: React.CSSProperties = { width: "100%", boxSizing: "border-box", colorScheme: "dark", background: "var(--cb-0f0c0a, #0f0c0a)", color: `var(--ct-C-txt, ${C.txt})`, border: `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "11px 13px", font: "inherit", fontSize: 15, outline: "none" }
+const etiq: React.CSSProperties = { display: "block", fontSize: 11.5, letterSpacing: "0.08em", textTransform: "uppercase", color: `var(--ct-C-accent, ${C.accent})`, margin: "0 0 6px" }
+const aide: React.CSSProperties = { fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})`, margin: "5px 0 0" }
+const bouton = (plein = true): React.CSSProperties => ({ background: plein ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: plein ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, border: plein ? `1px solid var(--cl-C-accent, ${C.accent})` : `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "13px 22px", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer" })
 const echap = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 
 type Reglages = { edition: number; ouvert: boolean; date_limite: string | null; message: string | null }
@@ -101,22 +101,22 @@ export default function InscriptionSalon(props: { titre?: string }) {
     }
 
     const radio = (nom: string, val: string, actuel: string, onCh: () => void, txt: React.ReactNode) => (
-        <label style={{ display: "flex", gap: 9, alignItems: "center", cursor: "pointer", padding: "10px 12px", border: `1px solid ${actuel === val ? C.accent : C.line}`, background: actuel === val ? "rgba(155,189,138,0.1)" : "transparent" }}>
-            <input type="radio" name={nom} checked={actuel === val} onChange={onCh} style={{ accentColor: C.accent, margin: 0, width: 17, height: 17 }} />{txt}
+        <label style={{ display: "flex", gap: 9, alignItems: "center", cursor: "pointer", padding: "10px 12px", border: `1px solid ${actuel === val ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, background: actuel === val ? "var(--cb-rgba-155-189-138-0p1, rgba(155,189,138,0.1))" : "transparent" }}>
+            <input type="radio" name={nom} checked={actuel === val} onChange={onCh} style={{ accentColor: `var(--cb-C-accent, ${C.accent})`, margin: 0, width: 17, height: 17 }} />{txt}
         </label>
     )
 
-    const racine: React.CSSProperties = { width: "100%", minWidth: 0, contain: "inline-size", color: C.txt, ...font }
-    if (reg === undefined) return <div ref={ref} style={racine}><p style={{ color: C.mute, margin: 0 }}>Chargement du formulaire…</p></div>
+    const racine: React.CSSProperties = { width: "100%", minWidth: 0, contain: "inline-size", color: `var(--ct-C-txt, ${C.txt})`, ...font }
+    if (reg === undefined) return <div ref={ref} style={racine}><p style={{ color: `var(--ct-C-mute, ${C.mute})`, margin: 0 }}>Chargement du formulaire…</p></div>
 
     const ferme = reg && !reg.ouvert
     const papier = <button style={{ ...bouton(false), padding: "11px 18px", fontSize: 14 }} onClick={() => ouvrirFormulairePapier(edition, etat === "ok" ? d : undefined)}>{etat === "ok" ? "Imprimer ma demande" : "Formulaire à imprimer"}</button>
 
     if (etat === "ok") return (
         <div ref={ref} style={racine}>
-            <div style={{ border: `1px solid ${C.accent}`, padding: "clamp(18px, 4vw, 28px)", background: "rgba(155,189,138,0.06)" }}>
+            <div style={{ border: `1px solid var(--cl-C-accent, ${C.accent})`, padding: "clamp(18px, 4vw, 28px)", background: "var(--cb-rgba-155-189-138-0p06, rgba(155,189,138,0.06))" }}>
                 <h3 style={{ fontFamily: serif, fontSize: 24, margin: 0, fontWeight: 600 }}>Demande envoyée, merci !</h3>
-                <p style={{ margin: "8px 0 16px", color: C.mute }}>L’association étudie les demandes et vous répond par e-mail{d.email ? ` (${d.email})` : ""} avec l’emplacement attribué et la contribution demandée.</p>
+                <p style={{ margin: "8px 0 16px", color: `var(--ct-C-mute, ${C.mute})` }}>L’association étudie les demandes et vous répond par e-mail{d.email ? ` (${d.email})` : ""} avec l’emplacement attribué et la contribution demandée.</p>
                 {papier}
             </div>
         </div>
@@ -124,24 +124,24 @@ export default function InscriptionSalon(props: { titre?: string }) {
 
     return (
         <div ref={ref} style={racine}>
-            {reg?.message && <p style={{ margin: "0 0 16px", color: C.mute }}>{reg.message}</p>}
+            {reg?.message && <p style={{ margin: "0 0 16px", color: `var(--ct-C-mute, ${C.mute})` }}>{reg.message}</p>}
             {ferme ? (
-                <div style={{ border: `1px solid ${C.line}`, padding: 20 }}>
+                <div style={{ border: `1px solid var(--cl-C-line, ${C.line})`, padding: 20 }}>
                     <p style={{ margin: "0 0 14px" }}>Les demandes en ligne pour le salon {edition} sont closes. Pour une demande tardive, écrivez à asso-acs@laposte.net.</p>
                     {papier}
                 </div>
             ) : (
                 <div style={{ display: "grid", gap: 22 }}>
                     <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-                        <span style={{ color: C.mute, fontSize: 14 }}>Salon {edition}{reg?.date_limite ? ` · demandes jusqu’au ${new Date(reg.date_limite + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}` : ""} · réponse par e-mail</span>
+                        <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 14 }}>Salon {edition}{reg?.date_limite ? ` · demandes jusqu’au ${new Date(reg.date_limite + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}` : ""} · réponse par e-mail</span>
                         {papier}
                     </div>
 
                     <div>
                         <span style={etiq}>Vous êtes</span>
                         <div style={{ ...grille, gap: 10 }}>
-                            {radio("profil", "Amateur", d.profil, () => set("profil", "Amateur"), <span><b style={{ fontWeight: 600 }}>Amateur</b><span style={{ display: "block", fontSize: 13, color: C.mute }}>collectionneur, membre d’une association</span></span>)}
-                            {radio("profil", "Professionnel", d.profil, () => set("profil", "Professionnel"), <span><b style={{ fontWeight: 600 }}>Professionnel</b><span style={{ display: "block", fontSize: 13, color: C.mute }}>producteur, pépinière, artisan</span></span>)}
+                            {radio("profil", "Amateur", d.profil, () => set("profil", "Amateur"), <span><b style={{ fontWeight: 600 }}>Amateur</b><span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>collectionneur, membre d’une association</span></span>)}
+                            {radio("profil", "Professionnel", d.profil, () => set("profil", "Professionnel"), <span><b style={{ fontWeight: 600 }}>Professionnel</b><span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>producteur, pépinière, artisan</span></span>)}
                         </div>
                     </div>
 
@@ -170,7 +170,7 @@ export default function InscriptionSalon(props: { titre?: string }) {
                             {ZONES_SALON.map((z) => radio("zone1", z, d.zone_1, () => setD((x) => ({ ...x, zone_1: z, zone_2: x.zone_2 === z ? "" : x.zone_2 })), z))}
                         </div>
                         <div style={{ marginTop: 10, maxWidth: etroit ? "none" : 320 }}>
-                            <label style={{ ...etiq, color: C.mute }} htmlFor="s-z2">2e choix (facultatif)</label>
+                            <label style={{ ...etiq, color: `var(--ct-C-mute, ${C.mute})` }} htmlFor="s-z2">2e choix (facultatif)</label>
                             <select id="s-z2" style={champ} value={d.zone_2} onChange={(e) => set("zone_2", e.target.value)}><option value="">Pas de 2e choix</option>{ZONES_SALON.filter((z) => z !== d.zone_1).map((z) => <option key={z}>{z}</option>)}</select>
                         </div>
                     </div>
@@ -213,11 +213,11 @@ export default function InscriptionSalon(props: { titre?: string }) {
                     </div>
                     <input tabIndex={-1} autoComplete="off" aria-hidden value={piege} onChange={(e) => setPiege(e.target.value)} style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }} />
 
-                    <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14, color: C.mute, cursor: "pointer" }}>
-                        <input type="checkbox" checked={accord} onChange={(e) => setAccord(e.target.checked)} style={{ accentColor: C.accent, width: 18, height: 18, margin: "2px 0 0", flex: "none" }} />
+                    <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14, color: `var(--ct-C-mute, ${C.mute})`, cursor: "pointer" }}>
+                        <input type="checkbox" checked={accord} onChange={(e) => setAccord(e.target.checked)} style={{ accentColor: `var(--cb-C-accent, ${C.accent})`, width: 18, height: 18, margin: "2px 0 0", flex: "none" }} />
                         J’accepte que l’association utilise ces informations pour organiser le salon et me recontacter. La contribution est fixée par l’association selon la place attribuée.
                     </label>
-                    {err && <p style={{ margin: 0, color: C.danger, fontSize: 14 }} role="alert">{err}</p>}
+                    {err && <p style={{ margin: 0, color: `var(--ct-C-danger, ${C.danger})`, fontSize: 14 }} role="alert">{err}</p>}
                     <div><button style={bouton()} onClick={envoyer} disabled={etat === "envoi"}>{etat === "envoi" ? "Envoi…" : "Envoyer ma demande"}</button></div>
                 </div>
             )}

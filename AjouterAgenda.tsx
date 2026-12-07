@@ -85,13 +85,13 @@ function telechargerIcs(e: Evt) {
 
 function Pave({ e }: { e: Evt }) {
     const d = jour(e.debut), f = e.fin ? jour(e.fin) : null
-    const petit: React.CSSProperties = { fontFamily: SANS, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: C.vert, whiteSpace: "nowrap" }
+    const petit: React.CSSProperties = { fontFamily: SANS, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: `var(--ct-C-vert, ${C.vert})`, whiteSpace: "nowrap" }
     const haut = f ? (f.getMonth() !== d.getMonth() ? `${d.getDate()} ${MOIS_COURT[d.getMonth()].replace(".", "")} au` : `${d.getDate()} au`) : JOURS[d.getDay()].slice(0, 3) + "."
     const x = f ?? d
     return (
-        <div style={{ width: 74, flex: "none", boxSizing: "border-box", textAlign: "center", background: C.vertFonce, border: `1px solid ${C.bord}`, padding: "8px 2px 9px", lineHeight: 1.2 }}>
+        <div style={{ width: 74, flex: "none", boxSizing: "border-box", textAlign: "center", background: `var(--cb-C-vertFonce, ${C.vertFonce})`, border: `1px solid var(--cl-C-bord, ${C.bord})`, padding: "8px 2px 9px", lineHeight: 1.2 }}>
             <div style={petit}>{haut}</div>
-            <div style={{ fontFamily: SERIF, fontSize: 32, lineHeight: "36px", color: C.txt }}>{x.getDate()}</div>
+            <div style={{ fontFamily: SERIF, fontSize: 32, lineHeight: "36px", color: `var(--ct-C-txt, ${C.txt})` }}>{x.getDate()}</div>
             <div style={petit}>{MOIS_COURT[x.getMonth()]}</div>
         </div>
     )
@@ -107,13 +107,13 @@ export default function AjouterAgenda() {
     const [fait, setFait] = React.useState("")
     React.useEffect(() => { setE(lireAdresse()); setLu(true) }, [])
 
-    const conteneur: React.CSSProperties = { width: "100%", maxWidth: 620, margin: "0 auto", boxSizing: "border-box", color: C.txt, fontFamily: SANS }
-    const bouton = (plein: boolean): React.CSSProperties => ({ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, boxSizing: "border-box", width: "100%", minHeight: 48, padding: "12px 18px", border: `1px solid ${C.vert}`, background: plein ? C.vert : "transparent", color: plein ? C.fond : C.vert, font: `600 15px ${SANS}`, textDecoration: "none", cursor: "pointer", borderRadius: 0 })
+    const conteneur: React.CSSProperties = { width: "100%", maxWidth: 620, margin: "0 auto", boxSizing: "border-box", color: `var(--ct-C-txt, ${C.txt})`, fontFamily: SANS }
+    const bouton = (plein: boolean): React.CSSProperties => ({ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, boxSizing: "border-box", width: "100%", minHeight: 48, padding: "12px 18px", border: `1px solid var(--cl-C-vert, ${C.vert})`, background: plein ? `var(--cb-C-vert, ${C.vert})` : "transparent", color: plein ? `var(--ct-C-fond, ${C.fond})` : `var(--ct-C-vert, ${C.vert})`, font: `600 15px ${SANS}`, textDecoration: "none", cursor: "pointer", borderRadius: 0 })
     if (!lu) return <div style={{ ...conteneur, minHeight: 320 }} />
     if (!e) return (
         <div style={conteneur}>
             <h1 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 32, margin: "0 0 12px" }}>Ajouter à votre agenda</h1>
-            <p style={{ color: C.doux, lineHeight: 1.6 }}>Ce lien est incomplet. Retrouvez tous les rendez-vous de l’association dans l’agenda de l’espace membre.</p>
+            <p style={{ color: `var(--ct-C-doux, ${C.doux})`, lineHeight: 1.6 }}>Ce lien est incomplet. Retrouvez tous les rendez-vous de l’association dans l’agenda de l’espace membre.</p>
             <a href="/agenda" style={{ ...bouton(true), width: "auto", display: "inline-flex", marginTop: 8 }}>Ouvrir l’agenda</a>
         </div>
     )
@@ -121,25 +121,25 @@ export default function AjouterAgenda() {
     const quand = f ? `Du ${JOURS[d.getDay()]} ${d.getDate()} ${d.getMonth() !== f.getMonth() ? MOIS[d.getMonth()] + " " : ""}au ${JOURS[f.getDay()]} ${f.getDate()} ${MOIS[f.getMonth()]} ${f.getFullYear()}` : `${JOURS[d.getDay()][0].toUpperCase() + JOURS[d.getDay()].slice(1)} ${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`
     return (
         <div style={conteneur}>
-            <p style={{ margin: "0 0 8px", fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: C.vert }}>Agenda</p>
+            <p style={{ margin: "0 0 8px", fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: `var(--ct-C-vert, ${C.vert})` }}>Agenda</p>
             <h1 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 32, lineHeight: 1.2, margin: "0 0 24px" }}>Ajouter à votre agenda</h1>
-            <div style={{ display: "flex", alignItems: "center", background: C.carte, border: `1px solid ${C.filet}` }}>
-                <div style={{ padding: "18px 16px", alignSelf: "stretch", display: "flex", alignItems: "center", borderRight: `1px solid ${C.filet}` }}><Pave e={e} /></div>
+            <div style={{ display: "flex", alignItems: "center", background: `var(--cb-C-carte, ${C.carte})`, border: `1px solid var(--cl-C-filet, ${C.filet})` }}>
+                <div style={{ padding: "18px 16px", alignSelf: "stretch", display: "flex", alignItems: "center", borderRight: `1px solid var(--cl-C-filet, ${C.filet})` }}><Pave e={e} /></div>
                 <div style={{ padding: "16px 20px", minWidth: 0 }}>
                     <div style={{ fontFamily: SERIF, fontSize: 20, lineHeight: 1.3, marginBottom: 6 }}>{e.titre}</div>
-                    <div style={{ fontSize: 14, lineHeight: 1.6, color: C.doux }}>{[quand, e.heure, e.lieu].filter(Boolean).join(" · ")}</div>
+                    <div style={{ fontSize: 14, lineHeight: 1.6, color: `var(--ct-C-doux, ${C.doux})` }}>{[quand, e.heure, e.lieu].filter(Boolean).join(" · ")}</div>
                 </div>
             </div>
-            <p style={{ margin: "26px 0 12px", fontSize: 14, color: C.doux }}>Choisissez votre agenda :</p>
+            <p style={{ margin: "26px 0 12px", fontSize: 14, color: `var(--ct-C-doux, ${C.doux})` }}>Choisissez votre agenda :</p>
             <div style={{ display: "grid", gap: 10 }}>
                 <a href={lienGoogle(e)} target="_blank" rel="noopener" style={bouton(true)} onClick={() => setFait("google")}>Google Agenda</a>
                 <button type="button" style={bouton(false)} onClick={() => { telechargerIcs(e); setFait("ics") }}>iPhone, Mac ou Outlook (fichier agenda)</button>
                 <a href={lienOutlook(e)} target="_blank" rel="noopener" style={bouton(false)} onClick={() => setFait("outlook")}>Outlook en ligne (outlook.com)</a>
             </div>
-            <p aria-live="polite" style={{ margin: "14px 0 0", minHeight: 22, fontSize: 13.5, lineHeight: 1.55, color: fait ? C.vert : C.mute }}>
+            <p aria-live="polite" style={{ margin: "14px 0 0", minHeight: 22, fontSize: 13.5, lineHeight: 1.55, color: fait ? `var(--ct-C-vert, ${C.vert})` : `var(--ct-C-mute, ${C.mute})` }}>
                 {fait === "ics" ? "Fichier téléchargé : ouvrez-le pour l’ajouter à votre agenda." : fait ? "Votre agenda s’ouvre dans un nouvel onglet : il ne reste qu’à enregistrer." : "Le fichier agenda fonctionne aussi avec la plupart des téléphones Android."}
             </p>
-            {e.lien && <p style={{ margin: "18px 0 0", fontSize: 14 }}><a href={e.lien} style={{ color: C.vert }}>Voir le détail de l’événement</a></p>}
+            {e.lien && <p style={{ margin: "18px 0 0", fontSize: 14 }}><a href={e.lien} style={{ color: `var(--ct-C-vert, ${C.vert})` }}>Voir le détail de l’événement</a></p>}
         </div>
     )
 }

@@ -897,7 +897,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const T = { titre: { fontSize: 16, fontWeight: 600, color: C.txt } as React.CSSProperties, corps: { fontSize: 14, color: C.txt } as React.CSSProperties, info: { fontSize: 12.5, color: C.mute, lineHeight: 1.45, margin: 0 } as React.CSSProperties }
     // les cases de la barre de commandes : même hauteur, même police
     const case_: React.CSSProperties = { ...small(), height: 32, boxSizing: "border-box", display: "inline-flex", alignItems: "center", padding: "0 12px", lineHeight: 1, whiteSpace: "nowrap" }
-    const caseActive: React.CSSProperties = { ...case_, background: C.accent, color: C.accentDark, borderColor: C.accent, fontWeight: 600 }
+    const caseActive: React.CSSProperties = { ...case_, background: `var(--cb-C-accent, ${C.accent})`, color: `var(--ct-C-accentDark, ${C.accentDark})`, borderColor: `var(--cl-C-accent, ${C.accent})`, fontWeight: 600 }
     // en salle : combien de tables le stand choisi peut avoir ici ; pour une place libre, combien un nouveau stand peut en avoir
     const maxIci = itemDe?.tables && rangDe && !rangDe.a && !un?.libre ? maxTables(rangDe.items!, itemDe.id, rangDe) : 0
     const nouveauIci = un && un.libre && un.t === "table" && rangDe && !rangDe.a && itemDe
@@ -908,21 +908,21 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         <div ref={pleinRef} style={plein ? { position: "fixed", inset: 0, zIndex: 3000, background: C.bg, padding: 12, overflow: "auto", display: "grid", gap: 10, alignContent: "start" } : { display: "grid", gap: 14 }}>
             <div style={{ ...box, display: "grid", gap: 14 }}>
                 <div><h2 style={{ ...h2, margin: 0 }}>Plan du salon</h2>
-                    <p style={muted}>Placez les exposants sur les tables et le long des allées ; tout est au 0,5 m. <span style={{ color: C.accent }}>{etat}</span></p></div>
-                {vide && <div style={{ border: `1px dashed ${C.accent}`, padding: 14, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+                    <p style={muted}>Placez les exposants sur les tables et le long des allées ; tout est au 0,5 m. <span style={{ color: `var(--ct-C-accent, ${C.accent})` }}>{etat}</span></p></div>
+                {vide && <div style={{ border: `1px dashed var(--cl-C-accent, ${C.accent})`, padding: 14, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
                     <span>Pas encore de plan pour {edition}.</span>
                     <button style={caseActive} onClick={() => copierDepuis(precedente)}>Repartir du plan {precedente}</button>
                     <button style={case_} onClick={() => copierDepuis(null)}>Plan vide</button>
                 </div>}
-                {msg && <p style={{ ...muted, margin: 0, color: msg.err ? C.danger : C.accent }}>{msg.t}</p>}
+                {msg && <p style={{ ...muted, margin: 0, color: msg.err ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})` }}>{msg.t}</p>}
                 {/* une seule ligne de commandes, toutes à la même hauteur */}
                 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                    <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...case_, paddingRight: 8, background: C.bg, colorScheme: "dark" }}>{editions.map((x, i) => <option key={x} value={x}>{x}{i === 0 ? " (en cours)" : ""}</option>)}</select>
+                    <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...case_, paddingRight: 8, background: `var(--cb-C-bg, ${C.bg})`, colorScheme: "dark" }}>{editions.map((x, i) => <option key={x} value={x}>{x}{i === 0 ? " (en cours)" : ""}</option>)}</select>
                     <div style={{ display: "inline-flex", gap: 6 }}>
                         <button title="Placer les exposants" style={mode === "placer" ? caseActive : case_} onClick={() => { setMode("placer"); setChoix(new Set()); setAPlacer(null) }}>Placer les exposants</button>
                         <button title="Modifier la disposition (allées, rangées, repères)" style={mode === "disposer" ? caseActive : case_} onClick={() => { setMode("disposer"); setChoix(new Set()); setAPlacer(null) }}>Modifier la disposition</button>
                     </div>
-                    <span aria-hidden style={{ width: 1, height: 20, background: C.line, margin: "0 4px" }} />
+                    <span aria-hidden style={{ width: 1, height: 20, background: `var(--cb-C-line, ${C.line})`, margin: "0 4px" }} />
                     {mode === "placer" && <button style={case_} title="Placer automatiquement tous les exposants" onClick={repartir}>Tout placer</button>}
                     {mode === "disposer" && <select value="" onChange={(e) => {
                         const v = e.target.value; e.target.value = ""
@@ -934,7 +934,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                         else if (v === "fleche") ajouter({ t: "fleche" })
                         else if (v === "texte") ajouter({ t: "texte", w: 4, h: 1, l: "Texte" })
                         else if (v) ajouter({ t: "repere", w: 3, h: 2, l: v })
-                    }} style={{ ...case_, background: C.bg, colorScheme: "dark" }}>
+                    }} style={{ ...case_, background: `var(--cb-C-bg, ${C.bg})`, colorScheme: "dark" }}>
                         <option value="">+ Ajouter…</option>
                         <optgroup label="Salles"><option value="rangp">Rangée de petites tables (1,80)</option><option value="rangg">Rangée de grandes tables (2,25)</option><option value="allee">Allée vendeurs</option></optgroup>
                         <optgroup label="Terrain"><option value="allee4">Allée de 4 m</option></optgroup>
@@ -952,21 +952,21 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0, 1fr) 320px", gap: 12, alignItems: "start" }}>
-                <div ref={cadreRef} tabIndex={0} onKeyDown={clavier} style={{ position: "relative", height: hauteur, background: ECRAN.fond, border: `1px solid ${C.line}`, outline: "none", overflow: "hidden", touchAction: "none" }}>
+                <div ref={cadreRef} tabIndex={0} onKeyDown={clavier} style={{ position: "relative", height: hauteur, background: ECRAN.fond, border: `1px solid var(--cl-C-line, ${C.line})`, outline: "none", overflow: "hidden", touchAction: "none" }}>
                     <svg ref={svgRef} width="100%" height="100%" viewBox={`${vue.x} ${vue.y} ${vue.w} ${(vue.w * taille.h) / taille.w}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} style={{ display: "block", userSelect: "none", cursor: aPlacer ? "crosshair" : "default" }}>
                         {mode === "disposer" && <Grille vue={vue} ratio={taille.h / taille.w} ech={ech} />}
                         {dessin(vus, noms, ECRAN, { echelle: ech, choisis: choix, surbrillance: surb, rails: mode === "disposer" || !!aPlacer })}
                         {un?.pts && un.pts.map((p, i) => <circle key={i} data-poignee={i} cx={p[0]} cy={p[1]} r={5 / ech} fill={CH.accent} style={{ cursor: "move" }} />)}
                     </svg>
-                    {enCours && <div style={{ position: "absolute", left: 10, top: 10, right: 10, background: C.accent, color: C.bg, padding: "8px 12px", fontSize: 13, fontFamily: "Poppins, sans-serif", display: "flex", gap: 10, alignItems: "center" }}>
+                    {enCours && <div style={{ position: "absolute", left: 10, top: 10, right: 10, background: `var(--cb-C-accent, ${C.accent})`, color: `var(--ct-C-bg, ${C.bg})`, padding: "8px 12px", fontSize: 13, fontFamily: "Poppins, sans-serif", display: "flex", gap: 10, alignItems: "center" }}>
                         <span style={{ flex: 1 }}>Placer <b>{enCours.nom}</b> : cliquez une table libre en salle ou une rangée le long d’une allée du terrain.</span>
-                        <button onClick={() => setAPlacer(null)} style={{ ...small(), background: C.bg, color: C.txt }}>Annuler</button></div>}
-                    <div style={{ position: "absolute", left: 10, bottom: 8, right: 10, color: "rgba(255,255,255,0.5)", fontSize: 12, fontFamily: "Poppins, sans-serif", pointerEvents: "none" }}>
+                        <button onClick={() => setAPlacer(null)} style={{ ...small(), background: `var(--cb-C-bg, ${C.bg})`, color: `var(--ct-C-txt, ${C.txt})` }}>Annuler</button></div>}
+                    <div style={{ position: "absolute", left: 10, bottom: 8, right: 10, color: "var(--ct-rgba-255-255-255-0p5, rgba(255,255,255,0.5))", fontSize: 12, fontFamily: "Poppins, sans-serif", pointerEvents: "none" }}>
                         {mode === "placer" ? "Choisissez un exposant à droite puis cliquez sa place · glisser un stand : le changer de place dans sa rangée · molette : zoom · glisser le fond : se déplacer"
                             : "Disposition : déplacer les allées, rangées et repères (au 0,5 m) · Maj + clic : plusieurs · R : tourner · Suppr · Ctrl+Z"}</div>
                     <div style={{ position: "absolute", right: 8, top: enCours ? 54 : 8, display: "flex", gap: 6 }}>
-                        <button style={{ ...small(), background: "#000" }} onClick={() => cadrer()}>Tout voir</button>
-                        <button style={{ ...small(), background: "#000" }} onClick={annuler} disabled={!histo.current.length}>Défaire</button>
+                        <button style={{ ...small(), background: "var(--cb-000000, #000)" }} onClick={() => cadrer()}>Tout voir</button>
+                        <button style={{ ...small(), background: "var(--cb-000000, #000)" }} onClick={annuler} disabled={!histo.current.length}>Défaire</button>
                     </div>
                 </div>
 
@@ -975,7 +975,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                         <div style={{ display: "grid", gap: 4 }}>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
                                 <span style={T.titre}>{un ? (un.n ? `Stand ${un.n}` : nomType) : `${sel.length} éléments`}</span>
-                                <button onClick={() => setChoix(new Set())} aria-label="Fermer" style={{ background: "none", border: "none", color: C.mute, cursor: "pointer", fontSize: 14 }}>✕</button>
+                                <button onClick={() => setChoix(new Set())} aria-label="Fermer" style={{ background: "none", border: "none", color: `var(--ct-C-mute, ${C.mute})`, cursor: "pointer", fontSize: 14 }}>✕</button>
                             </div>
                             {un?.n && nomExp(un.n) && <span style={T.corps}>{nomExp(un.n)}</span>}
                             {un?.rang && rangDe && <p style={T.info}>{terrainRang ? libRang(rangDe, els) : "Rangée de " + ((rangDe.tt ?? "p") === "g" ? "grandes" : "petites") + " tables"}{terrainRang && infoRang && itemDe && (() => { const o = infoRang.out.find((x) => x.it.id === itemDe.id); return o && !rangDe.bout ? ` · accroche à ${nf(o.s)} m de l’allée principale` : "" })()}</p>}
@@ -993,7 +993,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                             <button style={small()} disabled={valeur(itemDe.tables) >= maxIci} onClick={() => majRang(rangDe!.id, (its) => ajusterTables(its, itemDe.id, valeur(itemDe.tables!) + 1, rangDe!))}>+</button>
                             <span style={T.info}>{valeur(itemDe.tables) >= maxIci ? "rangée pleine ici" : `jusqu’à ${maxIci} ici`}{un?.n && exposantDe(un.n) ? ` · demandé : ${besoinTables(exposantDe(un.n)!)}` : ""}</span>
                         </div>}
-                        {nouveauIci && <div style={{ display: "grid", gap: 10, borderTop: `1px solid ${C.line}`, paddingTop: 12 }}>
+                        {nouveauIci && <div style={{ display: "grid", gap: 10, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 12 }}>
                             <span style={T.corps}>Nouveau stand ici <span style={T.info}>· jusqu’à {nouveauIci.max} table{nouveauIci.max > 1 ? "s" : ""} à cet endroit</span></span>
                             <select value={nsExp} onChange={(e) => { setNsExp(e.target.value); const d = demandes.find((x) => x.id === e.target.value); if (d) setNsNb(Math.min(nouveauIci.max, besoinTables(d))) }} style={{ ...input, padding: "8px 10px", fontSize: 14 }}>
                                 <option value="">Choisir l’exposant…</option>
@@ -1005,7 +1005,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                                 <span style={{ ...T.titre, minWidth: 18, textAlign: "center" }}>{nsNb}</span><span style={T.info}>table{nsNb > 1 ? "s" : ""}</span>
                                 <button style={small()} disabled={nsNb >= nouveauIci.max} onClick={() => setNsNb(nsNb + 1)}>+</button>
                                 <span style={{ flex: 1 }} />
-                                <button style={{ ...small(), background: C.accent, color: C.accentDark, borderColor: C.accent }} disabled={!nsExp} onClick={() => { attribuer(nsExp, new Set([un!.id]), nsNb); setNsExp("") }}>Créer le stand</button>
+                                <button style={{ ...small(), background: `var(--cb-C-accent, ${C.accent})`, color: `var(--ct-C-accentDark, ${C.accentDark})`, borderColor: `var(--cl-C-accent, ${C.accent})` }} disabled={!nsExp} onClick={() => { attribuer(nsExp, new Set([un!.id]), nsNb); setNsExp("") }}>Créer le stand</button>
                             </div>
                         </div>}
                         {itemDe && !itemDe.tables && <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
@@ -1019,7 +1019,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                             {champ("Façade (m)", stocke.w, (v) => majUn({ w: v }), { min: 0.5 })}
                             {champ("Profondeur (m)", stocke.h, (v) => majUn({ h: v }), { min: 0.5 })}
                         </div>}
-                        {infoRang && infoRang.reste < -0.001 && <p style={{ ...T.info, color: C.danger }}>La rangée déborde de {nf(-infoRang.reste)} m : réduisez une façade ou déplacez un stand.</p>}
+                        {infoRang && infoRang.reste < -0.001 && <p style={{ ...T.info, color: `var(--ct-C-danger, ${C.danger})` }}>La rangée déborde de {nf(-infoRang.reste)} m : réduisez une façade ou déplacez un stand.</p>}
                         {un?.rang && <div style={groupe}>
                             <button style={small()} title="Vers l’allée principale / le début de la rangée" onClick={() => decaler(un, -1)}>◀</button>
                             <button style={small()} title="Vers le bout de la rangée" onClick={() => decaler(un, 1)}>▶</button>
@@ -1031,7 +1031,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                         </div>}
 
                         {mode === "disposer" && <>
-                            {rangDe && <div style={{ borderTop: `1px solid ${C.line}`, paddingTop: 10, display: "grid", gap: 8 }}>
+                            {rangDe && <div style={{ borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 10, display: "grid", gap: 8 }}>
                                 <span style={label}>{terrainRang ? libRang(rangDe, els) : "Rangée de tables"} · {nf(infoRang!.fin)} / {nf(infoRang!.L)} m</span>
                                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                                     {!terrainRang && champ("Longueur (m)", rangDe.w, (v) => changer((x) => x.map((e) => (e.id === rangDe.id ? { ...e, w: v, items: completer(e.items!, { ...e, w: v }) } : e))), { min: 0.5 })}
@@ -1041,7 +1041,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                                 </div>
                                 <div style={groupe}>
                                     {terrainRang && <button style={small()} onClick={() => ajouterItem(rangDe.id, {})}>+ Lot libre</button>}
-                                    <select value="" onChange={(e) => e.target.value && ajouterItem(rangDe.id, terrainRang ? { l: e.target.value, w: 1, h: 1 } : { l: e.target.value, w: 1, h: PROF, tables: undefined })} style={{ ...small(), background: C.bg }}><option value="">+ Obstacle fixe…</option>{OBSTACLES.map((o) => <option key={o}>{o}</option>)}</select>
+                                    <select value="" onChange={(e) => e.target.value && ajouterItem(rangDe.id, terrainRang ? { l: e.target.value, w: 1, h: 1 } : { l: e.target.value, w: 1, h: PROF, tables: undefined })} style={{ ...small(), background: `var(--cb-C-bg, ${C.bg})` }}><option value="">+ Obstacle fixe…</option>{OBSTACLES.map((o) => <option key={o}>{o}</option>)}</select>
                                     {un?.t === "rail" && <button style={small(true)} onClick={supprimer}>Supprimer la rangée</button>}
                                 </div>
                             </div>}
@@ -1056,7 +1056,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                                 {(() => { const a = rad(stocke.r), u = [Math.cos(a), Math.sin(a)]
                                     const bout = (sens: -1 | 1, dl: number) => majUn({ w: Math.max(4, (stocke.w ?? 0) + dl), x: net((stocke.x ?? 0) + (u[0] * sens * dl) / 2), y: net((stocke.y ?? 0) + (u[1] * sens * dl) / 2) })
                                     return ([-1, 1] as const).map((sens) => <div key={sens} style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                                        <span style={{ fontSize: 13, color: C.mute, flex: 1 }}>Bout côté {sensTxt([u[0] * sens, u[1] * sens], false)}</span>
+                                        <span style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, flex: 1 }}>Bout côté {sensTxt([u[0] * sens, u[1] * sens], false)}</span>
                                         <button style={small()} onClick={() => bout(sens, -1)}>− 1 m</button><button style={small()} onClick={() => bout(sens, 1)}>+ 1 m</button></div>) })()}
                                 <div style={groupe}><button style={small()} onClick={() => creerRangees(stocke)}>Créer ses rangées</button><button style={small(true)} onClick={supprimer}>Supprimer l’allée</button></div>
                             </div>}
@@ -1095,10 +1095,10 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                                                 const ids = vus.filter((e) => e.n === d.stand && e.t !== "rail").map((e) => e.id); setChoix(new Set(ids)); setAPlacer(null)
                                                 if (ids.length) { const b = boite(vus.filter((e) => ids.includes(e.id))); setVue((v) => ({ ...v, x: (b.x0 + b.x1) / 2 - v.w / 2, y: (b.y0 + b.y1) / 2 - (v.w * taille.h) / taille.w / 2 })) }
                                             }}
-                                            style={{ display: "grid", gridTemplateColumns: "34px minmax(0, 1fr) auto", gap: 8, alignItems: "center", textAlign: "left", background: actif ? C.accent : "transparent", border: "none", borderBottom: `1px solid ${C.line}`, padding: "8px 4px", color: actif ? C.bg : C.txt, font: "inherit", fontSize: 14, cursor: "pointer" }}>
-                                            <span style={{ fontWeight: 600, fontSize: 13, color: actif ? C.bg : pose ? C.txt : C.mute }}>{pose ? d.stand : "—"}</span>
+                                            style={{ display: "grid", gridTemplateColumns: "34px minmax(0, 1fr) auto", gap: 8, alignItems: "center", textAlign: "left", background: actif ? `var(--cb-C-accent, ${C.accent})` : "transparent", border: "none", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, padding: "8px 4px", color: actif ? `var(--ct-C-bg, ${C.bg})` : `var(--ct-C-txt, ${C.txt})`, font: "inherit", fontSize: 14, cursor: "pointer" }}>
+                                            <span style={{ fontWeight: 600, fontSize: 13, color: actif ? `var(--ct-C-bg, ${C.bg})` : pose ? `var(--ct-C-txt, ${C.txt})` : `var(--ct-C-mute, ${C.mute})` }}>{pose ? d.stand : "—"}</span>
                                             <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.nom}</span>
-                                            <span style={{ fontSize: 12.5, whiteSpace: "nowrap", color: actif ? C.bg : !pose ? C.mute : ok ? C.accent : C.danger }}>{pose ? (dedans ? `${pose}/${voulu} table${voulu > 1 ? "s" : ""}` : `${nf(pose, 0)}/${nf(voulu, 0)} m²`) : actif ? "cliquez sa place" : "à placer"}</span>
+                                            <span style={{ fontSize: 12.5, whiteSpace: "nowrap", color: actif ? `var(--ct-C-bg, ${C.bg})` : !pose ? `var(--ct-C-mute, ${C.mute})` : ok ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-danger, ${C.danger})` }}>{pose ? (dedans ? `${pose}/${voulu} table${voulu > 1 ? "s" : ""}` : `${nf(pose, 0)}/${nf(voulu, 0)} m²`) : actif ? "cliquez sa place" : "à placer"}</span>
                                         </button>
                                     })}
                                 </div>

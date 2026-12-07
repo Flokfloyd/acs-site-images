@@ -29,19 +29,19 @@ export function Icone({ nom, taille = 26 }: { nom: string; taille?: number }) {
 
 function Badge({ v }: { v?: number | string }) {
     if (!v) return null
-    return <span style={{ marginLeft: "auto", alignSelf: "flex-start", background: "#0b0806", color: "#ffffff", border: "1px solid #ffffff", fontSize: 12, fontWeight: 700, borderRadius: 0, padding: "0 4px", lineHeight: 1, height: 22, minWidth: 22, display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", flexShrink: 0 }}>{v}</span>
+    return <span style={{ marginLeft: "auto", alignSelf: "flex-start", background: "var(--cb-0b0806, #0b0806)", color: "var(--ct-ffffff, #ffffff)", border: "1px solid var(--cl-ffffff, #ffffff)", fontSize: 12, fontWeight: 700, borderRadius: 0, padding: "0 4px", lineHeight: 1, height: 22, minWidth: 22, display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", flexShrink: 0 }}>{v}</span>
 }
 
 function Tuile({ r, actif, onClick, compacte }: { r: Rubrique; actif: boolean; onClick: () => void; compacte?: boolean }) {
     return (
         <button onClick={onClick} aria-current={actif ? "page" : undefined}
             style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", gap: 14, alignItems: compacte ? "center" : "flex-start", width: "100%", padding: compacte ? "14px 16px" : "16px 16px 16px 17px",
-                background: actif ? C.panel2 : C.panel, border: `1px solid ${actif ? C.accent : C.line}`, boxShadow: actif ? `inset 3px 0 0 ${C.accent}` : "none", color: C.txt, transition: "background .15s, border-color .15s" }}
+                background: actif ? `var(--cb-C-panel2, ${C.panel2})` : `var(--cb-C-panel, ${C.panel})`, border: `1px solid ${actif ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, boxShadow: actif ? `inset 3px 0 0 ${C.accent}` : "none", color: `var(--ct-C-txt, ${C.txt})`, transition: "background .15s, border-color .15s" }}
             onMouseEnter={(e) => { if (!actif) e.currentTarget.style.background = C.panel2 }} onMouseLeave={(e) => { if (!actif) e.currentTarget.style.background = C.panel }}>
-            <span style={{ color: actif ? C.accent : C.txt, opacity: actif ? 1 : 0.85, paddingTop: compacte ? 0 : 2 }}><Icone nom={r.icone} /></span>
+            <span style={{ color: actif ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-txt, ${C.txt})`, opacity: actif ? 1 : 0.85, paddingTop: compacte ? 0 : 2 }}><Icone nom={r.icone} /></span>
             <span style={{ minWidth: 0, flex: 1 }}>
                 <span style={{ display: "block", fontWeight: 600, fontSize: 15.5, lineHeight: 1.3 }}>{r.titre}</span>
-                {r.desc && <span style={{ display: "block", fontSize: 13, color: C.mute, lineHeight: 1.4, marginTop: 3 }}>{r.desc}</span>}
+                {r.desc && <span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, lineHeight: 1.4, marginTop: 3 }}>{r.desc}</span>}
             </span>
             <Badge v={r.badge} />
         </button>
@@ -50,7 +50,7 @@ function Tuile({ r, actif, onClick, compacte }: { r: Rubrique; actif: boolean; o
 
 export function SousOnglets({ items, actif, choisir }: { items: [string, string][]; actif: string; choisir: (k: string) => void }) {
     return <div role="tablist" className="acs-em-sous" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-        {items.map(([k, t]) => <button key={k} role="tab" aria-selected={actif === k} onClick={() => choisir(k)} style={{ background: actif === k ? C.accent : "transparent", color: actif === k ? C.accentDark : C.txt, border: `1px solid ${actif === k ? C.accent : C.line}`, borderRadius: 0, padding: "8px 14px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>{t}</button>)}
+        {items.map(([k, t]) => <button key={k} role="tab" aria-selected={actif === k} onClick={() => choisir(k)} style={{ background: actif === k ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: actif === k ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, border: `1px solid ${actif === k ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, borderRadius: 0, padding: "8px 14px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>{t}</button>)}
     </div>
 }
 
@@ -68,17 +68,17 @@ export function NavSections({ rubriques, actif, choisir, etroit, children, sousA
     etroit = etroit || l < 860
     const r0 = rubriques.find((x) => x.k === actif) || null
     const r = r0 || (etroit ? null : rubriques[0])
-    const entete = r && <div style={{ display: "flex", flexDirection: "column", gap: 12, paddingBottom: 14, borderBottom: `1px solid ${C.line}` }}>
+    const entete = r && <div style={{ display: "flex", flexDirection: "column", gap: 12, paddingBottom: 14, borderBottom: `1px solid var(--cl-C-line, ${C.line})` }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <span style={{ color: C.accent }}><Icone nom={r.icone} taille={30} /></span>
-            <div style={{ minWidth: 0 }}><h2 style={{ fontFamily: serif, fontSize: 26, lineHeight: 1.2, margin: 0, fontWeight: 600 }}>{r.titre}</h2>{r.desc && <p style={{ margin: "2px 0 0", color: C.mute, fontSize: 14 }}>{r.desc}</p>}</div>
+            <span style={{ color: `var(--ct-C-accent, ${C.accent})` }}><Icone nom={r.icone} taille={30} /></span>
+            <div style={{ minWidth: 0 }}><h2 style={{ fontFamily: serif, fontSize: 26, lineHeight: 1.2, margin: 0, fontWeight: 600 }}>{r.titre}</h2>{r.desc && <p style={{ margin: "2px 0 0", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 14 }}>{r.desc}</p>}</div>
         </div>
         {r.sous && r.sous.length > 1 && choisirSous && <SousOnglets items={r.sous} actif={sousActif || r.sous[0][0]} choisir={choisirSous} />}
     </div>
     if (etroit) {
         if (!r) return <nav ref={boite} aria-label="Rubriques" style={{ display: "grid", gridTemplateColumns: l >= 520 ? "repeat(2, minmax(0, 1fr))" : "minmax(0, 1fr)", gap: 8 }}>{rubriques.map((x) => <Tuile key={x.k} r={x} actif={false} onClick={() => choisir(x.k)} compacte />)}</nav>
         return <div ref={boite} style={{ display: "flex", flexDirection: "column", gap: 16, minWidth: 0 }}>
-            <button onClick={() => choisir(null)} style={{ all: "unset", cursor: "pointer", color: C.accent, fontSize: 14.5, fontWeight: 600, padding: "4px 0" }}>← Toutes les rubriques</button>
+            <button onClick={() => choisir(null)} style={{ all: "unset", cursor: "pointer", color: `var(--ct-C-accent, ${C.accent})`, fontSize: 14.5, fontWeight: 600, padding: "4px 0" }}>← Toutes les rubriques</button>
             {entete}{children}
         </div>
     }

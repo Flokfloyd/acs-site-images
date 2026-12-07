@@ -55,17 +55,17 @@ export default function AgendaLive(props: { max: number; lienMembre: string; mod
     }, [max])
     const etroit = w < 640
     return (
-        <div ref={ref} style={{ width: "100%", minWidth: 0, contain: "inline-size", overflowWrap: "anywhere", color: C.txt, ...font }}>
+        <div ref={ref} style={{ width: "100%", minWidth: 0, contain: "inline-size", overflowWrap: "anywhere", color: `var(--ct-C-txt, ${C.txt})`, ...font }}>
             {evts.map((e) => (
-                <div key={e.id} style={{ display: "flex", flexDirection: etroit ? "column" : "row", gap: etroit ? 6 : 32, padding: "26px 0", borderTop: `1px solid ${C.line}` }}>
-                    <div style={{ flex: "none", width: etroit ? "auto" : 160, fontFamily: serif, fontSize: 22, lineHeight: 1.2, fontWeight: 600, color: C.accent }}>{dateAffichee(e)}</div>
+                <div key={e.id} style={{ display: "flex", flexDirection: etroit ? "column" : "row", gap: etroit ? 6 : 32, padding: "26px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>
+                    <div style={{ flex: "none", width: etroit ? "auto" : 160, fontFamily: serif, fontSize: 22, lineHeight: 1.2, fontWeight: 600, color: `var(--ct-C-accent, ${C.accent})` }}>{dateAffichee(e)}</div>
                     <div style={{ flex: "1 1 auto", minWidth: 0 }}>
                         <div style={{ fontFamily: serif, fontSize: 24, lineHeight: 1.25, fontWeight: 600 }}>{e.titre}</div>
-                        {(e.heure || e.lieu || e.description) && <div style={{ color: C.mute, marginTop: 6, fontSize: 15, lineHeight: 1.55 }}>{[e.heure, e.lieu, e.description].filter(Boolean).join(" · ")}</div>}
+                        {(e.heure || e.lieu || e.description) && <div style={{ color: `var(--ct-C-mute, ${C.mute})`, marginTop: 6, fontSize: 15, lineHeight: 1.55 }}>{[e.heure, e.lieu, e.description].filter(Boolean).join(" · ")}</div>}
                         {(e.reserve_membres || e.inscription_ouverte) && (
                             <div style={{ marginTop: 8, fontSize: 13, display: "flex", gap: 14, flexWrap: "wrap" }}>
-                                {e.reserve_membres && <span style={{ color: C.mute }}>Réservé aux adhérents</span>}
-                                {e.inscription_ouverte && <a href={lienMembre} style={{ color: C.accent }}>S’inscrire dans l’espace adhérents →</a>}
+                                {e.reserve_membres && <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>Réservé aux adhérents</span>}
+                                {e.inscription_ouverte && <a href={lienMembre} style={{ color: `var(--ct-C-accent, ${C.accent})` }}>S’inscrire dans l’espace adhérents →</a>}
                             </div>
                         )}
                     </div>
@@ -87,17 +87,17 @@ function ProchainPublic({ lienSalon, boutonsSeuls }: { lienSalon: string; bouton
             .then(({ data, error }: any) => { const l = (data ?? []).filter((x: any) => x.publie !== false); if (!error && l.length) { setE(l[0]); memoEcrire("prochaine-sortie", l[0]) } })
     }, [])
     const agenda = e.date_debut ? { titre: e.titre, jour: e.date_debut, jourFin: e.date_fin || undefined, lieu: e.lieu || "Bédée (35)", details: [e.heure, e.description, "https://acs-armorique-cactus-succulentes.framer.website" + lienSalon].filter(Boolean).join("\n") } : null
-    const bouton: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 18px", border: `1px solid ${C.line}`, color: C.txt, textDecoration: "none", background: "transparent", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer", borderRadius: 0 }
+    const bouton: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 18px", border: `1px solid var(--cl-C-line, ${C.line})`, color: `var(--ct-C-txt, ${C.txt})`, textDecoration: "none", background: "transparent", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer", borderRadius: 0 }
     if (boutonsSeuls) return agenda ? <ChoixAgenda agenda={agenda} /> : null
     return (
-        <div style={{ width: "100%", minWidth: 0, color: C.txt, ...font }}>
-            <div style={{ fontFamily: serif, fontSize: "clamp(30px, 5vw, 44px)", lineHeight: 1.1, fontWeight: 600, color: C.accent }}>{dateAffichee(e)}</div>
+        <div style={{ width: "100%", minWidth: 0, color: `var(--ct-C-txt, ${C.txt})`, ...font }}>
+            <div style={{ fontFamily: serif, fontSize: "clamp(30px, 5vw, 44px)", lineHeight: 1.1, fontWeight: 600, color: `var(--ct-C-accent, ${C.accent})` }}>{dateAffichee(e)}</div>
             <div style={{ fontFamily: serif, fontSize: "clamp(22px, 3vw, 28px)", lineHeight: 1.25, fontWeight: 600, marginTop: 8 }}>{e.titre}</div>
-            {(e.heure || e.lieu || e.description) && <div style={{ color: C.mute, marginTop: 8, fontSize: 16, lineHeight: 1.6, maxWidth: 680 }}>{[e.heure, e.lieu, e.description].filter(Boolean).join(" · ")}</div>}
+            {(e.heure || e.lieu || e.description) && <div style={{ color: `var(--ct-C-mute, ${C.mute})`, marginTop: 8, fontSize: 16, lineHeight: 1.6, maxWidth: 680 }}>{[e.heure, e.lieu, e.description].filter(Boolean).join(" · ")}</div>}
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 22 }}>
-                {agenda && <a href={lienGoogle(agenda)} target="_blank" rel="noopener" style={{ ...bouton, background: C.accent, color: C.accentDark, borderColor: C.accent }}>+ Ajouter à Google Agenda</a>}
+                {agenda && <a href={lienGoogle(agenda)} target="_blank" rel="noopener" style={{ ...bouton, background: `var(--cb-C-accent, ${C.accent})`, color: `var(--ct-C-accentDark, ${C.accentDark})`, borderColor: `var(--cl-C-accent, ${C.accent})` }}>+ Ajouter à Google Agenda</a>}
                 {agenda && <button style={bouton} onClick={() => telechargerIcs([agenda], "salon-acs.ics")}>Apple, Outlook…</button>}
-                {lienSalon && <a href={lienSalon} style={{ ...bouton, border: "none", color: C.accent, paddingLeft: 4 }}>Tout savoir sur le salon →</a>}
+                {lienSalon && <a href={lienSalon} style={{ ...bouton, border: "none", color: `var(--ct-C-accent, ${C.accent})`, paddingLeft: 4 }}>Tout savoir sur le salon →</a>}
             </div>
         </div>
     )
@@ -119,15 +119,15 @@ const IconeAgenda = () => (
 // bouton « Ajouter à l'agenda », puis choix Google / Outlook / Apple
 function ChoixAgenda({ agenda }: { agenda: any }) {
     const [ouvert, setOuvert] = React.useState(false)
-    const base: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, boxSizing: "border-box", height: 46, padding: "0 20px", border: `1px solid rgba(246,240,230,0.45)`, color: C.txt, background: "transparent", textDecoration: "none", font: "inherit", fontFamily: "Poppins, sans-serif", fontSize: 15, fontWeight: 600, cursor: "pointer", borderRadius: 0, whiteSpace: "nowrap" }
-    const choix: React.CSSProperties = { ...base, height: 40, padding: "0 14px", fontSize: 14, fontWeight: 500, background: "rgba(246,240,230,0.06)" }
+    const base: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, boxSizing: "border-box", height: 46, padding: "0 20px", border: `1px solid var(--cl-rgba-246-240-230-0p45, rgba(246,240,230,0.45))`, color: `var(--ct-C-txt, ${C.txt})`, background: "transparent", textDecoration: "none", font: "inherit", fontFamily: "Poppins, sans-serif", fontSize: 15, fontWeight: 600, cursor: "pointer", borderRadius: 0, whiteSpace: "nowrap" }
+    const choix: React.CSSProperties = { ...base, height: 40, padding: "0 14px", fontSize: 14, fontWeight: 500, background: "var(--cb-rgba-246-240-230-0p06, rgba(246,240,230,0.06))" }
     if (!ouvert) return <button style={base} onClick={() => setOuvert(true)}><IconeAgenda />Ajouter à l’agenda</button>
     return (
         // choix en colonne : reste étroit, donc ne déborde pas sur téléphone
         <div style={{ display: "inline-flex", flexDirection: "column", gap: 6, alignItems: "stretch", fontFamily: "Poppins, sans-serif", maxWidth: "100%" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 13, color: C.mute }}>Ajouter à :</span>
-                <button aria-label="Fermer" style={{ ...choix, height: 28, padding: "0 8px", background: "transparent", border: "none", color: C.mute, fontSize: 18 }} onClick={() => setOuvert(false)}>×</button>
+                <span style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>Ajouter à :</span>
+                <button aria-label="Fermer" style={{ ...choix, height: 28, padding: "0 8px", background: "transparent", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 18 }} onClick={() => setOuvert(false)}>×</button>
             </div>
             <a href={lienGoogle(agenda)} target="_blank" rel="noopener" style={choix} onClick={() => setOuvert(false)}>Google Agenda</a>
             <a href={lienOutlook(agenda)} target="_blank" rel="noopener" style={choix} onClick={() => setOuvert(false)}>Outlook</a>

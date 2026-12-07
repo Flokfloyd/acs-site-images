@@ -23,17 +23,17 @@ export const sb = (): any => clientDemo ?? sbReel()
 export type Adherent = { id: string; email: string; prenom?: string; nom?: string; role: "membre" | "admin"; cotisation_annee?: number; actif: boolean; annuaire?: boolean }
 
 // ---------- petits éléments d'interface (angles droits, palette du site) ----------
-export const box: React.CSSProperties = { background: C.panel, border: `1px solid ${C.line}`, padding: "clamp(18px, 4vw, 28px)", color: C.txt, ...font }
-export const input: React.CSSProperties = { width: "100%", boxSizing: "border-box", colorScheme: "dark", background: C.bg, color: C.txt, border: `1px solid ${C.line}`, borderRadius: 0, padding: "12px 14px", font: "inherit", fontSize: 15, outline: "none" }
-export const label: React.CSSProperties = { display: "block", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, margin: "0 0 6px" }
-export const btn = (primary = true): React.CSSProperties => ({ background: primary ? C.accent : "transparent", color: primary ? C.accentDark : C.txt, border: primary ? "none" : `1px solid ${C.line}`, borderRadius: 0, padding: "12px 20px", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer" })
-export const small = (danger = false): React.CSSProperties => ({ background: "transparent", color: danger ? C.danger : C.txt, border: `1px solid ${danger ? C.danger : C.line}`, borderRadius: 0, padding: "6px 12px", font: "inherit", fontSize: 13, cursor: "pointer" })
+export const box: React.CSSProperties = { background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "clamp(18px, 4vw, 28px)", color: `var(--ct-C-txt, ${C.txt})`, ...font }
+export const input: React.CSSProperties = { width: "100%", boxSizing: "border-box", colorScheme: "dark", background: `var(--cb-C-bg, ${C.bg})`, color: `var(--ct-C-txt, ${C.txt})`, border: `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "12px 14px", font: "inherit", fontSize: 15, outline: "none" }
+export const label: React.CSSProperties = { display: "block", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: `var(--ct-C-accent, ${C.accent})`, margin: "0 0 6px" }
+export const btn = (primary = true): React.CSSProperties => ({ background: primary ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: primary ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, border: primary ? "none" : `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "12px 20px", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer" })
+export const small = (danger = false): React.CSSProperties => ({ background: "transparent", color: danger ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-txt, ${C.txt})`, border: `1px solid ${danger ? `var(--cl-C-danger, ${C.danger})` : `var(--cl-C-line, ${C.line})`}`, borderRadius: 0, padding: "6px 12px", font: "inherit", fontSize: 13, cursor: "pointer" })
 export const h2: React.CSSProperties = { fontFamily: serif, fontSize: 26, lineHeight: 1.2, margin: "0 0 8px", fontWeight: 600 }
-export const muted: React.CSSProperties = { color: C.mute, margin: 0 }
+export const muted: React.CSSProperties = { color: `var(--ct-C-mute, ${C.mute})`, margin: 0 }
 
 function Msg({ text, err }: { text: string; err?: boolean }) {
     if (!text) return null
-    return <p style={{ margin: "12px 0 0", color: err ? C.danger : C.accent, fontSize: 14 }}>{text}</p>
+    return <p style={{ margin: "12px 0 0", color: err ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})`, fontSize: 14 }}>{text}</p>
 }
 
 // ===================================================================================
@@ -75,7 +75,7 @@ export default function EspaceMembre(props: { lienSemestriels: string; demo: "no
         return () => { fini = true }
     }, [sessionEmail])
 
-    const wrap = (children: React.ReactNode) => <div className="acs-large" style={{ width: "100%", maxWidth: "100%", minWidth: 0, contain: "inline-size", overflowWrap: "anywhere", overflowX: "clip", color: C.txt, ...font }}><style>{".acs-large input,.acs-large select,.acs-large textarea{max-width:100%;min-width:0;box-sizing:border-box}.acs-large img{max-width:100%}.acs-large *{scrollbar-width:thin;scrollbar-color:rgba(246,240,230,.32) transparent}.acs-large ::-webkit-scrollbar{width:8px;height:8px}.acs-large ::-webkit-scrollbar-track{background:transparent}.acs-large ::-webkit-scrollbar-thumb{background:rgba(246,240,230,.28);border-radius:0}.acs-large ::-webkit-scrollbar-thumb:hover{background:rgba(246,240,230,.5)}.acs-large ::-webkit-scrollbar-corner{background:transparent}.acs-large select option{background:#15100d;color:#f6f0e6}"}</style>{children}</div>
+    const wrap = (children: React.ReactNode) => <div className="acs-large" style={{ width: "100%", maxWidth: "100%", minWidth: 0, contain: "inline-size", overflowWrap: "anywhere", overflowX: "clip", color: `var(--ct-C-txt, ${C.txt})`, ...font }}><style>{".acs-large input,.acs-large select,.acs-large textarea{max-width:100%;min-width:0;box-sizing:border-box}.acs-large img{max-width:100%}.acs-large *{scrollbar-width:thin;scrollbar-color:rgba(246,240,230,.32) transparent}.acs-large ::-webkit-scrollbar{width:8px;height:8px}.acs-large ::-webkit-scrollbar-track{background:transparent}.acs-large ::-webkit-scrollbar-thumb{background:rgba(246,240,230,.28);border-radius:0}.acs-large ::-webkit-scrollbar-thumb:hover{background:rgba(246,240,230,.5)}.acs-large ::-webkit-scrollbar-corner{background:transparent}.acs-large select option{background:#15100d;color:#f6f0e6}"}</style>{children}</div>
 
     const attente = wrap(<div style={box}><Squelette lignes={6} hauteur="40vh" /></div>)
     if (!client) return attente // page pré-générée côté serveur : la base se branche dans le navigateur
@@ -128,7 +128,7 @@ function Connexion({ email, setEmail }: { email: string; setEmail: (s: string) =
         setBusy(false)
         if (error) setMsg({ t: "Code incorrect ou expiré.", err: true })
     }
-    const lienTexte = (t: string, f: () => void) => <button type="button" onClick={() => { setMsg({ t: "", err: false }); f() }} style={{ background: "none", border: "none", padding: 0, color: C.accent, font: "inherit", fontSize: 14, cursor: "pointer", textDecoration: "underline", textAlign: "left" }}>{t}</button>
+    const lienTexte = (t: string, f: () => void) => <button type="button" onClick={() => { setMsg({ t: "", err: false }); f() }} style={{ background: "none", border: "none", padding: 0, color: `var(--ct-C-accent, ${C.accent})`, font: "inherit", fontSize: 14, cursor: "pointer", textDecoration: "underline", textAlign: "left" }}>{t}</button>
     const champEmail = <><span style={label}>Adresse e-mail</span><input style={input} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="prenom.nom@exemple.fr" /></>
 
     return (
@@ -154,7 +154,7 @@ function Connexion({ email, setEmail }: { email: string; setEmail: (s: string) =
             )}
             {etape === "otp" && (
                 <form onSubmit={verifierOtp}>
-                    <p style={{ ...muted, marginBottom: 20 }}>Un e-mail a été envoyé à <strong style={{ color: C.txt }}>{email}</strong>. Cliquez sur le lien qu’il contient, ou tapez ici le code qu’il indique.</p>
+                    <p style={{ ...muted, marginBottom: 20 }}>Un e-mail a été envoyé à <strong style={{ color: `var(--ct-C-txt, ${C.txt})` }}>{email}</strong>. Cliquez sur le lien qu’il contient, ou tapez ici le code qu’il indique.</p>
                     <span style={label}>Code reçu par e-mail</span>
                     <input style={{ ...input, letterSpacing: "0.4em", fontSize: 22, textAlign: "center" }} inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))} placeholder="••••••" />
                     <div style={{ marginTop: 18, display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -277,11 +277,11 @@ function ProposerArticle({ moi }: { moi: Adherent }) {
         </div>
         {mes && mes.length > 0 && <div style={box}>
             <span style={label}>Mes propositions</span>
-            {mes.map((p) => <div key={p.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 0", borderTop: `1px solid ${C.line}`, flexWrap: "wrap" }}>
+            {mes.map((p) => <div key={p.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, flexWrap: "wrap" }}>
                 <div style={{ flex: "1 1 240px", minWidth: 0 }}>
                     <div style={{ fontWeight: 600 }}>{p.titre}</div>
-                    <div style={{ fontSize: 13, color: p.publie ? C.accent : C.mute }}>{p.publie ? "Publié sur le site" : "En relecture par le bureau"} · envoyé le {p.cree_le ? new Date(p.cree_le).toLocaleDateString("fr-FR") : ""}</div>
-                    {p.message_bureau && <div style={{ fontSize: 13.5, marginTop: 4, borderLeft: `3px solid ${C.accent}`, paddingLeft: 8 }}>Message du bureau : {p.message_bureau}</div>}
+                    <div style={{ fontSize: 13, color: p.publie ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-mute, ${C.mute})` }}>{p.publie ? "Publié sur le site" : "En relecture par le bureau"} · envoyé le {p.cree_le ? new Date(p.cree_le).toLocaleDateString("fr-FR") : ""}</div>
+                    {p.message_bureau && <div style={{ fontSize: 13.5, marginTop: 4, borderLeft: `3px solid var(--cl-C-accent, ${C.accent})`, paddingLeft: 8 }}>Message du bureau : {p.message_bureau}</div>}
                 </div>
                 {p.publie ? <a href={`/article#${p.slug}`} style={{ ...small(), textDecoration: "none" }}>Voir l’article</a>
                     : <div style={{ display: "flex", gap: 8 }}><button style={small()} onClick={() => { setF({ ...vide(), ...p, chapo: p.chapo || "", legende2: p.legende2 || "", legende3: p.legende3 || "" }); setMsg({ t: "", err: false }); try { window.scrollTo({ top: 0, behavior: "smooth" }) } catch (e) {} }}>Modifier</button><button style={small(true)} onClick={() => retirer(p)}>Retirer</button></div>}
@@ -384,7 +384,7 @@ function SondagesEnCours({ aller }: { aller: (o: any) => void }) {
     React.useEffect(() => { compterSondages().then(setN) }, [])
     if (!n) return null
     return (
-        <div style={{ ...box, borderColor: C.accent, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+        <div style={{ ...box, borderColor: `var(--cl-C-accent, ${C.accent})`, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
             <div><span style={label}>Sondage</span><p style={{ margin: 0, fontSize: 17 }}>{n > 1 ? `${n} sondages attendent votre réponse.` : "Un sondage attend votre réponse."}</p></div>
             <button style={btn()} onClick={() => aller("sondages")}>Répondre</button>
         </div>
@@ -414,7 +414,7 @@ function Sondages({ moi }: { moi: Adherent }) {
                 const evt = so.evenement_id && evts[so.evenement_id]
                 const deplie = ouvert === so.id || (!rep && liste.length === 1)
                 return (
-                    <div key={so.id} style={{ ...box, borderColor: rep ? C.line : C.accent }}>
+                    <div key={so.id} style={{ ...box, borderColor: rep ? `var(--cl-C-line, ${C.line})` : `var(--cl-C-accent, ${C.accent})` }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
                             <div style={{ minWidth: 0 }}>
                                 {evt && <span style={label}>{evt.date_label} · {evt.titre}</span>}
@@ -456,16 +456,16 @@ function FormulaireSondage({ so, rep, moi, fini }: { so: any; rep: any; moi: Adh
         const multi = q.type === "multiple"
         const actif = multi ? (v[q.id] || []).includes(o) : v[q.id] === o
         return (
-            <label key={o} style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer", padding: "8px 12px", border: `1px solid ${actif ? C.accent : C.line}`, background: actif ? "rgba(155,189,138,0.12)" : "transparent" }}>
-                <input type={multi ? "checkbox" : "radio"} name={so.id + q.id} checked={actif} onChange={() => set(q.id, multi ? (actif ? (v[q.id] || []).filter((y: string) => y !== o) : [...(v[q.id] || []), o]) : o)} style={{ width: 18, height: 18, accentColor: C.accent }} />{o}
+            <label key={o} style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer", padding: "8px 12px", border: `1px solid ${actif ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, background: actif ? "var(--cb-rgba-155-189-138-0p12, rgba(155,189,138,0.12))" : "transparent" }}>
+                <input type={multi ? "checkbox" : "radio"} name={so.id + q.id} checked={actif} onChange={() => set(q.id, multi ? (actif ? (v[q.id] || []).filter((y: string) => y !== o) : [...(v[q.id] || []), o]) : o)} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})` }} />{o}
             </label>
         )
     }
     return (
-        <div style={{ marginTop: 18, borderTop: `1px solid ${C.line}`, paddingTop: 18, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 20 }}>
+        <div style={{ marginTop: 18, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 18, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 20 }}>
             {questions.map((q) => (
                 <div key={q.id}>
-                    <span style={{ display: "block", fontWeight: 600, marginBottom: 8 }}>{q.intitule}{q.obligatoire ? " *" : ""}{q.type === "multiple" ? <span style={{ color: C.mute, fontWeight: 400, fontSize: 13 }}> (plusieurs choix possibles)</span> : null}</span>
+                    <span style={{ display: "block", fontWeight: 600, marginBottom: 8 }}>{q.intitule}{q.obligatoire ? " *" : ""}{q.type === "multiple" ? <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400, fontSize: 13 }}> (plusieurs choix possibles)</span> : null}</span>
                     {(q.type === "unique" || q.type === "multiple") && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 8 }}>{(q.options || []).map((o) => choix(q, o))}</div>}
                     {q.type === "nombre" && <input className="acs-em-nombre" style={{ ...input, maxWidth: 160 }} inputMode="decimal" value={v[q.id] ?? ""} onChange={(e) => set(q.id, e.target.value)} />}
                     {q.type === "texte" && <textarea style={{ ...input, minHeight: 80, resize: "vertical" }} value={v[q.id] ?? ""} onChange={(e) => set(q.id, e.target.value)} />}
@@ -488,7 +488,7 @@ function ResultatsSondage({ so, detail }: { so: any; detail?: boolean }) {
     if (!r) return null
     const qs: Question[] = so.questions || []
     return (
-        <div style={{ marginTop: 18, borderTop: `1px solid ${C.line}`, paddingTop: 14, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16, maxWidth: 720 }}>
+        <div style={{ marginTop: 18, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 14, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16, maxWidth: 720 }}>
             <span style={{ ...label, margin: 0 }}>Résultats · {r.participants} réponse{r.participants > 1 ? "s" : ""}</span>
             {qs.map((q) => {
                 const t = r.questions?.[q.id] || {}
@@ -500,15 +500,15 @@ function ResultatsSondage({ so, detail }: { so: any; detail?: boolean }) {
                             {(q.options || []).map((o) => (
                                 <div key={o} style={{ display: "grid", gridTemplateColumns: "minmax(90px, 160px) 1fr 40px", alignItems: "center", gap: 10, fontSize: 14, margin: "4px 0" }}>
                                     <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{o}</span>
-                                    <span style={{ height: 10, background: C.line }}><span style={{ display: "block", height: "100%", width: `${((t[o] || 0) / max) * 100}%`, background: C.accent }} /></span>
+                                    <span style={{ height: 10, background: `var(--cb-C-line, ${C.line})` }}><span style={{ display: "block", height: "100%", width: `${((t[o] || 0) / max) * 100}%`, background: `var(--cb-C-accent, ${C.accent})` }} /></span>
                                     <span style={{ textAlign: "right" }}>{t[o] || 0}</span>
                                 </div>
                             ))}
                         </div>
                     )
                 }
-                if (q.type === "nombre") return <div key={q.id}><span style={{ fontWeight: 600 }}>{q.intitule}</span> : total <strong>{(t.total ?? 0).toLocaleString("fr-FR")}</strong> <span style={{ color: C.mute, fontSize: 13 }}>({t.reponses ?? 0} réponse(s))</span></div>
-                return detail ? null : <div key={q.id} style={{ color: C.mute, fontSize: 14 }}>{q.intitule} : {t.reponses ?? 0} réponse(s) écrite(s), consultables par le bureau.</div>
+                if (q.type === "nombre") return <div key={q.id}><span style={{ fontWeight: 600 }}>{q.intitule}</span> : total <strong>{(t.total ?? 0).toLocaleString("fr-FR")}</strong> <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>({t.reponses ?? 0} réponse(s))</span></div>
+                return detail ? null : <div key={q.id} style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 14 }}>{q.intitule} : {t.reponses ?? 0} réponse(s) écrite(s), consultables par le bureau.</div>
             })}
         </div>
     )
@@ -531,8 +531,8 @@ function Billet({ r, e }: { r: any; e: any }) {
         w.document.close()
     }
     return (
-        <div style={{ border: `2px dashed ${C.accent}`, padding: 18, display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap", marginTop: 4 }}>
-            <img src={qrBillet(r.billet)} alt={`QR code du billet ${r.billet}`} width={160} height={160} style={{ background: "#fff", display: "block", flex: "none" }} />
+        <div style={{ border: `2px dashed var(--cl-C-accent, ${C.accent})`, padding: 18, display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap", marginTop: 4 }}>
+            <img src={qrBillet(r.billet)} alt={`QR code du billet ${r.billet}`} width={160} height={160} style={{ background: "var(--cb-ffffff, #fff)", display: "block", flex: "none" }} />
             <div style={{ flex: "1 1 200px", minWidth: 0 }}>
                 <span style={label}>Votre billet</span>
                 <div style={{ fontFamily: "monospace", fontSize: 22, letterSpacing: 2, margin: "4px 0 6px" }}>{r.billet}</div>
@@ -542,7 +542,7 @@ function Billet({ r, e }: { r: any; e: any }) {
                     <button style={small()} onClick={imprimer}>Imprimer</button>
                     <button style={small()} onClick={renvoyer}>Recevoir par e-mail</button>
                 </div>
-                {etat && <div style={{ fontSize: 13, marginTop: 8, color: C.mute }}>{etat}</div>}
+                {etat && <div style={{ fontSize: 13, marginTop: 8, color: `var(--ct-C-mute, ${C.mute})` }}>{etat}</div>}
             </div>
         </div>
     )
@@ -560,15 +560,15 @@ function useEcranEtroit(max = 640) {
 const MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 const JOUR_COURT = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
 function PaveDate({ e, vert, etroit }: { e: any; vert: boolean; etroit: boolean }) {
-    const cadre: React.CSSProperties = { minWidth: etroit ? 50 : 60, maxWidth: 76, boxSizing: "border-box", textAlign: "center", border: `1px solid ${vert ? C.accent : C.line}`, padding: "7px 2px", lineHeight: 1.15 }
-    const petit: React.CSSProperties = { fontSize: 11, letterSpacing: "0.05em", textTransform: "uppercase", color: vert ? C.accent : C.mute }
+    const cadre: React.CSSProperties = { minWidth: etroit ? 50 : 60, maxWidth: 76, boxSizing: "border-box", textAlign: "center", border: `1px solid ${vert ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, padding: "7px 2px", lineHeight: 1.15 }
+    const petit: React.CSSProperties = { fontSize: 11, letterSpacing: "0.05em", textTransform: "uppercase", color: vert ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-mute, ${C.mute})` }
     if (!e.date_debut) return <div style={cadre}><div style={{ ...petit, fontSize: 10, letterSpacing: 0, padding: "6px 4px", whiteSpace: "normal" }}>{e.date_label || "À venir"}</div></div>
     const d = new Date(e.date_debut + "T12:00:00"); const f = e.date_fin && e.date_fin !== e.date_debut ? new Date(e.date_fin + "T12:00:00") : null
     const autreMois = f && f.getMonth() !== d.getMonth()
     return (
         <div style={cadre} aria-label={e.date_label}>
             <div style={{ ...petit, whiteSpace: "nowrap" }}>{f ? (autreMois ? `${d.getDate()} ${MOIS_COURT[d.getMonth()].replace(".", "")} au` : `${d.getDate()} au`) : JOUR_COURT[d.getDay()]}</div>
-            <div style={{ fontFamily: serif, fontSize: etroit ? 22 : 26, fontWeight: 600, color: C.txt, margin: "2px 0" }}>{(f ?? d).getDate()}</div>
+            <div style={{ fontFamily: serif, fontSize: etroit ? 22 : 26, fontWeight: 600, color: `var(--ct-C-txt, ${C.txt})`, margin: "2px 0" }}>{(f ?? d).getDate()}</div>
             <div style={petit}>{MOIS_COURT[(f ?? d).getMonth()]}</div>
         </div>
     )
@@ -628,11 +628,11 @@ export function Evenements({ moi }: { moi: any }) {
                 const enCours = e.inscription_ouverte
                 const nbChoisi = nb[e.id] ?? Math.min(2, moiInscrit?.nb_personnes ?? 1)
                 const voirBillet = () => setOuvert({ ...ouvert, [e.id]: !ouvert[e.id] })
-                const pastille: React.CSSProperties = { display: "inline-block", fontSize: 12, padding: "3px 8px", background: C.panel2, color: C.txt, margin: "0 6px 6px 0" }
-                const etiquette = (vert: boolean): React.CSSProperties => ({ fontSize: 12, padding: "3px 8px", border: `1px solid ${vert ? C.accent : C.line}`, color: vert ? C.accent : C.mute, whiteSpace: "nowrap", marginBottom: 8 })
+                const pastille: React.CSSProperties = { display: "inline-block", fontSize: 12, padding: "3px 8px", background: `var(--cb-C-panel2, ${C.panel2})`, color: `var(--ct-C-txt, ${C.txt})`, margin: "0 6px 6px 0" }
+                const etiquette = (vert: boolean): React.CSSProperties => ({ fontSize: 12, padding: "3px 8px", border: `1px solid ${vert ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, color: vert ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap", marginBottom: 8 })
                 const actions = enCours || moiInscrit?.billet
                 return (
-                    <div key={e.id} style={{ ...box, padding: etroit ? 16 : 22, display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", columnGap: etroit ? 12 : 18, alignItems: "start", ...(moiInscrit ? { borderLeft: `3px solid ${C.accent}` } : {}) }}>
+                    <div key={e.id} style={{ ...box, padding: etroit ? 16 : 22, display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", columnGap: etroit ? 12 : 18, alignItems: "start", ...(moiInscrit ? { borderLeft: `3px solid var(--cl-C-accent, ${C.accent})` } : {}) }}>
                         <PaveDate e={e} vert={!!moiInscrit} etroit={etroit} />
                         <div>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
@@ -650,12 +650,12 @@ export function Evenements({ moi }: { moi: any }) {
                             {e.description && <p style={{ margin: "4px 0 0", whiteSpace: "pre-wrap", opacity: 0.9 }}>{e.description}</p>}
                             {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginTop: 6 }}>Un sondage accompagne cette sortie : y répondre →</a>}
                         </div>
-                        {(actions || msg[e.id]) && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid ${C.line}`, marginTop: 14, paddingTop: 14, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                        {(actions || msg[e.id]) && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid var(--cl-C-line, ${C.line})`, marginTop: 14, paddingTop: 14, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                             {msg[e.id] && <div style={{ flex: "1 1 100%" }}><Msg text={msg[e.id].t} err={msg[e.id].err} /></div>}
                             {enCours && moiInscrit && <button style={{ ...small(true), marginRight: "auto", ...(etroit ? { padding: "9px 12px" } : {}) }} onClick={() => desinscrire(e)}>Annuler</button>}
-                            {enCours && <span title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, color: C.mute }}>Personnes
-                                <span style={{ display: "inline-flex", border: `1px solid ${C.line}` }}>
-                                    {[1, 2].map((n) => <button key={n} onClick={() => setNb({ ...nb, [e.id]: n })} aria-pressed={nbChoisi === n} style={{ background: nbChoisi === n ? C.panel2 : "transparent", color: nbChoisi === n ? C.txt : C.mute, border: "none", padding: "7px 13px", font: "inherit", fontSize: 14, cursor: "pointer", fontWeight: nbChoisi === n ? 600 : 400 }}>{n}</button>)}
+                            {enCours && <span title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Personnes
+                                <span style={{ display: "inline-flex", border: `1px solid var(--cl-C-line, ${C.line})` }}>
+                                    {[1, 2].map((n) => <button key={n} onClick={() => setNb({ ...nb, [e.id]: n })} aria-pressed={nbChoisi === n} style={{ background: nbChoisi === n ? `var(--cb-C-panel2, ${C.panel2})` : "transparent", color: nbChoisi === n ? `var(--ct-C-txt, ${C.txt})` : `var(--ct-C-mute, ${C.mute})`, border: "none", padding: "7px 13px", font: "inherit", fontSize: 14, cursor: "pointer", fontWeight: nbChoisi === n ? 600 : 400 }}>{n}</button>)}
                                 </span>
                             </span>}
                             {enCours && (moiInscrit ? (nbChoisi !== moiInscrit.nb_personnes && <button style={small()} onClick={() => inscrire(e)}>Modifier</button>) : <button style={{ ...btn(), padding: "10px 22px", ...(etroit ? { flex: "1 1 auto" } : {}) }} onClick={() => inscrire(e)}>S’inscrire</button>)}
@@ -676,7 +676,7 @@ export function Evenements({ moi }: { moi: any }) {
 export const euros = (n: any) => (Number(n) || 0).toLocaleString("fr-FR", { style: "currency", currency: "EUR" })
 export const dateFr = (d: any, heure = false) => { if (!d) return "—"; const x = new Date(d); return heure ? x.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + " à " + x.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : x.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) }
 export const STATUTS: Record<string, string> = { valide: "Validé", en_attente: "En attente", abandonne: "Abandonné", rembourse: "Remboursé" }
-export const lien: React.CSSProperties = { color: C.accent, textDecoration: "none" }
+export const lien: React.CSSProperties = { color: `var(--ct-C-accent, ${C.accent})`, textDecoration: "none" }
 // email : ne garde que les lignes de ce membre (indispensable pour un administrateur, qui voit toutes les lignes)
 export function useTable(table: string, ordre: string, email?: string) {
     // dernière lecture gardée dans le navigateur : affichée tout de suite, puis remplacée par la lecture à jour
@@ -712,7 +712,7 @@ function VueEnsemble({ moi, aller }: { moi: Adherent; aller: (o: any) => void })
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
                 <div style={box}>
                     <span style={label}>Mon adhésion</span>
-                    <p style={{ margin: "0 0 6px", fontSize: 20, fontWeight: 600, color: aJour ? C.txt : C.danger }}>{aJour ? `À jour pour ${annee}` : "À renouveler"}</p>
+                    <p style={{ margin: "0 0 6px", fontSize: 20, fontWeight: 600, color: aJour ? `var(--ct-C-txt, ${C.txt})` : `var(--ct-C-danger, ${C.danger})` }}>{aJour ? `À jour pour ${annee}` : "À renouveler"}</p>
                     <p style={muted}>{derniere ? [derniere.formule, derniere.debut && derniere.fin ? `du ${dateFr(derniere.debut)} au ${dateFr(derniere.fin)}` : derniere.fin ? `jusqu’au ${dateFr(derniere.fin)}` : ""].filter(Boolean).join(" · ") : `Dernière cotisation : ${moi.cotisation_annee ?? "—"}.`}</p>
                     <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
                         {!aJour && <a href="/adhesion" style={{ ...btn(), textDecoration: "none" }}>Renouveler · 20 €</a>}
@@ -723,7 +723,7 @@ function VueEnsemble({ moi, aller }: { moi: Adherent; aller: (o: any) => void })
                 <div style={box}>
                     <span style={label}>Mes prochaines sorties</span>
                     {inscr === null ? <p style={muted}>…</p> : prochaines.length === 0 ? <p style={muted}>Aucune inscription en cours.</p> :
-                        prochaines.map((r) => <div key={r.id} style={{ padding: "8px 0", borderTop: `1px solid ${C.line}` }}><div style={{ fontWeight: 600 }}>{r.formulaire}</div><div style={{ ...muted, fontSize: 13 }}>{r.nb_personnes} pers.{r.statut === "en_attente" ? " · à régler" : ""}</div></div>)}
+                        prochaines.map((r) => <div key={r.id} style={{ padding: "8px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})` }}><div style={{ fontWeight: 600 }}>{r.formulaire}</div><div style={{ ...muted, fontSize: 13 }}>{r.nb_personnes} pers.{r.statut === "en_attente" ? " · à régler" : ""}</div></div>)}
                     <button className="acs-em-action" style={{ ...btn(false), marginTop: 12 }} onClick={() => { window.location.href = "/agenda" }}>Voir les sorties</button>
                 </div>
             </div>
@@ -735,9 +735,9 @@ function VueEnsemble({ moi, aller }: { moi: Adherent; aller: (o: any) => void })
                     {(bureau ?? []).map((b) => (
                         <div key={b.email + b.fonction}>
                             <div style={{ fontFamily: serif, fontSize: 18, fontWeight: 600 }}>{b.prenom} {b.nom}</div>
-                            <div style={{ color: C.accent, fontSize: 13, marginBottom: 6 }}>{b.fonction}</div>
+                            <div style={{ color: `var(--ct-C-accent, ${C.accent})`, fontSize: 13, marginBottom: 6 }}>{b.fonction}</div>
                             <a href={`mailto:${b.email}`} style={{ ...lien, display: "block", fontSize: 14, wordBreak: "break-all" }}>{b.email}</a>
-                            {b.telephone && <a href={`tel:${b.telephone.replace(/\s/g, "")}`} style={{ color: C.txt, textDecoration: "none", fontSize: 14 }}>{b.telephone}</a>}
+                            {b.telephone && <a href={`tel:${b.telephone.replace(/\s/g, "")}`} style={{ color: `var(--ct-C-txt, ${C.txt})`, textDecoration: "none", fontSize: 14 }}>{b.telephone}</a>}
                         </div>
                     ))}
                     {bureau && bureau.length === 0 && <p style={muted}>Contacts du bureau bientôt disponibles.</p>}
@@ -759,7 +759,7 @@ function Profil({ moi }: { moi: any }) {
         if (error) setMsg({ t: error.message, err: true }); else { Object.assign(moi, p); setMsg({ t: "Vos informations sont enregistrées.", err: false }) }
     }
     const champ = (k: string, t: string, place?: string) => <div><span style={label}>{t}</span><input style={input} value={f[k]} placeholder={place} onChange={set(k)} /></div>
-    const coche = (k: string, t: string, aide: string) => <label style={{ display: "flex", gap: 12, cursor: "pointer", alignItems: "flex-start" }}><input type="checkbox" checked={f[k]} onChange={set(k)} style={{ width: 18, height: 18, accentColor: C.accent, marginTop: 3 }} /><span>{t}<span style={{ display: "block", color: C.mute, fontSize: 13 }}>{aide}</span></span></label>
+    const coche = (k: string, t: string, aide: string) => <label style={{ display: "flex", gap: 12, cursor: "pointer", alignItems: "flex-start" }}><input type="checkbox" checked={f[k]} onChange={set(k)} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})`, marginTop: 3 }} /><span>{t}<span style={{ display: "block", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>{aide}</span></span></label>
     return (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16, alignItems: "start" }}>
             <div style={box}>
@@ -785,6 +785,33 @@ function Profil({ moi }: { moi: any }) {
                 <Msg text={msg.t} err={msg.err} />
             </div>
             <MonCode />
+            <Affichage />
+        </div>
+    )
+}
+
+// Affichage clair ou sombre, propre à cet appareil (le site reste sombre par défaut et pour les visiteurs).
+// Le petit script d’en-tête du site (« Thème clair ») relit ce choix avant l’affichage de chaque page.
+function Affichage() {
+    const lire = () => { try { return localStorage.getItem("acs-theme") === "clair" ? "clair" : "sombre" } catch (e) { return "sombre" } }
+    const [t, setT] = React.useState<"sombre" | "clair">(lire)
+    const choisir = (v: "sombre" | "clair") => {
+        setT(v)
+        try { if (v === "clair") localStorage.setItem("acs-theme", "clair"); else localStorage.removeItem("acs-theme") } catch (e) {}
+        document.documentElement.classList.toggle("acs-clair", v === "clair")
+    }
+    const choix = (v: "sombre" | "clair", texte: string) => (
+        <button type="button" aria-pressed={t === v} onClick={() => choisir(v)}
+            style={{ ...small(), padding: "9px 18px", fontSize: 14, fontWeight: t === v ? 600 : 400, background: t === v ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: t === v ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: t === v ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})` }}>{texte}</button>
+    )
+    return (
+        <div style={{ ...box, gridColumn: "1 / -1" }}>
+            <h3 style={{ ...h2, fontSize: 20 }}>Affichage</h3>
+            <p style={{ ...muted, marginBottom: 16 }}>Choisissez l’apparence du site sur cet appareil. Le changement est immédiat et retenu pour vos prochaines visites ; les visiteurs voient toujours le site en sombre.</p>
+            <div role="group" aria-label="Thème d’affichage" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {choix("sombre", "Sombre (par défaut)")}
+                {choix("clair", "Clair")}
+            </div>
         </div>
     )
 }
@@ -820,14 +847,14 @@ function Tableau2({ titre, entetes, lignes, fichier, vide }: { titre: string; en
     return (
         <div style={box}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
-                <h3 style={{ ...h2, fontSize: 20, margin: 0 }}>{titre} <span style={{ color: C.mute, fontWeight: 400 }}>({lignes?.length ?? "…"})</span></h3>
+                <h3 style={{ ...h2, fontSize: 20, margin: 0 }}>{titre} <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400 }}>({lignes?.length ?? "…"})</span></h3>
                 {fichier && lignes && lignes.length > 0 && <button style={small()} onClick={() => exporter(fichier[0], entetes, fichier[1])}>Exporter</button>}
             </div>
             {lignes && lignes.length === 0 ? <p style={muted}>{vide}</p> :
                 <div style={{ overflowX: "auto" }}>
                     <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
-                        <thead><tr>{entetes.map((e) => <th key={e} style={{ textAlign: "left", padding: "8px 10px 8px 0", color: C.mute, fontWeight: 500, fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", borderBottom: `1px solid ${C.line}`, whiteSpace: "nowrap" }}>{e}</th>)}</tr></thead>
-                        <tbody>{(lignes ?? []).map((l, i) => <tr key={i}>{l.map((c, j) => <td key={j} style={{ padding: "10px 10px 10px 0", borderBottom: `1px solid ${C.line}`, verticalAlign: "top" }}>{c}</td>)}</tr>)}</tbody>
+                        <thead><tr>{entetes.map((e) => <th key={e} style={{ textAlign: "left", padding: "8px 10px 8px 0", color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 500, fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, whiteSpace: "nowrap" }}>{e}</th>)}</tr></thead>
+                        <tbody>{(lignes ?? []).map((l, i) => <tr key={i}>{l.map((c, j) => <td key={j} style={{ padding: "10px 10px 10px 0", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, verticalAlign: "top" }}>{c}</td>)}</tr>)}</tbody>
                     </table>
                 </div>}
         </div>
@@ -839,11 +866,11 @@ function Historique({ moi }: { moi: Adherent }) {
     const inscr = useTable("inscriptions", "cree_le", moi.email)
     const dons = useTable("dons", "le", moi.email)
     const valides = inscr?.filter((r) => r.statut !== "abandonne") ?? null
-    const pastille = (st: string) => <span style={{ fontSize: 12, padding: "2px 8px", border: `1px solid ${st === "valide" ? C.accent : C.line}`, color: st === "valide" ? C.accent : C.mute, whiteSpace: "nowrap" }}>{STATUTS[st] || st}</span>
+    const pastille = (st: string) => <span style={{ fontSize: 12, padding: "2px 8px", border: `1px solid ${st === "valide" ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, color: st === "valide" ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap" }}>{STATUTS[st] || st}</span>
     return (
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
             <Tableau2 titre="Mes adhésions" entetes={["Année", "Formule", "Montant", "Période", "Reçu"]} vide="Aucune adhésion enregistrée."
-                lignes={adhesions?.map((a) => [<strong>{a.annee}</strong>, a.formule, euros(a.montant), `${dateFr(a.debut)} – ${dateFr(a.fin)}`, a.recu_url ? <a href={a.recu_url} target="_blank" rel="noreferrer" style={lien}>Télécharger</a> : <span style={{ color: C.mute }}>—</span>]) ?? null}
+                lignes={adhesions?.map((a) => [<strong>{a.annee}</strong>, a.formule, euros(a.montant), `${dateFr(a.debut)} – ${dateFr(a.fin)}`, a.recu_url ? <a href={a.recu_url} target="_blank" rel="noreferrer" style={lien}>Télécharger</a> : <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>—</span>]) ?? null}
                 fichier={["mes-adhesions.csv", (adhesions ?? []).map((a) => [a.annee, a.formule, a.montant, a.debut, a.fin, a.recu_url])]} />
             <Tableau2 titre="Inscriptions et achats" entetes={["Date", "Objet", "Montant", "Statut"]} vide="Aucune inscription ni achat pour l’instant."
                 lignes={valides?.map((r) => [dateFr(r.cree_le), r.formulaire, euros(r.montant), pastille(r.statut)]) ?? null}
@@ -860,16 +887,16 @@ function Messages() {
     const [tout, setTout] = React.useState(false)
     return (
         <div style={box}>
-            <h3 style={{ ...h2, fontSize: 20 }}>Messages de l’association <span style={{ color: C.mute, fontWeight: 400 }}>({messages?.length ?? "…"})</span></h3>
+            <h3 style={{ ...h2, fontSize: 20 }}>Messages de l’association <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400 }}>({messages?.length ?? "…"})</span></h3>
             <p style={{ ...muted, marginBottom: 16 }}>Les messages envoyés aux adhérents, aussi reçus par e-mail. Ils sont conservés deux ans.</p>
             {messages && messages.length === 0 && <p style={muted}>Aucun message pour l’instant.</p>}
             {(messages ?? []).slice(0, tout ? 999 : 5).map((m) => (
-                <div key={m.id} style={{ borderTop: `1px solid ${C.line}` }}>
-                    <button onClick={() => setOuvert(ouvert === m.id ? null : m.id)} style={{ width: "100%", display: "flex", justifyContent: "space-between", gap: 12, background: "transparent", border: "none", color: C.txt, font: "inherit", padding: "14px 0", cursor: "pointer", textAlign: "left" }}>
+                <div key={m.id} style={{ borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>
+                    <button onClick={() => setOuvert(ouvert === m.id ? null : m.id)} style={{ width: "100%", display: "flex", justifyContent: "space-between", gap: 12, background: "transparent", border: "none", color: `var(--ct-C-txt, ${C.txt})`, font: "inherit", padding: "14px 0", cursor: "pointer", textAlign: "left" }}>
                         <span style={{ fontWeight: 600 }}>{m.sujet}</span>
-                        <span style={{ color: C.mute, fontSize: 13, whiteSpace: "nowrap" }}>{dateFr(m.envoye_le, true)} {ouvert === m.id ? "▴" : "▾"}</span>
+                        <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13, whiteSpace: "nowrap" }}>{dateFr(m.envoye_le, true)} {ouvert === m.id ? "▴" : "▾"}</span>
                     </button>
-                    {ouvert === m.id && <div style={{ whiteSpace: "pre-wrap", color: C.txt, opacity: 0.9, padding: "0 0 18px", lineHeight: 1.65 }}>{m.contenu}</div>}
+                    {ouvert === m.id && <div style={{ whiteSpace: "pre-wrap", color: `var(--ct-C-txt, ${C.txt})`, opacity: 0.9, padding: "0 0 18px", lineHeight: 1.65 }}>{m.contenu}</div>}
                 </div>
             ))}
             {!tout && (messages?.length ?? 0) > 5 && <button style={{ ...btn(false), marginTop: 12 }} onClick={() => setTout(true)}>Voir les {messages!.length} messages</button>}
@@ -878,7 +905,7 @@ function Messages() {
 }
 
 function Aide({ children }: { children: React.ReactNode }) {
-    return <p style={{ margin: 0, color: C.mute, fontSize: 14, borderLeft: `2px solid ${C.accent}`, paddingLeft: 12 }}>{children}</p>
+    return <p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})`, fontSize: 14, borderLeft: `2px solid var(--cl-C-accent, ${C.accent})`, paddingLeft: 12 }}>{children}</p>
 }
 
 // ---------- Éditeur générique (liste + formulaire) ----------
@@ -1016,20 +1043,20 @@ function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, pr
     return (
         <div style={box}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
-                <h3 style={{ ...h2, fontSize: 20, margin: 0 }}>{titre} <span style={{ color: C.mute, fontWeight: 400 }}>({lignes.length})</span></h3>
+                <h3 style={{ ...h2, fontSize: 20, margin: 0 }}>{titre} <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400 }}>({lignes.length})</span></h3>
                 <button style={btn()} onClick={() => { setEdit(vide()); setMsg({ t: "", err: false }) }}>Ajouter</button>
             </div>
             {lignes.length > 8 && <input style={{ ...input, marginBottom: 12 }} placeholder="Rechercher…" value={filtre} onChange={(e) => setFiltre(e.target.value)} />}
             <div>
                 {visibles.map((r) => (
                     // un appui sur la ligne ouvre la fiche (la suppression est dans la fiche) : nom en clair, détails dessous
-                    <button key={r.id} onClick={() => { setEdit({ ...vide(), ...r }); setMsg({ t: "", err: false }) }} title="Modifier" style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "11px 0", border: "none", borderTop: `1px solid ${C.line}`, background: "transparent", color: C.txt, font: "inherit", textAlign: "left", cursor: "pointer" }}>
+                    <button key={r.id} onClick={() => { setEdit({ ...vide(), ...r }); setMsg({ t: "", err: false }) }} title="Modifier" style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "11px 0", border: "none", borderTop: `1px solid var(--cl-C-line, ${C.line})`, background: "transparent", color: `var(--ct-C-txt, ${C.txt})`, font: "inherit", textAlign: "left", cursor: "pointer" }}>
                         {table === "photos" && r.image_url && <img src={r.image_url} alt="" loading="lazy" style={{ width: 56, height: 42, objectFit: "cover", flex: "none", display: "block" }} />}
                         {(() => { const t = resume(r), i = t.indexOf(" · "); return <span style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
                             <span style={{ display: "block", fontSize: 15 }}>{i > 0 ? t.slice(0, i) : t}</span>
-                            {i > 0 && <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 2 }}>{t.slice(i + 3)}</span>}
+                            {i > 0 && <span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 2 }}>{t.slice(i + 3)}</span>}
                         </span> })()}
-                        <span aria-hidden style={{ flex: "none", color: C.mute, fontSize: 18 }}>›</span>
+                        <span aria-hidden style={{ flex: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 18 }}>›</span>
                     </button>
                 ))}
                 {visibles.length === 0 && <p style={muted}>Aucune entrée.</p>}
@@ -1040,15 +1067,15 @@ function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, pr
 }
 
 function ChampForm({ c, v, set }: { c: Champ; v: any; set: (v: any) => void }) {
-    const aide = c.aide ? <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>{c.aide}</span> : null
+    const aide = c.aide ? <span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>{c.aide}</span> : null
     if (c.type === "admin") return (
         <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
-            <input type="checkbox" checked={v === "admin"} onChange={(e) => set(e.target.checked ? "admin" : "membre")} style={{ width: 18, height: 18, accentColor: C.accent }} />{c.t}
+            <input type="checkbox" checked={v === "admin"} onChange={(e) => set(e.target.checked ? "admin" : "membre")} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})` }} />{c.t}
         </label>
     )
     if (c.type === "bool") return (
         <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
-            <input type="checkbox" checked={!!v} onChange={(e) => set(e.target.checked)} style={{ width: 18, height: 18, accentColor: C.accent }} />{c.t}
+            <input type="checkbox" checked={!!v} onChange={(e) => set(e.target.checked)} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})` }} />{c.t}
         </label>
     )
     let el: React.ReactNode
@@ -1080,7 +1107,7 @@ export async function lienPrive(v: string) {
 export function OuvrirPrive({ v, texte }: { v: string; texte?: string }) {
     const [err, setErr] = React.useState("")
     return <button type="button" onClick={async () => { const w = window.open("", "_blank"); const u = await lienPrive(v); if (u && w) w.location.href = u; else { w?.close(); setErr("Ouverture impossible.") } }}
-        style={{ all: "unset", cursor: "pointer", color: C.accent, textDecoration: "underline", display: "inline-block", marginBottom: 10 }}>{texte || "Ouvrir " + v.split("/").pop()}{err && <span style={{ color: C.danger }}> · {err}</span>}</button>
+        style={{ all: "unset", cursor: "pointer", color: `var(--ct-C-accent, ${C.accent})`, textDecoration: "underline", display: "inline-block", marginBottom: 10 }}>{texte || "Ouvrir " + v.split("/").pop()}{err && <span style={{ color: `var(--ct-C-danger, ${C.danger})` }}> · {err}</span>}</button>
 }
 export function FichierForm({ v, set, dossier, accept, taille, prive }: { v: any; set: (v: any) => void; dossier: string; accept?: string; taille?: number; prive?: string }) {
     const client = sb()!
@@ -1098,13 +1125,13 @@ export function FichierForm({ v, set, dossier, accept, taille, prive }: { v: any
     return (
         <div>
             {v && String(v).startsWith("prive:") && <OuvrirPrive v={v} />}
-            {v && !String(v).startsWith("prive:") && /\.(jpe?g|png|webp)$/i.test(v) && <img src={v} alt="" style={{ display: "block", maxWidth: 140, marginBottom: 10, border: `1px solid ${C.line}` }} />}
-            {v && !String(v).startsWith("prive:") && !/\.(jpe?g|png|webp)$/i.test(v) && <a href={v} target="_blank" rel="noreferrer" style={{ color: C.accent, display: "block", marginBottom: 10, wordBreak: "break-all" }}>{v.split("/").pop()}</a>}
+            {v && !String(v).startsWith("prive:") && /\.(jpe?g|png|webp)$/i.test(v) && <img src={v} alt="" style={{ display: "block", maxWidth: 140, marginBottom: 10, border: `1px solid var(--cl-C-line, ${C.line})` }} />}
+            {v && !String(v).startsWith("prive:") && !/\.(jpe?g|png|webp)$/i.test(v) && <a href={v} target="_blank" rel="noreferrer" style={{ color: `var(--ct-C-accent, ${C.accent})`, display: "block", marginBottom: 10, wordBreak: "break-all" }}>{v.split("/").pop()}</a>}
             <label style={{ ...btn(false), display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
                 {/image/.test(accept || "") ? (v ? "Changer la photo" : "Choisir une photo") : v ? "Changer le fichier" : "Choisir un fichier"}
                 <input type="file" accept={accept} onChange={(e) => { e.target.files?.[0] && envoyer(e.target.files[0]); e.target.value = "" }} style={{ position: "absolute", width: 1, height: 1, opacity: 0, overflow: "hidden" }} />
             </label>
-            {etat && <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>{etat}</span>}
+            {etat && <span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>{etat}</span>}
         </div>
     )
 }
@@ -1194,25 +1221,25 @@ function ReglageSections({ sections, recharger, fermer }: { sections: SectionDis
     }
     const champ: React.CSSProperties = { ...input, padding: "7px 9px", fontSize: 13 }
     return (
-        <div style={{ padding: "12px 18px", borderBottom: `1px solid ${C.line}`, background: C.panel2, display: "grid", gap: 8 }}>
+        <div style={{ padding: "12px 18px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, background: `var(--cb-C-panel2, ${C.panel2})`, display: "grid", gap: 8 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
                 <b style={{ fontSize: 14 }}>Sections de la discussion</b>
                 <button style={{ ...small(), padding: "5px 10px" }} onClick={fermer}>Fermer</button>
             </div>
             <p style={{ ...muted, fontSize: 12, margin: 0 }}>« Tous les adhérents » : visible de chaque adhérent connecté. « Administrateurs » : réservé aux administrateurs du site. Une section masquée garde ses messages mais disparaît de la barre.</p>
             {sections.map((x, i) => (
-                <div key={x.cle} style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", opacity: x.masquee ? 0.55 : 1, paddingBottom: 6, borderBottom: `1px solid ${C.line}` }}>
+                <div key={x.cle} style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", opacity: x.masquee ? 0.55 : 1, paddingBottom: 6, borderBottom: `1px solid var(--cl-C-line, ${C.line})` }}>
                     <span style={{ display: "flex", gap: 2 }}><button style={{ ...small(), padding: "4px 7px" }} onClick={() => deplacer(i, -1)} disabled={i === 0} aria-label="Monter">↑</button><button style={{ ...small(), padding: "4px 7px" }} onClick={() => deplacer(i, 1)} disabled={i === sections.length - 1} aria-label="Descendre">↓</button></span>
                     <input style={{ ...champ, flex: "1 1 140px", width: "auto" }} defaultValue={x.nom} maxLength={40} onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== x.nom) maj(x.cle, { nom: v }) }} />
                     <select style={{ ...champ, flex: "0 1 170px", width: "auto" }} value={x.acces} disabled={x.cle === "generale"} onChange={(e) => maj(x.cle, { acces: e.target.value as any })}><option value="membres">Tous les adhérents</option><option value="admin">Administrateurs</option></select>
                     {x.cle === "generale" ? null : <button style={{ ...small(), padding: "6px 10px" }} onClick={() => maj(x.cle, { masquee: !x.masquee })}>{x.masquee ? "Afficher" : "Masquer"}</button>}
-                    {x.cle === "generale" ? null : <button style={{ ...small(), padding: "6px 10px", color: C.danger }} onClick={() => supprimerSection(x)}>Supprimer</button>}
+                    {x.cle === "generale" ? null : <button style={{ ...small(), padding: "6px 10px", color: `var(--ct-C-danger, ${C.danger})` }} onClick={() => supprimerSection(x)}>Supprimer</button>}
                 </div>
             ))}
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", marginTop: 4 }}>
                 <input style={{ ...champ, flex: "1 1 180px", width: "auto" }} placeholder="Nouvelle section (ex. Sorties, Bourse aux plantes)" value={nouveau.nom} maxLength={40} onChange={(e) => setNouveau({ ...nouveau, nom: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") ajouter() }} />
                 <select style={{ ...champ, width: "auto" }} value={nouveau.acces} onChange={(e) => setNouveau({ ...nouveau, acces: e.target.value })}><option value="membres">Tous les adhérents</option><option value="admin">Administrateurs</option></select>
-                <button style={{ ...small(), padding: "7px 12px", borderColor: C.accent, color: C.accent }} onClick={ajouter} disabled={!nouveau.nom.trim()}>Ajouter</button>
+                <button style={{ ...small(), padding: "7px 12px", borderColor: `var(--cl-C-accent, ${C.accent})`, color: `var(--ct-C-accent, ${C.accent})` }} onClick={ajouter} disabled={!nouveau.nom.trim()}>Ajouter</button>
             </div>
             {msg && <Msg text={msg.t} err={msg.err} />}
         </div>
@@ -1302,20 +1329,20 @@ function Discussion({ moi }: { moi: Adherent }) {
             {(() => {
                 const puce = ({ cle: k, nom: t, acces }: SectionDisc) => {
                     const actif = section === k, n = nonLus[k] || 0
-                    return <button key={k} onClick={() => changerSection(k)} title={acces === "admin" ? "Section réservée aux administrateurs" : undefined} style={{ ...small(), flex: "1 1 auto", whiteSpace: "nowrap", padding: "7px 10px", justifyContent: "center", borderStyle: acces === "admin" ? "dashed" : "solid", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, borderColor: actif ? C.accent : C.line }}>
-                        {t}{n > 0 && !actif && <span style={{ background: "#0b0806", color: "#ffffff", border: "1px solid #ffffff", fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
+                    return <button key={k} onClick={() => changerSection(k)} title={acces === "admin" ? "Section réservée aux administrateurs" : undefined} style={{ ...small(), flex: "1 1 auto", whiteSpace: "nowrap", padding: "7px 10px", justifyContent: "center", borderStyle: acces === "admin" ? "dashed" : "solid", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6, background: actif ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: actif ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: actif ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})` }}>
+                        {t}{n > 0 && !actif && <span style={{ background: "var(--cb-0b0806, #0b0806)", color: "var(--ct-ffffff, #ffffff)", border: "1px solid var(--cl-ffffff, #ffffff)", fontSize: 11, fontWeight: 700, height: 18, minWidth: 18, padding: "0 3px", display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{n}</span>}
                     </button>
                 }
                 // une seule liste qui passe à la ligne (pas de défilement) : sections des adhérents, puis celles des administrateurs ;
                 // chaque bouton s'élargit au prorata de son texte pour remplir les lignes
                 if (visibles.length < 2 && !admin) return null
-                return <div style={{ borderBottom: `1px solid ${C.line}`, padding: "10px 16px", display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
+                return <div style={{ borderBottom: `1px solid var(--cl-C-line, ${C.line})`, padding: "10px 16px", display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
                     {visibles.map((x) => <React.Fragment key={x.cle}>{puce(x)}</React.Fragment>)}
-                    {admin && <button onClick={() => setReglage(!reglage)} title="Régler les sections" aria-label="Régler les sections" style={{ flex: "none", background: "transparent", border: `1px solid ${reglage ? C.accent : "transparent"}`, color: C.mute, cursor: "pointer", fontSize: 16, padding: "4px 8px", lineHeight: 1 }}>⚙</button>}
+                    {admin && <button onClick={() => setReglage(!reglage)} title="Régler les sections" aria-label="Régler les sections" style={{ flex: "none", background: "transparent", border: `1px solid ${reglage ? `var(--cl-C-accent, ${C.accent})` : "transparent"}`, color: `var(--ct-C-mute, ${C.mute})`, cursor: "pointer", fontSize: 16, padding: "4px 8px", lineHeight: 1 }}>⚙</button>}
                 </div>
             })()}
             {admin && reglage && <ReglageSections sections={sections} recharger={chargerSections} fermer={() => setReglage(false)} />}
-            <div style={{ padding: "7px 16px", borderBottom: `1px solid ${C.line}`, fontSize: 12, color: C.mute }}>
+            <div style={{ padding: "7px 16px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 12, color: `var(--ct-C-mute, ${C.mute})` }}>
                 {courante?.acces === "admin" ? "Réservé aux administrateurs du site" : "Visible par tous les adhérents · restons courtois"}
             </div>
             <div ref={fil} onScroll={(e) => { const el = e.currentTarget; enBas.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60 }} style={{ flex: "1 1 auto", overflowY: "auto", padding: "12px 18px", display: "flex", flexDirection: "column", gap: 4 }}>
@@ -1328,18 +1355,18 @@ function Discussion({ moi }: { moi: Adherent }) {
                     const mien = m.email === moiEmail
                     return (
                         <React.Fragment key={m.id}>
-                            {nouveauJour && <div style={{ textAlign: "center", fontSize: 12, color: C.mute, margin: "14px 0 6px" }}>{jour(m.cree_le).replace(/^./, (c) => c.toUpperCase())}</div>}
+                            {nouveauJour && <div style={{ textAlign: "center", fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, margin: "14px 0 6px" }}>{jour(m.cree_le).replace(/^./, (c) => c.toUpperCase())}</div>}
                             <div style={{ display: "flex", flexDirection: "column", alignItems: mien ? "flex-end" : "flex-start", marginTop: suite ? 0 : 8 }}>
-                                {!suite && <div style={{ fontSize: 12, color: C.mute, margin: "0 2px 3px" }}>{mien ? "Vous" : m.auteur} · {heure(m.cree_le)}</div>}
+                                {!suite && <div style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, margin: "0 2px 3px" }}>{mien ? "Vous" : m.auteur} · {heure(m.cree_le)}</div>}
                                 {/* bulle : les vôtres à droite sur vert sombre ; un appui sur un message que vous pouvez retirer propose « Supprimer » */}
-                                <div onClick={() => (mien || admin) && setAction(action === m.id ? null : m.id)} style={{ maxWidth: "84%", background: mien ? "#2f3a29" : "#2a221c", color: C.txt, border: `1px solid ${mien ? "#4d6340" : C.line}`, padding: "8px 12px", fontSize: 15, lineHeight: 1.45, whiteSpace: "pre-wrap", overflowWrap: "anywhere", cursor: mien || admin ? "pointer" : "default" }}>{m.texte}</div>
-                                {action === m.id && (mien || admin) && <button onClick={() => { setAction(null); supprimer(m) }} style={{ background: "transparent", border: "none", color: C.danger, cursor: "pointer", fontSize: 12.5, padding: "4px 2px", textDecoration: "underline" }}>Supprimer ce message</button>}
+                                <div onClick={() => (mien || admin) && setAction(action === m.id ? null : m.id)} style={{ maxWidth: "84%", background: mien ? "var(--cb-2f3a29, #2f3a29)" : "var(--cb-2a221c, #2a221c)", color: `var(--ct-C-txt, ${C.txt})`, border: `1px solid ${mien ? "var(--cl-4d6340, #4d6340)" : `var(--cl-C-line, ${C.line})`}`, padding: "8px 12px", fontSize: 15, lineHeight: 1.45, whiteSpace: "pre-wrap", overflowWrap: "anywhere", cursor: mien || admin ? "pointer" : "default" }}>{m.texte}</div>
+                                {action === m.id && (mien || admin) && <button onClick={() => { setAction(null); supprimer(m) }} style={{ background: "transparent", border: "none", color: `var(--ct-C-danger, ${C.danger})`, cursor: "pointer", fontSize: 12.5, padding: "4px 2px", textDecoration: "underline" }}>Supprimer ce message</button>}
                             </div>
                         </React.Fragment>
                     )
                 })}
             </div>
-            <div style={{ borderTop: `1px solid ${C.line}`, padding: "10px 12px", display: "flex", gap: 8, alignItems: "flex-end", background: C.bg }}>
+            <div style={{ borderTop: `1px solid var(--cl-C-line, ${C.line})`, padding: "10px 12px", display: "flex", gap: 8, alignItems: "flex-end", background: `var(--cb-C-bg, ${C.bg})` }}>
                 <textarea ref={zone} value={texte} onChange={(e) => setTexte(e.target.value)} maxLength={1000} rows={1} placeholder="Votre message…"
                     onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); envoyer() } }}
                     style={{ ...input, resize: "none", minHeight: 44, maxHeight: 140, fontSize: 16, lineHeight: 1.4 }} />
@@ -1367,7 +1394,7 @@ function Annuaire() {
     React.useEffect(() => { import("./CarteBretagne.tsx").then((m: any) => setGeo({ COTE: m.COTE, pt: m.pt })) }, [])
     React.useEffect(() => { const el = ref.current; if (!el) return; const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth); return () => ro.disconnect() }, [liste])
 
-    if (err) return <div style={box}><p style={{ ...muted, color: C.danger }}>{err}</p></div>
+    if (err) return <div style={box}><p style={{ ...muted, color: `var(--ct-C-danger, ${C.danger})` }}>{err}</p></div>
     if (!liste || !geo) return <div style={box}><Squelette lignes={8} hauteur={320} /></div>
     const { COTE, pt } = geo
 
@@ -1415,26 +1442,26 @@ function Annuaire() {
     )
 
     const fiche = (f: Fiche) => (
-        <div key={f.id} style={{ background: C.bg, border: `1px solid ${C.line}`, padding: "16px 18px", display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
+        <div key={f.id} style={{ background: `var(--cb-C-bg, ${C.bg})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "16px 18px", display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
             <span style={{ fontFamily: serif, fontSize: 18, fontWeight: 600, lineHeight: 1.25 }}>{[f.prenom, f.nom].filter(Boolean).join(" ")}</span>
-            {f.conjoint && <span style={{ color: C.mute, fontSize: 13 }}>et {f.conjoint}</span>}
-            <span style={{ color: C.accent, fontSize: 13, letterSpacing: "0.02em" }}>{f.ville}{f.code_postal ? ` (${f.code_postal.slice(0, 2)})` : ""}</span>
-            <a href={`mailto:${f.email}`} style={{ color: C.txt, textDecoration: "none", fontSize: 14, wordBreak: "break-all", marginTop: 6 }}>{f.email}</a>
-            {f.telephone && <a href={`tel:${f.telephone.replace(/\s/g, "")}`} style={{ color: C.txt, textDecoration: "none", fontSize: 14, opacity: 0.85 }}>{f.telephone}</a>}
+            {f.conjoint && <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>et {f.conjoint}</span>}
+            <span style={{ color: `var(--ct-C-accent, ${C.accent})`, fontSize: 13, letterSpacing: "0.02em" }}>{f.ville}{f.code_postal ? ` (${f.code_postal.slice(0, 2)})` : ""}</span>
+            <a href={`mailto:${f.email}`} style={{ color: `var(--ct-C-txt, ${C.txt})`, textDecoration: "none", fontSize: 14, wordBreak: "break-all", marginTop: 6 }}>{f.email}</a>
+            {f.telephone && <a href={`tel:${f.telephone.replace(/\s/g, "")}`} style={{ color: `var(--ct-C-txt, ${C.txt})`, textDecoration: "none", fontSize: 14, opacity: 0.85 }}>{f.telephone}</a>}
         </div>
     )
     const grille = (fs: Fiche[]) => <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12 }}>{fs.map(fiche)}</div>
     const parDeptBzh = new Map<string, Fiche[]>()
     for (const f of enBzh) { const d = (f.code_postal || "").slice(0, 2); parDeptBzh.set(d, [...(parDeptBzh.get(d) || []), f]) }
-    const titreGroupe = (t: string, n: number) => <div style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "26px 0 12px", borderBottom: `1px solid ${C.line}`, paddingBottom: 8 }}><span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{t}</span><span style={{ color: C.mute, fontSize: 13 }}>{n} adhérent{n > 1 ? "s" : ""}</span></div>
+    const titreGroupe = (t: string, n: number) => <div style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "26px 0 12px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, paddingBottom: 8 }}><span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{t}</span><span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>{n} adhérent{n > 1 ? "s" : ""}</span></div>
 
     const cote = (
         <div style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 14 }}>
             <h3 style={{ ...h2, fontSize: 24, margin: 0 }}>Annuaire des adhérents</h3>
             <p style={muted}>Pour échanger des plantes, covoiturer vers une sortie ou trouver un adhérent près de chez vous. Ces coordonnées sont réservées aux adhérents : merci de ne pas les diffuser.</p>
             <input style={input} placeholder="Rechercher un nom ou une commune…" value={q} onChange={(e) => { setQ(e.target.value); setCommune(null) }} />
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1, background: C.line, border: `1px solid ${C.line}` }}>
-                {[[liste.length, "adhérents"], [liste.filter(bzh).length, "en Bretagne"], [communes.size, "communes"]].map(([n, t]) => <div key={t as string} style={{ background: C.panel, padding: "12px 14px" }}><div style={{ fontFamily: serif, fontSize: 24, fontWeight: 600 }}>{n}</div><div style={{ color: C.mute, fontSize: 12 }}>{t}</div></div>)}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1, background: `var(--cb-C-line, ${C.line})`, border: `1px solid var(--cl-C-line, ${C.line})` }}>
+                {[[liste.length, "adhérents"], [liste.filter(bzh).length, "en Bretagne"], [communes.size, "communes"]].map(([n, t]) => <div key={t as string} style={{ background: `var(--cb-C-panel, ${C.panel})`, padding: "12px 14px" }}><div style={{ fontFamily: serif, fontSize: 24, fontWeight: 600 }}>{n}</div><div style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12 }}>{t}</div></div>)}
             </div>
             {commune ? <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}><span style={{ ...label, margin: 0 }}>Commune : {communes.get(commune)?.ville}</span><button style={small()} onClick={() => setCommune(null)}>Voir tout le monde</button></div>
                 : <p style={{ ...muted, fontSize: 13 }}>Cliquez sur un point de la carte pour voir qui habite dans la commune.</p>}

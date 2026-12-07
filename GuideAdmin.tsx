@@ -5,22 +5,22 @@ import { C, font, serif } from "./AcsBase.tsx"
 const p: React.CSSProperties = { margin: "0 0 10px", lineHeight: 1.65 }
 const h4: React.CSSProperties = { fontSize: 15, fontWeight: 700, margin: "14px 0 6px" }
 const li: React.CSSProperties = { margin: "0 0 6px", lineHeight: 1.6 }
-const code: React.CSSProperties = { fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13, background: "rgba(246,240,230,.08)", padding: "1px 5px" }
-const A = (props: { href: string; children: React.ReactNode }) => <a href={props.href} target="_blank" rel="noreferrer" style={{ color: C.accent }}>{props.children}</a>
+const code: React.CSSProperties = { fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13, background: "var(--cb-rgba-246-240-230-0p08, rgba(246,240,230,.08))", padding: "1px 5px" }
+const A = (props: { href: string; children: React.ReactNode }) => <a href={props.href} target="_blank" rel="noreferrer" style={{ color: `var(--ct-C-accent, ${C.accent})` }}>{props.children}</a>
 
 function Partie(props: { titre: string; ouvert?: boolean; children: React.ReactNode }) {
     return (
-        <details open={props.ouvert} style={{ borderTop: `1px solid ${C.line}`, padding: "4px 0" }}>
-            <summary style={{ cursor: "pointer", padding: "14px 0", fontFamily: serif, fontSize: 21, fontWeight: 600, color: C.txt, listStyle: "revert" }}>{props.titre}</summary>
-            <div style={{ padding: "0 0 18px", color: C.txt, maxWidth: 760 }}>{props.children}</div>
+        <details open={props.ouvert} style={{ borderTop: `1px solid var(--cl-C-line, ${C.line})`, padding: "4px 0" }}>
+            <summary style={{ cursor: "pointer", padding: "14px 0", fontFamily: serif, fontSize: 21, fontWeight: 600, color: `var(--ct-C-txt, ${C.txt})`, listStyle: "revert" }}>{props.titre}</summary>
+            <div style={{ padding: "0 0 18px", color: `var(--ct-C-txt, ${C.txt})`, maxWidth: 760 }}>{props.children}</div>
         </details>
     )
 }
 
 export default function GuideAdmin() {
     return (
-        <div style={{ ...font, color: C.txt }}>
-            <p style={{ ...p, color: C.mute, maxWidth: 760 }}>
+        <div style={{ ...font, color: `var(--ct-C-txt, ${C.txt})` }}>
+            <p style={{ ...p, color: `var(--ct-C-mute, ${C.mute})`, maxWidth: 760 }}>
                 Ce qu’il faut savoir pour faire tourner le site au quotidien, et quoi faire quand quelque chose coince. Cliquez sur un titre pour l’ouvrir.
             </p>
 

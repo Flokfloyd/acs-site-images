@@ -29,8 +29,8 @@ function useCampagne(): Campagne {
     return c
 }
 
-const corps: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 16, lineHeight: 1.6, letterSpacing: "-0.02em", color: "var(--token-L1a5QpvCb, #d8cdbb)", margin: 0 }
-const titre3: React.CSSProperties = { fontFamily: "Fraunces, Georgia, serif", fontSize: 24, lineHeight: 1.2, letterSpacing: "-0.02em", fontWeight: 600, color: "var(--token-E8mvkF4lo, #f6f0e6)", margin: 0 }
+const corps: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 16, lineHeight: 1.6, letterSpacing: "-0.02em", color: "var(--ct-tok-L1a5QpvCb, var(--token-L1a5QpvCb, #d8cdbb))", margin: 0 }
+const titre3: React.CSSProperties = { fontFamily: "Fraunces, Georgia, serif", fontSize: 24, lineHeight: 1.2, letterSpacing: "-0.02em", fontWeight: 600, color: "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))", margin: 0 }
 
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed
@@ -41,25 +41,25 @@ export default function CampagneAdhesion(props: { partie: "titre" | "formules" |
     const partie = props.partie || "formules"
 
     if (partie === "titre")
-        return <p style={{ fontFamily: "Poppins, sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", lineHeight: 1.2, textTransform: "uppercase", color: "var(--token-Go0XBLfCt, rgb(185, 212, 168))", margin: 0 }}>Campagne d’adhésion {c.annee}</p>
+        return <p style={{ fontFamily: "Poppins, sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", lineHeight: 1.2, textTransform: "uppercase", color: "var(--ct-tok-Go0XBLfCt, var(--token-Go0XBLfCt, rgb(185, 212, 168)))", margin: 0 }}>Campagne d’adhésion {c.annee}</p>
 
     if (partie === "bouton") {
         if (c.lien)
-            return <a href={c.lien} target="_blank" rel="noopener" style={{ display: "inline-block", background: "var(--token-MiHhg4nfF, #9bbd8a)", color: "var(--token-jJEdZAe14, rgb(22, 18, 15))", padding: "14px 26px", fontFamily: "Poppins, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>J’adhère en ligne pour {c.annee}</a>
+            return <a href={c.lien} target="_blank" rel="noopener" style={{ display: "inline-block", background: "var(--cb-tok-MiHhg4nfF, var(--token-MiHhg4nfF, #9bbd8a))", color: "var(--ct-tok-jJEdZAe14, var(--token-jJEdZAe14, rgb(22, 18, 15)))", padding: "14px 26px", fontFamily: "Poppins, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>J’adhère en ligne pour {c.annee}</a>
         return (
             <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
                 <p style={corps}>L’adhésion en ligne pour {c.annee} ouvre très bientôt. En attendant, écrivez-nous : nous vous répondrons avec le lien ou les modalités par chèque.</p>
-                <a href={`mailto:${MAIL}?subject=${encodeURIComponent(`Adhésion ${c.annee}`)}`} style={{ display: "inline-block", border: "1px solid var(--token-MiHhg4nfF, #9bbd8a)", color: "var(--token-E8mvkF4lo, #f6f0e6)", padding: "13px 25px", fontFamily: "Poppins, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>Nous écrire</a>
+                <a href={`mailto:${MAIL}?subject=${encodeURIComponent(`Adhésion ${c.annee}`)}`} style={{ display: "inline-block", border: "1px solid var(--cl-tok-MiHhg4nfF, var(--token-MiHhg4nfF, #9bbd8a))", color: "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))", padding: "13px 25px", fontFamily: "Poppins, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>Nous écrire</a>
             </div>
         )
     }
 
     return (
         <div style={{ display: "grid", gap: 16, width: "100%" }}>
-            <style>{`.acs-h2-adh{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-0.01em;color:#f6f0e6;margin:0}
+            <style>{`.acs-h2-adh{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-0.01em;color:var(--ct-C-txt, #f6f0e6);margin:0}
 @media (min-width:810px){.acs-h2-adh{font-size:34px}}@media (min-width:1200px){.acs-h2-adh{font-size:40px}}`}</style>
             <h2 className="acs-h2-adh">Formules {c.annee}</h2>
-            {c.message && <p style={{ ...corps, color: "var(--token-E8mvkF4lo, #f6f0e6)", borderLeft: "2px solid var(--token-MiHhg4nfF, #9bbd8a)", paddingLeft: 14 }}>{c.message}</p>}
+            {c.message && <p style={{ ...corps, color: "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))", borderLeft: "2px solid var(--cl-tok-MiHhg4nfF, var(--token-MiHhg4nfF, #9bbd8a))", paddingLeft: 14 }}>{c.message}</p>}
             <h3 style={titre3}>Année complète pour un couple · {c.tarif} €</h3>
             <p style={corps}>Une seule cotisation pour le foyer, valable du 1er janvier au 31 décembre {c.annee}.</p>
             <h3 style={titre3}>Adhésion avec don · montant libre, à partir de {c.tarif} €</h3>

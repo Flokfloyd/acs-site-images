@@ -82,14 +82,14 @@ const cleDate = (s?: string | null) => {
 }
 
 // ---------- styles (palette du site, angles droits) ----------
-const box: React.CSSProperties = { background: C.panel, border: `1px solid ${C.line}`, padding: "clamp(16px, 4vw, 26px)", color: C.txt, ...font }
-const champ: React.CSSProperties = { width: "100%", boxSizing: "border-box", colorScheme: "dark", background: C.bg, color: C.txt, border: `1px solid ${C.line}`, borderRadius: 0, padding: "10px 12px", font: "inherit", fontSize: 15 }
-const etiquette: React.CSSProperties = { display: "block", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, margin: "0 0 5px" }
-const bouton = (plein = true): React.CSSProperties => ({ background: plein ? C.accent : "transparent", color: plein ? C.accentDark : C.txt, border: plein ? `1px solid ${C.accent}` : `1px solid ${C.line}`, borderRadius: 0, padding: "10px 16px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" })
-const petit = (actif = false): React.CSSProperties => ({ background: actif ? C.accent : "transparent", color: actif ? C.accentDark : C.txt, border: `1px solid ${actif ? C.accent : C.line}`, borderRadius: 0, padding: "7px 12px", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" })
-const th: React.CSSProperties = { textAlign: "left", fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: C.mute, fontWeight: 600, padding: "8px 10px", borderBottom: `1px solid ${C.line}`, whiteSpace: "nowrap", cursor: "pointer", userSelect: "none", background: C.panel, position: "sticky", top: 0 }
-const td: React.CSSProperties = { padding: "8px 10px", borderBottom: `1px solid ${C.line}`, fontSize: 14, whiteSpace: "nowrap", verticalAlign: "middle" }
-const coche: React.CSSProperties = { width: 18, height: 18, flex: "none", accentColor: C.accent, cursor: "pointer", margin: 0 }
+const box: React.CSSProperties = { background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "clamp(16px, 4vw, 26px)", color: `var(--ct-C-txt, ${C.txt})`, ...font }
+const champ: React.CSSProperties = { width: "100%", boxSizing: "border-box", colorScheme: "dark", background: `var(--cb-C-bg, ${C.bg})`, color: `var(--ct-C-txt, ${C.txt})`, border: `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "10px 12px", font: "inherit", fontSize: 15 }
+const etiquette: React.CSSProperties = { display: "block", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: `var(--ct-C-accent, ${C.accent})`, margin: "0 0 5px" }
+const bouton = (plein = true): React.CSSProperties => ({ background: plein ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: plein ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, border: plein ? `1px solid var(--cl-C-accent, ${C.accent})` : `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "10px 16px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" })
+const petit = (actif = false): React.CSSProperties => ({ background: actif ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: actif ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, border: `1px solid ${actif ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, borderRadius: 0, padding: "7px 12px", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" })
+const th: React.CSSProperties = { textAlign: "left", fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 600, padding: "8px 10px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, whiteSpace: "nowrap", cursor: "pointer", userSelect: "none", background: `var(--cb-C-panel, ${C.panel})`, position: "sticky", top: 0 }
+const td: React.CSSProperties = { padding: "8px 10px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 14, whiteSpace: "nowrap", verticalAlign: "middle" }
+const coche: React.CSSProperties = { width: 18, height: 18, flex: "none", accentColor: `var(--cb-C-accent, ${C.accent})`, cursor: "pointer", margin: 0 }
 
 type Vue = "collection" | "semis" | "rusticite" | "synthese" | "echanges"
 type Col = { k: string; t: string; v: (p: Plante) => any; tri?: (p: Plante) => any; w?: number }
@@ -122,7 +122,7 @@ const NomEspece = ({ p }: { p: { espece: string } }) => (
 
 const COLS: Record<Exclude<Vue, "echanges" | "synthese">, Col[]> = {
     collection: [
-        { k: "espece", w: 270, t: "Espèce", v: (p) => <>{<NomEspece p={p} />}{p.statut === "semis" && <span title={`Semis du ${p.semis ?? "?"} : ${p.nb_vivants ?? p.nb_leves} plant(s)`} style={{ marginLeft: 8, fontSize: 10.5, fontWeight: 600, letterSpacing: "0.04em", color: C.accent, border: `1px solid ${C.accent}`, padding: "0 5px", fontStyle: "normal", whiteSpace: "nowrap" }}>SEMIS</span>}</>, tri: (p) => p.espece },
+        { k: "espece", w: 270, t: "Espèce", v: (p) => <>{<NomEspece p={p} />}{p.statut === "semis" && <span title={`Semis du ${p.semis ?? "?"} : ${p.nb_vivants ?? p.nb_leves} plant(s)`} style={{ marginLeft: 8, fontSize: 10.5, fontWeight: 600, letterSpacing: "0.04em", color: `var(--ct-C-accent, ${C.accent})`, border: `1px solid var(--cl-C-accent, ${C.accent})`, padding: "0 5px", fontStyle: "normal", whiteSpace: "nowrap" }}>SEMIS</span>}</>, tri: (p) => p.espece },
         { k: "code", w: 72, t: "N°", v: (p) => p.code },
         { k: "origine", w: 190, t: "Origine", v: (p) => p.origine, tri: (p) => (p.origine ? `${paysDe(p.origine) ?? "zzzz"} ${p.origine}` : null) },
         { k: "n_collecte", w: 110, t: "N° collecte", v: (p) => p.n_collecte },
@@ -235,7 +235,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
         if (error) { setMsg("Modification impossible : " + error.message); charger() }
     }
 
-    if (err) return <div ref={ref} style={box}><p style={{ margin: 0, color: C.mute }}>{err}</p></div>
+    if (err) return <div ref={ref} style={box}><p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>{err}</p></div>
     if (!plantes) return <div ref={ref} style={box}><Squelette lignes={10} hauteur={420} /></div>
 
     const nSemis = plantes.filter((p) => p.statut === "semis").length
@@ -524,17 +524,17 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                     { t: "Tableau Excel", d: "Toutes vos plantes, une feuille par liste", f: exporter },
                 ]} />
     return (
-        <div ref={ref} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16, color: C.txt, ...font }}>
+        <div ref={ref} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16, color: `var(--ct-C-txt, ${C.txt})`, ...font }}>
             <div style={box}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
                     <h2 style={{ fontFamily: serif, fontSize: 26, lineHeight: 1.2, margin: 0, fontWeight: 600 }}>Collection</h2>
-                    {plantes.length > 0 && <span style={{ fontSize: 13, color: C.mute }}>{[(() => { const n = plantes.filter(enCollection).length; return `${n} fiche${n > 1 ? "s" : ""} en collection` })(), nSemis ? `${nSemis} lot${nSemis > 1 ? "s" : ""} de semis` : "", nEch ? `${nEch} au troc` : ""].filter(Boolean).join(" · ")}</span>}
+                    {plantes.length > 0 && <span style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{[(() => { const n = plantes.filter(enCollection).length; return `${n} fiche${n > 1 ? "s" : ""} en collection` })(), nSemis ? `${nSemis} lot${nSemis > 1 ? "s" : ""} de semis` : "", nEch ? `${nEch} au troc` : ""].filter(Boolean).join(" · ")}</span>}
                 </div>
-                <p style={{ margin: "6px 0 0", color: C.mute, fontSize: 14 }}>Visible de vous seul. {etroit ? "Touchez" : "Cliquez sur"} une plante pour ouvrir sa fiche. « À échanger » et « Graines à donner » la proposent aux autres adhérents dans l’onglet Troc.</p>
+                <p style={{ margin: "6px 0 0", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 14 }}>Visible de vous seul. {etroit ? "Touchez" : "Cliquez sur"} une plante pour ouvrir sa fiche. « À échanger » et « Graines à donner » la proposent aux autres adhérents dans l’onglet Troc.</p>
                 {/* volets : même présentation en onglets-pastilles que le reste de l'espace membre */}
                 <div role="tablist" style={etroit ? { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6, marginTop: 16 } : { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 16 }}>
                     <>
-                        {onglets.map(([k, t]) => <button key={k} role="tab" aria-selected={vue === k} onClick={() => { setVue(k); setEdit(null); setImp(null); setPdf(false); setTri({ k: k === "rusticite" ? "t_min" : k === "semis" ? "semis" : "espece", sens: 1 }) }} style={{ background: vue === k ? C.accent : "transparent", color: vue === k ? C.accentDark : C.txt, border: `1px solid ${vue === k ? C.accent : C.line}`, borderRadius: 0, padding: etroit ? "10px 6px" : "8px 14px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", ...(etroit ? { width: "100%", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" } : {}) }}>{t}</button>)}
+                        {onglets.map(([k, t]) => <button key={k} role="tab" aria-selected={vue === k} onClick={() => { setVue(k); setEdit(null); setImp(null); setPdf(false); setTri({ k: k === "rusticite" ? "t_min" : k === "semis" ? "semis" : "espece", sens: 1 }) }} style={{ background: vue === k ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: vue === k ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, border: `1px solid ${vue === k ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, borderRadius: 0, padding: etroit ? "10px 6px" : "8px 14px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", ...(etroit ? { width: "100%", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" } : {}) }}>{t}</button>)}
                     </>
                     {plantes.length > 0 && <div role="presentation" style={etroit ? { gridColumn: `span ${3 - (onglets.length % 3)}` } : { marginLeft: "auto" }}>{menuExport}</div>}
                 </div>
@@ -542,22 +542,22 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                     {(plantes.length >= 8 || q || type) && <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14, alignItems: "center" }}>
                         <div style={{ position: "relative", flex: "1 1 240px", minWidth: 0 }}>
                             <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") setQ("") }} placeholder="Rechercher : espèce, n°, collecte, origine…" style={{ ...champ, paddingRight: 36 }} aria-label="Rechercher" />
-                            {q && <button onClick={() => setQ("")} aria-label="Effacer la recherche" style={{ position: "absolute", right: 4, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: C.mute, fontSize: 20, cursor: "pointer", padding: "2px 8px" }}>×</button>}
+                            {q && <button onClick={() => setQ("")} aria-label="Effacer la recherche" style={{ position: "absolute", right: 4, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 20, cursor: "pointer", padding: "2px 8px" }}>×</button>}
                         </div>
                         {(new Set(plantes.map((p) => p.type || "Autre")).size > 1 || type) && <select value={type} onChange={(e) => setType(e.target.value)} style={{ ...champ, flex: etroit ? "1 1 100%" : "0 1 190px", width: "auto" }} aria-label="Type"><option value="">Tous les types</option>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>}
                     </div>}
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10, alignItems: "center" }}>
                         {puces.length > 1 && puces.map(([k, t]) => <button key={k} title={k === "incomplete" ? (vue === "semis" ? "Semis levés dont le nombre de plants vivants n’est pas renseigné" : "Température, substrat, exposition ou origine manquants") : undefined} style={{ ...petit(drapeau === k), padding: etroit ? "9px 6px" : "6px 11px", ...(etroit ? { flex: "1 1 auto", whiteSpace: "nowrap" } : {}) }} aria-pressed={drapeau === k} onClick={() => setDrapeau(k)}>{t}</button>)}
                         {deVue.length > 1 && <span style={{ display: "flex", alignItems: "center", gap: 6, flex: etroit ? "1 1 100%" : "0 0 auto", marginLeft: etroit ? 0 : "auto" }}>
-                            <label htmlFor="acs-tri" style={{ fontSize: 13, color: C.mute, whiteSpace: "nowrap" }}>Trier par</label>
+                            <label htmlFor="acs-tri" style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap" }}>Trier par</label>
                             <select id="acs-tri" value={tri.k} onChange={(e) => setTri({ k: e.target.value, sens: tri.sens })} style={{ ...champ, width: "auto", flex: etroit ? "1 1 auto" : "0 0 auto", padding: "6px 10px", fontSize: 14 }}>
                                 {COLS[vue as "collection"].map((c) => <option key={c.k} value={c.k}>{TRI_NOM[c.k] || c.t}</option>)}
                             </select>
                             <button style={{ ...petit(), padding: "6px 10px" }} onClick={() => setTri({ k: tri.k, sens: tri.sens > 0 ? -1 : 1 })} title={tri.sens > 0 ? "Ordre croissant (cliquer pour inverser)" : "Ordre décroissant (cliquer pour inverser)"} aria-label="Inverser l’ordre">{tri.sens > 0 ? "↑ A→Z" : "↓ Z→A"}</button>
                         </span>}
                         <span style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-                            {vue === "collection" && nVivants > 0 && <label title="Semis de plus d’un an dont au moins un plant vit encore" style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: C.mute, cursor: "pointer" }}><input type="checkbox" checked={avecSemis} onChange={(e) => setAvecSemis(e.target.checked)} style={coche} />Avec les semis de plus d’un an ({nVivants})</label>}
-                            {vue !== "rusticite" && nTypes > 1 && <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: C.mute, cursor: "pointer" }}><input type="checkbox" checked={grouper} onChange={(e) => setGrouper(e.target.checked)} style={coche} />Classer par type</label>}
+                            {vue === "collection" && nVivants > 0 && <label title="Semis de plus d’un an dont au moins un plant vit encore" style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, cursor: "pointer" }}><input type="checkbox" checked={avecSemis} onChange={(e) => setAvecSemis(e.target.checked)} style={coche} />Avec les semis de plus d’un an ({nVivants})</label>}
+                            {vue !== "rusticite" && nTypes > 1 && <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, cursor: "pointer" }}><input type="checkbox" checked={grouper} onChange={(e) => setGrouper(e.target.checked)} style={coche} />Classer par type</label>}
                         </span>
                     </div>
                 </>}
@@ -571,7 +571,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                     {outils && !etroit && liste.length >= 15 && <Menu id="colonnes" titre="Colonnes" discret ouvert={menu} setOuvert={setMenu} cases={COLS[vue as "collection"].filter((c) => c.k !== "espece").map((c) => ({ t: c.t, actif: !(cachees[vue] || []).includes(c.k), f: () => cacher(vue, c.k) }))} />}
                 </div>}
                 {aide && <AideImport onModele={() => modele().catch((e: any) => setMsg("Téléchargement impossible : " + (e?.message || e)))} onFermer={() => setAide(false)} />}
-                {msg && <p style={{ margin: "12px 0 0", fontSize: 14, color: /impossible|Erreur|Aucune/.test(msg) ? C.danger : C.accent }}>{msg}</p>}
+                {msg && <p style={{ margin: "12px 0 0", fontSize: 14, color: /impossible|Erreur|Aucune/.test(msg) ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})` }}>{msg}</p>}
             </div>
 
             {pdf && <PanneauPDF plantes={plantes} vue={vue} garde={garde} filtreTxt={filtreTxt} grouper={grouper} auteur={auteur} onFermer={() => setPdf(false)} />}
@@ -581,11 +581,11 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             {edit && <Fiche p={edit} genres={genres} client={client} email={email} auteur={auteur} onFermer={(maj) => { setEdit(null); if (maj) charger() }} />}
 
             {vue === "echanges" ? <Bourse client={client} email={email} /> : vue === "synthese" ? <Synthese plantes={plantes} genres={genres} etroit={etroit} /> : (
-                <div style={{ ...box, padding: etroit ? 0 : box.padding, background: etroit ? "transparent" : C.panel, border: etroit ? "none" : box.border }}>
+                <div style={{ ...box, padding: etroit ? 0 : box.padding, background: etroit ? "transparent" : `var(--cb-C-panel, ${C.panel})`, border: etroit ? "none" : box.border }}>
                     {!plantes.length ? (
-                        <div style={{ padding: etroit ? 16 : 0, background: etroit ? C.panel : undefined, border: etroit ? `1px solid ${C.line}` : "none" }}>
+                        <div style={{ padding: etroit ? 16 : 0, background: etroit ? `var(--cb-C-panel, ${C.panel})` : undefined, border: etroit ? `1px solid var(--cl-C-line, ${C.line})` : "none" }}>
                             <h3 style={{ fontFamily: serif, fontSize: 20, fontWeight: 600, margin: 0 }}>Commencez votre collection</h3>
-                            <p style={{ margin: "6px 0 14px", color: C.mute, fontSize: 14 }}>Ajoutez vos plantes une par une (le nom se choisit dans une liste, la culture se pré-remplit d’après le genre), ou importez d’un coup le tableau que vous tenez déjà.</p>
+                            <p style={{ margin: "6px 0 14px", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 14 }}>Ajoutez vos plantes une par une (le nom se choisit dans une liste, la culture se pré-remplit d’après le genre), ou importez d’un coup le tableau que vous tenez déjà.</p>
                             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                                 <button style={bouton()} onClick={() => setEdit(nouvelle())}>+ Ajouter une plante</button>
                                 <label style={{ ...bouton(false), display: "inline-flex", alignItems: "center" }}>Importer mon tableau Excel<input type="file" accept=".xlsx,.xls,.ods,.csv" style={{ display: "none" }} onChange={(e) => { const f = e.target.files?.[0]; if (f) importer(f); e.target.value = "" }} /></label>
@@ -597,20 +597,20 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                         const { error } = await client.from("plantes").update({ [k]: v }).eq("id", p.id)
                         if (error) { setMsg("Modification impossible : " + error.message); charger() }
                     }} onOuvrir={setEdit} />
-                    : liste.length === 0 ? <p style={{ margin: 0, color: C.mute, padding: etroit ? 16 : 0, background: etroit ? C.panel : undefined }}>Aucune plante ne correspond.{drapeau || q || type ? <> <button style={{ ...petit(), marginLeft: 8 }} onClick={() => { setDrapeau(""); setQ(""); setType("") }}>Effacer les filtres</button></> : null}</p>
+                    : liste.length === 0 ? <p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})`, padding: etroit ? 16 : 0, background: etroit ? `var(--cb-C-panel, ${C.panel})` : undefined }}>Aucune plante ne correspond.{drapeau || q || type ? <> <button style={{ ...petit(), marginLeft: 8 }} onClick={() => { setDrapeau(""); setQ(""); setType("") }}>Effacer les filtres</button></> : null}</p>
                         : groupes.map(([g, l]) => {
                             let reste = limite
                             const vis = l.slice(0, Math.max(0, reste))
                             return (
                                 <div key={g || "tout"} style={{ marginBottom: g ? 18 : 0 }}>
-                                    {g && <button onClick={() => setReplies((r) => { const n = new Set(r); n.has(g) ? n.delete(g) : n.add(g); return n })} aria-expanded={!replies.has(g)} style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "4px 0 8px", padding: etroit ? "0 2px" : 0, background: "none", border: "none", color: C.txt, cursor: "pointer", font: "inherit", width: "100%", textAlign: "left" }}><span aria-hidden style={{ display: "inline-block", width: 12, color: C.mute, fontSize: 12, transform: replies.has(g) ? "none" : "rotate(90deg)", transition: "transform .15s" }}>▶</span><span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{g}</span><span style={{ color: C.mute, fontSize: 13 }}>{l.length}</span></button>}
+                                    {g && <button onClick={() => setReplies((r) => { const n = new Set(r); n.has(g) ? n.delete(g) : n.add(g); return n })} aria-expanded={!replies.has(g)} style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "4px 0 8px", padding: etroit ? "0 2px" : 0, background: "none", border: "none", color: `var(--ct-C-txt, ${C.txt})`, cursor: "pointer", font: "inherit", width: "100%", textAlign: "left" }}><span aria-hidden style={{ display: "inline-block", width: 12, color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12, transform: replies.has(g) ? "none" : "rotate(90deg)", transition: "transform .15s" }}>▶</span><span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{g}</span><span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>{l.length}</span></button>}
                                     {replies.has(g) ? null : etroit ? <Cartes l={vis} vue={vue} onOuvrir={setEdit} basculer={basculer} />
                                         : <Tableau l={vis} cols={cols} tri={tri} setTri={setTri} onOuvrir={setEdit} basculer={basculer} vue={vue} />}
                                     {!replies.has(g) && l.length > vis.length && <button style={{ ...petit(), marginTop: 10 }} onClick={() => setLimite((x) => x + 500)}>Afficher les {l.length - vis.length} suivantes</button>}
                                 </div>
                             )
                         })}
-                    {nEch > 0 && vue !== "rusticite" && <p style={{ margin: "14px 0 0", fontSize: 13, color: C.mute, padding: etroit ? "0 2px" : 0 }}>{nEch} plante{nEch > 1 ? "s" : ""} proposée{nEch > 1 ? "s" : ""} au troc.</p>}
+                    {nEch > 0 && vue !== "rusticite" && <p style={{ margin: "14px 0 0", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, padding: etroit ? "0 2px" : 0 }}>{nEch} plante{nEch > 1 ? "s" : ""} proposée{nEch > 1 ? "s" : ""} au troc.</p>}
                 </div>
             )}
 
@@ -619,8 +619,8 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                 : <div style={{ ...box, display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}>
                     <div style={{ flex: "1 1 280px", minWidth: 0 }}>
                         <h3 style={{ fontFamily: serif, fontSize: 20, margin: 0, fontWeight: 600 }}>Vérifier les noms de cactus</h3>
-                        <p style={{ margin: "4px 0 0", fontSize: 14, color: C.mute }}>Compare vos noms à l’index des taxons et synonymes de Joël Lodé et propose les noms acceptés.</p>
-                        {verifMsg && <p style={{ margin: "6px 0 0", fontSize: 14, color: C.accent }}>{verifMsg}</p>}
+                        <p style={{ margin: "4px 0 0", fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Compare vos noms à l’index des taxons et synonymes de Joël Lodé et propose les noms acceptés.</p>
+                        {verifMsg && <p style={{ margin: "6px 0 0", fontSize: 14, color: `var(--ct-C-accent, ${C.accent})` }}>{verifMsg}</p>}
                     </div>
                     <button style={bouton(false)} onClick={() => { setVerif(true); setVerifMsg("") }}>Lancer la vérification</button>
                 </div>)}
@@ -640,17 +640,17 @@ function Barres({ titre, sous, lignes, unite = "", max: maxImpose, fmt }: { titr
     return (
         <div style={{ ...box, padding: "clamp(14px, 3vw, 20px)" }}>
             <h4 style={{ fontFamily: serif, fontSize: 18, fontWeight: 600, margin: 0 }}>{titre}</h4>
-            {sous && <p style={{ margin: "3px 0 0", fontSize: 12.5, color: C.mute }}>{sous}</p>}
+            {sous && <p style={{ margin: "3px 0 0", fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>{sous}</p>}
             <div style={{ display: "grid", gridTemplateColumns: "minmax(0, auto) minmax(0, 1fr) auto", gap: "6px 10px", alignItems: "center", marginTop: 12 }}>
                 {lignes.map(([l, v, aide]) => (
                     <React.Fragment key={l}>
-                        <span title={aide || l} style={{ fontSize: 13, color: "rgba(246,240,230,0.86)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 170 }}>{l}</span>
-                        <span title={`${l} : ${fmt ? fmt(v) : v}${unite}${aide ? " · " + aide : ""}`} style={{ height: 12, display: "block" }}>{!autre(l) && <span style={{ display: "block", height: "100%", width: `${Math.min(100, Math.max(v > 0 ? 1.5 : 0, (v / max) * 100))}%`, background: C.accent }} />}</span>
-                        <span style={{ fontSize: 13, fontVariantNumeric: "tabular-nums", textAlign: "right", color: C.txt }}>{fmt ? fmt(v) : v}{unite}</span>
+                        <span title={aide || l} style={{ fontSize: 13, color: "var(--ct-rgba-246-240-230-0p86, rgba(246,240,230,0.86))", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 170 }}>{l}</span>
+                        <span title={`${l} : ${fmt ? fmt(v) : v}${unite}${aide ? " · " + aide : ""}`} style={{ height: 12, display: "block" }}>{!autre(l) && <span style={{ display: "block", height: "100%", width: `${Math.min(100, Math.max(v > 0 ? 1.5 : 0, (v / max) * 100))}%`, background: `var(--cb-C-accent, ${C.accent})` }} />}</span>
+                        <span style={{ fontSize: 13, fontVariantNumeric: "tabular-nums", textAlign: "right", color: `var(--ct-C-txt, ${C.txt})` }}>{fmt ? fmt(v) : v}{unite}</span>
                     </React.Fragment>
                 ))}
             </div>
-            {!lignes.length && <p style={{ margin: "10px 0 0", fontSize: 13, color: C.mute }}>Pas encore de données.</p>}
+            {!lignes.length && <p style={{ margin: "10px 0 0", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>Pas encore de données.</p>}
         </div>
     )
 }
@@ -667,7 +667,7 @@ function BulleCourbe({ px, children }: { px: number; children: React.ReactNode }
         const W = parent.clientWidth, w = el.offsetWidth
         setLeft(Math.max(0, Math.min(W - w, px * W - w / 2)))
     }, [px, children])
-    return <div ref={ref} style={{ position: "absolute", top: 0, left: left ?? 0, visibility: left == null ? "hidden" : "visible", width: "max-content", maxWidth: "min(280px, 100%)", boxSizing: "border-box", background: C.panel2, border: `1px solid ${C.line}`, padding: "6px 10px", fontSize: 12.5, lineHeight: 1.45, color: C.txt, pointerEvents: "none", whiteSpace: "normal", overflowWrap: "anywhere", zIndex: 2 }}>{children}</div>
+    return <div ref={ref} style={{ position: "absolute", top: 0, left: left ?? 0, visibility: left == null ? "hidden" : "visible", width: "max-content", maxWidth: "min(280px, 100%)", boxSizing: "border-box", background: `var(--cb-C-panel2, ${C.panel2})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "6px 10px", fontSize: 12.5, lineHeight: 1.45, color: `var(--ct-C-txt, ${C.txt})`, pointerEvents: "none", whiteSpace: "normal", overflowWrap: "anywhere", zIndex: 2 }}>{children}</div>
 }
 function Courbe({ titre, sous, etiquettes, series, aides, unite = "", max: maxImpose }: { titre: string; sous?: string; etiquettes: string[]; series: Serie[]; aides?: string[]; unite?: string; max?: number }) {
     const [sel, setSel] = React.useState<number | null>(null)
@@ -686,11 +686,11 @@ function Courbe({ titre, sous, etiquettes, series, aides, unite = "", max: maxIm
     return (
         <div style={{ ...box, padding: "clamp(14px, 3vw, 20px)" }}>
             <h4 style={{ fontFamily: serif, fontSize: 18, fontWeight: 600, margin: 0 }}>{titre}</h4>
-            {sous && <p style={{ margin: "3px 0 0", fontSize: 12.5, color: C.mute }}>{sous}</p>}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 10, fontSize: 12.5, color: C.txt }}>
+            {sous && <p style={{ margin: "3px 0 0", fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>{sous}</p>}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 10, fontSize: 12.5, color: `var(--ct-C-txt, ${C.txt})` }}>
                 {series.map((x) => <span key={x.nom} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 14, height: 2, background: x.couleur, display: "inline-block" }} />{x.nom}</span>)}
             </div>
-            <div style={{ marginTop: 6, fontSize: 12.5, color: C.mute }}>Survolez ou touchez un point pour le détail.</div>
+            <div style={{ marginTop: 6, fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>Survolez ou touchez un point pour le détail.</div>
             <div style={{ position: "relative" }}>
             {n > 0 && <svg viewBox={`0 0 ${W} ${H}`} style={{ display: "block", width: "100%", height: "auto", marginTop: 4, touchAction: "manipulation" }} onMouseLeave={() => setSel(null)} role="img" aria-label={`${titre} : ${series.map((x) => x.nom + " " + etiquettes.map((e, i) => `${e} ${fmt(x.v[i])}`).join(", ")).join(" ; ")}`}>
                 {graduations.map((v) => <g key={v}><line x1={g} x2={W - d} y1={Y(v)} y2={Y(v)} stroke="rgba(246,240,230,0.08)" /><text x={g - 6} y={Y(v) + 4} textAnchor="end" fontSize="11" fill="rgba(246,240,230,0.55)" style={{ fontVariantNumeric: "tabular-nums" }}>{Math.round(v * 10) / 10}{unite.trim() === "%" ? " %" : ""}</text></g>)}
@@ -703,8 +703,8 @@ function Courbe({ titre, sous, etiquettes, series, aides, unite = "", max: maxIm
             </svg>}
             {sel != null && <BulleCourbe px={X(sel) / W}>
                 <strong style={{ fontWeight: 600 }}>{etiquettes[sel]}</strong>
-                {series.map((x) => <div key={x.nom} style={{ display: "flex", alignItems: "center", gap: 6 }}><span style={{ width: 10, height: 2, background: x.couleur, display: "inline-block", flex: "none" }} /><span style={{ color: C.mute }}>{x.nom}</span> {fmt(x.v[sel])}</div>)}
-                {aides?.[sel] ? <div style={{ color: C.mute }}>{aides[sel]}</div> : null}
+                {series.map((x) => <div key={x.nom} style={{ display: "flex", alignItems: "center", gap: 6 }}><span style={{ width: 10, height: 2, background: x.couleur, display: "inline-block", flex: "none" }} /><span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>{x.nom}</span> {fmt(x.v[sel])}</div>)}
+                {aides?.[sel] ? <div style={{ color: `var(--ct-C-mute, ${C.mute})` }}>{aides[sel]}</div> : null}
             </BulleCourbe>}
             </div>
         </div>
@@ -765,11 +765,11 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
     const tuile = (v: React.ReactNode, l: string, s?: string) => (
         <div style={{ ...box, padding: "14px 16px" }}>
             <div style={{ fontFamily: serif, fontSize: 30, fontWeight: 600, lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }}>{v}</div>
-            <div style={{ fontSize: 13, color: C.txt, marginTop: 4 }}>{l}</div>
-            {s && <div style={{ fontSize: 12, color: C.mute, marginTop: 2 }}>{s}</div>}
+            <div style={{ fontSize: 13, color: `var(--ct-C-txt, ${C.txt})`, marginTop: 4 }}>{l}</div>
+            {s && <div style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 2 }}>{s}</div>}
         </div>
     )
-    if (!plantes.length) return <div style={box}><p style={{ margin: 0, color: C.mute }}>La synthèse apparaîtra dès que votre collection contiendra des plantes.</p></div>
+    if (!plantes.length) return <div style={box}><p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>La synthèse apparaîtra dès que votre collection contiendra des plantes.</p></div>
     const top = 12
     const autres = (l: [string, number][]) => (l.length > top ? [...l.slice(0, top), [`${l.length - top} autres`, l.slice(top).reduce((a, [, n]) => a + n, 0)] as [string, number]] : l)
     // carte : aire de répartition naturelle des genres présents, pastille proportionnelle au nombre de plantes
@@ -790,10 +790,10 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
             </div>
             <div style={{ ...box, padding: "clamp(14px, 3vw, 20px)" }}>
                 <h4 style={{ fontFamily: serif, fontSize: 18, fontWeight: 600, margin: 0 }}>D’où viennent vos plantes</h4>
-                <p style={{ margin: "3px 0 0", fontSize: 12.5, color: C.mute }}>Aire naturelle des genres de votre collection (fiches de la page Cultiver){carte ? ` : ${surCarte} genre${surCarte > 1 ? "s" : ""} sur ${d.genresL.length} placés` : ""}. Plus la pastille est grande, plus vous avez de plantes du genre.</p>
-                <div style={{ marginTop: 12, overflow: "hidden", border: `1px solid ${C.line}`, background: C.bg }}>
-                    {carte === undefined ? <p style={{ margin: 0, padding: 20, color: C.mute, fontSize: 13 }}>Chargement de la carte…</p>
-                        : carte === null ? <p style={{ margin: 0, padding: 20, color: C.mute, fontSize: 13 }}>Carte indisponible.</p>
+                <p style={{ margin: "3px 0 0", fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>Aire naturelle des genres de votre collection (fiches de la page Cultiver){carte ? ` : ${surCarte} genre${surCarte > 1 ? "s" : ""} sur ${d.genresL.length} placés` : ""}. Plus la pastille est grande, plus vous avez de plantes du genre.</p>
+                <div style={{ marginTop: 12, overflow: "hidden", border: `1px solid var(--cl-C-line, ${C.line})`, background: `var(--cb-C-bg, ${C.bg})` }}>
+                    {carte === undefined ? <p style={{ margin: 0, padding: 20, color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>Chargement de la carte…</p>
+                        : carte === null ? <p style={{ margin: 0, padding: 20, color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>Carte indisponible.</p>
                         : <svg viewBox="80 20 870 420" style={{ display: "block", width: "100%", height: "auto" }} role="img" aria-label="Carte de l’aire naturelle des genres de la collection">
                             <path d={carte.COTE_MONDE} fill="none" stroke="rgba(246,240,230,0.28)" strokeWidth={0.8} />
                             {points.sort((a, b) => b.n - a.n).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={2.2 + Math.sqrt(p.n) * 1.6} fill="rgba(155,189,138,0.55)" stroke={CH.bg} strokeWidth={0.8}><title>{`${p.g} : ${p.n} plante${p.n > 1 ? "s" : ""}`}</title></circle>)}
@@ -815,7 +815,7 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
 const SEUIL_SYNTHESE = 10
 const TRI_NOM: Record<string, string> = { espece: "Nom", code: "N°", origine: "Pays, origine", n_collecte: "N° de collecte", t_min: "Rusticité (T min)", semis: "Date de semis", acquis: "Date d’acquisition", rempotage: "Rempotage", taux: "Levées", pct: "Taux de levée", nb_vivants: "Vivants", fournisseur: "Fournisseur", exemplaires: "Exemplaires", exposition: "Exposition", substrat: "Substrat", arrosage: "Besoin en eau", methode: "Méthode", reference: "Référence" }
 // une ligne sur deux légèrement éclaircie (opaque, pour la colonne Espèce figée)
-const ZEBRE = "#2c231d"
+const ZEBRE = "var(--cb-2c231d, #2c231d)"
 const COLS_CACHEES: Record<string, string[]> = { collection: ["rempotage", "fournisseur", "exemplaires"], semis: ["origine"], rusticite: [] }
 
 // ---------- menu déroulant (Importer, Exporter, Colonnes) ----------
@@ -831,18 +831,18 @@ function Menu({ id, titre, items, cases, ouvert, setOuvert, discret, droite, ple
         calc(); window.addEventListener("scroll", calc, true); window.addEventListener("resize", calc)
         return () => { window.removeEventListener("scroll", calc, true); window.removeEventListener("resize", calc) }
     }, [ouv])
-    const ligne: React.CSSProperties = { display: "block", width: "100%", boxSizing: "border-box", textAlign: "left", background: "none", border: "none", borderBottom: `1px solid ${C.line}`, color: C.txt, padding: "10px 14px", font: "inherit", fontSize: 14, cursor: "pointer" }
-    const sous = (d?: string) => (d ? <span style={{ display: "block", fontSize: 12, color: C.mute, marginTop: 2 }}>{d}</span> : null)
+    const ligne: React.CSSProperties = { display: "block", width: "100%", boxSizing: "border-box", textAlign: "left", background: "none", border: "none", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, color: `var(--ct-C-txt, ${C.txt})`, padding: "10px 14px", font: "inherit", fontSize: 14, cursor: "pointer" }
+    const sous = (d?: string) => (d ? <span style={{ display: "block", fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 2 }}>{d}</span> : null)
     return (
         <div data-menu style={{ position: "relative", marginLeft: discret ? "auto" : 0, height: plein ? "100%" : undefined }}>
-            <button ref={btn} style={{ ...bouton(false), ...(discret ? { borderColor: "transparent", color: C.mute } : {}), ...(plein ? { width: "100%", height: "100%", padding: "10px 12px" } : {}) }} aria-haspopup="menu" aria-expanded={ouv} onClick={() => setOuvert(ouv ? "" : id)}>{titre}<span aria-hidden style={{ fontSize: 9, marginLeft: 8, display: "inline-block", transform: ouv ? "rotate(180deg)" : "none" }}>▼</span></button>
+            <button ref={btn} style={{ ...bouton(false), ...(discret ? { borderColor: "transparent", color: `var(--ct-C-mute, ${C.mute})` } : {}), ...(plein ? { width: "100%", height: "100%", padding: "10px 12px" } : {}) }} aria-haspopup="menu" aria-expanded={ouv} onClick={() => setOuvert(ouv ? "" : id)}>{titre}<span aria-hidden style={{ fontSize: 9, marginLeft: 8, display: "inline-block", transform: ouv ? "rotate(180deg)" : "none" }}>▼</span></button>
             {ouv && pos && createPortal(
-                <div data-menu role="menu" style={{ position: "fixed", ...(pos.bas < 220 && pos.haut > pos.bas ? { bottom: window.innerHeight - pos.haut - 12 } : { top: pos.top }), ...(discret || droite || pos.left + (discret ? 220 : 300) > window.innerWidth - 8 ? { right: Math.max(8, pos.right) } : { left: Math.max(8, pos.left) }), zIndex: 1000, width: discret ? 220 : 300, maxWidth: "calc(100vw - 16px)", maxHeight: Math.max(160, pos.bas < 220 && pos.haut > pos.bas ? pos.haut : pos.bas), overflowY: "auto", boxSizing: "border-box", background: C.panel2, border: `1px solid ${C.line}`, boxShadow: "0 10px 30px rgba(0,0,0,.45)", color: C.txt, ...font }}>
+                <div data-menu role="menu" style={{ position: "fixed", ...(pos.bas < 220 && pos.haut > pos.bas ? { bottom: window.innerHeight - pos.haut - 12 } : { top: pos.top }), ...(discret || droite || pos.left + (discret ? 220 : 300) > window.innerWidth - 8 ? { right: Math.max(8, pos.right) } : { left: Math.max(8, pos.left) }), zIndex: 1000, width: discret ? 220 : 300, maxWidth: "calc(100vw - 16px)", maxHeight: Math.max(160, pos.bas < 220 && pos.haut > pos.bas ? pos.haut : pos.bas), overflowY: "auto", boxSizing: "border-box", background: `var(--cb-C-panel2, ${C.panel2})`, border: `1px solid var(--cl-C-line, ${C.line})`, boxShadow: "0 10px 30px rgba(0,0,0,.45)", color: `var(--ct-C-txt, ${C.txt})`, ...font }}>
                     <style>{`.acs-item:hover{background:${C.panel}}`}</style>
                     {items?.map((it) => it.fichier
                         ? <label key={it.t} role="menuitem" style={ligne} className="acs-item">{it.t}{sous(it.d)}<input type="file" accept=".xlsx,.xls,.ods,.csv" style={{ display: "none" }} onChange={(e) => { const f = e.target.files?.[0]; if (f) it.fichier!(f); e.target.value = ""; setOuvert("") }} /></label>
                         : <button key={it.t} role="menuitem" style={ligne} className="acs-item" onClick={() => { setOuvert(""); it.f?.() }}>{it.t}{sous(it.d)}</button>)}
-                    {cases && <div style={{ padding: "8px 14px 4px", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent }}>Colonnes affichées</div>}
+                    {cases && <div style={{ padding: "8px 14px 4px", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: `var(--ct-C-accent, ${C.accent})` }}>Colonnes affichées</div>}
                     {cases?.map((c) => <label key={c.t} style={{ ...ligne, display: "flex", gap: 10, alignItems: "center", padding: "7px 14px", borderBottom: "none" }} className="acs-item"><input type="checkbox" style={coche} checked={c.actif} onChange={c.f} />{c.t}</label>)}
                 </div>, document.body
             )}
@@ -870,12 +870,12 @@ function PanneauPDF({ plantes, vue, garde, filtreTxt, grouper, auteur, onFermer 
         setMsg(ouvrirListes(sections, { auteur, filtre: filtre ? filtreTxt : "" }) ? "" : "Le navigateur a bloqué la fenêtre : autorisez les fenêtres pour ce site.")
     }
     return (
-        <div style={{ ...box, border: `1px solid ${C.accent}` }}>
+        <div style={{ ...box, border: `1px solid var(--cl-C-accent, ${C.accent})` }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
                 <h3 style={{ fontFamily: serif, fontSize: 22, margin: 0, fontWeight: 600 }}>Listes en PDF</h3>
-                <button onClick={onFermer} style={{ background: "none", border: "none", color: C.mute, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
+                <button onClick={onFermer} style={{ background: "none", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
             </div>
-            <p style={{ margin: "6px 0 0", fontSize: 14, color: C.mute }}>Mise en page A4 paysage, une liste par partie. Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF » ou imprimez directement.</p>
+            <p style={{ margin: "6px 0 0", fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Mise en page A4 paysage, une liste par partie. Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF » ou imprimez directement.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 230px), 1fr))", gap: 16, marginTop: 14 }}>
                 <div style={{ display: "grid", gap: 8, alignContent: "start" }}>
                     <span style={etiquette}>Listes à inclure</span>
@@ -891,7 +891,7 @@ function PanneauPDF({ plantes, vue, garde, filtreTxt, grouper, auteur, onFermer 
             </div>
             <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 16 }}>
                 <button style={bouton()} onClick={generer} disabled={!n}>Créer le PDF ({n} ligne{n > 1 ? "s" : ""})</button>
-                {msg && <span style={{ fontSize: 14, color: C.danger }}>{msg}</span>}
+                {msg && <span style={{ fontSize: 14, color: `var(--ct-C-danger, ${C.danger})` }}>{msg}</span>}
             </div>
         </div>
     )
@@ -902,7 +902,7 @@ function PanneauPDF({ plantes, vue, garde, filtreTxt, grouper, auteur, onFermer 
 // les valeurs proposées par défaut (genre) sont celles que les étiquettes utiliseraient : on peut les valider d’un clic
 function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plante[]; vue: Vue; genres: Genres; etroit: boolean; enregistrer: (p: Plante, k: string, v: any) => Promise<void>; onOuvrir: (p: Plante) => void }) {
     const semis = vue === "semis"
-    const cell: React.CSSProperties = { padding: "6px 6px", borderBottom: `1px solid ${C.line}`, verticalAlign: "middle" }
+    const cell: React.CSSProperties = { padding: "6px 6px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, verticalAlign: "middle" }
     const entree: React.CSSProperties = { ...champ, padding: "6px 8px", fontSize: 13.5 }
     const valider = (p: Plante, k: string, brut: string) => {
         const t = brut.trim(); if (!t) return
@@ -914,24 +914,24 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
     const texte = (p: Plante, k: string, ph?: string, type = "text", larg = 110) => (
         <input key={p.id + k} type={type} defaultValue="" placeholder={ph} style={{ ...entree, width: larg }} onBlur={(e) => valider(p, k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur() }} />
     )
-    const fait = (v: React.ReactNode) => <span style={{ color: C.mute, fontSize: 13 }}>{v}</span>
+    const fait = (v: React.ReactNode) => <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>{v}</span>
     const lignes = l.slice(0, 400)
     return (
         <div>
-            <p style={{ margin: "0 0 10px", fontSize: 13.5, color: C.mute }}>{semis
+            <p style={{ margin: "0 0 10px", fontSize: 13.5, color: `var(--ct-C-mute, ${C.mute})` }}>{semis
                 ? "Indiquez le nombre de plants vivants de chaque lot : la fiche passe en collection quand le semis a plus d’un an."
                 : "Seuls les champs vides sont à remplir ; chaque saisie est enregistrée en quittant le champ. En gris clair, la valeur que l’étiquette utiliserait par défaut (d’après le genre) : « OK » la retient."}</p>
             {!etroit && <div style={{ overflowX: "auto" }}>
                 <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13.5 }}>
-                    <thead><tr style={{ textAlign: "left", color: C.mute, fontSize: 12 }}>
+                    <thead><tr style={{ textAlign: "left", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12 }}>
                         {(semis ? ["N°", "Espèce", "Semé le", "Levées", "Vivants"] : ["Espèce", "Pays / localité", "Rusticité °C", "Exposition", "Substrat", "Date"]).map((t) => <th key={t} style={{ ...cell, fontWeight: 500, whiteSpace: "nowrap" }}>{t}</th>)}
                     </tr></thead>
                     <tbody>{!etroit && lignes.map((p) => {
                         const tDef = p.t_min == null ? tempEtiquette(p) ?? genres[genreDe(p.espece)]?.[2]?.[0] ?? null : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
                         const ok = (k: string, v: any) => <button style={{ ...petit(), marginLeft: 4, padding: "3px 6px" }} title="Retenir cette valeur" onClick={() => enregistrer(p, k, v)}>OK</button>
                         return <tr key={p.id}>
-                            {semis && <td style={{ ...cell, whiteSpace: "nowrap", color: C.mute }}>{p.code || "—"}</td>}
-                            <td style={{ ...cell, minWidth: 170 }}><button onClick={() => onOuvrir(p)} title="Ouvrir la fiche complète" style={{ background: "none", border: "none", padding: 0, color: C.txt, cursor: "pointer", textAlign: "left", font: "inherit" }}>{!semis && p.code ? <span style={{ color: C.mute, fontSize: 12, marginRight: 6 }}>{p.code}</span> : null}<NomEspece p={p} /></button></td>
+                            {semis && <td style={{ ...cell, whiteSpace: "nowrap", color: `var(--ct-C-mute, ${C.mute})` }}>{p.code || "—"}</td>}
+                            <td style={{ ...cell, minWidth: 170 }}><button onClick={() => onOuvrir(p)} title="Ouvrir la fiche complète" style={{ background: "none", border: "none", padding: 0, color: `var(--ct-C-txt, ${C.txt})`, cursor: "pointer", textAlign: "left", font: "inherit" }}>{!semis && p.code ? <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12, marginRight: 6 }}>{p.code}</span> : null}<NomEspece p={p} /></button></td>
                             {semis ? <>
                                 <td style={{ ...cell, whiteSpace: "nowrap" }}>{fait(p.semis)}</td>
                                 <td style={cell}>{fait(p.nb_leves ?? "—")}</td>
@@ -951,10 +951,10 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
                 // téléphone : une carte par fiche, un champ par ligne (libellé à gauche, saisie à droite)
                 const tDef = p.t_min == null ? tempEtiquette(p) ?? genres[genreDe(p.espece)]?.[2]?.[0] ?? null : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
                 const ok = (k: string, v: any) => <button style={{ ...petit(), marginLeft: 6, padding: "6px 10px", flex: "none" }} onClick={() => enregistrer(p, k, v)}>OK</button>
-                const ligne = (lib: string, contenu: React.ReactNode) => <div style={{ display: "grid", gridTemplateColumns: "96px minmax(0, 1fr)", alignItems: "center", gap: 8, padding: "6px 0", borderTop: `1px solid ${C.line}` }}><span style={{ fontSize: 12.5, color: C.mute }}>{lib}</span><span style={{ display: "flex", alignItems: "center", minWidth: 0 }}>{contenu}</span></div>
+                const ligne = (lib: string, contenu: React.ReactNode) => <div style={{ display: "grid", gridTemplateColumns: "96px minmax(0, 1fr)", alignItems: "center", gap: 8, padding: "6px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})` }}><span style={{ fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>{lib}</span><span style={{ display: "flex", alignItems: "center", minWidth: 0 }}>{contenu}</span></div>
                 const plein = (el: React.ReactElement) => React.cloneElement(el, { style: { ...(el.props as any).style, width: "100%", minWidth: 0, fontSize: 16 } })
-                return <div key={p.id} style={{ background: C.panel, border: `1px solid ${C.line}`, padding: "10px 12px" }}>
-                    <button onClick={() => onOuvrir(p)} style={{ background: "none", border: "none", padding: "0 0 6px", color: C.txt, cursor: "pointer", textAlign: "left", font: "inherit", display: "block", width: "100%" }}><span style={{ color: C.mute, fontSize: 12.5, marginRight: 8 }}>{p.code}</span><NomEspece p={p} /></button>
+                return <div key={p.id} style={{ background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "10px 12px" }}>
+                    <button onClick={() => onOuvrir(p)} style={{ background: "none", border: "none", padding: "0 0 6px", color: `var(--ct-C-txt, ${C.txt})`, cursor: "pointer", textAlign: "left", font: "inherit", display: "block", width: "100%" }}><span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12.5, marginRight: 8 }}>{p.code}</span><NomEspece p={p} /></button>
                     {semis ? <>
                         {ligne("Semé le", fait(p.semis))}
                         {ligne("Levées", fait(p.nb_leves ?? "—"))}
@@ -968,7 +968,7 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
                     </>}
                 </div>
             })}</div>}
-            {l.length > lignes.length && <p style={{ margin: "10px 0 0", fontSize: 13, color: C.mute }}>{l.length - lignes.length} autres fiches : elles apparaîtront à mesure que celles-ci seront complétées.</p>}
+            {l.length > lignes.length && <p style={{ margin: "10px 0 0", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{l.length - lignes.length} autres fiches : elles apparaîtront à mesure que celles-ci seront complétées.</p>}
         </div>
     )
 }
@@ -978,18 +978,18 @@ function Tableau({ l, cols, tri, setTri, onOuvrir, basculer, vue }: { l: Plante[
     const largeur = cols.reduce((a, c) => a + (c.w || 100), 0) + (cases ? 176 : 0)
     const fixe = (k: string, entete = false): React.CSSProperties => (k === "espece" ? { position: "sticky", left: 0, zIndex: entete ? 3 : 1, background: C.panel, boxShadow: `1px 0 0 ${C.line}` } : {})
     return (
-        <div style={{ overflow: "auto", maxHeight: "min(72vh, 760px)", border: `1px solid ${C.line}` }}>
+        <div style={{ overflow: "auto", maxHeight: "min(72vh, 760px)", border: `1px solid var(--cl-C-line, ${C.line})` }}>
             <style>{`.acs-paire td{background:${ZEBRE}!important}.acs-ligne:hover td{background:${C.panel2}!important}`}</style>
             <table style={{ borderCollapse: "separate", borderSpacing: 0, tableLayout: "fixed", width: Math.max(largeur, 0), minWidth: "100%" }}>
                 <colgroup>{cols.map((c) => <col key={c.k} style={{ width: c.w || 100 }} />)}{cases && <><col style={{ width: 88 }} /><col style={{ width: 88 }} /></>}</colgroup>
                 <thead><tr>
-                    {cols.map((c) => <th key={c.k} title={`Trier par ${(TRI_NOM[c.k] || c.t).toLowerCase()}`} aria-sort={tri.k === c.k ? (tri.sens > 0 ? "ascending" : "descending") : "none"} style={{ ...th, ...fixe(c.k, true), whiteSpace: "normal", color: tri.k === c.k ? C.txt : th.color }} onClick={() => setTri({ k: c.k, sens: tri.k === c.k ? -tri.sens : 1 })}>{c.t}<span aria-hidden style={{ marginLeft: 4, color: tri.k === c.k ? C.accent : "rgba(246,240,230,0.25)" }}>{tri.k === c.k ? (tri.sens > 0 ? "↑" : "↓") : "↕"}</span></th>)}
+                    {cols.map((c) => <th key={c.k} title={`Trier par ${(TRI_NOM[c.k] || c.t).toLowerCase()}`} aria-sort={tri.k === c.k ? (tri.sens > 0 ? "ascending" : "descending") : "none"} style={{ ...th, ...fixe(c.k, true), whiteSpace: "normal", color: tri.k === c.k ? `var(--ct-C-txt, ${C.txt})` : th.color }} onClick={() => setTri({ k: c.k, sens: tri.k === c.k ? -tri.sens : 1 })}>{c.t}<span aria-hidden style={{ marginLeft: 4, color: tri.k === c.k ? `var(--ct-C-accent, ${C.accent})` : "var(--ct-rgba-246-240-230-0p25, rgba(246,240,230,0.25))" }}>{tri.k === c.k ? (tri.sens > 0 ? "↑" : "↓") : "↕"}</span></th>)}
                     {cases && <><th title="Proposer la plante à l’échange" style={{ ...th, cursor: "default", textAlign: "center", whiteSpace: "normal" }}>Échange</th><th title="Proposer des graines" style={{ ...th, cursor: "default", textAlign: "center", whiteSpace: "normal" }}>Graines</th></>}
                 </tr></thead>
                 <tbody>
                     {l.map((p, i) => (
                         <tr key={p.id} onClick={() => onOuvrir(p)} style={{ cursor: "pointer" }} className={i % 2 ? "acs-ligne acs-paire" : "acs-ligne"}>
-                            {cols.map((c) => <td key={c.k} style={{ ...td, ...fixe(c.k), whiteSpace: c.k === "espece" || c.k === "origine" ? "normal" : "nowrap", overflow: "hidden", textOverflow: "ellipsis", color: c.k === "espece" ? C.txt : "rgba(246,240,230,0.86)" }}>{c.v(p)}</td>)}
+                            {cols.map((c) => <td key={c.k} style={{ ...td, ...fixe(c.k), whiteSpace: c.k === "espece" || c.k === "origine" ? "normal" : "nowrap", overflow: "hidden", textOverflow: "ellipsis", color: c.k === "espece" ? `var(--ct-C-txt, ${C.txt})` : "var(--ct-rgba-246-240-230-0p86, rgba(246,240,230,0.86))" }}>{c.v(p)}</td>)}
                             {cases && <>
                                 <td style={{ ...td, textAlign: "center" }} onClick={(e) => e.stopPropagation()}><input type="checkbox" style={coche} checked={!!p.a_echanger} onChange={() => basculer(p, "a_echanger")} aria-label="À échanger" /></td>
                                 <td style={{ ...td, textAlign: "center" }} onClick={(e) => e.stopPropagation()}><input type="checkbox" style={coche} checked={!!p.graines_a_donner} onChange={() => basculer(p, "graines_a_donner")} aria-label="Graines à donner" /></td>
@@ -1004,9 +1004,9 @@ function Tableau({ l, cols, tri, setTri, onOuvrir, basculer, vue }: { l: Plante[
 
 // ---------- cartes (téléphone) : une ligne compacte par plante, la fiche s’ouvre au toucher ----------
 function Cartes({ l, vue, onOuvrir }: { l: Plante[]; vue: Vue; onOuvrir: (p: Plante) => void; basculer?: (p: Plante, k: "a_echanger" | "graines_a_donner") => void }) {
-    const badge: React.CSSProperties = { fontSize: 11, fontWeight: 600, letterSpacing: "0.03em", color: C.accent, border: `1px solid ${C.accent}`, padding: "1px 6px", whiteSpace: "nowrap" }
+    const badge: React.CSSProperties = { fontSize: 11, fontWeight: 600, letterSpacing: "0.03em", color: `var(--ct-C-accent, ${C.accent})`, border: `1px solid var(--cl-C-accent, ${C.accent})`, padding: "1px 6px", whiteSpace: "nowrap" }
     return (
-        <div style={{ border: `1px solid ${C.line}`, background: C.panel }}>
+        <div style={{ border: `1px solid var(--cl-C-line, ${C.line})`, background: `var(--cb-C-panel, ${C.panel})` }}>
             {l.map((p, i) => {
                 const infos = vue === "semis"
                     ? [p.semis, p.nb_graines ? `${p.nb_leves ?? 0}/${p.nb_graines} levées` : "", p.nb_vivants != null ? `${p.nb_vivants} viv.` : "", p.n_collecte]
@@ -1014,18 +1014,18 @@ function Cartes({ l, vue, onOuvrir }: { l: Plante[]; vue: Vue; onOuvrir: (p: Pla
                         : [p.code, p.statut === "semis" ? (p.semis ? `semé le ${p.semis}` : "") : p.acquis ? `acquise en ${p.acquis}` : "", p.origine, p.n_collecte]
                 const droite = vue === "semis" ? (taux(p) != null ? `${taux(p)} %` : "") : p.t_min != null ? `${p.t_min} °C` : ""
                 return (
-                    <button key={p.id} onClick={() => onOuvrir(p)} style={{ display: "flex", gap: 10, alignItems: "center", width: "100%", textAlign: "left", background: i % 2 ? ZEBRE : "none", border: "none", borderTop: i ? `1px solid ${C.line}` : "none", color: C.txt, padding: "10px 12px", font: "inherit", cursor: "pointer" }}>
+                    <button key={p.id} onClick={() => onOuvrir(p)} style={{ display: "flex", gap: 10, alignItems: "center", width: "100%", textAlign: "left", background: i % 2 ? ZEBRE : "none", border: "none", borderTop: i ? `1px solid var(--cl-C-line, ${C.line})` : "none", color: `var(--ct-C-txt, ${C.txt})`, padding: "10px 12px", font: "inherit", cursor: "pointer" }}>
                         <span style={{ flex: 1, minWidth: 0 }}>
                             <span style={{ display: "block", fontSize: 15, lineHeight: 1.3 }}><NomEspece p={p} /></span>
-                            <span style={{ display: "flex", flexWrap: "wrap", gap: "2px 8px", alignItems: "center", fontSize: 12.5, color: C.mute, marginTop: 2 }}>
+                            <span style={{ display: "flex", flexWrap: "wrap", gap: "2px 8px", alignItems: "center", fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 2 }}>
                                 {(infos.filter(Boolean) as React.ReactNode[]).map((x, k) => <span key={k}>{x}</span>)}
                                 {vue === "collection" && p.statut === "semis" && <span style={badge}>Semis</span>}
                                 {p.a_echanger && <span style={badge}>Échange</span>}
                                 {p.graines_a_donner && <span style={badge}>Graines</span>}
                             </span>
                         </span>
-                        {droite && <span style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: "rgba(246,240,230,0.86)" }}>{droite}</span>}
-                        <span aria-hidden style={{ color: C.mute, fontSize: 16 }}>›</span>
+                        {droite && <span style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", color: "var(--ct-rgba-246-240-230-0p86, rgba(246,240,230,0.86))" }}>{droite}</span>}
+                        <span aria-hidden style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 16 }}>›</span>
                     </button>
                 )
             })}
@@ -1069,12 +1069,12 @@ function ChoixEspece({ valeur, genres, onChange }: { valeur: string; genres: Gen
                     else if (e.key === "Escape") setOuvert(false)
                 }} />
             {ouvert && propositions.length > 0 && (
-                <div style={{ position: "absolute", zIndex: 20, left: 0, right: 0, top: "100%", maxHeight: 260, overflowY: "auto", background: C.bg, border: `1px solid ${C.line}`, borderTop: "none" }}>
-                    {propositions.map((s, i) => <div key={s} onMouseDown={(e) => { e.preventDefault(); choisir(s) }} onMouseEnter={() => setActif(i)} style={{ padding: "8px 12px", cursor: "pointer", background: i === actif ? C.panel2 : "transparent", fontStyle: "italic", fontSize: 14 }}>{s}{!s.includes(" ") && <span style={{ fontStyle: "normal", color: C.mute }}> · genre</span>}</div>)}
+                <div style={{ position: "absolute", zIndex: 20, left: 0, right: 0, top: "100%", maxHeight: 260, overflowY: "auto", background: `var(--cb-C-bg, ${C.bg})`, border: `1px solid var(--cl-C-line, ${C.line})`, borderTop: "none" }}>
+                    {propositions.map((s, i) => <div key={s} onMouseDown={(e) => { e.preventDefault(); choisir(s) }} onMouseEnter={() => setActif(i)} style={{ padding: "8px 12px", cursor: "pointer", background: i === actif ? `var(--cb-C-panel2, ${C.panel2})` : "transparent", fontStyle: "italic", fontSize: 14 }}>{s}{!s.includes(" ") && <span style={{ fontStyle: "normal", color: `var(--ct-C-mute, ${C.mute})` }}> · genre</span>}</div>)}
                 </div>
             )}
         </div>
-        <div style={{ fontSize: 12, color: C.mute, marginTop: 5 }}>Variété, forme, cultivar ou nom absent de la liste : complétez librement (var., fma., ‘Cultivar’).</div>
+        <div style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 5 }}>Variété, forme, cultivar ou nom absent de la liste : complétez librement (var., fma., ‘Cultivar’).</div>
         </>
     )
 }
@@ -1133,15 +1133,15 @@ function Fiche({ p, genres, client, email, auteur, onFermer }: { p: Plante; genr
         <div><label style={etiquette}>{t}</label><select value={(f[k] as any) ?? ""} onChange={(e) => set(k, e.target.value === "" ? null : k === "substrat" ? Number(e.target.value) : e.target.value)} style={champ}><option value="">—</option>{opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
     )
     const grille: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 148px), 1fr))", gap: 12 }
-    const titre = (t: string) => <div style={{ fontFamily: serif, fontSize: 18, fontWeight: 600, margin: "18px 0 10px", paddingTop: 14, borderTop: `1px solid ${C.line}` }}>{t}</div>
+    const titre = (t: string) => <div style={{ fontFamily: serif, fontSize: 18, fontWeight: 600, margin: "18px 0 10px", paddingTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>{t}</div>
     const semee = f.statut === "semis" || !!f.semis || !!f.nb_graines
 
     return createPortal(
-        <div onMouseDown={(e) => { if (e.target === e.currentTarget) onFermer(false) }} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(10,7,5,0.72)", display: "flex", justifyContent: "center", alignItems: "flex-start", overflowY: "auto", padding: "max(12px, 4vh) 12px", boxSizing: "border-box" }}>
-        <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={f.espece || "Fiche"} style={{ ...box, border: `1px solid ${C.accent}`, width: "100%", maxWidth: 820, boxSizing: "border-box", outline: "none", boxShadow: "0 20px 60px rgba(0,0,0,.6)" }}>
+        <div onMouseDown={(e) => { if (e.target === e.currentTarget) onFermer(false) }} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "var(--cb-rgba-10-7-5-0p72, rgba(10,7,5,0.72))", display: "flex", justifyContent: "center", alignItems: "flex-start", overflowY: "auto", padding: "max(12px, 4vh) 12px", boxSizing: "border-box" }}>
+        <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={f.espece || "Fiche"} style={{ ...box, border: `1px solid var(--cl-C-accent, ${C.accent})`, width: "100%", maxWidth: 820, boxSizing: "border-box", outline: "none", boxShadow: "0 20px 60px rgba(0,0,0,.6)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
                 <h3 style={{ fontFamily: serif, fontSize: 22, margin: 0, fontWeight: 600, minWidth: 0 }}>{f.id ? <NomEspece p={f} /> : f.statut === "semis" ? "Nouveau semis" : "Nouvelle plante"}</h3>
-                <button onClick={() => onFermer(false)} style={{ background: "none", border: "none", color: C.mute, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
+                <button onClick={() => onFermer(false)} style={{ background: "none", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
             </div>
             <div style={{ marginTop: 14 }}><label style={etiquette}>Espèce</label><ChoixEspece valeur={f.espece} genres={genres} onChange={(v) => set("espece", v)} /></div>
             <div style={{ ...grille, marginTop: 12 }}>
@@ -1169,7 +1169,7 @@ function Fiche({ p, genres, client, email, auteur, onFermer }: { p: Plante; genr
                     {T("nb_graines", "Graines semées", "", "number")}
                     {T("nb_leves", "Levées", "", "number")}
                     {T("nb_vivants", "Vivants aujourd’hui", "", "number")}
-                    <div><label style={etiquette}>Taux de levée</label><div style={{ ...champ, background: "transparent", border: `1px dashed ${C.line}` }}>{taux({ ...f, nb_graines: nbOuVide(f.nb_graines), nb_leves: nbOuVide(f.nb_leves) }) ?? "—"} %</div></div>
+                    <div><label style={etiquette}>Taux de levée</label><div style={{ ...champ, background: "transparent", border: `1px dashed var(--cl-C-line, ${C.line})` }}>{taux({ ...f, nb_graines: nbOuVide(f.nb_graines), nb_leves: nbOuVide(f.nb_leves) }) ?? "—"} %</div></div>
                 </div>
             </>}
 
@@ -1180,7 +1180,7 @@ function Fiche({ p, genres, client, email, auteur, onFermer }: { p: Plante; genr
                 {S("arrosage", "Besoin en eau", ARROSAGES.map((e) => [e, e]))}
                 {S("substrat", "Substrat", SUBSTRATS.slice(1).map((s, i) => [i + 1, s]))}
             </div>
-            {info?.[2] && <p style={{ margin: "8px 0 0", fontSize: 12, color: C.mute }}>Pré-rempli d’après la fiche du genre {g} : modifiable selon votre expérience.</p>}
+            {info?.[2] && <p style={{ margin: "8px 0 0", fontSize: 12, color: `var(--ct-C-mute, ${C.mute})` }}>Pré-rempli d’après la fiche du genre {g} : modifiable selon votre expérience.</p>}
 
             <div style={{ marginTop: 14 }}><label style={etiquette}>Notes</label><textarea value={f.notes ?? ""} onChange={(e) => set("notes", e.target.value)} rows={3} style={{ ...champ, resize: "vertical" }} /></div>
 
@@ -1189,12 +1189,12 @@ function Fiche({ p, genres, client, email, auteur, onFermer }: { p: Plante; genr
                 <label style={{ display: "flex", gap: 8, alignItems: "center", cursor: "pointer" }}><input type="checkbox" style={coche} checked={!!f.graines_a_donner} onChange={(e) => set("graines_a_donner", e.target.checked)} />Graines à donner</label>
             </div>
 
-            {err && <p style={{ margin: "12px 0 0", color: C.danger, fontSize: 14 }}>{err}</p>}
+            {err && <p style={{ margin: "12px 0 0", color: `var(--ct-C-danger, ${C.danger})`, fontSize: 14 }}>{err}</p>}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 18 }}>
                 <button style={bouton()} onClick={enregistrer} disabled={occupe}>{occupe ? "Enregistrement…" : "Enregistrer"}</button>
                 <button style={bouton(false)} onClick={() => onFermer(false)}>Annuler</button>
                 {f.id && <button style={bouton(false)} onClick={dupliquer} title="Créer une nouvelle fiche à partir de celle-ci">Dupliquer</button>}
-                {f.id && <button style={{ ...bouton(false), color: C.danger, borderColor: C.danger, marginLeft: "auto" }} onClick={supprimer}>Supprimer</button>}
+                {f.id && <button style={{ ...bouton(false), color: `var(--ct-C-danger, ${C.danger})`, borderColor: `var(--cl-C-danger, ${C.danger})`, marginLeft: "auto" }} onClick={supprimer}>Supprimer</button>}
             </div>
         </div>
         </div>,
@@ -1220,7 +1220,7 @@ function PanneauVerif({ plantes, genres, onOuvrir, auteur, onFermer }: { plantes
         l.sort((a, b) => ORDRE_VERIF.indexOf(a.statut) - ORDRE_VERIF.indexOf(b.statut) || a.nom.localeCompare(b.nom))
         return { l, total: compte.size }
     }, [plantes, genres, lode])
-    if (!res) return <div style={box}><p style={{ margin: 0, color: C.mute }}>Chargement de l’index de Joël Lodé…</p></div>
+    if (!res) return <div style={box}><p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>Chargement de l’index de Joël Lodé…</p></div>
     const vis = res.l.filter((v) => infra || v.statut !== "INFRA")
     const COUL: Record<string, string> = { GENRE: "#d7b56d", SYNONYME: "#d7b56d", DOUTE: "#d7b56d", RANG: "#9bbd8a", PROCHE: "#b9a3d6", NONRETENU: "#e08a73", INCONNUE: "#e08a73", INCONNU: "#e08a73", INFRA: "rgba(246,240,230,0.5)" }
     const nInfra = res.l.filter((v) => v.statut === "INFRA").length
@@ -1233,24 +1233,24 @@ function PanneauVerif({ plantes, genres, onOuvrir, auteur, onFermer }: { plantes
         w.document.close(); setTimeout(() => { try { w.focus(); w.print() } catch {} }, 300)
     }
     return (
-        <div style={{ ...box, border: `1px solid ${C.accent}` }}>
+        <div style={{ ...box, border: `1px solid var(--cl-C-accent, ${C.accent})` }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
                 <h3 style={{ fontFamily: serif, fontSize: 22, margin: 0, fontWeight: 600 }}>Vérifier les noms de cactus</h3>
-                <button onClick={onFermer} style={{ background: "none", border: "none", color: C.mute, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
+                <button onClick={onFermer} style={{ background: "none", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
             </div>
-            <p style={{ margin: "6px 0 0", fontSize: 14, color: C.mute }}>Comparaison avec l’index des taxons et synonymes de Joël Lodé (version en ligne 2026.2) : {res.total} noms vérifiés, {res.l.length - nInfra} à revoir. Le nom d’achat est conservé et le nom accepté s’ajoute entre parenthèses. Rien n’est modifié dans votre collection : cliquez sur un nom pour ouvrir sa fiche et la corriger vous-même.</p>
+            <p style={{ margin: "6px 0 0", fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Comparaison avec l’index des taxons et synonymes de Joël Lodé (version en ligne 2026.2) : {res.total} noms vérifiés, {res.l.length - nInfra} à revoir. Le nom d’achat est conservé et le nom accepté s’ajoute entre parenthèses. Rien n’est modifié dans votre collection : cliquez sur un nom pour ouvrir sa fiche et la corriger vous-même.</p>
             <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14, marginTop: 10, cursor: "pointer" }}><input type="checkbox" style={coche} checked={infra} onChange={(e) => setInfra(e.target.checked)} />Afficher aussi les variétés et formes non distinguées par Lodé ({nInfra})</label>
-            {lode === null && <p style={{ margin: "8px 0 0", fontSize: 13, color: C.danger }}>L’index complet n’a pas pu être chargé : vérification limitée aux noms acceptés, sans les synonymes.</p>}
-            {vis.length === 0 ? <p style={{ margin: "14px 0 0", color: C.accent }}>Tous les noms sont conformes à l’index.</p> : (
-                <div style={{ marginTop: 12, border: `1px solid ${C.line}`, maxHeight: "min(70vh, 620px)", overflow: "auto" }}>
+            {lode === null && <p style={{ margin: "8px 0 0", fontSize: 13, color: `var(--ct-C-danger, ${C.danger})` }}>L’index complet n’a pas pu être chargé : vérification limitée aux noms acceptés, sans les synonymes.</p>}
+            {vis.length === 0 ? <p style={{ margin: "14px 0 0", color: `var(--ct-C-accent, ${C.accent})` }}>Tous les noms sont conformes à l’index.</p> : (
+                <div style={{ marginTop: 12, border: `1px solid var(--cl-C-line, ${C.line})`, maxHeight: "min(70vh, 620px)", overflow: "auto" }}>
                     <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 820 }}>
                         <thead><tr>{["Nom actuel", "Constat", "Nom proposé", "Explication"].map((t) => <th key={t} style={{ ...th, cursor: "default" }}>{t}</th>)}</tr></thead>
                         <tbody>{vis.map((v, i) => (
                             <tr key={v.nom} style={{ background: i % 2 ? ZEBRE : undefined }}>
-                                <td style={{ ...td, whiteSpace: "normal", minWidth: 220 }}><button onClick={() => ouvrir(v.nom)} title="Ouvrir la fiche" style={{ background: "none", border: "none", padding: 0, color: C.txt, font: "inherit", fontSize: 14, textAlign: "left", cursor: "pointer", textDecoration: "underline", textDecorationColor: "rgba(246,240,230,0.3)", textUnderlineOffset: 3 }}><NomEspece p={{ espece: v.nom }} /></button>{v.n > 1 && <span style={{ color: C.mute, fontSize: 12 }}> ×{v.n}</span>}</td>
+                                <td style={{ ...td, whiteSpace: "normal", minWidth: 220 }}><button onClick={() => ouvrir(v.nom)} title="Ouvrir la fiche" style={{ background: "none", border: "none", padding: 0, color: `var(--ct-C-txt, ${C.txt})`, font: "inherit", fontSize: 14, textAlign: "left", cursor: "pointer", textDecoration: "underline", textDecorationColor: "var(--ct-rgba-246-240-230-0p3, rgba(246,240,230,0.3))", textUnderlineOffset: 3 }}><NomEspece p={{ espece: v.nom }} /></button>{v.n > 1 && <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12 }}> ×{v.n}</span>}</td>
                                 <td style={{ ...td, color: COUL[v.statut], fontWeight: 600, fontSize: 13, whiteSpace: "normal" }}>{v.libelle}</td>
-                                <td style={{ ...td, whiteSpace: "normal", minWidth: 240, fontSize: 14 }}>{v.proposition ? <span style={{ display: "flex", gap: 8, alignItems: "baseline" }}><span style={{ flex: 1 }}><NomEspece p={{ espece: v.proposition }} /></span><button onClick={() => copier(v.proposition)} style={{ ...petit(), padding: "2px 8px", fontSize: 12 }} title="Copier le nom proposé">{copie === v.proposition ? "Copié" : "Copier"}</button></span> : <span style={{ color: C.mute }}>—</span>}</td>
-                                <td style={{ ...td, whiteSpace: "normal", fontSize: 13, color: C.mute, minWidth: 220 }}>{v.note}</td>
+                                <td style={{ ...td, whiteSpace: "normal", minWidth: 240, fontSize: 14 }}>{v.proposition ? <span style={{ display: "flex", gap: 8, alignItems: "baseline" }}><span style={{ flex: 1 }}><NomEspece p={{ espece: v.proposition }} /></span><button onClick={() => copier(v.proposition)} style={{ ...petit(), padding: "2px 8px", fontSize: 12 }} title="Copier le nom proposé">{copie === v.proposition ? "Copié" : "Copier"}</button></span> : <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>—</span>}</td>
+                                <td style={{ ...td, whiteSpace: "normal", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, minWidth: 220 }}>{v.note}</td>
                             </tr>
                         ))}</tbody>
                     </table>
@@ -1305,12 +1305,12 @@ function PanneauCommande({ plantes, genres, client, email, auteur, onFermer }: {
         else onFermer(`Semis du ${date.trim()} créé : ${lignes.length} lot${lignes.length > 1 ? "s" : ""} (n° ${codeSemis(0)} à ${codeSemis(lignes.length - 1)}).`)
     }
     return (
-        <div style={{ ...box, border: `1px solid ${C.accent}` }}>
+        <div style={{ ...box, border: `1px solid var(--cl-C-accent, ${C.accent})` }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
                 <h3 style={{ fontFamily: serif, fontSize: 22, margin: 0, fontWeight: 600 }}>Importer une commande de graines</h3>
-                <button onClick={() => onFermer()} style={{ background: "none", border: "none", color: C.mute, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
+                <button onClick={() => onFermer()} style={{ background: "none", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
             </div>
-            <p style={{ margin: "6px 0 0", fontSize: 14, color: C.mute }}>Copiez le texte de la facture ou du courriel de commande (ADBLPS, SuccSeed, Köhres, Cono’s Paradise, Uhlig) et collez-le ici : un lot de semis est créé par graine commandée, numéroté à la suite de vos semis.</p>
+            <p style={{ margin: "6px 0 0", fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Copiez le texte de la facture ou du courriel de commande (ADBLPS, SuccSeed, Köhres, Cono’s Paradise, Uhlig) et collez-le ici : un lot de semis est créé par graine commandée, numéroté à la suite de vos semis.</p>
             <textarea value={texte} onChange={(e) => { setTexte(e.target.value); setExclus(new Set()) }} rows={8} placeholder="Collez ici le texte de la commande…" style={{ ...champ, marginTop: 12, resize: "vertical", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13 }} />
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 190px), 1fr))", gap: 12, marginTop: 12 }}>
                 <div><label style={etiquette}>Fournisseur</label><select value={force} onChange={(e) => setForce(e.target.value as any)} style={champ}><option value="">{res ? `Détecté : ${res.fournisseur}` : "Détection automatique"}</option>{FOURNISSEURS.map((f) => <option key={f} value={f}>{f}</option>)}</select></div>
@@ -1318,8 +1318,8 @@ function PanneauCommande({ plantes, genres, client, email, auteur, onFermer }: {
                 <div><label style={etiquette}>Méthode</label><input value={methode} onChange={(e) => setMethode(e.target.value)} style={champ} /></div>
             </div>
             {res && (
-                <div style={{ marginTop: 14, border: `1px solid ${C.line}`, maxHeight: 300, overflow: "auto" }}>
-                    {res.articles.length === 0 ? <p style={{ margin: 0, padding: 12, color: C.danger, fontSize: 14 }}>Aucune graine reconnue. Vérifiez le fournisseur ou collez le texte complet de la commande.</p> : (
+                <div style={{ marginTop: 14, border: `1px solid var(--cl-C-line, ${C.line})`, maxHeight: 300, overflow: "auto" }}>
+                    {res.articles.length === 0 ? <p style={{ margin: 0, padding: 12, color: `var(--ct-C-danger, ${C.danger})`, fontSize: 14 }}>Aucune graine reconnue. Vérifiez le fournisseur ou collez le texte complet de la commande.</p> : (
                         <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 640 }}>
                             <thead><tr>{["", "N°", "Espèce", "Graines", "Réf.", "N° collecte", "Localité"].map((t) => <th key={t} style={{ ...th, cursor: "default" }}>{t}</th>)}</tr></thead>
                             <tbody>{res.articles.map((a, i) => {
@@ -1337,7 +1337,7 @@ function PanneauCommande({ plantes, genres, client, email, auteur, onFermer }: {
                     )}
                 </div>
             )}
-            {err && <p style={{ margin: "12px 0 0", color: C.danger, fontSize: 14 }}>{err}</p>}
+            {err && <p style={{ margin: "12px 0 0", color: `var(--ct-C-danger, ${C.danger})`, fontSize: 14 }}>{err}</p>}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
                 <button style={bouton()} onClick={creer} disabled={occupe || !retenus.length}>{occupe ? "Création…" : `Créer le semis (${retenus.length} lot${retenus.length > 1 ? "s" : ""})`}</button>
                 <button style={bouton(false)} onClick={() => onFermer()}>Annuler</button>
@@ -1357,7 +1357,7 @@ const subEtiquette = (p: Plante, genres: Genres): number | null => {
 type SourceEtq = "collection" | "tout" | "semis" | "affichee"
 const Etape = ({ n, titre, children }: { n: number; titre: string; children: React.ReactNode }) => (
     <div style={{ marginTop: 18 }}>
-        <div style={{ display: "flex", gap: 10, alignItems: "baseline", marginBottom: 10 }}><span style={{ fontFamily: serif, fontSize: 20, color: C.accent, lineHeight: 1 }}>{n}</span><span style={{ fontWeight: 600, fontSize: 16 }}>{titre}</span></div>
+        <div style={{ display: "flex", gap: 10, alignItems: "baseline", marginBottom: 10 }}><span style={{ fontFamily: serif, fontSize: 20, color: `var(--ct-C-accent, ${C.accent})`, lineHeight: 1 }}>{n}</span><span style={{ fontWeight: 600, fontSize: 16 }}>{titre}</span></div>
         {children}
     </div>
 )
@@ -1372,8 +1372,8 @@ function ChampVerif({ k, x, p, choixPays, retenir, occupe, grille }: { grille?: 
     const valider = () => v.trim() && retenir(p, k, k === "substrat" ? Number(v) : v.trim())
     return (
         <span style={{ display: "flex", flexDirection: "column", gap: 3, width: grille ? "auto" : larg, maxWidth: "100%", minWidth: 0, flex: "0 1 auto" }}>
-            <span title={x.etat === "genre" ? "Valeur proposée d’après le genre : OK pour l’enregistrer dans la fiche" : undefined} style={{ fontSize: 11.5, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0, color: x.etat === "manque" ? C.danger : C.mute }}>{grille ? (x.etat === "genre" ? "proposé (genre)" : x.etat === "manque" ? "inconnu" : "dans la fiche") : <>{lib}{x.etat === "genre" ? " · proposé" : x.etat === "manque" ? " · inconnu" : ""}</>}</span>
-            {x.etat === "fiche" ? <span style={{ fontSize: 13.5, color: C.mute, padding: "7px 0" }}>{x.aff}</span> : <span style={{ display: "flex", gap: 6 }}>
+            <span title={x.etat === "genre" ? "Valeur proposée d’après le genre : OK pour l’enregistrer dans la fiche" : undefined} style={{ fontSize: 11.5, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0, color: x.etat === "manque" ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-mute, ${C.mute})` }}>{grille ? (x.etat === "genre" ? "proposé (genre)" : x.etat === "manque" ? "inconnu" : "dans la fiche") : <>{lib}{x.etat === "genre" ? " · proposé" : x.etat === "manque" ? " · inconnu" : ""}</>}</span>
+            {x.etat === "fiche" ? <span style={{ fontSize: 13.5, color: `var(--ct-C-mute, ${C.mute})`, padding: "7px 0" }}>{x.aff}</span> : <span style={{ display: "flex", gap: 6 }}>
                 {k === "substrat" ? <select value={v} onChange={(e) => setV(e.target.value)} style={st}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} · {SUB_COURT[n]}</option>)}</select>
                     : k === "expo" ? <select value={v} onChange={(e) => setV(e.target.value)} style={st}>{EXPOS.map((n) => <option key={n} value={n}>{n}</option>)}</select>
                     : <><input value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") valider() }} placeholder="?" list={k === "pays" ? `pv-${p.id}` : undefined} inputMode={k === "temp" ? "numeric" : undefined} style={st} />{k === "pays" && <datalist id={`pv-${p.id}`}>{choixPays.map((c) => <option key={c} value={c} />)}</datalist>}</>}
@@ -1475,84 +1475,84 @@ function PanneauEtiquettes({ etroit, liste, plantes, vue, auteur, genres, client
     }
     const ligne: React.CSSProperties = { display: "flex", gap: 8, alignItems: "center", fontSize: 14, cursor: "pointer" }
     return (
-        <div style={{ ...box, border: `1px solid ${C.accent}` }}>
+        <div style={{ ...box, border: `1px solid var(--cl-C-accent, ${C.accent})` }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
                 <h3 style={{ fontFamily: serif, fontSize: 22, margin: 0, fontWeight: 600 }}>Étiquettes à piquer</h3>
-                <button onClick={onFermer} style={{ background: "none", border: "none", color: C.mute, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
+                <button onClick={onFermer} style={{ background: "none", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
             </div>
-            <p style={{ margin: "6px 0 0", fontSize: 14, color: C.mute }}>Planche A4 de 44 étiquettes (gabarit LINAD). Cochez les plantes à imprimer, de la collection comme des semis : la sélection se garde quand on change d’onglet.</p>
+            <p style={{ margin: "6px 0 0", fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Planche A4 de 44 étiquettes (gabarit LINAD). Cochez les plantes à imprimer, de la collection comme des semis : la sélection se garde quand on change d’onglet.</p>
 
             <Etape n={1} titre="Choisir les plantes">
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {([["collection", `Collection (${collectionTriee.length})`], ["semis", `Semis (${semisTries.length})`], ["affichee", `Liste affichée (${liste.length})`]] as [SourceEtq, string][]).map(([k, t]) => (
-                        <button key={k} onClick={() => { setOnglet(k); setLot("") }} style={{ ...petit(), background: onglet === k ? C.accent : "transparent", color: onglet === k ? C.accentDark : C.txt, borderColor: onglet === k ? C.accent : C.line, fontWeight: onglet === k ? 600 : 400 , flex: "1 1 auto", justifyContent: "center", textAlign: "center", padding: "8px 10px", lineHeight: 1.25}}>{t}</button>))}
+                        <button key={k} onClick={() => { setOnglet(k); setLot("") }} style={{ ...petit(), background: onglet === k ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: onglet === k ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: onglet === k ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`, fontWeight: onglet === k ? 600 : 400 , flex: "1 1 auto", justifyContent: "center", textAlign: "center", padding: "8px 10px", lineHeight: 1.25}}>{t}</button>))}
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 230px), 1fr))", gap: 10, marginTop: 10 }}>
                     <input value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher (nom, n° de collecte, localité…)" style={champ} aria-label="Rechercher une plante" />
                     {onglet === "semis" && lots.length > 0 && <select value={lot} onChange={(e) => setLot(e.target.value)} style={champ} aria-label="Lot de semis"><option value="">Tous les lots</option>{lots.map(([d, n]) => <option key={d} value={d}>Semis du {d} ({n})</option>)}</select>}
                     <label style={{ ...ligne, alignSelf: "center" }}><input type="checkbox" style={coche} checked={sansLevee} onChange={(e) => setSansLevee(e.target.checked)} />Masquer les semis sans plant vivant</label>
                 </div>
-                <div style={{ marginTop: 10, border: `1px solid ${C.line}`, maxHeight: 300, overflowY: "auto" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, padding: "8px 12px", borderBottom: `1px solid ${C.line}`, fontSize: 13, color: C.mute, position: "sticky", top: 0, background: C.panel, zIndex: 1 }}>
+                <div style={{ marginTop: 10, border: `1px solid var(--cl-C-line, ${C.line})`, maxHeight: 300, overflowY: "auto" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, padding: "8px 12px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, position: "sticky", top: 0, background: `var(--cb-C-panel, ${C.panel})`, zIndex: 1 }}>
                         <label style={{ ...ligne, fontSize: 13 }}><input type="checkbox" style={coche} checked={tousCoches} onChange={(e) => cocherAffiches(e.target.checked)} />Tout cocher ({base.length} affichée{base.length > 1 ? "s" : ""})</label>
                     </div>
-                    {!base.length && <p style={{ margin: 0, padding: "10px 12px", fontSize: 14, color: C.mute }}>Aucune plante ne correspond.</p>}
+                    {!base.length && <p style={{ margin: 0, padding: "10px 12px", fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Aucune plante ne correspond.</p>}
                     {base.slice(0, 800).map((p) => (
-                        <label key={p.id} style={{ ...ligne, padding: "6px 12px", borderBottom: `1px solid ${C.line}`, background: choix.has(p.id!) ? "rgba(155,189,138,0.10)" : undefined }}>
+                        <label key={p.id} style={{ ...ligne, padding: "6px 12px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, background: choix.has(p.id!) ? "var(--cb-rgba-155-189-138-0p1, rgba(155,189,138,0.10))" : undefined }}>
                             <input type="checkbox" style={coche} checked={choix.has(p.id!)} onChange={() => bascule(p.id!)} />
                             {/* nom sur toute la largeur, détails en dessous, numéro à droite */}
                             <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 1 }}>
                                 <NomEspece p={p} />
-                                {(() => { const d = [p.n_collecte, p.statut === "semis" ? "semé le " + (p.semis || "?") : p.acquis ? "acquise en " + p.acquis : "", paysPlante(p, genres)].filter(Boolean).join(" · "); return d ? <span style={{ fontSize: 12, color: C.mute }}>{d}</span> : null })()}
+                                {(() => { const d = [p.n_collecte, p.statut === "semis" ? "semé le " + (p.semis || "?") : p.acquis ? "acquise en " + p.acquis : "", paysPlante(p, genres)].filter(Boolean).join(" · "); return d ? <span style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})` }}>{d}</span> : null })()}
                             </span>
-                            {p.code && <span style={{ fontSize: 12.5, color: C.mute, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", alignSelf: "stretch", display: "flex", alignItems: "center", paddingLeft: 10, marginLeft: 2, borderLeft: `1px solid ${C.line}`, minWidth: 44, justifyContent: "flex-end" }}>{p.code}</span>}
+                            {p.code && <span style={{ fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", alignSelf: "stretch", display: "flex", alignItems: "center", paddingLeft: 10, marginLeft: 2, borderLeft: `1px solid var(--cl-C-line, ${C.line})`, minWidth: 44, justifyContent: "flex-end" }}>{p.code}</span>}
                         </label>
                     ))}
                 </div>
             </Etape>
 
-            <div style={{ marginTop: 14, padding: "12px 14px", border: `1px solid ${coches.length ? C.accent : C.line}`, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+            <div style={{ marginTop: 14, padding: "12px 14px", border: `1px solid ${coches.length ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
                 <span style={{ fontSize: 15, flex: 1, minWidth: 200 }}>{coches.length
-                    ? <><b>{coches.length} plante{coches.length > 1 ? "s" : ""} sélectionnée{coches.length > 1 ? "s" : ""}</b><span style={{ color: C.mute }}>{" · "}{[nbCol ? `${nbCol} de la collection` : "", nbSem ? `${nbSem} semis` : ""].filter(Boolean).join(" et ")}{" → "}{items.length} étiquette{items.length > 1 ? "s" : ""}</span></>
-                    : <span style={{ color: C.mute }}>Aucune plante sélectionnée : cochez-les dans la liste ci-dessus.</span>}</span>
+                    ? <><b>{coches.length} plante{coches.length > 1 ? "s" : ""} sélectionnée{coches.length > 1 ? "s" : ""}</b><span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>{" · "}{[nbCol ? `${nbCol} de la collection` : "", nbSem ? `${nbSem} semis` : ""].filter(Boolean).join(" et ")}{" → "}{items.length} étiquette{items.length > 1 ? "s" : ""}</span></>
+                    : <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>Aucune plante sélectionnée : cochez-les dans la liste ci-dessus.</span>}</span>
                 {coches.length > 0 && <button style={petit()} onClick={() => setChoix(new Set())}>Vider la sélection</button>}
             </div>
 
             <Etape n={2} titre="Mise en page">
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 230px), 1fr))", gap: 12 }}>
-                    <div><label style={etiquette}>Commencer à l’étiquette</label><input type="number" min={1} max={44} value={debut} onChange={(e) => setDebut(Math.max(1, Math.min(44, Number(e.target.value) || 1)))} style={champ} /><div style={{ fontSize: 12, color: C.mute, marginTop: 4 }}>Pour finir une planche entamée (1 à 22 à gauche, 23 à 44 à droite).</div></div>
-                    <div><label style={etiquette}>Police du texte</label><select value={police} onChange={(e) => choisirPolice(e.target.value)} style={champ}>{POLICES_ETQ.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select><div style={{ fontSize: 12, color: C.mute, marginTop: 4 }}>Le reste de l’étiquette ne change pas.</div></div>
+                    <div><label style={etiquette}>Commencer à l’étiquette</label><input type="number" min={1} max={44} value={debut} onChange={(e) => setDebut(Math.max(1, Math.min(44, Number(e.target.value) || 1)))} style={champ} /><div style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>Pour finir une planche entamée (1 à 22 à gauche, 23 à 44 à droite).</div></div>
+                    <div><label style={etiquette}>Police du texte</label><select value={police} onChange={(e) => choisirPolice(e.target.value)} style={champ}>{POLICES_ETQ.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select><div style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>Le reste de l’étiquette ne change pas.</div></div>
                     <div style={{ display: "grid", gap: 8, alignContent: "start", paddingTop: 18 }}>
                         <label style={ligne}><input type="checkbox" style={coche} checked={selon} onChange={(e) => setSelon(e.target.checked)} />Une étiquette par plant (exemplaires ou vivants)</label>
                         <label style={ligne}><input type="checkbox" style={coche} checked={contours} onChange={(e) => setContours(e.target.checked)} />Imprimer les traits de découpe</label>
                     </div>
                     <div style={{ gridColumn: "1 / -1" }}>
-                        <div style={{ fontSize: 13, color: C.mute, margin: "4px 0 6px" }}>Infos imprimées sur l’étiquette</div>
+                        <div style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, margin: "4px 0 6px" }}>Infos imprimées sur l’étiquette</div>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>
                             {INFOS_ETQ.map(([k, t]) => <label key={k} style={ligne}><input type="checkbox" style={coche} checked={!masquer.includes(k)} onChange={() => basculerInfo(k)} />{t}</label>)}
                         </div>
-                        {masquer.includes("substrat") && <div style={{ fontSize: 12.5, color: C.mute, marginTop: 6 }}>Sans le rond du substrat, le texte prend sa place.</div>}
+                        {masquer.includes("substrat") && <div style={{ fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 6 }}>Sans le rond du substrat, le texte prend sa place.</div>}
                     </div>
                 </div>
             </Etape>
             {coches.length > 0 && <Etape n={3} titre="Vérifier les infos imprimées">
-                {!aVoir.length ? <p style={{ margin: 0, fontSize: 14, color: C.mute }}>Toutes les infos imprimées viennent des fiches.</p> : <>
-                    <p style={{ margin: 0, fontSize: 14, color: C.mute }}>
+                {!aVoir.length ? <p style={{ margin: 0, fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Toutes les infos imprimées viennent des fiches.</p> : <>
+                    <p style={{ margin: 0, fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>
                         {aVoir.length} étiquette{aVoir.length > 1 ? "s" : ""} sur {coches.length} {aVoir.length > 1 ? "ont" : "a"} une info absente de la fiche
-                        {nbGenre ? <> : <span style={{ color: C.txt }}>{nbGenre} proposée{nbGenre > 1 ? "s" : ""} d’après le genre, à confirmer</span></> : null}
-                        {nbManque ? <>{nbGenre ? " et " : " : "}<span style={{ color: C.danger }}>{nbManque} inconnue{nbManque > 1 ? "s" : ""}</span> (imprimée{nbManque > 1 ? "s" : ""} avec « ? » ou sans picto)</> : null}.
+                        {nbGenre ? <> : <span style={{ color: `var(--ct-C-txt, ${C.txt})` }}>{nbGenre} proposée{nbGenre > 1 ? "s" : ""} d’après le genre, à confirmer</span></> : null}
+                        {nbManque ? <>{nbGenre ? " et " : " : "}<span style={{ color: `var(--ct-C-danger, ${C.danger})` }}>{nbManque} inconnue{nbManque > 1 ? "s" : ""}</span> (imprimée{nbManque > 1 ? "s" : ""} avec « ? » ou sans picto)</> : null}.
                         {" "}Complétez ici : c’est enregistré dans la fiche. Une info qu’on ne veut pas imprimer se décoche à l’étape 2.
                     </p>
                     {nbGenre > 0 && <button style={{ ...petit(), marginTop: 10 }} disabled={occupeVerif} onClick={retenirTout}>{occupeVerif ? "Enregistrement…" : nbGenre > 1 ? `Retenir les ${nbGenre} valeurs proposées` : "Retenir la valeur proposée"}</button>}
                     {(() => {
                         const cles = INFOS_VERIF.filter(([k]) => aVoir.some((x) => x.e[k]))
                         const cp = (p: Plante) => (genres[genreDe(p.espece)]?.[3] || "").split("|").map((t) => t.trim()).filter(Boolean)
-                        const nom = (p: Plante) => <span style={{ minWidth: 0, fontSize: 14 }}><NomEspece p={p} />{p.code ? <span style={{ color: C.mute, fontSize: 12.5 }}> · {p.code}</span> : null}{p.origine && !paysDe(p.origine) ? <span style={{ display: "block", fontSize: 12, color: C.mute }}>Localité : {p.origine}</span> : null}</span>
+                        const nom = (p: Plante) => <span style={{ minWidth: 0, fontSize: 14 }}><NomEspece p={p} />{p.code ? <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12.5 }}> · {p.code}</span> : null}{p.origine && !paysDe(p.origine) ? <span style={{ display: "block", fontSize: 12, color: `var(--ct-C-mute, ${C.mute})` }}>Localité : {p.origine}</span> : null}</span>
                         const lignes = aVoir.slice(0, verifTout ? 1000 : 150)
                         // ordinateur : un tableau aligné (une colonne par info) ; téléphone : une carte par étiquette
                         const modele = `minmax(180px, 1.2fr) ${cles.map(([k]) => (k === "temp" ? "minmax(110px, 0.6fr)" : "minmax(160px, 1fr)")).join(" ")}`
-                        return <div style={{ marginTop: 10, border: `1px solid ${C.line}`, maxHeight: verifTout ? "none" : 460, overflowY: "auto" }}>
-                            {!etroit && <div style={{ display: "grid", gridTemplateColumns: modele, gap: 14, padding: "8px 12px", borderBottom: `1px solid ${C.line}`, fontSize: 12, color: C.mute, position: "sticky", top: 0, background: C.panel, zIndex: 1 }}>
+                        return <div style={{ marginTop: 10, border: `1px solid var(--cl-C-line, ${C.line})`, maxHeight: verifTout ? "none" : 460, overflowY: "auto" }}>
+                            {!etroit && <div style={{ display: "grid", gridTemplateColumns: modele, gap: 14, padding: "8px 12px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, position: "sticky", top: 0, background: `var(--cb-C-panel, ${C.panel})`, zIndex: 1 }}>
                                 <span>Plante</span>{cles.map(([k, t]) => <span key={k}>{t}</span>)}
                             </div>}
                             {lignes.map(({ p, e }, i) => (
@@ -1568,7 +1568,7 @@ function PanneauEtiquettes({ etroit, liste, plantes, vue, auteur, genres, client
             </Etape>}
             <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 16 }}>
                 <button style={{ ...bouton(), whiteSpace: "normal", textAlign: "left", maxWidth: "100%" }} onClick={() => imprimer()} disabled={!items.length}>Aperçu et impression ({items.length} étiquette{items.length > 1 ? "s" : ""}, {Math.max(1, Math.ceil((items.length + debut - 1) / 44))} planche{Math.ceil((items.length + debut - 1) / 44) > 1 ? "s" : ""})</button>
-                {msg && <span style={{ fontSize: 14, color: C.danger }}>{msg}</span>}
+                {msg && <span style={{ fontSize: 14, color: `var(--ct-C-danger, ${C.danger})` }}>{msg}</span>}
             </div>
         </div>
     )
@@ -1577,22 +1577,22 @@ function PanneauEtiquettes({ etroit, liste, plantes, vue, auteur, genres, client
 // ---------- mode d’emploi de l’import ----------
 function AideImport({ onModele, onFermer }: { onModele: () => void; onFermer: () => void }) {
     const etape = (n: number, titre: string, texte: React.ReactNode) => (
-        <div style={{ display: "grid", gridTemplateColumns: "28px minmax(0, 1fr)", gap: 10, padding: "10px 0", borderTop: `1px solid ${C.line}` }}>
-            <span style={{ fontFamily: serif, fontSize: 20, color: C.accent, lineHeight: 1.2 }}>{n}</span>
-            <div><div style={{ fontWeight: 600, fontSize: 15 }}>{titre}</div><div style={{ fontSize: 14, color: C.mute, marginTop: 2 }}>{texte}</div></div>
+        <div style={{ display: "grid", gridTemplateColumns: "28px minmax(0, 1fr)", gap: 10, padding: "10px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>
+            <span style={{ fontFamily: serif, fontSize: 20, color: `var(--ct-C-accent, ${C.accent})`, lineHeight: 1.2 }}>{n}</span>
+            <div><div style={{ fontWeight: 600, fontSize: 15 }}>{titre}</div><div style={{ fontSize: 14, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 2 }}>{texte}</div></div>
         </div>
     )
     return (
-        <div style={{ marginTop: 16, border: `1px solid ${C.line}`, background: C.bg, padding: "16px 18px" }}>
+        <div style={{ marginTop: 16, border: `1px solid var(--cl-C-line, ${C.line})`, background: `var(--cb-C-bg, ${C.bg})`, padding: "16px 18px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 6 }}>
                 <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>Comment importer sa collection ?</span>
-                <button onClick={onFermer} style={{ background: "none", border: "none", color: C.mute, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
+                <button onClick={onFermer} style={{ background: "none", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
             </div>
             {etape(1, "Téléchargez le modèle", <>Un fichier Excel avec les bonnes colonnes, deux lignes d’exemple et un onglet « Mode d’emploi ». <button onClick={onModele} style={{ ...petit(true), marginTop: 8, display: "inline-block" }}>Télécharger le modèle Excel</button></>)}
             {etape(2, "Remplissez une ligne par plante", <>Seule la colonne <strong>Espèce</strong> est obligatoire. Mettez <em>Semis</em> dans la colonne Liste pour un lot de graines. Exposition : Soleil, Mi-ombre ou Ombre (ou ☀️ ⛅ ☁️) ; substrat : 1 à 6 (les mélanges de l’article sur les substrats) ; arrosage : 1 à 3 gouttes ; T(°C) : la température minimale.</>)}
             {etape(3, "Importez le fichier", <>Bouton <strong>Importer Excel</strong> ci-dessus. Un aperçu montre ce qui sera ajouté avant d’enregistrer ; les lignes déjà présentes ne sont pas dupliquées.</>)}
             {etape(4, "Vous avez déjà votre propre tableau ?", <>Importez-le tel quel : les colonnes sont reconnues par leur titre (Espèce ou Nom, Origine, T(°C), Semis, Acquis, N° collecte, Taux « 13/20 »…). Si une colonne n’est pas lue, renommez son titre comme dans le modèle.</>)}
-            <div style={{ fontSize: 13, color: C.mute, borderTop: `1px solid ${C.line}`, paddingTop: 10 }}>Pour sauvegarder ou partager votre collection, <strong style={{ color: C.txt }}>Exporter Excel</strong> produit un fichier au même format, réimportable.</div>
+            <div style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 10 }}>Pour sauvegarder ou partager votre collection, <strong style={{ color: `var(--ct-C-txt, ${C.txt})` }}>Exporter Excel</strong> produit un fichier au même format, réimportable.</div>
         </div>
     )
 }
@@ -1601,16 +1601,16 @@ function AideImport({ onModele, onFermer }: { onModele: () => void; onFermer: ()
 function ApercuImport({ imp, onAnnuler, onValider }: { imp: { lignes: Plante[]; maj: { id: string; t_min: number }[]; ignores: string[]; doublons: number }; onAnnuler: () => void; onValider: () => void }) {
     const nC = imp.lignes.filter((p) => p.statut === "collection").length, nS = imp.lignes.length - nC
     return (
-        <div style={{ ...box, border: `1px solid ${C.accent}` }}>
+        <div style={{ ...box, border: `1px solid var(--cl-C-accent, ${C.accent})` }}>
             <h3 style={{ fontFamily: serif, fontSize: 22, margin: "0 0 8px", fontWeight: 600 }}>Aperçu de l’import</h3>
             <p style={{ margin: 0, fontSize: 14 }}>
                 {imp.lignes.length} plante{imp.lignes.length > 1 ? "s" : ""} à ajouter ({nC} en collection, {nS} en semis)
                 {imp.maj.length ? `, ${imp.maj.length} température${imp.maj.length > 1 ? "s" : ""} minimale${imp.maj.length > 1 ? "s" : ""} à mettre à jour` : ""}.
                 {imp.doublons ? ` ${imp.doublons} ligne${imp.doublons > 1 ? "s" : ""} déjà présente${imp.doublons > 1 ? "s" : ""} ignorée${imp.doublons > 1 ? "s" : ""}.` : ""}
             </p>
-            {imp.ignores.length > 0 && <p style={{ margin: "6px 0 0", fontSize: 13, color: C.mute }}>Non reconnu : {imp.ignores.slice(0, 6).join(" ; ")}{imp.ignores.length > 6 ? "…" : ""}</p>}
+            {imp.ignores.length > 0 && <p style={{ margin: "6px 0 0", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>Non reconnu : {imp.ignores.slice(0, 6).join(" ; ")}{imp.ignores.length > 6 ? "…" : ""}</p>}
             {imp.lignes.length > 0 && (
-                <div style={{ overflowX: "auto", marginTop: 12, border: `1px solid ${C.line}`, maxHeight: 300 }}>
+                <div style={{ overflowX: "auto", marginTop: 12, border: `1px solid var(--cl-C-line, ${C.line})`, maxHeight: 300 }}>
                     <table style={{ borderCollapse: "collapse", width: "100%" }}>
                         <thead><tr>{["Espèce", "Liste", "Type", "Origine", "T min", "Semis", "Acquis", "Levées"].map((t) => <th key={t} style={{ ...th, cursor: "default" }}>{t}</th>)}</tr></thead>
                         <tbody>{imp.lignes.slice(0, 50).map((p, i) => (
@@ -1621,7 +1621,7 @@ function ApercuImport({ imp, onAnnuler, onValider }: { imp: { lignes: Plante[]; 
                     </table>
                 </div>
             )}
-            {imp.lignes.length > 50 && <p style={{ margin: "6px 0 0", fontSize: 13, color: C.mute }}>… et {imp.lignes.length - 50} autres lignes.</p>}
+            {imp.lignes.length > 50 && <p style={{ margin: "6px 0 0", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>… et {imp.lignes.length - 50} autres lignes.</p>}
             <div style={{ display: "flex", gap: 8, marginTop: 14, flexWrap: "wrap" }}>
                 <button style={bouton()} onClick={onValider} disabled={!imp.lignes.length && !imp.maj.length}>Importer</button>
                 <button style={bouton(false)} onClick={onAnnuler}>Annuler</button>
@@ -1782,27 +1782,27 @@ function Bourse({ client, email }: { client: any; email: string }) {
     const [q, setQ] = React.useState("")
     const [quoi, setQuoi] = React.useState<"" | "plantes" | "graines">("")
     React.useEffect(() => { client.rpc("echanges").then(({ data, error }: any) => { if (error) setErr(error.message); else setL(data ?? []) }) }, [client])
-    if (err) return <div style={box}><p style={{ margin: 0, color: C.mute }}>{/echanges/.test(err) ? "Le troc sera disponible dès que la base aura été mise à jour par le bureau." : err}</p></div>
-    if (!l) return <div style={box}><p style={{ margin: 0, color: C.mute }}>Chargement du troc…</p></div>
+    if (err) return <div style={box}><p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>{/echanges/.test(err) ? "Le troc sera disponible dès que la base aura été mise à jour par le bureau." : err}</p></div>
+    if (!l) return <div style={box}><p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>Chargement du troc…</p></div>
     const vis = l.filter((x) => (!quoi || (quoi === "plantes" ? x.a_echanger : x.graines_a_donner)) && (!q || sansAccent([x.espece, x.auteur, x.origine, x.n_collecte].join(" ")).includes(sansAccent(q))))
     return (
         <div style={box}>
-            <p style={{ margin: "0 0 12px", color: C.mute, fontSize: 14 }}>Plantes et graines proposées par les adhérents. L’adresse de contact n’apparaît que pour les membres inscrits dans l’annuaire ; sinon, retrouvez-les dans la discussion ou lors d’une sortie.</p>
+            <p style={{ margin: "0 0 12px", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 14 }}>Plantes et graines proposées par les adhérents. L’adresse de contact n’apparaît que pour les membres inscrits dans l’annuaire ; sinon, retrouvez-les dans la discussion ou lors d’une sortie.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une espèce, un adhérent…" style={{ ...champ, flex: "1 1 100%", width: "auto" }} />
                 <div style={{ display: "flex", gap: 6, width: "100%" }}>{([["", "Tout"], ["plantes", "Plantes à échanger"], ["graines", "Graines à donner"]] as const).map(([k, t]) => <button key={k} style={{ ...petit(quoi === k), flex: k ? "1 1 0" : "none", minWidth: 0, padding: k ? "8px 8px" : "8px 16px", lineHeight: 1.25, textAlign: "center", whiteSpace: "normal" }} onClick={() => setQuoi(k)}>{t}</button>)}</div>
             </div>
-            {vis.length === 0 ? <p style={{ margin: 0, color: C.mute }}>Rien de proposé pour l’instant. Cochez « À échanger » ou « Graines à donner » dans votre collection pour lancer le troc.</p> : (
+            {vis.length === 0 ? <p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>Rien de proposé pour l’instant. Cochez « À échanger » ou « Graines à donner » dans votre collection pour lancer le troc.</p> : (
                 <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)" }}>
                     {vis.map((x) => (
-                        <div key={x.id} style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "4px 16px", padding: "11px 0", borderTop: `1px solid ${C.line}` }}>
+                        <div key={x.id} style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "4px 16px", padding: "11px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>
                             <div style={{ minWidth: 0 }}>
-                                <div style={{ fontSize: 15 }}><NomEspece p={x} />{x.exemplaires && x.exemplaires > 1 ? <span style={{ color: C.mute }}> · {x.exemplaires} ex.</span> : null}</div>
-                                <div style={{ fontSize: 13, color: C.mute }}>{[x.type, x.origine, x.n_collecte].filter(Boolean).join(" · ")}</div>
+                                <div style={{ fontSize: 15 }}><NomEspece p={x} />{x.exemplaires && x.exemplaires > 1 ? <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> · {x.exemplaires} ex.</span> : null}</div>
+                                <div style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{[x.type, x.origine, x.n_collecte].filter(Boolean).join(" · ")}</div>
                             </div>
                             <div style={{ fontSize: 13 }}>
-                                <div style={{ color: C.accent, fontWeight: 600 }}>{[x.a_echanger && "À échanger", x.graines_a_donner && "Graines à donner"].filter(Boolean).join(" · ")}</div>
-                                <div>{x.auteur}{x.contact && x.contact !== email.toLowerCase() ? <> · <a href={`mailto:${x.contact}?subject=${encodeURIComponent("Troc ACS : " + x.espece)}`} style={{ color: C.txt }}>Écrire</a></> : x.contact === email.toLowerCase() ? <span style={{ color: C.mute }}> (vous)</span> : null}</div>
+                                <div style={{ color: `var(--ct-C-accent, ${C.accent})`, fontWeight: 600 }}>{[x.a_echanger && "À échanger", x.graines_a_donner && "Graines à donner"].filter(Boolean).join(" · ")}</div>
+                                <div>{x.auteur}{x.contact && x.contact !== email.toLowerCase() ? <> · <a href={`mailto:${x.contact}?subject=${encodeURIComponent("Troc ACS : " + x.espece)}`} style={{ color: `var(--ct-C-txt, ${C.txt})` }}>Écrire</a></> : x.contact === email.toLowerCase() ? <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> (vous)</span> : null}</div>
                             </div>
                         </div>
                     ))}

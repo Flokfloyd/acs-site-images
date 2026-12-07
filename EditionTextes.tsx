@@ -233,7 +233,7 @@ export function PanneauEdition() {
                     {e.apercus[photoCle] && <button style={bouton(true)} onClick={enregistrerPhoto}>Enregistrer</button>}
                     <button style={bouton(false)} onClick={annulerPhoto}>Annuler</button>
                     {e.photos[photoCle] && <button style={bouton(false)} onClick={photoOrigine}>Photo d’origine</button>}
-                    <span style={{ fontSize: 12.5, color: etatMsg.startsWith("Non") ? "var(--token-prYr71iZc, #e08a73)" : MUTE, flexBasis: "100%" }}>{etatMsg || (e.apercus[photoCle] ? "Aperçu sur la page : pas encore enregistrée." : "Pas de personne reconnaissable sans son accord. La photo est réduite automatiquement.")}</span>
+                    <span style={{ fontSize: 12.5, color: etatMsg.startsWith("Non") ? "var(--ct-tok-prYr71iZc, var(--token-prYr71iZc, #e08a73))" : MUTE, flexBasis: "100%" }}>{etatMsg || (e.apercus[photoCle] ? "Aperçu sur la page : pas encore enregistrée." : "Pas de personne reconnaissable sans son accord. La photo est réduite automatiquement.")}</span>
                 </div>
             </div>}
             {cle && <>
@@ -244,7 +244,7 @@ export function PanneauEdition() {
                     <button style={bouton(true)} onClick={enregistrer}>Enregistrer</button>
                     <button style={bouton(false)} onClick={annuler}>Annuler</button>
                     {(modifie || (e.brouillon[cle] != null && e.brouillon[cle] !== o?.defaut)) && o && <button style={bouton(false)} onClick={origine}>Texte d’origine</button>}
-                    <span style={{ fontSize: 12.5, color: etatMsg.startsWith("Non") ? "var(--token-prYr71iZc, #e08a73)" : MUTE }}>{etatMsg || (enCours ? "Aperçu sur la page : pas encore enregistré." : modifie ? "Texte déjà modifié." : "Texte d’origine.")}</span>
+                    <span style={{ fontSize: 12.5, color: etatMsg.startsWith("Non") ? "var(--ct-tok-prYr71iZc, var(--token-prYr71iZc, #e08a73))" : MUTE }}>{etatMsg || (enCours ? "Aperçu sur la page : pas encore enregistré." : modifie ? "Texte déjà modifié." : "Texte d’origine.")}</span>
                 </div>
             </>}
         </div>

@@ -40,12 +40,12 @@ function mvt(r: Ecr, c: string) {
 }
 
 function Msg({ t, err }: { t: string; err?: boolean }) {
-    return t ? <p style={{ marginTop: 10, fontSize: 14, color: err ? C.danger : C.accent }}>{t}</p> : null
+    return t ? <p style={{ marginTop: 10, fontSize: 14, color: err ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})` }}>{t}</p> : null
 }
-const puceStyle = (on: boolean): React.CSSProperties => ({ ...small(), padding: "6px 12px", fontSize: 13, background: on ? C.accent : "transparent", color: on ? C.accentDark : C.txt, borderColor: on ? C.accent : C.line })
+const puceStyle = (on: boolean): React.CSSProperties => ({ ...small(), padding: "6px 12px", fontSize: 13, background: on ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: on ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: on ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})` })
 const Titre = ({ t, sous, droite }: { t: string; sous?: string; droite?: React.ReactNode }) => (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
-        <div><span style={{ ...label, margin: 0 }}>{t}</span>{sous && <span style={{ display: "block", color: C.mute, fontSize: 13, marginTop: 2 }}>{sous}</span>}</div>{droite}
+        <div><span style={{ ...label, margin: 0 }}>{t}</span>{sous && <span style={{ display: "block", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13, marginTop: 2 }}>{sous}</span>}</div>{droite}
     </div>
 )
 
@@ -53,23 +53,23 @@ const Titre = ({ t, sous, droite }: { t: string; sous?: string; droite?: React.R
 function Tableau({ entetes, lignes, total, alignes, min }: { entetes: string[]; lignes: React.ReactNode[][]; total?: React.ReactNode[]; alignes?: ("g" | "d")[]; min?: number[] }) {
     const mins = min || [150]
     const al = (i: number) => (alignes ? alignes[i] : i === 0 ? "g" : "d")
-    const cell = (i: number, fort = false): React.CSSProperties => ({ padding: "7px 10px", borderTop: `1px solid ${C.line}`, textAlign: al(i) === "d" ? "right" : "left", fontVariantNumeric: "tabular-nums", whiteSpace: al(i) === "d" ? "nowrap" : "normal", fontWeight: fort ? 700 : 400, verticalAlign: "top", minWidth: mins[i] })
+    const cell = (i: number, fort = false): React.CSSProperties => ({ padding: "7px 10px", borderTop: `1px solid var(--cl-C-line, ${C.line})`, textAlign: al(i) === "d" ? "right" : "left", fontVariantNumeric: "tabular-nums", whiteSpace: al(i) === "d" ? "nowrap" : "normal", fontWeight: fort ? 700 : 400, verticalAlign: "top", minWidth: mins[i] })
     return <div style={{ overflowX: "auto", margin: "0 -10px" }}>
         <table style={{ width: "100%", minWidth: entetes.reduce((t, _, i) => t + (mins[i] || 96), 0), borderCollapse: "collapse", fontSize: 14 }}>
-            <thead><tr>{entetes.map((e, i) => <th key={i} style={{ ...cell(i), borderTop: "none", color: C.mute, fontWeight: 400, fontSize: 12.5 }}>{e}</th>)}</tr></thead>
+            <thead><tr>{entetes.map((e, i) => <th key={i} style={{ ...cell(i), borderTop: "none", color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400, fontSize: 12.5 }}>{e}</th>)}</tr></thead>
             <tbody>{lignes.map((l, k) => <tr key={k}>{l.map((c, i) => <td key={i} style={cell(i)}>{c}</td>)}</tr>)}
-                {total && <tr>{total.map((c, i) => <td key={i} style={{ ...cell(i, true), borderTop: `2px solid ${C.line}` }}>{c}</td>)}</tr>}</tbody>
+                {total && <tr>{total.map((c, i) => <td key={i} style={{ ...cell(i, true), borderTop: `2px solid var(--cl-C-line, ${C.line})` }}>{c}</td>)}</tr>}</tbody>
         </table>
     </div>
 }
 const Var = ({ n, n1, inverse = false }: { n: number; n1: number; inverse?: boolean }) => {
     const v = variation(n, n1)
-    if (v == null) return <span style={{ color: C.mute }}>—</span>
+    if (v == null) return <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>—</span>
     const bon = inverse ? v <= 0 : v >= 0
-    return <span style={{ color: C.mute }}><span aria-hidden style={{ color: v === 0 ? C.mute : bon ? C.accent : C.danger }}>{v > 0 ? "▲" : v < 0 ? "▼" : "="}</span> {v > 0 ? "+" : ""}{v} %</span>
+    return <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}><span aria-hidden style={{ color: v === 0 ? `var(--ct-C-mute, ${C.mute})` : bon ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-danger, ${C.danger})` }}>{v > 0 ? "▲" : v < 0 ? "▼" : "="}</span> {v > 0 ? "+" : ""}{v} %</span>
 }
 
-const Lien = ({ onClick, children }: { onClick: () => void; children: React.ReactNode }) => <button onClick={onClick} style={{ all: "unset", cursor: "pointer", textDecoration: "underline", textDecorationColor: "rgba(246,240,230,0.3)", textUnderlineOffset: 3 }}>{children}</button>
+const Lien = ({ onClick, children }: { onClick: () => void; children: React.ReactNode }) => <button onClick={onClick} style={{ all: "unset", cursor: "pointer", textDecoration: "underline", textDecorationColor: "var(--ct-rgba-246-240-230-0p3, rgba(246,240,230,0.3))", textUnderlineOffset: 3 }}>{children}</button>
 
 // impression propre (ou PDF via « Enregistrer en PDF ») d'un état comptable
 function imprimer(titre: string, html: string) {
@@ -185,7 +185,7 @@ export default function ComptaAdmin({ moi, vue: vueExt, setVue: setVueExt }: { m
                     <button style={small()} onClick={() => setExo(exo - 1)} aria-label="Exercice précédent">‹</button>
                     <h3 style={{ ...h2, fontSize: 22, margin: "0 8px" }}>Exercice {exo}</h3>
                     <button style={small()} onClick={() => setExo(exo + 1)} aria-label="Exercice suivant">›</button>
-                    {exo !== new Date().getFullYear() && <button style={{ ...small(), color: C.mute }} onClick={() => setExo(new Date().getFullYear())}>Revenir à {new Date().getFullYear()}</button>}
+                    {exo !== new Date().getFullYear() && <button style={{ ...small(), color: `var(--ct-C-mute, ${C.mute})` }} onClick={() => setExo(new Date().getFullYear())}>Revenir à {new Date().getFullYear()}</button>}
                 </div>
                 {!vueExt && <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{VUES.map(([k, t]) => <button key={k} onClick={() => setVue(k)} style={{ ...puceStyle(vue === k), padding: "8px 14px", fontSize: 14, fontWeight: 600 }}>{t}</button>)}</div>}
             </div>
@@ -257,10 +257,10 @@ function Bord(c: Ctx & { exporterAssoConnect: () => void }) {
     const verif = ecr.filter(aVerifier)
 
     const tuile = (t: string, v: number, n1v: number | null, inverse = false, fort = false) => (
-        <div key={t} style={{ background: C.panel, padding: "16px 18px" }}>
-            <div style={{ fontSize: 12.5, color: C.mute }}>{t}</div>
-            <div style={{ fontFamily: serif, fontSize: fort ? 30 : 26, fontWeight: 600, color: C.txt, margin: "2px 0" }}>{euros(v)}</div>
-            {n1v != null && <div style={{ fontSize: 12.5 }}><Var n={v} n1={n1v} inverse={inverse} /> <span style={{ color: C.mute }}>({euros(n1v)} en {exo - 1})</span></div>}
+        <div key={t} style={{ background: `var(--cb-C-panel, ${C.panel})`, padding: "16px 18px" }}>
+            <div style={{ fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>{t}</div>
+            <div style={{ fontFamily: serif, fontSize: fort ? 30 : 26, fontWeight: 600, color: `var(--ct-C-txt, ${C.txt})`, margin: "2px 0" }}>{euros(v)}</div>
+            {n1v != null && <div style={{ fontSize: 12.5 }}><Var n={v} n1={n1v} inverse={inverse} /> <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>({euros(n1v)} en {exo - 1})</span></div>}
         </div>
     )
     return <>
@@ -268,11 +268,11 @@ function Bord(c: Ctx & { exporterAssoConnect: () => void }) {
             <p style={{ ...muted, fontSize: 13.5 }}>Chiffres {periode}.</p>
             {c.peut && <button className="acs-em-action" style={btn()} onClick={() => c.ouvrirJournal({ nouveau: true })}>+ Nouvelle écriture</button>}
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 1, background: C.line, border: `1px solid ${C.line}` }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 1, background: `var(--cb-C-line, ${C.line})`, border: `1px solid var(--cl-C-line, ${C.line})` }}>
             {tuile("Recettes", rec, rec1)}{tuile("Dépenses", dep, dep1, true)}{tuile("Résultat", rec - dep, rec1 - dep1, false, true)}{tuile(enCours ? "Trésorerie aujourd’hui" : "Trésorerie au 31 décembre", tresoTot, tresoN1)}
         </div>
-        {(verif.length > 0 || notes.length > 0) && <div style={{ ...box, borderColor: "#d7b56d", padding: "14px 18px" }}>
-            <span style={{ ...label, color: "#d7b56d" }}>Points d’attention</span>
+        {(verif.length > 0 || notes.length > 0) && <div style={{ ...box, borderColor: "var(--cl-d7b56d, #d7b56d)", padding: "14px 18px" }}>
+            <span style={{ ...label, color: "var(--ct-d7b56d, #d7b56d)" }}>Points d’attention</span>
             {notes.length > 0 && <p style={{ margin: "4px 0", fontSize: 14 }}>⚠ {notes.length} note{notes.length > 1 ? "s" : ""} de frais à rembourser ({euros(notes.reduce((s, r) => s + Number(r.montant), 0))}) : {[...new Set(notes.map((r) => r.avance_par))].join(", ")}.</p>}
             {verif.length > 0 && <p style={{ margin: "4px 0", fontSize: 14 }}>⚠ {verif.length} écriture{verif.length > 1 ? "s" : ""} sans compte de trésorerie (règlement non retrouvé à l’import) : à compléter ou à laisser si la somme n’a jamais été encaissée.</p>}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 6 }}>
@@ -294,7 +294,7 @@ function Bord(c: Ctx & { exporterAssoConnect: () => void }) {
         <div style={box}>
             <Titre t="Résultat par activité" sous="Renseignez « Activité » à la saisie (Salon, Adhésions, Voyages…) pour suivre chaque activité." />
             {acts.size === 0 ? <p style={muted}>Aucune écriture.</p> : <Tableau entetes={["Activité", "Recettes", "Dépenses", "Résultat", `Résultat ${exo - 1}`]}
-                lignes={[...acts].filter(([, x]) => x.r || x.d).sort((a, b) => (b[1].r - b[1].d) - (a[1].r - a[1].d)).map(([k, x]) => [<Lien onClick={() => c.ouvrirJournal({ act: k === "Non affecté" ? "" : k })}>{k}</Lien>, euros(x.r), euros(x.d), <b style={{ color: x.r - x.d < 0 ? C.danger : C.txt }}>{euros(x.r - x.d)}</b>, <span style={{ color: C.mute }}>{x.p ? euros(x.p) : "—"}</span>])}
+                lignes={[...acts].filter(([, x]) => x.r || x.d).sort((a, b) => (b[1].r - b[1].d) - (a[1].r - a[1].d)).map(([k, x]) => [<Lien onClick={() => c.ouvrirJournal({ act: k === "Non affecté" ? "" : k })}>{k}</Lien>, euros(x.r), euros(x.d), <b style={{ color: x.r - x.d < 0 ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-txt, ${C.txt})` }}>{euros(x.r - x.d)}</b>, <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>{x.p ? euros(x.p) : "—"}</span>])}
                 total={["Total", euros(rec), euros(dep), euros(rec - dep), ""]} />}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 16 }}>
@@ -355,7 +355,7 @@ function AReprendre(c: Ctx) {
         return () => { fini = true }
     }, [c.exo, c.tout])
     if (!liste || (!liste.length && !msg)) return null
-    if (!liste.length) return <div style={{ ...box, borderColor: C.accent, padding: "12px 18px" }}><p style={{ margin: 0, color: C.accent, fontSize: 14 }}>✓ {msg} Tous les paiements notés ailleurs sont maintenant dans le journal.</p></div>
+    if (!liste.length) return <div style={{ ...box, borderColor: `var(--cl-C-accent, ${C.accent})`, padding: "12px 18px" }}><p style={{ margin: 0, color: `var(--ct-C-accent, ${C.accent})`, fontSize: 14 }}>✓ {msg} Tous les paiements notés ailleurs sont maintenant dans le journal.</p></div>
     const n = Object.keys(coches).length
     const reprendre = async () => {
         const rows = Object.values(coches).map((p) => ({ le: p.le, sens: "recette", libelle: p.libelle, montant: p.montant, compte: p.compte, tresorerie: p.tresorerie, tiers: p.tiers || null, evenement: p.origine === "Adhésion" ? "Adhésions" : p.origine === "Exposant du salon" ? "SALON de BÉDÉE" : null, categorie: c.nom(p.compte), note: `Repris de : ${p.origine} · réf ${p.ref}` }))
@@ -365,21 +365,21 @@ function AReprendre(c: Ctx) {
     }
     const tresos = c.plan.filter((p) => p.classe === 5 && p.actif), postes = c.plan.filter((p) => p.classe === 7 && p.actif)
     const maj = (p: Paiement, k: keyof Paiement, v: string) => { p[k] = v as never; setListe([...liste]); if (coches[p.ref]) setCoches({ ...coches, [p.ref]: p }) }
-    return <div style={{ ...box, borderColor: C.accent }}>
+    return <div style={{ ...box, borderColor: `var(--cl-C-accent, ${C.accent})` }}>
         <Titre t={`À reprendre dans le journal (${liste.length})`} sous={`Paiements notés ailleurs dans le site (adhésions, dons, inscriptions, exposants) et absents du journal : ${euros(liste.reduce((x, p) => x + p.montant, 0))}`}
             droite={<button style={small()} onClick={() => setOuvert(!ouvert)}>{ouvert ? "Replier" : "Voir et reprendre"}</button>} />
         {ouvert && <>
             <p style={{ ...muted, fontSize: 13, margin: "0 0 8px" }}>Cochez, vérifiez le poste et le compte d’encaissement (proposés d’après le moyen de paiement), puis reprenez : une recette est créée pour chacun, sans double saisie.</p>
-            <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13.5, margin: "6px 0" }}><input type="checkbox" checked={n === liste.length} onChange={(e) => setCoches(e.target.checked ? Object.fromEntries(liste.map((p) => [p.ref, p])) : {})} style={{ accentColor: C.accent }} />Tout cocher</label>
-            {liste.map((p) => <div key={p.ref} style={{ display: "grid", gridTemplateColumns: "20px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 90px", gap: 8, alignItems: "center", padding: "6px 0", borderTop: `1px solid ${C.line}`, fontSize: 13.5 }}>
-                <input type="checkbox" checked={!!coches[p.ref]} onChange={() => { const x = { ...coches }; if (x[p.ref]) delete x[p.ref]; else x[p.ref] = p; setCoches(x) }} style={{ accentColor: C.accent }} aria-label={`Reprendre ${p.libelle}`} />
-                <span style={{ minWidth: 0 }}>{p.libelle}<span style={{ display: "block", color: C.mute, fontSize: 12.5 }}>{new Date(p.le).toLocaleDateString("fr-FR")} · {p.origine} · {p.tiers}</span></span>
+            <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13.5, margin: "6px 0" }}><input type="checkbox" checked={n === liste.length} onChange={(e) => setCoches(e.target.checked ? Object.fromEntries(liste.map((p) => [p.ref, p])) : {})} style={{ accentColor: `var(--cb-C-accent, ${C.accent})` }} />Tout cocher</label>
+            {liste.map((p) => <div key={p.ref} style={{ display: "grid", gridTemplateColumns: "20px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 90px", gap: 8, alignItems: "center", padding: "6px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 13.5 }}>
+                <input type="checkbox" checked={!!coches[p.ref]} onChange={() => { const x = { ...coches }; if (x[p.ref]) delete x[p.ref]; else x[p.ref] = p; setCoches(x) }} style={{ accentColor: `var(--cb-C-accent, ${C.accent})` }} aria-label={`Reprendre ${p.libelle}`} />
+                <span style={{ minWidth: 0 }}>{p.libelle}<span style={{ display: "block", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12.5 }}>{new Date(p.le).toLocaleDateString("fr-FR")} · {p.origine} · {p.tiers}</span></span>
                 <select style={{ ...champ, padding: "5px 6px", fontSize: 13 }} value={p.compte} onChange={(e) => maj(p, "compte", e.target.value)} aria-label="Poste">{postes.map((x) => <option key={x.compte} value={x.compte}>{x.compte} · {x.intitule}</option>)}{!postes.some((x) => x.compte === p.compte) && <option value={p.compte}>{p.compte}</option>}</select>
                 <select style={{ ...champ, padding: "5px 6px", fontSize: 13 }} value={p.tresorerie} onChange={(e) => maj(p, "tresorerie", e.target.value)} aria-label="Encaissé sur">{tresos.map((x) => <option key={x.compte} value={x.compte}>{nomTreso(x.intitule)}</option>)}</select>
                 <span style={{ ...TAB, fontWeight: 600 }}>{euros(p.montant)}</span>
             </div>)}
             {c.peut && <button style={{ ...btn(), marginTop: 12 }} disabled={!n} onClick={reprendre}>Reprendre {n || ""} paiement{n > 1 ? "s" : ""} dans le journal</button>}
-            {msg && <p style={{ marginTop: 8, fontSize: 14, color: C.accent }}>{msg}</p>}
+            {msg && <p style={{ marginTop: 8, fontSize: 14, color: `var(--ct-C-accent, ${C.accent})` }}>{msg}</p>}
         </>}
     </div>
 }
@@ -441,7 +441,7 @@ function Etats(c: Ctx) {
     const csvResultat = () => exporter(`compte-de-resultat-acs-${exo}.csv`, ["Type", "Compte", "Intitulé", String(exo), String(exo - 1)], [
         ...pr.comptes.map((k) => ["Produit", k, nom(k), e2(pr.a.get(k) || 0), e2(pr.b.get(k) || 0)]), ["Produit", "", "Total produits", e2(pr.ta), e2(pr.tb)],
         ...ch.comptes.map((k) => ["Charge", k, nom(k), e2(ch.a.get(k) || 0), e2(ch.b.get(k) || 0)]), ["Charge", "", "Total charges", e2(ch.ta), e2(ch.tb)], ["", "", "Résultat", e2(resN), e2(resN1)]])
-    const lignesBloc = (b: ReturnType<typeof bloc>, inverse: boolean) => b.comptes.map((k) => [<span><span style={{ color: C.mute, fontSize: 12.5 }}>{k}</span> {nom(k)}</span>, euros(b.a.get(k) || 0), <span style={{ color: C.mute }}>{euros(b.b.get(k) || 0)}</span>, <Var n={b.a.get(k) || 0} n1={b.b.get(k) || 0} inverse={inverse} />])
+    const lignesBloc = (b: ReturnType<typeof bloc>, inverse: boolean) => b.comptes.map((k) => [<span><span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12.5 }}>{k}</span> {nom(k)}</span>, euros(b.a.get(k) || 0), <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>{euros(b.b.get(k) || 0)}</span>, <Var n={b.a.get(k) || 0} n1={b.b.get(k) || 0} inverse={inverse} />])
 
     return <>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{([["resultat", "Compte de résultat"], ["livre", "Grand livre"], ["balance", "Balance des comptes"]] as const).map(([k, t]) => <button key={k} onClick={() => setSous(k)} style={puceStyle(sous === k)}>{t}</button>)}</div>
@@ -451,9 +451,9 @@ function Etats(c: Ctx) {
             <Tableau entetes={["Compte", String(exo), String(exo - 1), "Évolution"]} lignes={lignesBloc(pr, false)} total={["Total des produits", euros(pr.ta), euros(pr.tb), <Var n={pr.ta} n1={pr.tb} />]} />
             <h4 style={{ margin: "22px 0 4px", fontSize: 15 }}>Charges (dépenses)</h4>
             <Tableau entetes={["Compte", String(exo), String(exo - 1), "Évolution"]} lignes={lignesBloc(ch, true)} total={["Total des charges", euros(ch.ta), euros(ch.tb), <Var n={ch.ta} n1={ch.tb} inverse />]} />
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginTop: 18, padding: "12px 14px", background: C.bg, border: `1px solid ${C.line}` }}>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginTop: 18, padding: "12px 14px", background: `var(--cb-C-bg, ${C.bg})`, border: `1px solid var(--cl-C-line, ${C.line})` }}>
                 <b style={{ fontFamily: serif, fontSize: 18 }}>Résultat de l’exercice</b>
-                <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{euros(resN)} <span style={{ fontSize: 13, color: C.mute, fontFamily: "inherit", fontWeight: 400 }}>({euros(resN1)} en {exo - 1})</span></span>
+                <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{euros(resN)} <span style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, fontFamily: "inherit", fontWeight: 400 }}>({euros(resN1)} en {exo - 1})</span></span>
             </div>
             <p style={{ ...muted, fontSize: 12.5, marginTop: 10 }}>{resN >= 0 ? "Excédent" : "Déficit"} de l’exercice. Les virements entre comptes de l’association n’entrent pas dans le résultat.{sansPoste.length ? ` ${sansPoste.length} règlement(s) sans poste (${euros(sansPoste.reduce((s, r) => s + signe(r), 0))}) ne sont pas comptés : voir le journal.` : ""}</p>
         </div>}
@@ -463,15 +463,15 @@ function Etats(c: Ctx) {
                 {[5, 6, 7].map((k) => <optgroup key={k} label={k === 5 ? "Trésorerie" : k === 6 ? "Dépenses" : "Recettes"}>{comptesActifs.filter((x) => x[0] === String(k)).map((x) => <option key={x} value={x}>{x} · {nom(x)}</option>)}</optgroup>)}
             </select>
             <Tableau entetes={["Date", "Libellé", "Débit", "Crédit", "Solde"]} alignes={["g", "g", "d", "d", "d"]} min={[64, 190]}
-                lignes={[...(est5 ? [[`1er janv.`, <i style={{ color: C.mute }}>Solde d’ouverture</i>, "", "", euros(ouv)]] : []), ...lignesLivre.map((l) => [
-                    <span style={{ whiteSpace: "nowrap", color: C.mute }}>{new Date(l.r.le).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>,
-                    <span>{l.r.libelle}{(l.r.tiers || l.r.evenement) && <span style={{ display: "block", color: C.mute, fontSize: 12.5 }}>{[l.r.tiers, l.r.evenement].filter(Boolean).join(" · ")}</span>}</span>,
+                lignes={[...(est5 ? [[`1er janv.`, <i style={{ color: `var(--ct-C-mute, ${C.mute})` }}>Solde d’ouverture</i>, "", "", euros(ouv)]] : []), ...lignesLivre.map((l) => [
+                    <span style={{ whiteSpace: "nowrap", color: `var(--ct-C-mute, ${C.mute})` }}>{new Date(l.r.le).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>,
+                    <span>{l.r.libelle}{(l.r.tiers || l.r.evenement) && <span style={{ display: "block", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12.5 }}>{[l.r.tiers, l.r.evenement].filter(Boolean).join(" · ")}</span>}</span>,
                     l.d ? euros(l.d) : "", l.cr ? euros(l.cr) : "", euros(l.s)])]}
                 total={["", `${lignesLivre.length} mouvement${lignesLivre.length > 1 ? "s" : ""}`, euros(totD), euros(totC), euros((est5 ? ouv : 0) + totD - totC)]} />
         </div>}
         {sous === "balance" && <div style={box}>
             <Titre t={`Balance des comptes ${exo}`} sous="Total des débits et des crédits de chaque compte sur l’exercice (hors soldes d’ouverture)" droite={<button style={small()} onClick={() => exporter(`balance-acs-${exo}.csv`, ["Compte", "Intitulé", "Débit", "Crédit", "Solde"], balL.map(([k, [d, cr]]) => [k, nom(k), e2(d), e2(cr), e2(d - cr)]))}>Exporter (Excel)</button>} />
-            <Tableau entetes={["Compte", "Débit", "Crédit", "Solde"]} lignes={balL.map(([k, [d, cr]]) => [<button onClick={() => { setCpt(k); setSous("livre") }} style={{ all: "unset", cursor: "pointer" }} title="Voir le grand livre"><span style={{ color: C.mute, fontSize: 12.5 }}>{k}</span> {nom(k)}</button>, euros(d), euros(cr), <span style={{ color: C.mute }}>{euros(d - cr)}</span>])}
+            <Tableau entetes={["Compte", "Débit", "Crédit", "Solde"]} lignes={balL.map(([k, [d, cr]]) => [<button onClick={() => { setCpt(k); setSous("livre") }} style={{ all: "unset", cursor: "pointer" }} title="Voir le grand livre"><span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12.5 }}>{k}</span> {nom(k)}</button>, euros(d), euros(cr), <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>{euros(d - cr)}</span>])}
                 total={["Total", euros(balL.reduce((s, x) => s + x[1][0], 0)), euros(balL.reduce((s, x) => s + x[1][1], 0)), ""]} />
             <p style={{ ...muted, fontSize: 12.5, marginTop: 8 }}>Cliquez sur un compte pour ouvrir son grand livre.</p>
         </div>}
@@ -493,11 +493,11 @@ function Historique(c: Ctx) {
             <Colonnes cats={ans.map(String)} series={[{ nom: "Recettes", couleur: SERIE.recettes, valeurs: rec }, { nom: "Dépenses", couleur: SERIE.depenses, valeurs: dep }]} hauteur={240} titreBulle={(i) => `Exercice ${ans[i]}`} /></div>
         <div style={box}><Titre t="Synthèse par exercice" droite={<button style={small()} onClick={() => exporter("historique-acs.csv", ["Exercice", "Recettes", "Dépenses", "Résultat", "Trésorerie au 31/12"], ans.map((y, i) => [y, e2(rec[i]), e2(dep[i]), e2(rec[i] - dep[i]), e2(tresoFin[i])]))}>Exporter (Excel)</button>} />
             <Tableau entetes={["Exercice", "Recettes", "Dépenses", "Résultat", "Trésorerie au 31 déc."]} lignes={ans.map((y, i) => [
-                <button onClick={() => c.choisir(y)} style={{ all: "unset", cursor: "pointer", textDecoration: "underline", textDecorationColor: C.line, textUnderlineOffset: 3 }} title={`Ouvrir le tableau de bord ${y}`}>{y}{y === new Date().getFullYear() ? <span style={{ color: C.mute }}> (en cours)</span> : ""}</button>,
-                euros(rec[i]), euros(dep[i]), <b style={{ color: rec[i] - dep[i] < 0 ? C.danger : C.txt }}>{euros(rec[i] - dep[i])}</b>, euros(tresoFin[i])])} />
+                <button onClick={() => c.choisir(y)} style={{ all: "unset", cursor: "pointer", textDecoration: "underline", textDecorationColor: `var(--ct-C-line, ${C.line})`, textUnderlineOffset: 3 }} title={`Ouvrir le tableau de bord ${y}`}>{y}{y === new Date().getFullYear() ? <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> (en cours)</span> : ""}</button>,
+                euros(rec[i]), euros(dep[i]), <b style={{ color: rec[i] - dep[i] < 0 ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-txt, ${C.txt})` }}>{euros(rec[i] - dep[i])}</b>, euros(tresoFin[i])])} />
         </div>
         <div style={box}><Titre t="Résultat par activité et par année" sous="Recettes moins dépenses de chaque activité" />
-            <Tableau entetes={["Activité", ...ans.map(String)]} lignes={actsTries.map((a) => [a, ...ans.map((y) => { const v = resAct(a, y); return v ? <span style={{ color: v < 0 ? C.danger : C.txt }}>{euros(v)}</span> : <span style={{ color: C.mute }}>—</span> })])}
+            <Tableau entetes={["Activité", ...ans.map(String)]} lignes={actsTries.map((a) => [a, ...ans.map((y) => { const v = resAct(a, y); return v ? <span style={{ color: v < 0 ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-txt, ${C.txt})` }}>{euros(v)}</span> : <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>—</span> })])}
                 total={["Résultat", ...ans.map((y, i) => euros(rec[i] - dep[i]))]} />
         </div>
     </>
@@ -606,13 +606,13 @@ function Saisie(c: Ctx) {
                 {f.note && /Import AssoConnect/.test(f.note) && <p style={{ ...muted, fontSize: 13, margin: "-6px 0 12px" }}>Écriture reprise d’AssoConnect : {f.note.replace(/^Import AssoConnect · /, "")}</p>}
                 <fieldset disabled={!peut} style={{ border: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
                     <div style={{ gridColumn: "1 / -1", display: "flex", gap: 6, flexWrap: "wrap" }}>
-                        {([["depense", "Dépense"], ["recette", "Recette"], ["virement", "Virement interne"]] as const).map(([k, t]) => <button type="button" key={k} onClick={() => setF({ ...f, sens: k, compte: "" })} style={{ ...small(), padding: "8px 14px", fontWeight: 600, background: f.sens === k ? couleur(k) : "transparent", color: f.sens === k ? C.accentDark : C.txt, borderColor: f.sens === k ? couleur(k) : C.line }}>{t}</button>)}
+                        {([["depense", "Dépense"], ["recette", "Recette"], ["virement", "Virement interne"]] as const).map(([k, t]) => <button type="button" key={k} onClick={() => setF({ ...f, sens: k, compte: "" })} style={{ ...small(), padding: "8px 14px", fontWeight: 600, background: f.sens === k ? couleur(k) : "transparent", color: f.sens === k ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: f.sens === k ? couleur(k) : `var(--cl-C-line, ${C.line})` }}>{t}</button>)}
                     </div>
                     <div><span style={label}>Date</span><input type="date" style={champ} value={f.le} onChange={(e) => set("le", e.target.value)} /></div>
                     <div><span style={label}>Montant (€)</span><input type="number" min={0} step={0.01} inputMode="decimal" style={champ} value={f.montant} onChange={(e) => set("montant", e.target.value)} /></div>
                     <div style={{ gridColumn: "1 / -1" }}><span style={label}>Libellé</span><input style={champ} value={f.libelle} onChange={(e) => set("libelle", e.target.value)} placeholder={f.sens === "virement" ? "Dépôt des espèces du salon" : "Achat de ponce, cotisation de…"} /></div>
                     {f.sens !== "virement" && !f.id && <div style={{ gridColumn: "1 / -1" }}>
-                        <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13.5, cursor: "pointer" }}><input type="checkbox" checked={!!vent} onChange={(e) => setVent(e.target.checked ? [{ compte: f.compte || "", montant: String(f.montant || ""), evenement: f.evenement || "" }, { compte: "", montant: "", evenement: f.evenement || "" }] : null)} style={{ accentColor: C.accent }} />Répartir sur plusieurs postes (ex. une facture qui mêle plantes et substrat)</label>
+                        <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13.5, cursor: "pointer" }}><input type="checkbox" checked={!!vent} onChange={(e) => setVent(e.target.checked ? [{ compte: f.compte || "", montant: String(f.montant || ""), evenement: f.evenement || "" }, { compte: "", montant: "", evenement: f.evenement || "" }] : null)} style={{ accentColor: `var(--cb-C-accent, ${C.accent})` }} />Répartir sur plusieurs postes (ex. une facture qui mêle plantes et substrat)</label>
                     </div>}
                     {f.sens !== "virement" && vent ? <div style={{ gridColumn: "1 / -1", display: "grid", gap: 8 }}>
                         {vent.map((v, i) => <div key={i} style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) 110px minmax(0, 1fr) auto", gap: 8, alignItems: "center" }}>
@@ -623,7 +623,7 @@ function Saisie(c: Ctx) {
                         </div>)}
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                             <button type="button" style={small()} onClick={() => setVent([...vent, { compte: "", montant: "", evenement: f.evenement || "" }])}>+ Ajouter une ligne</button>
-                            {(() => { const t = n2(vent.reduce((x, v) => x + (Number(v.montant) || 0), 0)), r = n2(Number(f.montant || 0) - t); return <span style={{ fontSize: 13.5, color: Math.abs(r) < 0.005 && t > 0 ? C.accent : "#d7b56d" }}>Réparti {euros(t)}{Math.abs(r) >= 0.005 ? ` · reste ${euros(r)}` : t > 0 ? " ✓" : ""}</span> })()}
+                            {(() => { const t = n2(vent.reduce((x, v) => x + (Number(v.montant) || 0), 0)), r = n2(Number(f.montant || 0) - t); return <span style={{ fontSize: 13.5, color: Math.abs(r) < 0.005 && t > 0 ? `var(--ct-C-accent, ${C.accent})` : "var(--ct-d7b56d, #d7b56d)" }}>Réparti {euros(t)}{Math.abs(r) >= 0.005 ? ` · reste ${euros(r)}` : t > 0 ? " ✓" : ""}</span> })()}
                         </div>
                         <div><span style={label}>{f.sens === "depense" ? "Payé depuis" : "Encaissé sur"}</span>
                             <select style={champ} value={f.tresorerie || ""} onChange={(e) => set("tresorerie", e.target.value)}><option value="">— Choisir —</option>{tresos.map((p) => <option key={p.compte} value={p.compte}>{nomTreso(p.intitule)}</option>)}</select></div>
@@ -643,10 +643,10 @@ function Saisie(c: Ctx) {
                     <div><span style={label}>Tiers (fournisseur, client…)</span><input style={champ} list="acs-tiers" value={f.tiers || ""} onChange={(e) => set("tiers", e.target.value)} /><datalist id="acs-tiers">{tiersConnus.map((t) => <option key={t} value={t} />)}</datalist></div>
                     <div><span style={label}>Activité (facultatif)</span><input style={champ} list="acs-evts" value={f.evenement || ""} onChange={(e) => set("evenement", e.target.value)} placeholder="SALON de BÉDÉE, Adhésions, Voyages…" /><datalist id="acs-evts">{evts.map((t) => <option key={t} value={t} />)}</datalist></div>
                     {f.sens === "depense" && <div><span style={label}>Note de frais : avancé par</span><input style={champ} value={f.avance_par || ""} onChange={(e) => set("avance_par", e.target.value)} placeholder="Vide si payé par l’association" />
-                        {f.avance_par && <label style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 6, fontSize: 13.5, cursor: "pointer" }}><input type="checkbox" checked={!!f.rembourse} onChange={(e) => set("rembourse", e.target.checked)} style={{ accentColor: C.accent }} />Remboursé</label>}</div>}
+                        {f.avance_par && <label style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 6, fontSize: 13.5, cursor: "pointer" }}><input type="checkbox" checked={!!f.rembourse} onChange={(e) => set("rembourse", e.target.checked)} style={{ accentColor: `var(--cb-C-accent, ${C.accent})` }} />Remboursé</label>}</div>}
                     <div style={{ gridColumn: "1 / -1" }}><span style={label}>Justificatif (photo ou PDF)</span><FichierForm v={f.piece_url} set={(v: any) => set("piece_url", v)} dossier={String(exo)} accept="image/*,application/pdf" taille={1600} prive="justificatifs" /></div>
                     <div style={{ gridColumn: "1 / -1" }}><span style={label}>Note</span><textarea style={{ ...champ, minHeight: 60, resize: "vertical" }} value={f.note || ""} onChange={(e) => set("note", e.target.value)} /></div>
-                    <label style={{ gridColumn: "1 / -1", display: "flex", gap: 8, alignItems: "center", fontSize: 13.5, cursor: "pointer" }}><input type="checkbox" checked={!!f.pointe} onChange={(e) => set("pointe", e.target.checked)} style={{ accentColor: C.accent }} />Pointé : vu sur le relevé de compte</label>
+                    <label style={{ gridColumn: "1 / -1", display: "flex", gap: 8, alignItems: "center", fontSize: 13.5, cursor: "pointer" }}><input type="checkbox" checked={!!f.pointe} onChange={(e) => set("pointe", e.target.checked)} style={{ accentColor: `var(--cb-C-accent, ${C.accent})` }} />Pointé : vu sur le relevé de compte</label>
                 </fieldset>
                 {peut && <div style={{ display: "flex", gap: 10, marginTop: 16, flexWrap: "wrap" }}>
                     <button style={btn()} onClick={() => enregistrer(false)}>Enregistrer</button>
@@ -664,7 +664,7 @@ function Saisie(c: Ctx) {
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                     {([["", "Tout"], ["recette", "Recettes"], ["depense", "Dépenses"], ["virement", "Virements"], ["notes", "Notes de frais"]] as const).map(([k, t]) => <button key={k} onClick={() => setFiltre(k)} style={puceStyle(filtre === k)}>{t}</button>)}
                     <button onClick={() => setFiltre("nonpointe" as any)} style={puceStyle((filtre as any) === "nonpointe")}>Non pointées</button>
-                    {nVerif > 0 && <button onClick={() => setFiltre("verif")} style={{ ...puceStyle(filtre === "verif"), borderColor: filtre === "verif" ? C.accent : "#d7b56d" }}>À vérifier ({nVerif})</button>}
+                    {nVerif > 0 && <button onClick={() => setFiltre("verif")} style={{ ...puceStyle(filtre === "verif"), borderColor: filtre === "verif" ? `var(--cl-C-accent, ${C.accent})` : "var(--cl-d7b56d, #d7b56d)" }}>À vérifier ({nVerif})</button>}
                 </div>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 8, marginBottom: 12 }}>
@@ -674,17 +674,17 @@ function Saisie(c: Ctx) {
                 <select style={champ} value={treso} onChange={(e) => setTreso(e.target.value)} aria-label="Trésorerie"><option value="">Tous les comptes</option>{plan.filter((p) => p.classe === 5 && ecr.some((r) => mvt(r, p.compte))).map((p) => <option key={p.compte} value={p.compte}>{nomTreso(p.intitule)}</option>)}</select>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
-                <p style={{ ...muted, fontSize: 13 }}>{liste.length} écriture{liste.length > 1 ? "s" : ""} · recettes {euros(rec)} · dépenses {euros(dep)} · solde <b style={{ color: C.txt }}>{euros(rec - dep)}</b></p>
+                <p style={{ ...muted, fontSize: 13 }}>{liste.length} écriture{liste.length > 1 ? "s" : ""} · recettes {euros(rec)} · dépenses {euros(dep)} · solde <b style={{ color: `var(--ct-C-txt, ${C.txt})` }}>{euros(rec - dep)}</b></p>
                 <div style={{ display: "flex", gap: 8 }}>
                     {filtresActifs && <button style={small()} onClick={() => { setQ(""); setFiltre(""); setMois(""); setPoste(""); setAct(""); setTreso("") }}>Effacer les filtres</button>}
                     <button style={small()} onClick={exporterListe}>Exporter (Excel)</button>
                 </div>
             </div>
             {peut && liste.length > 0 && <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", padding: "8px 0", fontSize: 13.5 }}>
-                <label style={{ display: "flex", gap: 8, alignItems: "center", cursor: "pointer" }}><input type="checkbox" checked={sel.size > 0 && liste.slice(0, limite).every((r) => sel.has(r.id!))} onChange={(e) => setSel(e.target.checked ? new Set(liste.slice(0, limite).map((r) => r.id!)) : new Set())} style={{ accentColor: C.accent, width: 16, height: 16 }} />Tout sélectionner{liste.length > limite ? ` (les ${limite} affichées)` : ""}</label>
-                {sel.size > 0 && <span style={{ color: C.mute }}>{sel.size} sélectionnée{sel.size > 1 ? "s" : ""}</span>}
+                <label style={{ display: "flex", gap: 8, alignItems: "center", cursor: "pointer" }}><input type="checkbox" checked={sel.size > 0 && liste.slice(0, limite).every((r) => sel.has(r.id!))} onChange={(e) => setSel(e.target.checked ? new Set(liste.slice(0, limite).map((r) => r.id!)) : new Set())} style={{ accentColor: `var(--cb-C-accent, ${C.accent})`, width: 16, height: 16 }} />Tout sélectionner{liste.length > limite ? ` (les ${limite} affichées)` : ""}</label>
+                {sel.size > 0 && <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>{sel.size} sélectionnée{sel.size > 1 ? "s" : ""}</span>}
             </div>}
-            {sel.size > 0 && <div style={{ border: `1px solid ${C.accent}`, padding: 12, margin: "0 0 10px", display: "grid", gap: 10 }}>
+            {sel.size > 0 && <div style={{ border: `1px solid var(--cl-C-accent, ${C.accent})`, padding: 12, margin: "0 0 10px", display: "grid", gap: 10 }}>
                 <b style={{ fontSize: 14 }}>Modifier les {sel.size} écriture{sel.size > 1 ? "s" : ""} sélectionnée{sel.size > 1 ? "s" : ""}</b>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 8 }}>
                     <div style={{ display: "flex", gap: 6 }}><input style={champ} list="acs-evts" placeholder="Activité" value={groupe.act} onChange={(e) => setGroupe({ ...groupe, act: e.target.value })} /><button style={small()} onClick={() => grouper({ evenement: groupe.act.trim() || null }, groupe.act.trim() ? `activité « ${groupe.act.trim()} »` : "activité retirée")}>Appliquer</button></div>
@@ -699,17 +699,17 @@ function Saisie(c: Ctx) {
                 </div>
                 <p style={{ ...muted, fontSize: 12.5 }}>Le poste ne s’applique qu’aux recettes et dépenses ; vérifiez la sélection avant d’appliquer.</p>
             </div>}
-            {filtre === "verif" && <p style={{ fontSize: 13.5, color: "#d7b56d", margin: "4px 0 8px" }}>Ces écritures reprises d’AssoConnect n’ont pas de règlement retrouvé (souvent une vente annulée ou jamais payée). Ouvrez-les pour indiquer le compte d’encaissement si l’argent a bien été reçu.</p>}
+            {filtre === "verif" && <p style={{ fontSize: 13.5, color: "var(--ct-d7b56d, #d7b56d)", margin: "4px 0 8px" }}>Ces écritures reprises d’AssoConnect n’ont pas de règlement retrouvé (souvent une vente annulée ou jamais payée). Ouvrez-les pour indiquer le compte d’encaissement si l’argent a bien été reçu.</p>}
             {liste.length === 0 ? <p style={{ ...muted, fontSize: 14 }}>Aucune écriture.</p> : liste.slice(0, limite).map((r) => (
-                <div key={r.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "8px 0", borderTop: `1px solid ${C.line}`, fontSize: 14, background: sel.has(r.id!) ? "rgba(155,189,138,0.08)" : undefined }}>
-                    {peut && <input type="checkbox" checked={sel.has(r.id!)} onChange={() => setSel((x) => { const n = new Set(x); n.has(r.id!) ? n.delete(r.id!) : n.add(r.id!); return n })} style={{ accentColor: C.accent, width: 16, height: 16, flexShrink: 0 }} aria-label={`Sélectionner ${r.libelle}`} />}
+                <div key={r.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "8px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 14, background: sel.has(r.id!) ? "var(--cb-rgba-155-189-138-0p08, rgba(155,189,138,0.08))" : undefined }}>
+                    {peut && <input type="checkbox" checked={sel.has(r.id!)} onChange={() => setSel((x) => { const n = new Set(x); n.has(r.id!) ? n.delete(r.id!) : n.add(r.id!); return n })} style={{ accentColor: `var(--cb-C-accent, ${C.accent})`, width: 16, height: 16, flexShrink: 0 }} aria-label={`Sélectionner ${r.libelle}`} />}
                     <button onClick={() => { setMsg({ t: "", err: false }); setVent(null); setF({ ...r }); window.scrollTo({ top: 0, behavior: "smooth" }) }} style={{ all: "unset", cursor: "pointer", flex: 1, minWidth: 0, display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>
-                        <span style={{ color: C.mute, fontSize: 13, minWidth: 64, fontVariantNumeric: "tabular-nums" }}>{new Date(r.le).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>
-                        <span style={{ flex: "1 1 220px", minWidth: 0 }}>{r.libelle}{r.tiers ? <span style={{ color: C.mute }}> · {r.tiers}</span> : null}
-                            <span style={{ display: "block", fontSize: 12.5, color: C.mute }}>{r.sens === "virement" ? `${nomTreso(nom(r.tresorerie))} → ${nomTreso(nom(r.compte))}` : `${r.compte ? r.compte + " · " : ""}${nom(r.compte) || r.categorie || "Sans poste"}`}{r.evenement ? ` · ${r.evenement}` : ""}{r.sens !== "virement" && r.tresorerie ? ` · ${nomTreso(nom(r.tresorerie))}` : ""}{r.piece_url ? " · 📎" : ""}{aVerifier(r) ? <span style={{ color: "#d7b56d" }}> · à vérifier</span> : null}</span></span>
+                        <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13, minWidth: 64, fontVariantNumeric: "tabular-nums" }}>{new Date(r.le).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span>
+                        <span style={{ flex: "1 1 220px", minWidth: 0 }}>{r.libelle}{r.tiers ? <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> · {r.tiers}</span> : null}
+                            <span style={{ display: "block", fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>{r.sens === "virement" ? `${nomTreso(nom(r.tresorerie))} → ${nomTreso(nom(r.compte))}` : `${r.compte ? r.compte + " · " : ""}${nom(r.compte) || r.categorie || "Sans poste"}`}{r.evenement ? ` · ${r.evenement}` : ""}{r.sens !== "virement" && r.tresorerie ? ` · ${nomTreso(nom(r.tresorerie))}` : ""}{r.piece_url ? " · 📎" : ""}{aVerifier(r) ? <span style={{ color: "var(--ct-d7b56d, #d7b56d)" }}> · à vérifier</span> : null}</span></span>
                     </button>
-                    {r.avance_par && <button onClick={() => peut && basculerRembourse(r)} title={peut ? "Cliquer pour changer" : undefined} style={{ ...small(), fontSize: 12, padding: "4px 8px", color: r.rembourse ? C.mute : "#d7b56d", borderColor: r.rembourse ? C.line : "#d7b56d", whiteSpace: "nowrap" }}>{r.rembourse ? "Remboursé" : `À rembourser · ${r.avance_par}`}</button>}
-                    <button onClick={() => peut && basculerPointe(r)} title={r.pointe ? "Pointé sur le relevé (cliquer pour retirer)" : "Non pointé (cliquer pour pointer)"} aria-label={r.pointe ? "Pointé" : "Non pointé"} style={{ all: "unset", cursor: peut ? "pointer" : "default", width: 18, textAlign: "center", color: r.pointe ? C.accent : "rgba(246,240,230,0.25)", fontSize: 14 }}>{r.pointe ? "✓" : "○"}</button>
+                    {r.avance_par && <button onClick={() => peut && basculerRembourse(r)} title={peut ? "Cliquer pour changer" : undefined} style={{ ...small(), fontSize: 12, padding: "4px 8px", color: r.rembourse ? `var(--ct-C-mute, ${C.mute})` : "var(--ct-d7b56d, #d7b56d)", borderColor: r.rembourse ? `var(--cl-C-line, ${C.line})` : "var(--cl-d7b56d, #d7b56d)", whiteSpace: "nowrap" }}>{r.rembourse ? "Remboursé" : `À rembourser · ${r.avance_par}`}</button>}
+                    <button onClick={() => peut && basculerPointe(r)} title={r.pointe ? "Pointé sur le relevé (cliquer pour retirer)" : "Non pointé (cliquer pour pointer)"} aria-label={r.pointe ? "Pointé" : "Non pointé"} style={{ all: "unset", cursor: peut ? "pointer" : "default", width: 18, textAlign: "center", color: r.pointe ? `var(--ct-C-accent, ${C.accent})` : "var(--ct-rgba-246-240-230-0p25, rgba(246,240,230,0.25))", fontSize: 14 }}>{r.pointe ? "✓" : "○"}</button>
                     <span style={{ fontWeight: 600, color: couleur(r.sens), fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", minWidth: 86, textAlign: "right" }}>{r.sens === "depense" ? "−" : r.sens === "recette" ? "+" : ""}{euros(r.montant)}</span>
                 </div>
             ))}
@@ -746,31 +746,31 @@ function Budget({ exo, plan, ecr, budgets, peut, recharger }: { exo: number; pla
         return (
             <div style={box}>
                 <span style={label}>{titre}</span>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 10px", fontSize: 13, color: C.mute, padding: "4px 0" }}><span style={{ flex: "1 1 200px" }}>Poste</span><span style={NUMS}><span style={{ width: 92, textAlign: "right" }}>Prévu</span><span style={{ width: 92, textAlign: "right" }}>Réalisé</span><span style={{ width: 46, textAlign: "right" }}>%</span></span></div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 10px", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, padding: "4px 0" }}><span style={{ flex: "1 1 200px" }}>Poste</span><span style={NUMS}><span style={{ width: 92, textAlign: "right" }}>Prévu</span><span style={{ width: 92, textAlign: "right" }}>Réalisé</span><span style={{ width: 46, textAlign: "right" }}>%</span></span></div>
                 {lignes.length === 0 && <p style={{ ...muted, fontSize: 14, padding: "6px 0" }}>Aucun poste budgété. Cochez « Afficher tous les postes » pour en ajouter.</p>}
                 {lignes.map((p) => {
                     const b = budgets[p.compte] || 0, r = reel(p.compte), pc = b ? Math.round((100 * r) / b) : null
                     return (
-                        <div key={p.compte} style={{ display: "flex", flexWrap: "wrap", gap: "2px 10px", alignItems: "center", padding: "6px 0", borderTop: `1px solid ${C.line}`, fontSize: 14 }}>
-                            <span style={{ flex: "1 1 200px", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={`${p.compte} · ${p.intitule}`}><span style={{ color: C.mute, fontSize: 12.5 }}>{p.compte}</span> {p.intitule}</span>
+                        <div key={p.compte} style={{ display: "flex", flexWrap: "wrap", gap: "2px 10px", alignItems: "center", padding: "6px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 14 }}>
+                            <span style={{ flex: "1 1 200px", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={`${p.compte} · ${p.intitule}`}><span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12.5 }}>{p.compte}</span> {p.intitule}</span>
                             <span style={NUMS}>
                                 <input key={`${p.compte}-${b}`} type="number" min={0} step={1} disabled={!peut} defaultValue={b || ""} onBlur={(e) => Number(e.target.value || 0) !== b && majBudget(p.compte, e.target.value)} style={{ ...champ, width: 92, padding: "5px 8px", textAlign: "right" }} aria-label={`Prévu ${p.intitule}`} />
                                 <span style={{ width: 92, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{euros(r)}</span>
-                                <span style={{ width: 46, textAlign: "right", fontVariantNumeric: "tabular-nums", color: pc == null ? C.mute : classe === 6 ? (pc > 100 ? C.danger : C.txt) : (pc >= 100 ? C.accent : C.txt) }}>{pc == null ? "—" : `${pc} %`}</span>
+                                <span style={{ width: 46, textAlign: "right", fontVariantNumeric: "tabular-nums", color: pc == null ? `var(--ct-C-mute, ${C.mute})` : classe === 6 ? (pc > 100 ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-txt, ${C.txt})`) : (pc >= 100 ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-txt, ${C.txt})`) }}>{pc == null ? "—" : `${pc} %`}</span>
                             </span>
                         </div>
                     )
                 })}
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 10px", padding: "7px 0", borderTop: `1px solid ${C.line}`, fontWeight: 700, fontSize: 14 }}><span style={{ flex: "1 1 200px" }}>Total</span><span style={NUMS}><span style={{ width: 92, textAlign: "right" }}>{euros(tp)}</span><span style={{ width: 92, textAlign: "right" }}>{euros(tr)}</span><span style={{ width: 46 }} /></span></div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 10px", padding: "7px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, fontWeight: 700, fontSize: 14 }}><span style={{ flex: "1 1 200px" }}>Total</span><span style={NUMS}><span style={{ width: 92, textAlign: "right" }}>{euros(tp)}</span><span style={{ width: 92, textAlign: "right" }}>{euros(tr)}</span><span style={{ width: 46 }} /></span></div>
             </div>
         )
     }
     const rp = plan.filter((p) => p.classe === 7).reduce((s, p) => s + (budgets[p.compte] || 0), 0), dp = plan.filter((p) => p.classe === 6).reduce((s, p) => s + (budgets[p.compte] || 0), 0)
     return <>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <p style={{ ...muted, fontSize: 14 }}>Résultat prévu : <b style={{ color: rp - dp >= 0 ? C.accent : C.danger }}>{euros(rp - dp)}</b> (recettes {euros(rp)} − dépenses {euros(dp)})</p>
+            <p style={{ ...muted, fontSize: 14 }}>Résultat prévu : <b style={{ color: rp - dp >= 0 ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-danger, ${C.danger})` }}>{euros(rp - dp)}</b> (recettes {euros(rp)} − dépenses {euros(dp)})</p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-                <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13.5, cursor: "pointer" }}><input type="checkbox" checked={tous} onChange={(e) => setTous(e.target.checked)} style={{ accentColor: C.accent }} />Afficher tous les postes</label>
+                <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13.5, cursor: "pointer" }}><input type="checkbox" checked={tous} onChange={(e) => setTous(e.target.checked)} style={{ accentColor: `var(--cb-C-accent, ${C.accent})` }} />Afficher tous les postes</label>
                 {peut && <button style={small()} onClick={reprendre}>Reprendre le réalisé {exo - 1}</button>}
             </div>
         </div>
@@ -807,9 +807,9 @@ function Noms({ tout, peut, recharger }: { tout: Ecr[]; peut: boolean; recharger
             <button style={puceStyle(type === "tiers")} onClick={() => { setType("tiers"); setQ("") }}>Tiers</button>
             <input style={{ ...champ, flex: "1 1 200px", maxWidth: 300 }} placeholder="Rechercher…" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
-        {l.slice(0, limite).map(([k, x]) => <div key={k} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: 10, alignItems: "center", padding: "4px 0", borderTop: `1px solid ${C.line}`, fontSize: 14 }}>
+        {l.slice(0, limite).map(([k, x]) => <div key={k} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: 10, alignItems: "center", padding: "4px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 14 }}>
             <input key={k} disabled={!peut} defaultValue={k} onBlur={(e) => renommer(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur() }} style={{ ...champ, padding: "5px 8px", background: "transparent", border: "1px solid transparent" }} onFocus={(e) => (e.target.style.borderColor = C.line)} aria-label={`Renommer ${k}`} />
-            <span style={{ color: C.mute, fontSize: 12.5, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{x.n} écriture{x.n > 1 ? "s" : ""} · {euros(x.m)} · {x.der.slice(0, 4)}</span>
+            <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12.5, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{x.n} écriture{x.n > 1 ? "s" : ""} · {euros(x.m)} · {x.der.slice(0, 4)}</span>
         </div>)}
         {l.length > limite && <button style={{ ...small(), marginTop: 8 }} onClick={() => setLimite(limite + 100)}>Afficher plus ({l.length - limite})</button>}
         {l.length === 0 && <p style={{ ...muted, fontSize: 14 }}>Aucun.</p>}
@@ -850,30 +850,30 @@ function Plan({ exo, plan, soldes, report, peut, recharger, tout }: { exo: numbe
         <div style={box}>
             <span style={label}>Droit de saisie</span>
             <p style={{ ...muted, fontSize: 13.5, margin: "4px 0 10px" }}>Seuls les administrateurs cochés peuvent saisir et modifier la comptabilité ; les autres administrateurs la consultent. Tant que personne n’est coché, tous les administrateurs peuvent saisir. Tout administrateur peut changer ces cases, par exemple à l’arrivée d’un nouveau trésorier.</p>
-            {admins.map((a) => <label key={a.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "6px 0", borderTop: `1px solid ${C.line}`, fontSize: 14, cursor: "pointer" }}>
-                <input type="checkbox" checked={!!a.saisie_compta} onChange={() => droit(a)} style={{ accentColor: C.accent, width: 16, height: 16 }} />
-                <span>{[a.prenom, a.nom].filter(Boolean).join(" ") || a.email}{a.fonction_bureau ? <span style={{ color: C.mute }}> · {a.fonction_bureau}</span> : null}</span></label>)}
+            {admins.map((a) => <label key={a.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "6px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 14, cursor: "pointer" }}>
+                <input type="checkbox" checked={!!a.saisie_compta} onChange={() => droit(a)} style={{ accentColor: `var(--cb-C-accent, ${C.accent})`, width: 16, height: 16 }} />
+                <span>{[a.prenom, a.nom].filter(Boolean).join(" ") || a.email}{a.fonction_bureau ? <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> · {a.fonction_bureau}</span> : null}</span></label>)}
         </div>
         <div style={box}>
             <span style={label}>Soldes au 1er janvier {exo}</span>
             <p style={{ ...muted, fontSize: 13.5, margin: "4px 0 10px" }}>Par défaut, chaque compte reprend son solde du 31 décembre précédent (affiché en gris). Ne saisissez un montant que pour corriger d’après le relevé bancaire ; videz la case pour revenir au report automatique.</p>
             {plan.filter((p) => p.classe === 5 && (p.actif || soldes[p.compte] != null || Math.abs(report[p.compte] || 0) > 0.004)).map((p) => (
-                <div key={p.compte} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 140px", gap: 10, alignItems: "center", padding: "5px 0", borderTop: `1px solid ${C.line}`, fontSize: 14 }}>
-                    <span>{nomTreso(p.intitule)} <span style={{ color: C.mute, fontSize: 12.5 }}>{p.compte}{soldes[p.compte] == null ? " · report automatique" : " · saisi"}</span></span>
+                <div key={p.compte} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 140px", gap: 10, alignItems: "center", padding: "5px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 14 }}>
+                    <span>{nomTreso(p.intitule)} <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12.5 }}>{p.compte}{soldes[p.compte] == null ? " · report automatique" : " · saisi"}</span></span>
                     <input key={`${p.compte}-${soldes[p.compte]}`} type="number" step={0.01} disabled={!peut} defaultValue={soldes[p.compte] ?? ""} placeholder={(report[p.compte] || 0).toFixed(2)} onBlur={(e) => e.target.value !== String(soldes[p.compte] ?? "") && majSolde(p.compte, e.target.value)} style={{ ...champ, padding: "5px 8px", textAlign: "right" }} aria-label={`Solde au 1er janvier ${p.intitule}`} />
                 </div>
             ))}
         </div>
         <div style={box}>
             <span style={label}>Plan comptable</span>
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "6px 0 10px" }}>{classes.map(([k, t]) => <button key={k} onClick={() => setVoir(k)} style={{ ...small(), padding: "6px 12px", fontSize: 13, background: voir === k ? C.accent : "transparent", color: voir === k ? C.accentDark : C.txt, borderColor: voir === k ? C.accent : C.line }}>{t}</button>)}</div>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "6px 0 10px" }}>{classes.map(([k, t]) => <button key={k} onClick={() => setVoir(k)} style={{ ...small(), padding: "6px 12px", fontSize: 13, background: voir === k ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: voir === k ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: voir === k ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})` }}>{t}</button>)}</div>
             <p style={{ ...muted, fontSize: 13, marginBottom: 6 }}>Décochez les postes inutilisés : ils disparaissent des listes de saisie sans être supprimés.</p>
             {plan.filter((p) => p.classe === voir).map((p) => (
-                <div key={p.compte} style={{ display: "grid", gridTemplateColumns: "24px 70px minmax(0, 1fr) auto", gap: 10, alignItems: "center", padding: "4px 0", borderTop: `1px solid ${C.line}`, fontSize: 14, opacity: p.actif ? 1 : 0.55 }}>
-                    <input type="checkbox" disabled={!peut} checked={p.actif} onChange={() => maj(p, { actif: !p.actif })} style={{ accentColor: C.accent, width: 16, height: 16 }} aria-label={`Utiliser ${p.intitule}`} />
-                    <span style={{ color: C.mute, fontVariantNumeric: "tabular-nums" }}>{p.compte}</span>
+                <div key={p.compte} style={{ display: "grid", gridTemplateColumns: "24px 70px minmax(0, 1fr) auto", gap: 10, alignItems: "center", padding: "4px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 14, opacity: p.actif ? 1 : 0.55 }}>
+                    <input type="checkbox" disabled={!peut} checked={p.actif} onChange={() => maj(p, { actif: !p.actif })} style={{ accentColor: `var(--cb-C-accent, ${C.accent})`, width: 16, height: 16 }} aria-label={`Utiliser ${p.intitule}`} />
+                    <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontVariantNumeric: "tabular-nums" }}>{p.compte}</span>
                     <input key={`${p.compte}-${p.intitule}`} disabled={!peut} defaultValue={p.intitule} onBlur={(e) => e.target.value.trim() && e.target.value.trim() !== p.intitule && maj(p, { intitule: e.target.value.trim() })} style={{ ...champ, padding: "5px 8px", background: "transparent", border: "1px solid transparent" }} />
-                    {peut && !utilises.has(p.compte) ? <button style={{ ...small(true), padding: "3px 8px", fontSize: 12 }} onClick={() => supprimerCompte(p)} aria-label={`Supprimer ${p.compte}`}>Supprimer</button> : <span style={{ color: C.mute, fontSize: 12 }}>{utilises.has(p.compte) ? "utilisé" : ""}</span>}
+                    {peut && !utilises.has(p.compte) ? <button style={{ ...small(true), padding: "3px 8px", fontSize: 12 }} onClick={() => supprimerCompte(p)} aria-label={`Supprimer ${p.compte}`}>Supprimer</button> : <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12 }}>{utilises.has(p.compte) ? "utilisé" : ""}</span>}
                 </div>
             ))}
             {peut && <div style={{ display: "grid", gridTemplateColumns: "110px minmax(0, 1fr) auto", gap: 8, marginTop: 12 }}>

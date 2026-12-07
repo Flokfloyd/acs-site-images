@@ -93,7 +93,7 @@ export default function CarteBretagne(props) {
             </p>
             <div style={{ marginTop: 26 }}>
                 {VILLES.map(([n, , , km, t]) => (
-                    <div key={n} style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, padding: "9px 0", borderBottom: "1px solid rgba(29,22,18,0.14)" }}>
+                    <div key={n} style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, padding: "9px 0", borderBottom: "1px solid var(--cl-rgba-29-22-18-0p14, rgba(29,22,18,0.14))" }}>
                         <span style={{ fontFamily: serif, fontSize: 17, fontWeight: 600 }}>{n}</span>
                         <span style={{ fontSize: 14, opacity: 0.75, whiteSpace: "nowrap" }}>{km} · {t}</span>
                     </div>

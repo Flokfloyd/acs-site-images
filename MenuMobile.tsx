@@ -36,42 +36,42 @@ export default function MenuMobile(props: { accent: string }) {
     window.addEventListener("keydown", k)
     return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", k) }
   }, [open])
-  const bar: React.CSSProperties = { display: "block", width: 22, height: 2, background: "var(--token-E8mvkF4lo, #f6f0e6)" }
+  const bar: React.CSSProperties = { display: "block", width: 22, height: 2, background: "var(--cb-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))" }
   return (
     <div style={{ width: "100%", height: 44, display: "flex", justifyContent: "flex-end" }}>
       <button aria-label="Ouvrir le menu" aria-expanded={open} onClick={() => setOpen(true)}
-        style={{ width: 44, height: 44, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 5, background: "transparent", border: "1px solid rgba(246,240,230,0.25)", borderRadius: 0, cursor: "pointer", padding: 0 }}>
+        style={{ width: 44, height: 44, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 5, background: "transparent", border: "1px solid var(--cl-rgba-246-240-230-0p25, rgba(246,240,230,0.25))", borderRadius: 0, cursor: "pointer", padding: 0 }}>
         <span style={bar} /><span style={bar} /><span style={bar} />
       </button>
       {open && typeof document !== "undefined" && createPortal(
-        <div role="dialog" aria-modal="true" style={{ position: "fixed", inset: 0, zIndex: 99999, background: "var(--token-jJEdZAe14, #16120f)", color: "var(--token-E8mvkF4lo, #f6f0e6)", fontFamily: FONT, display: "flex", flexDirection: "column", padding: "20px 24px 32px", overflowY: "auto", animation: "acsMenuIn 220ms ease" }}>
+        <div role="dialog" aria-modal="true" style={{ position: "fixed", inset: 0, zIndex: 99999, background: "var(--cb-tok-jJEdZAe14, var(--token-jJEdZAe14, #16120f))", color: "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))", fontFamily: FONT, display: "flex", flexDirection: "column", padding: "20px 24px 32px", overflowY: "auto", animation: "acsMenuIn 220ms ease" }}>
           <style>{"@keyframes acsMenuIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}"}</style>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-            <span style={{ font: "600 12px " + FONT, letterSpacing: "0.12em", textTransform: "uppercase", color: accent }}>Menu</span>
-            <button aria-label="Fermer le menu" onClick={() => setOpen(false)} style={{ width: 44, height: 44, background: "transparent", border: "1px solid rgba(246,240,230,0.25)", borderRadius: 0, color: "var(--token-E8mvkF4lo, #f6f0e6)", font: "400 20px " + FONT, cursor: "pointer" }}>✕</button>
+            <span style={{ font: "600 12px " + FONT, letterSpacing: "0.12em", textTransform: "uppercase", color: `var(--ct-C-accent, ${accent})` }}>Menu</span>
+            <button aria-label="Fermer le menu" onClick={() => setOpen(false)} style={{ width: 44, height: 44, background: "transparent", border: "1px solid var(--cl-rgba-246-240-230-0p25, rgba(246,240,230,0.25))", borderRadius: 0, color: "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))", font: "400 20px " + FONT, cursor: "pointer" }}>✕</button>
           </div>
           <nav style={{ display: "flex", flexDirection: "column" }}>
             {LINKS.filter(([, , a]) => a === "public" || connecte || publiques.includes(a)).map(([t, h]) => (
-              <a key={t} href={h} onClick={() => setOpen(false)} style={{ font: "600 30px Fraunces, serif", color: "var(--token-E8mvkF4lo, #f6f0e6)", textDecoration: "none", padding: "14px 0", borderBottom: "1px solid var(--token-KSHyInb43, rgba(246,240,230,0.12))" }}>{t}</a>
+              <a key={t} href={h} onClick={() => setOpen(false)} style={{ font: "600 30px Fraunces, serif", color: "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))", textDecoration: "none", padding: "14px 0", borderBottom: "1px solid var(--cl-tok-KSHyInb43, var(--token-KSHyInb43, rgba(246,240,230,0.12)))" }}>{t}</a>
             ))}
           </nav>
-          <div style={{ marginTop: 28, border: "1px solid rgba(246,240,230,0.2)", padding: "16px 18px" }}>
-            <span style={{ font: "600 12px " + FONT, letterSpacing: "0.12em", textTransform: "uppercase", color: accent }}>Membres</span>
+          <div style={{ marginTop: 28, border: "1px solid var(--cl-rgba-246-240-230-0p2, rgba(246,240,230,0.2))", padding: "16px 18px" }}>
+            <span style={{ font: "600 12px " + FONT, letterSpacing: "0.12em", textTransform: "uppercase", color: `var(--ct-C-accent, ${accent})` }}>Membres</span>
             {connecte ? (
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 12 }}>
                 {LIENS_MEMBRE.map(([t, h]) => (
-                  <a key={t} href={h.startsWith("/") ? h : "/espace-membre" + h} onClick={() => setOpen(false)} style={{ font: "500 15px " + FONT, color: "var(--token-E8mvkF4lo, #f6f0e6)", textDecoration: "none", padding: "10px 12px", border: "1px solid rgba(246,240,230,0.14)" }}>{t}</a>
+                  <a key={t} href={h.startsWith("/") ? h : "/espace-membre" + h} onClick={() => setOpen(false)} style={{ font: "500 15px " + FONT, color: "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))", textDecoration: "none", padding: "10px 12px", border: "1px solid var(--cl-rgba-246-240-230-0p14, rgba(246,240,230,0.14))" }}>{t}</a>
                 ))}
               </div>
             ) : null}
-            {connecte && admin && <a href="/admin" onClick={() => setOpen(false)} style={{ display: "block", marginTop: 8, font: "600 15px " + FONT, color: accent, textDecoration: "none", padding: "10px 12px", border: "1px solid " + accent }}>Administration →</a>}
-            {connecte && <button onClick={() => { setOpen(false); sb()?.auth.signOut().finally(() => { window.location.href = "/" }) }} style={{ marginTop: 10, background: "transparent", border: "none", padding: 0, font: "500 14px " + FONT, color: "rgba(246,240,230,0.7)", cursor: "pointer", textDecoration: "underline" }}>Se déconnecter</button>}
+            {connecte && admin && <a href="/admin" onClick={() => setOpen(false)} style={{ display: "block", marginTop: 8, font: "600 15px " + FONT, color: `var(--ct-C-accent, ${accent})`, textDecoration: "none", padding: "10px 12px", border: "1px solid " + accent }}>Administration →</a>}
+            {connecte && <button onClick={() => { setOpen(false); sb()?.auth.signOut().finally(() => { window.location.href = "/" }) }} style={{ marginTop: 10, background: "transparent", border: "none", padding: 0, font: "500 14px " + FONT, color: "var(--ct-rgba-246-240-230-0p7, rgba(246,240,230,0.7))", cursor: "pointer", textDecoration: "underline" }}>Se déconnecter</button>}
             {!connecte && (
-              <a href="/espace-membre" onClick={() => setOpen(false)} style={{ display: "block", marginTop: 10, font: "600 16px " + FONT, color: "var(--token-E8mvkF4lo, #f6f0e6)", textDecoration: "none" }}>Se connecter à l’espace membre →</a>
+              <a href="/espace-membre" onClick={() => setOpen(false)} style={{ display: "block", marginTop: 10, font: "600 16px " + FONT, color: "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))", textDecoration: "none" }}>Se connecter à l’espace membre →</a>
             )}
           </div>
-          <a href="/adhesion" onClick={() => setOpen(false)} style={{ marginTop: 16, background: accent, color: "var(--token-jJEdZAe14, #16120f)", font: "600 16px " + FONT, textDecoration: "none", textAlign: "center", padding: "16px 24px" }}>Adhérer · 20 €</a>
-          <a href="/mentions-legales" onClick={() => setOpen(false)} style={{ marginTop: 20, font: "400 13px " + FONT, color: "var(--token-GnGVueFIv, #8a7d6f)", textDecoration: "none", textAlign: "center" }}>Mentions légales et confidentialité</a>
+          <a href="/adhesion" onClick={() => setOpen(false)} style={{ marginTop: 16, background: `var(--cb-C-accent, ${accent})`, color: "var(--ct-tok-jJEdZAe14, var(--token-jJEdZAe14, #16120f))", font: "600 16px " + FONT, textDecoration: "none", textAlign: "center", padding: "16px 24px" }}>Adhérer · 20 €</a>
+          <a href="/mentions-legales" onClick={() => setOpen(false)} style={{ marginTop: 20, font: "400 13px " + FONT, color: "var(--ct-tok-GnGVueFIv, var(--token-GnGVueFIv, #8a7d6f))", textDecoration: "none", textAlign: "center" }}>Mentions légales et confidentialité</a>
         </div>, document.body)}
     </div>
   )

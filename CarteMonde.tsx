@@ -1128,7 +1128,7 @@ function useInat(nom: string | null) {
 
 function Grille({ titre, lignes, pied }: { titre: string; lignes: [string, React.ReactNode][]; pied?: string }) {
     return (
-        <div style={{ marginTop: 16, borderTop: "1px solid rgba(29,22,18,0.16)", paddingTop: 12 }}>
+        <div style={{ marginTop: 16, borderTop: "1px solid var(--cl-rgba-29-22-18-0p16, rgba(29,22,18,0.16))", paddingTop: 12 }}>
             <div style={{ fontSize: 15, fontWeight: 600 }}>{titre}</div>
             <div style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", gap: "6px 14px", marginTop: 8, fontSize: 14, lineHeight: 1.45 }}>
                 {lignes.filter(([, v]) => v).map(([k, v]) => <React.Fragment key={k}><span style={{ opacity: 0.6 }}>{k}</span><span>{v}</span></React.Fragment>)}
@@ -1155,14 +1155,14 @@ function Especes({ n, l, q, source }: { n: string; l: [string, number, number, s
     React.useEffect(() => setOuvert(false), [n])
     const montrer = ouvert || (q.length >= 3 && sp.some((e) => sansAccent(e).includes(q)))
     return (
-        <div style={{ marginTop: 16, borderTop: "1px solid rgba(29,22,18,0.16)", paddingTop: 12 }}>
+        <div style={{ marginTop: 16, borderTop: "1px solid var(--cl-rgba-29-22-18-0p16, rgba(29,22,18,0.16))", paddingTop: 12 }}>
             <button onClick={() => setOuvert((o) => !o)} aria-expanded={montrer} style={{ all: "unset", cursor: "pointer", display: "flex", width: "100%", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                 <span style={{ fontSize: 15 }}><strong style={{ fontWeight: 600 }}>{nb}</strong> {source ? (liste.includes(" subsp. ") ? "espèces et sous-espèces" : nb > 1 ? "espèces" : "espèce") : "espèces et sous-espèces selon J. Lodé"}</span>
                 <svg width="12" height="12" viewBox="0 0 12 12" style={{ flex: "none", transform: montrer ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M2 4 L6 8 L10 4" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
             </button>
             <div style={{ fontSize: 12.5, opacity: 0.6, marginTop: 3 }}>{source ? "Liste : " + source : `Taxonomie des Cactaceae, ${ref}${obs ? " · genre observé par l’auteur dans la nature" : ""}`}</div>
             {montrer && (
-                <div className="acs-defil" style={{ marginTop: 10, maxHeight: 10 * 23 + 4, overflowY: "auto", overscrollBehavior: "contain", paddingRight: 6, borderBottom: sp.length > 10 ? "1px solid rgba(29,22,18,0.12)" : "none" }}>
+                <div className="acs-defil" style={{ marginTop: 10, maxHeight: 10 * 23 + 4, overflowY: "auto", overscrollBehavior: "contain", paddingRight: 6, borderBottom: sp.length > 10 ? "1px solid var(--cl-rgba-29-22-18-0p12, rgba(29,22,18,0.12))" : "none" }}>
                     {sp.map((e) => {
                         const vu = q.length >= 3 && sansAccent(e).includes(q)
                         return <div key={e} style={{ fontFamily: serif, fontSize: 14.5, lineHeight: "23px", height: 23, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", fontStyle: "italic", fontWeight: vu ? 700 : 400 }}>{n.charAt(0)}. {e.split(" subsp. ").map((m, i) => i ? <React.Fragment key={i}><span style={{ fontStyle: "normal", fontFamily: sans, fontSize: 12.5 }}> subsp. </span>{m}</React.Fragment> : m)}</div>
@@ -1317,7 +1317,7 @@ export default function CarteMonde(props) {
 
     const puce = (actif: boolean): React.CSSProperties => ({
         fontFamily: sans, fontSize: 13, fontWeight: 500, padding: "7px 13px", cursor: "pointer", whiteSpace: "nowrap",
-        border: `1px solid ${actif ? encre : "rgba(29,22,18,0.25)"}`, background: actif ? encre : "transparent", color: actif ? fond : encre, borderRadius: 0,
+        border: `1px solid ${actif ? encre : "var(--cl-rgba-29-22-18-0p25, rgba(29,22,18,0.25))"}`, background: actif ? encre : "transparent", color: actif ? fond : encre, borderRadius: 0,
     })
     const nomEtiquette = survol || sel
     const gEtiq = GENRES.find((x) => x.n === nomEtiquette)
@@ -1344,7 +1344,7 @@ export default function CarteMonde(props) {
     const positions = (gg: Genre) => gg.pts.map(([lo, la]) => pt(lo, la))
     const bouton = (t: string, aria: string, f: () => void, off = false) => (
         <button aria-label={aria} title={aria} onClick={f} disabled={off}
-            style={{ all: "unset", boxSizing: "border-box", width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", background: carteFond, border: `1px solid rgba(29,22,18,0.3)`, color: encre, fontFamily: sans, fontSize: t.length > 1 ? 15 : 20, cursor: off ? "default" : "pointer", opacity: off ? 0.35 : 1, userSelect: "none" }}>{t}</button>
+            style={{ all: "unset", boxSizing: "border-box", width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", background: carteFond, border: `1px solid var(--cl-rgba-29-22-18-0p3, rgba(29,22,18,0.3))`, color: encre, fontFamily: sans, fontSize: t.length > 1 ? 15 : 20, cursor: off ? "default" : "pointer", opacity: off ? 0.35 : 1, userSelect: "none" }}>{t}</button>
     )
     const zoomee = vue.w < WMAX - 1
     const deplacable = vue.w < BW - 1
@@ -1368,7 +1368,7 @@ export default function CarteMonde(props) {
                     })
                 })()}
             </svg>
-            {aide && !etroit && <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", background: "rgba(29,22,18,0.82)", color: "#fff", fontFamily: sans, fontSize: 13, padding: "6px 12px", pointerEvents: "none", whiteSpace: "nowrap" }}>Cliquez sur la carte (ou Ctrl + molette) pour zoomer</div>}
+            {aide && !etroit && <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", background: "var(--cb-rgba-29-22-18-0p82, rgba(29,22,18,0.82))", color: "var(--ct-ffffff, #fff)", fontFamily: sans, fontSize: 13, padding: "6px 12px", pointerEvents: "none", whiteSpace: "nowrap" }}>Cliquez sur la carte (ou Ctrl + molette) pour zoomer</div>}
             <div style={{ position: "absolute", top: 10, right: 10, display: "flex", flexDirection: "column", gap: 6 }}>
                 {bouton("+", "Zoomer", () => zoomer(1.8), vue.w <= WMIN + 0.5)}
                 {bouton("−", "Dézoomer", () => zoomer(1 / 1.8), !zoomee)}
@@ -1386,10 +1386,10 @@ export default function CarteMonde(props) {
             <input value={q} onChange={(e) => { setQ(e.target.value); setSuggOuv(true) }} onFocus={() => setSuggOuv(true)} onBlur={() => setTimeout(() => setSuggOuv(false), 150)}
                 onKeyDown={(e) => { if (e.key === "Enter" && visibles.length) { choisir(visibles[0].n); (e.target as HTMLInputElement).blur() } if (e.key === "Escape") setQ("") }}
                 placeholder="Genre, espèce ou pays" aria-label="Rechercher un genre, une espèce ou un pays"
-                style={{ width: "100%", boxSizing: "border-box", fontFamily: sans, fontSize: 15, color: encre, background: carteFond, border: `1px solid rgba(29,22,18,0.3)`, borderRadius: 0, padding: "10px 34px 10px 36px", outline: "none" }} />
+                style={{ width: "100%", boxSizing: "border-box", fontFamily: sans, fontSize: 15, color: encre, background: carteFond, border: `1px solid var(--cl-rgba-29-22-18-0p3, rgba(29,22,18,0.3))`, borderRadius: 0, padding: "10px 34px 10px 36px", outline: "none" }} />
             {q && <button aria-label="Effacer" onClick={() => setQ("")} style={{ all: "unset", cursor: "pointer", position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", fontFamily: sans, fontSize: 18, lineHeight: 1, opacity: 0.6, padding: 4 }}>×</button>}
             {suggOuv && qq && (
-                <div className="acs-defil" style={{ position: "absolute", left: 0, right: 0, top: "100%", zIndex: 5, background: carteFond, border: `1px solid rgba(29,22,18,0.3)`, borderTop: "none", maxHeight: 280, overflowY: "auto", boxShadow: "0 10px 24px rgba(29,22,18,0.12)" }}>
+                <div className="acs-defil" style={{ position: "absolute", left: 0, right: 0, top: "100%", zIndex: 5, background: carteFond, border: `1px solid var(--cl-rgba-29-22-18-0p3, rgba(29,22,18,0.3))`, borderTop: "none", maxHeight: 280, overflowY: "auto", boxShadow: "0 10px 24px rgba(29,22,18,0.12)" }}>
                     {visibles.length === 0 && <div style={{ fontFamily: sans, fontSize: 14, padding: "10px 14px", opacity: 0.65 }}>Aucun genre trouvé.</div>}
                     {visibles.slice(0, 12).map((x) => (
                         <button key={x.n} onMouseDown={(e) => e.preventDefault()} onClick={() => { choisir(x.n); ficheRef.current?.scrollIntoView?.({ behavior: "smooth", block: "nearest" }) }}
@@ -1425,14 +1425,14 @@ export default function CarteMonde(props) {
                     {LODE[g.n] && <Especes n={g.n} l={LODE[g.n]} q={qq} />}
                     {!LODE[g.n] && AUTRES[g.n] && <Especes n={g.n} l={["", AUTRES[g.n][1].split("|").length, 0, AUTRES[g.n][1]]} source={AUTRES[g.n][0]} q={qq} />}
                     <div style={{ marginTop: 18 }}>
-                        {infos === undefined && <div style={{ aspectRatio: "4 / 3", background: "rgba(29,22,18,0.06)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, opacity: 0.7 }}>Chargement depuis iNaturalist…</div>}
+                        {infos === undefined && <div style={{ aspectRatio: "4 / 3", background: "var(--cb-rgba-29-22-18-0p06, rgba(29,22,18,0.06))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, opacity: 0.7 }}>Chargement depuis iNaturalist…</div>}
                         {infos === "erreur" && <div style={{ fontSize: 13, opacity: 0.65 }}>iNaturalist ne répond pas pour le moment.</div>}
                         {infos === "absent" && <div style={{ fontSize: 13, opacity: 0.65, lineHeight: 1.5 }}>Ce genre n’existe pas sous ce nom sur iNaturalist, qui suit une autre classification. Essayez avec le nom d’une de ses espèces sur inaturalist.org.</div>}
                         {infos && typeof infos === "object" && (
                             <>
                                 {infos.photo && (
                                     <figure style={{ margin: 0 }}>
-                                        <img src={infos.photo} alt={g.n} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block", background: "rgba(29,22,18,0.06)" }} />
+                                        <img src={infos.photo} alt={g.n} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block", background: "var(--cb-rgba-29-22-18-0p06, rgba(29,22,18,0.06))" }} />
                                         <figcaption style={{ fontSize: 11.5, opacity: 0.6, marginTop: 6, lineHeight: 1.4 }}>{infos.credit} — via iNaturalist</figcaption>
                                     </figure>
                                 )}
@@ -1475,7 +1475,7 @@ export default function CarteMonde(props) {
                 const nbG = new Set(lignes.flatMap(([, l]) => l.map((x) => x.n))).size
                 const ouvert = !!qq || !!ouverts[cont]
                 return (
-                    <div key={cont} style={{ borderTop: `1px solid rgba(29,22,18,0.22)` }}>
+                    <div key={cont} style={{ borderTop: `1px solid var(--cl-rgba-29-22-18-0p22, rgba(29,22,18,0.22))` }}>
                         <button onClick={() => setOuverts((o) => ({ ...o, [cont]: !ouvert }))} aria-expanded={ouvert}
                             style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "14px 0" }}>
                             <span style={{ fontFamily: serif, fontSize: 19, fontWeight: 600 }}>{cont}</span>
@@ -1502,7 +1502,7 @@ export default function CarteMonde(props) {
                     </div>
                 )
             })}
-            <div style={{ borderTop: `1px solid rgba(29,22,18,0.22)`, paddingTop: 12, fontSize: 12, opacity: 0.6, lineHeight: 1.5 }}>Aires d'origine simplifiées. Liste des cactus : index de Joël Lodé, Taxonomie des Cactaceae (vol. 3 à 6). Mésembs et caudex : Plants of the World Online (Kew) et Wikipédia. Photos et observations : iNaturalist (auteurs et licences indiqués sous chaque photo). Fond de carte : Natural Earth.</div>
+            <div style={{ borderTop: `1px solid var(--cl-rgba-29-22-18-0p22, rgba(29,22,18,0.22))`, paddingTop: 12, fontSize: 12, opacity: 0.6, lineHeight: 1.5 }}>Aires d'origine simplifiées. Liste des cactus : index de Joël Lodé, Taxonomie des Cactaceae (vol. 3 à 6). Mésembs et caudex : Plants of the World Online (Kew) et Wikipédia. Photos et observations : iNaturalist (auteurs et licences indiqués sous chaque photo). Fond de carte : Natural Earth.</div>
         </div>
     )
 

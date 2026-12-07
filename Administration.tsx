@@ -72,14 +72,14 @@ function ProtectionSemestriels() {
     if (!etat) return null
     const manque = etat.ok && etat.l.some((x) => x.aFaire)
     return (
-        <div style={{ ...box, padding: 16, marginBottom: 14, display: "grid", gap: 8, borderColor: !etat.ok || manque ? C.danger : C.line }}>
+        <div style={{ ...box, padding: 16, marginBottom: 14, display: "grid", gap: 8, borderColor: !etat.ok || manque ? `var(--cl-C-danger, ${C.danger})` : `var(--cl-C-line, ${C.line})` }}>
             <strong>Protection des numéros</strong>
-            {!etat.ok ? <p style={{ ...muted, color: C.danger, margin: 0 }}>{etat.t}</p> : <>
+            {!etat.ok ? <p style={{ ...muted, color: `var(--ct-C-danger, ${C.danger})`, margin: 0 }}>{etat.t}</p> : <>
                 <p style={{ ...muted, margin: 0, fontSize: 14 }}>Les visiteurs ne reçoivent que les 5 premières pages ; la suite (et les PDF) est dans un espace privé, lisible des seuls adhérents par des liens temporaires.</p>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{etat.l.map((x) => <span key={x.n} style={{ fontSize: 13, padding: "4px 10px", border: `1px solid ${x.aFaire ? C.danger : C.accent}`, color: x.aFaire ? C.danger : C.accent }}>N°{x.n} · {x.aFaire ? "à protéger" : "protégé"}</span>)}</div>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{etat.l.map((x) => <span key={x.n} style={{ fontSize: 13, padding: "4px 10px", border: `1px solid ${x.aFaire ? `var(--cl-C-danger, ${C.danger})` : `var(--cl-C-accent, ${C.accent})`}`, color: x.aFaire ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})` }}>N°{x.n} · {x.aFaire ? "à protéger" : "protégé"}</span>)}</div>
                 {(manque || suivi) && <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                     {manque && <button style={small()} disabled={enCours} onClick={lancer}>{enCours ? "En cours…" : "Protéger maintenant"}</button>}
-                    {suivi && <span style={{ fontSize: 13, color: C.mute }}>{suivi}</span>}
+                    {suivi && <span style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{suivi}</span>}
                 </div>}
             </>}
         </div>
@@ -130,7 +130,7 @@ export default function Administration(props: { pageMembre: string }) {
     }
     const ouvrirCampagne = (id: string) => { setCampagneOuverte(id); aller("campagnes") }
 
-    const wrap = (c: React.ReactNode) => <div className="acs-large" style={{ width: "100%", maxWidth: "100%", minWidth: 0, contain: "inline-size", overflowWrap: "anywhere", overflowX: "clip", color: C.txt, ...font }}><style>{".acs-large input,.acs-large select,.acs-large textarea{max-width:100%;min-width:0;box-sizing:border-box}.acs-large img{max-width:100%}.acs-large *{scrollbar-width:thin;scrollbar-color:rgba(246,240,230,.32) transparent}.acs-large ::-webkit-scrollbar{width:8px;height:8px}.acs-large ::-webkit-scrollbar-track{background:transparent}.acs-large ::-webkit-scrollbar-thumb{background:rgba(246,240,230,.28);border-radius:0}.acs-large ::-webkit-scrollbar-thumb:hover{background:rgba(246,240,230,.5)}.acs-large ::-webkit-scrollbar-corner{background:transparent}.acs-large select option{background:#15100d;color:#f6f0e6}"}</style>{c}</div>
+    const wrap = (c: React.ReactNode) => <div className="acs-large" style={{ width: "100%", maxWidth: "100%", minWidth: 0, contain: "inline-size", overflowWrap: "anywhere", overflowX: "clip", color: `var(--ct-C-txt, ${C.txt})`, ...font }}><style>{".acs-large input,.acs-large select,.acs-large textarea{max-width:100%;min-width:0;box-sizing:border-box}.acs-large img{max-width:100%}.acs-large *{scrollbar-width:thin;scrollbar-color:rgba(246,240,230,.32) transparent}.acs-large ::-webkit-scrollbar{width:8px;height:8px}.acs-large ::-webkit-scrollbar-track{background:transparent}.acs-large ::-webkit-scrollbar-thumb{background:rgba(246,240,230,.28);border-radius:0}.acs-large ::-webkit-scrollbar-thumb:hover{background:rgba(246,240,230,.5)}.acs-large ::-webkit-scrollbar-corner{background:transparent}.acs-large select option{background:#15100d;color:#f6f0e6}"}</style>{c}</div>
     if (!client) return wrap(<div style={box}><p style={muted}>Chargement…</p></div>) // page pré-générée côté serveur : la base se branche dans le navigateur
     if (etat === "chargement") return wrap(<div style={box}><p style={muted}>Chargement…</p></div>)
     if (etat === "deconnecte") return wrap(<div style={box}><h2 style={h2}>Réservé aux administrateurs</h2><p style={{ ...muted, marginBottom: 18 }}>Connectez-vous d’abord à l’espace membre.</p><a href={props.pageMembre || "/espace-membre"} style={{ ...btn(), textDecoration: "none", display: "inline-block" }}>Se connecter</a></div>)
@@ -293,10 +293,10 @@ function RappelsEnCours() {
     return (
         <div style={{ display: "grid", gap: 10 }}>
             {l.map((r) => (
-                <div key={r.id} style={{ border: `2px solid #d9a441`, background: "rgba(217,164,65,0.12)", padding: "14px 18px", display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+                <div key={r.id} style={{ border: `2px solid var(--cl-d9a441, #d9a441)`, background: "var(--cb-rgba-217-164-65-0p12, rgba(217,164,65,0.12))", padding: "14px 18px", display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
                     <div style={{ flex: "1 1 320px", minWidth: 0 }}>
-                        <div style={{ fontWeight: 700, color: "#f3c86b" }}>À faire{r.echeance ? ` avant le ${dateFr(r.echeance)}` : ""} : {r.titre}</div>
-                        {r.details && <div style={{ fontSize: 14, color: C.txt, marginTop: 4, lineHeight: 1.55 }}>{String(r.details).split(/((?:https?:\/\/|mailto:)\S+)/).map((x: string, i: number) => /^(https?:\/\/|mailto:)/.test(x) ? <a key={i} href={x} target={x.startsWith("mailto:") ? undefined : "_blank"} rel="noopener" style={{ color: "#f3c86b", fontWeight: 600 }}>{x.startsWith("mailto:") ? "écrire l’e-mail (déjà rédigé)" : /\.pdf($|\?)/i.test(x) ? "voir le justificatif (PDF)" : /mail\.google\.com/.test(x) ? "ouvrir l’e-mail" : "ouvrir le lien"}</a> : x)}</div>}
+                        <div style={{ fontWeight: 700, color: "var(--ct-f3c86b, #f3c86b)" }}>À faire{r.echeance ? ` avant le ${dateFr(r.echeance)}` : ""} : {r.titre}</div>
+                        {r.details && <div style={{ fontSize: 14, color: `var(--ct-C-txt, ${C.txt})`, marginTop: 4, lineHeight: 1.55 }}>{String(r.details).split(/((?:https?:\/\/|mailto:)\S+)/).map((x: string, i: number) => /^(https?:\/\/|mailto:)/.test(x) ? <a key={i} href={x} target={x.startsWith("mailto:") ? undefined : "_blank"} rel="noopener" style={{ color: "var(--ct-f3c86b, #f3c86b)", fontWeight: 600 }}>{x.startsWith("mailto:") ? "écrire l’e-mail (déjà rédigé)" : /\.pdf($|\?)/i.test(x) ? "voir le justificatif (PDF)" : /mail\.google\.com/.test(x) ? "ouvrir l’e-mail" : "ouvrir le lien"}</a> : x)}</div>}
                     </div>
                     <button style={btn()} onClick={() => fait(r)}>C’est fait</button>
                 </div>
@@ -359,20 +359,20 @@ function GestionPhotos({ rev, changer }: { rev: number; changer: () => void }) {
         if (error) return setMsg({ t: error.message, err: true })
         fin(`Nouvelle couverture de « ${c} » sur l’accueil.`)
     }
-    const puce = (a: boolean): React.CSSProperties => ({ ...small(), padding: "7px 12px", background: a ? C.accent : "transparent", color: a ? C.accentDark : C.txt, borderColor: a ? C.accent : C.line, fontWeight: 600 })
+    const puce = (a: boolean): React.CSSProperties => ({ ...small(), padding: "7px 12px", background: a ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: a ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: a ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`, fontWeight: 600 })
     const albumsVisibles = albumsDe(cat || undefined)
     const tousCoches = liste.length > 0 && liste.every((p) => sel.has(p.id))
     return (
         <div style={box}>
             <h2 style={h2}>Ranger les photos</h2>
-            <p style={{ ...muted, fontSize: 14, marginBottom: 14 }}><b style={{ color: C.txt }}>Cochez</b> des photos (un clic sur la miniature), puis rangez-les en une fois dans une catégorie et un album. L’<b style={{ color: C.txt }}>étoile ☆</b> choisit la couverture de la catégorie sur l’accueil : c’est la seule photo que voit le public.</p>
+            <p style={{ ...muted, fontSize: 14, marginBottom: 14 }}><b style={{ color: `var(--ct-C-txt, ${C.txt})` }}>Cochez</b> des photos (un clic sur la miniature), puis rangez-les en une fois dans une catégorie et un album. L’<b style={{ color: `var(--ct-C-txt, ${C.txt})` }}>étoile ☆</b> choisit la couverture de la catégorie sur l’accueil : c’est la seule photo que voit le public.</p>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 <button style={puce(!cat)} onClick={() => { setCat(""); setSerie("") }}>Toutes ({photos.length})</button>
                 {GALERIE.CATEGORIES.map((c) => { const n = photos.filter((p) => GALERIE.categorie(p.album) === c).length; return <button key={c} style={puce(cat === c)} onClick={() => { setCat(c); setSerie("") }}>{c} <span style={{ fontWeight: 400, opacity: 0.75 }}>({n}){n && !photos.some((p) => GALERIE.categorie(p.album) === c && p.accueil) ? " · sans couverture" : ""}</span></button> })}
             </div>
             {albumsVisibles.length > 0 && (
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8, alignItems: "center" }}>
-                    <span style={{ fontSize: 12, color: C.mute, letterSpacing: "0.06em", textTransform: "uppercase", marginRight: 4 }}>Albums</span>
+                    <span style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, letterSpacing: "0.06em", textTransform: "uppercase", marginRight: 4 }}>Albums</span>
                     <button style={{ ...puce(!serie), fontWeight: 400 }} onClick={() => setSerie("")}>Tous</button>
                     {albumsVisibles.map((a) => <button key={a} style={{ ...puce(serie === a), fontWeight: 400 }} onClick={() => setSerie(a)}>{a} ({photos.filter((p) => p.serie === a).length})</button>)}
                     <button style={{ ...puce(serie === "—"), fontWeight: 400 }} onClick={() => setSerie("—")}>Sans album</button>
@@ -380,7 +380,7 @@ function GestionPhotos({ rev, changer }: { rev: number; changer: () => void }) {
             )}
 
             {/* barre d'actions, visible dès qu'une photo est cochée */}
-            <div style={{ position: "sticky", top: 8, zIndex: 3, marginTop: 14, padding: "12px 14px", background: sel.size ? "#33402c" : C.bg, border: `1px solid ${sel.size ? C.accent : C.line}` }}>
+            <div style={{ position: "sticky", top: 8, zIndex: 3, marginTop: 14, padding: "12px 14px", background: sel.size ? "var(--cb-33402c, #33402c)" : `var(--cb-C-bg, ${C.bg})`, border: `1px solid ${sel.size ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}` }}>
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
                     <b style={{ fontWeight: 600 }}>{sel.size ? `${sel.size} photo${sel.size > 1 ? "s" : ""} cochée${sel.size > 1 ? "s" : ""}` : "Aucune photo cochée"}</b>
                     <button style={small()} onClick={() => setSel(tousCoches ? new Set() : new Set(liste.map((p) => p.id)))}>{tousCoches ? "Tout décocher" : `Tout cocher (${liste.length})`}</button>
@@ -409,14 +409,14 @@ function GestionPhotos({ rev, changer }: { rev: number; changer: () => void }) {
                     {liste.map((p, i) => {
                         const coche = sel.has(p.id)
                         return (
-                            <div key={p.id} style={{ position: "relative", outline: coche ? `3px solid ${C.accent}` : p.accueil ? `2px solid #f3c86b` : "none", outlineOffset: -3, background: "var(--token-vu8GhVPKL, #2e241e)" }}>
+                            <div key={p.id} style={{ position: "relative", outline: coche ? `3px solid var(--cl-C-accent, ${C.accent})` : p.accueil ? `2px solid var(--cl-f3c86b, #f3c86b)` : "none", outlineOffset: -3, background: "var(--cb-tok-vu8GhVPKL, var(--token-vu8GhVPKL, #2e241e))" }}>
                                 <button onClick={() => basculer(p.id)} title={coche ? "Décocher" : "Cocher"} style={{ display: "block", width: "100%", height: 120, padding: 0, border: "none", background: "transparent", cursor: "pointer" }}>
                                     <img src={p.vignette_url || p.image_url} alt={p.legende || ""} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: coche ? 0.75 : 1 }} />
                                 </button>
-                                <span style={{ position: "absolute", top: 6, left: 6, width: 22, height: 22, border: `2px solid ${coche ? C.accent : "#fff"}`, background: coche ? C.accent : "rgba(0,0,0,0.35)", color: C.accentDark, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 14, pointerEvents: "none" }}>{coche ? "✓" : ""}</span>
-                                <button onClick={() => !p.accueil && couverture(p)} title={p.accueil ? "Couverture de la catégorie sur l’accueil" : "Choisir comme couverture sur l’accueil"} style={{ position: "absolute", top: 4, right: 4, border: "none", background: p.accueil ? "#f3c86b" : "rgba(0,0,0,0.45)", color: p.accueil ? "var(--token-SyM5YMWPl, #1d1612)" : "#fff", width: 28, height: 28, fontSize: 16, cursor: p.accueil ? "default" : "pointer", lineHeight: 1 }}>{p.accueil ? "★" : "☆"}</button>
-                                <button onClick={() => setVoir(i)} title="Agrandir" style={{ position: "absolute", bottom: 30, right: 4, border: "none", background: "rgba(0,0,0,0.45)", color: "#fff", width: 26, height: 26, cursor: "zoom-in", fontSize: 13 }}>⤢</button>
-                                <div style={{ padding: "5px 7px", fontSize: 11.5, lineHeight: 1.3, color: C.mute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title={[GALERIE.categorie(p.album), p.serie, p.legende].filter(Boolean).join(" · ")}>{p.serie || <i>sans album</i>}{!cat ? ` · ${GALERIE.categorie(p.album)}` : ""}</div>
+                                <span style={{ position: "absolute", top: 6, left: 6, width: 22, height: 22, border: `2px solid ${coche ? `var(--cl-C-accent, ${C.accent})` : "var(--cl-ffffff, #fff)"}`, background: coche ? `var(--cb-C-accent, ${C.accent})` : "var(--cb-rgba-0-0-0-0p35, rgba(0,0,0,0.35))", color: `var(--ct-C-accentDark, ${C.accentDark})`, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 14, pointerEvents: "none" }}>{coche ? "✓" : ""}</span>
+                                <button onClick={() => !p.accueil && couverture(p)} title={p.accueil ? "Couverture de la catégorie sur l’accueil" : "Choisir comme couverture sur l’accueil"} style={{ position: "absolute", top: 4, right: 4, border: "none", background: p.accueil ? "var(--cb-f3c86b, #f3c86b)" : "var(--cb-rgba-0-0-0-0p45, rgba(0,0,0,0.45))", color: p.accueil ? "var(--ct-tok-SyM5YMWPl, var(--token-SyM5YMWPl, #1d1612))" : "var(--ct-ffffff, #fff)", width: 28, height: 28, fontSize: 16, cursor: p.accueil ? "default" : "pointer", lineHeight: 1 }}>{p.accueil ? "★" : "☆"}</button>
+                                <button onClick={() => setVoir(i)} title="Agrandir" style={{ position: "absolute", bottom: 30, right: 4, border: "none", background: "var(--cb-rgba-0-0-0-0p45, rgba(0,0,0,0.45))", color: "var(--ct-ffffff, #fff)", width: 26, height: 26, cursor: "zoom-in", fontSize: 13 }}>⤢</button>
+                                <div style={{ padding: "5px 7px", fontSize: 11.5, lineHeight: 1.3, color: `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title={[GALERIE.categorie(p.album), p.serie, p.legende].filter(Boolean).join(" · ")}>{p.serie || <i>sans album</i>}{!cat ? ` · ${GALERIE.categorie(p.album)}` : ""}</div>
                             </div>
                         )
                     })}
@@ -438,10 +438,10 @@ function AccesPage({ page, nom, reservee = "Réservée aux adhérents" }: { page
     return (
         <div style={{ ...box, display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", padding: "14px 18px" }}>
             <b style={{ fontWeight: 600 }}>Page {nom} du site :</b>
-            <span style={{ display: "inline-flex", border: `1px solid ${C.line}` }}>
-                {([[true, reservee], [false, "Ouverte à tous"]] as const).map(([v, t]) => <button key={t} onClick={() => changer(v)} style={{ ...small(), border: "none", padding: "8px 14px", fontWeight: 600, background: reserve === v ? C.accent : "transparent", color: reserve === v ? C.accentDark : C.txt }}>{t}</button>)}
+            <span style={{ display: "inline-flex", border: `1px solid var(--cl-C-line, ${C.line})` }}>
+                {([[true, reservee], [false, "Ouverte à tous"]] as const).map(([v, t]) => <button key={t} onClick={() => changer(v)} style={{ ...small(), border: "none", padding: "8px 14px", fontWeight: 600, background: reserve === v ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: reserve === v ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})` }}>{t}</button>)}
             </span>
-            {msg && <span style={{ fontSize: 13, color: C.mute }}>{msg}</span>}
+            {msg && <span style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{msg}</span>}
         </div>
     )
 }
@@ -454,12 +454,12 @@ const moisFr = (m: string) => `${MOIS_FR[Number(m.slice(5, 7)) - 1]} ${m.slice(0
 const taille = (o: number) => o >= 1e9 ? `${(o / 1e9).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} Go` : o >= 1e6 ? `${(o / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo` : `${Math.round(o / 1e3).toLocaleString("fr-FR")} Ko`
 function Jauge({ titre, val, max, note }: { titre: string; val: number; max: number; note?: string }) {
     const pc = Math.min(100, (val / max) * 100)
-    const coul = pc >= 90 ? C.danger : pc >= 70 ? "#e0b05a" : C.accent
-    return <div style={{ border: `1px solid ${C.line}`, padding: 14, background: C.panel2 }}>
-        <div style={{ fontSize: 13, color: C.mute }}>{titre}</div>
-        <div style={{ fontSize: 18, fontWeight: 600, margin: "4px 0 8px" }}>{taille(val)} <span style={{ fontSize: 13, fontWeight: 400, color: C.mute }}>sur {taille(max)} · {pc < 1 ? "moins de 1" : Math.round(pc)} %</span></div>
-        <div style={{ height: 8, background: C.line }}><div style={{ width: `${Math.max(pc, 0.5)}%`, height: "100%", background: coul }} /></div>
-        {note && <div style={{ fontSize: 12, color: C.mute, marginTop: 6 }}>{note}</div>}
+    const coul = pc >= 90 ? C.danger : pc >= 70 ? "var(--ct-e0b05a, #e0b05a)" : C.accent
+    return <div style={{ border: `1px solid var(--cl-C-line, ${C.line})`, padding: 14, background: `var(--cb-C-panel2, ${C.panel2})` }}>
+        <div style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{titre}</div>
+        <div style={{ fontSize: 18, fontWeight: 600, margin: "4px 0 8px" }}>{taille(val)} <span style={{ fontSize: 13, fontWeight: 400, color: `var(--ct-C-mute, ${C.mute})` }}>sur {taille(max)} · {pc < 1 ? "moins de 1" : Math.round(pc)} %</span></div>
+        <div style={{ height: 8, background: `var(--cb-C-line, ${C.line})` }}><div style={{ width: `${Math.max(pc, 0.5)}%`, height: "100%", background: coul }} /></div>
+        {note && <div style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 6 }}>{note}</div>}
     </div>
 }
 function StatistiquesSite() {
@@ -468,7 +468,7 @@ function StatistiquesSite() {
     const [err, setErr] = React.useState("")
     React.useEffect(() => { client.rpc("stats_site").then(({ data, error }: any) => error ? setErr(error.message) : setD(data)) }, [])
     if (err) return <div style={{ ...box, marginTop: 18 }}><Msg text={"Statistiques indisponibles : " + err} err /></div>
-    if (!d) return <div style={{ ...box, marginTop: 18, color: C.mute }}>Chargement des statistiques…</div>
+    if (!d) return <div style={{ ...box, marginTop: 18, color: `var(--ct-C-mute, ${C.mute})` }}>Chargement des statistiques…</div>
     const mois: any[] = d.mois || []
     const ce = mois[0] && mois[0].mois === new Date().toISOString().slice(0, 7) ? mois[0] : { vues: 0, visites: 0, site: 0, base: 0, autres: 0, adherents: 0, connexions: 0 }
     const n = (x: any) => Number(x || 0).toLocaleString("fr-FR")
@@ -476,10 +476,10 @@ function StatistiquesSite() {
     return (
         <div style={{ ...box, marginTop: 18 }}>
             <h4 style={{ fontFamily: serif, fontSize: 20, margin: "0 0 4px" }}>Statistiques du site</h4>
-            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Mesure faite par le site lui-même, sans cookie ni donnée personnelle sur les visiteurs{d.depuis ? `, depuis le ${dateFr(d.depuis)}` : ""}. La bande passante est mesurée dans les navigateurs des visiteurs : c’est une estimation, proche du chiffre officiel. Chiffres officiels : <a href="https://framer.com/projects" target="_blank" rel="noreferrer" style={{ color: C.accent }}>Framer</a> (onglet Analytics) et <a href="https://supabase.com/dashboard/project/ofpouorpbhnnxwuihyyu/settings/billing/usage" target="_blank" rel="noreferrer" style={{ color: C.accent }}>Supabase</a> (Usage).</p>
+            <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Mesure faite par le site lui-même, sans cookie ni donnée personnelle sur les visiteurs{d.depuis ? `, depuis le ${dateFr(d.depuis)}` : ""}. La bande passante est mesurée dans les navigateurs des visiteurs : c’est une estimation, proche du chiffre officiel. Chiffres officiels : <a href="https://framer.com/projects" target="_blank" rel="noreferrer" style={{ color: `var(--ct-C-accent, ${C.accent})` }}>Framer</a> (onglet Analytics) et <a href="https://supabase.com/dashboard/project/ofpouorpbhnnxwuihyyu/settings/billing/usage" target="_blank" rel="noreferrer" style={{ color: `var(--ct-C-accent, ${C.accent})` }}>Supabase</a> (Usage).</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, marginBottom: 14 }}>
                 {[["Visites ce mois-ci", n(ce.visites)], ["Pages vues", n(ce.vues)], ["Adhérents connectés", n(ce.adherents)], ["Jours de connexion", n(ce.connexions)]].map(([t, v]) =>
-                    <div key={t} style={{ border: `1px solid ${C.line}`, padding: 14, background: C.panel2 }}><div style={{ fontSize: 13, color: C.mute }}>{t}</div><div style={{ fontSize: 24, fontWeight: 600, marginTop: 4 }}>{v}</div></div>)}
+                    <div key={t} style={{ border: `1px solid var(--cl-C-line, ${C.line})`, padding: 14, background: `var(--cb-C-panel2, ${C.panel2})` }}><div style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{t}</div><div style={{ fontSize: 24, fontWeight: 600, marginTop: 4 }}>{v}</div></div>)}
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginBottom: 16 }}>
                 <Jauge titre="Bande passante du site (Framer), ce mois-ci" val={Number(ce.site)} max={LIMITES.framer} note="Formule Basic : 50 Go par mois." />
@@ -489,12 +489,12 @@ function StatistiquesSite() {
             </div>
             {mois.length > 0 && <div style={{ overflowX: "auto" }}>
                 <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 14 }}>
-                    <thead><tr style={{ color: C.mute, fontSize: 12 }}>{["Mois", "Visites", "Pages vues", "Adhérents connectés", "Site (Framer)", "Base (Supabase)"].map((h, i) => <th key={h} style={{ ...cell, borderTop: "none", textAlign: i ? "right" : "left", fontWeight: 600 }}>{h}</th>)}</tr></thead>
+                    <thead><tr style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12 }}>{["Mois", "Visites", "Pages vues", "Adhérents connectés", "Site (Framer)", "Base (Supabase)"].map((h, i) => <th key={h} style={{ ...cell, borderTop: "none", textAlign: i ? "right" : "left", fontWeight: 600 }}>{h}</th>)}</tr></thead>
                     <tbody>{mois.map((m) => <tr key={m.mois}><td style={{ ...cell, textAlign: "left" }}>{moisFr(m.mois)}</td><td style={cell}>{n(m.visites)}</td><td style={cell}>{n(m.vues)}</td><td style={cell}>{n(m.adherents)}</td><td style={cell}>{taille(Number(m.site))}</td><td style={cell}>{taille(Number(m.base))}</td></tr>)}</tbody>
                 </table>
             </div>}
-            {(d.pages || []).length > 0 && <p style={{ fontSize: 13, color: C.mute, margin: "12px 0 0" }}>Pages les plus vues ce mois-ci : {d.pages.map((p: any) => `${p.chemin === "/" ? "accueil" : p.chemin.slice(1)} (${n(p.vues)})`).join(", ")}.</p>}
-            {!mois.length && <p style={{ fontSize: 13, color: C.mute, margin: 0 }}>Les premières visites apparaîtront ici dès qu’il y en aura.</p>}
+            {(d.pages || []).length > 0 && <p style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, margin: "12px 0 0" }}>Pages les plus vues ce mois-ci : {d.pages.map((p: any) => `${p.chemin === "/" ? "accueil" : p.chemin.slice(1)} (${n(p.vues)})`).join(", ")}.</p>}
+            {!mois.length && <p style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, margin: 0 }}>Les premières visites apparaîtront ici dès qu’il y en aura.</p>}
         </div>
     )
 }
@@ -516,9 +516,9 @@ function TextesPagesAdmin() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 10 }}>
                 {pages.map((p) => { const n = nbPerso(p); return (
                     <a key={p} href={(CHEMINS_PAGES[p] || "/") + "?edition=textes"} target="_blank" rel="noreferrer"
-                        style={{ display: "block", textDecoration: "none", color: C.txt, border: `1px solid ${n ? C.accent : C.line}`, background: C.panel2, padding: "12px 14px" }}>
-                        <div style={{ fontWeight: 600, fontSize: 15 }}>{p} <span style={{ color: C.accent }}>↗</span></div>
-                        <div style={{ fontSize: 12, color: C.mute, marginTop: 2 }}>{nb(p)} textes{n ? ` · ${n} modifié${n > 1 ? "s" : ""}` : ""}</div>
+                        style={{ display: "block", textDecoration: "none", color: `var(--ct-C-txt, ${C.txt})`, border: `1px solid ${n ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, background: `var(--cb-C-panel2, ${C.panel2})`, padding: "12px 14px" }}>
+                        <div style={{ fontWeight: 600, fontSize: 15 }}>{p} <span style={{ color: `var(--ct-C-accent, ${C.accent})` }}>↗</span></div>
+                        <div style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 2 }}>{nb(p)} textes{n ? ` · ${n} modifié${n > 1 ? "s" : ""}` : ""}</div>
                     </a>
                 ) })}
             </div>
@@ -563,11 +563,11 @@ function PhotosPagesAdmin() {
             <p style={{ ...muted, fontSize: 13, margin: "0 0 14px" }}>Le grand visuel d’accueil et les photos d’en-tête des sections. Choisissez une photo pour remplacer celle du site ; « Photo d’origine » remet celle de départ. Vous pouvez aussi cliquer sur la photo directement sur la page, depuis les boutons « Textes des pages » ci-dessous. Pas de personne reconnaissable sans son accord.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 14 }}>
                 {EMPLACEMENTS.map((e) => { const l = lignes[e.cle]; return (
-                    <div key={e.cle} style={{ border: `1px solid ${C.line}`, overflow: "hidden", background: C.panel2 }}>
-                        <div style={{ height: 130, background: `${C.panel} url("${l?.url || e.defaut}") center / cover no-repeat` }} />
+                    <div key={e.cle} style={{ border: `1px solid var(--cl-C-line, ${C.line})`, overflow: "hidden", background: `var(--cb-C-panel2, ${C.panel2})` }}>
+                        <div style={{ height: 130, background: `var(--cb-C-panel, ${C.panel}) url("${l?.url || e.defaut}") center / cover no-repeat` }} />
                         <div style={{ padding: 10 }}>
                             <div style={{ fontWeight: 600, fontSize: 14 }}>{e.nom}</div>
-                            <div style={{ color: C.mute, fontSize: 12, marginBottom: 8 }}>{e.ou} · {l ? "photo choisie" : "photo d’origine"}</div>
+                            <div style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12, marginBottom: 8 }}>{e.ou} · {l ? "photo choisie" : "photo d’origine"}</div>
                             {l && <input style={{ ...input, fontSize: 13, padding: "6px 9px", marginBottom: 8 }} placeholder="Description (pour l’accessibilité)" defaultValue={l.alt || ""} onBlur={(x) => majAlt(e.cle, x.target.value)} />}
                             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                                 <label style={{ ...small(), cursor: "pointer" }}>Changer la photo<input type="file" accept="image/*" style={{ display: "none" }} onChange={(x) => { envoyer(e.cle, x.target.files?.[0]); x.target.value = "" }} /></label>
@@ -626,7 +626,7 @@ function GalerieAdmin() {
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginTop: 8 }}>
                     <label style={{ display: "block" }}>
                         <span style={label}>Catégorie</span>
-                        <select style={{ ...input, borderColor: album ? C.line : C.accent }} value={album} onChange={(e) => { setAlbum(e.target.value); setEtat(null) }}><option value="">— Choisir la catégorie —</option>{GALERIE.CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</select>
+                        <select style={{ ...input, borderColor: album ? `var(--cl-C-line, ${C.line})` : `var(--cl-C-accent, ${C.accent})` }} value={album} onChange={(e) => { setAlbum(e.target.value); setEtat(null) }}><option value="">— Choisir la catégorie —</option>{GALERIE.CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</select>
                     </label>
                     <label style={{ display: "block" }}>
                         <span style={label}>Album (facultatif)</span>
@@ -684,7 +684,7 @@ function ControleBillets() {
             boucle()
         } catch (e) { setCamera(false); setRes({ etat: "erreur", message: "Caméra indisponible : saisissez le numéro du billet." }) }
     }
-    const couleur = !res ? C.line : res.etat === "ok" ? C.accent : res.etat === "deja" ? "#d8a24a" : "#c8664f"
+    const couleur = !res ? C.line : res.etat === "ok" ? C.accent : res.etat === "deja" ? "var(--ct-d8a24a, #d8a24a)" : "#c8664f"
     const titre: Record<string, string> = {
         ok: res?.valide ? "Entrée validée" : "Billet valide", deja: "Billet déjà utilisé", annule: "Inscription annulée",
         inconnu: "Billet inconnu", format: "Numéro incomplet", refuse: "Réservé aux administrateurs", erreur: "Erreur",
@@ -701,7 +701,7 @@ function ControleBillets() {
                     {scanPossible && !camera && <button style={small()} onClick={scanner}>Scanner avec la caméra</button>}
                     {camera && <button style={small(true)} onClick={arreter}>Arrêter la caméra</button>}
                 </div>
-                {camera && <video ref={video} playsInline muted style={{ width: "100%", maxWidth: 420, marginTop: 14, display: "block", background: "#000" }} />}
+                {camera && <video ref={video} playsInline muted style={{ width: "100%", maxWidth: 420, marginTop: 14, display: "block", background: "var(--cb-000000, #000)" }} />}
             </div>
             {res && (
                 <div style={{ ...box, borderColor: couleur, borderWidth: 2 }}>
@@ -712,7 +712,7 @@ function ControleBillets() {
                             <div style={{ fontSize: 20 }}><strong>{res.nom}</strong> · {res.personnes || 1} personne{(res.personnes || 1) > 1 ? "s" : ""}</div>
                             <div style={muted}>{res.evenement}{res.date ? " · " + res.date : ""}</div>
                             <div style={{ fontFamily: "monospace", fontSize: 15, marginTop: 4 }}>{res.billet}</div>
-                            {res.montant > 0 && <div style={{ marginTop: 6, color: res.statut === "en_attente" ? "#d8a24a" : C.accent }}>{euros(res.montant)} · {res.statut === "en_attente" ? "à régler sur place" : "réglé"}</div>}
+                            {res.montant > 0 && <div style={{ marginTop: 6, color: res.statut === "en_attente" ? "var(--ct-d8a24a, #d8a24a)" : `var(--ct-C-accent, ${C.accent})` }}>{euros(res.montant)} · {res.statut === "en_attente" ? "à régler sur place" : "réglé"}</div>}
                             {res.etat === "deja" && res.scanne_le && <div style={{ marginTop: 6 }}>Entré le {dateFr(res.scanne_le, true)}</div>}
                         </div>
                     )}
@@ -755,8 +755,8 @@ function Sauvegarde() {
         } catch (e) { setEtat("Échec : " + String((e as Error).message || e)) }
     }
     return (
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "10px 14px", border: `1px solid ${enRetard ? C.accent : C.line}`, background: enRetard ? "rgba(155,189,138,0.08)" : "transparent", fontSize: 14 }}>
-            <span style={{ color: enRetard ? C.txt : C.mute }}>{etat || (derniere ? `Dernière sauvegarde depuis cet appareil : ${dateFr(derniere)}${enRetard ? " — pensez à en refaire une (une fois par mois)." : "."}` : "Aucune sauvegarde depuis cet appareil. Téléchargez-en une chaque mois et rangez-la dans un dossier du bureau.")}</span>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "10px 14px", border: `1px solid ${enRetard ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, background: enRetard ? "var(--cb-rgba-155-189-138-0p08, rgba(155,189,138,0.08))" : "transparent", fontSize: 14 }}>
+            <span style={{ color: enRetard ? `var(--ct-C-txt, ${C.txt})` : `var(--ct-C-mute, ${C.mute})` }}>{etat || (derniere ? `Dernière sauvegarde depuis cet appareil : ${dateFr(derniere)}${enRetard ? " — pensez à en refaire une (une fois par mois)." : "."}` : "Aucune sauvegarde depuis cet appareil. Téléchargez-en une chaque mois et rangez-la dans un dossier du bureau.")}</span>
             <button style={small()} onClick={telecharger}>Télécharger une sauvegarde complète (Excel)</button>
         </div>
     )
@@ -803,11 +803,11 @@ function Administrateurs({ moi, changer }: { moi: string; changer: () => void })
     }
     return (
         <div style={box}>
-            <h3 style={{ ...h2, fontSize: 20 }}>Administrateurs <span style={{ color: C.mute, fontWeight: 400 }}>({admins.length})</span></h3>
+            <h3 style={{ ...h2, fontSize: 20 }}>Administrateurs <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400 }}>({admins.length})</span></h3>
             <p style={{ ...muted, fontSize: 14, marginBottom: 12 }}>Ils ont accès à cette administration : agenda, adhérents, comptabilité, boutique et envoi d’e-mails.</p>
             {admins.map((a) => (
-                <div key={a.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "10px 0", borderTop: `1px solid ${C.line}`, flexWrap: "wrap" }}>
-                    <span style={{ minWidth: 0 }}>{nom(a)} <span style={{ color: C.mute, fontSize: 13, wordBreak: "break-all" }}>· {a.email}{a.email === moi ? " (vous)" : ""}</span></span>
+                <div key={a.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "10px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, flexWrap: "wrap" }}>
+                    <span style={{ minWidth: 0 }}>{nom(a)} <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13, wordBreak: "break-all" }}>· {a.email}{a.email === moi ? " (vous)" : ""}</span></span>
                     {a.email !== moi && <button style={small(true)} onClick={() => definir(a, "membre")}>Retirer</button>}
                 </div>
             ))}
@@ -923,19 +923,19 @@ function ImportAssoConnect() {
                 <h3 style={{ ...h2, fontSize: 20, margin: 0 }}>Importer un export AssoConnect</h3>
                 <button style={small()} onClick={() => { setOuvert(false); setPlan(null); setMsg({ t: "", err: false }) }}>Fermer</button>
             </div>
-            <p style={{ ...muted, fontSize: 14, margin: "10px 0 14px" }}>Dans AssoConnect, exportez au format Excel la liste des <strong style={{ color: C.txt }}>adhésions</strong> (paiements), des <strong style={{ color: C.txt }}>contacts adhérents</strong> ou des <strong style={{ color: C.txt }}>donateurs</strong>, puis choisissez le fichier ici. Rien n’est enregistré avant votre validation, et ce qui existe déjà n’est pas ajouté deux fois.</p>
-            <input type="file" accept=".xlsx,.xls,.csv" disabled={occupe} onChange={(e) => e.target.files?.[0] && analyser(e.target.files[0])} style={{ color: C.mute, font: "inherit" }} />
+            <p style={{ ...muted, fontSize: 14, margin: "10px 0 14px" }}>Dans AssoConnect, exportez au format Excel la liste des <strong style={{ color: `var(--ct-C-txt, ${C.txt})` }}>adhésions</strong> (paiements), des <strong style={{ color: `var(--ct-C-txt, ${C.txt})` }}>contacts adhérents</strong> ou des <strong style={{ color: `var(--ct-C-txt, ${C.txt})` }}>donateurs</strong>, puis choisissez le fichier ici. Rien n’est enregistré avant votre validation, et ce qui existe déjà n’est pas ajouté deux fois.</p>
+            <input type="file" accept=".xlsx,.xls,.csv" disabled={occupe} onChange={(e) => e.target.files?.[0] && analyser(e.target.files[0])} style={{ color: `var(--ct-C-mute, ${C.mute})`, font: "inherit" }} />
             {plan && (
-                <div style={{ marginTop: 16, borderTop: `1px solid ${C.line}`, paddingTop: 14 }}>
+                <div style={{ marginTop: 16, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 14 }}>
                     <span style={label}>{plan.type === "adhesions" ? "Export des adhésions" : plan.type === "contacts" ? "Export des contacts adhérents" : "Export des donateurs"}</span>
                     {rien ? <p style={muted}>Tout est déjà à jour : rien à importer.</p> : (
-                        <ul style={{ margin: "4px 0 14px", paddingLeft: 18, color: C.txt, lineHeight: 1.8 }}>
+                        <ul style={{ margin: "4px 0 14px", paddingLeft: 18, color: `var(--ct-C-txt, ${C.txt})`, lineHeight: 1.8 }}>
                             {plan.adhesions.length > 0 && <li>{plan.adhesions.length} nouvelle(s) adhésion(s), pour {euros(plan.adhesions.reduce((s, a) => s + a.montant, 0))}</li>}
                             {plan.dons.length > 0 && <li>{plan.dons.length} don(s), pour {euros(plan.dons.reduce((s, a) => s + a.montant, 0))}</li>}
                             {plan.nouveauxAdh.length > 0 && <li>{plan.nouveauxAdh.length} nouvelle(s) fiche(s) : {plan.nouveauxAdh.slice(0, 6).map((a) => [a.prenom, a.nom].filter(Boolean).join(" ") || a.email).join(", ")}{plan.nouveauxAdh.length > 6 ? "…" : ""}</li>}
                             {plan.reactives.length > 0 && <li>{plan.reactives.length} ancien(s) adhérent(s) de retour, réactivé(s)</li>}
                             {plan.maj.length > 0 && <li>{plan.maj.length} fiche(s) complétée(s) (téléphone, adresse… seulement là où c’était vide)</li>}
-                            {plan.ignores > 0 && <li style={{ color: C.mute }}>{plan.ignores} ligne(s) ignorée(s) (paiement non reçu ou sans e-mail)</li>}
+                            {plan.ignores > 0 && <li style={{ color: `var(--ct-C-mute, ${C.mute})` }}>{plan.ignores} ligne(s) ignorée(s) (paiement non reçu ou sans e-mail)</li>}
                         </ul>
                     )}
                     {!rien && <button style={btn()} disabled={occupe} onClick={importer}>{occupe ? "Import…" : "Importer"}</button>}
@@ -1051,23 +1051,23 @@ function Agenda({ moi, ouvrirCampagne, etroit }: { moi: string; ouvrirCampagne: 
                     </div>
                     <button style={{ ...btn(), ...(etroit ? { width: "100%" } : {}) }} onClick={() => nouveau()}>Nouvel événement</button>
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 1, background: C.line, border: `1px solid ${C.line}` }}>
-                    {JOURS.map((j) => <div key={j} style={{ background: C.panel, padding: etroit ? "6px 2px" : "6px 8px", textAlign: etroit ? "center" : "left", fontSize: etroit ? 11 : 12, color: C.mute, textTransform: "uppercase", letterSpacing: "0.06em" }}>{j}</div>)}
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 1, background: `var(--cb-C-line, ${C.line})`, border: `1px solid var(--cl-C-line, ${C.line})` }}>
+                    {JOURS.map((j) => <div key={j} style={{ background: `var(--cb-C-panel, ${C.panel})`, padding: etroit ? "6px 2px" : "6px 8px", textAlign: etroit ? "center" : "left", fontSize: etroit ? 11 : 12, color: `var(--ct-C-mute, ${C.mute})`, textTransform: "uppercase", letterSpacing: "0.06em" }}>{j}</div>)}
                     {cases.slice(0, semaines * 7).map((d) => {
                         const k = iso(d), horsMois = d.getMonth() !== mois.getMonth(), estAuj = k === iso(auj)
                         const liste = duJour(k)
                         if (etroit) return (
-                            <button key={k} onClick={() => setJour(jour === k ? null : k)} style={{ background: jour === k ? "rgba(155,189,138,0.18)" : horsMois ? C.bg : "#1f1813", border: "none", borderRadius: 0, minHeight: 48, padding: "6px 2px", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, font: "inherit" }}>
-                                <span style={{ fontSize: 13, color: estAuj ? C.accentDark : horsMois ? "rgba(246,240,230,0.3)" : C.txt, background: estAuj ? C.accent : "transparent", padding: "0 5px", fontWeight: estAuj ? 700 : 400 }}>{d.getDate()}</span>
-                                <span style={{ display: "flex", gap: 3 }}>{liste.slice(0, 3).map((e) => <span key={e.id} style={{ width: 6, height: 6, background: e.inscription_ouverte ? C.accent : C.mute }} />)}</span>
+                            <button key={k} onClick={() => setJour(jour === k ? null : k)} style={{ background: jour === k ? "var(--cb-rgba-155-189-138-0p18, rgba(155,189,138,0.18))" : horsMois ? `var(--cb-C-bg, ${C.bg})` : "var(--cb-1f1813, #1f1813)", border: "none", borderRadius: 0, minHeight: 48, padding: "6px 2px", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, font: "inherit" }}>
+                                <span style={{ fontSize: 13, color: estAuj ? `var(--ct-C-accentDark, ${C.accentDark})` : horsMois ? "var(--ct-rgba-246-240-230-0p3, rgba(246,240,230,0.3))" : `var(--ct-C-txt, ${C.txt})`, background: estAuj ? `var(--cb-C-accent, ${C.accent})` : "transparent", padding: "0 5px", fontWeight: estAuj ? 700 : 400 }}>{d.getDate()}</span>
+                                <span style={{ display: "flex", gap: 3 }}>{liste.slice(0, 3).map((e) => <span key={e.id} style={{ width: 6, height: 6, background: e.inscription_ouverte ? `var(--cb-C-accent, ${C.accent})` : `var(--cb-C-mute, ${C.mute})` }} />)}</span>
                             </button>
                         )
                         return (
-                            <div key={k} onClick={() => nouveau(k)} title="Cliquer pour ajouter un événement ce jour-là" style={{ background: horsMois ? C.bg : "#1f1813", minHeight: 86, padding: 6, cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
-                                <span style={{ fontSize: 13, color: estAuj ? C.accentDark : horsMois ? "rgba(246,240,230,0.3)" : C.mute, background: estAuj ? C.accent : "transparent", alignSelf: "flex-start", padding: estAuj ? "0 6px" : 0, fontWeight: estAuj ? 700 : 400 }}>{d.getDate()}</span>
+                            <div key={k} onClick={() => nouveau(k)} title="Cliquer pour ajouter un événement ce jour-là" style={{ background: horsMois ? `var(--cb-C-bg, ${C.bg})` : "var(--cb-1f1813, #1f1813)", minHeight: 86, padding: 6, cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
+                                <span style={{ fontSize: 13, color: estAuj ? `var(--ct-C-accentDark, ${C.accentDark})` : horsMois ? "var(--ct-rgba-246-240-230-0p3, rgba(246,240,230,0.3))" : `var(--ct-C-mute, ${C.mute})`, background: estAuj ? `var(--cb-C-accent, ${C.accent})` : "transparent", alignSelf: "flex-start", padding: estAuj ? "0 6px" : 0, fontWeight: estAuj ? 700 : 400 }}>{d.getDate()}</span>
                                 {liste.map((e) => (
                                     <button key={e.id} onClick={(x) => { x.stopPropagation(); ouvrir(e) }}
-                                        style={{ textAlign: "left", background: e.inscription_ouverte ? "rgba(155,189,138,0.22)" : "rgba(246,240,230,0.08)", color: C.txt, border: "none", borderLeft: `3px solid ${e.inscription_ouverte ? C.accent : C.mute}`, borderRadius: 0, padding: "3px 6px", font: "inherit", fontSize: 12, lineHeight: 1.3, cursor: "pointer", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", opacity: e.publie === false ? 0.5 : 1 }}>
+                                        style={{ textAlign: "left", background: e.inscription_ouverte ? "var(--cb-rgba-155-189-138-0p22, rgba(155,189,138,0.22))" : "var(--cb-rgba-246-240-230-0p08, rgba(246,240,230,0.08))", color: `var(--ct-C-txt, ${C.txt})`, border: "none", borderLeft: `3px solid ${e.inscription_ouverte ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-mute, ${C.mute})`}`, borderRadius: 0, padding: "3px 6px", font: "inherit", fontSize: 12, lineHeight: 1.3, cursor: "pointer", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", opacity: e.publie === false ? 0.5 : 1 }}>
                                         {e.heure ? e.heure + " · " : ""}{e.titre}{e.publie === false ? " (non publié)" : ""}
                                     </button>
                                 ))}
@@ -1078,7 +1078,7 @@ function Agenda({ moi, ouvrirCampagne, etroit }: { moi: string; ouvrirCampagne: 
                 {etroit && jour && (
                     <div style={{ marginTop: 14 }}>
                         <span style={label}>{JOURS_MOIS(jour)}</span>
-                        {duJour(jour).map((e) => <button key={e.id} onClick={() => ouvrir(e)} style={{ display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderTop: `1px solid ${C.line}`, borderRadius: 0, padding: "10px 0", color: C.txt, font: "inherit", cursor: "pointer" }}>{e.heure ? <span style={{ color: C.accent, fontSize: 13 }}>{e.heure} · </span> : null}{e.titre}</button>)}
+                        {duJour(jour).map((e) => <button key={e.id} onClick={() => ouvrir(e)} style={{ display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderTop: `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "10px 0", color: `var(--ct-C-txt, ${C.txt})`, font: "inherit", cursor: "pointer" }}>{e.heure ? <span style={{ color: `var(--ct-C-accent, ${C.accent})`, fontSize: 13 }}>{e.heure} · </span> : null}{e.titre}</button>)}
                         <button style={{ ...btn(false), marginTop: 8, width: "100%" }} onClick={() => nouveau(jour)}>Ajouter un événement ce jour-là</button>
                     </div>
                 )}
@@ -1092,12 +1092,12 @@ function Agenda({ moi, ouvrirCampagne, etroit }: { moi: string; ouvrirCampagne: 
                 <div style={box}>
                     <span style={label}>Prochains événements</span>
                     {prochains.length === 0 && <p style={muted}>Rien de prévu.</p>}
-                    {prochains.map((e) => <button key={e.id} onClick={() => ouvrir(e)} style={{ display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderTop: `1px solid ${C.line}`, borderRadius: 0, padding: "10px 0", color: C.txt, font: "inherit", cursor: "pointer" }}><span style={{ color: C.accent, fontSize: 13 }}>{e.date_label}</span><br />{e.titre}</button>)}
+                    {prochains.map((e) => <button key={e.id} onClick={() => ouvrir(e)} style={{ display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderTop: `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "10px 0", color: `var(--ct-C-txt, ${C.txt})`, font: "inherit", cursor: "pointer" }}><span style={{ color: `var(--ct-C-accent, ${C.accent})`, fontSize: 13 }}>{e.date_label}</span><br />{e.titre}</button>)}
                 </div>
                 <div style={box}>
                     <span style={label}>Dates à confirmer</span>
                     {sansDate.length === 0 && <p style={muted}>Aucun.</p>}
-                    {sansDate.map((e) => <button key={e.id} onClick={() => ouvrir(e)} style={{ display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderTop: `1px solid ${C.line}`, borderRadius: 0, padding: "10px 0", color: C.txt, font: "inherit", cursor: "pointer" }}><span style={{ color: C.accent, fontSize: 13 }}>{e.date_label}</span><br />{e.titre}</button>)}
+                    {sansDate.map((e) => <button key={e.id} onClick={() => ouvrir(e)} style={{ display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderTop: `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "10px 0", color: `var(--ct-C-txt, ${C.txt})`, font: "inherit", cursor: "pointer" }}><span style={{ color: `var(--ct-C-accent, ${C.accent})`, fontSize: 13 }}>{e.date_label}</span><br />{e.titre}</button>)}
                 </div>
             </div>
         </div>
@@ -1143,7 +1143,7 @@ function FicheEvenement({ e, setE, moi, fermer, recharger, ouvrirCampagne }: { e
     const champs = CHAMPS_AGENDA.filter((c) => c.k !== "date_label" || !e.date_debut)
 
     return (
-        <div ref={ref} style={{ ...box, borderColor: C.accent, scrollMarginTop: 90 }}>
+        <div ref={ref} style={{ ...box, borderColor: `var(--cl-C-accent, ${C.accent})`, scrollMarginTop: 90 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 12 }}>
                 <h3 style={{ ...h2, fontSize: 22, margin: 0 }}>{e.id ? "Modifier l’événement" : "Nouvel événement"}</h3>
                 <button style={small()} onClick={fermer}>Fermer</button>
@@ -1201,9 +1201,9 @@ function Inscrits({ evt, moi, ouvrirCampagne }: { evt: any; moi: string; ouvrirC
     }
 
     return (
-        <div style={{ marginTop: 28, borderTop: `1px solid ${C.line}`, paddingTop: 20 }}>
+        <div style={{ marginTop: 28, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 20 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
-                <h4 style={{ fontFamily: serif, fontSize: 20, margin: 0 }}>Inscrits <span style={{ color: C.mute, fontWeight: 400, fontSize: 15 }}>{liste ? `${liste.length} inscription(s) · ${total} personne(s)${evt.places ? ` sur ${evt.places} places` : ""}` : ""}</span></h4>
+                <h4 style={{ fontFamily: serif, fontSize: 20, margin: 0 }}>Inscrits <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400, fontSize: 15 }}>{liste ? `${liste.length} inscription(s) · ${total} personne(s)${evt.places ? ` sur ${evt.places} places` : ""}` : ""}</span></h4>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     {liste && liste.length > 0 && <button style={small()} onClick={() => exporter(`inscrits-${evt.titre}.csv`, ["E-mail", "Nom", "Personnes", "Montant", "Statut", "Inscrit le", "Billet", "Entré le"], liste.map((r) => [r.email, nom(r.email), r.nb_personnes, r.montant, STATUTS[r.statut], r.cree_le, r.billet || "", r.scanne_le || ""]))}>Exporter (CSV)</button>}
                     {liste && liste.length > 0 && <button style={small()} onClick={ecrire}>Écrire aux inscrits</button>}
@@ -1212,10 +1212,10 @@ function Inscrits({ evt, moi, ouvrirCampagne }: { evt: any; moi: string; ouvrirC
             {!evt.inscription_ouverte && <p style={{ ...muted, fontSize: 13, marginTop: 6 }}>Les inscriptions en ligne sont fermées pour cet événement : vous pouvez tout de même ajouter des inscrits à la main.</p>}
             <div style={{ marginTop: 10 }}>
                 {(liste ?? []).map((r) => (
-                    <div key={r.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "10px 0", borderTop: `1px solid ${C.line}`, flexWrap: "wrap" }}>
-                        <span>{nom(r.email) || r.email} <span style={{ color: C.mute, fontSize: 13 }}>· {r.nb_personnes || 1} pers.{r.montant > 0 ? " · " + euros(r.montant) : ""}{r.billet ? " · " + r.billet : ""}{r.scanne_le ? " · entré ✓" : ""}</span></span>
+                    <div key={r.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "10px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, flexWrap: "wrap" }}>
+                        <span>{nom(r.email) || r.email} <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>· {r.nb_personnes || 1} pers.{r.montant > 0 ? " · " + euros(r.montant) : ""}{r.billet ? " · " + r.billet : ""}{r.scanne_le ? " · entré ✓" : ""}</span></span>
                         <span style={{ display: "flex", gap: 6 }}>
-                            {r.statut === "en_attente" ? <button style={small()} onClick={() => changer(r, "valide")}>Marquer réglé</button> : <span style={{ fontSize: 12, color: C.accent, padding: "6px 0" }}>{STATUTS[r.statut]}</span>}
+                            {r.statut === "en_attente" ? <button style={small()} onClick={() => changer(r, "valide")}>Marquer réglé</button> : <span style={{ fontSize: 12, color: `var(--ct-C-accent, ${C.accent})`, padding: "6px 0" }}>{STATUTS[r.statut]}</span>}
                             <button style={small(true)} onClick={() => window.confirm("Annuler cette inscription ?") && changer(r, "abandonne")}>Annuler</button>
                         </span>
                     </div>
@@ -1228,7 +1228,7 @@ function Inscrits({ evt, moi, ouvrirCampagne }: { evt: any; moi: string; ouvrirC
                 <div><span style={label}>Règlement</span><select style={input} value={f.statut} onChange={(x) => setF({ ...f, statut: x.target.value })}><option value="valide">Réglé / gratuit</option><option value="en_attente">À régler</option></select></div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 12, flexWrap: "wrap" }}>
-                <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 14 }}><input type="checkbox" checked={f.confirmer} onChange={(x) => setF({ ...f, confirmer: x.target.checked })} style={{ width: 18, height: 18, accentColor: C.accent }} />Envoyer le billet par e-mail</label>
+                <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 14 }}><input type="checkbox" checked={f.confirmer} onChange={(x) => setF({ ...f, confirmer: x.target.checked })} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})` }} />Envoyer le billet par e-mail</label>
                 <button style={btn()} onClick={ajouter}>Ajouter</button>
             </div>
             <Msg text={msg.t} err={msg.err} />
@@ -1283,11 +1283,11 @@ function SondagesAdmin({ moi, ouvrirCampagne }: { moi: string; ouvrirCampagne: (
                 </div>
             </div>
             <div style={box}>
-                <h3 style={{ ...h2, fontSize: 20 }}>Sondages <span style={{ color: C.mute, fontWeight: 400 }}>({liste.length})</span></h3>
+                <h3 style={{ ...h2, fontSize: 20 }}>Sondages <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400 }}>({liste.length})</span></h3>
                 {liste.length === 0 && <p style={muted}>Aucun sondage pour l’instant.</p>}
                 {liste.map((so) => (
-                    <div key={so.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "12px 0", borderTop: `1px solid ${C.line}`, flexWrap: "wrap" }}>
-                        <span style={{ flex: "1 1 220px", minWidth: 0 }}>{so.titre}<span style={{ color: etatSondage(so) === "Ouvert" ? C.accent : C.mute, fontSize: 13 }}> · {etatSondage(so)}{so.cloture_le ? ` jusqu’au ${dateFr(so.cloture_le)}` : ""} · {nb[so.id] || 0} réponse(s)</span></span>
+                    <div key={so.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "12px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, flexWrap: "wrap" }}>
+                        <span style={{ flex: "1 1 220px", minWidth: 0 }}>{so.titre}<span style={{ color: etatSondage(so) === "Ouvert" ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}> · {etatSondage(so)}{so.cloture_le ? ` jusqu’au ${dateFr(so.cloture_le)}` : ""} · {nb[so.id] || 0} réponse(s)</span></span>
                         <span style={{ display: "flex", gap: 8 }}>
                             <button style={small()} onClick={() => { setVue("resultats"); setSel(so) }}>Résultats</button>
                             <button style={small()} onClick={() => { setVue("edition"); setSel(so) }}>Modifier</button>
@@ -1318,7 +1318,7 @@ function EditeurSondage({ so, setSo, evts, retour, voirResultats }: { so: any; s
         if (!window.confirm(`Supprimer le sondage « ${so.titre} » et toutes ses réponses ?`)) return
         await client.from("sondages").delete().eq("id", so.id); retour()
     }
-    const coche = (k: string, t: string, aide?: string) => <label style={{ display: "flex", gap: 10, cursor: "pointer", alignItems: "flex-start" }}><input type="checkbox" checked={!!so[k]} onChange={(e) => setSo({ ...so, [k]: e.target.checked })} style={{ width: 18, height: 18, accentColor: C.accent, marginTop: 2 }} /><span>{t}{aide && <span style={{ display: "block", color: C.mute, fontSize: 13 }}>{aide}</span>}</span></label>
+    const coche = (k: string, t: string, aide?: string) => <label style={{ display: "flex", gap: 10, cursor: "pointer", alignItems: "flex-start" }}><input type="checkbox" checked={!!so[k]} onChange={(e) => setSo({ ...so, [k]: e.target.checked })} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})`, marginTop: 2 }} /><span>{t}{aide && <span style={{ display: "block", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>{aide}</span>}</span></label>
     return (
         <div style={box}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
@@ -1336,14 +1336,14 @@ function EditeurSondage({ so, setSo, evts, retour, voirResultats }: { so: any; s
             <div style={{ marginTop: 24 }}>
                 <span style={label}>Questions</span>
                 {qs.map((q, k) => (
-                    <div key={q.id} style={{ border: `1px solid ${C.line}`, padding: 14, marginTop: 10, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10 }}>
+                    <div key={q.id} style={{ border: `1px solid var(--cl-C-line, ${C.line})`, padding: 14, marginTop: 10, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10 }}>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                             <input style={{ ...input, flex: "3 1 280px", width: "auto" }} value={q.intitule} placeholder={`Question ${k + 1}`} onChange={(e) => setQ(k, { intitule: e.target.value })} />
                             <select style={{ ...input, flex: "1 1 160px", width: "auto" }} value={q.type} onChange={(e) => setQ(k, { type: e.target.value as any, options: q.options?.length ? q.options : ["Oui", "Non"] })}>{TYPES_Q.map(([t, l]) => <option key={t} value={t}>{l}</option>)}</select>
                         </div>
-                        {(q.type === "unique" || q.type === "multiple") && <div><span style={{ fontSize: 13, color: C.mute }}>Réponses possibles, une par ligne</span><textarea style={{ ...input, minHeight: 80, resize: "vertical", marginTop: 4 }} value={(q.options || []).join("\n")} onChange={(e) => setQ(k, { options: e.target.value.split("\n") })} /></div>}
+                        {(q.type === "unique" || q.type === "multiple") && <div><span style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>Réponses possibles, une par ligne</span><textarea style={{ ...input, minHeight: 80, resize: "vertical", marginTop: 4 }} value={(q.options || []).join("\n")} onChange={(e) => setQ(k, { options: e.target.value.split("\n") })} /></div>}
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                            <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14, cursor: "pointer" }}><input type="checkbox" checked={!!q.obligatoire} onChange={(e) => setQ(k, { obligatoire: e.target.checked })} style={{ width: 16, height: 16, accentColor: C.accent }} />Réponse obligatoire</label>
+                            <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 14, cursor: "pointer" }}><input type="checkbox" checked={!!q.obligatoire} onChange={(e) => setQ(k, { obligatoire: e.target.checked })} style={{ width: 16, height: 16, accentColor: `var(--cb-C-accent, ${C.accent})` }} />Réponse obligatoire</label>
                             <span style={{ display: "flex", gap: 6 }}>
                                 <button style={small()} disabled={k === 0} onClick={() => deplacer(k, -1)} aria-label="Monter">↑</button>
                                 <button style={small()} disabled={k === qs.length - 1} onClick={() => deplacer(k, 1)} aria-label="Descendre">↓</button>
@@ -1401,13 +1401,13 @@ function ResultatsAdmin({ so, retour, editer, moi, ouvrirCampagne }: { so: any; 
                 <Msg text={msg.t} err={msg.err} />
             </div>
             <div style={box}>
-                <h3 style={{ ...h2, fontSize: 20 }}>Réponses <span style={{ color: C.mute, fontWeight: 400 }}>({reps?.length ?? "…"})</span></h3>
+                <h3 style={{ ...h2, fontSize: 20 }}>Réponses <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400 }}>({reps?.length ?? "…"})</span></h3>
                 {reps && reps.length === 0 && <p style={muted}>Pas encore de réponse.</p>}
                 <div style={{ overflowX: "auto" }}>
                     {reps && reps.length > 0 && (
                         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
-                            <thead><tr>{["Adhérent", ...qs.map((q) => q.intitule)].map((h) => <th key={h} style={{ textAlign: "left", padding: "8px 10px", borderBottom: `1px solid ${C.line}`, color: C.mute, fontWeight: 500, whiteSpace: "nowrap" }}>{h}</th>)}</tr></thead>
-                            <tbody>{reps.map((r) => <tr key={r.id}><td style={{ padding: "8px 10px", borderBottom: `1px solid ${C.line}`, whiteSpace: "nowrap" }}>{nom(r.email)}</td>{qs.map((q) => <td key={q.id} style={{ padding: "8px 10px", borderBottom: `1px solid ${C.line}` }}>{String(val(r.valeurs?.[q.id]))}</td>)}</tr>)}</tbody>
+                            <thead><tr>{["Adhérent", ...qs.map((q) => q.intitule)].map((h) => <th key={h} style={{ textAlign: "left", padding: "8px 10px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 500, whiteSpace: "nowrap" }}>{h}</th>)}</tr></thead>
+                            <tbody>{reps.map((r) => <tr key={r.id}><td style={{ padding: "8px 10px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, whiteSpace: "nowrap" }}>{nom(r.email)}</td>{qs.map((q) => <td key={q.id} style={{ padding: "8px 10px", borderBottom: `1px solid var(--cl-C-line, ${C.line})` }}>{String(val(r.valeurs?.[q.id]))}</td>)}</tr>)}</tbody>
                         </table>
                     )}
                 </div>
@@ -1451,18 +1451,18 @@ function StatsCampagne({ c, majListe }: { c: any; majListe: () => void }) {
     }, [c.id])
     const pct = (n: number) => (stats?.envoyes ? Math.round((100 * n) / stats.envoyes) : 0)
     const tuile = (titre: string, n: number, couleur: string, cle?: typeof voir, aide?: string) => (
-        <button onClick={() => cle && setVoir(voir === cle ? "" : cle)} disabled={!cle} title={aide} style={{ flex: "1 1 130px", textAlign: "left", background: voir && voir === cle ? "rgba(155,189,138,0.12)" : C.bg, border: `1px solid ${voir && voir === cle ? C.accent : C.line}`, padding: "12px 14px", color: C.txt, font: "inherit", cursor: cle ? "pointer" : "default" }}>
-            <div style={{ fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", color: C.mute }}>{titre}</div>
-            <div style={{ fontSize: 26, fontWeight: 600, color: couleur, lineHeight: 1.2 }}>{n}<span style={{ fontSize: 14, color: C.mute, fontWeight: 400 }}>{stats?.envoyes ? ` · ${pct(n)} %` : ""}</span></div>
+        <button onClick={() => cle && setVoir(voir === cle ? "" : cle)} disabled={!cle} title={aide} style={{ flex: "1 1 130px", textAlign: "left", background: voir && voir === cle ? "var(--cb-rgba-155-189-138-0p12, rgba(155,189,138,0.12))" : `var(--cb-C-bg, ${C.bg})`, border: `1px solid ${voir && voir === cle ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, padding: "12px 14px", color: `var(--ct-C-txt, ${C.txt})`, font: "inherit", cursor: cle ? "pointer" : "default" }}>
+            <div style={{ fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", color: `var(--ct-C-mute, ${C.mute})` }}>{titre}</div>
+            <div style={{ fontSize: 26, fontWeight: 600, color: couleur, lineHeight: 1.2 }}>{n}<span style={{ fontSize: 14, color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400 }}>{stats?.envoyes ? ` · ${pct(n)} %` : ""}</span></div>
         </button>
     )
     const nom = (e: string) => noms[e.toLowerCase()] || e
     const liste = voir === "erreurs" ? suivi.filter((s) => s.erreur && !s.delivre) : voir === "nonouverts" ? suivi.filter((s) => s.delivre && !s.ouvert) : voir === "ouverts" ? suivi.filter((s) => s.ouvert) : []
     return (
-        <div style={{ border: `1px solid ${C.line}`, padding: "14px 16px", marginBottom: 18 }}>
+        <div style={{ border: `1px solid var(--cl-C-line, ${C.line})`, padding: "14px 16px", marginBottom: 18 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
                 <b style={{ fontWeight: 600 }}>Ce que sont devenus les e-mails</b>
-                <span style={{ display: "flex", gap: 10, alignItems: "center", fontSize: 13, color: C.mute }}>{stats?.maj_le ? `à jour le ${dateFr(stats.maj_le, true)}` : ""}<button style={{ ...small(), whiteSpace: "nowrap" }} disabled={occupe} onClick={actualiser}>{occupe ? "Mise à jour…" : "Actualiser"}</button></span>
+                <span style={{ display: "flex", gap: 10, alignItems: "center", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{stats?.maj_le ? `à jour le ${dateFr(stats.maj_le, true)}` : ""}<button style={{ ...small(), whiteSpace: "nowrap" }} disabled={occupe} onClick={actualiser}>{occupe ? "Mise à jour…" : "Actualiser"}</button></span>
             </div>
             {stats ? <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 {tuile("Reçus", stats.delivres, C.txt)}
@@ -1473,9 +1473,9 @@ function StatsCampagne({ c, majListe }: { c: any; majListe: () => void }) {
             </div> : <p style={{ ...muted, fontSize: 14 }}>{occupe ? "Récupération des chiffres auprès de Brevo…" : "Pas encore de chiffres."}</p>}
             {voir && <div style={{ marginTop: 12 }}>
                 {liste.length === 0 ? <p style={{ ...muted, fontSize: 14 }}>Personne.</p> : liste.map((s) => (
-                    <div key={s.email} style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", padding: "6px 0", borderTop: `1px solid ${C.line}`, fontSize: 14 }}>
-                        <span>{nom(s.email)}{noms[s.email.toLowerCase()] ? <span style={{ color: C.mute }}> · {s.email}</span> : null}</span>
-                        {s.erreur && <span style={{ color: C.danger, fontSize: 13 }}>{s.erreur}</span>}
+                    <div key={s.email} style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", padding: "6px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 14 }}>
+                        <span>{nom(s.email)}{noms[s.email.toLowerCase()] ? <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> · {s.email}</span> : null}</span>
+                        {s.erreur && <span style={{ color: `var(--ct-C-danger, ${C.danger})`, fontSize: 13 }}>{s.erreur}</span>}
                     </div>
                 ))}
                 {voir === "erreurs" && liste.length > 0 && <p style={{ ...muted, fontSize: 13, marginTop: 8 }}>Corrigez ces adresses dans Adhérents › Fichier des adhérents : sinon ces personnes ne reçoivent rien, ni campagnes ni codes de connexion.</p>}
@@ -1592,14 +1592,14 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
                 {!c.id && !envoyee && <div style={{ marginBottom: 16 }}><span style={label}>Partir d’un modèle</span>
                     <select style={input} value="" onChange={(e) => { const m = MODELES_EMAIL[Number(e.target.value)]; if (!m) return; const site = typeof window !== "undefined" ? window.location.origin : ""; setC({ ...c, cible: m.cible, sujet: m.sujet, contenu: m.contenu.replace(/\[SITE\]/g, site) }) }}>
                         <option value="">— Message vierge ou choisir un modèle —</option>{MODELES_EMAIL.map((m, i) => <option key={i} value={i}>{m.nom}</option>)}</select>
-                    <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>Remplacez ensuite les passages entre [crochets].</span></div>}
+                    <span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>Remplacez ensuite les passages entre [crochets].</span></div>}
                 <fieldset disabled={envoyee || occupe} style={{ border: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
                     <div><span style={label}>Destinataires</span>
                         <select style={input} value={c.cible} onChange={(e) => setC({ ...c, cible: e.target.value })}>{CIBLES.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
-                        <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>{nb != null && <b style={{ color: C.txt, fontWeight: 600 }}>{nb} destinataire{nb > 1 ? "s" : ""}. </b>}{c.cible.startsWith("exposants") || c.cible === "evenement" ? "" : "Seuls les adhérents qui acceptent les e-mails (option du profil) sont concernés."}</span></div>
+                        <span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>{nb != null && <b style={{ color: `var(--ct-C-txt, ${C.txt})`, fontWeight: 600 }}>{nb} destinataire{nb > 1 ? "s" : ""}. </b>}{c.cible.startsWith("exposants") || c.cible === "evenement" ? "" : "Seuls les adhérents qui acceptent les e-mails (option du profil) sont concernés."}</span></div>
                     {CIBLES_SALON.includes(c.cible) && <div><span style={label}>Salon</span>
                         <select style={input} value={c.edition || editions[0] || ""} onChange={(e) => setC({ ...c, edition: Number(e.target.value) })}>{editions.map((ed) => <option key={ed} value={ed}>Salon {ed}</option>)}</select>
-                        {c.cible.startsWith("exposants") && <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>Les exposants ne sont pas forcément adhérents : le bas de l’e-mail leur explique pourquoi ils le reçoivent.</span>}</div>}
+                        {c.cible.startsWith("exposants") && <span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>Les exposants ne sont pas forcément adhérents : le bas de l’e-mail leur explique pourquoi ils le reçoivent.</span>}</div>}
                     {c.cible === "choix" && (() => {
                         const choisis: string[] = c.emails || []
                         const estChoisi = (e: string) => choisis.some((x) => x.toLowerCase() === e.toLowerCase())
@@ -1612,21 +1612,21 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
                                 <input style={{ ...input, flex: "1 1 200px" }} value={cherche} onChange={(e) => setCherche(e.target.value)} placeholder="Rechercher un nom…" />
                                 {choisis.length > 0 && <button type="button" style={small()} onClick={() => setC({ ...c, emails: [] })}>Tout décocher</button>}
                             </div>
-                            <div style={{ maxHeight: 260, overflowY: "auto", border: `1px solid ${C.line}` }}>
-                                {vus.map((a) => <label key={a.email} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderBottom: `1px solid ${C.line}`, cursor: "pointer", fontSize: 14, background: estChoisi(a.email) ? "rgba(155,189,138,0.10)" : "transparent" }}>
-                                    <input type="checkbox" checked={estChoisi(a.email)} onChange={() => basculer(a.email)} style={{ width: 16, height: 16, accentColor: C.accent, flex: "0 0 auto" }} />
-                                    <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{nomPrenom(a) || a.email}<span style={{ color: C.mute }}> · {a.email}</span></span>
+                            <div style={{ maxHeight: 260, overflowY: "auto", border: `1px solid var(--cl-C-line, ${C.line})` }}>
+                                {vus.map((a) => <label key={a.email} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, cursor: "pointer", fontSize: 14, background: estChoisi(a.email) ? "var(--cb-rgba-155-189-138-0p1, rgba(155,189,138,0.10))" : "transparent" }}>
+                                    <input type="checkbox" checked={estChoisi(a.email)} onChange={() => basculer(a.email)} style={{ width: 16, height: 16, accentColor: `var(--cb-C-accent, ${C.accent})`, flex: "0 0 auto" }} />
+                                    <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{nomPrenom(a) || a.email}<span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> · {a.email}</span></span>
                                 </label>)}
                                 {vus.length === 0 && <p style={{ ...muted, fontSize: 14, padding: 10, margin: 0 }}>Personne ne correspond.</p>}
                             </div></div>
                     })()}
                     <div><span style={label}>{c.cible === "evenement" ? "Événement *" : "Événement présenté dans l’e-mail"}</span>
                         <select style={input} value={c.evenement_id || ""} onChange={(e) => setC({ ...c, evenement_id: e.target.value })}><option value="">{c.cible === "evenement" ? "— choisir —" : "— aucun —"}</option>{evts.map((e) => <option key={e.id} value={e.id}>{e.date_label} — {e.titre}</option>)}</select>
-                        <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>{c.cible === "evenement" ? "Le message part à ses inscrits. " : "Facultatif. "}{c.evenement_id ? "Une carte avec la date, l’heure, le lieu et les boutons « Je m’inscris » et « Ajouter à l’agenda » s’affiche sous le message." : "Choisissez un événement pour ajouter sous le message une carte avec sa date et les boutons « Je m’inscris » et « Ajouter à l’agenda »."}</span></div>
+                        <span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>{c.cible === "evenement" ? "Le message part à ses inscrits. " : "Facultatif. "}{c.evenement_id ? "Une carte avec la date, l’heure, le lieu et les boutons « Je m’inscris » et « Ajouter à l’agenda » s’affiche sous le message." : "Choisissez un événement pour ajouter sous le message une carte avec sa date et les boutons « Je m’inscris » et « Ajouter à l’agenda »."}</span></div>
                     <div><span style={label}>Objet *</span><input style={input} value={c.sujet} onChange={(e) => setC({ ...c, sujet: e.target.value })} placeholder="Sortie du printemps, assemblée générale…" /></div>
                     <div><span style={label}>Message *</span><textarea style={{ ...input, minHeight: 260, resize: "vertical", lineHeight: 1.6 }} value={c.contenu} onChange={(e) => setC({ ...c, contenu: e.target.value })} placeholder={"Bonjour,\n\n…\n\nLe bureau de l’ACS"} />
-                        <span style={{ display: "block", fontSize: 13, color: C.mute, marginTop: 4 }}>Texte simple : laissez une ligne vide entre les paragraphes. Les liens (https://…) deviennent cliquables. L’objet s’affiche en titre en haut de l’e-mail ; le logo et le pied de page sont ajoutés automatiquement.</span></div>
-                    {CIBLES_ESPACE.includes(c.cible) && <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}><input type="checkbox" checked={!!c.dans_espace} onChange={(e) => setC({ ...c, dans_espace: e.target.checked })} style={{ width: 18, height: 18, accentColor: C.accent }} />Afficher aussi ce message dans l’espace membre (rubrique Messages)</label>}
+                        <span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>Texte simple : laissez une ligne vide entre les paragraphes. Les liens (https://…) deviennent cliquables. L’objet s’affiche en titre en haut de l’e-mail ; le logo et le pied de page sont ajoutés automatiquement.</span></div>
+                    {CIBLES_ESPACE.includes(c.cible) && <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}><input type="checkbox" checked={!!c.dans_espace} onChange={(e) => setC({ ...c, dans_espace: e.target.checked })} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})` }} />Afficher aussi ce message dans l’espace membre (rubrique Messages)</label>}
                 </fieldset>
                 {!envoyee && !aConfirmer && <div style={{ display: "flex", gap: 10, marginTop: 22, flexWrap: "wrap" }}>
                     <button style={btn(false)} disabled={occupe} onClick={test}>M’envoyer un test</button>
@@ -1634,7 +1634,7 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
                     <button style={btn()} disabled={occupe} onClick={envoyerTout}>{occupe ? "Envoi…" : "Envoyer…"}</button>
                     {c.id && <button style={small(true)} onClick={() => supprimer(c)}>Supprimer</button>}
                 </div>}
-                {!envoyee && aConfirmer && <div role="alertdialog" style={{ marginTop: 22, border: `2px solid ${C.accent}`, background: "rgba(155,189,138,0.08)", padding: "16px 18px" }}>
+                {!envoyee && aConfirmer && <div role="alertdialog" style={{ marginTop: 22, border: `2px solid var(--cl-C-accent, ${C.accent})`, background: "var(--cb-rgba-155-189-138-0p08, rgba(155,189,138,0.08))", padding: "16px 18px" }}>
                     <b style={{ display: "block", fontSize: 17, marginBottom: 6 }}>Confirmer l’envoi</b>
                     <p style={{ margin: "0 0 14px", lineHeight: 1.5 }}>« {aConfirmer.sujet} » va partir à <b>{aConfirmer.n} personne{aConfirmer.n > 1 ? "s" : ""}</b> ({aConfirmer.cible}). L’envoi ne peut pas être annulé.</p>
                     <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -1642,7 +1642,7 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
                         <button style={btn()} disabled={occupe} onClick={confirmerEnvoi}>Oui, envoyer à {aConfirmer.n} personne{aConfirmer.n > 1 ? "s" : ""}</button>
                     </div>
                 </div>}
-                {c.statut === "erreur" && c.erreur && <p style={{ color: C.danger, fontSize: 13, marginTop: 12 }}>Dernière erreur : {c.erreur}</p>}
+                {c.statut === "erreur" && c.erreur && <p style={{ color: `var(--ct-C-danger, ${C.danger})`, fontSize: 13, marginTop: 12 }}>Dernière erreur : {c.erreur}</p>}
                 <Msg text={msg.t} err={msg.err} />
             </div>
         )
@@ -1653,14 +1653,14 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
             <Aide>Écrivez à tous les adhérents, à ceux qui doivent renouveler leur cotisation, au bureau ou aux inscrits d’une sortie. Envoyez-vous d’abord un test pour vérifier le rendu.</Aide>
             <div style={box}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 12 }}>
-                    <h3 style={{ ...h2, fontSize: 20, margin: 0 }}>Campagnes <span style={{ color: C.mute, fontWeight: 400 }}>({liste.length})</span></h3>
+                    <h3 style={{ ...h2, fontSize: 20, margin: 0 }}>Campagnes <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400 }}>({liste.length})</span></h3>
                     <button className="acs-em-action" style={btn()} onClick={() => { setMsg({ t: "", err: false }); setC({ sujet: "", contenu: "Bonjour,\n\n\n\nLe bureau de l’ACS", cible: "tous", dans_espace: true, statut: "brouillon" }) }}>Nouvelle campagne</button>
                 </div>
                 {liste.length === 0 && <p style={muted}>Aucune campagne pour l’instant.</p>}
                 {liste.map((r) => (
-                    <button key={r.id} onClick={() => { setMsg({ t: "", err: false }); setC(r) }} style={{ display: "flex", width: "100%", justifyContent: "space-between", gap: "4px 12px", flexWrap: "wrap", textAlign: "left", background: "transparent", border: "none", borderTop: `1px solid ${C.line}`, borderRadius: 0, padding: "12px 0", color: C.txt, font: "inherit", cursor: "pointer" }}>
-                        <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.sujet}<span style={{ color: C.mute, fontSize: 13 }}> · {CIBLES.find(([k]) => k === r.cible)?.[1]}</span></span>
-                        <span style={{ flex: "0 0 auto", fontSize: 13, color: r.statut === "envoyee" ? C.accent : r.statut === "erreur" ? C.danger : C.mute }}>{STAT[r.statut]}{r.statut === "envoyee" ? ` · ${dateFr(r.envoyee_le)} · ${r.nb_envois}${r.stats?.envoyes ? ` · ${Math.round((100 * r.stats.ouverts) / r.stats.envoyes)} % ouverts` : ""}` : ""}</span>
+                    <button key={r.id} onClick={() => { setMsg({ t: "", err: false }); setC(r) }} style={{ display: "flex", width: "100%", justifyContent: "space-between", gap: "4px 12px", flexWrap: "wrap", textAlign: "left", background: "transparent", border: "none", borderTop: `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "12px 0", color: `var(--ct-C-txt, ${C.txt})`, font: "inherit", cursor: "pointer" }}>
+                        <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.sujet}<span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}> · {CIBLES.find(([k]) => k === r.cible)?.[1]}</span></span>
+                        <span style={{ flex: "0 0 auto", fontSize: 13, color: r.statut === "envoyee" ? `var(--ct-C-accent, ${C.accent})` : r.statut === "erreur" ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-mute, ${C.mute})` }}>{STAT[r.statut]}{r.statut === "envoyee" ? ` · ${dateFr(r.envoyee_le)} · ${r.nb_envois}${r.stats?.envoyes ? ` · ${Math.round((100 * r.stats.ouverts) / r.stats.envoyes)} % ouverts` : ""}` : ""}</span>
                     </button>
                 ))}
                 <Msg text={msg.t} err={msg.err} />
@@ -1670,7 +1670,7 @@ function Campagnes({ moi, ouverte, setOuverte }: { moi: string; ouverte: string 
 }
 
 // ---------- Salon : demandes d’emplacement des exposants ----------
-const STATUTS_SALON: [string, string, string][] = [["nouvelle", "Nouvelle", "#d7b56d"], ["acceptee", "Acceptée", "#9bbd8a"], ["attente", "Liste d’attente", "#b9a3d6"], ["refusee", "Refusée", "#e08a73"], ["annulee", "Annulée", "rgba(246,240,230,0.45)"]]
+const STATUTS_SALON: [string, string, string][] = [["nouvelle", "Nouvelle", "var(--ct-d7b56d, #d7b56d)"], ["acceptee", "Acceptée", "var(--ct-C-accent, #9bbd8a)"], ["attente", "Liste d’attente", "var(--ct-b9a3d6, #b9a3d6)"], ["refusee", "Refusée", "var(--ct-e08a73, #e08a73)"], ["annulee", "Annulée", "var(--ct-rgba-246-240-230-0p45, rgba(246,240,230,0.45))"]]
 function GestionSalon({ etroit }: { etroit: boolean }) {
     const [reg, setReg] = React.useState<any | null>(null)
     const [l, setL] = React.useState<any[] | null>(null)
@@ -1735,8 +1735,8 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
     const acceptees = l.filter((d) => d.statut === "acceptee")
     const totalContrib = acceptees.reduce((a, d) => a + Number(d.contribution || 0), 0), encaisse = acceptees.filter((d) => d.paye).reduce((a, d) => a + Number(d.contribution || 0), 0)
     const nomDepliant = (d: any) => (d.profil === "Amateur" ? d.nom.trim().replace(/^(\S+)\s+(\S).*$/, "$1 $2.") : d.nom)
-    const cellule: React.CSSProperties = { padding: "8px 10px", borderBottom: `1px solid ${C.line}`, fontSize: 14, verticalAlign: "top" }
-    const zebre = "#2c231d"
+    const cellule: React.CSSProperties = { padding: "8px 10px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, fontSize: 14, verticalAlign: "top" }
+    const zebre = "var(--cb-2c231d, #2c231d)"
     const champ2: React.CSSProperties = { ...input, padding: "8px 10px", fontSize: 14 }
     const coul = (s: string) => STATUTS_SALON.find((x) => x[0] === s)?.[2] || C.mute
     return (
@@ -1755,19 +1755,19 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
                     <div><span style={label}>Dernier jour</span><input style={input} type="date" value={reg.date_fin || ""} onChange={(e) => majReg("date_fin", e.target.value || null)} /></div>
                     <p style={{ ...muted, fontSize: 13, gridColumn: etroit ? "1 / -1" : "span 2", alignSelf: "end" }}>Ces dates servent aux tâches des bénévoles (montage la veille, démontage le lendemain) et aux dates limites du rétroplanning. Pensez à mettre aussi le salon à jour dans l’Agenda : c’est lui qui s’affiche sur l’accueil.</p>
                 </div>
-                <label style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 14, cursor: "pointer" }}><input type="checkbox" checked={!!reg.ouvert} onChange={(e) => majReg("ouvert", e.target.checked)} style={{ width: 18, height: 18, accentColor: C.accent }} />Demandes en ligne ouvertes sur la page Salon</label>
+                <label style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 14, cursor: "pointer" }}><input type="checkbox" checked={!!reg.ouvert} onChange={(e) => majReg("ouvert", e.target.checked)} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})` }} />Demandes en ligne ouvertes sur la page Salon</label>
                 <div style={{ marginTop: 12 }}><span style={label}>Message au-dessus du formulaire (facultatif)</span><input style={input} value={reg.message || ""} onChange={(e) => setReg((x: any) => ({ ...x, message: e.target.value }))} onBlur={(e) => majReg("message", e.target.value || null)} placeholder="Ex. : la grande salle est presque complète" /></div>
-                <div style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr)" : "repeat(2, minmax(0,1fr))", gap: 16, marginTop: 16, paddingTop: 14, borderTop: `1px solid ${C.line}` }}>
+                <div style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr)" : "repeat(2, minmax(0,1fr))", gap: 16, marginTop: 16, paddingTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>
                     <div>
                         <span style={label}>Page Salon · liste des exposants</span>
-                        <label style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer", fontSize: 14 }}><input type="checkbox" checked={!!reg.liste_publiee} onChange={(e) => majReg("liste_publiee", e.target.checked)} style={{ width: 18, height: 18, flex: "none", marginTop: 2, accentColor: C.accent }} />
+                        <label style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer", fontSize: 14 }}><input type="checkbox" checked={!!reg.liste_publiee} onChange={(e) => majReg("liste_publiee", e.target.checked)} style={{ width: 18, height: 18, flex: "none", marginTop: 2, accentColor: `var(--cb-C-accent, ${C.accent})` }} />
                             <span>Publier la liste des exposants acceptés {reg.edition} ({acceptees.length}). Seuls le stand, la zone, le nom (prénom et initiale pour les amateurs), le département et la catégorie s’affichent. Tant que la case n’est pas cochée, la page montre la dernière liste publiée.</span></label>
                     </div>
                     <div>
                         <span style={label}>Page Salon · dépliant (PDF de 2 pages : recto puis verso)</span>
                         <FichierForm v={reg.depliant_url || ""} set={(u: string) => { setVoletsEtat(""); majRegs({ depliant_url: u || null, depliant_volets: null }) }} dossier="depliant" accept="application/pdf" />
-                        {reg.depliant_url && <div style={{ fontSize: 12, color: voletsEtat.startsWith("Volets") ? C.danger : C.mute, marginTop: 6 }}>{reg.depliant_volets ? "Volets prêts : la page Salon affiche 6 images légères, pas le PDF." : voletsEtat === "en cours" ? "Préparation des volets du dépliant…" : voletsEtat}</div>}
-                        <label style={{ display: "flex", gap: 10, alignItems: "center", cursor: "pointer", fontSize: 14, marginTop: 8 }}><input type="checkbox" checked={!!reg.depliant_publie} disabled={!reg.depliant_url} onChange={(e) => majReg("depliant_publie", e.target.checked)} style={{ width: 18, height: 18, flex: "none", accentColor: C.accent }} />Afficher ce dépliant sur la page Salon</label>
+                        {reg.depliant_url && <div style={{ fontSize: 12, color: voletsEtat.startsWith("Volets") ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-mute, ${C.mute})`, marginTop: 6 }}>{reg.depliant_volets ? "Volets prêts : la page Salon affiche 6 images légères, pas le PDF." : voletsEtat === "en cours" ? "Préparation des volets du dépliant…" : voletsEtat}</div>}
+                        <label style={{ display: "flex", gap: 10, alignItems: "center", cursor: "pointer", fontSize: 14, marginTop: 8 }}><input type="checkbox" checked={!!reg.depliant_publie} disabled={!reg.depliant_url} onChange={(e) => majReg("depliant_publie", e.target.checked)} style={{ width: 18, height: 18, flex: "none", accentColor: `var(--cb-C-accent, ${C.accent})` }} />Afficher ce dépliant sur la page Salon</label>
                     </div>
                 </div>
             </div>
@@ -1775,40 +1775,40 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
             <div style={{ display: "grid", gridTemplateColumns: etroit ? "repeat(2, minmax(0,1fr))" : "repeat(4, minmax(0,1fr))", gap: 10 }}>
                 {parZone.map((z) => (
                     <div key={z.z} style={{ ...box, padding: "14px 16px" }}>
-                        <div style={{ fontSize: 13, color: C.mute }}>{z.z}</div>
-                        <div style={{ fontFamily: serif, fontSize: 24, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{z.ma} m² <span style={{ fontSize: 14, color: C.mute, fontFamily: "inherit", fontWeight: 400 }}>attribués</span></div>
-                        <div style={{ fontSize: 12.5, color: C.mute }}>{z.na} stand{z.na > 1 ? "s" : ""} · {z.ta} table{z.ta > 1 ? "s" : ""} · {z.n} demande{z.n > 1 ? "s" : ""} pour {z.m} m²</div>
+                        <div style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{z.z}</div>
+                        <div style={{ fontFamily: serif, fontSize: 24, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{z.ma} m² <span style={{ fontSize: 14, color: `var(--ct-C-mute, ${C.mute})`, fontFamily: "inherit", fontWeight: 400 }}>attribués</span></div>
+                        <div style={{ fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>{z.na} stand{z.na > 1 ? "s" : ""} · {z.ta} table{z.ta > 1 ? "s" : ""} · {z.n} demande{z.n > 1 ? "s" : ""} pour {z.m} m²</div>
                     </div>
                 ))}
             </div>
 
             <div style={box}>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-                    {[["", `Toutes (${l.length})`], ...STATUTS_SALON.map(([k, t]) => [k, `${t} (${l.filter((d) => d.statut === k).length})`])].map(([k, t]) => <button key={k} onClick={() => setFiltre(k)} style={{ ...small(), background: filtre === k ? C.accent : "transparent", color: filtre === k ? C.accentDark : C.txt, borderColor: filtre === k ? C.accent : C.line }}>{t}</button>)}
+                    {[["", `Toutes (${l.length})`], ...STATUTS_SALON.map(([k, t]) => [k, `${t} (${l.filter((d) => d.statut === k).length})`])].map(([k, t]) => <button key={k} onClick={() => setFiltre(k)} style={{ ...small(), background: filtre === k ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: filtre === k ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: filtre === k ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})` }}>{t}</button>)}
                     <span style={{ flex: 1 }} />
                     <button style={small()} onClick={nouvelle}>+ Demande papier</button>
                     <button style={small()} onClick={() => ouvrirFormulairePapier(reg.edition)}>Formulaire vierge</button>
                     <button style={small()} onClick={() => exporter(`demandes-salon-${reg.edition}.csv`, ["Reçue le", "Source", "Profil", "Nom", "Contact", "E-mail", "Téléphone", "Ville", "Dépt", "SIRET", "Catégorie", "Zone 1", "Zone 2", "Surface demandée (m²)", "Tables demandées", "Statut", "Zone attribuée", "Surface attribuée (m²)", "Tables attribuées", "Stand", "Contribution", "Payé", "Remarques", "Note"], l.map((d) => [dateFr(d.cree_le), d.source, d.profil, d.nom, d.contact, d.email, d.telephone, d.ville, d.departement, d.siret, d.categorie, d.zone_1, d.zone_2, d.metres, d.tables, STATUTS_SALON.find((x) => x[0] === d.statut)?.[1], d.zone_attribuee, d.metres_attribues, d.tables_attribuees, d.stand, d.contribution, d.paye ? "oui" : "", d.commentaire, d.note]))}>Exporter (Excel)</button>
                     <button style={small()} disabled={!acceptees.length} onClick={() => exporter(`depliant-exposants-${reg.edition}.csv`, ["Stand", "Zone", "Nom", "Dépt", "Catégorie", "Type"], [...acceptees].sort((a, b) => ZONES_SALON.indexOf(a.zone_attribuee) - ZONES_SALON.indexOf(b.zone_attribuee) || String(a.stand || "").localeCompare(String(b.stand || ""), "fr", { numeric: true })).map((d) => [d.stand, d.zone_attribuee, nomDepliant(d), d.profil === "Professionnel" ? d.departement : "", d.categorie, d.profil === "Amateur" ? "amateur" : ""]))}>Liste pour le dépliant</button>
                 </div>
-                {msg && <p style={{ margin: "10px 0 0", color: C.danger, fontSize: 14 }}>{msg}</p>}
+                {msg && <p style={{ margin: "10px 0 0", color: `var(--ct-C-danger, ${C.danger})`, fontSize: 14 }}>{msg}</p>}
                 <p style={{ ...muted, fontSize: 13, marginTop: 10 }}>Contributions des demandes acceptées : {euros(totalContrib)}, dont {euros(encaisse)} encaissés.</p>
                 {vis.length === 0 ? <p style={{ ...muted, marginTop: 14 }}>Aucune demande{filtre ? " dans ce statut" : " pour l’instant"}.</p> : (
-                    <div style={{ marginTop: 12, border: `1px solid ${C.line}`, overflowX: "auto" }}>
+                    <div style={{ marginTop: 12, border: `1px solid var(--cl-C-line, ${C.line})`, overflowX: "auto" }}>
                         <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 760 }}>
-                            <thead><tr>{["Exposant", "Catégorie", "Souhait", "Statut", "Attribution", "Contribution"].map((t) => <th key={t} style={{ ...cellule, textAlign: "left", fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: C.mute, fontWeight: 600 }}>{t}</th>)}</tr></thead>
+                            <thead><tr>{["Exposant", "Catégorie", "Souhait", "Statut", "Attribution", "Contribution"].map((t) => <th key={t} style={{ ...cellule, textAlign: "left", fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 600 }}>{t}</th>)}</tr></thead>
                             <tbody>{vis.map((d, i) => (
                                 <React.Fragment key={d.id}>
                                     <tr style={{ background: i % 2 ? zebre : undefined, cursor: "pointer" }} onClick={() => setOuverte(ouverte === d.id ? null : d.id)}>
-                                        <td style={cellule}><b style={{ fontWeight: 600 }}>{d.nom}</b><span style={{ display: "block", fontSize: 12.5, color: C.mute }}>{d.profil}{d.departement ? ` · ${d.departement}` : ""}{d.source === "papier" ? " · papier" : ""} · {dateFr(d.cree_le)}</span></td>
+                                        <td style={cellule}><b style={{ fontWeight: 600 }}>{d.nom}</b><span style={{ display: "block", fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>{d.profil}{d.departement ? ` · ${d.departement}` : ""}{d.source === "papier" ? " · papier" : ""} · {dateFr(d.cree_le)}</span></td>
                                         <td style={cellule}>{d.categorie}</td>
-                                        <td style={cellule}>{d.zone_1}{d.zone_2 ? <span style={{ color: C.mute }}> (ou {d.zone_2})</span> : null}<span style={{ display: "block", fontSize: 12.5, color: C.mute }}>{d.metres} m²{d.tables != null ? ` · ${d.tables} table${d.tables > 1 ? "s" : ""}` : ""}</span></td>
+                                        <td style={cellule}>{d.zone_1}{d.zone_2 ? <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> (ou {d.zone_2})</span> : null}<span style={{ display: "block", fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>{d.metres} m²{d.tables != null ? ` · ${d.tables} table${d.tables > 1 ? "s" : ""}` : ""}</span></td>
                                         <td style={{ ...cellule, color: coul(d.statut), fontWeight: 600, fontSize: 13 }}>{STATUTS_SALON.find((x) => x[0] === d.statut)?.[1]}</td>
-                                        <td style={cellule}>{d.zone_attribuee ? `${d.zone_attribuee} · ${d.metres_attribues ?? "?"} m²${d.tables_attribuees != null ? ` · ${d.tables_attribuees} table${d.tables_attribuees > 1 ? "s" : ""}` : ""}${d.stand ? ` · stand ${d.stand}` : ""}` : <span style={{ color: C.mute }}>—</span>}</td>
-                                        <td style={cellule}>{d.contribution != null ? euros(d.contribution) : <span style={{ color: C.mute }}>—</span>}{d.paye ? <span style={{ display: "block", fontSize: 12.5, color: C.accent }}>payé</span> : null}</td>
+                                        <td style={cellule}>{d.zone_attribuee ? `${d.zone_attribuee} · ${d.metres_attribues ?? "?"} m²${d.tables_attribuees != null ? ` · ${d.tables_attribuees} table${d.tables_attribuees > 1 ? "s" : ""}` : ""}${d.stand ? ` · stand ${d.stand}` : ""}` : <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>—</span>}</td>
+                                        <td style={cellule}>{d.contribution != null ? euros(d.contribution) : <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>—</span>}{d.paye ? <span style={{ display: "block", fontSize: 12.5, color: `var(--ct-C-accent, ${C.accent})` }}>payé</span> : null}</td>
                                     </tr>
                                     {ouverte === d.id && (
-                                        <tr><td colSpan={6} style={{ ...cellule, background: "#1b1511" }}>
+                                        <tr><td colSpan={6} style={{ ...cellule, background: "var(--cb-1b1511, #1b1511)" }}>
                                             <div style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr)" : "repeat(3, minmax(0,1fr))", gap: 12 }}>
                                                 <div><span style={label}>Statut</span><select style={champ2} value={d.statut} onChange={(e) => maj(d, { statut: e.target.value, ...(e.target.value === "acceptee" && !d.zone_attribuee ? { zone_attribuee: d.zone_1, metres_attribues: d.metres } : {}) })}>{STATUTS_SALON.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></div>
                                                 <div><span style={label}>Zone attribuée</span><select style={champ2} value={d.zone_attribuee || ""} onChange={(e) => maj(d, { zone_attribuee: e.target.value || null })}><option value="">—</option>{ZONES_SALON.map((z) => <option key={z}>{z}</option>)}</select></div>
@@ -1820,14 +1820,14 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
                                                 <div><span style={label}>Contribution (€)</span>
                                                     <div style={{ display: "flex", gap: 6 }}><input style={champ2} type="number" min={0} step={0.5} value={d.contribution ?? ""} onChange={(e) => maj(d, { contribution: e.target.value === "" ? null : Number(e.target.value) })} />
                                                         {tarif(d) > 0 && <button style={{ ...small(), whiteSpace: "nowrap" }} title={`${d.metres_attribues ?? d.metres} m² × ${tarif(d)} €`} onClick={() => maj(d, { contribution: suggere(d) })}>= {euros(suggere(d))}</button>}</div></div>
-                                                <label style={{ display: "flex", gap: 8, alignItems: "center", paddingTop: 22, cursor: "pointer" }}><input type="checkbox" checked={!!d.paye} onChange={(e) => maj(d, { paye: e.target.checked })} style={{ width: 18, height: 18, accentColor: C.accent }} />Contribution payée</label>
+                                                <label style={{ display: "flex", gap: 8, alignItems: "center", paddingTop: 22, cursor: "pointer" }}><input type="checkbox" checked={!!d.paye} onChange={(e) => maj(d, { paye: e.target.checked })} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})` }} />Contribution payée</label>
                                                 <div><span style={label}>Note du bureau</span><input style={champ2} value={d.note || ""} onChange={(e) => setL((x) => x && x.map((y) => (y.id === d.id ? { ...y, note: e.target.value } : y)))} onBlur={(e) => maj(d, { note: e.target.value || null })} /></div>
                                             </div>
                                             <div style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr)" : "repeat(3, minmax(0,1fr))", gap: 12, marginTop: 12 }}>
                                                 {([["nom", "Nom"], ["contact", "Contact"], ["email", "E-mail"], ["telephone", "Téléphone"], ["ville", "Ville"], ["departement", "Dépt"], ["siret", "SIRET"], ["categorie", "Catégorie (dépliant)"]] as const).map(([k, t]) => (
-                                                    <div key={k}><span style={{ ...label, color: C.mute }}>{t}</span><input style={champ2} value={d[k] || ""} maxLength={k === "categorie" ? 60 : 160} onChange={(e) => setL((x) => x && x.map((y) => (y.id === d.id ? { ...y, [k]: e.target.value } : y)))} onBlur={(e) => maj(d, { [k]: e.target.value || (k === "nom" || k === "email" || k === "categorie" ? d[k] : null) })} /></div>
+                                                    <div key={k}><span style={{ ...label, color: `var(--ct-C-mute, ${C.mute})` }}>{t}</span><input style={champ2} value={d[k] || ""} maxLength={k === "categorie" ? 60 : 160} onChange={(e) => setL((x) => x && x.map((y) => (y.id === d.id ? { ...y, [k]: e.target.value } : y)))} onBlur={(e) => maj(d, { [k]: e.target.value || (k === "nom" || k === "email" || k === "categorie" ? d[k] : null) })} /></div>
                                                 ))}
-                                                <div><span style={{ ...label, color: C.mute }}>Profil</span><select style={champ2} value={d.profil} onChange={(e) => maj(d, { profil: e.target.value })}><option>Amateur</option><option>Professionnel</option></select></div>
+                                                <div><span style={{ ...label, color: `var(--ct-C-mute, ${C.mute})` }}>Profil</span><select style={champ2} value={d.profil} onChange={(e) => maj(d, { profil: e.target.value })}><option>Amateur</option><option>Professionnel</option></select></div>
                                             </div>
                                             {d.profil === "Professionnel" && <div style={{ marginTop: 12 }}>
                                                 <span style={label}>Fiche producteur (s’ouvre au clic dans la liste publique)</span>
@@ -1836,7 +1836,7 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
                                                     {ficheProposee(d) && <button style={small()} onClick={() => maj(d, { producteur_id: ficheProposee(d).id })}>Rattacher à « {ficheProposee(d).nom} »</button>}
                                                     {!d.producteur_id && !ficheProposee(d) && <button style={small()} onClick={() => creerFiche(d)}>Créer sa fiche</button>}
                                                 </div></div>}
-                                            {d.commentaire && <p style={{ margin: "12px 0 0", fontSize: 14 }}><span style={{ color: C.mute }}>Remarques de l’exposant : </span>{d.commentaire}</p>}
+                                            {d.commentaire && <p style={{ margin: "12px 0 0", fontSize: 14 }}><span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>Remarques de l’exposant : </span>{d.commentaire}</p>}
                                             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
                                                 {d.email && !/exemple\.fr$/.test(d.email) && <a style={{ ...small(), textDecoration: "none" }} href={`mailto:${d.email}?subject=${encodeURIComponent(`Salon de Bédée ${reg.edition} : votre emplacement`)}&body=${encodeURIComponent(d.statut === "acceptee" ? `Bonjour,\n\nVotre demande pour le salon ${reg.edition} est acceptée : ${d.zone_attribuee || d.zone_1}, ${d.metres_attribues ?? d.metres} m${d.stand ? `, stand n° ${d.stand}` : ""}.${d.contribution != null ? `\nContribution : ${euros(d.contribution)}.` : ""}\n\nÀ bientôt,\nL’A.C.S.` : "Bonjour,\n\n")}`}>Écrire à l’exposant</a>}
                                                 <button style={small()} onClick={() => ouvrirFormulairePapier(reg.edition, d)}>Imprimer la demande</button>

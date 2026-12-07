@@ -6,13 +6,13 @@ import { createPortal } from "react-dom"
 import { C, font, serif } from "./AcsBase.tsx"
 
 // ---------- styles (mêmes que l'espace membre) ----------
-const box: React.CSSProperties = { background: C.panel, border: `1px solid ${C.line}`, padding: "clamp(18px, 4vw, 28px)", color: C.txt, ...font }
-const champ: React.CSSProperties = { width: "100%", boxSizing: "border-box", colorScheme: "dark", background: C.bg, color: C.txt, border: `1px solid ${C.line}`, borderRadius: 0, padding: "9px 11px", font: "inherit", fontSize: 14, outline: "none" }
-const etiquette: React.CSSProperties = { display: "block", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, margin: "0 0 6px" }
-const bouton = (plein = true): React.CSSProperties => ({ background: plein ? C.accent : "transparent", color: plein ? C.accentDark : C.txt, border: plein ? "none" : `1px solid ${C.line}`, borderRadius: 0, padding: "10px 16px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" })
-const petit = (danger = false): React.CSSProperties => ({ background: "transparent", color: danger ? C.danger : C.txt, border: `1px solid ${danger ? C.danger : C.line}`, borderRadius: 0, padding: "5px 10px", font: "inherit", fontSize: 13, cursor: "pointer" })
+const box: React.CSSProperties = { background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "clamp(18px, 4vw, 28px)", color: `var(--ct-C-txt, ${C.txt})`, ...font }
+const champ: React.CSSProperties = { width: "100%", boxSizing: "border-box", colorScheme: "dark", background: `var(--cb-C-bg, ${C.bg})`, color: `var(--ct-C-txt, ${C.txt})`, border: `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "9px 11px", font: "inherit", fontSize: 14, outline: "none" }
+const etiquette: React.CSSProperties = { display: "block", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: `var(--ct-C-accent, ${C.accent})`, margin: "0 0 6px" }
+const bouton = (plein = true): React.CSSProperties => ({ background: plein ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: plein ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, border: plein ? "none" : `1px solid var(--cl-C-line, ${C.line})`, borderRadius: 0, padding: "10px 16px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" })
+const petit = (danger = false): React.CSSProperties => ({ background: "transparent", color: danger ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-txt, ${C.txt})`, border: `1px solid ${danger ? `var(--cl-C-danger, ${C.danger})` : `var(--cl-C-line, ${C.line})`}`, borderRadius: 0, padding: "5px 10px", font: "inherit", fontSize: 13, cursor: "pointer" })
 const titre2: React.CSSProperties = { fontFamily: serif, fontSize: 22, lineHeight: 1.2, margin: "0 0 6px", fontWeight: 600 }
-const discret: React.CSSProperties = { color: C.mute, margin: 0 }
+const discret: React.CSSProperties = { color: `var(--ct-C-mute, ${C.mute})`, margin: 0 }
 const ORANGE = "#d9a441"
 
 // ---------- dates et heures ----------
@@ -194,43 +194,43 @@ function Grille({ jours, creneaux, postes, inscrits, moiId, ouvrir }: { jours: s
         <div ref={ref} style={{ width: "100%", minWidth: 0 }}>
             {etroit && jours.length > 1 && (
                 <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(jours.length, 4)}, minmax(0,1fr))`, gap: 6, marginBottom: 10 }}>
-                    {jours.map((j) => { const a = j === visibles[0]; const x = dt(j); return <button key={j} onClick={() => setJourSel(j)} style={{ ...petit(), padding: "8px 4px", lineHeight: 1.2, background: a ? C.accent : "transparent", color: a ? C.accentDark : C.txt, borderColor: a ? C.accent : C.line, fontWeight: 600 }}>{JOURS[x.getDay()].slice(0, 3).replace(/^./, (s) => s.toUpperCase())}<span style={{ display: "block", fontSize: 17 }}>{x.getDate()}</span></button> })}
+                    {jours.map((j) => { const a = j === visibles[0]; const x = dt(j); return <button key={j} onClick={() => setJourSel(j)} style={{ ...petit(), padding: "8px 4px", lineHeight: 1.2, background: a ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: a ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: a ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`, fontWeight: 600 }}>{JOURS[x.getDay()].slice(0, 3).replace(/^./, (s) => s.toUpperCase())}<span style={{ display: "block", fontSize: 17 }}>{x.getDate()}</span></button> })}
                 </div>
             )}
-            <div style={{ border: `1px solid ${C.line}`, background: C.bg }}>
+            <div style={{ border: `1px solid var(--cl-C-line, ${C.line})`, background: `var(--cb-C-bg, ${C.bg})` }}>
                 {/* en-têtes des jours */}
-                <div style={{ display: "grid", gridTemplateColumns: `${gauche}px repeat(${visibles.length}, minmax(0,1fr))`, borderBottom: `1px solid ${C.line}`, position: "sticky", top: 0, background: C.bg, zIndex: 2 }}>
+                <div style={{ display: "grid", gridTemplateColumns: `${gauche}px repeat(${visibles.length}, minmax(0,1fr))`, borderBottom: `1px solid var(--cl-C-line, ${C.line})`, position: "sticky", top: 0, background: `var(--cb-C-bg, ${C.bg})`, zIndex: 2 }}>
                     <div />
                     {visibles.map((j) => { const x = dt(j); const besoin = creneaux.filter((c) => c.jour === j).reduce((a, c) => a + Math.max(0, c.places - inscrits.filter((i) => i.creneau_id === c.id).length), 0); return (
-                        <div key={j} style={{ padding: "10px 8px", borderLeft: `1px solid ${C.line}`, textAlign: "center" }}>
-                            <div style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: C.mute }}>{JOURS[x.getDay()]}</div>
+                        <div key={j} style={{ padding: "10px 8px", borderLeft: `1px solid var(--cl-C-line, ${C.line})`, textAlign: "center" }}>
+                            <div style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: `var(--ct-C-mute, ${C.mute})` }}>{JOURS[x.getDay()]}</div>
                             <div style={{ fontFamily: serif, fontSize: 24, fontWeight: 600, lineHeight: 1.1 }}>{x.getDate()} {MOIS[x.getMonth()].slice(0, 4)}{MOIS[x.getMonth()].length > 4 ? "." : ""}</div>
-                            <div style={{ fontSize: 12, color: besoin ? ORANGE : C.accent, marginTop: 2 }}>{creneaux.some((c) => c.jour === j) ? (besoin ? `${besoin} place${besoin > 1 ? "s" : ""} à prendre` : "tout est pourvu") : "rien de prévu"}</div>
+                            <div style={{ fontSize: 12, color: besoin ? ORANGE : `var(--ct-C-accent, ${C.accent})`, marginTop: 2 }}>{creneaux.some((c) => c.jour === j) ? (besoin ? `${besoin} place${besoin > 1 ? "s" : ""} à prendre` : "tout est pourvu") : "rien de prévu"}</div>
                         </div>
                     ) })}
                 </div>
                 {/* corps : lignes horaires */}
                 <div style={{ display: "grid", gridTemplateColumns: `${gauche}px repeat(${visibles.length}, minmax(0,1fr))`, position: "relative" }}>
                     <div style={{ position: "relative", height: heures.length * H }}>
-                        {heures.map((h, i) => <div key={h} style={{ position: "absolute", top: i * H - 7, right: 6, fontSize: 11.5, color: C.mute, fontVariantNumeric: "tabular-nums" }}>{i === 0 ? "" : `${h} h`}</div>)}
+                        {heures.map((h, i) => <div key={h} style={{ position: "absolute", top: i * H - 7, right: 6, fontSize: 11.5, color: `var(--ct-C-mute, ${C.mute})`, fontVariantNumeric: "tabular-nums" }}>{i === 0 ? "" : `${h} h`}</div>)}
                     </div>
                     {visibles.map((j) => (
-                        <div key={j} style={{ position: "relative", height: heures.length * H, borderLeft: `1px solid ${C.line}`, backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${H - 1}px, rgba(246,240,230,0.09) ${H - 1}px, rgba(246,240,230,0.09) ${H}px)` }}>
+                        <div key={j} style={{ position: "relative", height: heures.length * H, borderLeft: `1px solid var(--cl-C-line, ${C.line})`, backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${H - 1}px, var(--cb-rgba-246-240-230-0p09, rgba(246,240,230,0.09)) ${H - 1}px, var(--cb-rgba-246-240-230-0p09, rgba(246,240,230,0.09)) ${H}px)` }}>
                             {colonnes(creneaux.filter((c) => c.jour === j)).map(({ c, voie, nb }) => {
                                 const ici = inscrits.filter((i) => i.creneau_id === c.id)
                                 const manque = Math.max(0, c.places - ici.length)
                                 const moi = !!moiId && ici.some((i) => i.adherent_id === moiId)
                                 const top = ((minutes(c.debut) - hDeb * 60) / 60) * H
                                 const haut = Math.max(34, ((minutes(c.fin) - minutes(c.debut)) / 60) * H - 3)
-                                const fond = moi ? C.accent : manque ? "rgba(155,189,138,0.16)" : "rgba(246,240,230,0.07)"
-                                const bord = moi ? C.accent : manque ? C.accent : "rgba(246,240,230,0.3)"
+                                const fond = moi ? C.accent : manque ? "rgba(155,189,138,0.16)" : "var(--cb-rgba-246-240-230-0p07, rgba(246,240,230,0.07))"
+                                const bord = moi ? `var(--cl-C-accent, ${C.accent})` : manque ? `var(--cl-C-accent, ${C.accent})` : "var(--cl-rgba-246-240-230-0p3, rgba(246,240,230,0.3))"
                                 const texte = moi ? C.accentDark : C.txt
                                 return (
                                     <button key={c.id} onClick={() => ouvrir(c)} title={`${nomPoste(c.poste_id)} · ${heure(c.debut)} – ${heure(c.fin)}`}
                                         style={{ position: "absolute", top: top + 1, height: haut, left: `calc(${(voie / nb) * 100}% + 3px)`, width: `calc(${100 / nb}% - 6px)`, boxSizing: "border-box", background: fond, color: texte, border: "none", borderLeft: `4px solid ${bord}`, borderRadius: 0, padding: "5px 7px", textAlign: "left", font: "inherit", cursor: "pointer", overflow: "hidden", display: "flex", flexDirection: "column", gap: 1 }}>
                                         <span style={{ fontWeight: 700, fontSize: 13.5, lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: haut < 60 ? "nowrap" : "normal" }}>{nomPoste(c.poste_id)}</span>
                                         <span style={{ fontSize: 12, opacity: 0.85, whiteSpace: "nowrap" }}>{heure(c.debut)} – {heure(c.fin)}</span>
-                                        {haut >= 56 && <span style={{ fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", color: moi ? C.accentDark : manque ? C.accent : C.mute }}>{moi ? "✓ vous y êtes" : manque ? `${ici.length}/${c.places} · ${manque} à trouver` : `complet · ${c.places}/${c.places}`}</span>}
+                                        {haut >= 56 && <span style={{ fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", color: moi ? `var(--ct-C-accentDark, ${C.accentDark})` : manque ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-mute, ${C.mute})` }}>{moi ? "✓ vous y êtes" : manque ? `${ici.length}/${c.places} · ${manque} à trouver` : `complet · ${c.places}/${c.places}`}</span>}
                                         {haut >= 100 && ici.length > 0 && <span style={{ fontSize: 11.5, opacity: 0.8, lineHeight: 1.3 }}>{ici.map((i) => i.nom.split(" ")[0]).join(", ")}</span>}
                                     </button>
                                 )
@@ -248,9 +248,9 @@ function Fiche({ fermer, children }: { fermer: () => void; children: React.React
     React.useEffect(() => { const f = (e: KeyboardEvent) => e.key === "Escape" && fermer(); window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f) }, [])
     if (typeof document === "undefined") return null
     return createPortal(
-        <div onClick={fermer} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(10,8,6,0.72)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, boxSizing: "border-box" }}>
+        <div onClick={fermer} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "var(--cb-rgba-10-8-6-0p72, rgba(10,8,6,0.72))", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, boxSizing: "border-box" }}>
             <div onClick={(e) => e.stopPropagation()} style={{ ...box, width: "100%", maxWidth: 520, maxHeight: "90vh", overflowY: "auto", position: "relative", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>
-                <button onClick={fermer} aria-label="Fermer" style={{ position: "absolute", top: 10, right: 12, background: "transparent", border: "none", color: C.mute, fontSize: 26, lineHeight: 1, cursor: "pointer" }}>×</button>
+                <button onClick={fermer} aria-label="Fermer" style={{ position: "absolute", top: 10, right: 12, background: "transparent", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 26, lineHeight: 1, cursor: "pointer" }}>×</button>
                 {children}
             </div>
         </div>,
@@ -265,11 +265,11 @@ function EnteteFiche({ c, postes, ici }: { c: Creneau; postes: Poste[]; ici: Ins
         <span style={etiquette}>{jourFr(c.jour)} · {heure(c.debut)} – {heure(c.fin)}</span>
         <h3 style={{ ...titre2, paddingRight: 30 }}>{p?.nom ?? "Tâche"}</h3>
         {(p?.description || c.note) && <p style={{ ...discret, fontSize: 14, marginBottom: 8 }}>{[p?.description, c.note].filter(Boolean).join(" · ")}</p>}
-        <p style={{ margin: "10px 0 6px", fontSize: 15 }}><b>Besoin : {c.places} personne{c.places > 1 ? "s" : ""}</b> <span style={{ color: manque ? ORANGE : C.accent }}>· {manque ? `il en manque ${manque}` : "complet"}</span></p>
+        <p style={{ margin: "10px 0 6px", fontSize: 15 }}><b>Besoin : {c.places} personne{c.places > 1 ? "s" : ""}</b> <span style={{ color: manque ? ORANGE : `var(--ct-C-accent, ${C.accent})` }}>· {manque ? `il en manque ${manque}` : "complet"}</span></p>
         {/* deux colonnes de même largeur ; un nom trop long se termine par « … » (nom complet au survol) */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 6, marginBottom: 4 }}>
-            {ici.map((i) => <span key={i.id} title={i.nom} style={{ fontSize: 14, border: `1px solid ${C.line}`, padding: "6px 10px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>{i.nom}</span>)}
-            {Array.from({ length: manque }).map((_, k) => <span key={k} style={{ fontSize: 14, border: `1px dashed ${C.line}`, padding: "6px 10px", color: C.mute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>place libre</span>)}
+            {ici.map((i) => <span key={i.id} title={i.nom} style={{ fontSize: 14, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "6px 10px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>{i.nom}</span>)}
+            {Array.from({ length: manque }).map((_, k) => <span key={k} style={{ fontSize: 14, border: `1px dashed var(--cl-C-line, ${C.line})`, padding: "6px 10px", color: `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>place libre</span>)}
         </div>
     </>
 }
@@ -315,8 +315,8 @@ export function TachesBenevoles({ client, moi, evenement, seul, evenements }: { 
     const r = d.reg as Reglage
     // bloc autonome : présenté comme une carte de l'agenda, au nom du salon
     const cadre = (x: React.ReactNode) => !seul ? x : (
-        <div style={{ background: C.panel, border: `1px solid ${C.line}`, padding: "clamp(18px, 3vw, 28px)" }}>
-            <span style={{ display: "block", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent }}>Salon des Plantes {r.edition}{r.date_debut ? ` · ${jourFr(r.date_debut)}${r.date_fin && r.date_fin !== r.date_debut ? " – " + jourFr(r.date_fin) : ""}` : ""}</span>
+        <div style={{ background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "clamp(18px, 3vw, 28px)" }}>
+            <span style={{ display: "block", fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: `var(--ct-C-accent, ${C.accent})` }}>Salon des Plantes {r.edition}{r.date_debut ? ` · ${jourFr(r.date_debut)}${r.date_fin && r.date_fin !== r.date_debut ? " – " + jourFr(r.date_fin) : ""}` : ""}</span>
             <h3 style={{ fontFamily: "Fraunces, Georgia, serif", fontSize: 22, margin: "2px 0 12px", fontWeight: 600 }}>Devenir bénévole au salon</h3>
             {x}
         </div>
@@ -349,17 +349,17 @@ export function TachesBenevoles({ client, moi, evenement, seul, evenements }: { 
             </button>
             {ouvert && <div style={{ marginTop: 14, display: "grid", gap: 14 }}>
                 <p style={{ ...discret, fontSize: 14 }}>Touchez une tâche pour voir qui y est et vous inscrire{conjoint ? `, vous ou ${conjoint}` : ""}. {ouvertes ? "" : "Les inscriptions sont fermées pour le moment."}</p>
-                <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 12.5, color: C.mute }}>
-                    <span><i style={{ display: "inline-block", width: 12, height: 12, background: C.accent, verticalAlign: -1, marginRight: 6 }} />vous y êtes</span>
-                    <span><i style={{ display: "inline-block", width: 12, height: 12, background: "rgba(155,189,138,0.16)", borderLeft: `3px solid ${C.accent}`, verticalAlign: -1, marginRight: 6 }} />il manque du monde</span>
-                    <span><i style={{ display: "inline-block", width: 12, height: 12, background: "rgba(246,240,230,0.07)", borderLeft: "3px solid rgba(246,240,230,0.3)", verticalAlign: -1, marginRight: 6 }} />complet</span>
+                <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>
+                    <span><i style={{ display: "inline-block", width: 12, height: 12, background: `var(--cb-C-accent, ${C.accent})`, verticalAlign: -1, marginRight: 6 }} />vous y êtes</span>
+                    <span><i style={{ display: "inline-block", width: 12, height: 12, background: "var(--cb-rgba-155-189-138-0p16, rgba(155,189,138,0.16))", borderLeft: `3px solid var(--cl-C-accent, ${C.accent})`, verticalAlign: -1, marginRight: 6 }} />il manque du monde</span>
+                    <span><i style={{ display: "inline-block", width: 12, height: 12, background: "var(--cb-rgba-246-240-230-0p07, rgba(246,240,230,0.07))", borderLeft: "3px solid var(--cl-rgba-246-240-230-0p3, rgba(246,240,230,0.3))", verticalAlign: -1, marginRight: 6 }} />complet</span>
                 </div>
                 <Grille jours={joursDuSalon(r, creneaux)} creneaux={creneaux} postes={postes} inscrits={inscrits} moiId={moi.id} ouvrir={(c) => { setMsg(null); setFiche(c) }} />
                 {mes.length > 0 && (
-                    <div style={{ border: `1px solid ${C.line}`, padding: "12px 14px" }}>
+                    <div style={{ border: `1px solid var(--cl-C-line, ${C.line})`, padding: "12px 14px" }}>
                         <span style={etiquette}>Mes tâches</span>
                         {mes.map((c) => (
-                            <div key={c.id} style={{ display: "flex", gap: "6px 12px", alignItems: "center", flexWrap: "wrap", padding: "7px 0", borderTop: `1px solid ${C.line}` }}>
+                            <div key={c.id} style={{ display: "flex", gap: "6px 12px", alignItems: "center", flexWrap: "wrap", padding: "7px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>
                                 <span style={{ flex: "1 1 220px", fontSize: 14 }}><b style={{ fontWeight: 600 }}>{postes.find((p) => p.id === c.poste_id)?.nom}</b> · {jourFr(c.jour)}, {heure(c.debut)} – {heure(c.fin)}</span>
                                 <a href={lienGoogle(versAgenda(c))} target="_blank" rel="noopener" style={{ ...petit(), textDecoration: "none" }}>+ Google Agenda</a>
                             </div>
@@ -381,7 +381,7 @@ export function TachesBenevoles({ client, moi, evenement, seul, evenements }: { 
                             : <button style={{ ...bouton(false), opacity: complet ? 0.45 : 1 }} disabled={complet || occupe} onClick={() => agir(fiche, true, false)}>{moiIci ? "Inscrire aussi" : "Inscrire"} {conjoint}</button>)}
                         {(moiIci || luiIci) && <a href={lienGoogle(versAgenda(fiche))} target="_blank" rel="noopener" style={{ ...petit(), textDecoration: "none", textAlign: "center", padding: "10px 14px" }}>+ Ajouter à Google Agenda</a>}
                     </div> : <p style={{ ...discret, marginTop: 12, color: ORANGE }}>Les inscriptions sont fermées pour le moment.</p>}
-                    {msg && <p style={{ margin: "12px 0 0", color: msg.err ? C.danger : C.accent, fontSize: 14 }}>{msg.t}</p>}
+                    {msg && <p style={{ margin: "12px 0 0", color: msg.err ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})`, fontSize: 14 }}>{msg.t}</p>}
                 </Fiche>
             )}
         </div>
@@ -462,15 +462,15 @@ export function TachesAdmin({ client, etroit }: { client: any; etroit: boolean }
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
             <div style={box}>
                 <h3 style={titre2}>Tâches des bénévoles · salon {reg.edition}</h3>
-                <p style={{ ...discret, fontSize: 14 }}>Besoin total : {besoinTot} personne{besoinTot > 1 ? "s" : ""} · {manqueTot ? <span style={{ color: ORANGE }}>{manqueTot} place{manqueTot > 1 ? "s" : ""} encore à pourvoir</span> : <span style={{ color: C.accent }}>tout est pourvu</span>} · {nbBenevoles} bénévole{nbBenevoles > 1 ? "s" : ""}. Les adhérents s’inscrivent depuis la fiche du salon (page Agenda). Cliquez sur une case du tableau pour la modifier ou inscrire quelqu’un.</p>
-                <label style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 12, cursor: "pointer" }}><input type="checkbox" checked={reg.planning_ouvert !== false} onChange={(e) => majReg({ planning_ouvert: e.target.checked })} style={{ width: 18, height: 18, accentColor: C.accent }} />Inscriptions ouvertes aux adhérents</label>
+                <p style={{ ...discret, fontSize: 14 }}>Besoin total : {besoinTot} personne{besoinTot > 1 ? "s" : ""} · {manqueTot ? <span style={{ color: ORANGE }}>{manqueTot} place{manqueTot > 1 ? "s" : ""} encore à pourvoir</span> : <span style={{ color: `var(--ct-C-accent, ${C.accent})` }}>tout est pourvu</span>} · {nbBenevoles} bénévole{nbBenevoles > 1 ? "s" : ""}. Les adhérents s’inscrivent depuis la fiche du salon (page Agenda). Cliquez sur une case du tableau pour la modifier ou inscrire quelqu’un.</p>
+                <label style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 12, cursor: "pointer" }}><input type="checkbox" checked={reg.planning_ouvert !== false} onChange={(e) => majReg({ planning_ouvert: e.target.checked })} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})` }} />Inscriptions ouvertes aux adhérents</label>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
                     <button style={petit()} disabled={!creneaux.length} onClick={() => imprimerPlanning(reg, postes, creneaux, inscrits)}>Imprimer</button>
                     <button style={petit()} onClick={copierPrecedente}>Recopier les tâches de l’an dernier</button>
                     <button style={petit()} onClick={() => setVoirPostes(!voirPostes)}>{voirPostes ? "Fermer la liste" : `Liste des tâches proposées (${actifs.length})`}</button>
                 </div>
                 {!reg.date_debut && <p style={{ margin: "10px 0 0", color: ORANGE, fontSize: 14 }}>Indiquez d’abord les dates du salon (Exposants et réglages) : les jours de montage et de démontage s’ajoutent tout seuls.</p>}
-                {msg && <p style={{ margin: "12px 0 0", color: msg.err ? C.danger : C.accent, fontSize: 14 }}>{msg.t}</p>}
+                {msg && <p style={{ margin: "12px 0 0", color: msg.err ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})`, fontSize: 14 }}>{msg.t}</p>}
             </div>
 
             {voirPostes && (
@@ -478,11 +478,11 @@ export function TachesAdmin({ client, etroit }: { client: any; etroit: boolean }
                     <h4 style={{ ...titre2, fontSize: 18 }}>Liste des tâches proposées</h4>
                     <p style={{ ...discret, fontSize: 13, marginBottom: 8 }}>Gardée d’une année sur l’autre. Décochez « proposée » pour la masquer sans rien perdre.</p>
                     {postes.map((p) => (
-                        <div key={p.id} style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr) 64px" : "minmax(0,1.2fr) minmax(0,2fr) 70px auto auto", gap: 8, alignItems: "center", padding: "8px 0", borderTop: `1px solid ${C.line}` }}>
+                        <div key={p.id} style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr) 64px" : "minmax(0,1.2fr) minmax(0,2fr) 70px auto auto", gap: 8, alignItems: "center", padding: "8px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>
                             <input style={champ} defaultValue={p.nom} onBlur={(e) => e.target.value.trim() !== p.nom && e.target.value.trim().length > 1 && majPoste(p, { nom: e.target.value.trim() })} />
                             <input style={{ ...champ, ...(etroit ? { gridColumn: "1 / -1", order: 3 } : {}) }} defaultValue={p.description || ""} placeholder="Consignes (facultatif)" onBlur={(e) => (e.target.value || null) !== (p.description || null) && majPoste(p, { description: e.target.value || null })} />
                             <input style={champ} type="number" title="Ordre d’affichage" defaultValue={p.ordre} onBlur={(e) => Number(e.target.value) !== p.ordre && majPoste(p, { ordre: Number(e.target.value) || 0 })} />
-                            <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13, cursor: "pointer", ...(etroit ? { order: 4 } : {}) }}><input type="checkbox" checked={p.actif} onChange={(e) => majPoste(p, { actif: e.target.checked })} style={{ accentColor: C.accent }} />proposée</label>
+                            <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13, cursor: "pointer", ...(etroit ? { order: 4 } : {}) }}><input type="checkbox" checked={p.actif} onChange={(e) => majPoste(p, { actif: e.target.checked })} style={{ accentColor: `var(--cb-C-accent, ${C.accent})` }} />proposée</label>
                             <button style={{ ...petit(true), whiteSpace: "nowrap", ...(etroit ? { order: 5, justifySelf: "end" } : {}) }} onClick={() => supprimerPoste(p)}>Supprimer</button>
                         </div>
                     ))}
@@ -527,15 +527,15 @@ export function TachesAdmin({ client, etroit }: { client: any; etroit: boolean }
                                 const trouves = mots.length ? libres.filter(([, t]) => mots.every((m) => sansAccent(t).includes(m))) : libres
                                 return <div style={{ flex: 1, minWidth: 0 }}>
                                     <input style={{ ...champ, width: "100%", boxSizing: "border-box" }} value={ajout} onChange={(e) => setAjout(e.target.value)} placeholder="Inscrire quelqu’un : tapez un nom…" autoComplete="off" />
-                                    <div style={{ maxHeight: 220, overflowY: "auto", border: `1px solid ${C.line}`, borderTop: "none" }}>
-                                        {trouves.map(([v, t]) => <button key={v} onClick={() => inscrire(fiche, v)} style={{ display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderTop: `1px solid ${C.line}`, color: C.txt, font: "inherit", fontSize: 14, padding: "8px 10px", cursor: "pointer" }}
+                                    <div style={{ maxHeight: 220, overflowY: "auto", border: `1px solid var(--cl-C-line, ${C.line})`, borderTop: "none" }}>
+                                        {trouves.map(([v, t]) => <button key={v} onClick={() => inscrire(fiche, v)} style={{ display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderTop: `1px solid var(--cl-C-line, ${C.line})`, color: `var(--ct-C-txt, ${C.txt})`, font: "inherit", fontSize: 14, padding: "8px 10px", cursor: "pointer" }}
                                             onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(155,189,138,0.12)")} onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}>+ {t}</button>)}
                                         {trouves.length === 0 && <p style={{ ...discret, fontSize: 14, padding: "8px 10px", margin: 0 }}>Personne ne correspond.</p>}
                                     </div>
                                 </div>
                             })()}
                         </div>}
-                        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) 76px", gap: 8, paddingTop: 10, borderTop: `1px solid ${C.line}` }}>
+                        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) 76px", gap: 8, paddingTop: 10, borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>
                             <div><span style={etiquette}>De</span><input style={champ} type="time" step={900} defaultValue={fiche.debut.slice(0, 5)} onBlur={(e) => e.target.value && e.target.value !== fiche.debut.slice(0, 5) && e.target.value < fiche.fin.slice(0, 5) && majCreneau(fiche, { debut: e.target.value })} /></div>
                             <div><span style={etiquette}>À</span><input style={champ} type="time" step={900} defaultValue={fiche.fin.slice(0, 5)} onBlur={(e) => e.target.value && e.target.value !== fiche.fin.slice(0, 5) && e.target.value > fiche.debut.slice(0, 5) && majCreneau(fiche, { fin: e.target.value })} /></div>
                             <div><span style={etiquette}>Personnes</span><input style={champ} type="number" min={1} max={50} defaultValue={fiche.places} onBlur={(e) => Number(e.target.value) > 0 && Number(e.target.value) !== fiche.places && majCreneau(fiche, { places: Number(e.target.value) })} /></div>
@@ -543,7 +543,7 @@ export function TachesAdmin({ client, etroit }: { client: any; etroit: boolean }
                         <input style={champ} defaultValue={fiche.note || ""} placeholder="Précision (facultatif)" onBlur={(e) => (e.target.value || null) !== (fiche.note || null) && majCreneau(fiche, { note: e.target.value || null })} />
                         <div><button style={petit(true)} onClick={() => supprimerCreneau(fiche)}>Supprimer cette tâche</button></div>
                     </div>
-                    {msg && <p style={{ margin: "12px 0 0", color: msg.err ? C.danger : C.accent, fontSize: 14 }}>{msg.t}</p>}
+                    {msg && <p style={{ margin: "12px 0 0", color: msg.err ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})`, fontSize: 14 }}>{msg.t}</p>}
                 </Fiche>
             )}
         </div>
@@ -597,30 +597,30 @@ export function RetroplanningAdmin({ client, etroit }: { client: any; etroit: bo
                 <h3 style={titre2}>Rétroplanning · salon {reg.edition}</h3>
                 <p style={{ ...discret, fontSize: 14 }}>Réservé au bureau. Chaque tâche est fixée « X semaines avant le salon » : les dates limites se recalculent toutes seules si la date du salon change, et la liste se recopie d’une année sur l’autre. Les tâches en retard ou à faire dans les 15 jours s’affichent en haut de l’administration.</p>
                 {!reg.date_debut && <p style={{ margin: "10px 0 0", color: ORANGE, fontSize: 14 }}>Indiquez la date du salon (onglet Exposants) pour calculer les dates limites.</p>}
-                <div style={{ marginTop: 14, height: 8, background: C.bg, border: `1px solid ${C.line}` }}><div style={{ height: "100%", width: `${l.length ? (faites / l.length) * 100 : 0}%`, background: C.accent }} /></div>
-                <p style={{ ...discret, fontSize: 13, marginTop: 6 }}>{faites} / {l.length} tâches faites{cles ? ` · ${cles} étape${cles > 1 ? "s" : ""} clé${cles > 1 ? "s" : ""} restante${cles > 1 ? "s" : ""}` : ""}{retards ? ` · ` : ""}{retards ? <span style={{ color: C.danger }}>{retards} en retard</span> : null}</p>
+                <div style={{ marginTop: 14, height: 8, background: `var(--cb-C-bg, ${C.bg})`, border: `1px solid var(--cl-C-line, ${C.line})` }}><div style={{ height: "100%", width: `${l.length ? (faites / l.length) * 100 : 0}%`, background: `var(--cb-C-accent, ${C.accent})` }} /></div>
+                <p style={{ ...discret, fontSize: 13, marginTop: 6 }}>{faites} / {l.length} tâches faites{cles ? ` · ${cles} étape${cles > 1 ? "s" : ""} clé${cles > 1 ? "s" : ""} restante${cles > 1 ? "s" : ""}` : ""}{retards ? ` · ` : ""}{retards ? <span style={{ color: `var(--ct-C-danger, ${C.danger})` }}>{retards} en retard</span> : null}</p>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
                     <button style={petit()} onClick={() => setMasquerFaits(!masquerFaits)}>{masquerFaits ? "Afficher les tâches faites" : "Masquer les tâches faites"}</button>
                     <button style={{ ...petit(), opacity: salonPasse(reg) ? 1 : 0.45 }} disabled={!salonPasse(reg)} title={salonPasse(reg) ? "" : "Possible une fois le salon passé"} onClick={preparerSuivant}>Préparer le salon {reg.edition + 1}{salonPasse(reg) ? "" : " (après le salon)"}</button>
                 </div>
-                {msg && <p style={{ margin: "12px 0 0", color: msg.err ? C.danger : C.accent, fontSize: 14 }}>{msg.t}</p>}
+                {msg && <p style={{ margin: "12px 0 0", color: msg.err ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})`, fontSize: 14 }}>{msg.t}</p>}
             </div>
             <div style={box}>
                 {vis.length === 0 && <p style={discret}>Aucune tâche.</p>}
                 {vis.map((t) => {
                     const e = ech(t), s = etat(t)
                     return (
-                        <div key={t.id} style={{ display: "flex", flexWrap: etroit ? "wrap" : "nowrap", gap: "6px 10px", alignItems: "center", padding: "10px 0 10px 10px", borderTop: `1px solid ${C.line}`, borderLeft: `3px solid ${COUL[s] || "transparent"}` }}>
+                        <div key={t.id} style={{ display: "flex", flexWrap: etroit ? "wrap" : "nowrap", gap: "6px 10px", alignItems: "center", padding: "10px 0 10px 10px", borderTop: `1px solid var(--cl-C-line, ${C.line})`, borderLeft: `3px solid ${COUL[s] || "transparent"}` }}>
                             <div style={{ display: "flex", gap: 10, alignItems: "center", flex: etroit ? "1 1 100%" : "1 1 auto", minWidth: 0 }}>
-                                <input type="checkbox" checked={!!t.fait} title="Fait" onChange={(x) => maj(t, { fait: x.target.checked, fait_le: x.target.checked ? new Date().toISOString() : null })} style={{ width: 18, height: 18, flex: "none", accentColor: C.accent }} />
+                                <input type="checkbox" checked={!!t.fait} title="Fait" onChange={(x) => maj(t, { fait: x.target.checked, fait_le: x.target.checked ? new Date().toISOString() : null })} style={{ width: 18, height: 18, flex: "none", accentColor: `var(--cb-C-accent, ${C.accent})` }} />
                                 <div style={{ minWidth: 0, flex: "1 1 auto" }}>
                                     <textarea rows={etroit ? 2 : 1} style={{ ...champ, resize: "none", border: "1px solid transparent", background: "transparent", padding: "4px 6px", lineHeight: 1.35, fontWeight: t.cle ? 700 : 400, textDecoration: t.fait ? "line-through" : "none", opacity: t.fait ? 0.6 : 1 }} defaultValue={t.titre} onBlur={(x) => x.target.value.trim() !== t.titre && x.target.value.trim().length > 1 && maj(t, { titre: x.target.value.trim() })} />
-                                    <div style={{ fontSize: 12.5, color: COUL[s] || C.mute, paddingLeft: 6 }}>{e ? `${t.semaines_avant >= 0 ? "avant le" : "le"} ${jourFr(e, true).toLowerCase()}` : `${t.semaines_avant} sem. avant`}{s === "retard" ? " · en retard" : s === "bientot" ? " · bientôt" : ""}{t.cle ? " · étape clé" : ""}</div>
+                                    <div style={{ fontSize: 12.5, color: COUL[s] || `var(--ct-C-mute, ${C.mute})`, paddingLeft: 6 }}>{e ? `${t.semaines_avant >= 0 ? "avant le" : "le"} ${jourFr(e, true).toLowerCase()}` : `${t.semaines_avant} sem. avant`}{s === "retard" ? " · en retard" : s === "bientot" ? " · bientôt" : ""}{t.cle ? " · étape clé" : ""}</div>
                                 </div>
                             </div>
                             <div style={{ display: "flex", gap: 10, alignItems: "center", flex: etroit ? "1 1 100%" : "none", marginLeft: etroit ? 28 : 0, flexWrap: "wrap", minWidth: 0 }}>
-                                <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13, color: C.mute }}><input style={{ ...champ, width: 58, padding: "5px 6px" }} type="number" min={-12} max={104} defaultValue={t.semaines_avant} onBlur={(x) => Number(x.target.value) !== t.semaines_avant && maj(t, { semaines_avant: Number(x.target.value) || 0 })} />sem. avant</label>
-                                <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13, cursor: "pointer", color: t.cle ? ORANGE : C.mute }} title="Étape clé"><input type="checkbox" checked={!!t.cle} onChange={(x) => maj(t, { cle: x.target.checked })} style={{ accentColor: ORANGE }} />clé</label>
+                                <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}><input style={{ ...champ, width: 58, padding: "5px 6px" }} type="number" min={-12} max={104} defaultValue={t.semaines_avant} onBlur={(x) => Number(x.target.value) !== t.semaines_avant && maj(t, { semaines_avant: Number(x.target.value) || 0 })} />sem. avant</label>
+                                <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13, cursor: "pointer", color: t.cle ? ORANGE : `var(--ct-C-mute, ${C.mute})` }} title="Étape clé"><input type="checkbox" checked={!!t.cle} onChange={(x) => maj(t, { cle: x.target.checked })} style={{ accentColor: ORANGE }} />clé</label>
                                 <input style={{ ...champ, padding: "5px 8px", width: etroit ? 120 : 130 }} defaultValue={t.responsable || ""} placeholder="Responsable" onBlur={(x) => (x.target.value || null) !== (t.responsable || null) && maj(t, { responsable: x.target.value || null })} />
                                 <button style={petit(true)} title="Supprimer" onClick={() => supprimer(t)}>×</button>
                             </div>
@@ -673,24 +673,24 @@ export function AlertesRetroplanning({ client, ouvrir, onNombre }: { client: any
     const auj = aujourdhui()
     const fait = async (t: any) => { await client.from("salon_taches").update({ fait: true, fait_le: new Date().toISOString() }).eq("id", t.id); charger() }
     return (
-        <div role="dialog" aria-modal="true" aria-label="Rappel du rétroplanning" onClick={fermer} style={{ position: "fixed", inset: 0, background: "rgba(10,8,6,0.65)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-            <div onClick={(e) => e.stopPropagation()} style={{ width: "min(560px, 100%)", maxHeight: "85vh", overflowY: "auto", background: C.panel, border: `2px solid ${ORANGE}`, padding: "20px 22px", color: C.txt, ...font }}>
+        <div role="dialog" aria-modal="true" aria-label="Rappel du rétroplanning" onClick={fermer} style={{ position: "fixed", inset: 0, background: "var(--cb-rgba-10-8-6-0p65, rgba(10,8,6,0.65))", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+            <div onClick={(e) => e.stopPropagation()} style={{ width: "min(560px, 100%)", maxHeight: "85vh", overflowY: "auto", background: `var(--cb-C-panel, ${C.panel})`, border: `2px solid ${ORANGE}`, padding: "20px 22px", color: `var(--ct-C-txt, ${C.txt})`, ...font }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "flex-start" }}>
                     <div>
-                        <div style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: "#f3c86b" }}>Rappel de la semaine</div>
+                        <div style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--ct-f3c86b, #f3c86b)" }}>Rappel de la semaine</div>
                         <div style={{ fontWeight: 700, fontSize: 18, marginTop: 4 }}>Préparation du salon {a.reg.edition} : {a.taches.length} tâche{a.taches.length > 1 ? "s" : ""} à faire</div>
                     </div>
-                    <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", fontSize: 22, lineHeight: 1, color: C.mute, padding: 4 }}>×</button>
+                    <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", fontSize: 22, lineHeight: 1, color: `var(--ct-C-mute, ${C.mute})`, padding: 4 }}>×</button>
                 </div>
                 {a.taches.slice(0, 6).map((t) => (
-                    <div key={t.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "8px 0", borderTop: "1px solid rgba(243,200,107,0.25)", marginTop: 8, flexWrap: "wrap" }}>
-                        <span style={{ flex: "1 1 260px", fontSize: 14 }}><span style={{ color: t.echeance < auj ? C.danger : "#f3c86b", fontWeight: 600 }}>{t.echeance < auj ? "En retard" : "Avant le " + jourFr(t.echeance).toLowerCase()}</span> · {t.titre}{t.responsable ? <span style={{ color: C.mute }}> ({t.responsable})</span> : null}</span>
+                    <div key={t.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "8px 0", borderTop: "1px solid var(--cl-rgba-243-200-107-0p25, rgba(243,200,107,0.25))", marginTop: 8, flexWrap: "wrap" }}>
+                        <span style={{ flex: "1 1 260px", fontSize: 14 }}><span style={{ color: t.echeance < auj ? `var(--ct-C-danger, ${C.danger})` : "var(--ct-f3c86b, #f3c86b)", fontWeight: 600 }}>{t.echeance < auj ? "En retard" : "Avant le " + jourFr(t.echeance).toLowerCase()}</span> · {t.titre}{t.responsable ? <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> ({t.responsable})</span> : null}</span>
                         <button style={petit()} onClick={() => fait(t)}>Fait</button>
                     </div>
                 ))}
-                {a.taches.length > 6 && <div style={{ fontSize: 13, color: C.mute, marginTop: 4 }}>… et {a.taches.length - 6} autre{a.taches.length - 6 > 1 ? "s" : ""}.</div>}
+                {a.taches.length > 6 && <div style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>… et {a.taches.length - 6} autre{a.taches.length - 6 > 1 ? "s" : ""}.</div>}
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
-                    <button style={{ ...petit(), background: ORANGE, color: "var(--token-SyM5YMWPl, #1d1612)", borderColor: ORANGE, fontWeight: 700 }} onClick={() => { fermer(); ouvrir() }}>Voir le rétroplanning</button>
+                    <button style={{ ...petit(), background: ORANGE, color: "var(--ct-tok-SyM5YMWPl, var(--token-SyM5YMWPl, #1d1612))", borderColor: ORANGE, fontWeight: 700 }} onClick={() => { fermer(); ouvrir() }}>Voir le rétroplanning</button>
                     <button style={petit()} onClick={fermer}>Me le rappeler dans une semaine</button>
                 </div>
             </div>
