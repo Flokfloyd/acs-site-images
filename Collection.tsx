@@ -1200,7 +1200,7 @@ function ChampVerif({ k, x, p, choixPays, retenir, occupe, grille }: { grille?: 
     const valider = () => v.trim() && retenir(p, k, k === "substrat" ? Number(v) : v.trim())
     return (
         <span style={{ display: "flex", flexDirection: "column", gap: 3, width: grille ? "auto" : larg, maxWidth: "100%", minWidth: 0, flex: "0 1 auto" }}>
-            <span style={{ fontSize: 11.5, whiteSpace: "nowrap", color: x.etat === "manque" ? C.danger : C.mute }}>{grille ? (x.etat === "genre" ? "proposé d’après le genre" : x.etat === "manque" ? "inconnu" : "dans la fiche") : <>{lib}{x.etat === "genre" ? " · proposé" : x.etat === "manque" ? " · inconnu" : ""}</>}</span>
+            <span title={x.etat === "genre" ? "Valeur proposée d’après le genre : OK pour l’enregistrer dans la fiche" : undefined} style={{ fontSize: 11.5, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0, color: x.etat === "manque" ? C.danger : C.mute }}>{grille ? (x.etat === "genre" ? "proposé (genre)" : x.etat === "manque" ? "inconnu" : "dans la fiche") : <>{lib}{x.etat === "genre" ? " · proposé" : x.etat === "manque" ? " · inconnu" : ""}</>}</span>
             {x.etat === "fiche" ? <span style={{ fontSize: 13.5, color: C.mute, padding: "7px 0" }}>{x.aff}</span> : <span style={{ display: "flex", gap: 6 }}>
                 {k === "substrat" ? <select value={v} onChange={(e) => setV(e.target.value)} style={st}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} · {SUB_COURT[n]}</option>)}</select>
                     : k === "expo" ? <select value={v} onChange={(e) => setV(e.target.value)} style={st}>{EXPOS.map((n) => <option key={n} value={n}>{n}</option>)}</select>
