@@ -1113,7 +1113,16 @@ function PanneauCommande({ plantes, genres, client, email, auteur, onFermer }: {
     const [err, setErr] = React.useState("")
     const [occupe, setOccupe] = React.useState(false)
     const res = React.useMemo(() => (texte.trim() ? lireCommande(texte, force) : null), [texte, force])
-    const prochain = Math.max(0, ...plantes.filter((p) => p.statut === "semis").map((p) => Number(p.code)).filter((n) => Number.isFinite(n))) + 1
+    // numérotation des semis : « n° de session-rang » (7-01, 7-02…) ; même date qu’un semis existant = même session, à la suite
+    const numSemis = React.useMemo(() => {
+        const lots = plantes.filter((p) => p.statut === "semis" && /^\d+-\d+$/.test(p.code || ""))
+        const ici = lots.filter((p) => p.semis === date.trim())
+        const session = ici.length ? Number(ici[0].code!.split("-")[0]) : Math.max(0, ...lots.map((p) => Number(p.code!.split("-")[0]))) + 1
+        const rang = Math.max(0, ...lots.filter((p) => Number(p.code!.split("-")[0]) === session).map((p) => Number(p.code!.split("-")[1]))) + 1
+        return { session, rang }
+    }, [plantes, date])
+    const codeSemis = (k: number) => `${numSemis.session}-${String(numSemis.rang + k).padStart(2, "0")}`
+    const prochain = numSemis.rang
     const retenus = res ? res.articles.filter((_, i) => !exclus.has(i)) : []
     const creer = async () => {
         if (!res || !retenus.length) return
@@ -1123,7 +1132,7 @@ function PanneauCommande({ plantes, genres, client, email, auteur, onFermer }: {
             const g = genreDe(a.nom), info = genres[g]
             return {
                 email: email.toLowerCase(), auteur, espece: a.nom, genre: g || null, type: info?.[0] || (res.fournisseur === "Cono’s Paradise" ? "Aizoacées" : "Cactus"),
-                statut: "semis", code: String(prochain + i), origine: a.loc || null, n_collecte: a.collect || null, reference: a.ref || null,
+                statut: "semis", code: codeSemis(i), origine: a.loc || null, n_collecte: a.collect || null, reference: a.ref || null,
                 fournisseur: res.fournisseur, semis: date.trim(), methode: methode || null, nb_graines: a.qte || null, substrat: 6,
                 t_min: info?.[2]?.[0] ?? null, exposition: normExpo(info?.[2]?.[2]) || null, arrosage: info?.[2]?.[3] || null, exemplaires: 1,
             }
@@ -1131,7 +1140,7 @@ function PanneauCommande({ plantes, genres, client, email, auteur, onFermer }: {
         const { error } = await client.from("plantes").insert(lignes)
         setOccupe(false)
         if (error) setErr(error.message)
-        else onFermer(`Semis du ${date.trim()} créé : ${lignes.length} lot${lignes.length > 1 ? "s" : ""} (n° ${prochain} à ${prochain + lignes.length - 1}).`)
+        else onFermer(`Semis du ${date.trim()} créé : ${lignes.length} lot${lignes.length > 1 ? "s" : ""} (n° ${codeSemis(0)} à ${codeSemis(lignes.length - 1)}).`)
     }
     return (
         <div style={{ ...box, border: `1px solid ${C.accent}` }}>
@@ -1152,7 +1161,7 @@ function PanneauCommande({ plantes, genres, client, email, auteur, onFermer }: {
                         <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 640 }}>
                             <thead><tr>{["", "N°", "Espèce", "Graines", "Réf.", "N° collecte", "Localité"].map((t) => <th key={t} style={{ ...th, cursor: "default" }}>{t}</th>)}</tr></thead>
                             <tbody>{res.articles.map((a, i) => {
-                                const pris = !exclus.has(i), n = pris ? prochain + res.articles.slice(0, i).filter((_, j) => !exclus.has(j)).length : null
+                                const pris = !exclus.has(i), n = pris ? codeSemis(res.articles.slice(0, i).filter((_, j) => !exclus.has(j)).length) : null
                                 return (
                                     <tr key={i} style={{ opacity: pris ? 1 : 0.45, background: i % 2 ? ZEBRE : undefined }}>
                                         <td style={td}><input type="checkbox" style={coche} checked={pris} onChange={() => setExclus((x) => { const s = new Set(x); s.has(i) ? s.delete(i) : s.add(i); return s })} /></td>
