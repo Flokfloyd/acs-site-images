@@ -5,7 +5,7 @@ import { createPortal } from "react-dom"
 import { C, font, serif } from "./AcsBase.tsx"
 import { COTE_MONDE, GENRES as GENRES_CARTE, pt } from "./CarteMonde.tsx"
 
-const URL_ESPECES = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@64adc7b/data/especes.json"
+const URL_ESPECES = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@c2a171f/data/especes.json"
 const URL_LODE = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@509be86/data/lode-index.json"
 const URL_XLSX = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm"
 
@@ -754,7 +754,7 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
                         {(semis ? ["N°", "Espèce", "Semé le", "Levées", "Vivants"] : ["N°", "Espèce", "Pays / localité", "Rusticité °C", "Exposition", "Substrat", "Acquise en"]).map((t) => <th key={t} style={{ ...cell, fontWeight: 500 }}>{t}</th>)}
                     </tr></thead>
                     <tbody>{!etroit && lignes.map((p) => {
-                        const tDef = p.t_min == null ? tempEtiquette(p) : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
+                        const tDef = p.t_min == null ? tempEtiquette(p) ?? genres[genreDe(p.espece)]?.[2]?.[0] ?? null : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
                         const ok = (k: string, v: any) => <button style={{ ...petit(), marginLeft: 6, padding: "3px 8px" }} title="Retenir cette valeur" onClick={() => enregistrer(p, k, v)}>OK</button>
                         return <tr key={p.id}>
                             <td style={{ ...cell, whiteSpace: "nowrap", color: C.mute }}>{p.code || "—"}</td>
@@ -776,7 +776,7 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
             </div>}
             {etroit && <div style={{ display: "grid", gap: 10 }}>{lignes.map((p) => {
                 // téléphone : une carte par fiche, un champ par ligne (libellé à gauche, saisie à droite)
-                const tDef = p.t_min == null ? tempEtiquette(p) : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
+                const tDef = p.t_min == null ? tempEtiquette(p) ?? genres[genreDe(p.espece)]?.[2]?.[0] ?? null : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
                 const ok = (k: string, v: any) => <button style={{ ...petit(), marginLeft: 6, padding: "6px 10px", flex: "none" }} onClick={() => enregistrer(p, k, v)}>OK</button>
                 const ligne = (lib: string, contenu: React.ReactNode) => <div style={{ display: "grid", gridTemplateColumns: "96px minmax(0, 1fr)", alignItems: "center", gap: 8, padding: "6px 0", borderTop: `1px solid ${C.line}` }}><span style={{ fontSize: 12.5, color: C.mute }}>{lib}</span><span style={{ display: "flex", alignItems: "center", minWidth: 0 }}>{contenu}</span></div>
                 const plein = (el: React.ReactElement) => React.cloneElement(el, { style: { ...(el.props as any).style, width: "100%", minWidth: 0, fontSize: 16 } })
@@ -1179,6 +1179,26 @@ const Etape = ({ n, titre, children }: { n: number; titre: string; children: Rea
         {children}
     </div>
 )
+// une info d’étiquette à vérifier : valeur de la fiche (grisée), proposée d’après le genre (OK pour la retenir) ou inconnue (en rouge)
+function ChampVerif({ k, x, p, choixPays, retenir, occupe }: { k: string; x: { etat: string; v: any; aff: string }; p: Plante; choixPays: string[]; retenir: (p: Plante, k: string, v: any) => void; occupe: boolean }) {
+    const [v, setV] = React.useState<string>(x.etat === "genre" ? String(x.v) : "")
+    const lib = ({ pays: "Pays", temp: "T min °C", substrat: "Substrat", expo: "Exposition" } as Record<string, string>)[k]
+    const bord = x.etat === "manque" ? C.danger : C.line
+    const st: React.CSSProperties = { ...champ, padding: "7px 8px", fontSize: 16, width: 0, flex: "1 1 auto", minWidth: 0, borderColor: bord }
+    const larg = ({ pays: 176, temp: 116, substrat: 196, expo: 166 } as Record<string, number>)[k]
+    const valider = () => v.trim() && retenir(p, k, k === "substrat" ? Number(v) : v.trim())
+    return (
+        <span style={{ display: "flex", flexDirection: "column", gap: 3, width: larg, maxWidth: "100%", flex: "0 1 auto" }}>
+            <span style={{ fontSize: 11.5, whiteSpace: "nowrap", color: x.etat === "manque" ? C.danger : C.mute }}>{lib}{x.etat === "genre" ? " · proposé" : x.etat === "manque" ? " · inconnu" : ""}</span>
+            {x.etat === "fiche" ? <span style={{ fontSize: 13.5, color: C.mute, padding: "7px 0" }}>{x.aff}</span> : <span style={{ display: "flex", gap: 6 }}>
+                {k === "substrat" ? <select value={v} onChange={(e) => setV(e.target.value)} style={st}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} · {SUB_COURT[n]}</option>)}</select>
+                    : k === "expo" ? <select value={v} onChange={(e) => setV(e.target.value)} style={st}>{EXPOS.map((n) => <option key={n} value={n}>{n}</option>)}</select>
+                    : <><input value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") valider() }} placeholder="?" list={k === "pays" ? `pv-${p.id}` : undefined} inputMode={k === "temp" ? "numeric" : undefined} style={st} />{k === "pays" && <datalist id={`pv-${p.id}`}>{choixPays.map((c) => <option key={c} value={c} />)}</datalist>}</>}
+                <button style={{ ...petit(), padding: "6px 10px" }} disabled={occupe || !v.trim()} onClick={valider} title="Enregistrer dans la fiche">OK</button>
+            </span>}
+        </span>
+    )
+}
 function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj, onFermer }: { liste: Plante[]; plantes: Plante[]; vue: Vue; auteur: string; genres: Genres; client: any; onMaj: () => void; onFermer: () => void }) {
     // une seule sélection, qui se garde quand on change d'onglet : on peut mélanger collection et semis sur une planche
     const [onglet, setOnglet] = React.useState<SourceEtq>(vue === "semis" ? "semis" : "collection")
@@ -1189,9 +1209,10 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
     const parNumero = (l: Plante[]) => [...l].sort((a, b) => (a.code || "~").localeCompare(b.code || "~", "fr", { numeric: true }) || a.espece.localeCompare(b.espece))
     const collectionTriee = React.useMemo(() => parNumero(plantes.filter((p) => p.statut !== "semis" || semisVivant(p))), [plantes])
     const src = onglet === "affichee" ? liste : onglet === "semis" ? semisTries : collectionTriee
-    const [paysForce, setPaysForce] = React.useState<Record<string, string>>({})
-    const [verifPays, setVerifPays] = React.useState(false)
-    const [garderPays, setGarderPays] = React.useState(false)
+    // valeurs complétées depuis ce panneau (déjà enregistrées dans les fiches) : appliquées tout de suite, sans attendre le rechargement
+    const [edits, setEdits] = React.useState<Record<string, Partial<Plante>>>({})
+    const [verifTout, setVerifTout] = React.useState(false)
+    const [occupeVerif, setOccupeVerif] = React.useState(false)
     const lots = React.useMemo(() => {
         const m = new Map<string, number>()
         for (const p of semisTries) if (p.semis) m.set(p.semis, (m.get(p.semis) || 0) + 1)
@@ -1213,62 +1234,65 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
     // ce qui est affiché dans la liste à cocher (onglet, lot, recherche)
     const base = src.filter((p) => (onglet !== "semis" || !lot || p.semis === lot) && !(sansLevee && mort(p)) && (!rq || [p.espece, p.n_collecte, p.code, p.origine].some((v) => (v || "").toLowerCase().includes(rq))))
     // ce qui sera imprimé : toutes les plantes cochées, collection puis semis, quel que soit l'onglet affiché
-    const coches = [...new Map([...collectionTriee, ...semisTries].filter((p) => choix.has(p.id!)).map((p) => [p.id, p])).values()]
+    const coches = [...new Map([...collectionTriee, ...semisTries].filter((p) => choix.has(p.id!)).map((p) => [p.id, edits[p.id!] ? { ...p, ...edits[p.id!] } : p])).values()]
     const nbCol = coches.filter((p) => p.statut !== "semis").length, nbSem = coches.length - nbCol
-    const items = coches.map((p) => ({ ...p, _pays: paysForce[p.id!] ?? paysPlante(p, genres), _sub: subEtiquette(p, genres) } as Plante)).flatMap((p) => Array(Math.max(1, Math.min(50, selon ? (p.statut === "semis" ? p.nb_vivants ?? p.nb_leves ?? 1 : p.exemplaires ?? 1) : 1))).fill(p))
-    const manqueT = (p: Plante) => !masquer.includes("temp") && tempEtiquette(p) == null, manqueP = (p: Plante) => !masquer.includes("pays") && !paysPlante(p, genres), manqueS = (p: Plante) => !masquer.includes("substrat") && subEtiquette(p, genres) == null
-    const manques = coches.filter((p) => manqueT(p) || manqueP(p) || manqueS(p))
+    // ---- vérification des infos imprimées : une seule règle pour tout le panneau ----
+    // « fiche » : la valeur vient de la fiche ; « genre » : proposée d’après le genre (à confirmer) ; « manque » : rien, s’imprime avec « ? » ou sans picto
+    const tempProp = (p: Plante) => tempEtiquette(p) ?? genres[genreDe(p.espece)]?.[2]?.[0] ?? null
+    type Etat = { etat: "fiche" | "genre" | "manque"; v: any; aff: string }
+    const etats = (p: Plante): Record<string, Etat> => {
+        const o: Record<string, Etat> = {}
+        if (!masquer.includes("pays")) { const f = paysDe(p.origine), g = paysPlante(p, genres); o.pays = f ? { etat: "fiche", v: f, aff: f } : g ? { etat: "genre", v: g, aff: g } : { etat: "manque", v: null, aff: "" } }
+        if (!masquer.includes("temp")) { const g = tempProp(p); o.temp = p.t_min != null ? { etat: "fiche", v: p.t_min, aff: `${p.t_min} °C` } : g != null ? { etat: "genre", v: g, aff: `${g} °C` } : { etat: "manque", v: null, aff: "" } }
+        if (!masquer.includes("substrat")) { const f = Number(p.substrat), g = subEtiquette({ ...p, substrat: null }, genres)
+            o.substrat = f >= 1 && f <= 5 ? { etat: "fiche", v: f, aff: SUB_COURT[f] } : f === 6 && g ? { etat: "fiche", v: g, aff: SUB_COURT[g] } : g ? { etat: "genre", v: g, aff: SUB_COURT[g] } : { etat: "manque", v: null, aff: "" } }
+        if (!masquer.includes("expo")) { const g = expoEtiquette(p); o.expo = p.exposition ? { etat: "fiche", v: p.exposition, aff: normExpo(p.exposition) || p.exposition } : { etat: "genre", v: g, aff: g } }
+        return o
+    }
+    const aVoir = coches.map((p) => ({ p, e: etats(p) })).filter((x) => Object.values(x.e).some((e) => e.etat !== "fiche"))
+    const nbManque = aVoir.reduce((n, x) => n + Object.values(x.e).filter((e) => e.etat === "manque").length, 0)
+    const nbGenre = aVoir.reduce((n, x) => n + Object.values(x.e).filter((e) => e.etat === "genre").length, 0)
+    // enregistrement dans la fiche : on ne remplit que des champs vides ; le pays s’ajoute à la suite d’une localité existante
+    const champsDe = (p: Plante, k: string, v: any): Partial<Plante> | null => {
+        if (v == null || v === "") return null
+        if (k === "pays") { const t = String(v).trim(); if (!t) return null; const loc = (p.origine || "").trim(); return { origine: loc ? `${loc}, ${t}` : t } }
+        if (k === "temp") { const n = Number(String(v).replace(",", ".").replace("−", "-")); return isNaN(n) ? null : { t_min: n } }
+        if (k === "substrat") { const n = Number(v); return n >= 1 && n <= 5 ? { substrat: n } : null }
+        if (k === "expo") return EXPOS.includes(v) ? { exposition: v } : null
+        return null
+    }
+    const sauver = async (lots: [Plante, Partial<Plante>][]) => {
+        if (!lots.length) return
+        setOccupeVerif(true); setMsg("")
+        let err = ""
+        for (const [p, ch] of lots) {
+            const { error } = await client.from("plantes").update(ch).eq("id", p.id)
+            if (error) { err = error.message; break }
+            setEdits((m) => ({ ...m, [p.id!]: { ...m[p.id!], ...ch } }))
+        }
+        setOccupeVerif(false)
+        if (err) setMsg("Enregistrement impossible : " + err)
+        onMaj()
+    }
+    const retenir = (p: Plante, k: string, v: any) => { const ch = champsDe(p, k, v); if (ch) sauver([[p, ch]]) }
+    const retenirTout = () => sauver(aVoir.map(({ p, e }) => {
+        let ch: Partial<Plante> = {}
+        for (const [k, x] of Object.entries(e)) if (x.etat === "genre") ch = { ...ch, ...(champsDe({ ...p, ...ch }, k, x.v) || {}) }
+        return [p, ch] as [Plante, Partial<Plante>]
+    }).filter(([, ch]) => Object.keys(ch).length))
+    const items = coches.map((p) => ({ ...p, _pays: paysPlante(p, genres), _sub: subEtiquette(p, genres), _t: tempProp(p) } as Plante)).flatMap((p) => Array(Math.max(1, Math.min(50, selon ? (p.statut === "semis" ? p.nb_vivants ?? p.nb_leves ?? 1 : p.exemplaires ?? 1) : 1))).fill(p))
     const bascule = (id: string) => setChoix((c) => { const n = new Set(c); n.has(id) ? n.delete(id) : n.add(id); return n })
     const cocherAffiches = (oui: boolean) => setChoix((c) => { const n = new Set(c); for (const p of base) oui ? n.add(p.id!) : n.delete(p.id!); return n })
     const tousCoches = base.length > 0 && base.every((p) => choix.has(p.id!))
-    // pays absents de la localité : complétés d’après le genre, à vérifier avant impression
-    const aVerifier = masquer.includes("pays") ? [] : coches.filter((p) => !paysDe(p.origine))
-    const imprimer = (confirme = false) => {
+    const imprimer = () => {
         if (!items.length) return setMsg("Aucune étiquette à imprimer.")
-        if (aVerifier.length && !confirme) return setVerifPays(true)
         const titre = nbCol && nbSem ? "Collection et semis" : nbSem ? (lots.length && coches.every((p) => p.semis === coches[0].semis) ? `Semis du ${coches[0].semis}` : "Semis") : "Collection"
         if (!ouvrirImpression(items, { debut, contours, titre, auteur, police, masquer })) setMsg("Le navigateur a bloqué la fenêtre d’impression : autorisez les fenêtres pour ce site.")
         else setMsg("")
     }
     const ligne: React.CSSProperties = { display: "flex", gap: 8, alignItems: "center", fontSize: 14, cursor: "pointer" }
-    const validerPays = async () => {
-        setVerifPays(false)
-        imprimer(true)   // la fenêtre d’impression s’ouvre tout de suite (clic de l’adhérent)
-        if (!garderPays) return
-        const maj = aVerifier.filter((p) => !(p.origine || "").trim()).map((p) => [p.id!, (paysForce[p.id!] ?? paysPlante(p, genres) ?? "").trim()] as [string, string]).filter(([, v]) => v)
-        for (const [id, v] of maj) await client.from("plantes").update({ origine: v }).eq("id", id)
-        if (maj.length) onMaj()
-    }
-    const paysGenre = (p: Plante) => (genres[genreDe(p.espece)]?.[3] || "").split("|").map((x) => x.trim()).filter(Boolean)
     return (
         <div style={{ ...box, border: `1px solid ${C.accent}` }}>
-            {verifPays && createPortal(
-                <div onMouseDown={(e) => { if (e.target === e.currentTarget) setVerifPays(false) }} style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(10,7,5,0.72)", display: "flex", justifyContent: "center", alignItems: "flex-start", overflowY: "auto", padding: "max(12px, 4vh) 12px", boxSizing: "border-box", ...font }}>
-                    <div role="dialog" aria-modal="true" aria-label="Pays à vérifier" style={{ ...box, border: `1px solid ${C.accent}`, width: "100%", maxWidth: 720, boxSizing: "border-box", boxShadow: "0 20px 60px rgba(0,0,0,.6)" }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
-                            <h3 style={{ fontFamily: serif, fontSize: 22, margin: 0, fontWeight: 600 }}>Pays à vérifier</h3>
-                            <button onClick={() => setVerifPays(false)} style={{ background: "none", border: "none", color: C.mute, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
-                        </div>
-                        <p style={{ margin: "6px 0 0", fontSize: 14, color: C.mute }}>{aVerifier.length} étiquette{aVerifier.length > 1 ? "s n’ont" : " n’a"} pas de pays dans la localité. Le pays proposé est celui du genre (le premier cité quand le genre pousse dans plusieurs pays) : vérifiez-le et corrigez-le si besoin.</p>
-                        <div style={{ marginTop: 12, border: `1px solid ${C.line}`, maxHeight: "50vh", overflowY: "auto" }}>
-                            {aVerifier.map((p, i) => {
-                                const choix = paysGenre(p), v = paysForce[p.id!] ?? paysPlante(p, genres) ?? ""
-                                return (
-                                    <div key={p.id} style={{ display: "flex", flexWrap: "wrap", gap: "6px 10px", alignItems: "center", padding: "10px 12px", borderTop: i ? `1px solid ${C.line}` : "none", background: i % 2 ? ZEBRE : undefined }}>
-                                        <span style={{ fontSize: 14, minWidth: 0, flex: "1 1 260px" }}><NomEspece p={p} />{p.origine ? <span style={{ display: "block", fontSize: 12, color: C.mute }}>Localité : {p.origine}</span> : null}{choix.length > 1 ? <span style={{ display: "block", fontSize: 12, color: C.mute }}>Genre présent en : {choix.join(", ")}</span> : null}</span>
-                                        <input list={`pays-${p.id}`} value={v} placeholder="Pays ?" onChange={(e) => setPaysForce((f) => ({ ...f, [p.id!]: e.target.value }))} style={{ ...champ, flex: "1 1 160px", width: "auto", minWidth: 0, padding: "7px 10px", fontSize: 16, borderColor: v ? C.line : C.danger }} aria-label={`Pays pour ${p.espece}`} />
-                                        <datalist id={`pays-${p.id}`}>{choix.map((c) => <option key={c} value={c} />)}</datalist>
-                                    </div>
-                                )
-                            })}
-                        </div>
-                        <label style={{ ...ligne, marginTop: 12 }}><input type="checkbox" style={coche} checked={garderPays} onChange={(e) => setGarderPays(e.target.checked)} />Enregistrer ces pays dans les fiches sans localité</label>
-                        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 16 }}>
-                            <button style={{ ...bouton(), flex: "1 1 auto" }} onClick={validerPays}>Valider et imprimer</button>
-                            <button style={{ ...bouton(false), flex: "1 1 auto" }} onClick={() => setVerifPays(false)}>Revenir</button>
-                        </div>
-                    </div>
-                </div>, document.body)}
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
                 <h3 style={{ fontFamily: serif, fontSize: 22, margin: 0, fontWeight: 600 }}>Étiquettes à piquer</h3>
                 <button onClick={onFermer} style={{ background: "none", border: "none", color: C.mute, fontSize: 22, cursor: "pointer", padding: 0 }} aria-label="Fermer">×</button>
@@ -1324,20 +1348,30 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
                         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>
                             {INFOS_ETQ.map(([k, t]) => <label key={k} style={ligne}><input type="checkbox" style={coche} checked={!masquer.includes(k)} onChange={() => basculerInfo(k)} />{t}</label>)}
                         </div>
-                        {masquer.includes("substrat") && masquer.includes("expo") && <div style={{ fontSize: 12.5, color: C.mute, marginTop: 6 }}>Sans les deux pictos, le texte prend leur place.</div>}
+                        {(masquer.includes("substrat") || masquer.includes("expo")) && <div style={{ fontSize: 12.5, color: C.mute, marginTop: 6 }}>Le texte avance pour prendre la place libérée par {masquer.includes("substrat") && masquer.includes("expo") ? "les deux pictos" : masquer.includes("substrat") ? "le rond du substrat" : "le picto d’exposition"}.</div>}
                     </div>
                 </div>
             </Etape>
-            {manques.length > 0 && (
-                <details style={{ marginTop: 12, fontSize: 13 }}>
-                    <summary style={{ cursor: "pointer", color: C.danger }}>{manques.length} étiquette{manques.length > 1 ? "s" : ""} à compléter (température, pays ou substrat manquant)</summary>
-                    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto auto auto", gap: "4px 14px", marginTop: 8, color: C.mute }}>
-                        <span style={{ fontWeight: 600 }}>Plante</span><span style={{ fontWeight: 600 }}>T°</span><span style={{ fontWeight: 600 }}>Pays</span><span style={{ fontWeight: 600 }}>Substrat</span>
-                        {manques.slice(0, 200).map((p) => <React.Fragment key={p.id}><span><NomEspece p={p} /></span><span>{manqueT(p) ? "✗" : ""}</span><span>{manqueP(p) ? "✗" : ""}</span><span>{manqueS(p) ? "✗" : ""}</span></React.Fragment>)}
+            {coches.length > 0 && <Etape n={3} titre="Vérifier les infos imprimées">
+                {!aVoir.length ? <p style={{ margin: 0, fontSize: 14, color: C.mute }}>Toutes les infos imprimées viennent des fiches.</p> : <>
+                    <p style={{ margin: 0, fontSize: 14, color: C.mute }}>
+                        {aVoir.length} étiquette{aVoir.length > 1 ? "s" : ""} sur {coches.length} {aVoir.length > 1 ? "ont" : "a"} une info absente de la fiche
+                        {nbGenre ? <> : <span style={{ color: C.txt }}>{nbGenre} proposée{nbGenre > 1 ? "s" : ""} d’après le genre, à confirmer</span></> : null}
+                        {nbManque ? <>{nbGenre ? " et " : " : "}<span style={{ color: C.danger }}>{nbManque} inconnue{nbManque > 1 ? "s" : ""}</span> (imprimée{nbManque > 1 ? "s" : ""} avec « ? » ou sans picto)</> : null}.
+                        {" "}Complétez ici : c’est enregistré dans la fiche. Une info qu’on ne veut pas imprimer se décoche à l’étape 2.
+                    </p>
+                    {nbGenre > 0 && <button style={{ ...petit(), marginTop: 10 }} disabled={occupeVerif} onClick={retenirTout}>{occupeVerif ? "Enregistrement…" : nbGenre > 1 ? `Retenir les ${nbGenre} valeurs proposées` : "Retenir la valeur proposée"}</button>}
+                    <div style={{ marginTop: 10, border: `1px solid ${C.line}`, maxHeight: verifTout ? "none" : 420, overflowY: "auto" }}>
+                        {aVoir.slice(0, verifTout ? 1000 : 150).map(({ p, e }, i) => (
+                            <div key={p.id} style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px", alignItems: "flex-end", padding: "10px 12px", borderTop: i ? `1px solid ${C.line}` : "none", background: i % 2 ? ZEBRE : undefined }}>
+                                <span style={{ flex: "1 1 100%", minWidth: 0, fontSize: 14 }}><NomEspece p={p} />{p.code ? <span style={{ color: C.mute, fontSize: 12.5 }}> · {p.code}</span> : null}{p.origine && !paysDe(p.origine) ? <span style={{ display: "block", fontSize: 12, color: C.mute }}>Localité : {p.origine}</span> : null}</span>
+                                {Object.entries(e).map(([k, x]) => <ChampVerif key={k + (x.etat === "fiche" ? "f" : "")} k={k} x={x} p={p} choixPays={(genres[genreDe(p.espece)]?.[3] || "").split("|").map((t) => t.trim()).filter(Boolean)} retenir={retenir} occupe={occupeVerif} />)}
+                            </div>
+                        ))}
                     </div>
-                    <p style={{ margin: "8px 0 0", color: C.mute }}>Elles s’impriment avec « (?°C) », « Pays ? » ou sans rond de substrat : complétez la fiche, ou décochez l’info dans les options.</p>
-                </details>
-            )}
+                    {aVoir.length > 150 && !verifTout && <button style={{ ...petit(), marginTop: 8 }} onClick={() => setVerifTout(true)}>Afficher les {aVoir.length} étiquettes</button>}
+                </>}
+            </Etape>}
             <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 16 }}>
                 <button style={{ ...bouton(), whiteSpace: "normal", textAlign: "left", maxWidth: "100%" }} onClick={() => imprimer()} disabled={!items.length}>Aperçu et impression ({items.length} étiquette{items.length > 1 ? "s" : ""}, {Math.max(1, Math.ceil((items.length + debut - 1) / 44))} planche{Math.ceil((items.length + debut - 1) / 44) > 1 ? "s" : ""})</button>
                 {msg && <span style={{ fontSize: 14, color: C.danger }}>{msg}</span>}
@@ -1689,9 +1723,11 @@ function etiquetteSVG(p: Plante, x0: number, y0: number, droite: boolean, contou
     const { h, corps, pointe } = ETQ
     const sans = (k: string) => masquer.includes(k)
     // sans les deux pictos, le texte prend leur place (vers la pointe opposée, côté gauche ou droit selon la colonne)
-    const sansPictos = sans("substrat") && sans("expo"), xt = sansPictos ? 6 : 28.07
-    const [l1, l2] = couperNom(p.espece, sansPictos ? 48 : 44)
-    const tv = tempEtiquette(p)
+    // le texte avance d’autant que les pictos retirés : le picto d’exposition occupe 0 à 12, le rond du substrat 12,6 à 21,3
+    const sansSub = sans("substrat"), sansExpo = sans("expo")
+    const xt = sansSub && sansExpo ? 6 : sansSub ? 15 : sansExpo ? 24 : 28.07
+    const [l1, l2] = couperNom(p.espece, sansSub && sansExpo ? 48 : sansSub ? 47 : 44)
+    const tv = (p as any)._t !== undefined ? (p as any)._t : tempEtiquette(p)
     const t = tv != null ? `(${String(tv).replace("-", "−")}°C)` : "(?°C)"
     const pays = (p as any)._pays || paysDe(p.origine) || "Pays ?"
     const date = p.statut === "semis" ? p.semis || "" : p.acquis ? p.acquis : p.semis || ""
