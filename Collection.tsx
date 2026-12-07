@@ -1196,7 +1196,7 @@ function ChampVerif({ k, x, p, choixPays, retenir, occupe, grille }: { grille?: 
     const lib = ({ pays: "Pays", temp: "T min °C", substrat: "Substrat", expo: "Exposition" } as Record<string, string>)[k]
     const bord = x.etat === "manque" ? C.danger : C.line
     const st: React.CSSProperties = { ...champ, padding: "7px 8px", fontSize: 16, width: 0, flex: "1 1 auto", minWidth: 0, borderColor: bord }
-    const larg = ({ pays: 176, temp: 116, substrat: 196, expo: 166 } as Record<string, number>)[k]
+    const larg = ({ pays: 186, temp: 150, substrat: 200, expo: 180 } as Record<string, number>)[k]
     const valider = () => v.trim() && retenir(p, k, k === "substrat" ? Number(v) : v.trim())
     return (
         <span style={{ display: "flex", flexDirection: "column", gap: 3, width: grille ? "auto" : larg, maxWidth: "100%", minWidth: 0, flex: "0 1 auto" }}>
