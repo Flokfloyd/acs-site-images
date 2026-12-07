@@ -342,7 +342,7 @@ export function TachesBenevoles({ client, moi, evenement, seul, evenements }: { 
     const complet = fiche ? ficheIci.length >= fiche.places : false
     return cadre(
         <div style={seul ? {} : { gridColumn: "1 / -1", borderTop: `1px solid ${C.line}`, paddingTop: 16, marginTop: 4 }}>
-            <button onClick={() => setOuvert(!ouvert)} style={{ ...bouton(!ouvert), width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, textAlign: "left" }}>
+            <button onClick={() => setOuvert(!ouvert)} style={{ ...bouton(false), width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, textAlign: "left" }}>
                 <span>Tâches des bénévoles <span style={{ fontWeight: 400 }}>· {besoin ? `${besoin} place${besoin > 1 ? "s" : ""} à prendre` : "tout est pourvu"}{mes.length ? ` · vous : ${mes.length}` : ""}</span></span>
                 <span aria-hidden>{ouvert ? "▲" : "▼"}</span>
             </button>

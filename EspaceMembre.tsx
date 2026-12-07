@@ -546,6 +546,23 @@ function useEcranEtroit(max = 640) {
     return etroit
 }
 
+// pavé date à gauche des sorties (agenda)
+const MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+const JOUR_COURT = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
+function PaveDate({ e, vert, etroit }: { e: any; vert: boolean; etroit: boolean }) {
+    const cadre: React.CSSProperties = { minWidth: etroit ? 50 : 60, maxWidth: 76, boxSizing: "border-box", textAlign: "center", border: `1px solid ${vert ? C.accent : C.line}`, padding: "7px 2px", lineHeight: 1.15 }
+    const petit: React.CSSProperties = { fontSize: 11, letterSpacing: "0.05em", textTransform: "uppercase", color: vert ? C.accent : C.mute }
+    if (!e.date_debut) return <div style={cadre}><div style={{ ...petit, fontSize: 10, letterSpacing: 0, padding: "6px 4px", whiteSpace: "normal" }}>{e.date_label || "À venir"}</div></div>
+    const d = new Date(e.date_debut + "T12:00:00"); const f = e.date_fin && e.date_fin !== e.date_debut ? new Date(e.date_fin + "T12:00:00") : null
+    const autreMois = f && f.getMonth() !== d.getMonth()
+    return (
+        <div style={cadre} aria-label={e.date_label}>
+            <div style={petit}>{f ? (autreMois ? `${d.getDate()} ${MOIS_COURT[d.getMonth()]}` : `du ${d.getDate()}`) : JOUR_COURT[d.getDay()]}</div>
+            <div style={{ fontFamily: serif, fontSize: etroit ? 22 : 26, fontWeight: 600, color: C.txt, margin: "2px 0" }}>{(f ?? d).getDate()}</div>
+            <div style={petit}>{MOIS_COURT[(f ?? d).getMonth()]}</div>
+        </div>
+    )
+}
 export function Evenements({ moi }: { moi: any }) {
     const etroit = useEcranEtroit()
     const client = sb()!
@@ -589,32 +606,43 @@ export function Evenements({ moi }: { moi: any }) {
             {evts.map((e) => {
                 const moiInscrit = mes.find((r) => r.evenement_id === e.id)
                 const restantes = e.places ? Math.max(0, e.places - (prises[e.id] ?? 0)) : null
+                const enCours = e.inscription_ouverte
+                const nbChoisi = nb[e.id] ?? Math.min(2, moiInscrit?.nb_personnes ?? 1)
+                const voirBillet = () => setOuvert({ ...ouvert, [e.id]: !ouvert[e.id] })
+                const pastille: React.CSSProperties = { display: "inline-block", fontSize: 12, padding: "3px 8px", background: C.panel2, color: C.txt, margin: "0 6px 6px 0" }
+                const etiquette = (vert: boolean): React.CSSProperties => ({ fontSize: 12, padding: "3px 8px", border: `1px solid ${vert ? C.accent : C.line}`, color: vert ? C.accent : C.mute, whiteSpace: "nowrap", marginBottom: 8 })
+                const actions = enCours || moiInscrit?.billet
                 return (
-                    <div key={e.id} style={{ ...box, display: "grid", gridTemplateColumns: etroit ? "minmax(0, 1fr)" : "minmax(0, 1fr) auto", gap: etroit ? 14 : 20, alignItems: "start" }}>
+                    <div key={e.id} style={{ ...box, padding: etroit ? 16 : 22, display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", columnGap: etroit ? 12 : 18, alignItems: "start", ...(moiInscrit ? { borderLeft: `3px solid ${C.accent}` } : {}) }}>
+                        <PaveDate e={e} vert={!!moiInscrit} etroit={etroit} />
                         <div>
-                            <span style={label}>{e.date_label}</span>
-                            <h3 style={{ ...h2, fontSize: 22, margin: "2px 0 6px" }}>{e.titre}</h3>
-                            {e.lieu && <p style={{ ...muted, marginBottom: 6 }}>{e.lieu}</p>}
-                            {e.description && <p style={{ margin: "0 0 10px", whiteSpace: "pre-wrap", opacity: 0.9 }}>{e.description}</p>}
-                            {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginBottom: 8 }}>Un sondage accompagne cette sortie : y répondre →</a>}
-                            <p style={{ ...muted, fontSize: 14 }}>{e.prix > 0 ? `${euros(e.prix)} par personne` : "Gratuit"}{restantes != null ? ` · ${restantes} place${restantes > 1 ? "s" : ""} restante${restantes > 1 ? "s" : ""}` : ""}</p>
+                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
+                                <h3 style={{ ...h2, fontSize: etroit ? 19 : 22, margin: "0 0 8px" }}>{e.titre}</h3>
+                                {moiInscrit ? <span style={etiquette(true)}>Inscrit · {moiInscrit.nb_personnes} pers.{moiInscrit.statut === "en_attente" ? " · à régler" : ""}</span>
+                                    : !enCours ? <span style={etiquette(false)}>Inscriptions bientôt</span>
+                                    : restantes != null ? <span style={{ ...muted, fontSize: 13, whiteSpace: "nowrap" }}>{restantes} place{restantes > 1 ? "s" : ""} restante{restantes > 1 ? "s" : ""}</span> : null}
+                            </div>
+                            <div>
+                                {e.heure && <span style={pastille}>{e.heure}</span>}
+                                {e.lieu && <span style={pastille}>{e.lieu}</span>}
+                                <span style={pastille}>{e.prix > 0 ? `${euros(e.prix)} / pers.` : "Gratuit"}</span>
+                                {moiInscrit && restantes != null && <span style={pastille}>{restantes} place{restantes > 1 ? "s" : ""}</span>}
+                            </div>
+                            {e.description && <p style={{ margin: "4px 0 0", whiteSpace: "pre-wrap", opacity: 0.9 }}>{e.description}</p>}
+                            {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginTop: 6 }}>Un sondage accompagne cette sortie : y répondre →</a>}
                         </div>
-                        <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 8, width: etroit ? "auto" : 230, flex: "none", ...(etroit ? { borderTop: `1px solid ${C.line}`, paddingTop: 14 } : {}) }}>
-                            {!e.inscription_ouverte ? <span style={{ ...muted, fontSize: 14 }}>Inscriptions bientôt</span> : <>
-                                {moiInscrit && <span style={{ fontSize: 13, padding: "5px 10px", border: `1px solid ${C.accent}`, color: C.accent, textAlign: "center" }}>Inscrit · {moiInscrit.nb_personnes} pers.{moiInscrit.statut === "en_attente" ? " · à régler" : ""}</span>}
-                                <label title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, fontSize: 14, color: C.mute }}>Personnes
-                                    <select value={nb[e.id] ?? Math.min(2, moiInscrit?.nb_personnes ?? 1)} onChange={(x) => setNb({ ...nb, [e.id]: Number(x.target.value) })} style={{ ...input, width: 70, padding: "8px 10px" }}>{[1, 2].map((n) => <option key={n} value={n}>{n}</option>)}</select>
-                                </label>
-                                <button style={btn()} onClick={() => inscrire(e)}>{moiInscrit ? "Modifier" : "S’inscrire"}</button>
-                                {moiInscrit && <div style={{ display: "flex", gap: 8 }}>
-                                    <button style={{ ...small(true), flex: "1 1 0", justifyContent: "center", textAlign: "center" }} onClick={() => desinscrire(e)}>Annuler</button>
-                                    {moiInscrit.billet && <button style={{ ...small(), flex: "1 1 0", justifyContent: "center", textAlign: "center" }} onClick={() => setOuvert({ ...ouvert, [e.id]: !ouvert[e.id] })}>{ouvert[e.id] ? "Masquer le billet" : "Mon billet"}</button>}
-                                </div>}
-                            </>}
-                            {msg[e.id] && <Msg text={msg[e.id].t} err={msg[e.id].err} />}
-                            {!e.inscription_ouverte && moiInscrit?.billet && <button style={small()} onClick={() => setOuvert({ ...ouvert, [e.id]: !ouvert[e.id] })}>{ouvert[e.id] ? "Masquer le billet" : "Mon billet"}</button>}
-                        </div>
-                        {moiInscrit?.billet && ouvert[e.id] && <div style={{ gridColumn: "1 / -1" }}><Billet r={moiInscrit} e={e} /></div>}
+                        {(actions || msg[e.id]) && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid ${C.line}`, marginTop: 14, paddingTop: 14, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                            {msg[e.id] && <div style={{ flex: "1 1 100%" }}><Msg text={msg[e.id].t} err={msg[e.id].err} /></div>}
+                            {enCours && moiInscrit && <button style={{ ...small(true), marginRight: "auto", ...(etroit ? { padding: "9px 12px" } : {}) }} onClick={() => desinscrire(e)}>Annuler</button>}
+                            {enCours && <span title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, color: C.mute }}>Personnes
+                                <span style={{ display: "inline-flex", border: `1px solid ${C.line}` }}>
+                                    {[1, 2].map((n) => <button key={n} onClick={() => setNb({ ...nb, [e.id]: n })} aria-pressed={nbChoisi === n} style={{ background: nbChoisi === n ? C.panel2 : "transparent", color: nbChoisi === n ? C.txt : C.mute, border: "none", padding: "7px 13px", font: "inherit", fontSize: 14, cursor: "pointer", fontWeight: nbChoisi === n ? 600 : 400 }}>{n}</button>)}
+                                </span>
+                            </span>}
+                            {enCours && (moiInscrit ? (nbChoisi !== moiInscrit.nb_personnes && <button style={small()} onClick={() => inscrire(e)}>Modifier</button>) : <button style={{ ...btn(), padding: "10px 22px", ...(etroit ? { flex: "1 1 auto" } : {}) }} onClick={() => inscrire(e)}>S’inscrire</button>)}
+                            {moiInscrit?.billet && <button style={{ ...btn(), padding: "10px 22px", ...(etroit ? { flex: "1 1 100%" } : {}) }} onClick={voirBillet}>{ouvert[e.id] ? "Masquer le billet" : "Mon billet"}</button>}
+                        </div>}
+                        {moiInscrit?.billet && ouvert[e.id] && <div style={{ gridColumn: "1 / -1", marginTop: 12 }}><Billet r={moiInscrit} e={e} /></div>}
                         <TachesBenevoles client={client} moi={moi} evenement={e} />
                     </div>
                 )
