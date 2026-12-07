@@ -740,7 +740,7 @@ function PanneauPDF({ plantes, vue, garde, filtreTxt, grouper, auteur, onFermer 
 // les valeurs proposées par défaut (genre) sont celles que les étiquettes utiliseraient : on peut les valider d’un clic
 function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plante[]; vue: Vue; genres: Genres; etroit: boolean; enregistrer: (p: Plante, k: string, v: any) => Promise<void>; onOuvrir: (p: Plante) => void }) {
     const semis = vue === "semis"
-    const cell: React.CSSProperties = { padding: "6px 8px", borderBottom: `1px solid ${C.line}`, verticalAlign: "middle" }
+    const cell: React.CSSProperties = { padding: "6px 6px", borderBottom: `1px solid ${C.line}`, verticalAlign: "middle" }
     const entree: React.CSSProperties = { ...champ, padding: "6px 8px", fontSize: 13.5 }
     const valider = (p: Plante, k: string, brut: string) => {
         const t = brut.trim(); if (!t) return
@@ -762,24 +762,24 @@ function Completer({ l, vue, genres, etroit, enregistrer, onOuvrir }: { l: Plant
             {!etroit && <div style={{ overflowX: "auto" }}>
                 <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13.5 }}>
                     <thead><tr style={{ textAlign: "left", color: C.mute, fontSize: 12 }}>
-                        {(semis ? ["N°", "Espèce", "Semé le", "Levées", "Vivants"] : ["N°", "Espèce", "Pays / localité", "Rusticité °C", "Exposition", "Substrat", "Acquise / semée"]).map((t) => <th key={t} style={{ ...cell, fontWeight: 500, whiteSpace: "nowrap" }}>{t}</th>)}
+                        {(semis ? ["N°", "Espèce", "Semé le", "Levées", "Vivants"] : ["Espèce", "Pays / localité", "Rusticité °C", "Exposition", "Substrat", "Date"]).map((t) => <th key={t} style={{ ...cell, fontWeight: 500, whiteSpace: "nowrap" }}>{t}</th>)}
                     </tr></thead>
                     <tbody>{!etroit && lignes.map((p) => {
                         const tDef = p.t_min == null ? tempEtiquette(p) ?? genres[genreDe(p.espece)]?.[2]?.[0] ?? null : null, eDef = !p.exposition ? expoEtiquette(p) : null, paysDef = !p.origine ? paysPlante(p, genres) : null
-                        const ok = (k: string, v: any) => <button style={{ ...petit(), marginLeft: 6, padding: "3px 8px" }} title="Retenir cette valeur" onClick={() => enregistrer(p, k, v)}>OK</button>
+                        const ok = (k: string, v: any) => <button style={{ ...petit(), marginLeft: 4, padding: "3px 6px" }} title="Retenir cette valeur" onClick={() => enregistrer(p, k, v)}>OK</button>
                         return <tr key={p.id}>
-                            <td style={{ ...cell, whiteSpace: "nowrap", color: C.mute }}>{p.code || "—"}</td>
-                            <td style={{ ...cell, minWidth: 180 }}><button onClick={() => onOuvrir(p)} title="Ouvrir la fiche complète" style={{ background: "none", border: "none", padding: 0, color: C.txt, cursor: "pointer", textAlign: "left", font: "inherit" }}><NomEspece p={p} /></button></td>
+                            {semis && <td style={{ ...cell, whiteSpace: "nowrap", color: C.mute }}>{p.code || "—"}</td>}
+                            <td style={{ ...cell, minWidth: 170 }}><button onClick={() => onOuvrir(p)} title="Ouvrir la fiche complète" style={{ background: "none", border: "none", padding: 0, color: C.txt, cursor: "pointer", textAlign: "left", font: "inherit" }}>{!semis && p.code ? <span style={{ color: C.mute, fontSize: 12, marginRight: 6 }}>{p.code}</span> : null}<NomEspece p={p} /></button></td>
                             {semis ? <>
                                 <td style={{ ...cell, whiteSpace: "nowrap" }}>{fait(p.semis)}</td>
                                 <td style={cell}>{fait(p.nb_leves ?? "—")}</td>
                                 <td style={cell}>{p.nb_vivants != null ? fait(p.nb_vivants) : texte(p, "nb_vivants", String(p.nb_leves ?? ""), "number", 80)}</td>
                             </> : <>
-                                <td style={{ ...cell, whiteSpace: p.origine ? "normal" : "nowrap", minWidth: 130, maxWidth: 190 }}>{p.origine ? fait(p.origine) : <>{texte(p, "origine", paysDef || "Pays ?", "text", 130)}{paysDef && ok("origine", paysDef)}</>}</td>
-                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.t_min != null ? fait(`${p.t_min} °C`) : <>{texte(p, "t_min", tDef != null ? String(tDef) : "?", "number", 70)}{tDef != null && ok("t_min", tDef)}</>}</td>
-                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.exposition ? fait(p.exposition) : <><select defaultValue="" style={{ ...entree, width: 120 }} onChange={(e) => e.target.value && enregistrer(p, "exposition", e.target.value)}><option value="">{eDef ? `(${eDef})` : "—"}</option>{EXPOS.map((x) => <option key={x}>{x}</option>)}</select>{eDef && ok("exposition", eDef)}</>}</td>
-                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.substrat ? fait(SUB_COURT[p.substrat]) : <select defaultValue="" style={{ ...entree, width: 160 }} onChange={(e) => e.target.value && enregistrer(p, "substrat", Number(e.target.value))}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{SUB_COURT[n]}</option>)}</select>}</td>
-                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.statut === "semis" ? <span title="Date de semis">{fait(p.semis || "")}</span> : p.acquis ? fait(p.acquis) : texte(p, "acquis", "Année", "text", 80)}</td>
+                                <td style={{ ...cell, whiteSpace: p.origine ? "normal" : "nowrap", minWidth: 130, maxWidth: 190 }}>{p.origine ? fait(p.origine) : <>{texte(p, "origine", paysDef || "Pays ?", "text", 112)}{paysDef && ok("origine", paysDef)}</>}</td>
+                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.t_min != null ? fait(`${p.t_min} °C`) : <>{texte(p, "t_min", tDef != null ? String(tDef) : "?", "number", 58)}{tDef != null && ok("t_min", tDef)}</>}</td>
+                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.exposition ? fait(p.exposition) : <><select defaultValue="" style={{ ...entree, width: 114 }} onChange={(e) => e.target.value && enregistrer(p, "exposition", e.target.value)}><option value="">{eDef ? `(${eDef})` : "—"}</option>{EXPOS.map((x) => <option key={x}>{x}</option>)}</select>{eDef && ok("exposition", eDef)}</>}</td>
+                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.substrat ? fait(SUB_COURT[p.substrat]) : <select defaultValue="" style={{ ...entree, width: 132 }} onChange={(e) => e.target.value && enregistrer(p, "substrat", Number(e.target.value))}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{SUB_COURT[n]}</option>)}</select>}</td>
+                                <td style={{ ...cell, whiteSpace: "nowrap" }}>{p.statut === "semis" ? <span title="Date de semis">{fait(p.semis || "")}</span> : p.acquis ? fait(p.acquis) : texte(p, "acquis", "Année", "text", 64)}</td>
                             </>}
                         </tr>
                     })}</tbody>
