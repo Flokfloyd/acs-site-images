@@ -397,6 +397,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                     put(fs, "O", R, nb(p.nb_graines) ?? "", st())
                     put(fs, "P", R, nb(p.nb_leves) ?? "", st())
                     put(fs, "Q", R, p.nb_graines ? (p.nb_leves ?? 0) / p.nb_graines : "", { ...st(), numFmt: "0%" }, `IF(N(O${n})=0,"",P${n}/O${n})`)
+                    zebre(fs, R, "Q")
                     fs.r++
                 }
                 const d2 = fs.r
