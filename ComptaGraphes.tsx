@@ -41,7 +41,7 @@ export function Legende({ items }: { items: [string, string][] }) {
 
 function Bulle({ x, y, l, children }: { x: number; y: number; l: number; children: React.ReactNode }) {
     const gauche = x > l - 200
-    return <div role="status" style={{ position: "absolute", top: Math.max(0, y), left: gauche ? undefined : x + 12, right: gauche ? l - x + 12 : undefined, background: "#15100d", border: `1px solid ${C.line}`, padding: "8px 10px", fontSize: 12.5, lineHeight: 1.5, color: C.txt, pointerEvents: "none", whiteSpace: "nowrap", zIndex: 2, boxShadow: "0 6px 20px rgba(0,0,0,0.35)" }}>{children}</div>
+    return <div role="status" style={{ position: "absolute", top: Math.max(0, y), left: gauche ? undefined : x + 12, right: gauche ? l - x + 12 : undefined, background: "var(--token-DhFyvqA2j, #15100d)", border: `1px solid ${C.line}`, padding: "8px 10px", fontSize: 12.5, lineHeight: 1.5, color: C.txt, pointerEvents: "none", whiteSpace: "nowrap", zIndex: 2, boxShadow: "0 6px 20px rgba(0,0,0,0.35)" }}>{children}</div>
 }
 
 // Colonnes groupées : une catégorie (mois, année) = un groupe de deux barres

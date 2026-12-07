@@ -44,7 +44,7 @@ function Deroulant({ titre, href, liens, compact, style, deconnexion, admin, sou
         document.addEventListener("click", f)
         return () => document.removeEventListener("click", f)
     }, [ouvert])
-    const item: React.CSSProperties = { display: "block", width: "100%", textAlign: "center", padding: "11px 16px", color: "#f6f0e6", background: "transparent", border: "none", borderBottom: "1px solid rgba(246,240,230,0.08)", borderRadius: 0, textDecoration: "none", font: `500 14px ${POLICE}`, cursor: "pointer", boxSizing: "border-box" }
+    const item: React.CSSProperties = { display: "block", width: "100%", textAlign: "center", padding: "11px 16px", color: "var(--token-E8mvkF4lo, #f6f0e6)", background: "transparent", border: "none", borderBottom: "1px solid rgba(246,240,230,0.08)", borderRadius: 0, textDecoration: "none", font: `500 14px ${POLICE}`, cursor: "pointer", boxSizing: "border-box" }
     const survol = { onMouseEnter: (e: any) => (e.currentTarget.style.background = "rgba(155,189,138,0.14)"), onMouseLeave: (e: any) => (e.currentTarget.style.background = "transparent") }
     return (
         <div ref={ref} style={{ position: sousLesBoutons ? "static" : "relative", display: "inline-block" }} onMouseEnter={() => setOuvert(true)} onMouseLeave={() => setOuvert(false)}>
@@ -53,9 +53,9 @@ function Deroulant({ titre, href, liens, compact, style, deconnexion, admin, sou
             </a>
             {ouvert && (
                 <div style={cadre ? { position: "fixed", top: cadre.top, left: cadre.left, right: cadre.right, paddingTop: cadre.ecart, zIndex: 50 } : { position: "absolute", top: "100%", right: 0, left: sousLesBoutons ? 0 : undefined, paddingTop: 6, zIndex: 50 }}>
-                    <div style={{ background: "#16120f", border: "1px solid rgba(246,240,230,0.2)", minWidth: sousLesBoutons || cadre ? 0 : 210, boxShadow: "0 12px 30px rgba(0,0,0,0.35)" }}>
+                    <div style={{ background: "var(--token-jJEdZAe14, #16120f)", border: "1px solid rgba(246,240,230,0.2)", minWidth: sousLesBoutons || cadre ? 0 : 210, boxShadow: "0 12px 30px rgba(0,0,0,0.35)" }}>
                         {liens.map(([t, h]) => <a key={t} href={h.startsWith("/") ? h : href + h} onClick={() => setOuvert(false)} style={item} {...survol}>{t}</a>)}
-                        {admin && <a href={admin} onClick={() => setOuvert(false)} style={{ ...item, color: "#9bbd8a", fontWeight: 600 }} {...survol}>Administration</a>}
+                        {admin && <a href={admin} onClick={() => setOuvert(false)} style={{ ...item, color: "var(--token-MiHhg4nfF, #9bbd8a)", fontWeight: 600 }} {...survol}>Administration</a>}
                         {deconnexion && <button onClick={() => { setOuvert(false); sb()?.auth.signOut().finally(() => { window.location.href = "/" }) }} style={{ ...item, color: "rgba(246,240,230,0.7)", borderBottom: "none" }} {...survol}>Se déconnecter</button>}
                     </div>
                 </div>
@@ -128,12 +128,12 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
         pagesAcces().then(appliquer)
     }, [moi])
 
-    const style: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, border: "1px solid rgba(246,240,230,0.4)", background: "transparent", color: "#f6f0e6", padding: props.compact ? "10px 14px" : "10px 20px", font: `600 14px ${POLICE}`, textDecoration: "none", cursor: "pointer", whiteSpace: "nowrap", borderRadius: 0 }
+    const style: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, border: "1px solid var(--token-tZHzJeIFW, rgba(246,240,230,0.4))", background: "transparent", color: "var(--token-E8mvkF4lo, #f6f0e6)", padding: props.compact ? "10px 14px" : "10px 20px", font: `600 14px ${POLICE}`, textDecoration: "none", cursor: "pointer", whiteSpace: "nowrap", borderRadius: 0 }
     const accent = props.accent || "#9bbd8a"
     const annee = new Date().getFullYear()
     const aJour = !!moi && (moi.cotisation_annee ?? 0) >= annee
     const nomMembre = moi ? [moi.prenom, moi.nom].filter(Boolean).join(" ") : ""
-    const plein: React.CSSProperties = { ...style, background: accent, border: `1px solid ${accent}`, color: "#16120f" }
+    const plein: React.CSSProperties = { ...style, background: accent, border: `1px solid ${accent}`, color: "var(--token-jJEdZAe14, #16120f)" }
     const adh = !props.adhesion ? null
         : connecte && aJour ? <a href={page + "#profil"} title={`Adhésion ${annee} à jour`} style={plein}>{nomMembre || "Adhérent"}</a>
         : connecte && moi ? <a href="/adhesion" style={plein}>Renouveler · 20 €</a>

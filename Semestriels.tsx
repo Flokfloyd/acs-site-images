@@ -51,8 +51,8 @@ function Page({ it, p, style, liens, pdfUrl, apercu }: { it: Issue; p: number | 
     }, [pdfUrl, p])
     if (!p) return <div style={{ ...style, background: "transparent" }} />
     const src = it.pdf ? (pdfUrl ? s : apercu ? apercuPdf(it.n, p) : null) : urlPage(it.n, p, liens)
-    return src ? <img src={src} alt={`Semestriel N°${it.n}, page ${p}`} draggable={false} style={{ ...style, objectFit: "cover", background: "#fffdf9" }} />
-        : <div style={{ ...style, background: "#fffdf9", display: "flex", alignItems: "center", justifyContent: "center", color: "#8a7c6c", font: `500 13px ${FONT}` }}>Chargement…</div>
+    return src ? <img src={src} alt={`Semestriel N°${it.n}, page ${p}`} draggable={false} style={{ ...style, objectFit: "cover", background: "var(--token-m5lT7anRs, #fffdf9)" }} />
+        : <div style={{ ...style, background: "var(--token-m5lT7anRs, #fffdf9)", display: "flex", alignItems: "center", justifyContent: "center", color: "#8a7c6c", font: `500 13px ${FONT}` }}>Chargement…</div>
 }
 
 export default function Semestriels(props: { hauteurMax: number }) {
@@ -209,7 +209,7 @@ export default function Semestriels(props: { hauteurMax: number }) {
     const libelle = simple ? `Page ${s + 1} / ${total}` : (() => { const a = L(s), b = R(s); return a && b ? `Pages ${a}–${b} / ${total}` : `Page ${a || b} / ${total}` })()
     const aller = (p: number) => { if (limite && p > limite) { setToc(false); setBloque(true); return } setFlip(null); setS(simple ? p - 1 : Math.floor(p / 2)); setToc(false) }
 
-    const btn = (plein_: boolean): React.CSSProperties => ({ font: `600 14px ${FONT}`, color: plein_ ? "#1d1612" : "#f6f0e6", background: plein_ ? "#9bbd8a" : "transparent", border: `1px solid ${plein_ ? "#9bbd8a" : "rgba(246,240,230,0.3)"}`, borderRadius: 0, padding: "0 14px", height: 44, minWidth: 44, cursor: "pointer", textDecoration: "none", display: "inline-flex", alignItems: "center", justifyContent: "center" })
+    const btn = (plein_: boolean): React.CSSProperties => ({ font: `600 14px ${FONT}`, color: plein_ ? "var(--token-SyM5YMWPl, #1d1612)" : "var(--token-E8mvkF4lo, #f6f0e6)", background: plein_ ? "var(--token-MiHhg4nfF, #9bbd8a)" : "transparent", border: `1px solid ${plein_ ? "var(--token-MiHhg4nfF, #9bbd8a)" : "rgba(246,240,230,0.3)"}`, borderRadius: 0, padding: "0 14px", height: 44, minWidth: 44, cursor: "pointer", textDecoration: "none", display: "inline-flex", alignItems: "center", justifyContent: "center" })
     const largeurLivre = simple ? pw : 2 * pw
     const sCible = flip ? s + flip.dir : s
     const decal = simple ? 0 : sCible <= 0 ? -pw / 2 : R(sCible) === null ? pw / 2 : 0 // couverture et dernière page centrées
@@ -221,14 +221,14 @@ export default function Semestriels(props: { hauteurMax: number }) {
                 {[...issues].reverse().map((x) => {
                     const i = issues.indexOf(x); const choisi = i === sel
                     return (
-                        <button key={x.n} onClick={() => choisir(i)} style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", gap: 10, color: "#1d1612" }} aria-label={`Lire le semestriel N°${x.n}`}>
-                            <div style={{ position: "relative", width: "100%", aspectRatio: String(RATIO_IMG), background: "#ddd2c0", outline: choisi ? "3px solid #3f6b2c" : "1px solid rgba(29,22,18,0.12)", outlineOffset: choisi ? 3 : 0, boxShadow: "0 10px 26px rgba(29,22,18,0.16)", transition: "transform 250ms, box-shadow 250ms", transform: choisi ? "translateY(-4px)" : "none" }}>
+                        <button key={x.n} onClick={() => choisir(i)} style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", gap: 10, color: "var(--token-SyM5YMWPl, #1d1612)" }} aria-label={`Lire le semestriel N°${x.n}`}>
+                            <div style={{ position: "relative", width: "100%", aspectRatio: String(RATIO_IMG), background: "#ddd2c0", outline: choisi ? "3px solid var(--token-pNfoNdE3R, #3f6b2c)" : "1px solid rgba(29,22,18,0.12)", outlineOffset: choisi ? 3 : 0, boxShadow: "0 10px 26px rgba(29,22,18,0.16)", transition: "transform 250ms, box-shadow 250ms", transform: choisi ? "translateY(-4px)" : "none" }}>
                                 {x.couv ? <img src={x.couv} alt={`Couverture du N°${x.n}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /> : <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", font: `600 28px ${SERIF}` }}>N°{x.n}</div>}
-                                {choisi && <span style={{ position: "absolute", left: 0, bottom: 0, background: "#3f6b2c", color: "#fbf7f0", font: `600 12px ${FONT}`, padding: "6px 10px", letterSpacing: "0.04em" }}>EN LECTURE</span>}
+                                {choisi && <span style={{ position: "absolute", left: 0, bottom: 0, background: "var(--token-pNfoNdE3R, #3f6b2c)", color: "var(--token-sMPcRCxvG, #fbf7f0)", font: `600 12px ${FONT}`, padding: "6px 10px", letterSpacing: "0.04em" }}>EN LECTURE</span>}
                             </div>
                             <div>
                                 <div style={{ font: `600 20px/1.2 ${SERIF}` }}>N°{x.n} <span style={{ font: `500 14px ${FONT}`, color: "#5e5247" }}>· {x.date}</span></div>
-                                {W >= 500 && x.resume && <div style={{ font: `400 14px/1.5 ${FONT}`, color: "#3a3027", marginTop: 6, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{x.resume}</div>}
+                                {W >= 500 && x.resume && <div style={{ font: `400 14px/1.5 ${FONT}`, color: "var(--token-jU_1uxxJ6, #3a3027)", marginTop: 6, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{x.resume}</div>}
                             </div>
                         </button>
                     )
@@ -236,7 +236,7 @@ export default function Semestriels(props: { hauteurMax: number }) {
             </div>
 
             {/* la liseuse */}
-            <div ref={lecteur} onMouseEnter={() => (actif.current = true)} onMouseLeave={() => (actif.current = false)} style={{ marginTop: W < 500 ? 36 : 56, background: "#1f1915", marginLeft: plein || !bord.l ? 0 : -bord.g, width: plein || !bord.l ? "auto" : bord.l, padding: plein ? "16px" : W < 500 ? "24px 10px 28px" : "48px 24px 56px", scrollMarginTop: 90, display: "flex", flexDirection: "column", alignItems: "center", gap: 16, color: "#f6f0e6", height: plein ? "100vh" : "auto", boxSizing: "border-box", justifyContent: plein ? "center" : "flex-start" }}>
+            <div ref={lecteur} onMouseEnter={() => (actif.current = true)} onMouseLeave={() => (actif.current = false)} style={{ marginTop: W < 500 ? 36 : 56, background: "var(--token-eCQx0pVz6, #1f1915)", marginLeft: plein || !bord.l ? 0 : -bord.g, width: plein || !bord.l ? "auto" : bord.l, padding: plein ? "16px" : W < 500 ? "24px 10px 28px" : "48px 24px 56px", scrollMarginTop: 90, display: "flex", flexDirection: "column", alignItems: "center", gap: 16, color: "var(--token-E8mvkF4lo, #f6f0e6)", height: plein ? "100vh" : "auto", boxSizing: "border-box", justifyContent: plein ? "center" : "flex-start" }}>
                 <div style={{ width: "100%", display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", maxWidth: Math.max(largeurLivre, 320) }}>
                     <div style={{ font: `600 22px/1.2 ${SERIF}` }}>Semestriel N°{it.n} <span style={{ font: `500 14px ${FONT}`, color: "#b9ab98" }}>· {it.date}</span></div>
                     <div style={{ display: "flex", gap: 8 }}>
@@ -271,8 +271,8 @@ export default function Semestriels(props: { hauteurMax: number }) {
                     {/* fin de l'aperçu pour les visiteurs */}
                     {bloque && (
                         <div onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} style={{ position: "absolute", inset: 0, zIndex: 5, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(21,16,13,0.9)", padding: 16, cursor: "default" }}>
-                            <div style={{ background: "#241c17", border: "1px solid rgba(246,240,230,0.16)", padding: "24px 22px", maxWidth: 420, textAlign: "center", font: `400 15px/1.55 ${FONT}`, color: "#f6f0e6" }}>
-                                <div style={{ font: `600 12px ${FONT}`, letterSpacing: "0.12em", textTransform: "uppercase", color: "#9bbd8a" }}>Fin de l’aperçu</div>
+                            <div style={{ background: "var(--token-JbaoOeCjO, #241c17)", border: "1px solid var(--token-sFXcVgPbv, rgba(246,240,230,0.16))", padding: "24px 22px", maxWidth: 420, textAlign: "center", font: `400 15px/1.55 ${FONT}`, color: "var(--token-E8mvkF4lo, #f6f0e6)" }}>
+                                <div style={{ font: `600 12px ${FONT}`, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--token-MiHhg4nfF, #9bbd8a)" }}>Fin de l’aperçu</div>
                                 <div style={{ font: `600 23px/1.2 ${SERIF}`, margin: "8px 0 10px" }}>La suite est réservée aux adhérents</div>
                                 <p style={{ margin: "0 0 18px", color: "#b9ab98" }}>Vous avez lu les {limite} premières pages. Connectez-vous pour lire le numéro en entier, ou adhérez à l’association (20 € par an).</p>
                                 <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
@@ -289,7 +289,7 @@ export default function Semestriels(props: { hauteurMax: number }) {
                 {/* commandes */}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12 }}>
                     <button style={{ ...btn(false), opacity: s <= 0 ? 0.35 : 1 }} onClick={() => tourner(-1)} aria-label="Page précédente">‹</button>
-                    <span style={{ font: `500 14px ${FONT}`, color: "#d8cdbb", minWidth: 130, textAlign: "center" }}>{libelle}{limite ? ` · aperçu de ${limite} pages` : ""}</span>
+                    <span style={{ font: `500 14px ${FONT}`, color: "var(--token-L1a5QpvCb, #d8cdbb)", minWidth: 130, textAlign: "center" }}>{libelle}{limite ? ` · aperçu de ${limite} pages` : ""}</span>
                     <button style={{ ...btn(true), opacity: s >= maxS ? 0.35 : 1 }} onClick={() => tourner(1)} aria-label="Page suivante">›</button>
                 </div>
             </div>

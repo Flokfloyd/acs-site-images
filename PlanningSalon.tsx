@@ -690,7 +690,7 @@ export function AlertesRetroplanning({ client, ouvrir, onNombre }: { client: any
                 ))}
                 {a.taches.length > 6 && <div style={{ fontSize: 13, color: C.mute, marginTop: 4 }}>… et {a.taches.length - 6} autre{a.taches.length - 6 > 1 ? "s" : ""}.</div>}
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
-                    <button style={{ ...petit(), background: ORANGE, color: "#1d1612", borderColor: ORANGE, fontWeight: 700 }} onClick={() => { fermer(); ouvrir() }}>Voir le rétroplanning</button>
+                    <button style={{ ...petit(), background: ORANGE, color: "var(--token-SyM5YMWPl, #1d1612)", borderColor: ORANGE, fontWeight: 700 }} onClick={() => { fermer(); ouvrir() }}>Voir le rétroplanning</button>
                     <button style={petit()} onClick={fermer}>Me le rappeler dans une semaine</button>
                 </div>
             </div>

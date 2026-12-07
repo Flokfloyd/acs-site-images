@@ -45,14 +45,14 @@ function Diaporama({ photos, index, fermer }: { photos: Photo[]; index: number; 
     }, [])
     const p = photos[i]
     if (!p) return null
-    const fleche = (d: number): React.CSSProperties => ({ all: "unset", cursor: "pointer", position: "absolute", top: "50%", [d < 0 ? "left" : "right"]: 8, transform: "translateY(-50%)", width: 48, height: 48, display: "flex", alignItems: "center", justifyContent: "center", color: "#f6f0e6", fontSize: 30, background: "rgba(0,0,0,0.35)" } as any)
+    const fleche = (d: number): React.CSSProperties => ({ all: "unset", cursor: "pointer", position: "absolute", top: "50%", [d < 0 ? "left" : "right"]: 8, transform: "translateY(-50%)", width: 48, height: 48, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--token-E8mvkF4lo, #f6f0e6)", fontSize: 30, background: "rgba(0,0,0,0.35)" } as any)
     return (
         <div role="dialog" aria-modal="true" aria-label="Photo agrandie" onClick={fermer}
             onTouchStart={(e) => (debut.current = e.touches[0].clientX)} onTouchEnd={(e) => { if (debut.current == null) return; const dx = e.changedTouches[0].clientX - debut.current; if (Math.abs(dx) > 50) aller(dx < 0 ? 1 : -1); debut.current = null }}
             style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(16,12,10,0.96)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "56px 12px 20px", boxSizing: "border-box" }}>
-            <button aria-label="Fermer" onClick={fermer} style={{ all: "unset", cursor: "pointer", position: "absolute", top: 10, right: 16, color: "#f6f0e6", fontSize: 34, lineHeight: 1, padding: 6 }}>×</button>
+            <button aria-label="Fermer" onClick={fermer} style={{ all: "unset", cursor: "pointer", position: "absolute", top: 10, right: 16, color: "var(--token-E8mvkF4lo, #f6f0e6)", fontSize: 34, lineHeight: 1, padding: 6 }}>×</button>
             <img src={p.image_url} alt={p.legende || ""} onClick={(e) => e.stopPropagation()} style={{ maxWidth: "100%", maxHeight: "calc(100% - 60px)", objectFit: "contain", display: "block" }} />
-            <div onClick={(e) => e.stopPropagation()} style={{ marginTop: 14, textAlign: "center", color: "#f6f0e6", fontFamily: sans }}>
+            <div onClick={(e) => e.stopPropagation()} style={{ marginTop: 14, textAlign: "center", color: "var(--token-E8mvkF4lo, #f6f0e6)", fontFamily: sans }}>
                 {p.legende && <div style={{ fontFamily: serif, fontSize: 19, fontWeight: 600 }}>{p.legende}</div>}
                 <div style={{ fontSize: 12, opacity: 0.6, marginTop: 4, letterSpacing: 0.5 }}>{p.album ? p.album + " · " : ""}{i + 1} / {n}</div>
             </div>
@@ -66,11 +66,11 @@ function Vignette({ p, onClick, hauteur, sous }: { p: Photo; onClick: () => void
     const [sur, setSur] = React.useState(false)
     return (
         <button onClick={onClick} onMouseEnter={() => setSur(true)} onMouseLeave={() => setSur(false)} aria-label={p.legende ? `Agrandir : ${p.legende}` : "Agrandir la photo"}
-            style={{ all: "unset", cursor: "zoom-in", position: "relative", display: "block", height: hauteur, overflow: "hidden", background: "#2e241e" }}>
+            style={{ all: "unset", cursor: "zoom-in", position: "relative", display: "block", height: hauteur, overflow: "hidden", background: "var(--token-vu8GhVPKL, #2e241e)" }}>
             {/* image en fond (background-size: cover) : remplit toujours la case, quel que soit le navigateur (Safari laissait une bande en haut) */}
             <span aria-hidden style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, display: "block", backgroundImage: `url("${p.vignette_url || imgLeger(p.image_url).src || ""}")`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", transform: sur ? "scale(1.04)" : "none", transition: "transform .5s ease" }} />
             {p.legende && (
-                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "56px 16px 16px", background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%)", color: "#f6f0e6", fontFamily: sans, fontWeight: 600, fontSize: 15, textAlign: "center" }}>{p.legende}{sous && <span style={{ display: "block", fontWeight: 400, fontSize: 12, opacity: 0.75, marginTop: 2 }}>{sous}</span>}</div>
+                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "56px 16px 16px", background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%)", color: "var(--token-E8mvkF4lo, #f6f0e6)", fontFamily: sans, fontWeight: 600, fontSize: 15, textAlign: "center" }}>{p.legende}{sous && <span style={{ display: "block", fontWeight: 400, fontSize: 12, opacity: 0.75, marginTop: 2 }}>{sous}</span>}</div>
             )}
         </button>
     )
@@ -104,7 +104,7 @@ export default function GalerieAccueil(props: { nombre?: number; lien?: string }
                 {tuiles.map((t) => <Vignette key={t.cat} p={{ ...t.liste[0], legende: t.cat }} hauteur={210} onClick={() => setOuverte({ liste: t.liste.map((p) => ({ ...p, album: t.cat })), i: 0 })} />)}
                 {lien && (
                     // 6e case : accès à la galerie complète, même aspect que le bouton « Connexion »
-                    <a href={lien} style={{ height: 210, boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: "1px solid rgba(246,240,230,0.55)", color: "#f6f0e6", textDecoration: "none", fontFamily: sans, textAlign: "center", padding: 20, transition: "background .2s" }}
+                    <a href={lien} style={{ height: 210, boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: "1px solid rgba(246,240,230,0.55)", color: "var(--token-E8mvkF4lo, #f6f0e6)", textDecoration: "none", fontFamily: sans, textAlign: "center", padding: 20, transition: "background .2s" }}
                         onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(246,240,230,0.06)")} onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}>
                         <span style={{ fontWeight: 600, fontSize: 18 }}>Toutes les photos →</span>
                         <span style={{ fontSize: 13, opacity: 0.7 }}>réservé aux adhérents</span>

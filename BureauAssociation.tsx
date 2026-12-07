@@ -28,9 +28,9 @@ export default function BureauAssociation() {
     return (
         <div style={{ width: "100%", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 16 }}>
             {liste.map((m, i) => (
-                <div key={i} style={{ background: "#1f1915", border: "1px solid rgba(246,240,230,0.14)", padding: 24, display: "flex", flexDirection: "column", gap: 10 }}>
-                    <h3 style={{ margin: 0, fontFamily: serif, fontWeight: 600, fontSize: 24, lineHeight: 1.2, letterSpacing: "-0.02em", color: "rgb(255, 253, 249)" }}>{[m.prenom, m.nom].filter(Boolean).join(" ")}</h3>
-                    <p style={{ margin: 0, fontFamily: "Poppins, sans-serif", fontSize: 16, lineHeight: 1.6, letterSpacing: "-0.02em", color: "rgb(185, 212, 168)" }}>{m.fonction}</p>
+                <div key={i} style={{ background: "var(--token-eCQx0pVz6, #1f1915)", border: "1px solid rgba(246,240,230,0.14)", padding: 24, display: "flex", flexDirection: "column", gap: 10 }}>
+                    <h3 style={{ margin: 0, fontFamily: serif, fontWeight: 600, fontSize: 24, lineHeight: 1.2, letterSpacing: "-0.02em", color: "var(--token-m5lT7anRs, rgb(255, 253, 249))" }}>{[m.prenom, m.nom].filter(Boolean).join(" ")}</h3>
+                    <p style={{ margin: 0, fontFamily: "Poppins, sans-serif", fontSize: 16, lineHeight: 1.6, letterSpacing: "-0.02em", color: "var(--token-Go0XBLfCt, rgb(185, 212, 168))" }}>{m.fonction}</p>
                 </div>
             ))}
         </div>

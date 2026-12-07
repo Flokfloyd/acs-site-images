@@ -13,33 +13,33 @@ type Article = { id: string; slug: string; titre: string; source?: string; chapo
 function enLigne(t: string, k: string) {
     // **gras**, _italique_ et liens
     return t.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+|(?<![\w])_[^_\n]+_(?![\w]))/g).map((x, i) =>
-        !x ? null : /^\*\*.+\*\*$/.test(x) ? <strong key={k + i} style={{ color: "#1d1612", fontWeight: 600 }}>{x.slice(2, -2)}</strong>
+        !x ? null : /^\*\*.+\*\*$/.test(x) ? <strong key={k + i} style={{ color: "var(--token-SyM5YMWPl, #1d1612)", fontWeight: 600 }}>{x.slice(2, -2)}</strong>
             : /^_.+_$/.test(x) ? <em key={k + i}>{x.slice(1, -1)}</em>
-            : /^https?:\/\//.test(x) ? <a key={k + i} href={x} target="_blank" rel="noopener" style={{ color: "#3f6b2c" }}>{x.replace(/^https?:\/\//, "")}</a>
+            : /^https?:\/\//.test(x) ? <a key={k + i} href={x} target="_blank" rel="noopener" style={{ color: "var(--token-pNfoNdE3R, #3f6b2c)" }}>{x.replace(/^https?:\/\//, "")}</a>
                 : x)
 }
 
 function Photo({ url, legende }: { url?: string; legende?: string }) {
     if (!url) return null
-    return <figure style={{ margin: "28px 0" }}><img src={url} alt={legende || ""} loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} />{legende && <figcaption style={{ fontSize: 14, color: "#6b5d50", marginTop: 8 }}>{legende}</figcaption>}</figure>
+    return <figure style={{ margin: "28px 0" }}><img src={url} alt={legende || ""} loading="lazy" style={{ display: "block", width: "100%", height: "auto" }} />{legende && <figcaption style={{ fontSize: 14, color: "var(--token-UvgZ28Xx9, #6b5d50)", marginTop: 8 }}>{legende}</figcaption>}</figure>
 }
 
 export function Corps({ a }: { a: Article }) {
     const blocs = (a.corps || "").replace(/\r/g, "").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean)
-    return <div style={{ fontFamily: sans, color: "#3a3027", fontSize: 17, lineHeight: 1.75 }}>
+    return <div style={{ fontFamily: sans, color: "var(--token-jU_1uxxJ6, #3a3027)", fontSize: 17, lineHeight: 1.75 }}>
         {blocs.map((b, i) => {
             if (/^\[photo ?2\]$/i.test(b)) return <Photo key={i} url={a.photo2_url} legende={a.legende2} />
             if (/^\[photo ?3\]$/i.test(b)) return <Photo key={i} url={a.photo3_url} legende={a.legende3} />
             // image placée dans le texte : ![légende](adresse)
             const im = b.match(/^!\[([^\]]*)\]\((https?:[^)\s]+)\)$/)
             if (im) return <Photo key={i} url={im[2]} legende={im[1]} />
-            if (b.startsWith("## ")) return <h2 key={i} style={{ fontFamily: serif, fontSize: 26, lineHeight: 1.25, color: "#1d1612", margin: "36px 0 12px", fontWeight: 600 }}>{b.slice(3)}</h2>
+            if (b.startsWith("## ")) return <h2 key={i} style={{ fontFamily: serif, fontSize: 26, lineHeight: 1.25, color: "var(--token-SyM5YMWPl, #1d1612)", margin: "36px 0 12px", fontWeight: 600 }}>{b.slice(3)}</h2>
             const l = b.split("\n")
             // lexique : liste dont chaque ligne est « - **Terme** : définition » → tableau terme / définition
             const defs = l.map((x) => x.match(/^[-•] \*\*(.+?)\*\*\s*:\s*(.+)$/))
             if (l.length > 1 && defs.every(Boolean)) return <dl key={i} style={{ margin: "0 0 22px", display: "grid", gridTemplateColumns: "minmax(110px, max-content) minmax(0, 1fr)", columnGap: 20, rowGap: 0, borderTop: "1px solid #e2d8c8" }}>
                 {defs.map((d, j) => <React.Fragment key={j}>
-                    <dt style={{ fontWeight: 600, color: "#1d1612", padding: "10px 0", borderBottom: "1px solid #e2d8c8" }}>{d![1]}</dt>
+                    <dt style={{ fontWeight: 600, color: "var(--token-SyM5YMWPl, #1d1612)", padding: "10px 0", borderBottom: "1px solid #e2d8c8" }}>{d![1]}</dt>
                     <dd style={{ margin: 0, padding: "10px 0", borderBottom: "1px solid #e2d8c8" }}>{enLigne(d![2], `${i}-${j}-`)}</dd>
                 </React.Fragment>)}
             </dl>
@@ -79,12 +79,12 @@ function Liste({ lien }: { lien: string }) {
         <div ref={ref} style={{ width: "100%", marginTop: 0 }}>
             {liste && liste.length > 0 && <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: 24 }}>
                 {liste.map((a) => (
-                    <a key={a.id} href={`${lien}#${a.slug}`} style={{ display: "flex", flexDirection: "column", background: "#fbf7ef", textDecoration: "none", color: "#1d1612" }}>
-                        <div style={{ position: "relative", height: 200, background: "#e6dccb", overflow: "hidden" }}>{a.photo_url && <img src={a.photo_url} alt="" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
+                    <a key={a.id} href={`${lien}#${a.slug}`} style={{ display: "flex", flexDirection: "column", background: "var(--token-OBbwrOGFr, #fbf7ef)", textDecoration: "none", color: "var(--token-SyM5YMWPl, #1d1612)" }}>
+                        <div style={{ position: "relative", height: 200, background: "var(--token-rn_U1u7Lc, #e6dccb)", overflow: "hidden" }}>{a.photo_url && <img src={a.photo_url} alt="" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
                         <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 10, fontFamily: sans }}>
-                            {(a.source || a.auteur_nom) && <span style={{ fontSize: 13, fontWeight: 600, color: "#6b5d50" }}>{a.source || `Par ${a.auteur_nom}`}</span>}
+                            {(a.source || a.auteur_nom) && <span style={{ fontSize: 13, fontWeight: 600, color: "var(--token-UvgZ28Xx9, #6b5d50)" }}>{a.source || `Par ${a.auteur_nom}`}</span>}
                             <span style={{ fontFamily: serif, fontSize: 24, lineHeight: 1.2, fontWeight: 600 }}>{a.titre}</span>
-                            {a.chapo && <span style={{ fontSize: 16, lineHeight: 1.6, color: "#4a3f35" }}>{a.chapo}</span>}
+                            {a.chapo && <span style={{ fontSize: 16, lineHeight: 1.6, color: "var(--token-iacwQz0ur, #4a3f35)" }}>{a.chapo}</span>}
                         </div>
                     </a>
                 ))}
@@ -111,25 +111,25 @@ function Page({ retour }: { retour: string }) {
     const liste = useArticles(slug === null ? undefined : slug || "__aucun__", slug === null)
     const a = liste?.[0]
     React.useEffect(() => { if (a) document.title = `${a.titre} | A.C.S.` }, [a])
-    if (!liste) return <div style={{ minHeight: "60vh", background: "#16120f" }} />
+    if (!liste) return <div style={{ minHeight: "60vh", background: "var(--token-jJEdZAe14, #16120f)" }} />
     if (!a) return (
-        <div style={{ background: "#16120f", color: "#f6f0e6", padding: "96px 40px", fontFamily: sans, minHeight: "50vh" }}>
-            <div style={{ maxWidth: 880, margin: "0 auto" }}><p>Article introuvable.</p><a href={retour} style={{ color: "#9bbd8a" }}>← Tous les guides</a></div>
+        <div style={{ background: "var(--token-jJEdZAe14, #16120f)", color: "var(--token-E8mvkF4lo, #f6f0e6)", padding: "96px 40px", fontFamily: sans, minHeight: "50vh" }}>
+            <div style={{ maxWidth: 880, margin: "0 auto" }}><p>Article introuvable.</p><a href={retour} style={{ color: "var(--token-MiHhg4nfF, #9bbd8a)" }}>← Tous les guides</a></div>
         </div>
     )
     return (
         <article key={a.slug} className="acs-article" style={{ width: "100%" }}>
             <style>{CSS_ARTICLE}</style>
-            <header style={{ background: "#16120f", padding: "clamp(56px, 8vw, 80px) clamp(20px, 4vw, 40px) clamp(48px, 6vw, 64px)" }}>
+            <header style={{ background: "var(--token-jJEdZAe14, #16120f)", padding: "clamp(56px, 8vw, 80px) clamp(20px, 4vw, 40px) clamp(48px, 6vw, 64px)" }}>
                 <div style={{ maxWidth: 880, margin: "0 auto", fontFamily: sans }}>
-                    <a href={retour} style={{ color: "#b9d4a8", fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none" }}>← Cultiver{a.source ? ` · ${a.source}` : ""}</a>
-                    <h1 style={{ fontFamily: serif, fontSize: "clamp(34px, 5vw, 52px)", lineHeight: 1.1, color: "#fffdf9", margin: "18px 0 18px", fontWeight: 600 }}>{a.titre}</h1>
-                    {a.chapo && <p style={{ color: "#d8cdbb", fontSize: 19, lineHeight: 1.6, margin: 0 }}>{a.chapo}</p>}
-                    {a.auteur_nom && <p style={{ color: "#b9d4a8", fontSize: 14, fontWeight: 600, margin: "16px 0 0" }}>Par {a.auteur_nom}</p>}
+                    <a href={retour} style={{ color: "var(--token-Go0XBLfCt, #b9d4a8)", fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none" }}>← Cultiver{a.source ? ` · ${a.source}` : ""}</a>
+                    <h1 style={{ fontFamily: serif, fontSize: "clamp(34px, 5vw, 52px)", lineHeight: 1.1, color: "var(--token-m5lT7anRs, #fffdf9)", margin: "18px 0 18px", fontWeight: 600 }}>{a.titre}</h1>
+                    {a.chapo && <p style={{ color: "var(--token-L1a5QpvCb, #d8cdbb)", fontSize: 19, lineHeight: 1.6, margin: 0 }}>{a.chapo}</p>}
+                    {a.auteur_nom && <p style={{ color: "var(--token-Go0XBLfCt, #b9d4a8)", fontSize: 14, fontWeight: 600, margin: "16px 0 0" }}>Par {a.auteur_nom}</p>}
                 </div>
             </header>
-            {a.photo_url && <div style={{ background: "#f6f0e6", padding: "40px clamp(20px, 4vw, 40px) 0" }}><img src={a.photo_url} alt="" style={{ display: "block", width: "100%", maxWidth: 960, margin: "0 auto", height: "auto" }} /></div>}
-            <div style={{ background: "#f6f0e6", padding: "56px clamp(20px, 4vw, 40px) 72px" }}>
+            {a.photo_url && <div style={{ background: "var(--token-E8mvkF4lo, #f6f0e6)", padding: "40px clamp(20px, 4vw, 40px) 0" }}><img src={a.photo_url} alt="" style={{ display: "block", width: "100%", maxWidth: 960, margin: "0 auto", height: "auto" }} /></div>}
+            <div style={{ background: "var(--token-E8mvkF4lo, #f6f0e6)", padding: "56px clamp(20px, 4vw, 40px) 72px" }}>
                 <div style={{ maxWidth: 720, margin: "0 auto" }}><Corps a={a} /></div>
             </div>
         </article>

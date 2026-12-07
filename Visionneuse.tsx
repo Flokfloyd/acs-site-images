@@ -293,7 +293,7 @@ export default function Visionneuse(props: { start: number }) {
   const wrapStyle: React.CSSProperties = full
     ? { position: "fixed", top: 0, left: 0, width: "100vw", height: "100dvh", zIndex: 99999 }
     : { position: "relative", width: "100%", height: "100%" }
-  const pageStyle: React.CSSProperties = { width: pw, height: ph, display: "block", background: "#fffdf9", pointerEvents: "none" }
+  const pageStyle: React.CSSProperties = { width: pw, height: ph, display: "block", background: "var(--token-m5lT7anRs, #fffdf9)", pointerEvents: "none" }
 
   if (!open || typeof document === "undefined") return <div style={{ width: 1, height: 1 }} />
   return createPortal(

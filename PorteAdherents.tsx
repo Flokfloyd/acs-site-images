@@ -36,7 +36,7 @@ export default function PorteAdherents(props: { page: string; titre: string; tex
     const seConnecter = () => { try { sessionStorage.setItem("acs-retour", location.pathname) } catch (e) {} ; window.location.href = props.pageConnexion || "/espace-membre" }
     const bouton = (plein: boolean): React.CSSProperties => ({ background: plein ? C.accent : "transparent", color: plein ? C.accentDark : C.txt, border: plein ? "none" : `1px solid ${C.line}`, borderRadius: 0, padding: "12px 20px", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer", textDecoration: "none", display: "inline-block" })
     return (
-        <div className="acs-porte" style={{ width: "100%", background: "#16120f", color: C.txt, ...font, padding: "clamp(56px, 9vw, 96px) clamp(20px, 4vw, 40px)", boxSizing: "border-box", minHeight: "60vh" }}>
+        <div className="acs-porte" style={{ width: "100%", background: "var(--token-jJEdZAe14, #16120f)", color: C.txt, ...font, padding: "clamp(56px, 9vw, 96px) clamp(20px, 4vw, 40px)", boxSizing: "border-box", minHeight: "60vh" }}>
             {/* masque le reste de la page tant que l'accès n'est pas confirmé */}
             <style>{":has(> .acs-porte) ~ * { display: none !important; }"}</style>
             <div style={{ maxWidth: 1120, margin: "0 auto" }}>

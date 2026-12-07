@@ -12,9 +12,9 @@ const genresDe = (l: Livre) => (l.genres || "").split(",").map((g) => g.trim()).
 
 function Couverture({ l, hauteur }: { l: Livre; hauteur: number }) {
     const larg = Math.round(hauteur * 0.7)
-    if (l.couverture_url) return <img src={l.couverture_url} alt={`Couverture : ${l.titre}`} loading="lazy" style={{ display: "block", width: larg, height: hauteur, objectFit: "cover", border: `1px solid ${C.line}`, background: "#2e241e", flex: "0 0 auto" }} />
+    if (l.couverture_url) return <img src={l.couverture_url} alt={`Couverture : ${l.titre}`} loading="lazy" style={{ display: "block", width: larg, height: hauteur, objectFit: "cover", border: `1px solid ${C.line}`, background: "var(--token-vu8GhVPKL, #2e241e)", flex: "0 0 auto" }} />
     return (
-        <div aria-hidden style={{ width: larg, height: hauteur, flex: "0 0 auto", background: "#2e241e", border: `1px solid ${C.line}`, display: "flex", alignItems: "flex-end", padding: 10, boxSizing: "border-box" }}>
+        <div aria-hidden style={{ width: larg, height: hauteur, flex: "0 0 auto", background: "var(--token-vu8GhVPKL, #2e241e)", border: `1px solid ${C.line}`, display: "flex", alignItems: "flex-end", padding: 10, boxSizing: "border-box" }}>
             <span style={{ fontFamily: serif, fontSize: Math.max(12, hauteur / 11), lineHeight: 1.15, color: C.txt, fontWeight: 600 }}>{l.titre}</span>
         </div>
     )
@@ -89,7 +89,7 @@ export function Bibliotheque() {
             <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: cols === 2 ? 14 : 24 }}>
                 {vus.map((l) => (
                     <button key={l.id} onClick={() => setOuvert(l)} aria-label={`${l.titre}, voir la fiche`}
-                        style={{ all: "unset", cursor: "pointer", position: "relative", display: "block", background: "#241c17", aspectRatio: "0.72", overflow: "hidden", boxSizing: "border-box" }}
+                        style={{ all: "unset", cursor: "pointer", position: "relative", display: "block", background: "var(--token-JbaoOeCjO, #241c17)", aspectRatio: "0.72", overflow: "hidden", boxSizing: "border-box" }}
                         onMouseEnter={(e) => { const i = e.currentTarget.querySelector("img") as HTMLImageElement | null; if (i) i.style.transform = "scale(1.03)" }}
                         onMouseLeave={(e) => { const i = e.currentTarget.querySelector("img") as HTMLImageElement | null; if (i) i.style.transform = "none" }}>
                         {l.couverture_url

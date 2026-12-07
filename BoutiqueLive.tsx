@@ -67,15 +67,15 @@ function Fiche({ p, email, accent, fermer, ajouter, voirPanier }: { p: Produit; 
     return createPortal(
         <div role="dialog" aria-modal="true" aria-label={p.nom} onClick={fermer}
             style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(16,12,10,0.82)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, overflowY: "auto" }}>
-            <div onClick={(e) => e.stopPropagation()} style={{ position: "relative", background: "#fbf7f0", color: "#1d1612", width: "min(860px, 100%)", maxHeight: "calc(100vh - 32px)", overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", fontFamily: sans }}>
-                <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", position: "absolute", top: 8, right: 12, fontSize: 30, lineHeight: 1, color: "#1d1612", background: "rgba(251,247,240,.85)", padding: "2px 8px", zIndex: 1 }}>×</button>
+            <div onClick={(e) => e.stopPropagation()} style={{ position: "relative", background: "var(--token-sMPcRCxvG, #fbf7f0)", color: "var(--token-SyM5YMWPl, #1d1612)", width: "min(860px, 100%)", maxHeight: "calc(100vh - 32px)", overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", fontFamily: sans }}>
+                <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", position: "absolute", top: 8, right: 12, fontSize: 30, lineHeight: 1, color: "var(--token-SyM5YMWPl, #1d1612)", background: "rgba(251,247,240,.85)", padding: "2px 8px", zIndex: 1 }}>×</button>
                 {p.image_url ? <img src={p.image_url} alt={p.nom} style={{ width: "100%", height: "100%", minHeight: 260, maxHeight: 520, objectFit: "cover", display: "block" }} />
                     : <div style={{ minHeight: 260, background: "rgba(29,22,18,0.06)" }} />}
                 <div style={{ padding: "28px 28px 26px", display: "flex", flexDirection: "column", gap: 14 }}>
                     {p.categorie && <span style={{ font: `600 11px ${sans}`, letterSpacing: "0.1em", textTransform: "uppercase", color: "#5b7a4a" }}>{p.categorie}</span>}
                     <h3 style={{ font: `600 28px/1.15 ${serif}`, margin: 0 }}>{p.nom}</h3>
                     {rupture ? <span style={{ font: `600 18px ${sans}`, color: "#9a3b2a" }}>Rupture</span> : <span style={{ font: `600 20px ${sans}` }}>{prix(p)}</span>}
-                    {p.description && <p style={{ font: `400 15px/1.65 ${sans}`, color: "#3a3027", margin: 0 }}>{p.description}</p>}
+                    {p.description && <p style={{ font: `400 15px/1.65 ${sans}`, color: "var(--token-jU_1uxxJ6, #3a3027)", margin: 0 }}>{p.description}</p>}
                     {!rupture && formats(p).length > 0 && (
                         <div style={{ borderTop: "1px solid rgba(29,22,18,0.12)" }}>
                             {formats(p).map((f) => (
@@ -88,10 +88,10 @@ function Fiche({ p, email, accent, fermer, ajouter, voirPanier }: { p: Produit; 
                             ))}
                         </div>
                     )}
-                    {rupture && <a href={lienMail(email, p)} style={{ marginTop: "auto", alignSelf: "flex-start", background: accent, color: "#fbf7f0", font: `600 15px ${sans}`, padding: "13px 22px", textDecoration: "none" }}>Être prévenu du retour</a>}
+                    {rupture && <a href={lienMail(email, p)} style={{ marginTop: "auto", alignSelf: "flex-start", background: accent, color: "var(--token-sMPcRCxvG, #fbf7f0)", font: `600 15px ${sans}`, padding: "13px 22px", textDecoration: "none" }}>Être prévenu du retour</a>}
                     {!rupture && formats(p).length === 0 && <div style={{ marginTop: "auto", display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
                         <Quantite v={q("")} max={max} onChange={(n) => setQtes((x) => ({ ...x, "": n }))} />
-                        <button onClick={() => poser()} style={{ all: "unset", cursor: "pointer", background: accent, color: "#fbf7f0", font: `600 15px ${sans}`, padding: "13px 22px" }}><Bascule oui={!!ajoute} a="Ajouter au panier" b="Ajouté au panier ✓" /></button>
+                        <button onClick={() => poser()} style={{ all: "unset", cursor: "pointer", background: accent, color: "var(--token-sMPcRCxvG, #fbf7f0)", font: `600 15px ${sans}`, padding: "13px 22px" }}><Bascule oui={!!ajoute} a="Ajouter au panier" b="Ajouté au panier ✓" /></button>
                     </div>}
                     {/* place réservée dès l’ouverture : la fiche ne grandit pas au premier ajout */}
                     {!rupture && <button onClick={voirPanier} disabled={!ajoute} aria-hidden={!ajoute} tabIndex={ajoute ? 0 : -1} style={{ all: "unset", cursor: ajoute ? "pointer" : "default", alignSelf: "flex-start", font: `600 14px ${sans}`, color: accent, visibility: ajoute ? "visible" : "hidden" }}>Voir le panier →</button>}
@@ -116,10 +116,10 @@ function Panier({ lignes, email, accent, maj, fermer }: { lignes: Ligne[]; email
     return createPortal(
         <div role="dialog" aria-modal="true" aria-label="Panier" onClick={fermer}
             style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(16,12,10,0.82)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, overflowY: "auto" }}>
-            <div onClick={(e) => e.stopPropagation()} style={{ position: "relative", background: "#fbf7f0", color: "#1d1612", width: "min(620px, 100%)", maxHeight: "calc(100vh - 32px)", overflowY: "auto", fontFamily: sans, padding: "28px 28px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 16 }}>
-                <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", position: "absolute", top: 8, right: 12, fontSize: 30, lineHeight: 1, color: "#1d1612", padding: "2px 8px" }}>×</button>
+            <div onClick={(e) => e.stopPropagation()} style={{ position: "relative", background: "var(--token-sMPcRCxvG, #fbf7f0)", color: "var(--token-SyM5YMWPl, #1d1612)", width: "min(620px, 100%)", maxHeight: "calc(100vh - 32px)", overflowY: "auto", fontFamily: sans, padding: "28px 28px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 16 }}>
+                <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", position: "absolute", top: 8, right: 12, fontSize: 30, lineHeight: 1, color: "var(--token-SyM5YMWPl, #1d1612)", padding: "2px 8px" }}>×</button>
                 <h3 style={{ font: `600 28px/1.15 ${serif}`, margin: 0 }}>Votre panier</h3>
-                {!lignes.length ? <p style={{ font: `400 15px/1.6 ${sans}`, color: "#3a3027", margin: 0 }}>Le panier est vide. Ouvrez un article et choisissez « Ajouter au panier ».</p> : <>
+                {!lignes.length ? <p style={{ font: `400 15px/1.6 ${sans}`, color: "var(--token-jU_1uxxJ6, #3a3027)", margin: 0 }}>Le panier est vide. Ouvrez un article et choisissez « Ajouter au panier ».</p> : <>
                     <div style={{ borderTop: "1px solid rgba(29,22,18,0.12)" }}>
                         {lignes.map((x) => (
                             <div key={x.cle} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 0", borderBottom: "1px solid rgba(29,22,18,0.12)", flexWrap: "wrap" }}>
@@ -132,7 +132,7 @@ function Panier({ lignes, email, accent, maj, fermer }: { lignes: Ligne[]; email
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 17 }}><span>Total indicatif</span><strong>{euros(total)}</strong></div>
                     <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
-                        <a href={mailPanier(email, lignes)} style={{ background: accent, color: "#fbf7f0", font: `600 15px ${sans}`, padding: "13px 22px", textDecoration: "none" }}>Envoyer la demande par e-mail</a>
+                        <a href={mailPanier(email, lignes)} style={{ background: accent, color: "var(--token-sMPcRCxvG, #fbf7f0)", font: `600 15px ${sans}`, padding: "13px 22px", textDecoration: "none" }}>Envoyer la demande par e-mail</a>
                         <button onClick={() => maj(() => [])} style={{ all: "unset", cursor: "pointer", font: `600 14px ${sans}`, color: "#5e5247" }}>Vider le panier</button>
                     </div>
                     <span style={{ fontSize: 13, color: "#5e5247" }}>Votre messagerie s’ouvre avec la liste des articles : complétez votre nom et envoyez. Un membre du bureau confirme la disponibilité, le prix et le retrait (stand de l’association au salon de Bédée ou lors d’une sortie). Rien n’est payé en ligne.</span>
@@ -188,14 +188,14 @@ export default function BoutiqueLive(props: { email: string; accent: string; nom
                 return (
                     <div key={p.id} className="acs-carte" role="button" tabIndex={0} aria-label={`Voir la fiche : ${p.nom}`}
                         onClick={() => ouvrir(p)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrir(p) } }}
-                        style={{ cursor: "pointer", background: sombre ? "transparent" : "#fbf7f0", border: sombre ? "none" : "1px solid rgba(29,22,18,0.12)", padding: sombre ? 0 : 18, display: "flex", flexDirection: "column", gap: 10 }}>
+                        style={{ cursor: "pointer", background: sombre ? "transparent" : "var(--token-sMPcRCxvG, #fbf7f0)", border: sombre ? "none" : "1px solid rgba(29,22,18,0.12)", padding: sombre ? 0 : 18, display: "flex", flexDirection: "column", gap: 10 }}>
                         {p.image_url ? <img {...imgLeger(p.image_url)} alt="" loading="lazy" style={{ width: "100%", height: sombre ? 240 : 170, objectFit: "cover", display: "block" }} />
                             : <div style={{ width: "100%", height: sombre ? 240 : 170, background: sombre ? "rgba(246,240,230,0.06)" : "rgba(29,22,18,0.06)" }} />}
-                        {p.categorie && <span style={{ font: `600 11px ${sans}`, letterSpacing: "0.1em", textTransform: "uppercase", color: sombre ? "#b9d4a8" : "#5b7a4a" }}>{p.categorie}</span>}
+                        {p.categorie && <span style={{ font: `600 11px ${sans}`, letterSpacing: "0.1em", textTransform: "uppercase", color: sombre ? "var(--token-Go0XBLfCt, #b9d4a8)" : "#5b7a4a" }}>{p.categorie}</span>}
                         <h3 style={{ font: `600 20px/1.2 ${serif}`, color: encre, margin: 0 }}>{p.nom}</h3>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap", marginTop: "auto" }}>
                             {rupture ? <span style={{ font: `600 15px ${sans}`, color: sombre ? "#e0a08f" : "#9a3b2a" }}>Rupture</span> : <span style={{ font: `600 16px ${sans}`, color: encre }}>{prix(p)}</span>}
-                            <span style={{ font: `600 14px ${sans}`, color: sombre ? "#b9d4a8" : accent }}>Voir →</span>
+                            <span style={{ font: `600 14px ${sans}`, color: sombre ? "var(--token-Go0XBLfCt, #b9d4a8)" : accent }}>Voir →</span>
                         </div>
                     </div>
                 )
@@ -204,7 +204,7 @@ export default function BoutiqueLive(props: { email: string; accent: string; nom
         </div>
             {/* bouton panier, en bas à droite sous les articles (pas sur l’aperçu limité de l’accueil, sauf s’il y a déjà un panier) */}
             {(!props.nombre || panier.length > 0) && <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                <button onClick={() => setVoirPanier(true)} style={{ all: "unset", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 10, background: nbArticles ? accent : "transparent", color: nbArticles ? "#fbf7f0" : encre, border: nbArticles ? `1px solid ${accent}` : `1px solid ${sombre ? "rgba(246,240,230,0.3)" : "rgba(29,22,18,0.25)"}`, font: `600 15px ${sans}`, padding: "12px 20px" }}>
+                <button onClick={() => setVoirPanier(true)} style={{ all: "unset", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 10, background: nbArticles ? accent : "transparent", color: nbArticles ? "var(--token-sMPcRCxvG, #fbf7f0)" : encre, border: nbArticles ? `1px solid ${accent}` : `1px solid ${sombre ? "rgba(246,240,230,0.3)" : "rgba(29,22,18,0.25)"}`, font: `600 15px ${sans}`, padding: "12px 20px" }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 6h15l-1.5 9h-12z" /><path d="M6 6 5 3H2" /><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /></svg>
                     Panier{nbArticles ? ` · ${nbArticles} article${nbArticles > 1 ? "s" : ""} · ${euros(panier.reduce((s, x) => s + x.prix * x.qte, 0))}` : ""}
                 </button>
