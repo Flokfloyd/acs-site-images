@@ -124,7 +124,7 @@ const COLS: Record<Exclude<Vue, "echanges" | "synthese">, Col[]> = {
         { k: "code", w: 72, t: "N°", v: (p) => p.code },
         { k: "origine", w: 190, t: "Origine", v: (p) => p.origine, tri: (p) => (p.origine ? `${paysDe(p.origine) ?? "zzzz"} ${p.origine}` : null) },
         { k: "n_collecte", w: 110, t: "N° collecte", v: (p) => p.n_collecte },
-        { k: "exposition", w: 112, t: "Exposition", v: (p) => <ExpoTxt e={p.exposition} />, tri: (p) => (p.exposition ? EXPOS.indexOf(p.exposition) : null) },
+        { k: "exposition", w: 70, t: "Expo.", v: (p) => (p.exposition ? <span title={p.exposition} style={{ display: "inline-flex" }}><IcoExpo e={normExpo(p.exposition)} /></span> : null), tri: (p) => (p.exposition ? EXPOS.indexOf(p.exposition) : null) },
         { k: "substrat", w: 178, t: "Substrat", v: (p) => subAff(p.substrat), tri: (p) => p.substrat ?? null },
         { k: "t_min", w: 72, t: "T min", v: (p) => (p.t_min != null ? `${p.t_min} °C` : ""), tri: (p) => p.t_min ?? null },
         { k: "arrosage", w: 92, t: "Eau", v: (p) => <IcoEau e={p.arrosage} />, tri: (p) => (p.arrosage ? ARROSAGES.indexOf(p.arrosage) : null) },
@@ -139,7 +139,7 @@ const COLS: Record<Exclude<Vue, "echanges" | "synthese">, Col[]> = {
         { k: "semis", w: 112, t: "Semis", v: (p) => <span style={{ whiteSpace: "nowrap" }}>{p.semis}</span>, tri: (p) => cleDate(p.semis) },
         { k: "taux", w: 78, t: "Levées", v: (p) => (p.nb_graines ? `${p.nb_leves ?? 0}/${p.nb_graines}` : ""), tri: (p) => taux(p) ?? null },
         { k: "pct", w: 62, t: "%", v: (p) => (taux(p) != null ? `${taux(p)} %` : ""), tri: (p) => taux(p) ?? null },
-        { k: "nb_vivants", w: 76, t: "Vivants", v: (p) => p.nb_vivants },
+        { k: "nb_vivants", w: 76, t: "Quant.", v: (p) => p.nb_vivants },
         { k: "methode", w: 96, t: "Méthode", v: (p) => p.methode },
         { k: "reference", w: 130, t: "Réf.", v: (p) => p.reference },
         { k: "n_collecte", w: 110, t: "N° collecte", v: (p) => p.n_collecte },
@@ -150,7 +150,7 @@ const COLS: Record<Exclude<Vue, "echanges" | "synthese">, Col[]> = {
     rusticite: [
         { k: "espece", w: 270, t: "Espèce", v: (p) => <NomEspece p={p} />, tri: (p) => p.espece },
         { k: "t_min", w: 72, t: "T min", v: (p) => (p.t_min != null ? `${p.t_min} °C` : "—"), tri: (p) => p.t_min ?? null },
-        { k: "exposition", w: 112, t: "Exposition", v: (p) => <ExpoTxt e={p.exposition} />, tri: (p) => (p.exposition ? EXPOS.indexOf(p.exposition) : null) },
+        { k: "exposition", w: 70, t: "Expo.", v: (p) => (p.exposition ? <span title={p.exposition} style={{ display: "inline-flex" }}><IcoExpo e={normExpo(p.exposition)} /></span> : null), tri: (p) => (p.exposition ? EXPOS.indexOf(p.exposition) : null) },
         { k: "arrosage", w: 92, t: "Eau", v: (p) => <IcoEau e={p.arrosage} />, tri: (p) => (p.arrosage ? ARROSAGES.indexOf(p.arrosage) : null) },
         { k: "substrat", w: 178, t: "Substrat", v: (p) => subAff(p.substrat), tri: (p) => p.substrat ?? null },
         { k: "origine", w: 190, t: "Origine", v: (p) => p.origine, tri: (p) => (p.origine ? `${paysDe(p.origine) ?? "zzzz"} ${p.origine}` : null) },
@@ -413,7 +413,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
 
             {pdf && <PanneauPDF plantes={plantes} vue={vue} garde={garde} filtreTxt={filtreTxt} grouper={grouper} auteur={auteur} onFermer={() => setPdf(false)} />}
             {cmd && <PanneauCommande plantes={plantes} genres={genres} client={client} email={email} auteur={auteur} onFermer={(ok) => { setCmd(false); if (ok) { charger(); setVue("semis"); setMsg(ok) } }} />}
-            {etq && outils && <PanneauEtiquettes liste={triee} plantes={plantes} vue={vue} auteur={auteur} genres={genres} client={client} onMaj={charger} onFermer={() => setEtq(false)} />}
+            {etq && outils && <PanneauEtiquettes etroit={etroit} liste={triee} plantes={plantes} vue={vue} auteur={auteur} genres={genres} client={client} onMaj={charger} onFermer={() => setEtq(false)} />}
             {imp && <ApercuImport imp={imp} onAnnuler={() => setImp(null)} onValider={validerImport} />}
             {edit && <Fiche p={edit} genres={genres} client={client} email={email} auteur={auteur} onFermer={(maj) => { setEdit(null); if (maj) charger() }} />}
 
@@ -495,6 +495,17 @@ function Barres({ titre, sous, lignes, unite = "", max: maxImpose, fmt }: { titr
 // courbes : une ou deux séries sur le même axe (zéro en bas), légende, survol avec repère vertical
 type Serie = { nom: string; couleur: string; v: (number | null)[] }
 const COUL2 = "#d9a86c" // ocre, second trait (distinct du vert, lisible sur fond sombre)
+// bulle de détail d’un graphique : largeur limitée, texte qui passe à la ligne, toujours dans le cadre du graphique
+function BulleCourbe({ px, children }: { px: number; children: React.ReactNode }) {
+    const ref = React.useRef<HTMLDivElement>(null)
+    const [left, setLeft] = React.useState<number | null>(null)
+    React.useLayoutEffect(() => {
+        const el = ref.current, parent = el?.parentElement; if (!el || !parent) return
+        const W = parent.clientWidth, w = el.offsetWidth
+        setLeft(Math.max(0, Math.min(W - w, px * W - w / 2)))
+    }, [px, children])
+    return <div ref={ref} style={{ position: "absolute", top: 0, left: left ?? 0, visibility: left == null ? "hidden" : "visible", width: "max-content", maxWidth: "min(280px, 100%)", boxSizing: "border-box", background: C.panel2, border: `1px solid ${C.line}`, padding: "6px 10px", fontSize: 12.5, lineHeight: 1.45, color: C.txt, pointerEvents: "none", whiteSpace: "normal", overflowWrap: "anywhere", zIndex: 2 }}>{children}</div>
+}
 function Courbe({ titre, sous, etiquettes, series, aides, unite = "", max: maxImpose }: { titre: string; sous?: string; etiquettes: string[]; series: Serie[]; aides?: string[]; unite?: string; max?: number }) {
     const [sel, setSel] = React.useState<number | null>(null)
     const W = 560, H = 240, g = 42, d = 16, h = 14, b = 30
@@ -527,12 +538,11 @@ function Courbe({ titre, sous, etiquettes, series, aides, unite = "", max: maxIm
                 {series.map((x) => x.v.map((v, i) => v != null && <circle key={x.nom + i} cx={X(i)} cy={Y(v)} r={sel === i ? 5 : 3.2} fill={x.couleur} stroke={C.panel} strokeWidth={2} />))}
                 {etiquettes.map((l, i) => <rect key={"z" + i} x={X(i) - (W - g - d) / Math.max(1, n - 1) / 2} y={0} width={(W - g - d) / Math.max(1, n - 1)} height={H} fill="transparent" onMouseEnter={() => setSel(i)} onClick={() => setSel(i)} />)}
             </svg>}
-            {sel != null && (() => { const px = X(sel) / W, cote = px < 0.3 ? "0%" : px > 0.7 ? "-100%" : "-50%"; return (
-                <div style={{ position: "absolute", top: 0, left: `${px * 100}%`, transform: `translateX(${cote})`, background: C.panel2, border: `1px solid ${C.line}`, padding: "6px 10px", fontSize: 12.5, lineHeight: 1.45, color: C.txt, pointerEvents: "none", whiteSpace: "nowrap", zIndex: 2 }}>
-                    <strong style={{ fontWeight: 600 }}>{etiquettes[sel]}</strong>
-                    {series.map((x) => <div key={x.nom} style={{ display: "flex", alignItems: "center", gap: 6 }}><span style={{ width: 10, height: 2, background: x.couleur, display: "inline-block" }} /><span style={{ color: C.mute }}>{x.nom}</span> {fmt(x.v[sel])}</div>)}
-                    {aides?.[sel] ? <div style={{ color: C.mute }}>{aides[sel]}</div> : null}
-                </div>) })()}
+            {sel != null && <BulleCourbe px={X(sel) / W}>
+                <strong style={{ fontWeight: 600 }}>{etiquettes[sel]}</strong>
+                {series.map((x) => <div key={x.nom} style={{ display: "flex", alignItems: "center", gap: 6 }}><span style={{ width: 10, height: 2, background: x.couleur, display: "inline-block", flex: "none" }} /><span style={{ color: C.mute }}>{x.nom}</span> {fmt(x.v[sel])}</div>)}
+                {aides?.[sel] ? <div style={{ color: C.mute }}>{aides[sel]}</div> : null}
+            </BulleCourbe>}
             </div>
         </div>
     )
@@ -1180,7 +1190,8 @@ const Etape = ({ n, titre, children }: { n: number; titre: string; children: Rea
     </div>
 )
 // une info d’étiquette à vérifier : valeur de la fiche (grisée), proposée d’après le genre (OK pour la retenir) ou inconnue (en rouge)
-function ChampVerif({ k, x, p, choixPays, retenir, occupe }: { k: string; x: { etat: string; v: any; aff: string }; p: Plante; choixPays: string[]; retenir: (p: Plante, k: string, v: any) => void; occupe: boolean }) {
+const INFOS_VERIF: [string, string][] = [["pays", "Pays"], ["temp", "T min °C"], ["substrat", "Substrat"], ["expo", "Exposition"]]
+function ChampVerif({ k, x, p, choixPays, retenir, occupe, grille }: { grille?: boolean; k: string; x: { etat: string; v: any; aff: string }; p: Plante; choixPays: string[]; retenir: (p: Plante, k: string, v: any) => void; occupe: boolean }) {
     const [v, setV] = React.useState<string>(x.etat === "genre" ? String(x.v) : "")
     const lib = ({ pays: "Pays", temp: "T min °C", substrat: "Substrat", expo: "Exposition" } as Record<string, string>)[k]
     const bord = x.etat === "manque" ? C.danger : C.line
@@ -1188,8 +1199,8 @@ function ChampVerif({ k, x, p, choixPays, retenir, occupe }: { k: string; x: { e
     const larg = ({ pays: 176, temp: 116, substrat: 196, expo: 166 } as Record<string, number>)[k]
     const valider = () => v.trim() && retenir(p, k, k === "substrat" ? Number(v) : v.trim())
     return (
-        <span style={{ display: "flex", flexDirection: "column", gap: 3, width: larg, maxWidth: "100%", flex: "0 1 auto" }}>
-            <span style={{ fontSize: 11.5, whiteSpace: "nowrap", color: x.etat === "manque" ? C.danger : C.mute }}>{lib}{x.etat === "genre" ? " · proposé" : x.etat === "manque" ? " · inconnu" : ""}</span>
+        <span style={{ display: "flex", flexDirection: "column", gap: 3, width: grille ? "auto" : larg, maxWidth: "100%", minWidth: 0, flex: "0 1 auto" }}>
+            <span style={{ fontSize: 11.5, whiteSpace: "nowrap", color: x.etat === "manque" ? C.danger : C.mute }}>{grille ? (x.etat === "genre" ? "proposé d’après le genre" : x.etat === "manque" ? "inconnu" : "dans la fiche") : <>{lib}{x.etat === "genre" ? " · proposé" : x.etat === "manque" ? " · inconnu" : ""}</>}</span>
             {x.etat === "fiche" ? <span style={{ fontSize: 13.5, color: C.mute, padding: "7px 0" }}>{x.aff}</span> : <span style={{ display: "flex", gap: 6 }}>
                 {k === "substrat" ? <select value={v} onChange={(e) => setV(e.target.value)} style={st}><option value="">—</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} · {SUB_COURT[n]}</option>)}</select>
                     : k === "expo" ? <select value={v} onChange={(e) => setV(e.target.value)} style={st}>{EXPOS.map((n) => <option key={n} value={n}>{n}</option>)}</select>
@@ -1199,7 +1210,7 @@ function ChampVerif({ k, x, p, choixPays, retenir, occupe }: { k: string; x: { e
         </span>
     )
 }
-function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj, onFermer }: { liste: Plante[]; plantes: Plante[]; vue: Vue; auteur: string; genres: Genres; client: any; onMaj: () => void; onFermer: () => void }) {
+function PanneauEtiquettes({ etroit, liste, plantes, vue, auteur, genres, client, onMaj, onFermer }: { etroit: boolean; liste: Plante[]; plantes: Plante[]; vue: Vue; auteur: string; genres: Genres; client: any; onMaj: () => void; onFermer: () => void }) {
     // une seule sélection, qui se garde quand on change d'onglet : on peut mélanger collection et semis sur une planche
     const [onglet, setOnglet] = React.useState<SourceEtq>(vue === "semis" ? "semis" : "collection")
     const [recherche, setRecherche] = React.useState("")
@@ -1348,7 +1359,7 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
                         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>
                             {INFOS_ETQ.map(([k, t]) => <label key={k} style={ligne}><input type="checkbox" style={coche} checked={!masquer.includes(k)} onChange={() => basculerInfo(k)} />{t}</label>)}
                         </div>
-                        {(masquer.includes("substrat") || masquer.includes("expo")) && <div style={{ fontSize: 12.5, color: C.mute, marginTop: 6 }}>Le texte avance pour prendre la place libérée par {masquer.includes("substrat") && masquer.includes("expo") ? "les deux pictos" : masquer.includes("substrat") ? "le rond du substrat" : "le picto d’exposition"}.</div>}
+                        {masquer.includes("substrat") && <div style={{ fontSize: 12.5, color: C.mute, marginTop: 6 }}>Sans le rond du substrat, le texte prend sa place.</div>}
                     </div>
                 </div>
             </Etape>
@@ -1361,14 +1372,25 @@ function PanneauEtiquettes({ liste, plantes, vue, auteur, genres, client, onMaj,
                         {" "}Complétez ici : c’est enregistré dans la fiche. Une info qu’on ne veut pas imprimer se décoche à l’étape 2.
                     </p>
                     {nbGenre > 0 && <button style={{ ...petit(), marginTop: 10 }} disabled={occupeVerif} onClick={retenirTout}>{occupeVerif ? "Enregistrement…" : nbGenre > 1 ? `Retenir les ${nbGenre} valeurs proposées` : "Retenir la valeur proposée"}</button>}
-                    <div style={{ marginTop: 10, border: `1px solid ${C.line}`, maxHeight: verifTout ? "none" : 420, overflowY: "auto" }}>
-                        {aVoir.slice(0, verifTout ? 1000 : 150).map(({ p, e }, i) => (
-                            <div key={p.id} style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px", alignItems: "flex-end", padding: "10px 12px", borderTop: i ? `1px solid ${C.line}` : "none", background: i % 2 ? ZEBRE : undefined }}>
-                                <span style={{ flex: "1 1 100%", minWidth: 0, fontSize: 14 }}><NomEspece p={p} />{p.code ? <span style={{ color: C.mute, fontSize: 12.5 }}> · {p.code}</span> : null}{p.origine && !paysDe(p.origine) ? <span style={{ display: "block", fontSize: 12, color: C.mute }}>Localité : {p.origine}</span> : null}</span>
-                                {Object.entries(e).map(([k, x]) => <ChampVerif key={k + (x.etat === "fiche" ? "f" : "")} k={k} x={x} p={p} choixPays={(genres[genreDe(p.espece)]?.[3] || "").split("|").map((t) => t.trim()).filter(Boolean)} retenir={retenir} occupe={occupeVerif} />)}
-                            </div>
-                        ))}
-                    </div>
+                    {(() => {
+                        const cles = INFOS_VERIF.filter(([k]) => aVoir.some((x) => x.e[k]))
+                        const cp = (p: Plante) => (genres[genreDe(p.espece)]?.[3] || "").split("|").map((t) => t.trim()).filter(Boolean)
+                        const nom = (p: Plante) => <span style={{ minWidth: 0, fontSize: 14 }}><NomEspece p={p} />{p.code ? <span style={{ color: C.mute, fontSize: 12.5 }}> · {p.code}</span> : null}{p.origine && !paysDe(p.origine) ? <span style={{ display: "block", fontSize: 12, color: C.mute }}>Localité : {p.origine}</span> : null}</span>
+                        const lignes = aVoir.slice(0, verifTout ? 1000 : 150)
+                        // ordinateur : un tableau aligné (une colonne par info) ; téléphone : une carte par étiquette
+                        const modele = `minmax(180px, 1.2fr) ${cles.map(([k]) => (k === "temp" ? "minmax(110px, 0.6fr)" : "minmax(160px, 1fr)")).join(" ")}`
+                        return <div style={{ marginTop: 10, border: `1px solid ${C.line}`, maxHeight: verifTout ? "none" : 460, overflowY: "auto" }}>
+                            {!etroit && <div style={{ display: "grid", gridTemplateColumns: modele, gap: 14, padding: "8px 12px", borderBottom: `1px solid ${C.line}`, fontSize: 12, color: C.mute, position: "sticky", top: 0, background: C.panel, zIndex: 1 }}>
+                                <span>Plante</span>{cles.map(([k, t]) => <span key={k}>{t}</span>)}
+                            </div>}
+                            {lignes.map(({ p, e }, i) => (
+                                <div key={p.id} style={etroit ? { display: "flex", flexWrap: "wrap", gap: "8px 14px", padding: "10px 12px", borderTop: i ? `1px solid ${C.line}` : "none", background: i % 2 ? ZEBRE : undefined } : { display: "grid", gridTemplateColumns: modele, gap: 14, alignItems: "end", padding: "10px 12px", borderTop: i ? `1px solid ${C.line}` : "none", background: i % 2 ? ZEBRE : undefined }}>
+                                    {etroit ? <span style={{ flex: "1 1 100%" }}>{nom(p)}</span> : <span style={{ alignSelf: "center" }}>{nom(p)}</span>}
+                                    {cles.map(([k]) => e[k] ? <ChampVerif key={k + (e[k].etat === "fiche" ? "f" : "")} grille={!etroit} k={k} x={e[k]} p={p} choixPays={cp(p)} retenir={retenir} occupe={occupeVerif} /> : <span key={k} />)}
+                                </div>
+                            ))}
+                        </div>
+                    })()}
                     {aVoir.length > 150 && !verifTout && <button style={{ ...petit(), marginTop: 8 }} onClick={() => setVerifTout(true)}>Afficher les {aVoir.length} étiquettes</button>}
                 </>}
             </Etape>}
@@ -1722,11 +1744,9 @@ export type LigneEtq = { p: Plante }
 function etiquetteSVG(p: Plante, x0: number, y0: number, droite: boolean, contours: boolean, masquer: string[] = []) {
     const { h, corps, pointe } = ETQ
     const sans = (k: string) => masquer.includes(k)
-    // sans les deux pictos, le texte prend leur place (vers la pointe opposée, côté gauche ou droit selon la colonne)
-    // le texte avance d’autant que les pictos retirés : le picto d’exposition occupe 0 à 12, le rond du substrat 12,6 à 21,3
-    const sansSub = sans("substrat"), sansExpo = sans("expo")
-    const xt = sansSub && sansExpo ? 6 : sansSub ? 15 : sansExpo ? 24 : 28.07
-    const [l1, l2] = couperNom(p.espece, sansSub && sansExpo ? 48 : sansSub ? 47 : 44)
+    // sans le rond du substrat (au début de l’étiquette), tout le texte prend sa place ; le picto d’exposition, lui, suit le texte de la ligne 2
+    const sansSub = sans("substrat"), xt = sansSub ? 6 : 28.07
+    const [l1, l2] = couperNom(p.espece, sansSub ? 48 : 44)
     const tv = (p as any)._t !== undefined ? (p as any)._t : tempEtiquette(p)
     const t = tv != null ? `(${String(tv).replace("-", "−")}°C)` : "(?°C)"
     const pays = (p as any)._pays || paysDe(p.origine) || "Pays ?"
@@ -1810,9 +1830,9 @@ ${svg}
         w.document.querySelectorAll("g[transform]").forEach((g: any) => {
             const l1 = g.querySelector("text.l1"), l2 = g.querySelector("text.l2"), ico = g.querySelector("use.ico")
             // le texte reste dans le corps de l'étiquette (avant la pointe) ; la ligne 2 garde la place du picto
-            const max1 = 238, max2 = 224
+            const x0 = Number(l1?.getAttribute("x") || 28.07), gain = 28.07 - x0, max1 = 238 + gain, max2 = 224 + gain
             for (const [t, max] of [[l1, max1], [l2, max2]] as any) if (t && t.getComputedTextLength() > max) { t.setAttribute("textLength", String(max)); t.setAttribute("lengthAdjust", "spacingAndGlyphs") }
-            if (l2 && ico) ico.setAttribute("x", String(28.07 + Math.min(l2.getComputedTextLength(), max2) + 2))
+            if (l2 && ico) ico.setAttribute("x", String(x0 + Math.min(l2.getComputedTextLength(), max2) + 2))
         })
     }
     try { placer() } catch {}
