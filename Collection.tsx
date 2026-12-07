@@ -297,7 +297,8 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             const EXPO_ICO: Record<string, string> = { Soleil: "☀", "Mi-ombre": "⛅", Ombre: "☁" }
             const feuille = () => ({ cells: {} as Record<string, any>, r: 0, merges: [] as any[] })
             const put = (f: any, col: string, r: number, v: any, s: any, formule?: string) => {
-                const c: any = formule ? { t: "n", f: formule, s } : typeof v === "number" ? { t: "n", v, s } : { t: "s", v: v == null ? "" : String(v), s }
+                // formule + valeur déjà calculée (affichée telle quelle si le logiciel ne recalcule pas à l’ouverture)
+                const c: any = formule ? { t: typeof v === "number" ? "n" : "s", f: formule, v: v ?? "", s } : typeof v === "number" ? { t: "n", v, s } : { t: "s", v: v == null ? "" : String(v), s }
                 if (s?.z) c.z = s.z
                 f.cells[col + (r + 1)] = c
             }
@@ -364,7 +365,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                 for (const p of l) {
                     const R = fs.r, n = R + 1
                     put(fs, "B", R, p.espece, st({ al: "right" }))
-                    put(fs, "E", R, null, st(), `IF(O${n}="","",P${n}&"/"&O${n})`)
+                    put(fs, "E", R, vide(p.nb_graines) ? "" : `${p.nb_leves ?? 0}/${p.nb_graines}`, st(), `IF(O${n}="","",P${n}&"/"&O${n})`)
                     put(fs, "F", R, nb(p.nb_vivants) ?? "", st())
                     put(fs, "G", R, p.methode || "", st())
                     put(fs, "H", R, p.reference || "", st({ al: "left" }))
@@ -374,18 +375,20 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                     put(fs, "N", R, rang(p) ?? (p.code || ""), st({ al: "left", gris: true }))
                     put(fs, "O", R, nb(p.nb_graines) ?? "", st())
                     put(fs, "P", R, nb(p.nb_leves) ?? "", st())
-                    put(fs, "Q", R, null, { ...st(), numFmt: "0%" }, `IF(N(O${n})=0,"",P${n}/O${n})`)
+                    put(fs, "Q", R, p.nb_graines ? (p.nb_leves ?? 0) / p.nb_graines : "", { ...st(), numFmt: "0%" }, `IF(N(O${n})=0,"",P${n}/O${n})`)
                     fs.r++
                 }
                 const d2 = fs.r
                 fs.r++
                 const R = fs.r, n = R + 1
                 put(fs, "B", R, "TOTAL", st({ titre: true, al: "right" }))
-                put(fs, "E", R, null, st(), `P${n}&"/"&O${n}`)
-                put(fs, "F", R, null, st(), `SUM(F${d1}:F${d2})`)
-                put(fs, "O", R, null, st(), `SUM(O${d1}:O${d2})`)
-                put(fs, "P", R, null, st(), `SUM(P${d1}:P${d2})`)
-                put(fs, "Q", R, null, { ...st(), numFmt: "0%" }, `IF(N(O${n})=0,"",P${n}/O${n})`)
+                const somme = (k: "nb_vivants" | "nb_graines" | "nb_leves") => l.reduce((t, p) => t + (Number(p[k]) || 0), 0)
+                const G = somme("nb_graines"), L = somme("nb_leves")
+                put(fs, "E", R, `${L}/${G}`, st(), `P${n}&"/"&O${n}`)
+                put(fs, "F", R, somme("nb_vivants"), st(), `SUM(F${d1}:F${d2})`)
+                put(fs, "O", R, G, st(), `SUM(O${d1}:O${d2})`)
+                put(fs, "P", R, L, st(), `SUM(P${d1}:P${d2})`)
+                put(fs, "Q", R, G ? L / G : "", { ...st(), numFmt: "0%" }, `IF(N(O${n})=0,"",P${n}/O${n})`)
                 fs.r += 3
             })
             const wsSem = finir(fs, { A: 5.3, B: 70.8, C: 2.3, D: 2.8, E: 11.6, F: 9, G: 14, H: 21.8, I: 16, J: 40, K: 2, L: 2, M: 15.8, N: 5.3, O: 9, P: 8, Q: 7.4 }, "Q")
@@ -408,7 +411,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             X.utils.book_append_sheet(wb, wsCol, "Collection")
             X.utils.book_append_sheet(wb, wsSem, "Semis")
             X.utils.book_append_sheet(wb, wsRus, "Rusticité")
-            X.writeFile(wb, `Collection ACS ${new Date().toISOString().slice(0, 10)}.xlsx`)
+            X.writeFile(wb, `Collection ACS ${new Date().toISOString().slice(0, 10)}.xlsx`, { compression: true })
             setMsg("")
         } catch (e: any) { setMsg("Export impossible : " + (e?.message || e)) }
     }
