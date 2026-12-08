@@ -577,11 +577,11 @@ function PaveDate({ e, vert, etroit }: { e: any; vert: boolean; etroit: boolean 
 function ListeParticipants({ liste, total }: { liste?: any[] | "…"; total: number }) {
     const titre = `${total} personne${total > 1 ? "s" : ""} inscrite${total > 1 ? "s" : ""}`
     const nom: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 6, boxSizing: "border-box", minHeight: 34, padding: "5px 12px", fontSize: 14, background: `var(--cb-C-panel2, ${C.panel2})`, border: `1px solid var(--cl-C-line, ${C.line})` }
-    if (!liste || liste === "…") return <div style={{ margin: "14px 0 16px", borderTop: `1px solid var(--cl-C-line, ${C.line})`, padding: "12px 0" }}><Squelette lignes={1} /></div>
+    if (!liste || liste === "…") return <div style={{ marginTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 12 }}><Squelette lignes={1} /></div>
     const visibles = liste.filter((p: any) => p.moi || (!p.masque && p.nom))
     const caches = liste.filter((p: any) => !p.moi && (p.masque || !p.nom)).reduce((n: number, p: any) => n + (p.personnes || 1), 0)
     return (
-        <div style={{ margin: "14px 0 16px", borderTop: `1px solid var(--cl-C-line, ${C.line})`, borderBottom: `1px solid var(--cl-C-line, ${C.line})`, padding: "12px 0 14px" }}>
+        <div style={{ marginTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 12 }}>
             <p style={{ margin: "0 0 10px", fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: `var(--ct-C-mute, ${C.mute})` }}>{titre}</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {visibles.map((p: any, i: number) => <span key={i} style={{ ...nom, ...(p.moi ? { border: `1px solid var(--cl-C-accent, ${C.accent})` } : {}) }}>{p.moi ? "Vous" : p.nom}{p.personnes > 1 && <span style={{ fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>· {p.personnes} pers.</span>}</span>)}
@@ -692,9 +692,11 @@ export function Evenements({ moi }: { moi: any }) {
                                     : enCours ? <span style={pastille}>Aucun inscrit pour l’instant{restantes != null ? ` · ${restantes} place${restantes > 1 ? "s" : ""}` : ""}</span> : null)}
                             </div>
                             {listeOuverte[e.id] && !salon && <ListeParticipants liste={listes[e.id]} total={total} />}
-                            {e.description && <p style={{ margin: "14px 0 0", whiteSpace: "pre-wrap", opacity: 0.9 }}>{e.description}</p>}
-                            {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginTop: 6 }}>Un sondage accompagne cette sortie : y répondre →</a>}
                         </div>
+                        {(e.description || sondagesEvt[e.id]) && <div style={{ gridColumn: "1 / -1", marginTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 14 }}>
+                            {e.description && <p style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.6, color: `var(--ct-C-txt, ${C.txt})`, opacity: 0.9 }}>{e.description}</p>}
+                            {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginTop: e.description ? 10 : 0 }}>Un sondage accompagne cette sortie : y répondre →</a>}
+                        </div>}
                         {(actions || msg[e.id]) && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid var(--cl-C-line, ${C.line})`, marginTop: 14, paddingTop: 14, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                             {msg[e.id] && <div style={{ flex: "1 1 100%" }}><Msg text={msg[e.id].t} err={msg[e.id].err} /></div>}
                             {enCours && moiInscrit && <button style={{ ...small(true), marginRight: "auto", height: 40, minWidth: 100, fontSize: 14, display: "inline-flex", alignItems: "center", justifyContent: "center" }} onClick={() => desinscrire(e)}>Annuler</button>}
