@@ -218,6 +218,9 @@ export function deplier(els: El[]): El[] {
 // ——— dessin ———
 type Style = { fond: string; trait: string; table: string; allee: string; emp: string; texte: string; discret: string; choix: string; repere: string; alerte: string }
 const ECRAN: Style = { fond: "#0b0b0b", trait: "#f2f2f2", table: "rgba(255,255,255,0.10)", allee: "rgba(120,170,230,0.16)", emp: "rgba(255,255,255,0.05)", texte: "#ffffff", discret: "rgba(255,255,255,0.5)", choix: "#9bbd8a", repere: "rgba(255,200,120,0.14)", alerte: "#e08a73" }
+// version du plan à l’écran pour le thème clair (option « Affichage » du profil)
+const ECRAN_CLAIR: Style = { fond: "#fbf8f2", trait: "#1d1612", table: "rgba(29,22,18,0.09)", allee: "rgba(70,120,190,0.14)", emp: "rgba(29,22,18,0.04)", texte: "#1d1612", discret: "rgba(29,22,18,0.55)", choix: "#4a6b3b", repere: "rgba(200,140,40,0.16)", alerte: "#b5543a" }
+const ecran = (): Style => (typeof document !== "undefined" && document.documentElement.classList.contains("acs-clair") ? ECRAN_CLAIR : ECRAN)
 const PAPIER: Style = { fond: "#ffffff", trait: "#111111", table: "#e6e6e6", allee: "#eef3f9", emp: "#ffffff", texte: "#111111", discret: "#555555", choix: "#111111", repere: "#f7efe2", alerte: "#c0392b" }
 const ORDRE = ["salle", "allee4", "allee", "rail", "emp", "repere", "table", "trait", "fleche", "texte", "origine"]
 
@@ -952,10 +955,10 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0, 1fr) 320px", gap: 12, alignItems: "start" }}>
-                <div ref={cadreRef} tabIndex={0} onKeyDown={clavier} style={{ position: "relative", height: hauteur, background: ECRAN.fond, border: `1px solid var(--cl-C-line, ${C.line})`, outline: "none", overflow: "hidden", touchAction: "none" }}>
+                <div ref={cadreRef} tabIndex={0} onKeyDown={clavier} style={{ position: "relative", height: hauteur, background: ecran().fond, border: `1px solid var(--cl-C-line, ${C.line})`, outline: "none", overflow: "hidden", touchAction: "none" }}>
                     <svg ref={svgRef} width="100%" height="100%" viewBox={`${vue.x} ${vue.y} ${vue.w} ${(vue.w * taille.h) / taille.w}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} style={{ display: "block", userSelect: "none", cursor: aPlacer ? "crosshair" : "default" }}>
                         {mode === "disposer" && <Grille vue={vue} ratio={taille.h / taille.w} ech={ech} />}
-                        {dessin(vus, noms, ECRAN, { echelle: ech, choisis: choix, surbrillance: surb, rails: mode === "disposer" || !!aPlacer })}
+                        {dessin(vus, noms, ecran(), { echelle: ech, choisis: choix, surbrillance: surb, rails: mode === "disposer" || !!aPlacer })}
                         {un?.pts && un.pts.map((p, i) => <circle key={i} data-poignee={i} cx={p[0]} cy={p[1]} r={5 / ech} fill={CH.accent} style={{ cursor: "move" }} />)}
                     </svg>
                     {enCours && <div style={{ position: "absolute", left: 10, top: 10, right: 10, background: `var(--cb-C-accent, ${C.accent})`, color: `var(--ct-C-bg, ${C.bg})`, padding: "8px 12px", fontSize: 13, fontFamily: "Poppins, sans-serif", display: "flex", gap: 10, alignItems: "center" }}>
@@ -965,8 +968,8 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                         {mode === "placer" ? "Choisissez un exposant à droite puis cliquez sa place · glisser un stand : le changer de place dans sa rangée · molette : zoom · glisser le fond : se déplacer"
                             : "Disposition : déplacer les allées, rangées et repères (au 0,5 m) · Maj + clic : plusieurs · R : tourner · Suppr · Ctrl+Z"}</div>
                     <div style={{ position: "absolute", right: 8, top: enCours ? 54 : 8, display: "flex", gap: 6 }}>
-                        <button style={{ ...small(), background: "var(--cb-000000, #000)" }} onClick={() => cadrer()}>Tout voir</button>
-                        <button style={{ ...small(), background: "var(--cb-000000, #000)" }} onClick={annuler} disabled={!histo.current.length}>Défaire</button>
+                        <button style={{ ...small(), background: "var(--cb-plan-bouton, #000)" }} onClick={() => cadrer()}>Tout voir</button>
+                        <button style={{ ...small(), background: "var(--cb-plan-bouton, #000)" }} onClick={annuler} disabled={!histo.current.length}>Défaire</button>
                     </div>
                 </div>
 

@@ -109,7 +109,7 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
 
     const coul = props.fondClair
         ? { txt: "#1d1612", mut: "#5e5247", line: "rgba(29,22,18,0.25)", acc: "#3f6b2c", accTxt: "#fbf7f0" }
-        : { txt: "#f6f0e6", mut: "#d8cdbb", line: "rgba(246,240,230,0.35)", acc: "#9bbd8a", accTxt: "#1d1612" }
+        : { txt: "var(--ct-C-txt, #f6f0e6)", mut: "var(--ct-d8cdbb, #d8cdbb)", line: "var(--cl-rgba-246-240-230-0p35, rgba(246,240,230,0.35))", acc: "var(--cb-depl-acc, #9bbd8a)", accTxt: "var(--ct-depl-acctxt, #1d1612)" }
 
     const ouvertCouv = etape === 1 || etape === 2
     const ouvertVolet = etape === 2
