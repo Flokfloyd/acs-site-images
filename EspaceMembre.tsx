@@ -692,7 +692,7 @@ export function Evenements({ moi }: { moi: any }) {
                                     : enCours ? <span style={pastille}>Aucun inscrit pour l’instant{restantes != null ? ` · ${restantes} place${restantes > 1 ? "s" : ""}` : ""}</span> : null)}
                             </div>
                             {listeOuverte[e.id] && !salon && <ListeParticipants liste={listes[e.id]} total={total} />}
-                            {e.description && <p style={{ margin: "4px 0 0", whiteSpace: "pre-wrap", opacity: 0.9 }}>{e.description}</p>}
+                            {e.description && <p style={{ margin: "14px 0 0", whiteSpace: "pre-wrap", opacity: 0.9 }}>{e.description}</p>}
                             {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginTop: 6 }}>Un sondage accompagne cette sortie : y répondre →</a>}
                         </div>
                         {(actions || msg[e.id]) && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid var(--cl-C-line, ${C.line})`, marginTop: 14, paddingTop: 14, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
