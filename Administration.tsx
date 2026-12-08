@@ -725,39 +725,88 @@ function ControleBillets() {
     )
 }
 
-// ---------- Sauvegarde complète (classeur Excel, une feuille par table) ----------
-const TABLES_SAUVEGARDE: [string, string][] = [["adherents", "nom"], ["adhesions", "cree_le"], ["inscriptions", "cree_le"], ["dons", "le"], ["evenements", "date_debut"], ["ecritures", "le"], ["produits", "ordre"], ["campagnes", "cree_le"], ["messages", "envoye_le"], ["sondages", "cree_le"], ["reponses", "cree_le"], ["photos", "ordre"], ["semestriels", "numero"]]
+// ---------- Sauvegarde complète (zip : toutes les tables + tous les fichiers déposés) ----------
+const LISEZMOI = (j: string, nT: number, nF: number, manquants: number) => `SAUVEGARDE COMPLÈTE DU SITE A.C.S. — ${j}
+
+Contenu
+- donnees/acs-donnees.json : toutes les tables de la base (${nT} tables), complètes. C'est le fichier qui sert à restaurer.
+- donnees/acs-donnees.xlsx : les mêmes données en classeur Excel (une feuille par table), pour consulter facilement.
+  Les textes très longs y sont coupés ; le fichier .json, lui, est complet.
+- fichiers/ : tous les fichiers déposés sur le site (${nF} fichiers : photos, PDF, justificatifs…), rangés par dossier.
+${manquants ? `- fichiers-manquants.txt : ${manquants} fichier(s) n'ont pas pu être copiés (voir la liste).\n` : ""}
+Ce fichier contient les données personnelles des adhérents et la comptabilité :
+à garder sur votre ordinateur (et une copie sur un support à vous), jamais en partage public ni sur GitHub.
+
+Restauration
+La structure de la base (tables, règles d'accès, fonctions) est décrite par les scripts SQL du dépôt du site
+(dossier supabase). En cas de besoin, demander à Claude de restaurer à partir de ce zip :
+il recrée la structure puis réimporte acs-donnees.json et les fichiers.
+`
 function Sauvegarde() {
     const [derniere, setDerniere] = React.useState<string | null>(null)
     const [etat, setEtat] = React.useState("")
+    const [enCours, setEnCours] = React.useState(false)
     React.useEffect(() => { try { setDerniere(localStorage.getItem("acs-derniere-sauvegarde")) } catch (e) {} }, [])
     const jours = derniere ? Math.floor((Date.now() - new Date(derniere).getTime()) / 86400000) : null
     const enRetard = jours == null || jours > 35
     const telecharger = async () => {
-        setEtat("Préparation…")
+        setEnCours(true); setEtat("Lecture de la base…")
         try {
+            const { default: JSZip } = await import("https://esm.sh/jszip@3.10.1")
+            const { data, error } = await sb().rpc("sauvegarde_complete")
+            if (error) throw new Error(error.message)
+            const d = new Date(); const j = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+            const zip = new JSZip()
+            const tables: Record<string, any[]> = data.tables || {}
+            zip.file("donnees/acs-donnees.json", JSON.stringify(data.tables, null, 1))
             const wb = XLSX.utils.book_new()
-            for (const [t, ordre] of TABLES_SAUVEGARDE) {
-                let lignes: any[] = []
-                for (let k = 0; ; k += 1000) {
-                    const { data, error } = await sb().from(t).select("*").order(ordre, { ascending: true, nullsFirst: true }).range(k, k + 999)
-                    if (error) throw new Error(`${t} : ${error.message}`)
-                    lignes = lignes.concat(data ?? [])
-                    if (!data || data.length < 1000) break
-                }
-                const plat = lignes.map((r) => Object.fromEntries(Object.entries(r).map(([c, v]) => [c, v != null && typeof v === "object" ? JSON.stringify(v) : v])))
+            for (const t of Object.keys(tables)) {
+                const plat = tables[t].map((r: any) => Object.fromEntries(Object.entries(r).map(([c, v]) => { let x: any = v != null && typeof v === "object" ? JSON.stringify(v) : v; if (typeof x === "string" && x.length > 32000) x = x.slice(0, 32000) + " […coupé, voir le .json]"; return [c, x] })))
                 XLSX.utils.book_append_sheet(wb, plat.length ? XLSX.utils.json_to_sheet(plat) : XLSX.utils.aoa_to_sheet([["(vide)"]]), t.slice(0, 31))
             }
-            const d = new Date(); const j = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
-            XLSX.writeFile(wb, `sauvegarde-acs-${j}.xlsx`)
+            zip.file("donnees/acs-donnees.xlsx", XLSX.write(wb, { type: "array", bookType: "xlsx" }))
+            const fichiers: any[] = data.fichiers || []
+            const manquants: string[] = []
+            const total = fichiers.reduce((n, f) => n + (f.taille || 0), 0)
+            let fait = 0
+            const parBucket: Record<string, any[]> = {}
+            for (const f of fichiers) (parBucket[f.bucket] ||= []).push(f)
+            for (const b of Object.keys(parBucket)) {
+                const liste = parBucket[b]
+                let urls: Record<string, string> = {}
+                if (liste[0].public) for (const f of liste) urls[f.chemin] = sb().storage.from(b).getPublicUrl(f.chemin).data.publicUrl
+                else for (let k = 0; k < liste.length; k += 100) {
+                    const { data: s } = await sb().storage.from(b).createSignedUrls(liste.slice(k, k + 100).map((f) => f.chemin), 3600)
+                    for (const x of s ?? []) if (x.signedUrl) urls[x.path] = x.signedUrl
+                }
+                for (let k = 0; k < liste.length; k += 4) {
+                    await Promise.all(liste.slice(k, k + 4).map(async (f) => {
+                        try {
+                            if (!urls[f.chemin]) throw new Error("accès refusé")
+                            const r = await fetch(urls[f.chemin]); if (!r.ok) throw new Error("HTTP " + r.status)
+                            zip.file(`fichiers/${b}/${f.chemin}`, await r.arrayBuffer(), { compression: "STORE" })
+                        } catch (e) { manquants.push(`${b}/${f.chemin} (${String((e as Error).message || e)})`) }
+                        fait += f.taille || 0
+                    }))
+                    setEtat(`Copie des fichiers… ${Math.round((fait / Math.max(total, 1)) * 100)} % (${(fait / 1e6).toFixed(0)} / ${(total / 1e6).toFixed(0)} Mo)`)
+                }
+            }
+            if (manquants.length) zip.file("fichiers-manquants.txt", manquants.join("\n"))
+            zip.file("LISEZMOI.txt", LISEZMOI(j, Object.keys(tables).length, fichiers.length - manquants.length, manquants.length))
+            setEtat("Création du zip…")
+            const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } })
+            const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `acs-sauvegarde-${j}.zip`; document.body.appendChild(a); a.click(); a.remove()
+            setTimeout(() => URL.revokeObjectURL(a.href), 60000)
             try { localStorage.setItem("acs-derniere-sauvegarde", d.toISOString()) } catch (e) {}
-            setDerniere(d.toISOString()); setEtat("")
+            setDerniere(d.toISOString())
+            setEtat(manquants.length ? `Zip prêt (${(blob.size / 1e6).toFixed(0)} Mo) — ${manquants.length} fichier(s) non copiés, voir fichiers-manquants.txt dans le zip.` : `Zip prêt (${(blob.size / 1e6).toFixed(0)} Mo) : ${Object.keys(tables).length} tables et ${fichiers.length} fichiers. Rangez-le dans le dossier des sauvegardes.`)
         } catch (e) { setEtat("Échec : " + String((e as Error).message || e)) }
+        setEnCours(false)
     }
     return (
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "10px 14px", border: `1px solid ${enRetard ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, background: enRetard ? "var(--cb-rgba-155-189-138-0p08, rgba(155,189,138,0.08))" : "transparent", fontSize: 14 }}>
             <span style={{ color: enRetard ? `var(--ct-C-txt, ${C.txt})` : `var(--ct-C-mute, ${C.mute})` }}>{etat || (derniere ? `Dernière sauvegarde depuis cet appareil : ${dateFr(derniere)}${enRetard ? " — pensez à en refaire une (une fois par mois)." : "."}` : "Aucune sauvegarde depuis cet appareil. Téléchargez-en une chaque mois et rangez-la dans un dossier du bureau.")}</span>
-            <button style={small()} onClick={telecharger}>Télécharger une sauvegarde complète (Excel)</button>
+            <button style={{ ...small(), opacity: enCours ? 0.6 : 1 }} disabled={enCours} onClick={telecharger}>{enCours ? "Sauvegarde en cours…" : "Télécharger une sauvegarde complète (zip)"}</button>
         </div>
     )
 }
