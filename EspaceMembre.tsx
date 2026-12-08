@@ -573,6 +573,24 @@ function PaveDate({ e, vert, etroit }: { e: any; vert: boolean; etroit: boolean 
         </div>
     )
 }
+// liste « 14 personnes inscrites » ouverte depuis la carte d’un événement
+function ListeParticipants({ liste, total }: { liste?: any[] | "…"; total: number }) {
+    const titre = `${total} personne${total > 1 ? "s" : ""} inscrite${total > 1 ? "s" : ""}`
+    const nom: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 6, boxSizing: "border-box", minHeight: 34, padding: "5px 12px", fontSize: 14, background: `var(--cb-C-panel2, ${C.panel2})`, border: `1px solid var(--cl-C-line, ${C.line})` }
+    if (!liste || liste === "…") return <div style={{ marginTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 12 }}><Squelette lignes={1} /></div>
+    const visibles = liste.filter((p: any) => p.moi || (!p.masque && p.nom))
+    const caches = liste.filter((p: any) => !p.moi && (p.masque || !p.nom)).reduce((n: number, p: any) => n + (p.personnes || 1), 0)
+    return (
+        <div style={{ marginTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 12 }}>
+            <p style={{ margin: "0 0 10px", fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: `var(--ct-C-mute, ${C.mute})` }}>{titre}</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {visibles.map((p: any, i: number) => <span key={i} style={{ ...nom, ...(p.moi ? { border: `1px solid var(--cl-C-accent, ${C.accent})` } : {}) }}>{p.moi ? "Vous" : p.nom}{p.personnes > 1 && <span style={{ fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>· {p.personnes} pers.</span>}</span>)}
+            </div>
+            {caches > 0 && <p style={{ margin: "10px 0 0", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{visibles.length ? "… et " : ""}{caches} {visibles.length ? "autre" : "personne"}{caches > 1 ? "s" : ""} {visibles.length ? `personne${caches > 1 ? "s" : ""} ` : ""}qui préfère{caches > 1 ? "nt" : ""} ne pas apparaître.</p>}
+        </div>
+    )
+}
+
 export function Evenements({ moi }: { moi: any }) {
     const etroit = useEcranEtroit()
     const client = sb()!
@@ -586,6 +604,11 @@ export function Evenements({ moi }: { moi: any }) {
     const [msg, setMsg] = React.useState<Record<string, { t: string; err: boolean }>>({})
     const [sondagesEvt, setSondagesEvt] = React.useState<Record<string, boolean>>({})
     const [ouvert, setOuvert] = React.useState<Record<string, boolean>>({})
+    // nombre de personnes inscrites par événement (une seule lecture) et listes des participants (lues au clic)
+    const [inscrits, setInscrits] = React.useState<Record<string, number>>(vu?.inscrits ?? {})
+    const [listes, setListes] = React.useState<Record<string, any[] | "…">>({})
+    const [listeOuverte, setListeOuverte] = React.useState<Record<string, boolean>>({})
+    const [compteOk, setCompteOk] = React.useState<boolean>(vu?.inscrits ? true : false)
     React.useEffect(() => { client.from("sondages").select("evenement_id").not("evenement_id", "is", null).then(({ data }: any) => setSondagesEvt(Object.fromEntries((data ?? []).map((x: any) => [x.evenement_id, true])))) }, [])
     const charger = React.useCallback(async () => {
         const auj = new Date().toISOString().slice(0, 10)
@@ -600,9 +623,12 @@ export function Evenements({ moi }: { moi: any }) {
         const mien = (m ?? []).filter((r: any) => r.evenement_id && r.statut !== "abandonne")
         setMes(mien)
         const p: Record<string, number> = {}
-        await Promise.all(futurs.filter((e: any) => e.inscription_ouverte && e.places).map(async (e: any) => { const { data: n } = await client.rpc("places_prises", { evt: e.id }); p[e.id] = n ?? 0 }))
-        setPrises(p)
-        if (!clientDemo) { const k = "agenda:" + em.toLowerCase(); memoEcrire("derniere-session", em.toLowerCase()); memoEcrire(k, { evts: futurs, mes: mien, prises: p }) }
+        const ins: Record<string, number> = {}
+        const r = await client.rpc("inscrits_par_evenement")
+        if (!r.error) { for (const x of r.data ?? []) { ins[x.evenement_id] = x.personnes; p[x.evenement_id] = x.personnes } }
+        else await Promise.all(futurs.filter((e: any) => e.inscription_ouverte && e.places).map(async (e: any) => { const { data: n } = await client.rpc("places_prises", { evt: e.id }); p[e.id] = n ?? 0 }))
+        setPrises(p); setInscrits(ins); setListes({}); setCompteOk(!r.error)
+        if (!clientDemo) { const k = "agenda:" + em.toLowerCase(); memoEcrire("derniere-session", em.toLowerCase()); memoEcrire(k, { evts: futurs, mes: mien, prises: p, inscrits: ins }) }
     }, [])
     React.useEffect(() => { charger() }, [charger])
     const inscrire = async (e: any) => {
@@ -616,6 +642,15 @@ export function Evenements({ moi }: { moi: any }) {
         }
         setMsg({ ...msg, [e.id]: { t, err: !!error || data !== "ok" } }); charger()
     }
+    const basculerListe = async (e: any) => {
+        const o = !listeOuverte[e.id]
+        setListeOuverte({ ...listeOuverte, [e.id]: o })
+        if (o && !listes[e.id]) {
+            setListes((l) => ({ ...l, [e.id]: "…" }))
+            const { data, error } = await client.rpc("participants_evenement", { evt: e.id })
+            setListes((l) => ({ ...l, [e.id]: error ? [] : data ?? [] }))
+        }
+    }
     const desinscrire = async (e: any) => { if (!window.confirm("Annuler votre inscription ?")) return; await client.rpc("se_desinscrire", { evt: e.id }); setMsg({ ...msg, [e.id]: { t: "Inscription annulée.", err: false } }); charger() }
     if (!evts) return <div style={{ display: "grid", gap: 14 }}>{[0, 1, 2].map((k) => <div key={k} style={box}><Squelette lignes={3} /></div>)}</div>
     return (
@@ -627,39 +662,49 @@ export function Evenements({ moi }: { moi: any }) {
                 const restantes = e.places ? Math.max(0, e.places - (prises[e.id] ?? 0)) : null
                 const enCours = e.inscription_ouverte
                 const nbChoisi = nb[e.id] ?? Math.min(2, moiInscrit?.nb_personnes ?? 1)
+                const boutonPied: React.CSSProperties = { height: 40, minWidth: 150, padding: "0 18px", display: "inline-flex", alignItems: "center", justifyContent: "center", ...(etroit ? { flex: "1 1 auto" } : {}) }
                 const voirBillet = () => setOuvert({ ...ouvert, [e.id]: !ouvert[e.id] })
-                const pastille: React.CSSProperties = { display: "inline-block", fontSize: 12, padding: "3px 8px", background: `var(--cb-C-panel2, ${C.panel2})`, color: `var(--ct-C-txt, ${C.txt})`, margin: "0 6px 6px 0" }
+                const pastille: React.CSSProperties = { display: "inline-flex", alignItems: "center", boxSizing: "border-box", minHeight: 28, fontSize: 13, padding: "3px 9px", background: `var(--cb-C-panel2, ${C.panel2})`, color: `var(--ct-C-txt, ${C.txt})`, border: "1px solid transparent" }
                 const etiquette = (vert: boolean): React.CSSProperties => ({ fontSize: 12, padding: "3px 8px", border: `1px solid ${vert ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, color: vert ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap", marginBottom: 8 })
                 const actions = enCours || moiInscrit?.billet
+                // le salon n’a pas d’inscriptions : pas de liste de participants
+                const salon = /salon/i.test(e.titre || "")
+                const total = inscrits[e.id] ?? (moiInscrit ? moiInscrit.nb_personnes : 0)
+                const autres = Math.max(0, total - (moiInscrit?.nb_personnes ?? 0))
+                const libelleInscrits = moiInscrit ? `Vous + ${autres} personne${autres > 1 ? "s" : ""}` : restantes != null ? `${total} inscrit${total > 1 ? "s" : ""}` : `${total} personne${total > 1 ? "s" : ""} inscrite${total > 1 ? "s" : ""}`
                 return (
                     <div key={e.id} style={{ ...box, padding: etroit ? 16 : 22, display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", columnGap: etroit ? 12 : 18, alignItems: "start", ...(moiInscrit ? { borderLeft: `3px solid var(--cl-C-accent, ${C.accent})` } : {}) }}>
                         <PaveDate e={e} vert={!!moiInscrit} etroit={etroit} />
                         <div>
-                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
-                                <h3 style={{ ...h2, fontSize: etroit ? 19 : 22, margin: "0 0 8px" }}>{e.titre}</h3>
-                                {moiInscrit ? <span style={etiquette(true)}>Inscrit · {moiInscrit.nb_personnes} pers.{moiInscrit.statut === "en_attente" ? " · à régler" : ""}</span>
-                                    : !enCours ? <span style={etiquette(false)}>Inscriptions bientôt</span>
-                                    : restantes != null ? <span style={{ ...muted, fontSize: 13, whiteSpace: "nowrap" }}>{restantes} place{restantes > 1 ? "s" : ""} restante{restantes > 1 ? "s" : ""}</span> : null}
-                            </div>
-                            <div>
+                            <h3 style={{ ...h2, fontSize: etroit ? 19 : 22, margin: 0 }}>{e.titre}</h3>
+                            {moiInscrit ? <p style={{ margin: "4px 0 0", fontSize: 14, color: `var(--ct-C-accent, ${C.accent})` }}>✓ Vous êtes inscrit{moiInscrit.statut === "en_attente" ? " · à régler sur place" : ""}</p>
+                                : !enCours && !salon ? <p style={{ margin: "4px 0 0", fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Inscriptions bientôt</p> : null}
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
                                 {e.heure && <span style={pastille}>{e.heure}</span>}
                                 {e.lieu && <span style={pastille}>{e.lieu}</span>}
                                 <span style={pastille}>{e.prix > 0 ? `${euros(e.prix)} / pers.` : "Gratuit"}</span>
-                                {moiInscrit && restantes != null && <span style={pastille}>{restantes} place{restantes > 1 ? "s" : ""}</span>}
+                                {!salon && compteOk && (total > 0 && !(moiInscrit && autres === 0)
+                                    ? <button type="button" aria-expanded={!!listeOuverte[e.id]} onClick={() => basculerListe(e)} style={{ ...pastille, display: "inline-flex", alignItems: "center", gap: 6, textAlign: "left", cursor: "pointer", font: "inherit", fontSize: 13, border: `1px solid var(--cl-C-accent, ${C.accent})`, background: listeOuverte[e.id] ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: listeOuverte[e.id] ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})` }}>
+                                        <svg aria-hidden viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="6" cy="5.5" r="2.5" /><path d="M1.5 14c.6-2.6 2.3-4 4.5-4s3.9 1.4 4.5 4" /><circle cx="11.5" cy="6" r="2" /><path d="M11 10c1.9 0 3.2 1.1 3.6 3.2" /></svg>
+                                        {libelleInscrits}{restantes != null ? ` · ${restantes} place${restantes > 1 ? "s" : ""} restante${restantes > 1 ? "s" : ""}` : ""} {listeOuverte[e.id] ? "▴" : "▾"}
+                                    </button>
+                                    : moiInscrit ? <span style={pastille}>Vous êtes le premier inscrit{restantes != null ? ` · ${restantes} place${restantes > 1 ? "s" : ""} restante${restantes > 1 ? "s" : ""}` : ""}</span>
+                                    : enCours ? <span style={pastille}>Aucun inscrit pour l’instant{restantes != null ? ` · ${restantes} place${restantes > 1 ? "s" : ""}` : ""}</span> : null)}
                             </div>
+                            {listeOuverte[e.id] && !salon && <ListeParticipants liste={listes[e.id]} total={total} />}
                             {e.description && <p style={{ margin: "4px 0 0", whiteSpace: "pre-wrap", opacity: 0.9 }}>{e.description}</p>}
                             {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginTop: 6 }}>Un sondage accompagne cette sortie : y répondre →</a>}
                         </div>
                         {(actions || msg[e.id]) && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid var(--cl-C-line, ${C.line})`, marginTop: 14, paddingTop: 14, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                             {msg[e.id] && <div style={{ flex: "1 1 100%" }}><Msg text={msg[e.id].t} err={msg[e.id].err} /></div>}
-                            {enCours && moiInscrit && <button style={{ ...small(true), marginRight: "auto", ...(etroit ? { padding: "9px 12px" } : {}) }} onClick={() => desinscrire(e)}>Annuler</button>}
+                            {enCours && moiInscrit && <button style={{ ...small(true), marginRight: "auto", height: 40, minWidth: 100, fontSize: 14, display: "inline-flex", alignItems: "center", justifyContent: "center" }} onClick={() => desinscrire(e)}>Annuler</button>}
                             {enCours && <span title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Personnes
                                 <span style={{ display: "inline-flex", border: `1px solid var(--cl-C-line, ${C.line})` }}>
-                                    {[1, 2].map((n) => <button key={n} onClick={() => setNb({ ...nb, [e.id]: n })} aria-pressed={nbChoisi === n} style={{ background: nbChoisi === n ? `var(--cb-C-panel2, ${C.panel2})` : "transparent", color: nbChoisi === n ? `var(--ct-C-txt, ${C.txt})` : `var(--ct-C-mute, ${C.mute})`, border: "none", padding: "7px 13px", font: "inherit", fontSize: 14, cursor: "pointer", fontWeight: nbChoisi === n ? 600 : 400 }}>{n}</button>)}
+                                    {[1, 2].map((n) => <button key={n} onClick={() => setNb({ ...nb, [e.id]: n })} aria-pressed={nbChoisi === n} style={{ background: nbChoisi === n ? `var(--cb-C-panel2, ${C.panel2})` : "transparent", color: nbChoisi === n ? `var(--ct-C-txt, ${C.txt})` : `var(--ct-C-mute, ${C.mute})`, border: "none", width: 40, height: 38, padding: 0, font: "inherit", fontSize: 14, cursor: "pointer", fontWeight: nbChoisi === n ? 600 : 400 }}>{n}</button>)}
                                 </span>
                             </span>}
-                            {enCours && (moiInscrit ? (nbChoisi !== moiInscrit.nb_personnes && <button style={small()} onClick={() => inscrire(e)}>Modifier</button>) : <button style={{ ...btn(), padding: "10px 22px", ...(etroit ? { flex: "1 1 auto" } : {}) }} onClick={() => inscrire(e)}>S’inscrire</button>)}
-                            {moiInscrit?.billet && <button style={{ ...btn(), padding: "10px 22px", ...(etroit ? { flex: "1 1 100%" } : {}) }} onClick={voirBillet}>{ouvert[e.id] ? "Masquer le billet" : "Mon billet"}</button>}
+                            {enCours && (moiInscrit ? (nbChoisi !== moiInscrit.nb_personnes && <button style={{ ...small(), height: 40, fontSize: 14, padding: "0 16px" }} onClick={() => inscrire(e)}>Modifier</button>) : <button style={{ ...btn(), ...boutonPied }} onClick={() => inscrire(e)}>S’inscrire</button>)}
+                            {moiInscrit?.billet && <button style={{ ...btn(), ...boutonPied }} onClick={voirBillet}>{ouvert[e.id] ? "Masquer le billet" : "Mon billet"}</button>}
                         </div>}
                         {moiInscrit?.billet && ouvert[e.id] && <div style={{ gridColumn: "1 / -1", marginTop: 12 }}><Billet r={moiInscrit} e={e} /></div>}
                         <TachesBenevoles client={client} moi={moi} evenement={e} />
@@ -776,7 +821,7 @@ function Profil({ moi }: { moi: any }) {
                 <h3 style={{ ...h2, fontSize: 20 }}>Confidentialité</h3>
                 <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 18, marginTop: 14 }}>
                     {coche("recoit_emails", "Recevoir les e-mails de l’association", "Sorties, salon, semestriel. Les messages restent consultables ici même si vous décochez.")}
-                    {coche("annuaire", "Apparaître dans l’annuaire des adhérents", "Nom, commune, e-mail et téléphone. Votre adresse postale reste visible du seul bureau.")}
+                    {coche("annuaire", "Apparaître dans l’annuaire et dans les listes de participants", "Annuaire : nom, commune, e-mail et téléphone. Listes des sorties : prénom et initiale du nom. Votre adresse postale reste visible du seul bureau.")}
                 </div>
                 <p style={{ ...muted, fontSize: 13, marginTop: 18 }}>Le site ne mesure ni l’ouverture des e-mails ni les clics. Pour faire supprimer vos données, écrivez au bureau.</p>
             </div>
