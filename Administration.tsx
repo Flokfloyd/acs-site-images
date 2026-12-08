@@ -483,7 +483,7 @@ function StatistiquesSite() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginBottom: 16 }}>
                 <Jauge titre="Bande passante du site (Framer), ce mois-ci" val={Number(ce.site)} max={LIMITES.framer} note="Formule Basic : 50 Go par mois." />
-                <Jauge titre="Transfert de la base (Supabase), ce mois-ci" val={Number(ce.base)} max={LIMITES.supabaseTransfert} note="Offre gratuite : 5 Go par mois (plus 5 Go servis depuis le cache). Mesuré depuis le 1er décembre 2026 : données lues par le site et taille réelle des photos et pages affichées." />
+                <Jauge titre="Transfert de la base (Supabase), ce mois-ci" val={Number(ce.base)} max={LIMITES.supabaseTransfert} note="Mesure prudente : fichiers et données additionnés, comparés à une seule réserve de 5 Go. Supabase en accorde en réalité deux par mois (5 Go hors cache et 5 Go servis depuis le cache) : le chiffre réel est donc toujours plus bas. Chiffres exacts : Supabase, page Usage." />
                 <Jauge titre="Photos et documents stockés" val={Number(d.fichiers_octets)} max={LIMITES.supabaseFichiers} note="Offre gratuite : 1 Go en tout." />
                 <Jauge titre="Taille de la base de données" val={Number(d.base_octets)} max={LIMITES.supabaseBase} note="Offre gratuite : 500 Mo." />
             </div>
@@ -747,6 +747,18 @@ function Sauvegarde() {
     const [etat, setEtat] = React.useState("")
     const [enCours, setEnCours] = React.useState(false)
     React.useEffect(() => { try { setDerniere(localStorage.getItem("acs-derniere-sauvegarde")) } catch (e) {} }, [])
+    // alerte dès la moitié d'une réserve gratuite (transfert Supabase ou Framer) sur le mois en cours
+    const [alerte, setAlerte] = React.useState("")
+    React.useEffect(() => {
+        sb()?.rpc("stats_site").then(({ data }: any) => {
+            const m = (data?.mois || [])[0]
+            if (!m || m.mois !== new Date().toISOString().slice(0, 7)) return
+            const a: string[] = []
+            if (Number(m.base) >= LIMITES.supabaseTransfert / 2) a.push(`transfert Supabase ${taille(Number(m.base))} sur 5 Go`)
+            if (Number(m.site) >= LIMITES.framer / 2) a.push(`bande passante Framer ${taille(Number(m.site))} sur 50 Go`)
+            if (a.length) setAlerte(`Attention, plus de la moitié d’une réserve gratuite est utilisée ce mois-ci : ${a.join(" ; ")}. Voir les statistiques dans l’onglet Guide.`)
+        })
+    }, [])
     const jours = derniere ? Math.floor((Date.now() - new Date(derniere).getTime()) / 86400000) : null
     const enRetard = jours == null || jours > 35
     const telecharger = async () => {
@@ -807,6 +819,7 @@ function Sauvegarde() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "10px 14px", border: `1px solid ${enRetard ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, background: enRetard ? "var(--cb-rgba-155-189-138-0p08, rgba(155,189,138,0.08))" : "transparent", fontSize: 14 }}>
             <span style={{ color: enRetard ? `var(--ct-C-txt, ${C.txt})` : `var(--ct-C-mute, ${C.mute})` }}>{etat || (derniere ? `Dernière sauvegarde depuis cet appareil : ${dateFr(derniere)}${enRetard ? " — pensez à en refaire une (une fois par mois)." : "."}` : "Aucune sauvegarde depuis cet appareil. Téléchargez-en une chaque mois et rangez-la dans un dossier du bureau.")}</span>
             <button style={{ ...small(), opacity: enCours ? 0.6 : 1 }} disabled={enCours} onClick={telecharger}>{enCours ? "Sauvegarde en cours…" : "Télécharger une sauvegarde complète (zip)"}</button>
+            {alerte && <div style={{ flex: "1 1 100%", padding: "8px 12px", border: `1px solid var(--cl-C-danger, ${C.danger})`, color: `var(--ct-C-txt, ${C.txt})` }}>{alerte}</div>}
         </div>
     )
 }
