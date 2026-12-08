@@ -1027,7 +1027,7 @@ export const CHAMPS_MSG: Champ[] = [
     { k: "contenu", t: "Message", type: "textarea", requis: true },
 ]
 
-function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, preparer, avant, trier }: { table: string; ordre: string; desc?: boolean; trier?: (a: any, b: any) => number; titre: string; champs: Champ[]; resume: (r: any) => string; fixes?: any; nouveau?: (lignes: any[]) => any; preparer?: (r: any) => string | null; avant?: (row: any, ancien: any) => Promise<void> }) {
+function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, preparer, avant, trier, garder, sansAjout }: { table: string; ordre: string; desc?: boolean; trier?: (a: any, b: any) => number; garder?: (r: any) => boolean; sansAjout?: boolean; titre: string; champs: Champ[]; resume: (r: any) => string; fixes?: any; nouveau?: (lignes: any[]) => any; preparer?: (r: any) => string | null; avant?: (row: any, ancien: any) => Promise<void> }) {
     const client = sb()!
     const [lignes, setLignes] = React.useState<any[]>([])
     const [edit, setEdit] = React.useState<any | null>(null)
@@ -1037,7 +1037,7 @@ function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, pr
     const charger = React.useCallback(async () => {
         const { data, error } = await client.from(table).select("*").order(ordre, { ascending: !desc, nullsFirst: false })
         if (error) setMsg({ t: error.message, err: true })
-        else setLignes(trier ? [...(data ?? [])].sort(trier) : data ?? [])
+        else { const l = garder ? (data ?? []).filter(garder) : data ?? []; setLignes(trier ? [...l].sort(trier) : l) }
     }, [table])
     React.useEffect(() => { charger() }, [charger])
 
@@ -1091,7 +1091,7 @@ function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, pr
         <div style={box}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
                 <h3 style={{ ...h2, fontSize: 20, margin: 0 }}>{titre} <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400 }}>({lignes.length})</span></h3>
-                <button style={btn()} onClick={() => { setEdit(vide()); setMsg({ t: "", err: false }) }}>Ajouter</button>
+                {!sansAjout && <button style={btn()} onClick={() => { setEdit(vide()); setMsg({ t: "", err: false }) }}>Ajouter</button>}
             </div>
             {lignes.length > 8 && <input style={{ ...input, marginBottom: 12 }} placeholder="Rechercher…" value={filtre} onChange={(e) => setFiltre(e.target.value)} />}
             <div>
