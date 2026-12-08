@@ -51,7 +51,7 @@ function carteEvenement(e: any, site: string) {
 <td width="104" align="center" valign="middle" style="padding:18px 0">${paveDate(e)}</td>
 <td valign="middle" style="padding:18px 20px;border-left:1px solid ${FILET};font-family:${SANS}">
 <div style="font-family:${SERIF};font-size:18px;line-height:24px;color:${CLAIR};margin:0 0 6px">${echapper(e.titre)}</div>
-<div style="font-size:13.5px;line-height:21px;color:${DOUX};margin:0 0 16px">${infos}</div>
+<div style="font-family:${SANS};font-size:13.5px;line-height:21px;color:${DOUX};margin:0 0 16px"><span style="color:${DOUX}">${infos}</span></div>
 <div style="margin:0 0 -8px">${principal}${agenda}</div>
 </td></tr></table></td></tr>`
 }
@@ -60,7 +60,7 @@ function carteEvenement(e: any, site: string) {
 function enHtml(texte: string, site: string, o: { exposant?: boolean; titre?: string; evt?: any } = {}) {
   const corps = echapper(texte)
     .replace(/(https?:\/\/[^\s<]+)/g, `<a href="$1" style="color:${VERT};overflow-wrap:anywhere;word-break:break-word">$1</a>`)
-    .split(/\n{2,}/).map((p) => `<p style="margin:0 0 16px">${p.replace(/\n/g, "<br>")}</p>`).join("")
+    .split(/\n{2,}/).map((p) => `<p style="margin:0 0 16px;font-family:${SANS};font-size:15px;line-height:1.65;color:${TEXTE}">${p.replace(/\n/g, "<br>")}</p>`).join("")
   const now = new Date()
   const surtitre = `${o.exposant ? "Salon des plantes de Bédée" : "Lettre aux adhérents"} · ${MOIS[now.getMonth()]} ${now.getFullYear()}`
   const lien = (t: string, h: string) => `<a href="${h}" style="color:${VERT};text-decoration:none">${t}</a>`
