@@ -908,8 +908,8 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const hauteur = plein ? "calc(100vh - 200px)" : etroit ? 460 : "min(78vh, 820px)"
 
     return (
-        <div ref={pleinRef} style={plein ? { position: "fixed", inset: 0, zIndex: 3000, background: C.bg, padding: 12, overflow: "auto", display: "grid", gap: 10, alignContent: "start" } : { display: "grid", gap: 14 }}>
-            <div style={{ ...box, display: "grid", gap: 14 }}>
+        <div ref={pleinRef} style={plein ? { position: "fixed", inset: 0, zIndex: 3000, background: C.bg, padding: 12, overflow: "auto", display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10, alignContent: "start" } : { display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 14, minWidth: 0 }}>
+            <div style={{ ...box, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 14, minWidth: 0 }}>
                 <div><h2 style={{ ...h2, margin: 0 }}>Plan du salon</h2>
                     <p style={muted}>Placez les exposants sur les tables et le long des allées ; tout est au 0,5 m. <span style={{ color: `var(--ct-C-accent, ${C.accent})` }}>{etat}</span></p></div>
                 {vide && <div style={{ border: `1px dashed var(--cl-C-accent, ${C.accent})`, padding: 14, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
@@ -920,8 +920,8 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                 {msg && <p style={{ ...muted, margin: 0, color: msg.err ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})` }}>{msg.t}</p>}
                 {/* une seule ligne de commandes, toutes à la même hauteur */}
                 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                    <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...case_, paddingRight: 8, background: `var(--cb-C-bg, ${C.bg})`, colorScheme: "dark" }}>{editions.map((x, i) => <option key={x} value={x}>{x}{i === 0 ? " (en cours)" : ""}</option>)}</select>
-                    <div style={{ display: "inline-flex", gap: 6 }}>
+                    <select value={edition} onChange={(e) => setEdition(Number(e.target.value))} style={{ ...case_, paddingRight: 8, background: `var(--cb-C-bg, ${C.bg})`, colorScheme: "var(--cs-plan, dark)" as any }}>{editions.map((x, i) => <option key={x} value={x}>{x}{i === 0 ? " (en cours)" : ""}</option>)}</select>
+                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap", maxWidth: "100%" }}>
                         <button title="Placer les exposants" style={mode === "placer" ? caseActive : case_} onClick={() => { setMode("placer"); setChoix(new Set()); setAPlacer(null) }}>Placer les exposants</button>
                         <button title="Modifier la disposition (allées, rangées, repères)" style={mode === "disposer" ? caseActive : case_} onClick={() => { setMode("disposer"); setChoix(new Set()); setAPlacer(null) }}>Modifier la disposition</button>
                     </div>
@@ -937,7 +937,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                         else if (v === "fleche") ajouter({ t: "fleche" })
                         else if (v === "texte") ajouter({ t: "texte", w: 4, h: 1, l: "Texte" })
                         else if (v) ajouter({ t: "repere", w: 3, h: 2, l: v })
-                    }} style={{ ...case_, background: `var(--cb-C-bg, ${C.bg})`, colorScheme: "dark" }}>
+                    }} style={{ ...case_, background: `var(--cb-C-bg, ${C.bg})`, colorScheme: "var(--cs-plan, dark)" as any }}>
                         <option value="">+ Ajouter…</option>
                         <optgroup label="Salles"><option value="rangp">Rangée de petites tables (1,80)</option><option value="rangg">Rangée de grandes tables (2,25)</option><option value="allee">Allée vendeurs</option></optgroup>
                         <optgroup label="Terrain"><option value="allee4">Allée de 4 m</option></optgroup>
@@ -954,7 +954,7 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                 </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0, 1fr) 320px", gap: 12, alignItems: "start" }}>
+            <div style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0, 1fr)" : "minmax(0, 1fr) 320px", gap: 12, alignItems: "start" }}>
                 <div ref={cadreRef} tabIndex={0} onKeyDown={clavier} style={{ position: "relative", height: hauteur, background: ecran().fond, border: `1px solid var(--cl-C-line, ${C.line})`, outline: "none", overflow: "hidden", touchAction: "none" }}>
                     <svg ref={svgRef} width="100%" height="100%" viewBox={`${vue.x} ${vue.y} ${vue.w} ${(vue.w * taille.h) / taille.w}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} style={{ display: "block", userSelect: "none", cursor: aPlacer ? "crosshair" : "default" }}>
                         {mode === "disposer" && <Grille vue={vue} ratio={taille.h / taille.w} ech={ech} />}
