@@ -46,7 +46,7 @@ export async function preparerVoletsDepliant(client: any, url: string, edition: 
     const img: Record<string, string> = {}
     for (const k of "ABCDEF") {
         const blob = await (await fetch(r.img[k])).blob()
-        const up = await client.storage.from("semestriels").upload(`${dossier}/${k}.jpg`, blob, { contentType: "image/jpeg", upsert: true })
+        const up = await client.storage.from("semestriels").upload(`${dossier}/${k}.jpg`, blob, { cacheControl: "31536000", contentType: "image/jpeg", upsert: true })
         if (up.error) throw up.error
         img[k] = client.storage.from("semestriels").getPublicUrl(`${dossier}/${k}.jpg`).data.publicUrl
     }
@@ -75,6 +75,15 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
     const overlay = React.useRef<HTMLDivElement>(null)
     const [img, setImg] = React.useState<Record<string, string>>(IMG_2026)
     const [RATIO, setRatio] = React.useState(RATIO_2026)
+    // les images ne se chargent que lorsque le dépliant approche de l'écran (économise le quota de transfert)
+    const [proche, setProche] = React.useState(false)
+    React.useEffect(() => {
+        const el = ref.current
+        if (!el || typeof IntersectionObserver === "undefined") { setProche(true); return }
+        const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setProche(true); io.disconnect() } }, { rootMargin: "1500px 0px" })
+        io.observe(el)
+        return () => io.disconnect()
+    }, [])
     React.useEffect(() => {
         const client = sb()
         if (!client) return
@@ -98,7 +107,7 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
         document.addEventListener("fullscreenchange", fs)
         return () => { ro.disconnect(); window.removeEventListener("resize", maj); document.removeEventListener("fullscreenchange", fs) }
     }, [])
-    React.useEffect(() => { [..."ABCDEF"].forEach((k) => { const i = new Image(); i.src = img[k] }) }, [img])
+    React.useEffect(() => { if (proche) [..."ABCDEF"].forEach((k) => { const i = new Image(); i.src = img[k] }) }, [img, proche])
     React.useEffect(() => {
         if (!plein) return
         const h = (e: KeyboardEvent) => { if (e.key === "Escape") fermer(); else if (e.key === "ArrowRight") suivant(); else if (e.key === "ArrowLeft") precedent() }
@@ -117,7 +126,7 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
     const anim = "transform 950ms cubic-bezier(.62,.04,.24,1)"
     // au dos, les volets repliés passent derrière : on les masque une fois retournés (évite un liseré)
     const cache: React.CSSProperties = { opacity: retourne ? 0 : 1, transition: retourne ? `${anim}, opacity 0s linear 950ms` : anim }
-    const face = (k: string, dos = false): React.CSSProperties => ({ position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: dos ? "rotateY(180deg)" : "none", backgroundImage: `url(${img[k]})`, backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "var(--cb-3c4a3a, #3c4a3a)" })
+    const face = (k: string, dos = false): React.CSSProperties => ({ position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: dos ? "rotateY(180deg)" : "none", backgroundImage: proche ? `url(${img[k]})` : "none", backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "var(--cb-3c4a3a, #3c4a3a)" })
     const ombre = (actif: boolean, sens: "g" | "d"): React.CSSProperties => ({ position: "absolute", inset: 0, pointerEvents: "none", background: `linear-gradient(${sens === "g" ? "90deg" : "270deg"}, var(--cb-rgba-0-0-0-0, rgba(0,0,0,0)) 70%, var(--cb-rgba-0-0-0-0p22, rgba(0,0,0,0.22)))`, opacity: actif ? 1 : 0, transition: "opacity 950ms" })
 
     const suivant = () => setEtape((e) => (e + 1) % 4)
