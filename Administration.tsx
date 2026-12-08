@@ -747,16 +747,16 @@ function Sauvegarde() {
     const [etat, setEtat] = React.useState("")
     const [enCours, setEnCours] = React.useState(false)
     React.useEffect(() => { try { setDerniere(localStorage.getItem("acs-derniere-sauvegarde")) } catch (e) {} }, [])
-    // alerte dès la moitié d'une réserve gratuite (transfert Supabase ou Framer) sur le mois en cours
+    // alerte dès 80 % d'une réserve gratuite (transfert Supabase ou Framer) sur le mois en cours
     const [alerte, setAlerte] = React.useState("")
     React.useEffect(() => {
         sb()?.rpc("stats_site").then(({ data }: any) => {
             const m = (data?.mois || [])[0]
             if (!m || m.mois !== new Date().toISOString().slice(0, 7)) return
             const a: string[] = []
-            if (Number(m.base) >= LIMITES.supabaseTransfert / 2) a.push(`transfert Supabase ${taille(Number(m.base))} sur 5 Go`)
-            if (Number(m.site) >= LIMITES.framer / 2) a.push(`bande passante Framer ${taille(Number(m.site))} sur 50 Go`)
-            if (a.length) setAlerte(`Attention, plus de la moitié d’une réserve gratuite est utilisée ce mois-ci : ${a.join(" ; ")}. Voir les statistiques dans l’onglet Guide.`)
+            if (Number(m.base) >= LIMITES.supabaseTransfert * 0.8) a.push(`transfert Supabase ${taille(Number(m.base))} sur 5 Go`)
+            if (Number(m.site) >= LIMITES.framer * 0.8) a.push(`bande passante Framer ${taille(Number(m.site))} sur 50 Go`)
+            if (a.length) setAlerte(`Attention, plus de 80 % d’une réserve gratuite est utilisée ce mois-ci : ${a.join(" ; ")}. Voir les statistiques dans l’onglet Guide.`)
         })
     }, [])
     const jours = derniere ? Math.floor((Date.now() - new Date(derniere).getTime()) / 86400000) : null
@@ -1828,7 +1828,7 @@ function GestionSalon({ etroit }: { etroit: boolean }) {
                     <div>
                         <span style={label}>Page Salon · dépliant (PDF de 2 pages : recto puis verso)</span>
                         <FichierForm v={reg.depliant_url || ""} set={(u: string) => { setVoletsEtat(""); majRegs({ depliant_url: u || null, depliant_volets: null }) }} dossier="depliant" accept="application/pdf" />
-                        {reg.depliant_url && <div style={{ fontSize: 12, color: voletsEtat.startsWith("Volets") ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-mute, ${C.mute})`, marginTop: 6 }}>{reg.depliant_volets ? (JSON.stringify(reg.depliant_volets).includes("supabase.co") ? "Volets prêts : la page Salon affiche 6 images légères, pas le PDF. Pour économiser le quota Supabase, demander à Claude de les transférer sur Framer (une fois par nouveau dépliant)." : "Volets prêts et servis par Framer : ils ne comptent pas dans le quota Supabase.") : voletsEtat === "en cours" ? "Préparation des volets du dépliant…" : voletsEtat}</div>}
+                        {reg.depliant_url && <div style={{ fontSize: 12, color: voletsEtat.startsWith("Volets") ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-mute, ${C.mute})`, marginTop: 6 }}>{reg.depliant_volets ? (JSON.stringify(reg.depliant_volets.img || {}).includes("supabase.co") ? "Volets prêts, mais rangés dans le stockage Supabase (la publication automatique n’est pas encore réglée) : ils comptent dans le quota de transfert." : "Volets prêts et publiés automatiquement hors de Supabase : ils ne comptent pas dans le quota de transfert.") : voletsEtat === "en cours" ? "Préparation des volets du dépliant…" : voletsEtat}</div>}
                         <label style={{ display: "flex", gap: 10, alignItems: "center", cursor: "pointer", fontSize: 14, marginTop: 8 }}><input type="checkbox" checked={!!reg.depliant_publie} disabled={!reg.depliant_url} onChange={(e) => majReg("depliant_publie", e.target.checked)} style={{ width: 18, height: 18, flex: "none", accentColor: `var(--cb-C-accent, ${C.accent})` }} />Afficher ce dépliant sur la page Salon</label>
                     </div>
                 </div>

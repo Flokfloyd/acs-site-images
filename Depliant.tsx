@@ -42,6 +42,13 @@ async function voletsDuPdf(url: string): Promise<{ img: Record<string, string>; 
 // La page Salon n'affiche plus que ces images (environ 1 Mo) au lieu de télécharger le PDF (environ 10 Mo) à chaque visite.
 export async function preparerVoletsDepliant(client: any, url: string, edition: number): Promise<{ img: Record<string, string>; ratio: number }> {
     const r = await voletsDuPdf(url)
+    // d'abord vers le dépôt d'images du site (servi gratuitement par jsDelivr, hors quota Supabase)
+    try {
+        const volets = Object.fromEntries([..."ABCDEF"].map((k) => [k, r.img[k].split(",")[1]]))
+        const { data, error } = await client.functions.invoke("publier-depliant", { body: { edition, volets } })
+        if (!error && data?.img?.A) return { img: data.img, ratio: r.ratio }
+    } catch (e) {}
+    // sinon (fonction pas encore réglée) : rangement dans le stockage Supabase, comme avant
     const dossier = `depliant/volets-${edition}-${Date.now()}`
     const img: Record<string, string> = {}
     for (const k of "ABCDEF") {
