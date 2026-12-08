@@ -577,11 +577,11 @@ function PaveDate({ e, vert, etroit }: { e: any; vert: boolean; etroit: boolean 
 function ListeParticipants({ liste, total }: { liste?: any[] | "…"; total: number }) {
     const titre = `${total} personne${total > 1 ? "s" : ""} inscrite${total > 1 ? "s" : ""}`
     const nom: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 6, boxSizing: "border-box", minHeight: 34, padding: "5px 12px", fontSize: 14, background: `var(--cb-C-panel2, ${C.panel2})`, border: `1px solid var(--cl-C-line, ${C.line})` }
-    if (!liste || liste === "…") return <div style={{ marginTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 12 }}><Squelette lignes={1} /></div>
+    if (!liste || liste === "…") return <div style={{ margin: "14px 0 16px", borderTop: `1px solid var(--cl-C-line, ${C.line})`, padding: "12px 0" }}><Squelette lignes={1} /></div>
     const visibles = liste.filter((p: any) => p.moi || (!p.masque && p.nom))
     const caches = liste.filter((p: any) => !p.moi && (p.masque || !p.nom)).reduce((n: number, p: any) => n + (p.personnes || 1), 0)
     return (
-        <div style={{ marginTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})`, paddingTop: 12 }}>
+        <div style={{ margin: "14px 0 16px", borderTop: `1px solid var(--cl-C-line, ${C.line})`, borderBottom: `1px solid var(--cl-C-line, ${C.line})`, padding: "12px 0 14px" }}>
             <p style={{ margin: "0 0 10px", fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: `var(--ct-C-mute, ${C.mute})` }}>{titre}</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {visibles.map((p: any, i: number) => <span key={i} style={{ ...nom, ...(p.moi ? { border: `1px solid var(--cl-C-accent, ${C.accent})` } : {}) }}>{p.moi ? "Vous" : p.nom}{p.personnes > 1 && <span style={{ fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>· {p.personnes} pers.</span>}</span>)}
