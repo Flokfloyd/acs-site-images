@@ -1378,14 +1378,17 @@ export default function CarteMonde(props) {
                 })()}
             </svg>
             {aide && !etroit && <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", background: "var(--cb-rgba-29-22-18-0p82, rgba(29,22,18,0.82))", color: "var(--ct-ffffff, #fff)", fontFamily: sans, fontSize: 13, padding: "6px 12px", pointerEvents: "none", whiteSpace: "nowrap" }}>Cliquez sur la carte (ou Ctrl + molette) pour zoomer</div>}
-            <div style={{ position: "absolute", bottom: 10, right: Math.max(0, (sw - w) / 2), display: "flex", flexDirection: "row", gap: 6 }}>
-                {bouton("+", "Zoomer", () => zoomer(1.8), vue.w <= WMIN + 0.5)}
-                {bouton("−", "Dézoomer", () => zoomer(1 / 1.8), !zoomee)}
-                {bouton("⤢", etroit ? "Revenir à la vue de départ" : "Voir le monde entier", () => setVue(VUE0), !zoomee && Math.abs(vue.x - VUE0.x) < 1)}
-            </div>
         </div>
-            <div style={{ fontFamily: sans, fontSize: 11.5, color: encre, opacity: 0.55, marginTop: 6, textAlign: "right" }}>
-                {etroit ? "Pincez pour zoomer, glissez pour vous déplacer" : "Cliquez puis molette (ou Ctrl + molette) pour zoomer, cliquer-glisser pour se déplacer"}
+            {/* sous la carte : boutons de zoom à gauche, aide à droite, alignés en bas sur la colonne */}
+            <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, marginTop: 8 }}>
+                <div style={{ display: "flex", flexDirection: "row", gap: 6, flex: "none" }}>
+                    {bouton("+", "Zoomer", () => zoomer(1.8), vue.w <= WMIN + 0.5)}
+                    {bouton("−", "Dézoomer", () => zoomer(1 / 1.8), !zoomee)}
+                    {bouton("⤢", etroit ? "Revenir à la vue de départ" : "Voir le monde entier", () => setVue(VUE0), !zoomee && Math.abs(vue.x - VUE0.x) < 1)}
+                </div>
+                <div style={{ fontFamily: sans, fontSize: 11.5, lineHeight: 1.3, color: encre, opacity: 0.55, textAlign: "right" }}>
+                    {etroit ? "Pincez pour zoomer, glissez pour vous déplacer" : "Cliquez puis molette (ou Ctrl + molette) pour zoomer, cliquer-glisser pour se déplacer"}
+                </div>
             </div>
     </>
     )
