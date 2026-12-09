@@ -856,7 +856,7 @@ function Affichage() {
             <h3 style={{ ...h2, fontSize: 20 }}>Affichage</h3>
             <p style={{ ...muted, marginBottom: 16 }}>Choisissez l’apparence du site sur cet appareil. Le changement est immédiat et retenu pour vos prochaines visites.</p>
             <div role="group" aria-label="Thème d’affichage" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                {choix("sombre", "Sombre (par défaut)")}
+                {choix("sombre", "Sombre")}
                 {choix("clair", "Clair")}
             </div>
         </div>

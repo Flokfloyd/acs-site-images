@@ -1178,17 +1178,22 @@ function Especes({ n, l, q, source }: { n: string; l: [string, number, number, s
  * @framerSupportedLayoutWidth any
  * @framerSupportedLayoutHeight auto
  */
+const FONDU = "linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%)"
+const PARALLELES = [23.44, 0, -23.44]   // tropique du Cancer, équateur, tropique du Capricorne
+
 export default function CarteMonde(props) {
     const { encre = "#1d1612", vert = "#4a7a36", accent = "#b5543a", fond = "#efe6d6" } = props
     const carteFond = "#f6f0e6", trait = "rgba(29,22,18,0.16)"
     const ref = React.useRef<HTMLDivElement>(null)
     const [w, setW] = React.useState(1000)
+    const [sw, setSw] = React.useState(1000)   // largeur de la carte (plus large que la colonne sur grand écran)
     React.useEffect(() => {
         const el = ref.current
         if (!el) return
-        const ro = new ResizeObserver(() => setW(el.clientWidth))
+        const maj = () => { setW(el.clientWidth); setSw(svgRef.current?.clientWidth || el.clientWidth) }
+        const ro = new ResizeObserver(maj)
         ro.observe(el)
-        setW(el.clientWidth)
+        maj()
         return () => ro.disconnect()
     }, [])
     const [cat, setCat] = React.useState<"Tous" | Cat>("Tous")
@@ -1208,7 +1213,7 @@ export default function CarteMonde(props) {
     const choisir = (n: string) => { setSel((s) => (s === n ? null : n)); setSuggOuv(false) }
     const r = etroit ? (visibles.length > 120 ? 4.2 : 5) : visibles.length > 120 ? 3.5 : 4.4
     // ---- Vue zoomable (molette, pincement, glisser, boutons + / −)
-    const BX = 0, BY = 4, BW = 1000, BH = 446
+    const BX = 0, BY = -16, BW = 1000, BH = 466
     type Vue = { x: number; y: number; w: number }
     // sur téléphone, cadre plus haut (presque carré) ouvert sur l'Atlantique, qu'on fait glisser
     const R = etroit ? 0.9 : BH / BW
@@ -1348,11 +1353,15 @@ export default function CarteMonde(props) {
     )
     const zoomee = vue.w < WMAX - 1
     const deplacable = vue.w < BW - 1
-    const carte = (
-        <div style={{ position: "relative", border: `1px solid ${trait}`, background: fond, overflow: "hidden" }}>
+    // sans cadre : la carte se fond dans la section et déborde un peu de la colonne sur grand écran ; bords en fondu
+    const carte = (<>
+        <div style={{ position: "relative", overflow: "hidden", marginLeft: etroit ? 0 : "min(0px, max(-110px, calc((100% - 100vw) / 2 + 24px)))", marginRight: etroit ? 0 : "min(0px, max(-110px, calc((100% - 100vw) / 2 + 24px)))" }}>
             <svg ref={svgRef} viewBox={`${vue.x} ${vue.y} ${vue.w} ${vue.w * R}`} onPointerDown={pDown} onPointerMove={pMove} onPointerUp={pUp} onPointerCancel={pUp} onPointerLeave={(e) => { actifRef.current = false; if (e.pointerType === "mouse") pUp(e) }}
-                style={{ width: "100%", height: "auto", display: "block", touchAction: zoomee ? "none" : "pan-y", cursor: deplacable ? "grab" : "default", userSelect: "none" }}
+                style={{ width: "100%", height: "auto", display: "block", touchAction: zoomee ? "none" : "pan-y", cursor: deplacable ? "grab" : "default", userSelect: "none", WebkitMaskImage: FONDU, maskImage: FONDU, WebkitMaskComposite: "source-in", maskComposite: "intersect" } as React.CSSProperties}
                 role="img" aria-label="Carte du monde des régions d'origine de genres de cactus, succulentes et bulbes">
+                {/* équateur et tropiques : la plupart des succulentes vivent dans les zones sèches autour des tropiques */}
+                {PARALLELES.map((la) => { const [, y] = pt(0, la), m = sw > w ? (sw - w) / 2 / sw : 0
+                    return <line key={la} x1={vue.x + vue.w * m} x2={vue.x + vue.w * (1 - m)} y1={y} y2={y} stroke={encre} strokeOpacity={la === 0 ? 0.22 : 0.18} strokeWidth={1} strokeDasharray="2 5" vectorEffect="non-scaling-stroke" style={{ pointerEvents: "none" }} /> })}
                 <path d={COTE_MONDE} fill="none" stroke={encre} strokeOpacity={0.8} strokeWidth={1} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                 {infos && typeof infos === "object" && infos.pts.map(([lo, la], i) => {
                     const [x, y] = pt(lo, la)
@@ -1374,10 +1383,11 @@ export default function CarteMonde(props) {
                 {bouton("−", "Dézoomer", () => zoomer(1 / 1.8), !zoomee)}
                 {bouton("⤢", etroit ? "Revenir à la vue de départ" : "Voir le monde entier", () => setVue(VUE0), !zoomee && Math.abs(vue.x - VUE0.x) < 1)}
             </div>
-            <div style={{ position: "absolute", left: 10, bottom: 8, fontFamily: sans, fontSize: 11.5, color: encre, opacity: 0.6, pointerEvents: "none" }}>
+        </div>
+            <div style={{ fontFamily: sans, fontSize: 11.5, color: encre, opacity: 0.55, marginTop: 6, textAlign: "right" }}>
                 {etroit ? "Pincez pour zoomer, glissez pour vous déplacer" : "Cliquez puis molette (ou Ctrl + molette) pour zoomer, cliquer-glisser pour se déplacer"}
             </div>
-        </div>
+    </>
     )
 
     const recherche = (
