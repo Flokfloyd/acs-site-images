@@ -1489,7 +1489,7 @@ function Annuaire() {
     for (const f of hors) { const d = (f.code_postal || "??").slice(0, 2); parDept.set(d, [...(parDept.get(d) || []), f]) }
     const etroit = w < 820
     const allumees = new Set(filtres.filter(surCarte).map(cle))
-    const infos = survol ? communes.get(survol) : null
+    const infosCle = survol || commune, infos = infosCle ? communes.get(infosCle) : null
 
     const carte = (
         <div style={{ position: "relative", flex: etroit ? "none" : "1.3 1 0", width: etroit ? "100%" : undefined, minWidth: 0, overflow: "visible" }}>
@@ -1502,7 +1502,7 @@ function Annuaire() {
                 <g clipPath="url(#annu-cadre)">{VOISINS.map(([d, chemin]) => <path key={d} d={chemin} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.3} strokeWidth={0.8} strokeDasharray="3 2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />)}</g>
                 <path d={COTE_VOISINS} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" clipPath="url(#annu-cadre)" />
                 <path d={COTE} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" clipPath="url(#annu-cadre)" />
-                {[...communes.entries()].map(([k, c]) => {
+                <g clipPath="url(#annu-cadre)">{[...communes.entries()].map(([k, c]) => {
                     const actif = commune === k, eteint = !allumees.has(k)
                     return (
                         <g key={k} style={{ cursor: "pointer" }} onClick={() => setCommune(actif ? null : k)} onMouseEnter={() => setSurvol(k)} onMouseLeave={() => setSurvol(null)}>
@@ -1510,15 +1510,18 @@ function Annuaire() {
                             <circle cx={c.x} cy={c.y} r={(2.4 + 1 * Math.sqrt(c.n - 1)) * z} fill={actif ? "#d9805f" : CH.accent} style={{ fill: actif ? "#d9805f" : `var(--ct-C-accent, ${CH.accent})`, stroke: `var(--cb-C-bg, ${CH.bg})` }} fillOpacity={eteint ? 0.2 : 0.95} stroke={CH.bg} strokeWidth={0.5 * z} />
                         </g>
                     )
-                })}
-                {infos && (() => {
-                    // nom de la commune : placé pour rester entier dans le cadre de la carte (la carte ne bouge pas)
-                    const t = `${infos.ville}${infos.n > 1 ? ` · ${infos.n}` : ""}`, larg = (t.length * 3.5 + 2) * z
-                    const x = Math.min(Math.max(infos.x + 4 * z, vue[0] + 2 * z), vue[0] + vue[2] - 2 * z - larg), y = infos.y - 4 * z < vue[1] + 8 * z ? infos.y + 10 * z : infos.y - 4 * z
-                    return <text x={x} y={y} fontFamily="Poppins, sans-serif" fontSize={6 * z} fontWeight={600} fill={CH.txt} stroke={CH.bg} strokeWidth={2 * z} paintOrder="stroke" style={{ pointerEvents: "none", fill: `var(--ct-C-txt, ${CH.txt})`, stroke: `var(--cb-C-bg, ${CH.bg})` }}>{t}</text>
-                })()}
+                })}</g>
+                {survol && communes.get(survol) && (() => { const c = communes.get(survol)!; return <circle cx={c.x} cy={c.y} r={(2.4 + Math.sqrt(c.n - 1) + 2.2) * z} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})`, pointerEvents: "none" }} strokeOpacity={0.8} strokeWidth={0.7 * z} /> })()}
             </svg>
-            {z < 0.98 && <button type="button" onClick={() => setCommune(null)} style={{ ...small(), position: "absolute", top: 8, right: 8, padding: "5px 10px", fontSize: 12, background: `var(--cb-C-panel, ${C.panel})` }}>Vue d’ensemble</button>}
+            {infos && infosCle && <div style={{ position: "absolute", left: 10, bottom: 10, maxWidth: "calc(100% - 20px)", display: "flex", alignItems: "stretch" }}>
+                {infos && infosCle && <div aria-live="polite" style={{ minWidth: 0, pointerEvents: "none", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: etroit ? "7px 11px" : "9px 14px", display: "flex", flexDirection: "column", gap: 2 }}>
+                <span style={{ fontFamily: serif, fontSize: etroit ? 16 : 19, fontWeight: 600, lineHeight: 1.2, color: `var(--ct-C-txt, ${C.txt})`, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{infos.ville}</span>
+                <span style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap" }}>{NOM_DEPT[infosCle.slice(0, 2)] || infosCle.slice(0, 2)} · {infos.n} adhérent{infos.n > 1 ? "s" : ""}</span>
+                </div>}
+                {commune && z < 0.98 && <button type="button" onClick={() => setCommune(null)} title="Vue d’ensemble" aria-label="Vue d’ensemble" style={{ flex: "none", width: etroit ? 40 : 46, marginLeft: -1, display: "inline-flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: "pointer", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, color: `var(--ct-C-txt, ${C.txt})` }}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
+                </button>}
+            </div>}
             </div>
         </div>
     )
