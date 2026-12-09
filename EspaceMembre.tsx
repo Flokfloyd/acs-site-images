@@ -1228,6 +1228,7 @@ export async function localiserAdherent(row: any, ancien: any) {
 // ---------- Annuaire des adhérents : carte de la Bretagne + liste ----------
 type Fiche = { id: string; prenom?: string; nom?: string; conjoint?: string; email: string; telephone?: string; code_postal?: string; ville?: string; lat?: number; lon?: number }
 const DEPTS_BZH = ["22", "29", "35", "44", "56"]
+const VUE_BASE = [-24, -24, 344, 252]
 const DEPTS_VOISINS = ["50", "53", "49", "85"]   // départements limitrophes, aussi placés sur la carte
 const NOM_DEPT: Record<string, string> = { "22": "Côtes-d’Armor", "29": "Finistère", "35": "Ille-et-Vilaine", "44": "Loire-Atlantique", "56": "Morbihan", "49": "Maine-et-Loire", "50": "Manche", "53": "Mayenne", "72": "Sarthe", "85": "Vendée", "14": "Calvados", "76": "Seine-Maritime" }
 const sansAccent = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -1437,13 +1438,40 @@ function Annuaire() {
     const [w, setW] = React.useState(900)
     React.useEffect(() => { client.rpc("annuaire").then(({ data, error }: any) => { if (error) setErr(error.message); else setListe(data ?? []) }) }, [])
     // tracé de la côte bretonne (≈ 60 Ko) chargé seulement à l’ouverture de l’annuaire
-    const [geo, setGeo] = React.useState<{ COTE: string; pt: (lon: number, lat: number) => [number, number]; VOISINS: [string, string, number, number][]; COTE_VOISINS: string } | null>(null)
-    React.useEffect(() => { import("./CarteBretagne.tsx").then((m: any) => setGeo({ COTE: m.COTE, pt: m.pt, VOISINS: m.VOISINS || [], COTE_VOISINS: m.COTE_VOISINS || "" })) }, [])
+    const [geo, setGeo] = React.useState<{ COTE: string; pt: (lon: number, lat: number) => [number, number]; VOISINS: [string, string, number, number][]; COTE_VOISINS: string; DEPTS: Record<string, [number, number, number, number, string]> } | null>(null)
+    React.useEffect(() => { import("./CarteBretagne.tsx").then((m: any) => setGeo({ COTE: m.COTE, pt: m.pt, VOISINS: m.VOISINS || [], COTE_VOISINS: m.COTE_VOISINS || "", DEPTS: m.DEPTS_BZH_GEO || {} })) }, [])
+    // zoom automatique sur le département breton de la commune choisie (animation du cadrage, la carte de base ne change pas)
+    const [vue, setVue] = React.useState<number[]>(VUE_BASE)
+    const vueRef = React.useRef<number[]>(VUE_BASE)
+    React.useEffect(() => {
+        const bx = commune && geo ? geo.DEPTS[commune.slice(0, 2)] : null
+        let cible = VUE_BASE
+        if (bx) {
+            const m = 10, R = VUE_BASE[2] / VUE_BASE[3]
+            let w = bx[2] - bx[0] + 2 * m, h = bx[3] - bx[1] + 2 * m
+            if (w / h < R) w = h * R; else h = w / R
+            cible = [(bx[0] + bx[2]) / 2 - w / 2, (bx[1] + bx[3]) / 2 - h / 2, w, h]
+        }
+        const depart = vueRef.current
+        if (depart.every((v, i) => Math.abs(v - cible[i]) < 0.01)) return
+        const calme = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+        if (calme) { vueRef.current = cible; setVue(cible); return }
+        let raf = 0; const t0 = performance.now(), duree = 650
+        const pas = (t: number) => {
+            const p = Math.min(1, (t - t0) / duree), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
+            const v = depart.map((a, i) => a + (cible[i] - a) * e)
+            vueRef.current = v; setVue(v)
+            if (p < 1) raf = requestAnimationFrame(pas)
+        }
+        raf = requestAnimationFrame(pas)
+        return () => cancelAnimationFrame(raf)
+    }, [commune, geo])
     React.useEffect(() => { const el = ref.current; if (!el) return; const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth); return () => ro.disconnect() }, [liste, geo])
 
     if (err) return <div style={box}><p style={{ ...muted, color: `var(--ct-C-danger, ${C.danger})` }}>{err}</p></div>
     if (!liste || !geo) return <div style={box}><Squelette lignes={8} hauteur={320} /></div>
-    const { COTE, pt, VOISINS, COTE_VOISINS } = geo
+    const { COTE, pt, VOISINS, COTE_VOISINS, DEPTS } = geo
+    const z = vue[2] / VUE_BASE[2]   // échelle : points et textes gardent la même taille à l’écran
 
     const cle = (f: Fiche) => `${f.code_postal || ""} ${f.ville || ""}`
     const bzh = (f: Fiche) => DEPTS_BZH.includes((f.code_postal || "").slice(0, 2))
@@ -1466,27 +1494,31 @@ function Annuaire() {
     const carte = (
         <div style={{ position: "relative", flex: etroit ? "none" : "1.3 1 0", width: etroit ? "100%" : undefined, minWidth: 0, overflow: "visible" }}>
             <div style={{ width: "100%", aspectRatio: "344 / 252", position: "relative", overflow: "visible" }}>
-            <svg viewBox="-24 -24 344 252" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", overflow: "visible" }} role="img" aria-label="Carte des adhérents en Bretagne">
-                <clipPath id="annu-cadre"><rect x={-24} y={-24} width={344} height={252} /></clipPath>
+            <svg viewBox={vue.map((v) => v.toFixed(2)).join(" ")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", overflow: "visible" }} role="img" aria-label="Carte des adhérents en Bretagne">
+                <clipPath id="annu-cadre"><rect x={vue[0]} y={vue[1]} width={vue[2]} height={vue[3]} /></clipPath>
+                {commune && DEPTS[commune.slice(0, 2)] && <g clipPath="url(#annu-cadre)" style={{ pointerEvents: "none" }} opacity={Math.min(1, (1 - z) / 0.4)}>
+                    <path d={DEPTS[commune.slice(0, 2)][4]} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.6} strokeWidth={1} strokeDasharray="4 3" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                </g>}
                 <g clipPath="url(#annu-cadre)">{VOISINS.map(([d, chemin]) => <path key={d} d={chemin} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.3} strokeWidth={0.8} strokeDasharray="3 2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />)}</g>
                 <path d={COTE_VOISINS} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" clipPath="url(#annu-cadre)" />
-                <path d={COTE} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path d={COTE} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" clipPath="url(#annu-cadre)" />
                 {[...communes.entries()].map(([k, c]) => {
                     const actif = commune === k, eteint = !allumees.has(k)
                     return (
                         <g key={k} style={{ cursor: "pointer" }} onClick={() => setCommune(actif ? null : k)} onMouseEnter={() => setSurvol(k)} onMouseLeave={() => setSurvol(null)}>
-                            <circle cx={c.x} cy={c.y} r={7} fill="transparent" />
-                            <circle cx={c.x} cy={c.y} r={2.4 + 1 * Math.sqrt(c.n - 1)} fill={actif ? "#d9805f" : CH.accent} style={{ fill: actif ? "#d9805f" : `var(--ct-C-accent, ${CH.accent})`, stroke: `var(--cb-C-bg, ${CH.bg})` }} fillOpacity={eteint ? 0.2 : 0.95} stroke={CH.bg} strokeWidth={0.5} />
+                            <circle cx={c.x} cy={c.y} r={7 * z} fill="transparent" />
+                            <circle cx={c.x} cy={c.y} r={(2.4 + 1 * Math.sqrt(c.n - 1)) * z} fill={actif ? "#d9805f" : CH.accent} style={{ fill: actif ? "#d9805f" : `var(--ct-C-accent, ${CH.accent})`, stroke: `var(--cb-C-bg, ${CH.bg})` }} fillOpacity={eteint ? 0.2 : 0.95} stroke={CH.bg} strokeWidth={0.5 * z} />
                         </g>
                     )
                 })}
                 {infos && (() => {
                     // nom de la commune : placé pour rester entier dans le cadre de la carte (la carte ne bouge pas)
-                    const t = `${infos.ville}${infos.n > 1 ? ` · ${infos.n}` : ""}`, larg = t.length * 3.5 + 2
-                    const x = Math.min(Math.max(infos.x + 4, -22), 318 - larg), y = infos.y - 4 < -16 ? infos.y + 10 : infos.y - 4
-                    return <text x={x} y={y} fontFamily="Poppins, sans-serif" fontSize={6} fontWeight={600} fill={CH.txt} stroke={CH.bg} strokeWidth={2} paintOrder="stroke" style={{ pointerEvents: "none", fill: `var(--ct-C-txt, ${CH.txt})`, stroke: `var(--cb-C-bg, ${CH.bg})` }}>{t}</text>
+                    const t = `${infos.ville}${infos.n > 1 ? ` · ${infos.n}` : ""}`, larg = (t.length * 3.5 + 2) * z
+                    const x = Math.min(Math.max(infos.x + 4 * z, vue[0] + 2 * z), vue[0] + vue[2] - 2 * z - larg), y = infos.y - 4 * z < vue[1] + 8 * z ? infos.y + 10 * z : infos.y - 4 * z
+                    return <text x={x} y={y} fontFamily="Poppins, sans-serif" fontSize={6 * z} fontWeight={600} fill={CH.txt} stroke={CH.bg} strokeWidth={2 * z} paintOrder="stroke" style={{ pointerEvents: "none", fill: `var(--ct-C-txt, ${CH.txt})`, stroke: `var(--cb-C-bg, ${CH.bg})` }}>{t}</text>
                 })()}
             </svg>
+            {z < 0.98 && <button type="button" onClick={() => setCommune(null)} style={{ ...small(), position: "absolute", top: 8, right: 8, padding: "5px 10px", fontSize: 12, background: `var(--cb-C-panel, ${C.panel})` }}>Vue d’ensemble</button>}
             </div>
         </div>
     )
