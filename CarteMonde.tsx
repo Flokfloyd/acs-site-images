@@ -1378,7 +1378,7 @@ export default function CarteMonde(props) {
                 })()}
             </svg>
             {aide && !etroit && <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", background: "var(--cb-rgba-29-22-18-0p82, rgba(29,22,18,0.82))", color: "var(--ct-ffffff, #fff)", fontFamily: sans, fontSize: 13, padding: "6px 12px", pointerEvents: "none", whiteSpace: "nowrap" }}>Cliquez sur la carte (ou Ctrl + molette) pour zoomer</div>}
-            <div style={{ position: "absolute", top: 10, right: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+            <div style={{ position: "absolute", bottom: 10, right: Math.max(0, (sw - w) / 2), display: "flex", flexDirection: "row", gap: 6 }}>
                 {bouton("+", "Zoomer", () => zoomer(1.8), vue.w <= WMIN + 0.5)}
                 {bouton("−", "Dézoomer", () => zoomer(1 / 1.8), !zoomee)}
                 {bouton("⤢", etroit ? "Revenir à la vue de départ" : "Voir le monde entier", () => setVue(VUE0), !zoomee && Math.abs(vue.x - VUE0.x) < 1)}
