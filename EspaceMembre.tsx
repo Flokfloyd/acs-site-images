@@ -1438,11 +1438,15 @@ function Annuaire() {
     const [w, setW] = React.useState(900)
     // nom de commune : en grand sur une ligne tant qu’il tient dans la largeur disponible, sinon plus petit sur deux lignes
     const nomRef = React.useRef<HTMLSpanElement>(null)
-    const [nomCompact, setNomCompact] = React.useState(false)
-    React.useLayoutEffect(() => { setNomCompact(false) }, [survol, commune, w])
+    // null : taille normale ; un nombre : taille réduite pour tenir pile sur une ligne ; "2l" : trop long, deux lignes
+    const [nomTaille, setNomTaille] = React.useState<number | "2l" | null>(null)
+    React.useLayoutEffect(() => { setNomTaille(null) }, [survol, commune, w])
     React.useLayoutEffect(() => {
         const el = nomRef.current
-        if (el && !nomCompact && el.scrollWidth > el.clientWidth + 1) setNomCompact(true)
+        if (!el || nomTaille !== null || el.scrollWidth <= el.clientWidth + 1) return
+        const base = parseFloat(getComputedStyle(el).fontSize) || 19
+        const t = Math.floor(base * (el.clientWidth / el.scrollWidth) * 0.97 * 10) / 10
+        setNomTaille(t >= 13 ? t : "2l")
     })
     React.useEffect(() => { client.rpc("annuaire").then(({ data, error }: any) => { if (error) setErr(error.message); else setListe(data ?? []) }) }, [])
     // tracé de la côte bretonne (≈ 60 Ko) chargé seulement à l’ouverture de l’annuaire
@@ -1560,8 +1564,8 @@ function Annuaire() {
                 {commune && <button type="button" onClick={() => setCommune(null)} title="Voir tout le monde" aria-label="Voir tout le monde" style={{ flex: "none", width: etroit ? 44 : 50, alignSelf: "stretch", display: "inline-flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: "pointer", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, color: `var(--ct-C-txt, ${C.txt})` }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
                 </button>}
-                {infos && infosCle ? <div aria-live="polite" style={{ minWidth: 0, flex: "0 1 auto", overflow: "hidden", marginLeft: commune ? -1 : 0, pointerEvents: "none", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: etroit ? "7px 11px" : "4px 14px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 2 }}>
-                {(() => { const long = nomCompact; return <span ref={nomRef} style={{ fontFamily: serif, fontSize: long ? (etroit ? 14 : 14.5) : (etroit ? 16 : 19), fontWeight: 600, lineHeight: long ? 1.08 : 1.2, color: `var(--ct-C-txt, ${C.txt})`, ...(long ? { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflowWrap: "anywhere" } : { display: "block", whiteSpace: "nowrap" }), overflow: "hidden" } as React.CSSProperties}>{infos.ville}</span> })()}
+                {infos && infosCle ? <div aria-live="polite" style={{ minWidth: 0, flex: "1 1 auto", overflow: "hidden", marginLeft: commune ? -1 : 0, pointerEvents: "none", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: etroit ? "7px 11px" : "4px 14px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 2 }}>
+                {(() => { const long = nomTaille === "2l"; return <span ref={nomRef} style={{ fontFamily: serif, fontSize: long ? (etroit ? 14 : 14.5) : typeof nomTaille === "number" ? nomTaille : (etroit ? 16 : 19), fontWeight: 600, lineHeight: long ? 1.08 : 1.2, color: `var(--ct-C-txt, ${C.txt})`, ...(long ? { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflowWrap: "anywhere" } : { display: "block", whiteSpace: "nowrap" }), overflow: "hidden" } as React.CSSProperties}>{infos.ville}</span> })()}
                 <span style={{ fontSize: 12, lineHeight: 1.25, flex: "none", color: `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>({infosCle.slice(0, 2)}) · {infos.n} adhérent{infos.n > 1 ? "s" : ""}</span>
                 </div>
                     : !commune && <p style={{ ...muted, fontSize: 13, margin: 0, alignSelf: "center" }}>Cliquez sur un point de la carte pour voir qui habite dans la commune.</p>}
