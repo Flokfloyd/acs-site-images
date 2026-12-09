@@ -1535,15 +1535,14 @@ function Annuaire() {
     const cote = (
         <div style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 14 }}>
             <h3 style={{ ...h2, fontSize: 24, margin: 0 }}>Annuaire des adhérents</h3>
-            <p style={muted}>Pour échanger des plantes, covoiturer vers une sortie ou trouver un adhérent près de chez vous. Ces coordonnées sont réservées aux adhérents : merci de ne pas les diffuser.</p>
+            <p style={{ ...muted, fontSize: 13, lineHeight: 1.5 }}>Pour échanger des plantes, covoiturer ou trouver un adhérent près de chez vous. Merci de ne pas diffuser les coordonnées.</p>
             <input style={input} placeholder="Rechercher un nom ou une commune…" value={q} onChange={(e) => { setQ(e.target.value); setCommune(null) }} />
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1, background: `var(--cb-C-line, ${C.line})`, border: `1px solid var(--cl-C-line, ${C.line})` }}>
                 {[[liste.length, "adhérents"], [liste.filter(bzh).length, "en Bretagne"], [communes.size, "communes"]].map(([n, t]) => <div key={t as string} style={{ background: `var(--cb-C-panel, ${C.panel})`, padding: "12px 14px" }}><div style={{ fontFamily: serif, fontSize: 24, fontWeight: 600 }}>{n}</div><div style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12 }}>{t}</div></div>)}
             </div>
             {/* une seule ligne : Voir tout le monde | vue d’ensemble (si zoom) | nom de la commune survolée ou choisie */}
             <div style={etroit ? { display: "flex", alignItems: "stretch", minHeight: 58, minWidth: 0 } : { display: "flex", alignItems: "stretch", height: 62, minWidth: 0 }}>
-                {commune && <button style={{ ...small(), flex: "none", padding: "4px 12px", lineHeight: 1.25, textAlign: "left" }} onClick={() => setCommune(null)}>Voir tout<br />le monde</button>}
-                {commune && z < 0.98 && <button type="button" onClick={() => setCommune(null)} title="Vue d’ensemble" aria-label="Vue d’ensemble" style={{ flex: "none", width: etroit ? 40 : 46, marginLeft: -1, alignSelf: "stretch", display: "inline-flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: "pointer", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, color: `var(--ct-C-txt, ${C.txt})` }}>
+                {commune && <button type="button" onClick={() => setCommune(null)} title="Voir tout le monde" aria-label="Voir tout le monde" style={{ flex: "none", width: etroit ? 44 : 50, alignSelf: "stretch", display: "inline-flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: "pointer", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, color: `var(--ct-C-txt, ${C.txt})` }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
                 </button>}
                 {infos && infosCle ? <div aria-live="polite" style={{ minWidth: 0, flex: "0 1 auto", overflow: "hidden", marginLeft: commune ? -1 : 0, pointerEvents: "none", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: etroit ? "7px 11px" : "4px 14px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 2 }}>
