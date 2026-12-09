@@ -1435,6 +1435,17 @@ function Annuaire() {
     const [commune, setCommune] = React.useState<string | null>(null)
     const [survol, setSurvol] = React.useState<string | null>(null)
     const ref = React.useRef<HTMLDivElement>(null)
+    // encadré du nom de ville : son bas s’aligne sur le bas de la colonne de gauche (bouton « Voir tout le monde » ou texte d’aide)
+    const carteRef = React.useRef<HTMLDivElement>(null), coteRef = React.useRef<HTMLDivElement>(null)
+    const [basCote, setBasCote] = React.useState(10)
+    const basCoteRef = React.useRef(10)
+    React.useLayoutEffect(() => {
+        const a = carteRef.current?.getBoundingClientRect(), b = coteRef.current?.getBoundingClientRect()
+        if (!a || !b) return
+        const v = Math.round(a.bottom - b.bottom)
+        basCoteRef.current = v
+        if (v !== basCote) setBasCote(v)
+    })
     const [w, setW] = React.useState(900)
     React.useEffect(() => { client.rpc("annuaire").then(({ data, error }: any) => { if (error) setErr(error.message); else setListe(data ?? []) }) }, [])
     // tracé de la côte bretonne (≈ 60 Ko) chargé seulement à l’ouverture de l’annuaire
@@ -1447,10 +1458,14 @@ function Annuaire() {
         const bx = commune && geo ? geo.DEPTS[commune.slice(0, 2)] : null
         let cible = VUE_BASE
         if (bx) {
+            // sur ordinateur, l’encadré du nom couvre le bas de la carte : on garde le département dans la partie haute
+            const svg = carteRef.current?.querySelector("svg"), hs = svg?.getBoundingClientRect().height || 0
+            const large = (ref.current?.clientWidth || 0) >= 820
+            const f = large && hs > 0 ? Math.min(0.3, Math.max(0, (66 + Math.max(0, basCoteRef.current)) / hs)) : 0
             const m = 10, R = VUE_BASE[2] / VUE_BASE[3]
-            let w = bx[2] - bx[0] + 2 * m, h = bx[3] - bx[1] + 2 * m
+            let w = bx[2] - bx[0] + 2 * m, h = (bx[3] - bx[1] + 2 * m) / (1 - f)
             if (w / h < R) w = h * R; else h = w / R
-            cible = [(bx[0] + bx[2]) / 2 - w / 2, (bx[1] + bx[3]) / 2 - h / 2, w, h]
+            cible = [(bx[0] + bx[2]) / 2 - w / 2, (bx[1] + bx[3]) / 2 - (h * (1 - f)) / 2, w, h]
         }
         const depart = vueRef.current
         if (depart.every((v, i) => Math.abs(v - cible[i]) < 0.01)) return
@@ -1492,7 +1507,7 @@ function Annuaire() {
     const infosCle = survol || commune, infos = infosCle ? communes.get(infosCle) : null
 
     const carte = (
-        <div style={{ position: "relative", flex: etroit ? "none" : "1.3 1 0", width: etroit ? "100%" : undefined, minWidth: 0, overflow: "visible" }}>
+        <div ref={carteRef} style={{ position: "relative", flex: etroit ? "none" : "1.3 1 0", width: etroit ? "100%" : undefined, minWidth: 0, overflow: "visible", display: "flex", flexDirection: "column" }}>
             <div style={{ width: "100%", aspectRatio: "344 / 252", position: "relative", overflow: "visible" }}>
             <svg viewBox={vue.map((v) => v.toFixed(2)).join(" ")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", overflow: "visible" }} role="img" aria-label="Carte des adhérents en Bretagne">
                 <clipPath id="annu-cadre"><rect x={vue[0]} y={vue[1]} width={vue[2]} height={vue[3]} /></clipPath>
@@ -1513,7 +1528,8 @@ function Annuaire() {
                 })}</g>
                 {survol && communes.get(survol) && (() => { const c = communes.get(survol)!; return <circle cx={c.x} cy={c.y} r={(2.4 + Math.sqrt(c.n - 1) + 2.2) * z} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})`, pointerEvents: "none" }} strokeOpacity={0.8} strokeWidth={0.7 * z} /> })()}
             </svg>
-            {infos && infosCle && <div style={{ position: "absolute", left: 10, bottom: 10, maxWidth: "calc(100% - 20px)", display: "flex", alignItems: "stretch" }}>
+            </div>
+            {infos && infosCle && <div style={etroit ? { marginTop: 10, maxWidth: "100%", alignSelf: "flex-start", display: "flex", alignItems: "stretch" } : { position: "absolute", left: 10, bottom: basCote, maxWidth: "calc(100% - 20px)", display: "flex", alignItems: "stretch" }}>
                 {infos && infosCle && <div aria-live="polite" style={{ minWidth: 0, pointerEvents: "none", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: etroit ? "7px 11px" : "9px 14px", display: "flex", flexDirection: "column", gap: 2 }}>
                 <span style={{ fontFamily: serif, fontSize: etroit ? 16 : 19, fontWeight: 600, lineHeight: 1.2, color: `var(--ct-C-txt, ${C.txt})`, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{infos.ville}</span>
                 <span style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap" }}>{NOM_DEPT[infosCle.slice(0, 2)] || infosCle.slice(0, 2)} · {infos.n} adhérent{infos.n > 1 ? "s" : ""}</span>
@@ -1522,7 +1538,6 @@ function Annuaire() {
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
                 </button>}
             </div>}
-            </div>
         </div>
     )
 
@@ -1541,14 +1556,14 @@ function Annuaire() {
     const titreGroupe = (t: string, n: number) => <div style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "26px 0 12px", borderBottom: `1px solid var(--cl-C-line, ${C.line})`, paddingBottom: 8 }}><span style={{ fontFamily: serif, fontSize: 20, fontWeight: 600 }}>{t}</span><span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>{n} adhérent{n > 1 ? "s" : ""}</span></div>
 
     const cote = (
-        <div style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+        <div ref={coteRef} style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 14 }}>
             <h3 style={{ ...h2, fontSize: 24, margin: 0 }}>Annuaire des adhérents</h3>
             <p style={muted}>Pour échanger des plantes, covoiturer vers une sortie ou trouver un adhérent près de chez vous. Ces coordonnées sont réservées aux adhérents : merci de ne pas les diffuser.</p>
             <input style={input} placeholder="Rechercher un nom ou une commune…" value={q} onChange={(e) => { setQ(e.target.value); setCommune(null) }} />
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1, background: `var(--cb-C-line, ${C.line})`, border: `1px solid var(--cl-C-line, ${C.line})` }}>
                 {[[liste.length, "adhérents"], [liste.filter(bzh).length, "en Bretagne"], [communes.size, "communes"]].map(([n, t]) => <div key={t as string} style={{ background: `var(--cb-C-panel, ${C.panel})`, padding: "12px 14px" }}><div style={{ fontFamily: serif, fontSize: 24, fontWeight: 600 }}>{n}</div><div style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12 }}>{t}</div></div>)}
             </div>
-            {commune ? <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}><span style={{ ...label, margin: 0 }}>Commune : {communes.get(commune)?.ville}</span><button style={small()} onClick={() => setCommune(null)}>Voir tout le monde</button></div>
+            {commune ? <div style={{ display: "flex", alignItems: "center" }}><button style={small()} onClick={() => setCommune(null)}>Voir tout le monde</button></div>
                 : <p style={{ ...muted, fontSize: 13 }}>Cliquez sur un point de la carte pour voir qui habite dans la commune.</p>}
         </div>
     )
