@@ -148,7 +148,8 @@ export default function Semestriels(props: { hauteurMax: number }) {
     // géométrie
     const simple = W < 760
     const ratio = it.pdf ? ratioPdf[it.pdf] || RATIO_IMG : RATIO_IMG
-    const hMax = plein ? (typeof window !== "undefined" ? window.innerHeight - 90 : 800) : Math.min(props.hauteurMax || 820, vh * 0.8)
+    // plein écran : le titre, les commandes, les marges et le sommaire ouvert doivent tenir dans l’écran avec le livre
+    const hMax = plein ? (typeof window !== "undefined" ? window.innerHeight - 164 - (toc ? 52 : 0) : 800) : Math.min(props.hauteurMax || 820, vh * 0.8)
     const largeur = plein && typeof window !== "undefined" ? window.innerWidth - 32 : W
     const pw = Math.min(simple ? largeur : largeur / 2, hMax * ratio)
     const ph = pw / ratio
