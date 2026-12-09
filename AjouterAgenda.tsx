@@ -2,6 +2,7 @@
 // Tout est dans l’adresse (?t=titre&d=début&f=fin&h=heure&l=lieu&u=lien) : rien n’est lu dans la base Supabase.
 // Propose Google Agenda, un fichier .ics (iPhone, Mac, Outlook…) et Outlook en ligne.
 import * as React from "react"
+import { choixAgenda, choixItineraire } from "./AgendaOutils.tsx"
 
 const C = { fond: "#16120f", carte: "#1e1915", filet: "#3a322c", txt: "#f6f0e6", doux: "#cfc6b8", mute: "#8a8078", vert: "#9bbd8a", vertFonce: "#2a3a22", bord: "#4f7a3c" }
 const SERIF = "Georgia, 'Times New Roman', serif"
@@ -10,7 +11,7 @@ const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", 
 const MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
 
-type Evt = { titre: string; debut: string; fin: string; heure: string; lieu: string; lien: string }
+type Evt = { titre: string; debut: string; fin: string; heure: string; lieu: string; adresse: string; lien: string }
 
 function lireAdresse(): Evt | null {
     if (typeof window === "undefined") return null
@@ -24,64 +25,10 @@ function lireAdresse(): Evt | null {
     let lien = ""
     try { const x = new URL(u); if (x.origin === window.location.origin || /armorique-cactus-succulentes/.test(x.hostname)) lien = x.href } catch (e) {}
     const fin = iso(q.get("f"))
-    return { titre: court(q.get("t"), 120) || "Événement de l’A.C.S.", debut, fin: fin && fin > debut ? fin : "", heure: court(q.get("h"), 40), lieu: court(q.get("l"), 160), lien }
+    return { titre: court(q.get("t"), 120) || "Événement de l’A.C.S.", debut, fin: fin && fin > debut ? fin : "", heure: court(q.get("h"), 40), lieu: court(q.get("l"), 160), adresse: court(q.get("a"), 200), lien }
 }
 
 const jour = (iso: string) => { const [a, m, j] = iso.split("-").map(Number); return new Date(a, m - 1, j) }
-const deux = (n: number) => String(n).padStart(2, "0")
-const compact = (d: Date) => `${d.getFullYear()}${deux(d.getMonth() + 1)}${deux(d.getDate())}`
-const lendemain = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)
-
-// « 10 h – 16 h », « 14 h 30 », « 9h-18h » → heures de début et de fin ; sinon journée entière
-function horaires(e: Evt): { tousLesJours: boolean; debut: Date; fin: Date } {
-    const d = jour(e.debut)
-    const f = e.fin ? jour(e.fin) : d
-    const h = [...e.heure.matchAll(/(\d{1,2})\s*h\s*(\d{2})?/gi)].map((m) => [Number(m[1]), Number(m[2] || 0)]).filter(([hh, mm]) => hh < 24 && mm < 60)
-    if (e.fin || !h.length) return { tousLesJours: true, debut: d, fin: lendemain(f) }
-    const deb = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h[0][0], h[0][1])
-    let fi = h[1] ? new Date(d.getFullYear(), d.getMonth(), d.getDate(), h[1][0], h[1][1]) : new Date(deb.getTime() + 2 * 3600e3)
-    if (fi <= deb) fi = new Date(deb.getTime() + 2 * 3600e3)
-    return { tousLesJours: false, debut: deb, fin: fi }
-}
-const heureCompacte = (d: Date) => `${compact(d)}T${deux(d.getHours())}${deux(d.getMinutes())}00`
-const heureIso = (d: Date) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}T${deux(d.getHours())}:${deux(d.getMinutes())}:00`
-
-function lienGoogle(e: Evt) {
-    const h = horaires(e)
-    const dates = h.tousLesJours ? `${compact(h.debut)}/${compact(h.fin)}` : `${heureCompacte(h.debut)}/${heureCompacte(h.fin)}`
-    const p = new URLSearchParams({ action: "TEMPLATE", text: e.titre, dates, ctz: "Europe/Paris", location: e.lieu, details: [e.heure, e.lien].filter(Boolean).join("\n") })
-    return "https://calendar.google.com/calendar/render?" + p.toString()
-}
-function lienOutlook(e: Evt) {
-    const h = horaires(e)
-    const p = new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", subject: e.titre, location: e.lieu, body: [e.heure, e.lien].filter(Boolean).join("\n"), allday: String(h.tousLesJours), startdt: h.tousLesJours ? heureIso(h.debut).slice(0, 10) : heureIso(h.debut), enddt: h.tousLesJours ? heureIso(h.fin).slice(0, 10) : heureIso(h.fin) })
-    return "https://outlook.live.com/calendar/0/deeplink/compose?" + p.toString()
-}
-// fichier .ics, fabriqué dans le navigateur (heure locale de l’appareil, donc l’heure française pour les adhérents)
-function telechargerIcs(e: Evt) {
-    const h = horaires(e)
-    const ech = (t: string) => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n")
-    const maintenant = new Date()
-    const lignes = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ACS Armorique Cactus Succulentes//Agenda//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-        "BEGIN:VEVENT",
-        `UID:${e.debut}-${e.titre.replace(/[^a-z0-9]+/gi, "-").slice(0, 40)}@acs`,
-        `DTSTAMP:${maintenant.getUTCFullYear()}${deux(maintenant.getUTCMonth() + 1)}${deux(maintenant.getUTCDate())}T${deux(maintenant.getUTCHours())}${deux(maintenant.getUTCMinutes())}00Z`,
-        h.tousLesJours ? `DTSTART;VALUE=DATE:${compact(h.debut)}` : `DTSTART:${heureCompacte(h.debut)}`,
-        h.tousLesJours ? `DTEND;VALUE=DATE:${compact(h.fin)}` : `DTEND:${heureCompacte(h.fin)}`,
-        `SUMMARY:${ech(e.titre)}`,
-        e.lieu ? `LOCATION:${ech(e.lieu)}` : "",
-        `DESCRIPTION:${ech([e.heure, e.lien].filter(Boolean).join("\n"))}`,
-        e.lien ? `URL:${e.lien}` : "",
-        "END:VEVENT", "END:VCALENDAR",
-    ].filter(Boolean)
-    const blob = new Blob([lignes.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" })
-    const a = document.createElement("a")
-    a.href = URL.createObjectURL(blob)
-    a.download = (e.titre.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 50) || "evenement") + ".ics"
-    document.body.appendChild(a); a.click(); a.remove()
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000)
-}
 
 function Pave({ e }: { e: Evt }) {
     const d = jour(e.debut), f = e.fin ? jour(e.fin) : null
@@ -132,13 +79,16 @@ export default function AjouterAgenda() {
             </div>
             <p style={{ margin: "26px 0 12px", fontSize: 14, color: `var(--ct-C-doux, ${C.doux})` }}>Choisissez votre agenda :</p>
             <div style={{ display: "grid", gap: 10 }}>
-                <a href={lienGoogle(e)} target="_blank" rel="noopener" style={bouton(true)} onClick={() => setFait("google")}>Google Agenda</a>
-                <button type="button" style={bouton(false)} onClick={() => { telechargerIcs(e); setFait("ics") }}>iPhone, Mac ou Outlook (fichier agenda)</button>
-                <a href={lienOutlook(e)} target="_blank" rel="noopener" style={bouton(false)} onClick={() => setFait("outlook")}>Outlook en ligne (outlook.com)</a>
+                {(choixAgenda({ titre: e.titre, date_debut: e.debut, date_fin: e.fin || null, heure: e.heure, lieu: e.lieu, adresse: e.adresse, lien: e.lien }) || []).map((c, i) => (
+                    <a key={c.t} href={c.href} {...(c.dl ? { download: c.dl } : { target: "_blank", rel: "noopener" })} style={bouton(i === 0)} onClick={() => setFait(c.dl ? "ics" : "web")}>{c.t}</a>))}
             </div>
             <p aria-live="polite" style={{ margin: "14px 0 0", minHeight: 22, fontSize: 13.5, lineHeight: 1.55, color: fait ? `var(--ct-C-vert, ${C.vert})` : `var(--ct-C-mute, ${C.mute})` }}>
                 {fait === "ics" ? "Fichier téléchargé : ouvrez-le pour l’ajouter à votre agenda." : fait ? "Votre agenda s’ouvre dans un nouvel onglet : il ne reste qu’à enregistrer." : "Le fichier agenda fonctionne aussi avec la plupart des téléphones Android."}
             </p>
+            {(() => { const it = choixItineraire(e); return it && <>
+                <p style={{ margin: "26px 0 12px", fontSize: 14, color: `var(--ct-C-doux, ${C.doux})` }}>Itinéraire jusqu’au lieu :</p>
+                <div style={{ display: "grid", gap: 10 }}>{it.map((c) => <a key={c.t} href={c.href} target="_blank" rel="noopener" style={bouton(false)}>{c.t}</a>)}</div>
+            </> })()}
             {e.lien && <p style={{ margin: "18px 0 0", fontSize: 14 }}><a href={e.lien} style={{ color: `var(--ct-C-vert, ${C.vert})` }}>Voir le détail de l’événement</a></p>}
         </div>
     )

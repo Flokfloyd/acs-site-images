@@ -287,6 +287,7 @@ let cacheReglage: Promise<any> | null = null
 // l'événement de l'agenda qui correspond au salon : dates qui se recoupent, ou à défaut « salon » + l'année dans le titre
 export function estEvenementSalon(reg: Reglage | null, e: any): boolean {
     if (!reg || !e) return false
+    if (e.est_salon === false) return false // case « C’est le salon » décochée dans l’admin
     if (reg.date_debut && e.date_debut && e.date_debut <= (reg.date_fin || reg.date_debut) && (e.date_fin || e.date_debut) >= reg.date_debut) return true
     const txt = `${e.titre || ""} ${e.date_label || ""} ${e.date_debut || ""}`
     return /salon/i.test(e.titre || "") && txt.includes(String(reg.edition))

@@ -1149,7 +1149,7 @@ function Agenda({ moi, ouvrirCampagne, etroit }: { moi: string; ouvrirCampagne: 
                 <Msg text={msg.t} err={msg.err} />
             </div>
 
-            {sel && <FicheEvenement e={sel} setE={setSel} moi={moi} fermer={() => setSel(null)} recharger={charger} ouvrirCampagne={ouvrirCampagne} />}
+            {sel && <FicheEvenement e={sel} setE={setSel} moi={moi} fermer={() => setSel(null)} recharger={charger} ouvrirCampagne={ouvrirCampagne} colonnes={{ adresse: evts.some((x) => "adresse" in x), salon: evts.some((x) => "est_salon" in x) }} />}
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
                 <div style={box}>
@@ -1167,7 +1167,7 @@ function Agenda({ moi, ouvrirCampagne, etroit }: { moi: string; ouvrirCampagne: 
     )
 }
 
-function FicheEvenement({ e, setE, moi, fermer, recharger, ouvrirCampagne }: { e: any; setE: (e: any) => void; moi: string; fermer: () => void; recharger: () => void; ouvrirCampagne: (id: string) => void }) {
+function FicheEvenement({ e, setE, moi, fermer, recharger, ouvrirCampagne, colonnes = { adresse: false, salon: false } }: { e: any; setE: (e: any) => void; moi: string; fermer: () => void; recharger: () => void; colonnes?: { adresse: boolean; salon: boolean }; ouvrirCampagne: (id: string) => void }) {
     const client = sb()
     const [msg, setMsg] = React.useState({ t: "", err: false })
     const ref = React.useRef<HTMLDivElement>(null)
@@ -1178,6 +1178,9 @@ function FicheEvenement({ e, setE, moi, fermer, recharger, ouvrirCampagne }: { e
         if (!e.titre) return setMsg({ t: "Le titre est obligatoire.", err: true })
         const row: any = {}
         for (const c of CHAMPS_AGENDA) { let v = e[c.k]; if (v === "") v = null; if (c.type === "number" && v != null) v = Number(v); row[c.k] = v }
+        // champs ajoutés plus tard : envoyés seulement si la base les connaît déjà (sinon l'enregistrement échouerait)
+        if (colonnes.adresse) row.adresse = (e.adresse || "").trim() || null
+        if (colonnes.salon) row.est_salon = !!e.est_salon
         row.publie = e.publie !== false
         if (row.date_debut) row.__auto = true
         const err = preparerEvenement(row); delete row.__auto
@@ -1203,7 +1206,9 @@ function FicheEvenement({ e, setE, moi, fermer, recharger, ouvrirCampagne }: { e
         if (error) return setMsg({ t: error.message, err: true })
         recharger(); fermer()
     }
-    const champs = CHAMPS_AGENDA.filter((c) => c.k !== "date_label" || !e.date_debut)
+    const champs = CHAMPS_AGENDA.filter((c) => c.k !== "date_label" || !e.date_debut).flatMap((c) => c.k === "lieu" && colonnes.adresse
+        ? [c, { k: "adresse", t: "Adresse (pour l’itinéraire)", type: "text", place: "Rue Joseph Filaux, 35137 Bédée", aide: "N’apparaît pas sur la fiche : sert seulement au bouton Itinéraire et à l’ajout à l’agenda." } as any]
+        : c.k === "inscription_ouverte" && colonnes.salon ? [c, { k: "est_salon", t: "C’est le salon des plantes (boutons agenda de l’accueil, tâches des bénévoles)", type: "bool" } as any] : [c])
 
     return (
         <div ref={ref} style={{ ...box, borderColor: `var(--cl-C-accent, ${C.accent})`, scrollMarginTop: 90 }}>

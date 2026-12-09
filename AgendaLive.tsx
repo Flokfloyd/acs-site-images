@@ -4,7 +4,7 @@
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 import { sb, C, font, serif, memoLire, memoEcrire } from "./AcsBase.tsx"
-import { lienGoogle, telechargerIcs } from "./PlanningSalon.tsx"
+import { choixAgenda, estSalon } from "./AgendaOutils.tsx"
 
 type Evt = { id: string; date_label?: string | null; date_debut: string | null; date_fin?: string | null; heure?: string | null; titre: string; lieu?: string | null; description?: string | null; reserve_membres?: boolean; inscription_ouverte?: boolean }
 
@@ -76,17 +76,24 @@ export default function AgendaLive(props: { max: number; lienMembre: string; mod
 }
 
 function ProchainPublic({ lienSalon, boutonsSeuls }: { lienSalon: string; boutonsSeuls?: boolean }) {
-    const [e, setE] = React.useState<Evt>(() => memoLire<Evt>("prochaine-sortie") ?? SECOURS[0])
+    // le salon précisément (case « C'est le salon » de l'admin, sinon « salon » dans le titre), pas le premier événement public venu
+    const [e, setE] = React.useState<Evt | null>(() => memoLire<Evt>("prochain-salon") ?? (boutonsSeuls ? null : SECOURS[0]))
     React.useEffect(() => {
         const client = sb()
         if (!client) return
         const auj = new Date().toISOString().slice(0, 10)
         client.from("evenements").select("*").eq("reserve_membres", false)
             .or(`date_debut.gte.${auj},date_fin.gte.${auj}`)
-            .order("date_debut", { ascending: true }).limit(3)
-            .then(({ data, error }: any) => { const l = (data ?? []).filter((x: any) => x.publie !== false); if (!error && l.length) { setE(l[0]); memoEcrire("prochaine-sortie", l[0]) } })
+            .order("date_debut", { ascending: true }).limit(20)
+            .then(({ data, error }: any) => {
+                if (error) return
+                const s = (data ?? []).find((x: any) => x.publie !== false && estSalon(x)) || null
+                memoEcrire("prochain-salon", s)
+                if (s || boutonsSeuls) setE(s)
+            })
     }, [])
-    const agenda = e.date_debut ? { titre: e.titre, jour: e.date_debut, jourFin: e.date_fin || undefined, lieu: e.lieu || "Bédée (35)", details: [e.heure, e.description, "https://acs-armorique-cactus-succulentes.framer.website" + lienSalon].filter(Boolean).join("\n") } : null
+    if (!e) return null
+    const agenda = choixAgenda({ ...e, lien: (typeof location !== "undefined" ? location.origin : "https://acs-armorique-cactus-succulentes.framer.website") + lienSalon })
     const bouton: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 18px", border: `1px solid var(--cl-C-line, ${C.line})`, color: `var(--ct-C-txt, ${C.txt})`, textDecoration: "none", background: "transparent", font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer", borderRadius: 0 }
     if (boutonsSeuls) return agenda ? <ChoixAgenda agenda={agenda} /> : null
     return (
@@ -95,33 +102,23 @@ function ProchainPublic({ lienSalon, boutonsSeuls }: { lienSalon: string; bouton
             <div style={{ fontFamily: serif, fontSize: "clamp(22px, 3vw, 28px)", lineHeight: 1.25, fontWeight: 600, marginTop: 8 }}>{e.titre}</div>
             {(e.heure || e.lieu || e.description) && <div style={{ color: `var(--ct-C-mute, ${C.mute})`, marginTop: 8, fontSize: 16, lineHeight: 1.6, maxWidth: 680 }}>{[e.heure, e.lieu, e.description].filter(Boolean).join(" · ")}</div>}
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 22 }}>
-                {agenda && <a href={lienGoogle(agenda)} target="_blank" rel="noopener" style={{ ...bouton, background: `var(--cb-C-accent, ${C.accent})`, color: `var(--ct-C-accentDark, ${C.accentDark})`, borderColor: `var(--cl-C-accent, ${C.accent})` }}>+ Ajouter à Google Agenda</a>}
-                {agenda && <button style={bouton} onClick={() => telechargerIcs([agenda], "salon-acs.ics")}>Apple, Outlook…</button>}
+                {agenda && <ChoixAgenda agenda={agenda} />}
                 {lienSalon && <a href={lienSalon} style={{ ...bouton, border: "none", color: `var(--ct-C-accent, ${C.accent})`, paddingLeft: 4 }}>Tout savoir sur le salon →</a>}
             </div>
         </div>
     )
 }
 
-// lien d'ajout à Outlook (outlook.com / Microsoft 365, version web)
-function lienOutlook(e: { titre: string; jour: string; jourFin?: string; lieu?: string; details?: string }) {
-    const fin = (() => { const x = new Date(e.jourFin || e.jour); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10) })()
-    const p = new URLSearchParams({ path: "/calendar/action/compose", rru: "addevent", subject: e.titre, startdt: e.jour, enddt: fin, allday: "true" })
-    if (e.lieu) p.set("location", e.lieu)
-    if (e.details) p.set("body", e.details)
-    return "https://outlook.live.com/calendar/0/deeplink/compose?" + p.toString()
-}
-
 const IconeAgenda = () => (
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ flex: "none" }}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4" /></svg>
 )
 
-// bouton « Ajouter à l'agenda », puis choix Google / Outlook / Apple
-function ChoixAgenda({ agenda }: { agenda: any }) {
+// bouton « Ajouter à mon agenda », puis les mêmes choix que partout sur le site
+function ChoixAgenda({ agenda }: { agenda: { t: string; href: string; dl?: string }[] }) {
     const [ouvert, setOuvert] = React.useState(false)
     const base: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, boxSizing: "border-box", height: 46, padding: "0 20px", border: `1px solid var(--cl-rgba-246-240-230-0p45, rgba(246,240,230,0.45))`, color: `var(--ct-C-txt, ${C.txt})`, background: "transparent", textDecoration: "none", font: "inherit", fontFamily: "Poppins, sans-serif", fontSize: 15, fontWeight: 600, cursor: "pointer", borderRadius: 0, whiteSpace: "nowrap" }
     const choix: React.CSSProperties = { ...base, height: 40, padding: "0 14px", fontSize: 14, fontWeight: 500, background: "var(--cb-rgba-246-240-230-0p06, rgba(246,240,230,0.06))" }
-    if (!ouvert) return <button style={base} onClick={() => setOuvert(true)}><IconeAgenda />Ajouter à l’agenda</button>
+    if (!ouvert) return <button style={base} onClick={() => setOuvert(true)}><IconeAgenda />Ajouter à mon agenda</button>
     return (
         // choix en colonne : reste étroit, donc ne déborde pas sur téléphone
         <div style={{ display: "inline-flex", flexDirection: "column", gap: 6, alignItems: "stretch", fontFamily: "Poppins, sans-serif", maxWidth: "100%" }}>
@@ -129,9 +126,7 @@ function ChoixAgenda({ agenda }: { agenda: any }) {
                 <span style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>Ajouter à :</span>
                 <button aria-label="Fermer" style={{ ...choix, height: 28, padding: "0 8px", background: "transparent", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 18 }} onClick={() => setOuvert(false)}>×</button>
             </div>
-            <a href={lienGoogle(agenda)} target="_blank" rel="noopener" style={choix} onClick={() => setOuvert(false)}>Google Agenda</a>
-            <a href={lienOutlook(agenda)} target="_blank" rel="noopener" style={choix} onClick={() => setOuvert(false)}>Outlook</a>
-            <button style={choix} onClick={() => { telechargerIcs([agenda], "salon-acs.ics"); setOuvert(false) }}>Apple (iPhone, Mac)</button>
+            {agenda.map((c) => <a key={c.t} href={c.href} {...(c.dl ? { download: c.dl } : { target: "_blank", rel: "noopener" })} style={choix} onClick={() => setOuvert(false)}>{c.t}</a>)}
         </div>
     )
 }

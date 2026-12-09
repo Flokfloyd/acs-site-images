@@ -1,5 +1,6 @@
 // EspaceMembre.tsx — connexion par e-mail + code, espace adhérent, gestion admin
 import * as React from "react"
+import { choixAgenda, choixItineraire, estSalon } from "./AgendaOutils.tsx"
 import { addPropertyControls, ControlType } from "framer"
 import { sb as sbReel, C, font, serif, partage, memoLire, memoEcrire, Squelette, CH } from "./AcsBase.tsx"
 import { demoClient } from "./AcsDemo.tsx"
@@ -559,50 +560,7 @@ function useEcranEtroit(max = 640) {
 // pavé date à gauche des sorties (agenda)
 const MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 const JOUR_COURT = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
-// --- Itinéraire et « Ajouter à mon agenda » pour un événement ---
-// L’heure saisie est un texte libre (« 14 h », « 9 h 30 – 18 h ») : on en tire le début et la fin ; sans heure, l’événement est sur la journée.
-function creneauEvenement(e: any) {
-    if (!e?.date_debut) return null
-    const [y, m, d] = String(e.date_debut).slice(0, 10).split("-").map(Number)
-    const fin = e.date_fin ? String(e.date_fin).slice(0, 10).split("-").map(Number) : [y, m, d]
-    const h = [...String(e.heure || "").matchAll(/(\d{1,2})\s*[hH:]\s*(\d{2})?/g)].map((x) => [Number(x[1]), Number(x[2] || 0)])
-    return { y, m, d, fin, debut: h[0] || null, finH: h[1] || (h[0] ? [Math.min(23, h[0][0] + 2), h[0][1]] : null) }
-}
-// heure de Paris → instant UTC (gère l’heure d’été)
-function parisUTC(y: number, m: number, d: number, hh: number, mi: number) {
-    const g = Date.UTC(y, m - 1, d, hh, mi)
-    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(g)).map((x) => [x.type, x.value]))
-    const vu = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), Number(p.hour), Number(p.minute))
-    return new Date(g - (vu - g))
-}
-const p2 = (n: number) => String(n).padStart(2, "0")
-const jourCompact = (y: number, m: number, d: number) => `${y}${p2(m)}${p2(d)}`
-const lendemain = (y: number, m: number, d: number) => { const t = new Date(Date.UTC(y, m - 1, d + 1)); return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()] }
-const utcCompact = (t: Date) => t.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"
-function liensAgenda(e: any) {
-    const c = creneauEvenement(e); if (!c) return null
-    const titre = `${e.titre} · ACS`, lieu = e.adresse || e.lieu || "", details = [e.description || "", "Armorique Cactus Succulentes : " + (typeof location !== "undefined" ? location.origin + "/agenda" : "")].filter(Boolean).join("\n\n")
-    let gDates: string, oDebut: string, oFin: string, ics: string[], journee = !c.debut
-    if (journee) {
-        const [fy, fm, fd] = lendemain(c.fin[0], c.fin[1], c.fin[2])
-        gDates = `${jourCompact(c.y, c.m, c.d)}/${jourCompact(fy, fm, fd)}`
-        oDebut = `${c.y}-${p2(c.m)}-${p2(c.d)}`; oFin = `${fy}-${p2(fm)}-${p2(fd)}`
-        ics = [`DTSTART;VALUE=DATE:${jourCompact(c.y, c.m, c.d)}`, `DTEND;VALUE=DATE:${jourCompact(fy, fm, fd)}`]
-    } else {
-        const a = parisUTC(c.y, c.m, c.d, c.debut![0], c.debut![1]), b = parisUTC(c.fin[0], c.fin[1], c.fin[2], c.finH![0], c.finH![1])
-        gDates = `${utcCompact(a)}/${utcCompact(b)}`; oDebut = a.toISOString(); oFin = b.toISOString()
-        ics = [`DTSTART:${utcCompact(a)}`, `DTEND:${utcCompact(b)}`]
-    }
-    const q = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")
-    const echap = (t: string) => t.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1")
-    const contenuIcs = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ACS//Agenda//FR", "BEGIN:VEVENT", `UID:${e.id}@acs-armorique`, `DTSTAMP:${utcCompact(new Date())}`, ...ics, `SUMMARY:${echap(titre)}`, lieu ? `LOCATION:${echap(lieu)}` : "", `DESCRIPTION:${echap(details)}`, "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n")
-    return {
-        google: "https://calendar.google.com/calendar/render?" + q({ action: "TEMPLATE", text: titre, dates: gDates, ctz: "Europe/Paris", details, location: lieu }),
-        outlook: "https://outlook.live.com/calendar/0/deeplink/compose?" + q({ path: "/calendar/action/compose", rru: "addevent", subject: titre, startdt: oDebut, enddt: oFin, allday: journee ? "true" : "false", body: details, location: lieu }),
-        ics: "data:text/calendar;charset=utf-8," + encodeURIComponent(contenuIcs),
-        fichier: `acs-${String(e.titre || "evenement").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.ics`,
-    }
-}
+// --- Itinéraire et « Ajouter à mon agenda » pour un événement (liens fabriqués dans AgendaOutils.tsx, communs à tout le site) ---
 const ICONE_LIEU = <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" style={{ flex: "none" }}><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z" /><circle cx="8" cy="6.5" r="1.8" /></svg>
 const ICONE_AGENDA = <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" style={{ flex: "none" }}><rect x="1.75" y="3" width="12.5" height="11.25" /><path d="M1.75 6.5h12.5M5 1.25V4.5M11 1.25V4.5M8 8.5v4M6 10.5h4" /></svg>
 function MenuOutil({ icone, libelle, choix, etroit, styleBouton, contenu }: { icone?: React.ReactNode; libelle?: string; choix: { t: string; href: string; dl?: string }[]; etroit: boolean; styleBouton?: React.CSSProperties; contenu?: React.ReactNode }) {
@@ -636,22 +594,13 @@ function MenuOutil({ icone, libelle, choix, etroit, styleBouton, contenu }: { ic
     )
 }
 function OutilsEvenement({ e, etroit }: { e: any; etroit: boolean }) {
-    const ag = liensAgenda(e)
-    // itinéraire vers l’adresse complète si elle est saisie, sinon vers le lieu (l’adresse n’est jamais affichée sur la fiche)
-    const dest = encodeURIComponent((e.adresse || e.lieu || "").trim())
-    if (!ag && !dest) return null
+    const ag = choixAgenda({ ...e, lien: typeof location !== "undefined" ? location.origin + (estSalon(e) ? "/salon" : "/agenda") : null })
+    const it = choixItineraire(e)
+    if (!ag && !it) return null
     return (
         <div style={{ display: "flex", gap: 8, marginRight: etroit ? 0 : "auto", ...(etroit ? { flex: "1 1 100%" } : {}) }}>
-            {dest && <MenuOutil etroit={etroit} icone={ICONE_LIEU} libelle="Itinéraire" choix={[
-                { t: "Google Maps", href: `https://www.google.com/maps/dir/?api=1&destination=${dest}` },
-                { t: "Waze", href: `https://waze.com/ul?q=${dest}&navigate=yes` },
-                { t: "Plans (iPhone, Mac)", href: `https://maps.apple.com/?daddr=${dest}` },
-            ]} />}
-            {ag && <MenuOutil etroit={etroit} icone={ICONE_AGENDA} libelle={etroit ? "Agenda" : "Ajouter à mon agenda"} choix={[
-                { t: "Google Agenda", href: ag.google },
-                { t: "Outlook", href: ag.outlook },
-                { t: "Apple, Thunderbird… (fichier .ics)", href: ag.ics, dl: ag.fichier },
-            ]} />}
+            {it && <MenuOutil etroit={etroit} icone={ICONE_LIEU} libelle="Itinéraire" choix={it} />}
+            {ag && <MenuOutil etroit={etroit} icone={ICONE_AGENDA} libelle={etroit ? "Agenda" : "Ajouter à mon agenda"} choix={ag} />}
         </div>
     )
 }
@@ -765,7 +714,7 @@ export function Evenements({ moi }: { moi: any }) {
                 const etiquette = (vert: boolean): React.CSSProperties => ({ fontSize: 12, padding: "3px 8px", border: `1px solid ${vert ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}`, color: vert ? `var(--ct-C-accent, ${C.accent})` : `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap", marginBottom: 8 })
                 const actions = enCours || moiInscrit?.billet
                 // le salon n’a pas d’inscriptions : pas de liste de participants
-                const salon = /salon/i.test(e.titre || "")
+                const salon = estSalon(e)
                 const total = inscrits[e.id] ?? (moiInscrit ? moiInscrit.nb_personnes : 0)
                 const autres = Math.max(0, total - (moiInscrit?.nb_personnes ?? 0))
                 const libelleInscrits = moiInscrit ? `Vous + ${autres} personne${autres > 1 ? "s" : ""}` : restantes != null ? `${total} inscrit${total > 1 ? "s" : ""}` : `${total} personne${total > 1 ? "s" : ""} inscrite${total > 1 ? "s" : ""}`
