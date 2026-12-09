@@ -635,25 +635,19 @@ function MenuOutil({ icone, libelle, choix, etroit, styleBouton, contenu }: { ic
         </div>
     )
 }
-// lieu de la fiche : pastille avec l’icône de trajet ; un clic propose Google Maps, Waze ou Plans vers l’adresse (ou, à défaut, le lieu)
-function LieuItineraire({ e, etroit, style }: { e: any; etroit: boolean; style: React.CSSProperties }) {
-    const lieu = (e.lieu || "").trim(), adresse = (e.adresse || "").trim()
-    if (!lieu && !adresse) return null
-    const dest = encodeURIComponent(adresse || lieu)
-    return <MenuOutil etroit={etroit} styleBouton={{ ...style, gap: 6, cursor: "pointer", font: "inherit", fontSize: 13, textAlign: "left", border: `1px solid var(--cl-C-line, ${C.line})` }}
-        contenu={<><span style={{ display: "inline-flex", color: `var(--ct-C-accent, ${C.accent})` }}>{ICONE_LIEU}</span>{lieu || adresse}</>}
-        choix={[
-            { t: "Itinéraire avec Google Maps", href: `https://www.google.com/maps/dir/?api=1&destination=${dest}` },
-            { t: "Itinéraire avec Waze", href: `https://waze.com/ul?q=${dest}&navigate=yes` },
-            { t: "Itinéraire avec Plans (iPhone, Mac)", href: `https://maps.apple.com/?daddr=${dest}` },
-        ]} />
-}
 function OutilsEvenement({ e, etroit }: { e: any; etroit: boolean }) {
     const ag = liensAgenda(e)
-    if (!ag) return null
+    // itinéraire vers l’adresse complète si elle est saisie, sinon vers le lieu (l’adresse n’est jamais affichée sur la fiche)
+    const dest = encodeURIComponent((e.adresse || e.lieu || "").trim())
+    if (!ag && !dest) return null
     return (
         <div style={{ display: "flex", gap: 8, marginRight: etroit ? 0 : "auto", ...(etroit ? { flex: "1 1 100%" } : {}) }}>
-            {<MenuOutil etroit={etroit} icone={ICONE_AGENDA} libelle="Ajouter à mon agenda" choix={[
+            {dest && <MenuOutil etroit={etroit} icone={ICONE_LIEU} libelle="Itinéraire" choix={[
+                { t: "Google Maps", href: `https://www.google.com/maps/dir/?api=1&destination=${dest}` },
+                { t: "Waze", href: `https://waze.com/ul?q=${dest}&navigate=yes` },
+                { t: "Plans (iPhone, Mac)", href: `https://maps.apple.com/?daddr=${dest}` },
+            ]} />}
+            {ag && <MenuOutil etroit={etroit} icone={ICONE_AGENDA} libelle={etroit ? "Agenda" : "Ajouter à mon agenda"} choix={[
                 { t: "Google Agenda", href: ag.google },
                 { t: "Outlook", href: ag.outlook },
                 { t: "Apple, Thunderbird… (fichier .ics)", href: ag.ics, dl: ag.fichier },
@@ -784,7 +778,7 @@ export function Evenements({ moi }: { moi: any }) {
                                 : !enCours && !salon ? <p style={{ margin: "4px 0 0", fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Inscriptions bientôt</p> : null}
                             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
                                 {e.heure && <span style={pastille}>{e.heure}</span>}
-                                <LieuItineraire e={e} etroit={etroit} style={pastille} />
+                                {e.lieu && <span style={pastille}>{e.lieu}</span>}
                                 <span style={pastille}>{e.prix > 0 ? `${euros(e.prix)} / pers.` : "Gratuit"}</span>
                                 {!salon && compteOk && (total > 0 && !(moiInscrit && autres === 0)
                                     ? <button type="button" aria-expanded={!!listeOuverte[e.id]} onClick={() => basculerListe(e)} style={{ ...pastille, display: "inline-flex", alignItems: "center", gap: 6, textAlign: "left", cursor: "pointer", font: "inherit", fontSize: 13, border: `1px solid var(--cl-C-accent, ${C.accent})`, background: listeOuverte[e.id] ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: listeOuverte[e.id] ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})` }}>
@@ -800,7 +794,7 @@ export function Evenements({ moi }: { moi: any }) {
                             {e.description && <p style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.6, color: `var(--ct-C-txt, ${C.txt})`, opacity: 0.9 }}>{e.description}</p>}
                             {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginTop: e.description ? 10 : 0 }}>Un sondage accompagne cette sortie : y répondre →</a>}
                         </div>}
-                        {(actions || msg[e.id] || e.date_debut) && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid var(--cl-C-line, ${C.line})`, marginTop: 14, paddingTop: 14, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                        {(actions || msg[e.id] || e.date_debut || e.lieu || e.adresse) && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid var(--cl-C-line, ${C.line})`, marginTop: 14, paddingTop: 14, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                             {msg[e.id] && <div style={{ flex: "1 1 100%" }}><Msg text={msg[e.id].t} err={msg[e.id].err} /></div>}
                             <OutilsEvenement e={e} etroit={etroit} />
                             {enCours && <span title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, ...(etroit ? { flex: "1 1 0", minWidth: 0 } : {}), color: `var(--ct-C-mute, ${C.mute})` }}>{!etroit && "Personnes"}
