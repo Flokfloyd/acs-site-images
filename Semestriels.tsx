@@ -189,6 +189,61 @@ export default function Semestriels(props: { hauteurMax: number }) {
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { tourner(dx < 0 ? 1 : -1); return }
         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); tourner(e.clientX - r.left < r.width / 2 ? -1 : 1) }
     }
+    // zoom : molette en plein écran, Ctrl + molette (ou pincement du pavé tactile) sinon, pincement à deux doigts sur téléphone.
+    // Zoomé, on se déplace en glissant ; les boutons et les flèches tournent toujours les pages (le zoom revient alors à 100 %).
+    const [zoom, setZoom] = React.useState({ z: 1, x: 0, y: 0 })
+    const zoomRef = React.useRef(zoom); zoomRef.current = zoom
+    const vueLivre = React.useRef<HTMLDivElement>(null)
+    const [aideZoom, setAideZoom] = React.useState(false)
+    const ZMAX = 3
+    const borne = (z: number, x: number, y: number, lw: number, lh: number) => ({ z, x: Math.min(0, Math.max(lw - lw * z, x)), y: Math.min(0, Math.max(lh - lh * z, y)) })
+    const zoomerEn = (f: number, cx: number, cy: number) => setZoom((o) => {
+        const z = Math.min(ZMAX, Math.max(1, o.z * f))
+        if (z === 1) return { z: 1, x: 0, y: 0 }
+        const lw = simple ? pw : 2 * pw
+        return borne(z, cx - (cx - o.x) * (z / o.z), cy - (cy - o.y) * (z / o.z), lw, ph)
+    })
+    React.useEffect(() => { setZoom({ z: 1, x: 0, y: 0 }) }, [s, sel, simple, plein, W])
+    React.useEffect(() => {
+        const el = vueLivre.current; if (!el) return
+        let tAide: any
+        const roue = (e: WheelEvent) => {
+            if (!plein && !e.ctrlKey && !e.metaKey) { if (zoomRef.current.z === 1) { setAideZoom(true); clearTimeout(tAide); tAide = setTimeout(() => setAideZoom(false), 1600) } return }
+            e.preventDefault()
+            const r = el.getBoundingClientRect()
+            zoomerEn(Math.exp(-e.deltaY * (e.ctrlKey ? 0.004 : 0.0016)), e.clientX - r.left, e.clientY - r.top)
+        }
+        // pincement à deux doigts
+        let pince: { d: number; cx: number; cy: number } | null = null
+        const ecart = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY)
+        const tDebut = (e: TouchEvent) => { if (e.touches.length === 2) { const r = el.getBoundingClientRect(); pince = { d: ecart(e.touches), cx: (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left, cy: (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top }; pinceEnCours.current = true } }
+        const tBouge = (e: TouchEvent) => {
+            if (e.touches.length === 2 && pince) { e.preventDefault(); const d = ecart(e.touches); zoomerEn(d / pince.d, pince.cx, pince.cy); pince.d = d }
+            else if (e.touches.length === 1 && zoomRef.current.z > 1) e.preventDefault() // zoomé : le doigt déplace la page au lieu de faire défiler
+        }
+        const tFin = (e: TouchEvent) => { if (e.touches.length < 2) pince = null; if (e.touches.length === 0) setTimeout(() => (pinceEnCours.current = false), 50) }
+        el.addEventListener("wheel", roue, { passive: false })
+        el.addEventListener("touchstart", tDebut, { passive: true })
+        el.addEventListener("touchmove", tBouge, { passive: false })
+        el.addEventListener("touchend", tFin); el.addEventListener("touchcancel", tFin)
+        return () => { clearTimeout(tAide); el.removeEventListener("wheel", roue); el.removeEventListener("touchstart", tDebut); el.removeEventListener("touchmove", tBouge); el.removeEventListener("touchend", tFin); el.removeEventListener("touchcancel", tFin) }
+    }, [plein, simple, pw, ph])
+    const pinceEnCours = React.useRef(false)
+    const glisse = React.useRef<{ x: number; y: number; ox: number; oy: number; id: number } | null>(null)
+    const pDown = (e: React.PointerEvent) => {
+        if (zoomRef.current.z > 1) { glisse.current = { x: e.clientX, y: e.clientY, ox: zoomRef.current.x, oy: zoomRef.current.y, id: e.pointerId }; try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) } catch (er) {} }
+        onDown(e)
+    }
+    const pMove = (e: React.PointerEvent) => {
+        const g = glisse.current; if (!g || g.id !== e.pointerId || pinceEnCours.current) return
+        const z = zoomRef.current.z
+        setZoom(borne(z, g.ox + e.clientX - g.x, g.oy + e.clientY - g.y, simple ? pw : 2 * pw, ph))
+    }
+    const pUp = (e: React.PointerEvent) => {
+        const g = glisse.current; glisse.current = null
+        if (pinceEnCours.current || g || zoomRef.current.z > 1) { debut.current = null; return } // zoomé : on se déplace, on ne tourne pas la page
+        onUp(e)
+    }
     const pleinEcran = () => { const el: any = lecteur.current; if (!el) return; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}) }
 
     // préchargement des pages voisines
@@ -242,7 +297,8 @@ export default function Semestriels(props: { hauteurMax: number }) {
                     <div style={{ display: "flex", gap: 8 }}>
                         {it.ch.length > 0 && <button style={btn(toc)} onClick={() => setToc((t) => !t)}>Sommaire</button>}
                         {it.pdf && !limite && pdfUrl && <a style={btn(false)} href={pdfUrl} target="_blank" rel="noreferrer">PDF</a>}
-                        <button style={btn(false)} onClick={pleinEcran} aria-label="Plein écran">{plein ? "⤡" : "⛶"}</button>
+                        {zoom.z > 1 && <button style={btn(false)} onClick={() => setZoom({ z: 1, x: 0, y: 0 })} title="Revenir à la taille normale">{Math.round(zoom.z * 100)} %</button>}
+                        <button style={{ ...btn(false), display: "inline-flex", alignItems: "center", justifyContent: "center" }} onClick={pleinEcran} aria-label={plein ? "Quitter le plein écran" : "Plein écran"} title={plein ? "Quitter le plein écran" : "Plein écran"}>{plein ? <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ display: "block" }}><path d="M6 1v5H1M10 1v5h5M6 15v-5H1M10 15v-5h5" /></svg> : <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ display: "block" }}><path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" /></svg>}</button>
                     </div>
                 </div>
                 {toc && (
@@ -251,7 +307,10 @@ export default function Semestriels(props: { hauteurMax: number }) {
                     </div>
                 )}
                 {/* le livre */}
-                <div onPointerDown={onDown} onPointerUp={onUp} style={{ position: "relative", width: largeurLivre, height: ph, perspective: 2600, cursor: "pointer", userSelect: "none", touchAction: "pan-y", transform: `translateX(${decal}px)`, transition: "transform 700ms cubic-bezier(.45,.05,.3,1)" }}>
+                <div ref={vueLivre} onPointerDown={pDown} onPointerMove={pMove} onPointerUp={pUp} onPointerCancel={() => { glisse.current = null; debut.current = null }}
+                    style={{ position: "relative", width: largeurLivre, height: ph, overflow: zoom.z > 1 ? "hidden" : "visible", touchAction: zoom.z > 1 ? "none" : "pan-y", cursor: zoom.z > 1 ? "grab" : "pointer", userSelect: "none" }}>
+                <div style={{ width: largeurLivre, height: ph, transformOrigin: "0 0", transform: zoom.z > 1 ? `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.z})` : "none" }}>
+                <div style={{ position: "relative", width: largeurLivre, height: ph, perspective: 2600, transform: `translateX(${decal}px)`, transition: "transform 700ms cubic-bezier(.45,.05,.3,1)" }}>
                     {/* pages fixes */}
                     {!simple && <div style={{ position: "absolute", left: 0, top: 0, width: pw, height: ph, boxShadow: baseL ? "0 18px 40px rgba(0,0,0,0.45)" : "none" }}><Page liens={liens} pdfUrl={pdfUrl} apercu={apercu} it={it} p={baseL} style={pageStyle} />{baseL && <div style={reflet("g", 1)} />}</div>}
                     <div style={{ position: "absolute", left: simple ? 0 : pw, top: 0, width: pw, height: ph, boxShadow: baseR ? "0 18px 40px rgba(0,0,0,0.45)" : "none" }}><Page liens={liens} pdfUrl={pdfUrl} apercu={apercu} it={it} p={baseR} style={pageStyle} />{baseR && !simple && <div style={reflet("d", 1)} />}</div>
@@ -285,6 +344,9 @@ export default function Semestriels(props: { hauteurMax: number }) {
                     )}
                     {/* pli central */}
                     {!simple && baseL && baseR && <div style={{ position: "absolute", left: pw - 1, top: 0, width: 2, height: ph, background: "var(--cb-rgba-0-0-0-0p25, rgba(0,0,0,0.25))", zIndex: 2, pointerEvents: "none" }} />}
+                </div>
+                </div>
+                {aideZoom && !plein && <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", background: "rgba(22,18,15,0.85)", color: "#f6f0e6", font: `500 13px ${FONT}`, padding: "6px 12px", pointerEvents: "none", whiteSpace: "nowrap", zIndex: 6 }}>Ctrl + molette pour zoomer</div>}
                 </div>
                 {/* commandes */}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12 }}>

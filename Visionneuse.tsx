@@ -305,7 +305,7 @@ export default function Visionneuse(props: { start: number }) {
         <span style={{ flex: 1 }} />
         {cur.ch.length > 0 && <button style={btn(toc)} onClick={() => setToc((t) => !t)}>Sommaire</button>}
         {cur.pdf && pdfUrl && limite === null && !single && <a style={btn(false)} href={pdfUrl} target="_blank" rel="noreferrer">PDF</a>}
-        <button style={ico} aria-label={nat ? "Quitter le plein écran" : "Plein écran"} onClick={toggleFull}>{nat ? "⤡" : "⛶"}</button>
+        <button style={{ ...ico, display: "inline-flex", alignItems: "center", justifyContent: "center" }} aria-label={nat ? "Quitter le plein écran" : "Plein écran"} title={nat ? "Quitter le plein écran" : "Plein écran"} onClick={toggleFull}>{nat ? <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ display: "block" }}><path d="M6 1v5H1M10 1v5h5M6 15v-5H1M10 15v-5h5" /></svg> : <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ display: "block" }}><path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" /></svg>}</button>
         <button style={ico} aria-label="Fermer" onClick={close}>✕</button>
       </div>
       {toc && (

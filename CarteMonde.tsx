@@ -1347,9 +1347,9 @@ export default function CarteMonde(props) {
         return <text key={key} x={x + (droite ? dx : -dx)} y={y + 5 * u} textAnchor={droite ? "start" : "end"} fontFamily={serif} fontSize={16 * u} fontWeight={600} fontStyle="italic" fill={n === sel ? accent : encre} stroke={fond} strokeWidth={4 * u} strokeLinejoin="round" paintOrder="stroke" style={{ pointerEvents: "none" }}>{n}</text>
     }
     const positions = (gg: Genre) => gg.pts.map(([lo, la]) => pt(lo, la))
-    const bouton = (t: string, aria: string, f: () => void, off = false) => (
+    const bouton = (t: React.ReactNode, aria: string, f: () => void, off = false) => (
         <button aria-label={aria} title={aria} onClick={f} disabled={off}
-            style={{ all: "unset", boxSizing: "border-box", width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", background: carteFond, border: `1px solid var(--cl-rgba-29-22-18-0p3, rgba(29,22,18,0.3))`, color: encre, fontFamily: sans, fontSize: t.length > 1 ? 15 : 20, cursor: off ? "default" : "pointer", opacity: off ? 0.35 : 1, userSelect: "none" }}>{t}</button>
+            style={{ all: "unset", boxSizing: "border-box", width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", background: carteFond, border: `1px solid var(--cl-rgba-29-22-18-0p3, rgba(29,22,18,0.3))`, color: encre, fontFamily: sans, fontSize: 20, cursor: off ? "default" : "pointer", opacity: off ? 0.35 : 1, userSelect: "none" }}>{t}</button>
     )
     const zoomee = vue.w < WMAX - 1
     const deplacable = vue.w < BW - 1
@@ -1384,7 +1384,7 @@ export default function CarteMonde(props) {
                 <div style={{ display: "flex", flexDirection: "row", gap: 6, flex: "none" }}>
                     {bouton("+", "Zoomer", () => zoomer(1.8), vue.w <= WMIN + 0.5)}
                     {bouton("−", "Dézoomer", () => zoomer(1 / 1.8), !zoomee)}
-                    {bouton("⤢", etroit ? "Revenir à la vue de départ" : "Voir le monde entier", () => setVue(VUE0), !zoomee && Math.abs(vue.x - VUE0.x) < 1)}
+                    {bouton(<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ display: "block" }}><path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" /></svg>, etroit ? "Revenir à la vue de départ" : "Voir le monde entier", () => setVue(VUE0), !zoomee && Math.abs(vue.x - VUE0.x) < 1)}
                 </div>
                 <div style={{ fontFamily: sans, fontSize: 11.5, lineHeight: 1.3, color: encre, opacity: 0.55, textAlign: "right" }}>
                     {etroit ? "Pincez pour zoomer, glissez pour vous déplacer" : "Cliquez puis molette (ou Ctrl + molette) pour zoomer, cliquer-glisser pour se déplacer"}
@@ -1528,8 +1528,8 @@ export default function CarteMonde(props) {
 .acs-defil::-webkit-scrollbar-thumb:hover{background:rgba(29,22,18,0.45)}`}</style>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
                 {recherche}
-                <div className="acs-defil" style={{ display: "flex", gap: 6, flexWrap: etroit ? "nowrap" : "wrap", overflowX: etroit ? "auto" : "visible", maxWidth: "100%" }}>
-                    {CATS.map(([c, t]) => <button key={c} style={puce(cat === c)} onClick={() => { setCat(c); if (g && c !== "Tous" && g.c !== c) setSel(null) }}>{t}</button>)}
+                <div style={etroit ? { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gridAutoRows: "1fr", gap: 6, width: "100%" } : { display: "flex", gap: 6, flexWrap: "wrap", maxWidth: "100%" }}>
+                    {CATS.map(([c, t]) => <button key={c} style={etroit ? { ...puce(cat === c), padding: "8px 4px", textAlign: "center", whiteSpace: "normal", lineHeight: 1.2 } : puce(cat === c)} onClick={() => { setCat(c); if (g && c !== "Tous" && g.c !== c) setSel(null) }}>{t}</button>)}
                 </div>
             </div>
             {carte}
