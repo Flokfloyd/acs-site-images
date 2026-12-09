@@ -1442,6 +1442,13 @@ function Annuaire() {
     React.useEffect(() => { import("./CarteBretagne.tsx").then((m: any) => setGeo({ COTE: m.COTE, pt: m.pt, VOISINS: m.VOISINS || [], COTE_VOISINS: m.COTE_VOISINS || "", DEPTS: m.DEPTS_BZH_GEO || {}, LIMITES: m.LIMITES_BZH || {} })) }, [])
     // zoom automatique sur le département breton de la commune choisie (animation du cadrage, la carte de base ne change pas)
     const [vue, setVue] = React.useState<number[]>(VUE_BASE)
+    // touche Échap : retour à la vue d’ensemble, comme le bouton plein écran
+    React.useEffect(() => {
+        if (!commune) return
+        const touche = (e: KeyboardEvent) => { if (e.key === "Escape") setCommune(null) }
+        window.addEventListener("keydown", touche)
+        return () => window.removeEventListener("keydown", touche)
+    }, [commune])
     const vueRef = React.useRef<number[]>(VUE_BASE)
     React.useEffect(() => {
         const bx = commune && geo ? geo.DEPTS[commune.slice(0, 2)] : null
