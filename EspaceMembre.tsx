@@ -1229,7 +1229,6 @@ export async function localiserAdherent(row: any, ancien: any) {
 type Fiche = { id: string; prenom?: string; nom?: string; conjoint?: string; email: string; telephone?: string; code_postal?: string; ville?: string; lat?: number; lon?: number }
 const DEPTS_BZH = ["22", "29", "35", "44", "56"]
 const DEPTS_VOISINS = ["50", "53", "49", "85"]   // départements limitrophes, aussi placés sur la carte
-const REPERES: [string, number, number][] = [["Rennes", -1.68, 48.05], ["Nantes", -1.55, 47.16], ["Brest", -4.49, 48.33], ["Vannes", -2.76, 47.6], ["Saint-Brieuc", -2.76, 48.45]]
 const NOM_DEPT: Record<string, string> = { "22": "Côtes-d’Armor", "29": "Finistère", "35": "Ille-et-Vilaine", "44": "Loire-Atlantique", "56": "Morbihan", "49": "Maine-et-Loire", "50": "Manche", "53": "Mayenne", "72": "Sarthe", "85": "Vendée", "14": "Calvados", "76": "Seine-Maritime" }
 const sansAccent = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
 
@@ -1472,7 +1471,6 @@ function Annuaire() {
                 <g clipPath="url(#annu-cadre)">{VOISINS.map(([d, chemin]) => <path key={d} d={chemin} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.3} strokeWidth={0.8} strokeDasharray="3 2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />)}</g>
                 <path d={COTE_VOISINS} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" clipPath="url(#annu-cadre)" />
                 <path d={COTE} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-                {REPERES.map(([n, lo, la]) => { const [x, y] = pt(lo, la); return <text key={n} x={x} y={y + 1.6} textAnchor="middle" fontFamily="Poppins, sans-serif" fontSize={4.4} letterSpacing={0.6} fill={CH.txt} style={{ fill: `var(--ct-C-txt, ${CH.txt})` }} fillOpacity={0.35}>{n.toUpperCase()}</text> })}
                 {[...communes.entries()].map(([k, c]) => {
                     const actif = commune === k, eteint = !allumees.has(k)
                     return (
