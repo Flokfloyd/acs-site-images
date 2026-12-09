@@ -82,15 +82,19 @@ function ProchainPublic({ lienSalon, boutonsSeuls }: { lienSalon: string; bouton
         const client = sb()
         if (!client) return
         const auj = new Date().toISOString().slice(0, 10)
-        client.from("evenements").select("*").eq("reserve_membres", false)
-            .or(`date_debut.gte.${auj},date_fin.gte.${auj}`)
-            .order("date_debut", { ascending: true }).limit(20)
-            .then(({ data, error }: any) => {
-                if (error) return
-                const s = (data ?? []).find((x: any) => x.publie !== false && estSalon(x)) || null
-                memoEcrire("prochain-salon", s)
-                if (s || boutonsSeuls) setE(s)
-            })
+        // le salon : case « C'est le salon » (ou « salon » dans le titre), ou dates qui recoupent celles du salon réglées dans l'admin
+        Promise.all([
+            client.from("evenements").select("*").eq("reserve_membres", false).or(`date_debut.gte.${auj},date_fin.gte.${auj}`).order("date_debut", { ascending: true }).limit(20),
+            client.from("salon_reglages").select("date_debut,date_fin").order("edition", { ascending: false }).limit(1),
+        ]).then(([{ data, error }, { data: reg }]: any) => {
+            if (error) return
+            const r = reg?.[0]
+            const recoupe = (x: any) => r?.date_debut && x.date_debut && x.date_debut <= (r.date_fin || r.date_debut) && (x.date_fin || x.date_debut) >= r.date_debut
+            const l = (data ?? []).filter((x: any) => x.publie !== false && x.est_salon !== false)
+            const s = l.find((x: any) => x.est_salon === true) || l.find(recoupe) || l.find((x: any) => estSalon(x)) || null
+            memoEcrire("prochain-salon", s)
+            if (s || boutonsSeuls) setE(s)
+        })
     }, [])
     if (!e) return null
     const agenda = choixAgenda({ ...e, lien: (typeof location !== "undefined" ? location.origin : "https://acs-armorique-cactus-succulentes.framer.website") + lienSalon })
