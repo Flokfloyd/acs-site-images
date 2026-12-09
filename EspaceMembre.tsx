@@ -1557,7 +1557,7 @@ function Annuaire() {
 
     return (
         <div ref={ref} style={box}>
-            <div style={{ display: "flex", flexDirection: etroit ? "column" : "row", gap: etroit ? 20 : 40, alignItems: etroit ? "stretch" : "flex-end" }}>
+            <div style={{ display: "flex", flexDirection: etroit ? "column" : "row", gap: etroit ? 20 : 40, alignItems: etroit ? "stretch" : "center" }}>
                 {cote}
                 {carte}
             </div>
