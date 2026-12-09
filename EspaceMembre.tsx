@@ -581,7 +581,7 @@ const lendemain = (y: number, m: number, d: number) => { const t = new Date(Date
 const utcCompact = (t: Date) => t.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"
 function liensAgenda(e: any) {
     const c = creneauEvenement(e); if (!c) return null
-    const titre = `${e.titre} · ACS`, lieu = e.lieu || "", details = [e.description || "", "Armorique Cactus Succulentes : " + (typeof location !== "undefined" ? location.origin + "/agenda" : "")].filter(Boolean).join("\n\n")
+    const titre = `${e.titre} · ACS`, lieu = e.adresse || e.lieu || "", details = [e.description || "", "Armorique Cactus Succulentes : " + (typeof location !== "undefined" ? location.origin + "/agenda" : "")].filter(Boolean).join("\n\n")
     let gDates: string, oDebut: string, oFin: string, ics: string[], journee = !c.debut
     if (journee) {
         const [fy, fm, fd] = lendemain(c.fin[0], c.fin[1], c.fin[2])
@@ -605,9 +605,17 @@ function liensAgenda(e: any) {
 }
 const ICONE_LIEU = <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" style={{ flex: "none" }}><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z" /><circle cx="8" cy="6.5" r="1.8" /></svg>
 const ICONE_AGENDA = <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" style={{ flex: "none" }}><rect x="1.75" y="3" width="12.5" height="11.25" /><path d="M1.75 6.5h12.5M5 1.25V4.5M11 1.25V4.5M8 8.5v4M6 10.5h4" /></svg>
-function MenuOutil({ icone, libelle, choix, etroit }: { icone: React.ReactNode; libelle: string; choix: { t: string; href: string; dl?: string }[]; etroit: boolean }) {
+function MenuOutil({ icone, libelle, choix, etroit, styleBouton, contenu }: { icone?: React.ReactNode; libelle?: string; choix: { t: string; href: string; dl?: string }[]; etroit: boolean; styleBouton?: React.CSSProperties; contenu?: React.ReactNode }) {
     const [ouvert, setOuvert] = React.useState(false)
-    const ref = React.useRef<HTMLDivElement>(null)
+    const ref = React.useRef<HTMLDivElement>(null), menuRef = React.useRef<HTMLDivElement>(null)
+    const [decal, setDecal] = React.useState(0)
+    // le menu ne doit jamais sortir de l’écran (téléphone) : on le décale vers la gauche si besoin
+    React.useLayoutEffect(() => {
+        if (!ouvert) { setDecal(0); return }
+        const m = menuRef.current; if (!m) return
+        const r = m.getBoundingClientRect(), trop = r.right - (window.innerWidth - 12)
+        if (trop > 0) setDecal(-trop)
+    }, [ouvert])
     React.useEffect(() => {
         if (!ouvert) return
         const clic = (ev: MouseEvent) => { if (ref.current && !ref.current.contains(ev.target as Node)) setOuvert(false) }
@@ -616,30 +624,36 @@ function MenuOutil({ icone, libelle, choix, etroit }: { icone: React.ReactNode; 
         return () => { document.removeEventListener("mousedown", clic); document.removeEventListener("keydown", touche) }
     }, [ouvert])
     return (
-        <div ref={ref} style={{ position: "relative", ...(etroit ? { flex: "1 1 0", minWidth: 0 } : {}) }}>
-            <button type="button" aria-haspopup="menu" aria-expanded={ouvert} onClick={() => setOuvert(!ouvert)} style={{ ...small(), height: 40, fontSize: 14, padding: "0 14px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, width: etroit ? "100%" : undefined, whiteSpace: "nowrap" }}>
-                {icone}{libelle}<span style={{ fontSize: 11, opacity: 0.7 }}>{ouvert ? "▴" : "▾"}</span>
+        <div ref={ref} style={{ position: "relative", ...(styleBouton ? { display: "inline-flex" } : etroit ? { flex: "1 1 0", minWidth: 0 } : {}) }}>
+            <button type="button" aria-haspopup="menu" aria-expanded={ouvert} onClick={() => setOuvert(!ouvert)} style={styleBouton || { ...small(), height: 40, fontSize: 14, padding: "0 14px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, width: etroit ? "100%" : undefined, whiteSpace: "nowrap" }}>
+                {contenu ?? <>{icone}{libelle}<span style={{ fontSize: 11, opacity: 0.7 }}>{ouvert ? "▴" : "▾"}</span></>}
             </button>
-            {ouvert && <div role="menu" style={{ position: "absolute", left: 0, top: "calc(100% + 4px)", zIndex: 20, minWidth: "100%", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, boxShadow: "0 10px 30px rgba(0,0,0,0.25)", display: "flex", flexDirection: "column" }}>
+            {ouvert && <div ref={menuRef} role="menu" style={{ position: "absolute", left: decal, top: "calc(100% + 4px)", maxWidth: "calc(100vw - 24px)", zIndex: 20, minWidth: "100%", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, boxShadow: "0 10px 30px rgba(0,0,0,0.25)", display: "flex", flexDirection: "column" }}>
                 {choix.map((c, i) => <a key={c.t} role="menuitem" href={c.href} {...(c.dl ? { download: c.dl } : { target: "_blank", rel: "noreferrer" })} onClick={() => setOuvert(false)}
                     style={{ padding: "11px 14px", fontSize: 14, color: `var(--ct-C-txt, ${C.txt})`, textDecoration: "none", whiteSpace: "nowrap", borderTop: i ? `1px solid var(--cl-C-line, ${C.line})` : "none" }}>{c.t}</a>)}
             </div>}
         </div>
     )
 }
+// lieu de la fiche : pastille avec l’icône de trajet ; un clic propose Google Maps, Waze ou Plans vers l’adresse (ou, à défaut, le lieu)
+function LieuItineraire({ e, etroit, style }: { e: any; etroit: boolean; style: React.CSSProperties }) {
+    const lieu = (e.lieu || "").trim(), adresse = (e.adresse || "").trim()
+    if (!lieu && !adresse) return null
+    const dest = encodeURIComponent(adresse || lieu)
+    return <MenuOutil etroit={etroit} styleBouton={{ ...style, gap: 6, cursor: "pointer", font: "inherit", fontSize: 13, textAlign: "left", border: `1px solid var(--cl-C-line, ${C.line})` }}
+        contenu={<><span style={{ display: "inline-flex", color: `var(--ct-C-accent, ${C.accent})` }}>{ICONE_LIEU}</span>{lieu || adresse}</>}
+        choix={[
+            { t: "Itinéraire avec Google Maps", href: `https://www.google.com/maps/dir/?api=1&destination=${dest}` },
+            { t: "Itinéraire avec Waze", href: `https://waze.com/ul?q=${dest}&navigate=yes` },
+            { t: "Itinéraire avec Plans (iPhone, Mac)", href: `https://maps.apple.com/?daddr=${dest}` },
+        ]} />
+}
 function OutilsEvenement({ e, etroit }: { e: any; etroit: boolean }) {
     const ag = liensAgenda(e)
-    const lieu = (e.lieu || "").trim()
-    if (!ag && !lieu) return null
-    const dest = encodeURIComponent(lieu)
+    if (!ag) return null
     return (
         <div style={{ display: "flex", gap: 8, marginRight: etroit ? 0 : "auto", ...(etroit ? { flex: "1 1 100%" } : {}) }}>
-            {lieu && <MenuOutil etroit={etroit} icone={ICONE_LIEU} libelle="Itinéraire" choix={[
-                { t: "Google Maps", href: `https://www.google.com/maps/dir/?api=1&destination=${dest}` },
-                { t: "Waze", href: `https://waze.com/ul?q=${dest}&navigate=yes` },
-                { t: "Plans (iPhone, Mac)", href: `https://maps.apple.com/?daddr=${dest}` },
-            ]} />}
-            {ag && <MenuOutil etroit={etroit} icone={ICONE_AGENDA} libelle={etroit ? "Agenda" : "Ajouter à mon agenda"} choix={[
+            {<MenuOutil etroit={etroit} icone={ICONE_AGENDA} libelle="Ajouter à mon agenda" choix={[
                 { t: "Google Agenda", href: ag.google },
                 { t: "Outlook", href: ag.outlook },
                 { t: "Apple, Thunderbird… (fichier .ics)", href: ag.ics, dl: ag.fichier },
@@ -770,7 +784,7 @@ export function Evenements({ moi }: { moi: any }) {
                                 : !enCours && !salon ? <p style={{ margin: "4px 0 0", fontSize: 14, color: `var(--ct-C-mute, ${C.mute})` }}>Inscriptions bientôt</p> : null}
                             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
                                 {e.heure && <span style={pastille}>{e.heure}</span>}
-                                {e.lieu && <span style={pastille}>{e.lieu}</span>}
+                                <LieuItineraire e={e} etroit={etroit} style={pastille} />
                                 <span style={pastille}>{e.prix > 0 ? `${euros(e.prix)} / pers.` : "Gratuit"}</span>
                                 {!salon && compteOk && (total > 0 && !(moiInscrit && autres === 0)
                                     ? <button type="button" aria-expanded={!!listeOuverte[e.id]} onClick={() => basculerListe(e)} style={{ ...pastille, display: "inline-flex", alignItems: "center", gap: 6, textAlign: "left", cursor: "pointer", font: "inherit", fontSize: 13, border: `1px solid var(--cl-C-accent, ${C.accent})`, background: listeOuverte[e.id] ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: listeOuverte[e.id] ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})` }}>
@@ -786,7 +800,7 @@ export function Evenements({ moi }: { moi: any }) {
                             {e.description && <p style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.6, color: `var(--ct-C-txt, ${C.txt})`, opacity: 0.9 }}>{e.description}</p>}
                             {sondagesEvt[e.id] && <a href="#sondages" style={{ ...lien, display: "inline-block", fontSize: 14, marginTop: e.description ? 10 : 0 }}>Un sondage accompagne cette sortie : y répondre →</a>}
                         </div>}
-                        {(actions || msg[e.id] || e.lieu || e.date_debut) && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid var(--cl-C-line, ${C.line})`, marginTop: 14, paddingTop: 14, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                        {(actions || msg[e.id] || e.date_debut) && <div style={{ gridColumn: "1 / -1", borderTop: `1px solid var(--cl-C-line, ${C.line})`, marginTop: 14, paddingTop: 14, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                             {msg[e.id] && <div style={{ flex: "1 1 100%" }}><Msg text={msg[e.id].t} err={msg[e.id].err} /></div>}
                             <OutilsEvenement e={e} etroit={etroit} />
                             {enCours && <span title="Vous et votre conjoint : 2 personnes au maximum" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, ...(etroit ? { flex: "1 1 0", minWidth: 0 } : {}), color: `var(--ct-C-mute, ${C.mute})` }}>{!etroit && "Personnes"}
