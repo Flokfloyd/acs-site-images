@@ -1228,6 +1228,7 @@ export async function localiserAdherent(row: any, ancien: any) {
 // ---------- Annuaire des adhérents : carte de la Bretagne + liste ----------
 type Fiche = { id: string; prenom?: string; nom?: string; conjoint?: string; email: string; telephone?: string; code_postal?: string; ville?: string; lat?: number; lon?: number }
 const DEPTS_BZH = ["22", "29", "35", "44", "56"]
+const DEPTS_VOISINS = ["50", "53", "49", "85"]   // départements limitrophes, aussi placés sur la carte
 const REPERES: [string, number, number][] = [["Rennes", -1.68, 48.05], ["Nantes", -1.55, 47.16], ["Brest", -4.49, 48.33], ["Vannes", -2.76, 47.6], ["Saint-Brieuc", -2.76, 48.45]]
 const NOM_DEPT: Record<string, string> = { "22": "Côtes-d’Armor", "29": "Finistère", "35": "Ille-et-Vilaine", "44": "Loire-Atlantique", "56": "Morbihan", "49": "Maine-et-Loire", "50": "Manche", "53": "Mayenne", "72": "Sarthe", "85": "Vendée", "14": "Calvados", "76": "Seine-Maritime" }
 const sansAccent = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -1437,35 +1438,39 @@ function Annuaire() {
     const [w, setW] = React.useState(900)
     React.useEffect(() => { client.rpc("annuaire").then(({ data, error }: any) => { if (error) setErr(error.message); else setListe(data ?? []) }) }, [])
     // tracé de la côte bretonne (≈ 60 Ko) chargé seulement à l’ouverture de l’annuaire
-    const [geo, setGeo] = React.useState<{ COTE: string; pt: (lon: number, lat: number) => [number, number] } | null>(null)
-    React.useEffect(() => { import("./CarteBretagne.tsx").then((m: any) => setGeo({ COTE: m.COTE, pt: m.pt })) }, [])
-    React.useEffect(() => { const el = ref.current; if (!el) return; const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth); return () => ro.disconnect() }, [liste])
+    const [geo, setGeo] = React.useState<{ COTE: string; pt: (lon: number, lat: number) => [number, number]; VOISINS: [string, string, number, number][]; COTE_VOISINS: string } | null>(null)
+    React.useEffect(() => { import("./CarteBretagne.tsx").then((m: any) => setGeo({ COTE: m.COTE, pt: m.pt, VOISINS: m.VOISINS || [], COTE_VOISINS: m.COTE_VOISINS || "" })) }, [])
+    React.useEffect(() => { const el = ref.current; if (!el) return; const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth); return () => ro.disconnect() }, [liste, geo])
 
     if (err) return <div style={box}><p style={{ ...muted, color: `var(--ct-C-danger, ${C.danger})` }}>{err}</p></div>
     if (!liste || !geo) return <div style={box}><Squelette lignes={8} hauteur={320} /></div>
-    const { COTE, pt } = geo
+    const { COTE, pt, VOISINS, COTE_VOISINS } = geo
 
     const cle = (f: Fiche) => `${f.code_postal || ""} ${f.ville || ""}`
     const bzh = (f: Fiche) => DEPTS_BZH.includes((f.code_postal || "").slice(0, 2))
+    const surCarte = (f: Fiche) => bzh(f) || DEPTS_VOISINS.includes((f.code_postal || "").slice(0, 2))
     const cherche = (f: Fiche) => !q || sansAccent([f.prenom, f.nom, f.conjoint, f.ville, f.code_postal].join(" ")).includes(sansAccent(q))
     const communes = new Map<string, { ville: string; x: number; y: number; n: number }>()
-    for (const f of liste) if (bzh(f) && f.lat != null && f.lon != null) {
+    for (const f of liste) if (surCarte(f) && f.lat != null && f.lon != null) {
         const k = cle(f), c = communes.get(k)
         if (c) c.n++; else { const [x, y] = pt(f.lon, f.lat); communes.set(k, { ville: f.ville || "", x, y, n: 1 }) }
     }
     const filtres = liste.filter(cherche)
-    const enBzh = filtres.filter((f) => bzh(f) && (!commune || cle(f) === commune))
-    const hors = filtres.filter((f) => !bzh(f))
+    const enBzh = filtres.filter((f) => surCarte(f) && (!commune || cle(f) === commune))
+    const hors = filtres.filter((f) => !surCarte(f))
     const parDept = new Map<string, Fiche[]>()
     for (const f of hors) { const d = (f.code_postal || "??").slice(0, 2); parDept.set(d, [...(parDept.get(d) || []), f]) }
     const etroit = w < 820
-    const allumees = new Set(filtres.filter(bzh).map(cle))
+    const allumees = new Set(filtres.filter(surCarte).map(cle))
     const infos = survol ? communes.get(survol) : null
 
     const carte = (
         <div style={{ position: "relative", flex: etroit ? "none" : "1.3 1 0", width: etroit ? "100%" : undefined, minWidth: 0, overflow: "visible" }}>
-            <div style={{ width: "100%", aspectRatio: "272 / 196", position: "relative", overflow: "visible" }}>
-            <svg viewBox="-24 -4 272 196" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", overflow: "visible" }} role="img" aria-label="Carte des adhérents en Bretagne">
+            <div style={{ width: "100%", aspectRatio: "344 / 252", position: "relative", overflow: "visible" }}>
+            <svg viewBox="-24 -24 344 252" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", overflow: "visible" }} role="img" aria-label="Carte des adhérents en Bretagne">
+                <clipPath id="annu-cadre"><rect x={-24} y={-24} width={344} height={252} /></clipPath>
+                <g clipPath="url(#annu-cadre)">{VOISINS.map(([d, chemin]) => <path key={d} d={chemin} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.3} strokeWidth={0.8} strokeDasharray="3 2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />)}</g>
+                <path d={COTE_VOISINS} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" clipPath="url(#annu-cadre)" />
                 <path d={COTE} fill="none" stroke={CH.txt} style={{ stroke: `var(--ct-C-txt, ${CH.txt})` }} strokeOpacity={0.75} strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                 {REPERES.map(([n, lo, la]) => { const [x, y] = pt(lo, la); return <text key={n} x={x} y={y + 1.6} textAnchor="middle" fontFamily="Poppins, sans-serif" fontSize={4.4} letterSpacing={0.6} fill={CH.txt} style={{ fill: `var(--ct-C-txt, ${CH.txt})` }} fillOpacity={0.35}>{n.toUpperCase()}</text> })}
                 {[...communes.entries()].map(([k, c]) => {
@@ -1480,7 +1485,7 @@ function Annuaire() {
                 {infos && (() => {
                     // nom de la commune : placé pour rester entier dans le cadre de la carte (la carte ne bouge pas)
                     const t = `${infos.ville}${infos.n > 1 ? ` · ${infos.n}` : ""}`, larg = t.length * 3.5 + 2
-                    const x = Math.min(Math.max(infos.x + 4, -22), 246 - larg), y = infos.y - 4 < 4 ? infos.y + 10 : infos.y - 4
+                    const x = Math.min(Math.max(infos.x + 4, -22), 318 - larg), y = infos.y - 4 < -16 ? infos.y + 10 : infos.y - 4
                     return <text x={x} y={y} fontFamily="Poppins, sans-serif" fontSize={6} fontWeight={600} fill={CH.txt} stroke={CH.bg} strokeWidth={2} paintOrder="stroke" style={{ pointerEvents: "none", fill: `var(--ct-C-txt, ${CH.txt})`, stroke: `var(--cb-C-bg, ${CH.bg})` }}>{t}</text>
                 })()}
             </svg>
