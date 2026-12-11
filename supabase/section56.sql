@@ -1,4 +1,4 @@
--- section56 (à valider ensemble vendredi) : sécurité signalée par Supabase Advisors
+-- section56 : sécurité signalée par Supabase Advisors — partie 1 APPLIQUÉE le 11/12/2026 avec l’accord de Florentin
 -- 1) Chemin de recherche figé pour les 8 fonctions signalées « Function Search Path Mutable ».
 --    Même chemin que par défaut (public puis extensions) : aucun changement de comportement attendu.
 do $$ declare f record; begin
