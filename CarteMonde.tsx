@@ -1144,11 +1144,11 @@ const CONTINENTS: [string, string[]][] = [
 // Familles des « Autres succulentes » (sous-filtre)
 const FAMILLES: [string, string[]][] = [
     ["Crassulacées", ["Echeveria", "Pachyphytum", "Graptopetalum", "Dudleya", "Sedum", "Sempervivum", "Aeonium", "Orostachys", "Kalanchoe", "Crassula", "Cotyledon", "Adromischus", "Lenophyllum"]],
-    ["Aloès", ["Aloe", "Haworthia", "Gasteria", "Bulbine", "Astroloba", "Tulista", "Gonialoe", "Aristaloe", "Aloiampelos", "Kumara"]],
+    ["Aloès et apparentés", ["Aloe", "Haworthia", "Gasteria", "Bulbine", "Astroloba", "Tulista", "Gonialoe", "Aristaloe", "Aloiampelos", "Kumara"]],
     ["Agaves et yuccas", ["Agave", "Yucca", "Dracaena", "Dasylirion", "Nolina", "Hesperaloe", "Furcraea", "Manfreda"]],
     ["Euphorbes", ["Euphorbia"]],
     ["Stapéliées", ["Stapelia", "Hoodia", "Huernia", "Ceropegia", "Orbea", "Larryleachia"]],
-    ["Pourpiers", ["Portulacaria", "Anacampseros", "Avonia", "Calandrinia", "Portulaca", "Lewisia", "Alluaudia", "Didierea"]],
+    ["Pourpiers et alliés", ["Portulacaria", "Anacampseros", "Avonia", "Calandrinia", "Portulaca", "Lewisia", "Alluaudia", "Didierea"]],
     ["Broméliacées", ["Dyckia", "Hechtia", "Puya", "Tillandsia"]],
     ["Astéracées", ["Curio", "Othonna", "Kleinia"]],
 ]
@@ -1261,6 +1261,15 @@ export default function CarteMonde(props) {
     }, [])
     const [cat, setCat] = React.useState<"Tous" | Cat>("Tous")
     const [fam, setFam] = React.useState("")
+    const [famOuv, setFamOuv] = React.useState(false)
+    const famRef = React.useRef<HTMLDivElement>(null)
+    React.useEffect(() => {
+        if (!famOuv) return
+        const hors = (e: PointerEvent) => { if (famRef.current && !famRef.current.contains(e.target as Node)) setFamOuv(false) }
+        const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setFamOuv(false) }
+        document.addEventListener("pointerdown", hors); document.addEventListener("keydown", esc)
+        return () => { document.removeEventListener("pointerdown", hors); document.removeEventListener("keydown", esc) }
+    }, [famOuv])
     const [q, setQ] = React.useState("")
     const [sel, setSel] = React.useState<string | null>(null)
     const [survol, setSurvol] = React.useState<string | null>(null)
@@ -1592,8 +1601,35 @@ export default function CarteMonde(props) {
 .acs-defil::-webkit-scrollbar-thumb:hover{background:rgba(29,22,18,0.45)}`}</style>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
                 {recherche}
-                <div style={etroit ? { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gridAutoRows: "1fr", gap: 6, width: "100%" } : { display: "flex", gap: 6, flexWrap: "wrap", maxWidth: "100%" }}>
-                    {CATS.map(([c, t]) => <button key={c} style={etroit ? { ...puce(cat === c), padding: "8px 4px", textAlign: "center", whiteSpace: "normal", lineHeight: 1.2 } : puce(cat === c)} onClick={() => { setCat(c); setFam(""); if (g && c !== "Tous" && g.c !== c) setSel(null) }}>{t}</button>)}
+                <div ref={etroit ? famRef : undefined} style={etroit ? { position: "relative", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gridAutoRows: "1fr", gap: 6, width: "100%" } : { display: "flex", gap: 6, flexWrap: "wrap", maxWidth: "100%" }}>
+                    {CATS.map(([c, t]) => {
+                        const st: React.CSSProperties = etroit ? { ...puce(cat === c), padding: "8px 4px", textAlign: "center", whiteSpace: "normal", lineHeight: 1.2 } : puce(cat === c)
+                        if (c !== "Succulentes") return <button key={c} style={st} onClick={() => { setCat(c); setFam(""); setFamOuv(false); if (g && c !== "Tous" && g.c !== c) setSel(null) }}>{t}</button>
+                        const choixFam = (f: string) => { setCat("Succulentes"); setFam(f); setFamOuv(false); if (g && (g.c !== "Succulentes" || (f && famille(g.n) !== f))) setSel(null) }
+                        return (
+                            <div key={c} ref={etroit ? undefined : famRef} style={{ position: etroit ? "static" : "relative", display: "flex" }}>
+                                <button style={{ ...st, width: etroit ? "100%" : 184, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7 }} aria-haspopup="listbox" aria-expanded={famOuv} onClick={() => setFamOuv((o) => !o)}>
+                                    <span>{cat === "Succulentes" && fam ? fam : t}</span>
+                                    <svg width="10" height="10" viewBox="0 0 12 12" style={{ flex: "none", transform: famOuv ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M2 4 L6 8 L10 4" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+                                </button>
+                                {famOuv && (
+                                    <div role="listbox" className="acs-defil" style={{ position: "absolute", right: 0, left: 0, top: "calc(100% + 4px)", zIndex: 6, boxSizing: "border-box", background: carteFond, border: "1px solid var(--cl-rgba-29-22-18-0p3, rgba(29,22,18,0.3))", boxShadow: "0 10px 24px rgba(29,22,18,0.12)", maxHeight: 470, overflowY: "auto" }}>
+                                        {["", ...FAMILLES.map(([f]) => f), "Autres familles"].map((f) => {
+                                            const actif = cat === "Succulentes" && fam === f
+                                            const nb = GENRES.filter((x) => x.c === "Succulentes" && (!f || famille(x.n) === f)).length
+                                            return (
+                                                <button key={f || "toutes"} role="option" aria-selected={actif} onClick={() => choixFam(f)}
+                                                    style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", justifyContent: "space-between", gap: 16, width: "100%", padding: etroit ? "9px 14px" : "8px 12px", borderBottom: `1px solid ${trait}`, fontFamily: sans, fontSize: etroit ? 14 : 13, color: encre, fontWeight: actif ? 600 : 400, whiteSpace: "nowrap" }}>
+                                                    <span>{f || (etroit ? "Toutes les autres succulentes" : "Toutes")}</span>
+                                                    <span style={{ opacity: 0.55, fontSize: 12 }}>{nb}</span>
+                                                </button>
+                                            )
+                                        })}
+                                    </div>
+                                )}
+                            </div>
+                        )
+                    })}
                 </div>
             </div>
             {carte}
