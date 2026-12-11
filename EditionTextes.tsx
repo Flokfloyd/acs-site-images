@@ -88,6 +88,8 @@ function verifierEdition() {
 export function quitterEdition() {
     try { sessionStorage.removeItem(CLE_EDITION) } catch (e) {}
     changer({ edition: false, choisi: null, brouillon: {}, apercus: {} })
+    // retire les marques posées sur les textes et les photos, sans attendre un rechargement
+    try { document.querySelectorAll(".acs-editable, .acs-editable-photo, .acs-editable-choisi").forEach((el) => { el.classList.remove("acs-editable", "acs-editable-photo", "acs-editable-choisi"); el.removeAttribute("title") }) } catch (e) {}
     try { const u = new URL(location.href); u.searchParams.delete("edition"); history.replaceState(history.state, "", u.toString()) } catch (e) {}
 }
 
