@@ -5,8 +5,8 @@ import { createPortal } from "react-dom"
 import { C, font, serif, Squelette, CH } from "./AcsBase.tsx"
 import { COTE_MONDE, GENRES as GENRES_CARTE, pt } from "./CarteMonde.tsx"
 
-const URL_ESPECES = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@c2a171f/data/especes.json"
-const URL_LODE = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@509be86/data/lode-index.json"
+const URL_ESPECES = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@main/data/especes.json"
+const URL_LODE = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@main/data/lode-index.json"
 const URL_XLSX = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm"
 // même bibliothèque, avec la mise en forme des cellules (polices, bordures) pour l’export « comme mon classeur »
 const URL_XLSX_STYLE = "https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/+esm"
