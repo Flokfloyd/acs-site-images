@@ -502,7 +502,7 @@ function StatistiquesSite() {
 
 // ---------- Textes des pages ----------
 // Tous les textes fixes des pages publiques ; un texte modifié remplace celui du site, « Texte d’origine » le rétablit.
-const CHEMINS_PAGES: Record<string, string> = { "Accueil": "/", "Salon": "/salon", "L’association": "/association", "Adhésion": "/adhesion", "Boutique": "/boutique", "Cultiver": "/cultiver", "Semestriels": "/semestriels", "Galerie": "/galerie", "Agenda": "/agenda", "Contact": "/contact" }
+const CHEMINS_PAGES: Record<string, string> = { "Accueil": "/", "Salon": "/salon", "L’association": "/association", "Adhésion": "/adhesion", "Boutique": "/boutique", "Cultiver": "/cultiver", "Semestriels": "/semestriels", "Galerie": "/galerie", "Agenda": "/agenda", "Contact": "/contact", "Mentions légales": "/mentions-legales", "Pied de page": "/mentions-legales" }
 function TextesPagesAdmin() {
     const client = sb()!
     const pages = Array.from(new Set(TEXTES.map((t) => t[0])))
