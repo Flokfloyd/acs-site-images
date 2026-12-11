@@ -1167,6 +1167,18 @@ function Agenda({ moi, ouvrirCampagne, etroit }: { moi: string; ouvrirCampagne: 
     )
 }
 
+// fiche événement : champs regroupés
+const INSCR_EVT = ["prix", "places"]
+const CASES_EVT = ["reserve_membres", "inscription_ouverte", "est_salon"]
+function BlocEvt({ titre, children }: { titre: string; children: React.ReactNode }) {
+    return (
+        <div style={{ marginTop: 18, paddingTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})`, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 12 }}>
+            <div style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: `var(--ct-C-accent, ${C.accent})` }}>{titre}</div>
+            {children}
+        </div>
+    )
+}
+
 function FicheEvenement({ e, setE, moi, fermer, recharger, ouvrirCampagne, colonnes = { adresse: false, salon: false } }: { e: any; setE: (e: any) => void; moi: string; fermer: () => void; recharger: () => void; colonnes?: { adresse: boolean; salon: boolean }; ouvrirCampagne: (id: string) => void }) {
     const client = sb()
     const [msg, setMsg] = React.useState({ t: "", err: false })
@@ -1210,6 +1222,8 @@ function FicheEvenement({ e, setE, moi, fermer, recharger, ouvrirCampagne, colon
         ? [c, { k: "adresse", t: "Adresse (pour l’itinéraire)", type: "text", place: "Rue Joseph Filaux, 35137 Bédée", aide: "N’apparaît pas sur la fiche : sert seulement au bouton Itinéraire et à l’ajout à l’agenda." } as any]
         : c.k === "inscription_ouverte" && colonnes.salon ? [c, { k: "est_salon", t: "C’est le salon des plantes (boutons agenda de l’accueil, tâches des bénévoles)", type: "bool" } as any] : [c])
 
+    const champEvt = (k: string) => { const c = champs.find((x) => x.k === k); return c ? <ChampForm key={k} c={c} v={e[k]} set={(v) => set(k, v)} /> : null }
+
     return (
         <div ref={ref} style={{ ...box, borderColor: `var(--cl-C-accent, ${C.accent})`, scrollMarginTop: 90 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 12 }}>
@@ -1217,14 +1231,25 @@ function FicheEvenement({ e, setE, moi, fermer, recharger, ouvrirCampagne, colon
                 <button style={small()} onClick={fermer}>Fermer</button>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
-                {champs.filter((c) => c.type !== "bool" && c.type !== "textarea").map((c) => <ChampForm key={c.k} c={c} v={e[c.k]} set={(v) => set(c.k, v)} />)}
+                {champs.filter((c) => c.type !== "bool" && c.type !== "textarea" && !INSCR_EVT.includes(c.k)).map((c) => <ChampForm key={c.k} c={c} v={e[c.k]} set={(v) => set(c.k, v)} />)}
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 14, marginTop: 16 }}>
                 {champs.filter((c) => c.type === "textarea").map((c) => <ChampForm key={c.k} c={c} v={e[c.k]} set={(v) => set(c.k, v)} />)}
-                {champs.filter((c) => c.type === "bool").map((c) => <ChampForm key={c.k} c={c} v={e[c.k]} set={(v) => set(c.k, v)} />)}
-                <ChampForm c={{ k: "publie", t: "Publié sur le site", type: "bool" }} v={e.publie !== false} set={(v) => set("publie", v)} />
-                <ChampForm c={{ k: "__annoncer", t: "Annoncer par e-mail aux adhérents après l’enregistrement (vous relirez le message avant l’envoi)", type: "bool" }} v={e.__annoncer} set={(v) => set("__annoncer", v)} />
             </div>
+            {/* cases à cocher regroupées par sujet ; prix et places seulement si les inscriptions sont ouvertes */}
+            <BlocEvt titre="Visibilité">
+                <ChampForm c={{ k: "publie", t: "Publié sur le site", type: "bool" }} v={e.publie !== false} set={(v) => set("publie", v)} />
+                {champEvt("reserve_membres")}
+            </BlocEvt>
+            <BlocEvt titre="Inscriptions">
+                {champEvt("inscription_ouverte")}
+                {e.inscription_ouverte && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>{INSCR_EVT.map((k) => champEvt(k))}</div>}
+            </BlocEvt>
+            <BlocEvt titre={colonnes.salon ? "Salon et annonce" : "Annonce"}>
+                {champEvt("est_salon")}
+                {champs.filter((c) => c.type === "bool" && !CASES_EVT.includes(c.k)).map((c) => <ChampForm key={c.k} c={c} v={e[c.k]} set={(v) => set(c.k, v)} />)}
+                <ChampForm c={{ k: "__annoncer", t: "Annoncer par e-mail aux adhérents après l’enregistrement (vous relirez le message avant l’envoi)", type: "bool" }} v={e.__annoncer} set={(v) => set("__annoncer", v)} />
+            </BlocEvt>
             <div style={{ display: "flex", gap: 10, marginTop: 20, flexWrap: "wrap" }}>
                 <button style={btn()} onClick={enregistrer}>Enregistrer</button>
                 {e.id && <button style={small(true)} onClick={supprimer}>Supprimer</button>}
