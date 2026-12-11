@@ -24,7 +24,22 @@ type Echange = { id: string; espece: string; type?: string; statut: string; orig
 
 // ---------- référentiels ----------
 // ordre alphabétique, les « autres » à la fin
-export const TYPES = ["Aizoacées", "Bulbes", "Cactus", "Caudex", "Crassulacées", "Autres succulentes", "Autre"]
+export const TYPES = ["Agaves et yuccas", "Aizoacées", "Aloès et apparentés", "Astéracées", "Broméliacées", "Bulbes", "Cactus", "Caudex", "Crassulacées", "Euphorbes", "Pourpiers et alliés", "Stapéliées", "Autre"]
+// familles des succulentes hors cactus, mésembs, caudex et bulbes (mêmes familles que la carte Cultiver ; Crassulacées : voir CRASSULACEES)
+const FAMILLES_SUCC: [string, string[]][] = [
+    ["Aloès et apparentés", ["Aloe", "Aloidendron", "Aloiampelos", "Aristaloe", "Astroloba", "Bulbine", "Gasteraloe", "Gasteria", "Gonialoe", "Haworthia", "Haworthiopsis", "Kumara", "Tulista"]],
+    ["Agaves et yuccas", ["Agave", "Dasylirion", "Dracaena", "Furcraea", "Hesperaloe", "Manfreda", "Nolina", "Sansevieria", "Yucca"]],
+    ["Euphorbes", ["Euphorbia", "Monadenium", "Pedilanthus", "Synadenium"]],
+    ["Stapéliées", ["Caralluma", "Ceropegia", "Duvalia", "Echidnopsis", "Edithcolea", "Hoodia", "Huernia", "Larryleachia", "Orbea", "Piaranthus", "Pseudolithos", "Stapelia", "Stapelianthus", "Tavaresia", "Tridentea"]],
+    ["Pourpiers et alliés", ["Alluaudia", "Anacampseros", "Avonia", "Calandrinia", "Ceraria", "Didierea", "Lewisia", "Portulaca", "Portulacaria"]],
+    ["Broméliacées", ["Deuterocohnia", "Dyckia", "Encholirium", "Hechtia", "Puya", "Tillandsia"]],
+    ["Astéracées", ["Curio", "Kleinia", "Othonna", "Senecio"]],
+]
+const FAMILLE_SUCC: Record<string, string> = Object.fromEntries(FAMILLES_SUCC.flatMap(([f, l]) => l.map((g) => [g, f])))
+// famille d’un genre succulent (null si inconnue)
+export const familleSucc = (g: string): string | null => (CRASSULACEES.has(g) ? "Crassulacées" : FAMILLE_SUCC[g] || null)
+// type affiché : l’ancien « Autres succulentes » est reclassé d’après le genre, tout type inconnu va en « Autre »
+const typeP = (t?: string | null, nom?: string | null) => (t && TYPES.includes(t) ? t : (t === "Autres succulentes" && nom && familleSucc(genreDe(nom))) || "Autre")
 // genres de la famille des Crassulacées : classés automatiquement (la base d’espèces les range sinon en « Autres succulentes »)
 export const CRASSULACEES = new Set(["Adromischus", "Aeonium", "Aichryson", "Bryophyllum", "Cotyledon", "Cremnophila", "Crassula", "Dudleya", "Echeveria", "Graptopetalum", "Graptosedum", "Graptoveria", "Hylotelephium", "Jovibarba", "Kalanchoe", "Lenophyllum", "Monanthes", "Orostachys", "Pachyphytum", "Pachyveria", "Petrosedum", "Phedimus", "Rosularia", "Sedeveria", "Sedum", "Sempervivum", "Tacitus", "Thompsonella", "Tylecodon", "Umbilicus", "Villadia"])
 export const SUB_COURT = ["", "Cactée classique", "Cactée gourmande", "Délicate, sud-afr.", "Succulente", "Épiphyte", "Semis"]
@@ -62,7 +77,7 @@ let ESPECES: Promise<Genres> | null = null
 type Lode = { acc: string[]; syn: Record<string, string>; nd: string[] }
 let LODE: Promise<Lode | null> | null = null
 const chargerLode = () => (LODE ??= fetch(URL_LODE).then((r) => r.json()).catch(() => { LODE = null; return null }))
-const chargerEspeces = () => (ESPECES ??= fetch(URL_ESPECES).then((r) => r.json()).then((j) => { const g = j.genres as Genres; for (const k of Object.keys(g)) if (CRASSULACEES.has(k) && g[k]) g[k] = ["Crassulacées", ...g[k].slice(1)] as any; return g }).catch(() => { ESPECES = null; return {} as Genres }))
+const chargerEspeces = () => (ESPECES ??= fetch(URL_ESPECES).then((r) => r.json()).then((j) => { const g = j.genres as Genres; for (const k of Object.keys(g)) if (g[k]) { const f = familleSucc(k); if (f) g[k] = [f, ...g[k].slice(1)] as any; else if (g[k][0] === "Autres succulentes") g[k] = ["Autre", ...g[k].slice(1)] as any } return g }).catch(() => { ESPECES = null; return {} as Genres }))
 
 const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
 // semis avec au moins une levée et au moins un plant vivant : il compte aussi dans la collection
@@ -251,13 +266,13 @@ export default function Collection({ client, email, auteur }: { client: any; ema
     const cherche = (p: Plante) => !q || sansAccent([p.espece, p.origine, p.n_collecte, p.code, p.fournisseur, p.reference, p.notes].join(" ")).includes(sansAccent(q))
     // onglet Semis : les vivants à compter ; onglets Collection et Rusticité : les infos de culture (et l’année d’achat), semis compris
     const incomplete = (p: Plante) => (vue === "semis" ? p.statut === "semis" && (p.nb_leves ?? 0) >= 1 && p.nb_vivants == null : p.t_min == null || !p.substrat || !p.exposition || !p.origine || (p.statut === "collection" && !p.acquis))
-    const garde = (p: Plante) => (!type || (p.type || "Autre") === type) && cherche(p) && (drapeau === "echange" ? !!p.a_echanger : drapeau === "graines" ? !!p.graines_a_donner : drapeau === "incomplete" ? incomplete(p) : true)
+    const garde = (p: Plante) => (!type || typeP(p.type, p.genre || p.espece) === type) && cherche(p) && (drapeau === "echange" ? !!p.a_echanger : drapeau === "graines" ? !!p.graines_a_donner : drapeau === "incomplete" ? incomplete(p) : true)
     const dansVue = (p: Plante, v: Vue) => (v === "collection" ? (avecSemis ? enCollection(p) : p.statut === "collection") : v === "semis" ? p.statut === "semis" : enCollection(p))
     const liste = plantes.filter((p) => dansVue(p, vue) && garde(p))
     // filtres rapides : seulement ceux qui ont des plantes dans l’onglet (ou celui déjà choisi)
     const deVue = plantes.filter((p) => dansVue(p, vue))
     const puces = ([["", "Toutes", 1], ["incomplete", vue === "semis" ? "Vivants à compter" : "Fiches à compléter", deVue.filter(incomplete).length]] as ["" | "echange" | "graines" | "incomplete", string, number][]).filter(([k, , n]) => n > 0 || k === drapeau)
-    const nTypes = new Set(deVue.map((p) => p.type || "Autre")).size
+    const nTypes = new Set(deVue.map((p) => typeP(p.type, p.genre || p.espece))).size
     const filtreTxt = [q && `recherche « ${q} »`, type, drapeau === "echange" ? "à échanger" : drapeau === "graines" ? "graines à donner" : drapeau === "incomplete" ? "fiches incomplètes" : ""].filter(Boolean).join(", ")
     // colonnes masquées par l’adhérent, et colonnes vides pour toute la liste affichée
     const champCol = (k: string) => (k === "taux" || k === "pct" ? "nb_graines" : k)
@@ -274,7 +289,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
     const triee = [...liste].sort((a, b) => comparer(a, b) || a.espece.localeCompare(b.espece))
     const groupes: [string, Plante[]][] = vue === "rusticite"
         ? (() => { const m = new Map<string, Plante[]>(); for (const p of [...liste].sort((a, b) => (a.t_min ?? 99) - (b.t_min ?? 99) || a.espece.localeCompare(b.espece))) { const k = p.t_min == null ? "Non renseignée" : `${p.t_min} °C`; m.set(k, [...(m.get(k) || []), p]) } return [...m.entries()] })()
-        : grouper ? TYPES.map((t) => [t, triee.filter((p) => (p.type || "Autre") === t)] as [string, Plante[]]).filter(([, l]) => l.length) : [["", triee]]
+        : grouper ? TYPES.map((t) => [t, triee.filter((p) => typeP(p.type, p.genre || p.espece) === t)] as [string, Plante[]]).filter(([, l]) => l.length) : [["", triee]]
 
     const nouvelle = (): Plante => ({ espece: "", statut: vue === "semis" ? "semis" : "collection", exemplaires: 1, a_echanger: false, graines_a_donner: false, substrat: vue === "semis" ? 6 : null })
 
@@ -339,7 +354,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             // ---- Collection : une section par type ----
             const fc = feuille()
             fc.r = 1
-            const groupesCol = TYPES.map((t) => [t, parNom(enCol.filter((p) => (p.type || "Autre") === t))] as [string, Plante[]]).filter(([, l]) => l.length)
+            const groupesCol = TYPES.map((t) => [t, parNom(enCol.filter((p) => typeP(p.type, p.genre || p.espece) === t))] as [string, Plante[]]).filter(([, l]) => l.length)
             groupesCol.forEach(([type, l], gi) => {
                 const r = fc.r, H = st({ titre: true, bas: true })
                 put(fc, "A", r, `${gi + 1}.  ${type.toUpperCase()}`, { ...H, alignment: { horizontal: "left", vertical: "center" } })
@@ -478,7 +493,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             [""],
             ["Colonne", "Ce qu’il faut écrire"],
             ["Espèce", "Nom latin : genre, espèce, puis var., subsp., fma. ou ‘Cultivar’ si besoin."],
-            ["Type", "Cactus, Aizoacées, Caudex, Autres succulentes, Bulbes ou Autre. Vide : déduit du genre."],
+            ["Type", "Cactus, Aizoacées, Caudex, Bulbes, Crassulacées, Aloès et apparentés, Agaves et yuccas, Euphorbes, Stapéliées, Pourpiers et alliés, Broméliacées, Astéracées ou Autre. Vide : déduit du genre."],
             ["Liste", "Collection (plantes installées) ou Semis (lots de graines en cours)."],
             ["N°", "Votre numéro d’étiquette ou d’inventaire."],
             ["Exposition", "☀️ ou Soleil · ⛅ ou Mi-ombre · ☁️ ou Ombre."],
@@ -547,7 +562,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
                             <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") setQ("") }} placeholder="Rechercher : espèce, n°, collecte, origine…" style={{ ...champ, paddingRight: 36 }} aria-label="Rechercher" />
                             {q && <button onClick={() => setQ("")} aria-label="Effacer la recherche" style={{ position: "absolute", right: 4, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 20, cursor: "pointer", padding: "2px 8px" }}>×</button>}
                         </div>
-                        {(new Set(plantes.map((p) => p.type || "Autre")).size > 1 || type) && <select value={type} onChange={(e) => setType(e.target.value)} style={{ ...champ, flex: etroit ? "1 1 100%" : "0 1 190px", width: "auto" }} aria-label="Type"><option value="">Tous les types</option>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>}
+                        {(new Set(plantes.map((p) => typeP(p.type, p.genre || p.espece))).size > 1 || type) && <select value={type} onChange={(e) => setType(e.target.value)} style={{ ...champ, flex: etroit ? "1 1 100%" : "0 1 190px", width: "auto" }} aria-label="Type"><option value="">Tous les types</option>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>}
                     </div>}
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10, alignItems: "center" }}>
                         {puces.length > 1 && puces.map(([k, t]) => <button key={k} title={k === "incomplete" ? (vue === "semis" ? "Semis levés dont le nombre de plants vivants n’est pas renseigné" : "Température, substrat, exposition ou origine manquants") : undefined} style={{ ...petit(drapeau === k), padding: etroit ? "9px 6px" : "6px 11px", ...(etroit ? { flex: "1 1 auto", whiteSpace: "nowrap" } : {}) }} aria-pressed={drapeau === k} onClick={() => setDrapeau(k)}>{t}</button>)}
@@ -723,7 +738,7 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
         const taxon = (e: string) => e.replace(/\([^)]*\)/g, "").replace(/['‘][^'’]*['’]?/g, "").replace(/\s+/g, " ").trim().toLowerCase()
         const genresL = compte(coll.map((p) => genreDe(p.espece)))
         const pays = compte(coll.map((p) => paysPlante(p, genres) || ""))
-        const types = compte(coll.map((p) => p.type || "Autre"))
+        const types = compte(coll.map((p) => typeP(p.type, p.genre || p.espece)))
         const bornes: [string, (t: number) => boolean][] = [["−10 °C et moins", (t) => t <= -10], ["−9 à −5 °C", (t) => t > -10 && t <= -5], ["−4 à −1 °C", (t) => t > -5 && t < 0], ["0 à 4 °C", (t) => t >= 0 && t < 5], ["5 °C et plus", (t) => t >= 5]]
         const rust: [string, number][] = bornes.map(([l, f]) => [l, coll.filter((p) => p.t_min != null && f(Number(p.t_min))).length])
         const sansT = coll.filter((p) => p.t_min == null).length
@@ -860,7 +875,7 @@ function PanneauPDF({ plantes, vue, garde, filtreTxt, grouper, auteur, onFermer 
     const [parType, setParType] = React.useState(grouper)
     const [msg, setMsg] = React.useState("")
     const base = plantes.filter((p) => !filtre || garde(p))
-    const par = (l: Plante[]): [string, Plante[]][] => (parType ? TYPES.map((t) => [t, l.filter((p) => (p.type || "Autre") === t)] as [string, Plante[]]).filter(([, x]) => x.length) : [["", l]])
+    const par = (l: Plante[]): [string, Plante[]][] => (parType ? TYPES.map((t) => [t, l.filter((p) => typeP(p.type, p.genre || p.espece) === t)] as [string, Plante[]]).filter(([, x]) => x.length) : [["", l]])
     const sections: SectionPdf[] = []
     if (listes.has("collection")) sections.push({ titre: "Collection", vue: "collection", groupes: par(base.filter(enCollection).sort((a, b) => a.espece.localeCompare(b.espece))) })
     if (listes.has("semis")) sections.push({ titre: "Semis", vue: "semis", groupes: par(base.filter((p) => p.statut === "semis").sort((a, b) => cleDate(a.semis).localeCompare(cleDate(b.semis)) || a.espece.localeCompare(b.espece))) })
@@ -1101,7 +1116,7 @@ function Fiche({ p, genres, client, email, auteur, onFermer }: { p: Plante; genr
     // pré-remplissage depuis la fiche du genre, sans écraser ce que l’adhérent a saisi
     const g = genreDe(f.espece), info = genres[g]
     React.useEffect(() => {
-        if (!info) { if (CRASSULACEES.has(g)) setF((x) => ({ ...x, genre: g, type: x.type || "Crassulacées" })); return }
+        if (!info) { const f = familleSucc(g); if (f) setF((x) => ({ ...x, genre: g, type: x.type || f })); return }
         const [typ, , cult, pays] = info
         setF((x) => ({
             ...x, genre: g, type: x.type || typ,
@@ -1296,7 +1311,7 @@ function PanneauCommande({ plantes, genres, client, email, auteur, onFermer }: {
         const lignes = retenus.map((a, i) => {
             const g = genreDe(a.nom), info = genres[g]
             return {
-                email: email.toLowerCase(), auteur, espece: a.nom, genre: g || null, type: info?.[0] || (CRASSULACEES.has(g) ? "Crassulacées" : res.fournisseur === "Cono’s Paradise" ? "Aizoacées" : "Cactus"),
+                email: email.toLowerCase(), auteur, espece: a.nom, genre: g || null, type: info?.[0] || (familleSucc(g) || (res.fournisseur === "Cono’s Paradise" ? "Aizoacées" : "Cactus")),
                 statut: "semis", code: codeSemis(i), origine: a.loc || null, n_collecte: a.collect || null, reference: a.ref || null,
                 fournisseur: res.fournisseur, semis: date.trim(), methode: methode || null, nb_graines: a.qte || null, substrat: 6,
                 t_min: info?.[2]?.[0] ?? null, exposition: normExpo(info?.[2]?.[2]) || null, arrosage: info?.[2]?.[3] || null, exemplaires: 1,
@@ -1618,7 +1633,7 @@ function ApercuImport({ imp, onAnnuler, onValider }: { imp: { lignes: Plante[]; 
                         <thead><tr>{["Espèce", "Liste", "Type", "Origine", "T min", "Semis", "Acquis", "Levées"].map((t) => <th key={t} style={{ ...th, cursor: "default" }}>{t}</th>)}</tr></thead>
                         <tbody>{imp.lignes.slice(0, 50).map((p, i) => (
                             <tr key={i} style={{ background: i % 2 ? ZEBRE : undefined }}>
-                                <td style={{ ...td, whiteSpace: "normal" }}><NomEspece p={p} /></td><td style={td}>{p.statut === "semis" ? "Semis" : "Collection"}</td><td style={td}>{p.type}</td><td style={td}>{p.origine}</td>
+                                <td style={{ ...td, whiteSpace: "normal" }}><NomEspece p={p} /></td><td style={td}>{p.statut === "semis" ? "Semis" : "Collection"}</td><td style={td}>{p.type ? typeP(p.type, p.genre || p.espece) : ""}</td><td style={td}>{p.origine}</td>
                                 <td style={td}>{p.t_min != null ? `${p.t_min} °C` : ""}</td><td style={td}>{p.semis}</td><td style={td}>{p.acquis}</td><td style={td}>{p.nb_graines ? `${p.nb_leves ?? 0}/${p.nb_graines}` : ""}</td>
                             </tr>))}</tbody>
                     </table>
@@ -1694,7 +1709,7 @@ export function lireClasseur(X: any, wb: any, existantes: Plante[], genres: Genr
     const deja = new Set(existantes.map(cle))
     const parEspece = new Map<string, Plante[]>()
     for (const p of existantes) parEspece.set(sansAccent(p.espece), [...(parEspece.get(sansAccent(p.espece)) || []), p])
-    const TYPE_NORM: Record<string, string> = { cactus: "Cactus", cactee: "Cactus", cactees: "Cactus", cactaceae: "Cactus", aizoacees: "Aizoacées", aizoaceae: "Aizoacées", mesemb: "Aizoacées", mesembs: "Aizoacées", caudex: "Caudex", bulbe: "Bulbes", bulbes: "Bulbes", succulente: "Autres succulentes", succulentes: "Autres succulentes", crassulacees: "Crassulacées", crassulaceae: "Crassulacées", crassulacee: "Crassulacées" }
+    const TYPE_NORM: Record<string, string> = { cactus: "Cactus", cactee: "Cactus", cactees: "Cactus", cactaceae: "Cactus", aizoacees: "Aizoacées", aizoaceae: "Aizoacées", mesemb: "Aizoacées", mesembs: "Aizoacées", caudex: "Caudex", bulbe: "Bulbes", bulbes: "Bulbes", succulente: "succ", succulentes: "succ", "autres succulentes": "succ", "autre succulente": "succ", autre: "Autre", autres: "Autre", agave: "Agaves et yuccas", agaves: "Agaves et yuccas", yucca: "Agaves et yuccas", aloe: "Aloès et apparentés", aloes: "Aloès et apparentés", euphorbe: "Euphorbes", euphorbes: "Euphorbes", euphorbia: "Euphorbes", stapeliee: "Stapéliées", stapeliees: "Stapéliées", asteracees: "Astéracées", asteraceae: "Astéracées", bromeliacees: "Broméliacées", bromeliaceae: "Broméliacées", pourpier: "Pourpiers et alliés", pourpiers: "Pourpiers et alliés", "pourpiers et allies": "Pourpiers et alliés", "aloes et apparentes": "Aloès et apparentés", "agaves et yuccas": "Agaves et yuccas", crassulacees: "Crassulacées", crassulaceae: "Crassulacées", crassulacee: "Crassulacées" }
     const estNom = (v: any) => typeof v === "string" && /^[A-Z][a-zë-]+( [a-z(×x‘'"]|$)/.test(v.trim()) && !/^(TOTAL|SEMIS)/i.test(v.trim())
 
     for (const nomFeuille of wb.SheetNames) {
@@ -1757,7 +1772,7 @@ export function lireClasseur(X: any, wb: any, existantes: Plante[], genres: Genr
             const sub = substratDe(v.substrat)
             const p: Plante = {
                 email: email.toLowerCase(), auteur, espece, genre: g || null,
-                type: (v.type && (TYPE_NORM[sansAccent(String(v.type))] || (TYPES.includes(String(v.type)) ? String(v.type) : null))) || info?.[0] || (CRASSULACEES.has(g) ? "Crassulacées" : null),
+                type: (v.type && ((() => { const n = TYPE_NORM[sansAccent(String(v.type))]; return n === "succ" ? familleSucc(g) || info?.[0] || "Autre" : n })() || (TYPES.includes(String(v.type)) ? String(v.type) : null))) || info?.[0] || familleSucc(g),
                 statut, code: texte(v.code), origine: texte(v.origine), n_collecte: texte(v.n_collecte), reference: texte(v.reference), fournisseur: texte(v.fournisseur),
                 semis: dateXL(X, v.semis) ?? dateBloc, methode: texte(v.methode), nb_graines: nbG != null && !isNaN(nbG) ? nbG : null, nb_leves: nbL != null && !isNaN(nbL) ? nbL : null,
                 nb_vivants: v.nb_vivants != null && !isNaN(Number(v.nb_vivants)) ? Number(v.nb_vivants) : null,
@@ -1789,7 +1804,7 @@ export function Bourse({ client, email, etroit }: { client: any; email: string; 
     React.useEffect(() => { client.rpc("echanges").then(({ data, error }: any) => { if (error) setErr(error.message); else setL(data ?? []) }) }, [client])
     if (err) return <div style={box}><p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>{/echanges/.test(err) ? "Le troc sera disponible dès que la base aura été mise à jour par le bureau." : err}</p></div>
     if (!l) return <div style={box}><p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>Chargement du troc…</p></div>
-    const typeDe = (x: Echange) => (x.type && TYPES.includes(x.type) ? x.type : "Autre")
+    const typeDe = (x: Echange) => typeP(x.type, x.espece)
     const vis = l.filter((x) => (!quoi || (quoi === "plantes" ? x.a_echanger : x.graines_a_donner)) && (!typ || typeDe(x) === typ) && (!q || sansAccent([x.espece, x.auteur, x.origine, x.n_collecte].join(" ")).includes(sansAccent(q))))
     const parNomTroc = (a: Echange, b: Echange) => a.espece.localeCompare(b.espece, "fr")
     const triee = [...vis].sort(tri === "auteur" ? (a, b) => a.auteur.localeCompare(b.auteur, "fr") || parNomTroc(a, b) : parNomTroc)
