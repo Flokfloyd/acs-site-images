@@ -12,7 +12,7 @@ const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { sta
 
 const echapper = (s: string) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 // logo de l’association pour fond sombre (image publique servie par jsDelivr, aucune lecture Supabase)
-const LOGO = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@70e2bb0c6d885e7937a51607fcdacfdd5dc0cf5a/3-logos/acs-noir.png"
+const LOGO = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@main/3-logos/acs-noir.png"
 
 // couleurs du site
 const NOIR = "#16120f", CARTE = "#1e1915", FILET = "#3a322c", CLAIR = "#f6f0e6", TEXTE = "#e4dccf", DOUX = "#cfc6b8", GRIS = "#8a8078", VERT = "#9bbd8a"
