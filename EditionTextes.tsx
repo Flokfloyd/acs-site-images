@@ -91,6 +91,14 @@ export function quitterEdition() {
     try { const u = new URL(location.href); u.searchParams.delete("edition"); history.replaceState(history.state, "", u.toString()) } catch (e) {}
 }
 
+// Framer ne transmet aux textes ni classe, ni style, ni référence : un repère caché, posé juste après le texte,
+// permet de retrouver l’élément affiché pour l’entourer (mode édition seulement ; display:none, sans effet sur la mise en page)
+const reperer = (choisi: boolean, titre: string) => (s: HTMLElement | null) => {
+    const el = s?.previousElementSibling as HTMLElement | null
+    if (!el || !el.classList) return
+    el.classList.add("acs-editable"); el.classList.toggle("acs-editable-choisi", choisi); el.setAttribute("title", titre)
+}
+
 // ——— surcharge appliquée à chaque texte ———
 export function remplacer(cle: string) {
     return (Component: ComponentType<any>): ComponentType<any> => (props: any) => {
@@ -100,9 +108,10 @@ export function remplacer(cle: string) {
         if (!e.edition) return t == null ? <Component {...props} /> : <Component {...props} text={t} />
         const choisi = e.choisi === cle
         const ouvrir = (ev: any) => { ev.preventDefault(); ev.stopPropagation(); changer({ choisi: cle }) }
-        // Framer ne transmet ni style ni classe aux textes : on marque l'élément affiché directement
-        const marquer = (el: any) => { if (!el || !el.classList) return; el.classList.add("acs-editable"); el.classList.toggle("acs-editable-choisi", choisi); el.setAttribute("title", "Cliquer pour modifier ce texte") }
-        return <Component {...props} {...(t == null ? {} : { text: t })} ref={marquer} onClickCapture={ouvrir} onClick={ouvrir} />
+        return <>
+            <Component {...props} {...(t == null ? {} : { text: t })} onClickCapture={ouvrir} onClick={ouvrir} />
+            <span hidden style={{ display: "none" }} ref={reperer(choisi, "Cliquer pour modifier ce texte")} />
+        </>
     }
 }
 
@@ -140,8 +149,10 @@ export function remplacerTarif(cle: string) {
         if (!e.edition) return garde ? <Component {...props} /> : <Component {...props} text={t} />
         const choisi = e.choisi === cle
         const ouvrir = (ev: any) => { ev.preventDefault(); ev.stopPropagation(); changer({ choisi: cle }) }
-        const marquer = (el: any) => { if (!el || !el.classList) return; el.classList.add("acs-editable"); el.classList.toggle("acs-editable-choisi", choisi); el.setAttribute("title", "Cliquer pour modifier ce texte (le montant suit le tarif de la campagne d’adhésion)") }
-        return <Component {...props} {...(garde ? {} : { text: t })} ref={marquer} onClickCapture={ouvrir} onClick={ouvrir} />
+        return <>
+            <Component {...props} {...(garde ? {} : { text: t })} onClickCapture={ouvrir} onClick={ouvrir} />
+            <span hidden style={{ display: "none" }} ref={reperer(choisi, "Cliquer pour modifier ce texte (le montant suit le tarif de la campagne d’adhésion)")} />
+        </>
     }
 }
 
