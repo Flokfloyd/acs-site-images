@@ -520,11 +520,8 @@ function ResultatsSondage({ so, detail }: { so: any; detail?: boolean }) {
 const SITE = "https://acs-armorique-cactus-succulentes.framer.website"
 const qrBillet = (code: string, taille = 220) => `https://api.qrserver.com/v1/create-qr-code/?size=${taille}x${taille}&margin=8&data=${encodeURIComponent(`${SITE}/admin?billet=${code}`)}`
 function Billet({ r, e }: { r: any; e: any }) {
-    const client = sb()!
-    const [etat, setEtat] = React.useState("")
     const pers = `${r.nb_personnes || 1} personne${(r.nb_personnes || 1) > 1 ? "s" : ""}`
     const prix = r.montant > 0 ? `${euros(r.montant)} · ${r.statut === "en_attente" ? "à régler sur place" : "réglé"}` : "Gratuit"
-    const renvoyer = async () => { setEtat("Envoi…"); const { data, error } = await client.functions.invoke("billet", { body: { id: r.id } }); setEtat(!error && data?.ok ? "Billet envoyé par e-mail." : "Envoi impossible : " + (data?.erreur || error?.message)) }
     const imprimer = () => {
         const w = window.open("", "_blank", "width=480,height=640")
         if (!w) return
@@ -541,9 +538,7 @@ function Billet({ r, e }: { r: any; e: any }) {
                 <div style={{ ...muted, fontSize: 13, marginTop: 6 }}>À présenter à l’entrée, sur votre téléphone ou imprimé.{r.scanne_le ? ` Utilisé le ${dateFr(r.scanne_le, true)}.` : ""}</div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
                     <button style={small()} onClick={imprimer}>Imprimer</button>
-                    <button style={small()} onClick={renvoyer}>Recevoir par e-mail</button>
                 </div>
-                {etat && <div style={{ fontSize: 13, marginTop: 8, color: `var(--ct-C-mute, ${C.mute})` }}>{etat}</div>}
             </div>
         </div>
     )
@@ -681,9 +676,8 @@ export function Evenements({ moi }: { moi: any }) {
         const { data, error } = await client.rpc("s_inscrire", { evt: e.id, nb: nb[e.id] ?? 1 })
         let t = error ? error.message : data === "ok" ? (e.prix > 0 ? "Inscription enregistrée, règlement à prévoir sur place." : "Vous êtes inscrit, à bientôt !") : data
         if (!error && data === "ok") {
-            // envoi automatique du billet par e-mail
-            const { data: ins } = await client.from("inscriptions").select("id").eq("evenement_id", e.id).ilike("email", filtreEmail(await monEmail())).in("statut", ["valide", "en_attente"]).order("cree_le", { ascending: false }).limit(1)
-            if (ins?.[0]) { const { data: r, error: er } = await client.functions.invoke("billet", { body: { id: ins[0].id } }); t += !er && r?.ok ? " Votre billet vous a été envoyé par e-mail." : " Votre billet est disponible ci-dessous." }
+            // pas d’e-mail : le billet s’affiche ci-dessous et reste dans l’événement (Imprimer)
+            t += " Votre billet est ci-dessous."
             setOuvert({ ...ouvert, [e.id]: true })
         }
         setMsg({ ...msg, [e.id]: { t, err: !!error || data !== "ok" } }); charger()
