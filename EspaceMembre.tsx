@@ -581,9 +581,9 @@ function MenuOutil({ icone, libelle, choix, etroit, styleBouton, contenu }: { ic
             <button type="button" aria-haspopup="menu" aria-expanded={ouvert} onClick={() => setOuvert(!ouvert)} style={styleBouton || { ...small(), height: 40, fontSize: 14, padding: "0 14px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, width: etroit ? "100%" : undefined, whiteSpace: "nowrap" }}>
                 {contenu ?? <>{icone}{libelle}<span style={{ fontSize: 11, opacity: 0.7 }}>{ouvert ? "▴" : "▾"}</span></>}
             </button>
-            {ouvert && <div ref={menuRef} role="menu" style={{ position: "absolute", left: decal, top: "calc(100% + 4px)", maxWidth: "calc(100vw - 24px)", zIndex: 20, minWidth: "100%", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, boxShadow: "0 10px 30px rgba(0,0,0,0.25)", display: "flex", flexDirection: "column" }}>
+            {ouvert && <div ref={menuRef} role="menu" style={{ position: "absolute", left: decal, top: "calc(100% + 4px)", maxWidth: "calc(100vw - 24px)", zIndex: 20, width: "100%", boxSizing: "border-box", background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, boxShadow: "0 10px 30px rgba(0,0,0,0.25)", display: "flex", flexDirection: "column" }}>
                 {choix.map((c, i) => <a key={c.t} role="menuitem" href={c.href} {...(c.dl ? { download: c.dl } : { target: "_blank", rel: "noreferrer" })} onClick={() => setOuvert(false)}
-                    style={{ padding: "11px 14px", fontSize: 14, color: `var(--ct-C-txt, ${C.txt})`, textDecoration: "none", whiteSpace: "nowrap", borderTop: i ? `1px solid var(--cl-C-line, ${C.line})` : "none" }}>{c.t}</a>)}
+                    style={{ padding: "11px 14px", fontSize: 14, color: `var(--ct-C-txt, ${C.txt})`, textDecoration: "none", whiteSpace: "normal", lineHeight: 1.3, borderTop: i ? `1px solid var(--cl-C-line, ${C.line})` : "none" }}>{c.t}</a>)}
             </div>}
         </div>
     )

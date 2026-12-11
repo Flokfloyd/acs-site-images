@@ -71,7 +71,7 @@ export function choixAgenda(e: EvtAgenda): LienChoix[] | null {
     return [
         { t: "Google Agenda", href: "https://calendar.google.com/calendar/render?" + q({ action: "TEMPLATE", text: titre, dates: gDates, ctz: "Europe/Paris", details, location: lieu }) },
         { t: "Outlook", href: "https://outlook.live.com/calendar/0/deeplink/compose?" + q({ path: "/calendar/action/compose", rru: "addevent", subject: titre, startdt: oDebut, enddt: oFin, allday: c.journee ? "true" : "false", body: details, location: lieu }) },
-        { t: "iPhone, Mac… (fichier .ics)", href: "data:text/calendar;charset=utf-8," + encodeURIComponent(contenuIcs), dl: fichier },
+        { t: "Calendrier Apple", href: "data:text/calendar;charset=utf-8," + encodeURIComponent(contenuIcs), dl: fichier },
     ]
 }
 
@@ -82,6 +82,6 @@ export function choixItineraire(e: { adresse?: string | null; lieu?: string | nu
     return [
         { t: "Google Maps", href: `https://www.google.com/maps/dir/?api=1&destination=${dest}` },
         { t: "Waze", href: `https://waze.com/ul?q=${dest}&navigate=yes` },
-        { t: "Plans (iPhone, Mac)", href: `https://maps.apple.com/?daddr=${dest}` },
+        { t: "Plans", href: `https://maps.apple.com/?daddr=${dest}` },
     ]
 }

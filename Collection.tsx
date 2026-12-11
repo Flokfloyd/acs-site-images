@@ -663,7 +663,7 @@ function Barres({ titre, sous, lignes, unite = "", max: maxImpose, fmt }: { titr
                 {lignes.map(([l, v, aide]) => (
                     <React.Fragment key={l}>
                         <span title={aide || l} style={{ fontSize: 13, color: "var(--ct-rgba-246-240-230-0p86, rgba(246,240,230,0.86))", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 170 }}>{l}</span>
-                        <span title={`${l} : ${fmt ? fmt(v) : v}${unite}${aide ? " · " + aide : ""}`} style={{ height: 12, display: "block" }}>{!autre(l) && <span style={{ display: "block", height: "100%", width: `${Math.min(100, Math.max(v > 0 ? 1.5 : 0, (v / max) * 100))}%`, background: `var(--cb-C-accent, ${C.accent})` }} />}</span>
+                        <span title={`${l} : ${fmt ? fmt(v) : v}${unite}${aide ? " · " + aide : ""}`} style={{ height: 12, display: "block" }}>{!autre(l) && <span style={{ display: "block", height: "100%", width: `${Math.min(100, Math.max(v > 0 ? 1.5 : 0, (v / max) * 100))}%`, background: `var(--cl-C-accent, ${C.accent})` }} />}</span>
                         <span style={{ fontSize: 13, fontVariantNumeric: "tabular-nums", textAlign: "right", color: `var(--ct-C-txt, ${C.txt})` }}>{fmt ? fmt(v) : v}{unite}</span>
                     </React.Fragment>
                 ))}
@@ -675,7 +675,7 @@ function Barres({ titre, sous, lignes, unite = "", max: maxImpose, fmt }: { titr
 
 // courbes : une ou deux séries sur le même axe (zéro en bas), légende, survol avec repère vertical
 type Serie = { nom: string; couleur: string; v: (number | null)[] }
-const COUL2 = "#d9a86c" // ocre, second trait (distinct du vert, lisible sur fond sombre)
+const COUL2 = "var(--ct-d8a24a, #d9a86c)" // ocre, second trait (distinct du vert, lisible sur fond sombre)
 // bulle de détail d’un graphique : largeur limitée, texte qui passe à la ligne, toujours dans le cadre du graphique
 function BulleCourbe({ px, children }: { px: number; children: React.ReactNode }) {
     const ref = React.useRef<HTMLDivElement>(null)
@@ -711,12 +711,12 @@ function Courbe({ titre, sous, etiquettes, series, aides, unite = "", max: maxIm
             <div style={{ marginTop: 6, fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>Survolez ou touchez un point pour le détail.</div>
             <div style={{ position: "relative" }}>
             {n > 0 && <svg viewBox={`0 0 ${W} ${H}`} style={{ display: "block", width: "100%", height: "auto", marginTop: 4, touchAction: "manipulation" }} onMouseLeave={() => setSel(null)} role="img" aria-label={`${titre} : ${series.map((x) => x.nom + " " + etiquettes.map((e, i) => `${e} ${fmt(x.v[i])}`).join(", ")).join(" ; ")}`}>
-                {graduations.map((v) => <g key={v}><line x1={g} x2={W - d} y1={Y(v)} y2={Y(v)} stroke="rgba(246,240,230,0.08)" /><text x={g - 6} y={Y(v) + 4} textAnchor="end" fontSize="11" fill="rgba(246,240,230,0.55)" style={{ fontVariantNumeric: "tabular-nums" }}>{Math.round(v * 10) / 10}{unite.trim() === "%" ? " %" : ""}</text></g>)}
-                <line x1={g} x2={W - d} y1={Y(0)} y2={Y(0)} stroke="rgba(246,240,230,0.3)" />
-                {etiquettes.map((l, i) => (i % tousLes === 0 || i === n - 1) && <text key={l + i} x={X(i)} y={H - b + 18} textAnchor="middle" fontSize="11" fill="rgba(246,240,230,0.55)">{l}</text>)}
-                {sel != null && <line x1={X(sel)} x2={X(sel)} y1={h} y2={Y(0)} stroke="rgba(246,240,230,0.25)" strokeDasharray="3 3" />}
-                {series.map((x) => <path key={x.nom} d={chemin(x.v)} fill="none" stroke={x.couleur} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />)}
-                {series.map((x) => x.v.map((v, i) => v != null && <circle key={x.nom + i} cx={X(i)} cy={Y(v)} r={sel === i ? 5 : 3.2} fill={x.couleur} stroke={CH.panel} strokeWidth={2} />))}
+                {graduations.map((v) => <g key={v}><line x1={g} x2={W - d} y1={Y(v)} y2={Y(v)} style={{ stroke: "var(--cl-rgba-246-240-230-0p08, rgba(246,240,230,0.08))" }} /><text x={g - 6} y={Y(v) + 4} textAnchor="end" fontSize="11" style={{ fill: `var(--ct-C-mute, ${CH.mute})`, fontVariantNumeric: "tabular-nums" }}>{Math.round(v * 10) / 10}{unite.trim() === "%" ? " %" : ""}</text></g>)}
+                <line x1={g} x2={W - d} y1={Y(0)} y2={Y(0)} style={{ stroke: "var(--cl-rgba-246-240-230-0p3, rgba(246,240,230,0.3))" }} />
+                {etiquettes.map((l, i) => (i % tousLes === 0 || i === n - 1) && <text key={l + i} x={X(i)} y={H - b + 18} textAnchor="middle" fontSize="11" style={{ fill: `var(--ct-C-mute, ${CH.mute})` }}>{l}</text>)}
+                {sel != null && <line x1={X(sel)} x2={X(sel)} y1={h} y2={Y(0)} strokeDasharray="3 3" style={{ stroke: "var(--cl-rgba-246-240-230-0p25, rgba(246,240,230,0.25))" }} />}
+                {series.map((x) => <path key={x.nom} d={chemin(x.v)} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" style={{ stroke: x.couleur }} />)}
+                {series.map((x) => x.v.map((v, i) => v != null && <circle key={x.nom + i} cx={X(i)} cy={Y(v)} r={sel === i ? 5 : 3.2} strokeWidth={2} style={{ fill: x.couleur, stroke: `var(--cb-C-panel, ${CH.panel})` }} />))}
                 {etiquettes.map((l, i) => <rect key={"z" + i} x={X(i) - (W - g - d) / Math.max(1, n - 1) / 2} y={0} width={(W - g - d) / Math.max(1, n - 1)} height={H} fill="transparent" onMouseEnter={() => setSel(i)} onClick={() => setSel(i)} />)}
             </svg>}
             {sel != null && <BulleCourbe px={X(sel) / W}>
@@ -813,16 +813,16 @@ function Synthese({ plantes, genres, etroit }: { plantes: Plante[]; genres: Genr
                     {carte === undefined ? <p style={{ margin: 0, padding: 20, color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>Chargement de la carte…</p>
                         : carte === null ? <p style={{ margin: 0, padding: 20, color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13 }}>Carte indisponible.</p>
                         : <svg viewBox="80 20 870 420" style={{ display: "block", width: "100%", height: "auto" }} role="img" aria-label="Carte de l’aire naturelle des genres de la collection">
-                            <path d={carte.COTE_MONDE} fill="none" stroke="rgba(246,240,230,0.28)" strokeWidth={0.8} />
-                            {points.sort((a, b) => b.n - a.n).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={2.2 + Math.sqrt(p.n) * 1.6} fill="rgba(155,189,138,0.55)" stroke={CH.bg} strokeWidth={0.8}><title>{`${p.g} : ${p.n} plante${p.n > 1 ? "s" : ""}`}</title></circle>)}
+                            <path d={carte.COTE_MONDE} fill="none" strokeWidth={0.8} style={{ stroke: "var(--cl-rgba-246-240-230-0p3, rgba(246,240,230,0.28))" }} />
+                            {points.sort((a, b) => b.n - a.n).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={2.2 + Math.sqrt(p.n) * 1.6} fillOpacity={0.55} strokeWidth={0.8} style={{ fill: "var(--ct-C-accent, rgb(155,189,138))", stroke: `var(--cb-C-bg, ${CH.bg})` }}><title>{`${p.g} : ${p.n} plante${p.n > 1 ? "s" : ""}`}</title></circle>)}
                         </svg>}
                 </div>
             </div>
             <div style={grille2}>
                 <Courbe titre="Évolution de la collection et des semis" sous="Cumul par année : plantes vivantes (achat, ou année de semis) et lots semés" etiquettes={d.evo.ans} aides={d.evo.aides}
-                    series={[{ nom: "Plantes en collection", couleur: CH.accent, v: d.evo.coll }, { nom: "Lots semés", couleur: COUL2, v: d.evo.semis }]} />
+                    series={[{ nom: "Plantes en collection", couleur: `var(--ct-C-accent, ${CH.accent})`, v: d.evo.coll }, { nom: "Lots semés", couleur: COUL2, v: d.evo.semis }]} />
                 <Courbe titre="Réussite par semis" sous="Levée : levées sur graines semées · survie : vivants sur levées, quand les vivants sont comptés" etiquettes={d.reussite.n} aides={d.reussite.aides} unite=" %" max={100}
-                    series={[{ nom: "Levée", couleur: CH.accent, v: d.reussite.levee }, { nom: "Survie", couleur: COUL2, v: d.reussite.survie }]} />
+                    series={[{ nom: "Levée", couleur: `var(--ct-C-accent, ${CH.accent})`, v: d.reussite.levee }, { nom: "Survie", couleur: COUL2, v: d.reussite.survie }]} />
                 <Barres titre="Taux de levée par genre" sous="Genres d’au moins 3 lots et 20 graines, les 12 meilleurs" lignes={d.genresLev} unite=" %" max={100} />
                 <Barres titre="Taux de levée par producteur" sous="Producteurs d’au moins 3 lots et 20 graines" lignes={d.prods} unite=" %" max={100} />
             </div>
