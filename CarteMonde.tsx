@@ -253,7 +253,7 @@ const D: [string, Cat, string, string, string, string][] = [
     ["Agave", "Succulentes", "-103.6,21.0;-110.8,30.8", "Mexique et sud-ouest des États-Unis", "Mexique|États-Unis", "Grandes rosettes qui fleurissent une seule fois."],
     ["Yucca", "Succulentes", "-108.2,33.2", "Amérique du Nord et centrale", "États-Unis|Mexique", "Certains sont parfaitement rustiques en Bretagne."],
     ["Dudleya", "Succulentes", "-117.3,33.6", "Californie et Basse-Californie", "États-Unis|Mexique", "Rosettes poudrées des falaises du Pacifique."],
-    ["Sedum", "Succulentes", "-3.9,48.6;-97.0,17.2", "Hémisphère nord, dont la Bretagne et le Mexique", "France|Mexique", "L'orpin d'Angleterre pousse sur nos rochers littoraux bretons."],
+    ["Sedum", "Succulentes", "-97.0,17.2;-3.9,48.6", "Mexique et hémisphère nord, dont la Bretagne", "Mexique|France", "L'orpin d'Angleterre pousse sur nos rochers littoraux bretons."],
     ["Sempervivum", "Succulentes", "7.6,46.0;0.8,42.7;43.4,42.9", "Montagnes d'Europe et du Caucase", "France|Suisse|Italie|Espagne|Géorgie", "Les joubarbes, rustiques sous notre climat."],
     ["Aeonium", "Succulentes", "-15.9,28.2", "Canaries, Madère, Maroc", "Espagne|Portugal|Maroc", "Rosettes sur tiges, en repos l'été."],
     ["Orostachys", "Succulentes", "138.5,36.4;127.8,37.6", "Japon, Corée, Chine, Mongolie", "Japon|Corée du Sud|Chine|Mongolie", "Petites rosettes asiatiques, très rustiques."],
@@ -271,7 +271,47 @@ const D: [string, Cat, string, string, string, string][] = [
     ["Hoodia", "Succulentes", "18.4,-26.6", "Désert du Kalahari et Namib", "Namibie|Afrique du Sud|Botswana", "Tiges épineuses, grandes fleurs en soucoupe."],
     ["Huernia", "Succulentes", "37.4,-3.4;27.4,-23.8", "Afrique de l'Est et australe, Arabie", "Kenya|Tanzanie|Afrique du Sud|Yémen", "Petites stapéliées aux fleurs en cloche."],
     ["Welwitschia", "Succulentes", "14.9,-22.6", "Désert du Namib", "Namibie|Angola", "Deux feuilles seulement, pour une vie de plusieurs siècles."],
-    ["Calandrinia", "Succulentes", "133.5,-25.0", "Australie (et Amériques)", "Australie|Chili", "Parakeelyas des déserts australiens."],
+    ["Calandrinia", "Succulentes", "-70.6,-29.9", "Chili et Andes, jusqu’à l’Amérique du Nord", "Chili|Argentine|Pérou", "Rosettes des rocailles chiliennes ; les espèces australiennes forment désormais le genre Parakeelya."],
+    // ---- Ajouts décembre 2026 (familles absentes)
+    ["Gerrardanthus", "Caudex", "31.0,-28.5", "Afrique australe et de l'Est", "Afrique du Sud|Eswatini|Mozambique|Zimbabwe|Tanzanie", "Cucurbitacée à gros caudex et tiges grimpantes, présentée dans le semestriel n° 4."],
+    ["Adenia", "Caudex", "38.8,-5.2;45.4,-22.4;29.4,-23.6", "Afrique de l'Est et australe, Madagascar", "Tanzanie|Kenya|Madagascar|Afrique du Sud|Somalie", "Passifloracées à caudex, comme A. globosa ou A. glauca."],
+    ["Commiphora", "Caudex", "45.2,-23.4;46.0,5.0", "Madagascar, Corne de l'Afrique, Arabie", "Madagascar|Somalie|Kenya|Yémen|Namibie", "Arbustes à tronc renflé, parents de la myrrhe."],
+    ["Jatropha", "Caudex", "-100.0,25.4;-90.6,15.0", "Mexique, Amérique centrale (et Afrique)", "Mexique|États-Unis|Guatemala|Somalie", "Euphorbiacées à base renflée, comme J. podagrica, la « plante bouteille »."],
+    ["Ipomoea", "Caudex", "-58.0,-26.6;24.6,-25.6", "Amérique du Sud et Afrique (espèces à caudex)", "Argentine|Paraguay|Brésil|Afrique du Sud|Botswana", "Quelques liserons à gros caudex, comme I. platensis ou I. bolusiana."],
+    ["Talinum", "Caudex", "-100.6,25.2;28.2,-25.6", "Amériques et Afrique", "Mexique|États-Unis|Afrique du Sud", "Petites plantes à racine tubéreuse, fleurs éphémères l'après-midi."],
+    ["Brachystelma", "Caudex", "29.2,-25.6;77.0,15.6", "Afrique, Inde, Asie du Sud-Est", "Afrique du Sud|Zimbabwe|Botswana|Inde", "Tubercule souterrain et petites fleurs étranges, à cultiver en caudex."],
+    ["Pelargonium", "Caudex", "18.6,-31.2", "Afrique australe, surtout le Namaqualand", "Afrique du Sud|Namibie", "Pélargoniums succulents ou à caudex (P. echinatum, P. carnosum…), en repos l'été."],
+    ["Adromischus", "Succulentes", "21.2,-33.2", "Afrique australe, surtout le Cap", "Afrique du Sud|Namibie", "Feuilles épaisses souvent tachetées, qui se bouturent d'une seule feuille."],
+    ["Lenophyllum", "Succulentes", "-99.6,25.6", "Nord-est du Mexique et Texas", "Mexique|États-Unis", "Petites rosettes aux feuilles en forme de bateau."],
+    ["Bulbine", "Succulentes", "19.8,-31.6;145.0,-33.0", "Afrique australe, aussi Australie", "Afrique du Sud|Namibie|Australie", "Des miniatures à feuilles translucides aux touffes de B. frutescens."],
+    ["Astroloba", "Succulentes", "22.2,-33.0", "Petit et Grand Karoo", "Afrique du Sud", "Colonnes de feuilles pointues imbriquées, proches des Haworthia."],
+    ["Tulista", "Succulentes", "22.8,-33.6", "Cap-Occidental et Oriental", "Afrique du Sud", "Les anciennes Haworthia robustes (T. pumila, T. marginata), aux feuilles verruqueuses."],
+    ["Gonialoe", "Succulentes", "21.6,-31.0", "Karoo, Namaqualand, Namibie", "Afrique du Sud|Namibie", "L'aloès perdrix (G. variegata), en rosettes triangulaires zébrées."],
+    ["Aristaloe", "Succulentes", "25.6,-29.6", "Afrique australe, du Karoo au Lesotho", "Afrique du Sud|Lesotho|Namibie", "Une seule espèce, A. aristata : petite rosette assez rustique, feuilles terminées par une soie."],
+    ["Aloiampelos", "Succulentes", "26.6,-33.2", "Cap-Oriental et KwaZulu-Natal", "Afrique du Sud", "Aloès grimpants ou buissonnants aux tiges fines."],
+    ["Kumara", "Succulentes", "19.2,-33.8", "Montagnes du sud-ouest du Cap", "Afrique du Sud", "L'aloès éventail (K. plicatilis), feuilles disposées en éventail."],
+    ["Ceropegia", "Succulentes", "30.6,-27.4;77.0,14.0;-15.6,28.2", "Afrique, Madagascar, Asie, Canaries", "Afrique du Sud|Zimbabwe|Madagascar|Inde|Espagne", "Lianes aux fleurs en lanterne, comme le « chapelet de cœurs » (C. woodii)."],
+    ["Orbea", "Succulentes", "26.4,-24.4;37.4,-3.2", "Afrique australe et de l'Est, Arabie", "Afrique du Sud|Botswana|Kenya|Tanzanie|Oman", "Stapéliées aux fleurs étoilées, souvent tachetées comme une peau."],
+    ["Larryleachia", "Succulentes", "17.8,-28.2", "Namaqualand, Richtersveld, sud de la Namibie", "Afrique du Sud|Namibie", "Tiges en massue couvertes de tubercules, très délicates en culture."],
+    ["Dracaena", "Succulentes", "37.6,-3.6;-15.9,28.3", "Afrique, Arabie, Canaries", "Kenya|Tanzanie|Somalie|Yémen|Espagne", "Comprend désormais les sansevières et le dragonnier des Canaries."],
+    ["Dasylirion", "Succulentes", "-104.2,28.6", "Désert de Chihuahua", "Mexique|États-Unis", "Rosettes de feuilles fines et dentées, les « cuillères du désert »."],
+    ["Nolina", "Succulentes", "-103.2,27.2", "Sud des États-Unis et Mexique", "États-Unis|Mexique", "Touffes de feuilles graminiformes, proches des Beaucarnea."],
+    ["Hesperaloe", "Succulentes", "-100.6,29.4", "Texas et nord-est du Mexique", "États-Unis|Mexique", "Le « faux yucca rouge », rustique et fleuri tout l'été."],
+    ["Furcraea", "Succulentes", "-99.0,19.6;-78.4,-1.0", "Mexique, Amérique centrale, Andes", "Mexique|Guatemala|Colombie|Équateur", "Grandes rosettes proches des agaves, souvent peu rustiques."],
+    ["Manfreda", "Succulentes", "-101.0,21.4", "Mexique et sud-est des États-Unis", "Mexique|États-Unis", "Agaves tendres aux feuilles souvent tachetées, parfois rattachés aux Agave."],
+    ["Othonna", "Succulentes", "18.4,-30.6", "Namaqualand et Karoo", "Afrique du Sud|Namibie", "Astéracées succulentes, souvent en repos l'été, certaines à caudex."],
+    ["Kleinia", "Succulentes", "37.2,-1.6;-15.5,28.0", "Afrique de l'Est, Arabie, Canaries", "Kenya|Tanzanie|Somalie|Yémen|Espagne", "Astéracées aux tiges charnues, cousines des Curio (anciens Senecio)."],
+    ["Monsonia", "Succulentes", "17.2,-28.4", "Namaqualand, Richtersveld, Namibie", "Afrique du Sud|Namibie", "Comprend les anciens Sarcocaulon, « bougies du Bushman » aux tiges cireuses."],
+    ["Cissus", "Succulentes", "39.0,-4.2;45.2,-22.0", "Afrique de l'Est, Madagascar, Arabie", "Kenya|Tanzanie|Madagascar|Yémen", "Vitacées aux tiges charnues, comme C. quadrangularis."],
+    ["Portulaca", "Succulentes", "-55.6,-24.0", "Régions chaudes du monde, surtout l'Amérique du Sud", "Brésil|Argentine|Paraguay|Uruguay|Mexique", "Le pourpier à grandes fleurs et de petites espèces à racines épaisses."],
+    ["Lewisia", "Succulentes", "-123.2,41.9", "Ouest de l'Amérique du Nord", "États-Unis|Canada", "Rosettes alpines rustiques, à protéger de l'humidité hivernale."],
+    ["Dyckia", "Succulentes", "-47.0,-18.0", "Brésil, Paraguay, Argentine, Uruguay", "Brésil|Paraguay|Argentine|Uruguay", "Broméliacées terrestres aux rosettes épineuses, assez rustiques."],
+    ["Hechtia", "Succulentes", "-98.6,18.6", "Mexique, Texas, Amérique centrale", "Mexique|États-Unis|Guatemala", "Broméliacées des zones arides, rosettes épineuses très décoratives."],
+    ["Puya", "Succulentes", "-70.8,-33.2;-77.4,-9.6", "Andes, du Costa Rica au Chili", "Chili|Pérou|Bolivie|Équateur|Colombie", "Broméliacées des Andes ; P. raimondii fleurit une seule fois, vers 80 ans."],
+    ["Tillandsia", "Succulentes", "-98.2,19.0;-65.4,-24.8", "Des États-Unis à l'Argentine", "Mexique|Guatemala|Équateur|Pérou|Argentine", "Les « filles de l'air » ; les espèces grises supportent la sécheresse."],
+    ["Alluaudia", "Succulentes", "45.4,-24.6", "Sud de Madagascar (forêt épineuse)", "Madagascar", "Arbres épineux aux petites feuilles rondes, rappelant des cierges."],
+    ["Didierea", "Succulentes", "44.4,-23.4", "Sud et sud-ouest de Madagascar", "Madagascar", "Deux espèces de la forêt épineuse, tiges couvertes d'épines et de feuilles fines."],
+    ["Zygophyllum", "Succulentes", "15.4,-24.0;-7.0,31.0", "Afrique australe, Sahara, Asie centrale", "Namibie|Afrique du Sud|Maroc|Mongolie", "Arbustes aux feuilles charnues, typiques des déserts côtiers."],
     // ---- Bulbes
     ["Massonia", "Bulbes", "19.6,-32.3", "Afrique australe", "Afrique du Sud|Namibie|Lesotho", "Bulbes à deux feuilles plaquées au sol, floraison d'hiver."],
     ["Haemanthus", "Bulbes", "18.6,-32.8", "Afrique australe", "Afrique du Sud|Namibie|Botswana", "Pinceaux de fleurs serrées entre deux feuilles larges."],
@@ -785,6 +825,15 @@ const CULTURE: Record<string, [string, string, string, string, string, number, s
 // [milieu, climat, températures du milieu naturel, altitude, CITES, état des populations]
 // genres sans fiche propre : synonymes ou proches parents, fiche reprise d’un genre de culture comparable
 const FICHE_COMME: Record<string, string> = {
+    Tulista: "Haworthia",
+    Astroloba: "Haworthia",
+    Gonialoe: "Aloe",
+    Aristaloe: "Aloe",
+    Aloiampelos: "Aloe",
+    Kumara: "Aloe",
+    Orbea: "Stapelia",
+    Larryleachia: "Hoodia",
+    Manfreda: "Agave",
     Acanthocephala: "Notocactus",
     Bergerocactus: "Cereus",
     Castellanosia: "Cereus",
@@ -1087,10 +1136,24 @@ const CONTINENTS: [string, string[]][] = [
     ["Amérique du Nord, centrale et Caraïbes", ["Canada", "États-Unis", "Mexique", "Guatemala", "Honduras", "Nicaragua", "Costa Rica", "Panama", "Cuba", "Jamaïque", "Haïti", "Porto Rico"]],
     ["Amérique du Sud", ["Colombie", "Venezuela", "Équateur", "Pérou", "Bolivie", "Brésil", "Paraguay", "Uruguay", "Chili", "Argentine"]],
     ["Europe et Méditerranée", ["France", "Espagne", "Portugal", "Suisse", "Italie", "Géorgie", "Maroc"]],
-    ["Afrique et Madagascar", ["Afrique du Sud", "Namibie", "Botswana", "Lesotho", "Angola", "Zambie", "Tanzanie", "Kenya", "Somalie", "Madagascar"]],
+    ["Afrique et Madagascar", ["Afrique du Sud", "Namibie", "Botswana", "Lesotho", "Eswatini", "Angola", "Zambie", "Zimbabwe", "Mozambique", "Tanzanie", "Kenya", "Éthiopie", "Somalie", "Madagascar"]],
     ["Asie", ["Yémen", "Oman", "Arabie saoudite", "Inde", "Sri Lanka", "Chine", "Mongolie", "Corée du Sud", "Japon"]],
     ["Océanie", ["Australie"]],
 ]
+
+// Familles des « Autres succulentes » (sous-filtre)
+const FAMILLES: [string, string[]][] = [
+    ["Crassulacées", ["Echeveria", "Pachyphytum", "Graptopetalum", "Dudleya", "Sedum", "Sempervivum", "Aeonium", "Orostachys", "Kalanchoe", "Crassula", "Cotyledon", "Adromischus", "Lenophyllum"]],
+    ["Aloès", ["Aloe", "Haworthia", "Gasteria", "Bulbine", "Astroloba", "Tulista", "Gonialoe", "Aristaloe", "Aloiampelos", "Kumara"]],
+    ["Agaves et yuccas", ["Agave", "Yucca", "Dracaena", "Dasylirion", "Nolina", "Hesperaloe", "Furcraea", "Manfreda"]],
+    ["Euphorbes", ["Euphorbia"]],
+    ["Stapéliées", ["Stapelia", "Hoodia", "Huernia", "Ceropegia", "Orbea", "Larryleachia"]],
+    ["Pourpiers", ["Portulacaria", "Anacampseros", "Avonia", "Calandrinia", "Portulaca", "Lewisia", "Alluaudia", "Didierea"]],
+    ["Broméliacées", ["Dyckia", "Hechtia", "Puya", "Tillandsia"]],
+    ["Astéracées", ["Curio", "Othonna", "Kleinia"]],
+]
+const FAMILLE: Record<string, string> = Object.fromEntries(FAMILLES.flatMap(([f, l]) => l.map((n) => [n, f])))
+const famille = (n: string) => FAMILLE[n] || "Autres familles"
 
 const serif = "'Fraunces', Georgia, serif"
 const sans = "'Poppins', system-ui, sans-serif"
@@ -1130,7 +1193,7 @@ function Grille({ titre, lignes, pied }: { titre: string; lignes: [string, React
     return (
         <div style={{ marginTop: 16, borderTop: "1px solid var(--cl-rgba-29-22-18-0p16, rgba(29,22,18,0.16))", paddingTop: 12 }}>
             <div style={{ fontSize: 15, fontWeight: 600 }}>{titre}</div>
-            <div style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", gap: "6px 14px", marginTop: 8, fontSize: 14, lineHeight: 1.45 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "9.6em minmax(0, 1fr)", gap: "6px 14px", marginTop: 8, fontSize: 14, lineHeight: 1.45 }}>
                 {lignes.filter(([, v]) => v).map(([k, v]) => <React.Fragment key={k}><span style={{ opacity: 0.6 }}>{k}</span><span>{v}</span></React.Fragment>)}
             </div>
             {pied && <div style={{ fontSize: 12, opacity: 0.55, marginTop: 8 }}>{pied}</div>}
@@ -1197,6 +1260,7 @@ export default function CarteMonde(props) {
         return () => ro.disconnect()
     }, [])
     const [cat, setCat] = React.useState<"Tous" | Cat>("Tous")
+    const [fam, setFam] = React.useState("")
     const [q, setQ] = React.useState("")
     const [sel, setSel] = React.useState<string | null>(null)
     const [survol, setSurvol] = React.useState<string | null>(null)
@@ -1208,7 +1272,7 @@ export default function CarteMonde(props) {
     const especes = (n: string) => (LODE[n]?.[3] ? LODE[n][3].split("|") : AUTRES[n] ? AUTRES[n][1].split("|") : [])
     const espTrouvee = (g: Genre) => (qq.length >= 3 ? especes(g.n).find((e) => sansAccent(g.n + " " + e).includes(qq) || sansAccent(e).includes(qq)) : undefined)
     const correspond = (g: Genre) => !qq || sansAccent(g.n).includes(qq) || g.pays.some((p) => sansAccent(p).includes(qq)) || sansAccent(g.zone).includes(qq) || !!espTrouvee(g)
-    const visibles = GENRES.filter((g) => (cat === "Tous" || g.c === cat) && correspond(g))
+    const visibles = GENRES.filter((g) => (cat === "Tous" || g.c === cat) && (cat !== "Succulentes" || !fam || famille(g.n) === fam) && correspond(g))
     const g = GENRES.find((x) => x.n === sel) || null
     const choisir = (n: string) => { setSel((s) => (s === n ? null : n)); setSuggOuv(false) }
     const r = etroit ? (visibles.length > 120 ? 4.2 : 5) : visibles.length > 120 ? 3.5 : 4.4
@@ -1493,7 +1557,7 @@ export default function CarteMonde(props) {
                             style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "14px 0" }}>
                             <span style={{ fontFamily: serif, fontSize: 19, fontWeight: 600 }}>{cont}</span>
                             <span style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 13, opacity: 0.7, whiteSpace: "nowrap" }}>
-                                {lignes.length} pays · {nbG} genres
+                                {lignes.length} pays · {nbG} genre{nbG > 1 ? "s" : ""}
                                 <svg width="12" height="12" viewBox="0 0 12 12" style={{ transform: ouvert ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M2 4 L6 8 L10 4" fill="none" stroke={encre} strokeWidth="1.6" /></svg>
                             </span>
                         </button>
@@ -1529,7 +1593,7 @@ export default function CarteMonde(props) {
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
                 {recherche}
                 <div style={etroit ? { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gridAutoRows: "1fr", gap: 6, width: "100%" } : { display: "flex", gap: 6, flexWrap: "wrap", maxWidth: "100%" }}>
-                    {CATS.map(([c, t]) => <button key={c} style={etroit ? { ...puce(cat === c), padding: "8px 4px", textAlign: "center", whiteSpace: "normal", lineHeight: 1.2 } : puce(cat === c)} onClick={() => { setCat(c); if (g && c !== "Tous" && g.c !== c) setSel(null) }}>{t}</button>)}
+                    {CATS.map(([c, t]) => <button key={c} style={etroit ? { ...puce(cat === c), padding: "8px 4px", textAlign: "center", whiteSpace: "normal", lineHeight: 1.2 } : puce(cat === c)} onClick={() => { setCat(c); setFam(""); if (g && c !== "Tous" && g.c !== c) setSel(null) }}>{t}</button>)}
                 </div>
             </div>
             {carte}
