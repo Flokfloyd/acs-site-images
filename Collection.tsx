@@ -256,7 +256,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
     const liste = plantes.filter((p) => dansVue(p, vue) && garde(p))
     // filtres rapides : seulement ceux qui ont des plantes dans l’onglet (ou celui déjà choisi)
     const deVue = plantes.filter((p) => dansVue(p, vue))
-    const puces = ([["", "Toutes", 1], ["echange", "À échanger", deVue.filter((p) => p.a_echanger).length], ["graines", "Graines à donner", deVue.filter((p) => p.graines_a_donner).length], ["incomplete", vue === "semis" ? "Vivants à compter" : "Fiches à compléter", deVue.filter(incomplete).length]] as ["" | "echange" | "graines" | "incomplete", string, number][]).filter(([k, , n]) => n > 0 || k === drapeau)
+    const puces = ([["", "Toutes", 1], ["incomplete", vue === "semis" ? "Vivants à compter" : "Fiches à compléter", deVue.filter(incomplete).length]] as ["" | "echange" | "graines" | "incomplete", string, number][]).filter(([k, , n]) => n > 0 || k === drapeau)
     const nTypes = new Set(deVue.map((p) => p.type || "Autre")).size
     const filtreTxt = [q && `recherche « ${q} »`, type, drapeau === "echange" ? "à échanger" : drapeau === "graines" ? "graines à donner" : drapeau === "incomplete" ? "fiches incomplètes" : ""].filter(Boolean).join(", ")
     // colonnes masquées par l’adhérent, et colonnes vides pour toute la liste affichée
@@ -583,7 +583,7 @@ export default function Collection({ client, email, auteur }: { client: any; ema
             {imp && <ApercuImport imp={imp} onAnnuler={() => setImp(null)} onValider={validerImport} />}
             {edit && <Fiche p={edit} genres={genres} client={client} email={email} auteur={auteur} onFermer={(maj) => { setEdit(null); if (maj) charger() }} />}
 
-            {vue === "echanges" ? <Bourse client={client} email={email} /> : vue === "synthese" ? <Synthese plantes={plantes} genres={genres} etroit={etroit} /> : (
+            {vue === "echanges" ? <Bourse client={client} email={email} etroit={etroit} /> : vue === "synthese" ? <Synthese plantes={plantes} genres={genres} etroit={etroit} /> : (
                 <div style={{ ...box, padding: etroit ? 0 : box.padding, background: etroit ? "transparent" : `var(--cb-C-panel, ${C.panel})`, border: etroit ? "none" : box.border }}>
                     {!plantes.length ? (
                         <div style={{ padding: etroit ? 16 : 0, background: etroit ? `var(--cb-C-panel, ${C.panel})` : undefined, border: etroit ? `1px solid var(--cl-C-line, ${C.line})` : "none" }}>
@@ -1779,38 +1779,66 @@ export function lireClasseur(X: any, wb: any, existantes: Plante[], genres: Genr
 }
 
 // ---------- bourse d’échange (plantes proposées par tous les adhérents) ----------
-function Bourse({ client, email }: { client: any; email: string }) {
+export function Bourse({ client, email, etroit }: { client: any; email: string; etroit?: boolean }) {
     const [l, setL] = React.useState<Echange[] | null>(null)
     const [err, setErr] = React.useState("")
     const [q, setQ] = React.useState("")
     const [quoi, setQuoi] = React.useState<"" | "plantes" | "graines">("")
+    const [typ, setTyp] = React.useState("")
+    const [tri, setTri] = React.useState<"type" | "espece" | "auteur">("type")
     React.useEffect(() => { client.rpc("echanges").then(({ data, error }: any) => { if (error) setErr(error.message); else setL(data ?? []) }) }, [client])
     if (err) return <div style={box}><p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>{/echanges/.test(err) ? "Le troc sera disponible dès que la base aura été mise à jour par le bureau." : err}</p></div>
     if (!l) return <div style={box}><p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>Chargement du troc…</p></div>
-    const vis = l.filter((x) => (!quoi || (quoi === "plantes" ? x.a_echanger : x.graines_a_donner)) && (!q || sansAccent([x.espece, x.auteur, x.origine, x.n_collecte].join(" ")).includes(sansAccent(q))))
+    const typeDe = (x: Echange) => (x.type && TYPES.includes(x.type) ? x.type : "Autre")
+    const vis = l.filter((x) => (!quoi || (quoi === "plantes" ? x.a_echanger : x.graines_a_donner)) && (!typ || typeDe(x) === typ) && (!q || sansAccent([x.espece, x.auteur, x.origine, x.n_collecte].join(" ")).includes(sansAccent(q))))
+    const parNomTroc = (a: Echange, b: Echange) => a.espece.localeCompare(b.espece, "fr")
+    const triee = [...vis].sort(tri === "auteur" ? (a, b) => a.auteur.localeCompare(b.auteur, "fr") || parNomTroc(a, b) : parNomTroc)
+    const groupes: [string, Echange[]][] = tri === "type" ? TYPES.map((t) => [t, triee.filter((x) => typeDe(x) === t)] as [string, Echange[]]).filter(([, g]) => g.length)
+        : tri === "auteur" ? [...new Set(triee.map((x) => x.auteur))].map((a) => [a, triee.filter((x) => x.auteur === a)] as [string, Echange[]]) : [["", triee]]
+    const types = TYPES.filter((t) => l.some((x) => typeDe(x) === t))
+    const nAuteurs = new Set(vis.map((x) => x.auteur)).size
+    const mute = `var(--ct-C-mute, ${C.mute})`, ligne = `1px solid var(--cl-C-line, ${C.line})`
+    // trois colonnes alignées sur ordinateur : la plante | ce qui est proposé | l'adhérent
+    const colonnes = etroit ? "minmax(0, 1fr)" : "minmax(0, 1fr) 170px 200px"
+    const pastille = (t: string): React.CSSProperties => ({ display: "inline-block", fontSize: 12, fontWeight: 600, padding: "2px 8px", border: `1px solid var(--cl-C-accent, ${C.accent})`, color: `var(--ct-C-accent, ${C.accent})`, whiteSpace: "nowrap" })
     return (
         <div style={box}>
-            <p style={{ margin: "0 0 12px", color: `var(--ct-C-mute, ${C.mute})`, fontSize: 14 }}>Plantes et graines proposées par les adhérents. L’adresse de contact n’apparaît que pour les membres inscrits dans l’annuaire ; sinon, retrouvez-les dans la discussion ou lors d’une sortie.</p>
+            <p style={{ margin: "0 0 12px", color: mute, fontSize: 14 }}>Plantes et graines proposées par les adhérents. L’adresse de contact n’apparaît que pour les membres inscrits dans l’annuaire ; sinon, retrouvez-les dans la discussion ou lors d’une sortie.</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une espèce, un adhérent…" style={{ ...champ, flex: "1 1 100%", width: "auto" }} />
-                <div style={{ display: "flex", gap: 6, width: "100%" }}>{([["", "Tout"], ["plantes", "Plantes à échanger"], ["graines", "Graines à donner"]] as const).map(([k, t]) => <button key={k} style={{ ...petit(quoi === k), flex: k ? "1 1 0" : "none", minWidth: 0, padding: k ? "8px 8px" : "8px 16px", lineHeight: 1.25, textAlign: "center", whiteSpace: "normal" }} onClick={() => setQuoi(k)}>{t}</button>)}</div>
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher une espèce, un adhérent…" style={{ ...champ, flex: "1 1 100%", width: "100%", minWidth: 0, boxSizing: "border-box" }} />
+                <div style={{ display: "flex", gap: 6, flex: etroit ? "1 1 100%" : "1 1 auto", minWidth: 0 }}>{([["", "Tout"], ["plantes", etroit ? "Plantes" : "Plantes à échanger"], ["graines", etroit ? "Graines" : "Graines à donner"]] as const).map(([k, t]) => <button key={k} style={{ ...petit(quoi === k), flex: k ? "1 1 0" : "none", whiteSpace: "nowrap", minWidth: 0 }} onClick={() => setQuoi(k)}>{t}</button>)}</div>
+                {types.length > 1 && <select value={typ} onChange={(e) => setTyp(e.target.value)} aria-label="Type" style={{ ...champ, flex: etroit ? "1 1 100%" : "0 1 180px", width: "auto", minWidth: 0 }}><option value="">Tous les types</option>{types.map((t) => <option key={t} value={t}>{t}</option>)}</select>}
+                <select value={tri} onChange={(e) => setTri(e.target.value as any)} aria-label="Classer" style={{ ...champ, flex: etroit ? "1 1 100%" : "0 1 230px", width: "auto", minWidth: 0 }}>
+                    <option value="type">Classer par type</option><option value="espece">Classer par espèce (A → Z)</option><option value="auteur">Classer par adhérent</option>
+                </select>
             </div>
-            {vis.length === 0 ? <p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>Rien de proposé pour l’instant. Cochez « À échanger » ou « Graines à donner » dans votre collection pour lancer le troc.</p> : (
-                <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)" }}>
-                    {vis.map((x) => (
-                        <div key={x.id} style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "4px 16px", padding: "11px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>
-                            <div style={{ minWidth: 0 }}>
-                                <div style={{ fontSize: 15 }}><NomEspece p={x} />{x.exemplaires && x.exemplaires > 1 ? <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> · {x.exemplaires} ex.</span> : null}</div>
-                                <div style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{[x.type, x.origine, x.n_collecte].filter(Boolean).join(" · ")}</div>
-                            </div>
-                            <div style={{ fontSize: 13 }}>
-                                <div style={{ color: `var(--ct-C-accent, ${C.accent})`, fontWeight: 600 }}>{[x.a_echanger && "À échanger", x.graines_a_donner && "Graines à donner"].filter(Boolean).join(" · ")}</div>
-                                <div>{x.auteur}{x.contact && x.contact !== email.toLowerCase() ? <> · <a href={`mailto:${x.contact}?subject=${encodeURIComponent("Troc ACS : " + x.espece)}`} style={{ color: `var(--ct-C-txt, ${C.txt})` }}>Écrire</a></> : x.contact === email.toLowerCase() ? <span style={{ color: `var(--ct-C-mute, ${C.mute})` }}> (vous)</span> : null}</div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            )}
+            {vis.length === 0 ? <p style={{ margin: 0, color: mute }}>{l.length ? "Aucune proposition ne correspond à la recherche." : "Rien de proposé pour l’instant. Cochez « À échanger » ou « Graines à donner » dans votre collection pour lancer le troc."}</p> : <>
+                <div style={{ fontSize: 13, color: mute, marginBottom: 6 }}>{vis.length} proposition{vis.length > 1 ? "s" : ""} · {nAuteurs} adhérent{nAuteurs > 1 ? "s" : ""}</div>
+                {!etroit && <div style={{ display: "grid", gridTemplateColumns: colonnes, gap: 16, fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: mute, padding: "6px 0" }}><span>Plante</span><span>Proposé</span><span>Adhérent</span></div>}
+                {groupes.map(([g, liste]) => (
+                    <div key={g || "tout"}>
+                        {g && <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, margin: "14px 0 0", padding: "6px 0", borderBottom: `1px solid var(--cl-C-accent, ${C.accent})` }}>
+                            <span style={{ fontFamily: tri === "type" ? serif : undefined, fontSize: tri === "type" ? 17 : 15, fontWeight: 600 }}>{g}</span><span style={{ fontSize: 12, color: mute }}>{liste.length}</span></div>}
+                        {liste.map((x) => {
+                            const infos = [tri !== "type" && x.type, x.origine, x.n_collecte, x.exemplaires && x.exemplaires > 1 ? `${x.exemplaires} ex.` : ""].filter(Boolean).join(" · ")
+                            const contact = x.contact && x.contact !== email.toLowerCase() ? <a href={`mailto:${x.contact}?subject=${encodeURIComponent("Troc ACS : " + x.espece)}`} style={{ color: `var(--ct-C-txt, ${C.txt})` }}>Écrire</a> : x.contact ? <span style={{ color: mute }}>vous</span> : null
+                            return (
+                                <div key={x.id} style={{ display: "grid", gridTemplateColumns: colonnes, gap: etroit ? 6 : 16, alignItems: "center", padding: "11px 0", borderTop: ligne }}>
+                                    <div style={{ minWidth: 0 }}>
+                                        <div style={{ fontSize: 15 }}><NomEspece p={x as any} /></div>
+                                        {infos && <div style={{ fontSize: 13, color: mute }}>{infos}</div>}
+                                    </div>
+                                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                                        {x.a_echanger && <span style={pastille("p")}>{x.statut === "semis" ? "Semis à échanger" : "À échanger"}</span>}
+                                        {x.graines_a_donner && <span style={pastille("g")}>Graines à donner</span>}
+                                    </div>
+                                    <div style={{ fontSize: 14, minWidth: 0 }}>{tri === "auteur" ? null : <span>{x.auteur}</span>}{contact && <>{tri === "auteur" ? null : " · "}{contact}</>}</div>
+                                </div>
+                            )
+                        })}
+                    </div>
+                ))}
+            </>}
         </div>
     )
 }
