@@ -15,8 +15,8 @@ const CLE_EDITION = "acs-edition-textes"
 
 // ——— magasin partagé : textes enregistrés, brouillon en cours, mode édition, texte choisi ———
 type Photo = { url: string; alt?: string }
-type Etat = { textes: Record<string, string>; brouillon: Record<string, string>; photos: Record<string, Photo>; apercus: Record<string, string>; edition: boolean; choisi: string | null }
-let etat: Etat = { textes: {}, brouillon: {}, photos: {}, apercus: {}, edition: false, choisi: null }
+type Etat = { textes: Record<string, string>; brouillon: Record<string, string>; photos: Record<string, Photo>; apercus: Record<string, string>; edition: boolean; choisi: string | null; tarif: number | null }
+let etat: Etat = { textes: {}, brouillon: {}, photos: {}, apercus: {}, edition: false, choisi: null, tarif: null }
 const CACHE_PHOTOS = "acs-images-site"
 try { etat.textes = JSON.parse(localStorage.getItem(CACHE) || "null") || {} } catch (e) {}
 try { etat.photos = JSON.parse(localStorage.getItem(CACHE_PHOTOS) || "null") || {} } catch (e) {}
@@ -103,6 +103,45 @@ export function remplacer(cle: string) {
         // Framer ne transmet ni style ni classe aux textes : on marque l'élément affiché directement
         const marquer = (el: any) => { if (!el || !el.classList) return; el.classList.add("acs-editable"); el.classList.toggle("acs-editable-choisi", choisi); el.setAttribute("title", "Cliquer pour modifier ce texte") }
         return <Component {...props} {...(t == null ? {} : { text: t })} ref={marquer} onClickCapture={ouvrir} onClick={ouvrir} />
+    }
+}
+
+// ——— tarif de la cotisation : suit la campagne d’adhésion en cours (administration → Adhésion) ———
+const CACHE_TARIF = "acs-tarif-adhesion"
+try { const v = Number(localStorage.getItem(CACHE_TARIF)); if (v > 0) etat.tarif = v } catch (e) {}
+let chargeTarif: Promise<void> | null = null
+function chargerTarif() {
+    if (!chargeTarif) chargeTarif = fetch(`${SUPABASE_URL}/rest/v1/campagnes_adhesion?select=annee,ouverture,tarif&order=ouverture.desc`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rows: any[] | null) => {
+            if (!rows || !rows.length) return
+            const auj = new Date().toISOString().slice(0, 10)
+            const c = rows.find((x) => x.ouverture && x.ouverture <= auj && Number(x.tarif) > 0) || rows.find((x) => Number(x.tarif) > 0)
+            const v = c ? Number(c.tarif) : null
+            if (!v) return
+            try { localStorage.setItem(CACHE_TARIF, String(v)) } catch (e) {}
+            if (v !== etat.tarif) changer({ tarif: v })
+        })
+        .catch(() => {})
+    return chargeTarif
+}
+const montant = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ","))
+// remplace le premier montant « NN € » du texte par le tarif en cours
+const avecTarif = (t: string, v: number | null) => (v ? t.replace(/\d+(?:[.,]\d+)?\s?€/, `${montant(v)} €`) : t)
+
+// variante de remplacer() pour les textes qui citent la cotisation : le montant suit la campagne d’adhésion
+export function remplacerTarif(cle: string) {
+    return (Component: ComponentType<any>): ComponentType<any> => (props: any) => {
+        const e = useEtat()
+        React.useEffect(() => { chargerTextes(); chargerTarif(); verifierEdition() }, [])
+        const brut = e.brouillon[cle] ?? e.textes[cle] ?? ORIGINES[cle]?.defaut ?? null
+        const t = brut == null ? null : avecTarif(brut, e.tarif)
+        const garde = t == null || (t === ORIGINES[cle]?.defaut && !e.brouillon[cle] && !e.textes[cle])
+        if (!e.edition) return garde ? <Component {...props} /> : <Component {...props} text={t} />
+        const choisi = e.choisi === cle
+        const ouvrir = (ev: any) => { ev.preventDefault(); ev.stopPropagation(); changer({ choisi: cle }) }
+        const marquer = (el: any) => { if (!el || !el.classList) return; el.classList.add("acs-editable"); el.classList.toggle("acs-editable-choisi", choisi); el.setAttribute("title", "Cliquer pour modifier ce texte (le montant suit le tarif de la campagne d’adhésion)") }
+        return <Component {...props} {...(garde ? {} : { text: t })} ref={marquer} onClickCapture={ouvrir} onClick={ouvrir} />
     }
 }
 
