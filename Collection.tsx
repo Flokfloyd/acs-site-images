@@ -23,7 +23,10 @@ export type Plante = {
 type Echange = { id: string; espece: string; type?: string; statut: string; origine?: string; n_collecte?: string; exemplaires?: number; a_echanger: boolean; graines_a_donner: boolean; auteur: string; contact?: string | null }
 
 // ---------- référentiels ----------
-export const TYPES = ["Cactus", "Aizoacées", "Caudex", "Autres succulentes", "Bulbes", "Autre"]
+// ordre alphabétique, les « autres » à la fin
+export const TYPES = ["Aizoacées", "Bulbes", "Cactus", "Caudex", "Crassulacées", "Autres succulentes", "Autre"]
+// genres de la famille des Crassulacées : classés automatiquement (la base d’espèces les range sinon en « Autres succulentes »)
+export const CRASSULACEES = new Set(["Adromischus", "Aeonium", "Aichryson", "Bryophyllum", "Cotyledon", "Cremnophila", "Crassula", "Dudleya", "Echeveria", "Graptopetalum", "Graptosedum", "Graptoveria", "Hylotelephium", "Jovibarba", "Kalanchoe", "Lenophyllum", "Monanthes", "Orostachys", "Pachyphytum", "Pachyveria", "Petrosedum", "Phedimus", "Rosularia", "Sedeveria", "Sedum", "Sempervivum", "Tacitus", "Thompsonella", "Tylecodon", "Umbilicus", "Villadia"])
 export const SUB_COURT = ["", "Cactée classique", "Cactée gourmande", "Délicate, sud-afr.", "Succulente", "Épiphyte", "Semis"]
 export const SUBSTRATS = ["", "Classique cactée", "Cactée gourmande", "Cactée délicate et sud-africaine", "Classique succulente", "Cactée épiphyte", "Semis"]
 export const EXPOS = ["Soleil", "Mi-ombre", "Ombre"]
@@ -59,7 +62,7 @@ let ESPECES: Promise<Genres> | null = null
 type Lode = { acc: string[]; syn: Record<string, string>; nd: string[] }
 let LODE: Promise<Lode | null> | null = null
 const chargerLode = () => (LODE ??= fetch(URL_LODE).then((r) => r.json()).catch(() => { LODE = null; return null }))
-const chargerEspeces = () => (ESPECES ??= fetch(URL_ESPECES).then((r) => r.json()).then((j) => j.genres as Genres).catch(() => { ESPECES = null; return {} as Genres }))
+const chargerEspeces = () => (ESPECES ??= fetch(URL_ESPECES).then((r) => r.json()).then((j) => { const g = j.genres as Genres; for (const k of Object.keys(g)) if (CRASSULACEES.has(k) && g[k]) g[k] = ["Crassulacées", ...g[k].slice(1)] as any; return g }).catch(() => { ESPECES = null; return {} as Genres }))
 
 const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
 // semis avec au moins une levée et au moins un plant vivant : il compte aussi dans la collection
@@ -1098,7 +1101,7 @@ function Fiche({ p, genres, client, email, auteur, onFermer }: { p: Plante; genr
     // pré-remplissage depuis la fiche du genre, sans écraser ce que l’adhérent a saisi
     const g = genreDe(f.espece), info = genres[g]
     React.useEffect(() => {
-        if (!info) return
+        if (!info) { if (CRASSULACEES.has(g)) setF((x) => ({ ...x, genre: g, type: x.type || "Crassulacées" })); return }
         const [typ, , cult, pays] = info
         setF((x) => ({
             ...x, genre: g, type: x.type || typ,
@@ -1293,7 +1296,7 @@ function PanneauCommande({ plantes, genres, client, email, auteur, onFermer }: {
         const lignes = retenus.map((a, i) => {
             const g = genreDe(a.nom), info = genres[g]
             return {
-                email: email.toLowerCase(), auteur, espece: a.nom, genre: g || null, type: info?.[0] || (res.fournisseur === "Cono’s Paradise" ? "Aizoacées" : "Cactus"),
+                email: email.toLowerCase(), auteur, espece: a.nom, genre: g || null, type: info?.[0] || (CRASSULACEES.has(g) ? "Crassulacées" : res.fournisseur === "Cono’s Paradise" ? "Aizoacées" : "Cactus"),
                 statut: "semis", code: codeSemis(i), origine: a.loc || null, n_collecte: a.collect || null, reference: a.ref || null,
                 fournisseur: res.fournisseur, semis: date.trim(), methode: methode || null, nb_graines: a.qte || null, substrat: 6,
                 t_min: info?.[2]?.[0] ?? null, exposition: normExpo(info?.[2]?.[2]) || null, arrosage: info?.[2]?.[3] || null, exemplaires: 1,
@@ -1691,7 +1694,7 @@ export function lireClasseur(X: any, wb: any, existantes: Plante[], genres: Genr
     const deja = new Set(existantes.map(cle))
     const parEspece = new Map<string, Plante[]>()
     for (const p of existantes) parEspece.set(sansAccent(p.espece), [...(parEspece.get(sansAccent(p.espece)) || []), p])
-    const TYPE_NORM: Record<string, string> = { cactus: "Cactus", cactee: "Cactus", cactees: "Cactus", cactaceae: "Cactus", aizoacees: "Aizoacées", aizoaceae: "Aizoacées", mesemb: "Aizoacées", mesembs: "Aizoacées", caudex: "Caudex", bulbe: "Bulbes", bulbes: "Bulbes", succulente: "Autres succulentes", succulentes: "Autres succulentes" }
+    const TYPE_NORM: Record<string, string> = { cactus: "Cactus", cactee: "Cactus", cactees: "Cactus", cactaceae: "Cactus", aizoacees: "Aizoacées", aizoaceae: "Aizoacées", mesemb: "Aizoacées", mesembs: "Aizoacées", caudex: "Caudex", bulbe: "Bulbes", bulbes: "Bulbes", succulente: "Autres succulentes", succulentes: "Autres succulentes", crassulacees: "Crassulacées", crassulaceae: "Crassulacées", crassulacee: "Crassulacées" }
     const estNom = (v: any) => typeof v === "string" && /^[A-Z][a-zë-]+( [a-z(×x‘'"]|$)/.test(v.trim()) && !/^(TOTAL|SEMIS)/i.test(v.trim())
 
     for (const nomFeuille of wb.SheetNames) {
@@ -1754,7 +1757,7 @@ export function lireClasseur(X: any, wb: any, existantes: Plante[], genres: Genr
             const sub = substratDe(v.substrat)
             const p: Plante = {
                 email: email.toLowerCase(), auteur, espece, genre: g || null,
-                type: (v.type && (TYPE_NORM[sansAccent(String(v.type))] || (TYPES.includes(String(v.type)) ? String(v.type) : null))) || info?.[0] || null,
+                type: (v.type && (TYPE_NORM[sansAccent(String(v.type))] || (TYPES.includes(String(v.type)) ? String(v.type) : null))) || info?.[0] || (CRASSULACEES.has(g) ? "Crassulacées" : null),
                 statut, code: texte(v.code), origine: texte(v.origine), n_collecte: texte(v.n_collecte), reference: texte(v.reference), fournisseur: texte(v.fournisseur),
                 semis: dateXL(X, v.semis) ?? dateBloc, methode: texte(v.methode), nb_graines: nbG != null && !isNaN(nbG) ? nbG : null, nb_leves: nbL != null && !isNaN(nbL) ? nbL : null,
                 nb_vivants: v.nb_vivants != null && !isNaN(Number(v.nb_vivants)) ? Number(v.nb_vivants) : null,
@@ -1934,8 +1937,8 @@ function etiquetteSVG(p: Plante, x0: number, y0: number, droite: boolean, contou
     return `<g transform="${tr}">
 ${contours ? `<path d="${forme}" fill="none" stroke="#9a9a9a" stroke-width="0.35"/>` : ""}
 ${sub ? `<image href="${RONDS[sub]}" x="${(16.95 - 4.3).toFixed(2)}" y="${(16.15 - 4.3).toFixed(2)}" width="8.6" height="8.6" transform="rotate(-90 16.95 16.15)"/>` : ""}
-<text class="l1" x="${xt}" y="12.65" font-size="11" font-style="italic">${echXml(l1)}</text>
-<text class="l2" x="${xt}" y="27.05" font-size="11">${l2 ? `<tspan font-style="italic">${echXml(l2)}</tspan><tspan> </tspan>` : ""}${p.n_collecte && !sans("collecte") ? `<tspan>${echXml(p.n_collecte)} </tspan>` : ""}${sans("temp") ? "" : `<tspan font-size="6">${echXml(t)} </tspan>`}${sans("pays") ? "" : `<tspan>${echXml(pays)}</tspan>`}${date && !sans("date") ? `<tspan font-size="6"> ${echXml(date)}</tspan>` : ""}</text>
+<text class="l1" x="${xt}" y="12.65" font-size="11">${segmentsNom(l1)}</text>
+<text class="l2" x="${xt}" y="27.05" font-size="11">${l2 ? `${segmentsNom(l2)}<tspan> </tspan>` : ""}${p.n_collecte && !sans("collecte") ? `<tspan>${echXml(p.n_collecte)} </tspan>` : ""}${sans("temp") ? "" : `<tspan font-size="6">${echXml(t)}</tspan><tspan> </tspan>`}${sans("pays") ? "" : `<tspan>${echXml(pays)}</tspan>`}${date && !sans("date") ? `<tspan font-size="6"> ${echXml(date)}</tspan>` : ""}</text>
 ${sans("expo") ? "" : `<use class="ico" href="#ico-${expo === "Ombre" ? "ombre" : expo === "Mi-ombre" ? "miombre" : "soleil"}" x="0" y="27.05"/>`}
 </g>`
 }
