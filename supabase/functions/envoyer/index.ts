@@ -33,26 +33,23 @@ function paveDate(e: any) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="74" style="background:#2a3a22;border:1px solid #4f7a3c"><tr><td align="center" style="padding:8px 2px 9px">${petit(haut)}<div style="font-family:${SERIF};font-size:32px;line-height:36px;color:${CLAIR}">${x.getUTCDate()}</div>${petit(MOIS_COURT[x.getUTCMonth()])}</td></tr></table>`
 }
 
-// boutons côte à côte, qui passent l’un sous l’autre sur un écran étroit
+// bouton unique : toute la largeur sur téléphone, 230 px au plus sur ordinateur
 function bouton(texte: string, lien: string, plein: boolean) {
-  return `<a href="${echapper(lien)}" style="display:inline-block;width:170px;box-sizing:border-box;margin:0 8px 8px 0;padding:11px 0;text-align:center;white-space:nowrap;${plein ? `background:${VERT};` : ""}border:1px solid ${VERT};font-family:${SANS};font-size:14px;font-weight:bold;line-height:18px;color:${plein ? NOIR : VERT};text-decoration:none">${echapper(texte)}</a>`
+  return `<a href="${echapper(lien)}" style="display:block;width:100%;max-width:230px;box-sizing:border-box;margin:0;padding:11px 0;text-align:center;white-space:nowrap;${plein ? `background:${VERT};` : ""}border:1px solid ${VERT};font-family:${SANS};font-size:14px;font-weight:bold;line-height:18px;color:${plein ? NOIR : VERT};text-decoration:none">${echapper(texte)}</a>`
 }
 
-// carte de l’événement lié à la campagne : date, titre, heure · lieu · prix, puis deux boutons
+// carte de l’événement lié à la campagne : date, titre, heure · lieu · prix, puis un seul bouton (agenda et itinéraire sont sur le site)
 function carteEvenement(e: any, site: string) {
   const salon = /salon/i.test(e.titre || "")
   const infos = [e.heure, e.lieu, Number(e.prix) > 0 ? `${euros(Number(e.prix))} par personne` : "Gratuit"].filter(Boolean).map((t) => echapper(String(t))).join("&nbsp;&nbsp;·&nbsp;&nbsp;")
   const principal = salon ? bouton("Voir le salon", `${site}/salon`, true) : bouton(e.inscription_ouverte ? "Je m’inscris" : "Voir dans l’agenda", `${site}/agenda`, true)
-  // « Ajouter à l’agenda » ouvre une page du site qui fabrique l’entrée d’agenda dans le navigateur (rien n’est lu dans la base)
-  const q = new URLSearchParams({ t: e.titre || "", d: e.date_debut || "", f: e.date_fin || "", h: e.heure || "", l: e.lieu || "", u: salon ? `${site}/salon` : `${site}/agenda` })
-  const agenda = e.date_debut ? `${bouton("Ajouter à l’agenda", `${site}/ajouter-agenda?${q}`, false)}` : ""
   return `<tr><td style="padding:6px 0 28px">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border:1px solid ${FILET};background:${CARTE}"><tr>
 <td width="104" align="center" valign="middle" style="padding:18px 0">${paveDate(e)}</td>
 <td valign="middle" style="padding:18px 20px;border-left:1px solid ${FILET};font-family:${SANS}">
 <div style="font-family:${SERIF};font-size:18px;line-height:24px;color:${CLAIR};margin:0 0 6px">${echapper(e.titre)}</div>
 <div style="font-family:${SANS};font-size:13.5px;line-height:21px;color:${DOUX};margin:0 0 16px"><span style="color:${DOUX}">${infos}</span></div>
-<div style="margin:0 0 -8px">${principal}${agenda}</div>
+<div>${principal}</div>
 </td></tr></table></td></tr>`
 }
 
