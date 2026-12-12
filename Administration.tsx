@@ -13,6 +13,7 @@ import { EMPLACEMENTS } from "./PhotosPages.tsx"
 import { TEXTES } from "./TextesPages.tsx"
 import { ZONES_SALON, ouvrirFormulairePapier } from "./InscriptionSalon.tsx"
 import GuideAdmin from "./GuideAdmin.tsx"
+import GalerieGestion from "./GalerieGestion.tsx"
 import ComptaAdmin, { VUES_COMPTA, type Vue as VueCompta } from "./ComptaAdmin.tsx"
 import { NavSections, type Rubrique } from "./NavSections.tsx"
 import { TachesAdmin, RetroplanningAdmin, AlertesRetroplanning, preparerEditionSuivante, CONFIRMER_SUIVANT, salonPasse } from "./PlanningSalon.tsx"
@@ -306,128 +307,6 @@ function RappelsEnCours() {
     )
 }
 
-// ---------- Galerie ----------
-// Gestion des photos : on coche des miniatures, puis on les range (catégorie, album), on les légende ou on les supprime.
-// L'étoile choisit la couverture de la catégorie sur l'accueil (la seule photo publique).
-function GestionPhotos({ rev, changer }: { rev: number; changer: () => void }) {
-    const client = sb()!
-    const [photos, setPhotos] = React.useState<any[] | null>(null)
-    const [cat, setCat] = React.useState<string>("")
-    const [serie, setSerie] = React.useState<string>("")
-    const [sel, setSel] = React.useState<Set<string>>(new Set())
-    const [versCat, setVersCat] = React.useState("")
-    const [versAlbum, setVersAlbum] = React.useState("")
-    const [legende, setLegende] = React.useState("")
-    const [msg, setMsg] = React.useState<{ t: string; err: boolean } | null>(null)
-    const [voir, setVoir] = React.useState<number | null>(null)
-    React.useEffect(() => { client.from("photos").select("*").order("ordre").order("cree_le", { ascending: false }).then(({ data, error }: any) => { if (error) setMsg({ t: error.message, err: true }); setPhotos(data ?? []) }) }, [rev])
-    if (!photos) return <div style={box}><p style={muted}>Chargement…</p></div>
-    const albumsDe = (c?: string) => Array.from(new Set(photos.filter((p) => !c || GALERIE.categorie(p.album) === c).map((p) => p.serie).filter(Boolean))).sort((a: any, b: any) => a.localeCompare(b, "fr")) as string[]
-    const liste = photos.filter((p) => (!cat || GALERIE.categorie(p.album) === cat) && (!serie || (serie === "—" ? !p.serie : p.serie === serie)))
-    const choisis = photos.filter((p) => sel.has(p.id))
-    const basculer = (id: string) => setSel((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
-    const fin = (t: string) => { setMsg({ t, err: false }); setSel(new Set()); setVersCat(""); setVersAlbum(""); setLegende(""); changer() }
-    const maj = async (champs: any, t: string) => {
-        const { error } = await client.from("photos").update(champs).in("id", [...sel])
-        if (error) return setMsg({ t: error.message, err: true })
-        fin(t)
-    }
-    const ranger = async () => {
-        const champs: any = {}
-        if (versCat) champs.album = versCat
-        if (versAlbum.trim()) champs.serie = versAlbum.trim()
-        if (!Object.keys(champs).length) return setMsg({ t: "Choisissez une catégorie et/ou un album.", err: true })
-        // une photo qui change de catégorie perd son statut de couverture
-        if (versCat) champs.accueil = false
-        await maj(champs, `${sel.size} photo${sel.size > 1 ? "s" : ""} rangée${sel.size > 1 ? "s" : ""}${versCat ? ` dans « ${versCat} »` : ""}${versAlbum.trim() ? `, album « ${versAlbum.trim()} »` : ""}.`)
-        setVersAlbum("")
-    }
-    const sansAlbum = () => maj({ serie: null }, "Retirées de leur album.")
-    const legender = () => maj({ legende: legende.trim() || null }, legende.trim() ? "Légende ajoutée." : "Légende effacée.")
-    const supprimer = async () => {
-        if (!window.confirm(`Supprimer définitivement ${sel.size} photo${sel.size > 1 ? "s" : ""} ?`)) return
-        const { error } = await client.from("photos").delete().in("id", [...sel])
-        if (error) return setMsg({ t: error.message, err: true })
-        const chemins = choisis.flatMap((r) => [r.image_url, r.vignette_url]).filter((u: any) => typeof u === "string" && u.includes("/object/public/semestriels/")).map((u: string) => decodeURIComponent(u.split("/object/public/semestriels/")[1].split("?")[0]))
-        if (chemins.length) await client.storage.from("semestriels").remove(chemins)
-        fin("Photos supprimées.")
-    }
-    const couverture = async (p: any) => {
-        const c = GALERIE.categorie(p.album)
-        const autres = photos.filter((x) => GALERIE.categorie(x.album) === c && x.id !== p.id && x.accueil).map((x) => x.id)
-        if (autres.length) await client.from("photos").update({ accueil: false }).in("id", autres)
-        const { error } = await client.from("photos").update({ accueil: true, ordre: 1 }).eq("id", p.id)
-        if (error) return setMsg({ t: error.message, err: true })
-        fin(`Nouvelle couverture de « ${c} » sur l’accueil.`)
-    }
-    const puce = (a: boolean): React.CSSProperties => ({ ...small(), padding: "7px 12px", background: a ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: a ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})`, borderColor: a ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`, fontWeight: 600 })
-    const albumsVisibles = albumsDe(cat || undefined)
-    const tousCoches = liste.length > 0 && liste.every((p) => sel.has(p.id))
-    return (
-        <div style={box}>
-            <h2 style={h2}>Ranger les photos</h2>
-            <p style={{ ...muted, fontSize: 14, marginBottom: 14 }}><b style={{ color: `var(--ct-C-txt, ${C.txt})` }}>Cochez</b> des photos (un clic sur la miniature), puis rangez-les en une fois dans une catégorie et un album. L’<b style={{ color: `var(--ct-C-txt, ${C.txt})` }}>étoile ☆</b> choisit la couverture de la catégorie sur l’accueil : c’est la seule photo que voit le public.</p>
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                <button style={puce(!cat)} onClick={() => { setCat(""); setSerie("") }}>Toutes ({photos.length})</button>
-                {GALERIE.CATEGORIES.map((c) => { const n = photos.filter((p) => GALERIE.categorie(p.album) === c).length; return <button key={c} style={puce(cat === c)} onClick={() => { setCat(c); setSerie("") }}>{c} <span style={{ fontWeight: 400, opacity: 0.75 }}>({n}){n && !photos.some((p) => GALERIE.categorie(p.album) === c && p.accueil) ? " · sans couverture" : ""}</span></button> })}
-            </div>
-            {albumsVisibles.length > 0 && (
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8, alignItems: "center" }}>
-                    <span style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, letterSpacing: "0.06em", textTransform: "uppercase", marginRight: 4 }}>Albums</span>
-                    <button style={{ ...puce(!serie), fontWeight: 400 }} onClick={() => setSerie("")}>Tous</button>
-                    {albumsVisibles.map((a) => <button key={a} style={{ ...puce(serie === a), fontWeight: 400 }} onClick={() => setSerie(a)}>{a} ({photos.filter((p) => p.serie === a).length})</button>)}
-                    <button style={{ ...puce(serie === "—"), fontWeight: 400 }} onClick={() => setSerie("—")}>Sans album</button>
-                </div>
-            )}
-
-            {/* barre d'actions, visible dès qu'une photo est cochée */}
-            <div style={{ position: "sticky", top: 8, zIndex: 3, marginTop: 14, padding: "12px 14px", background: sel.size ? "var(--cb-33402c, #33402c)" : `var(--cb-C-bg, ${C.bg})`, border: `1px solid ${sel.size ? `var(--cl-C-accent, ${C.accent})` : `var(--cl-C-line, ${C.line})`}` }}>
-                <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-                    <b style={{ fontWeight: 600 }}>{sel.size ? `${sel.size} photo${sel.size > 1 ? "s" : ""} cochée${sel.size > 1 ? "s" : ""}` : "Aucune photo cochée"}</b>
-                    <button style={small()} onClick={() => setSel(tousCoches ? new Set() : new Set(liste.map((p) => p.id)))}>{tousCoches ? "Tout décocher" : `Tout cocher (${liste.length})`}</button>
-                    {sel.size > 0 && <button style={small()} onClick={() => setSel(new Set())}>Annuler</button>}
-                </div>
-                {sel.size > 0 && <>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginTop: 12, alignItems: "end" }}>
-                        <div><span style={label}>Catégorie</span><select style={{ ...input, padding: "9px 11px" }} value={versCat} onChange={(e) => setVersCat(e.target.value)}><option value="">(ne pas changer)</option>{GALERIE.CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</select></div>
-                        <div><span style={label}>Album</span><input style={{ ...input, padding: "9px 11px" }} list="acs-series" value={versAlbum} onChange={(e) => setVersAlbum(e.target.value)} placeholder="Ex. Salon des Plantes · juin 2026" /><datalist id="acs-series">{albumsDe(versCat || undefined).map((a) => <option key={a} value={a} />)}</datalist></div>
-                        <button style={{ ...btn(), padding: "10px 16px" }} onClick={ranger}>Ranger</button>
-                    </div>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginTop: 10, alignItems: "end" }}>
-                        <div><span style={label}>Légende</span><input style={{ ...input, padding: "9px 11px" }} value={legende} onChange={(e) => setLegende(e.target.value)} placeholder="Ex. Aloe polyphylla" /></div>
-                        <button style={small()} onClick={legender}>Mettre cette légende</button>
-                        <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                            <button style={small()} onClick={sansAlbum}>Sortir de l’album</button>
-                            <button style={small(true)} onClick={supprimer}>Supprimer</button>
-                        </span>
-                    </div>
-                </>}
-                {msg && <Msg text={msg.t} err={msg.err} />}
-            </div>
-
-            {liste.length === 0 ? <p style={{ ...muted, marginTop: 14 }}>Aucune photo ici.</p> : (
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 10, marginTop: 14 }}>
-                    {liste.map((p, i) => {
-                        const coche = sel.has(p.id)
-                        return (
-                            <div key={p.id} style={{ position: "relative", outline: coche ? `3px solid var(--cl-C-accent, ${C.accent})` : p.accueil ? `2px solid var(--cl-f3c86b, #f3c86b)` : "none", outlineOffset: -3, background: "var(--cb-tok-vu8GhVPKL, var(--token-vu8GhVPKL, #2e241e))" }}>
-                                <button onClick={() => basculer(p.id)} title={coche ? "Décocher" : "Cocher"} style={{ display: "block", width: "100%", height: 120, padding: 0, border: "none", background: "transparent", cursor: "pointer" }}>
-                                    <img src={p.vignette_url || p.image_url} alt={p.legende || ""} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: coche ? 0.75 : 1 }} />
-                                </button>
-                                <span style={{ position: "absolute", top: 6, left: 6, width: 22, height: 22, border: `2px solid ${coche ? `var(--cl-C-accent, ${C.accent})` : "var(--cl-ffffff, #fff)"}`, background: coche ? `var(--cb-C-accent, ${C.accent})` : "var(--cb-rgba-0-0-0-0p35, rgba(0,0,0,0.35))", color: `var(--ct-C-accentDark, ${C.accentDark})`, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 14, pointerEvents: "none" }}>{coche ? "✓" : ""}</span>
-                                <button onClick={() => !p.accueil && couverture(p)} title={p.accueil ? "Couverture de la catégorie sur l’accueil" : "Choisir comme couverture sur l’accueil"} style={{ position: "absolute", top: 4, right: 4, border: "none", background: p.accueil ? "var(--cb-f3c86b, #f3c86b)" : "var(--cb-rgba-0-0-0-0p45, rgba(0,0,0,0.45))", color: p.accueil ? "var(--ct-tok-SyM5YMWPl, var(--token-SyM5YMWPl, #1d1612))" : "var(--ct-ffffff, #fff)", width: 28, height: 28, fontSize: 16, cursor: p.accueil ? "default" : "pointer", lineHeight: 1 }}>{p.accueil ? "★" : "☆"}</button>
-                                <button onClick={() => setVoir(i)} title="Agrandir" style={{ position: "absolute", bottom: 30, right: 4, border: "none", background: "var(--cb-rgba-0-0-0-0p45, rgba(0,0,0,0.45))", color: "var(--ct-ffffff, #fff)", width: 26, height: 26, cursor: "zoom-in", fontSize: 13 }}>⤢</button>
-                                <div style={{ padding: "5px 7px", fontSize: 11.5, lineHeight: 1.3, color: `var(--ct-C-mute, ${C.mute})`, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title={[GALERIE.categorie(p.album), p.serie, p.legende].filter(Boolean).join(" · ")}>{p.serie || <i>sans album</i>}{!cat ? ` · ${GALERIE.categorie(p.album)}` : ""}</div>
-                            </div>
-                        )
-                    })}
-                </div>
-            )}
-            {voir != null && <GALERIE.Diaporama photos={liste.map((p) => ({ ...p, album: [GALERIE.categorie(p.album), p.serie].filter(Boolean).join(" · ") }))} index={voir} fermer={() => setVoir(null)} />}
-        </div>
-    )
-}
-
 // Réglage d'accès d'une page du site : réservée aux adhérents ou ouverte à tous
 function AccesPage({ page, nom, reservee = "Réservée aux adhérents" }: { page: string; nom: string; reservee?: string }) {
     const client = sb()!
@@ -584,64 +463,10 @@ function PhotosPagesAdmin() {
 }
 
 function GalerieAdmin() {
-    const client = sb()!
-    const [rev, setRev] = React.useState(0)
-    const [album, setAlbum] = React.useState("")
-    const [serieEnvoi, setSerieEnvoi] = React.useState("")
-    const [series, setSeries] = React.useState<string[]>([])
-    React.useEffect(() => { client.from("photos").select("serie").then(({ data }: any) => setSeries(Array.from(new Set((data ?? []).map((r: any) => r.serie).filter(Boolean))) as string[])) }, [rev])
-    const [etat, setEtat] = React.useState<{ t: string; err: boolean } | null>(null)
-    const envoyer = async (fichiers: FileList | null) => {
-        if (!fichiers || !fichiers.length) return
-        if (!album) return setEtat({ t: "Choisissez d’abord la catégorie.", err: true })
-        const liste = Array.from(fichiers).filter((f) => f.type.startsWith("image/"))
-        let ok = 0
-        for (const [n, f] of liste.entries()) {
-            setEtat({ t: `Envoi ${n + 1} / ${liste.length}…`, err: false })
-            try {
-                const blob = await GALERIE.reduireImage(f)
-                const nom = `galerie/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`
-                const up = await client.storage.from("semestriels").upload(nom, blob, { cacheControl: "31536000", contentType: "image/jpeg", upsert: false })
-                if (up.error) throw up.error
-                const url = client.storage.from("semestriels").getPublicUrl(nom).data.publicUrl
-                // petite version (800 px) pour les vignettes : la grande ne se charge qu’à l’agrandissement
-                const nomV = nom.replace(/\.jpg$/, "-v.jpg")
-                const upV = await client.storage.from("semestriels").upload(nomV, await GALERIE.reduireImage(f, 800, 0.8), { cacheControl: "31536000", contentType: "image/jpeg", upsert: false })
-                const vignette = upV.error ? null : client.storage.from("semestriels").getPublicUrl(nomV).data.publicUrl
-                const legende = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/^(img|dsc|pxl|photo)\s*\d.*$/i, "").trim() || null
-                const ins = await client.from("photos").insert({ image_url: url, vignette_url: vignette, legende, album, serie: serieEnvoi.trim() || null, accueil: false, ordre: 100 })
-                if (ins.error) throw ins.error
-                ok++
-            } catch (e) { setEtat({ t: `Échec pour ${f.name} : ${String((e as any).message || e)}`, err: true }); return }
-        }
-        setEtat({ t: `${ok} photo${ok > 1 ? "s" : ""} ajoutée${ok > 1 ? "s" : ""} dans « ${album}${serieEnvoi.trim() ? " · " + serieEnvoi.trim() : ""} ». Pour un nouvel envoi, choisissez à nouveau la catégorie.`, err: false })
-        // on repart de zéro : impossible d'envoyer le lot suivant dans la mauvaise catégorie par oubli
-        setAlbum(""); setSerieEnvoi("")
-        setRev((x) => x + 1)
-    }
     return (
         <>
-            <Aide>Envoyez les photos avec leur catégorie (et un album si vous voulez), elles sont réduites automatiquement et réservées aux adhérents. Ensuite, dans « Ranger les photos », cochez-en plusieurs pour les déplacer d’un coup, et cliquez sur l’étoile ☆ de la photo qui sera la couverture publique de sa catégorie sur l’accueil.</Aide>
-            <div style={box}>
-                <h2 style={h2}>Ajouter des photos</h2>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginTop: 8 }}>
-                    <label style={{ display: "block" }}>
-                        <span style={label}>Catégorie</span>
-                        <select style={{ ...input, borderColor: album ? `var(--cl-C-line, ${C.line})` : `var(--cl-C-accent, ${C.accent})` }} value={album} onChange={(e) => { setAlbum(e.target.value); setEtat(null) }}><option value="">— Choisir la catégorie —</option>{GALERIE.CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</select>
-                    </label>
-                    <label style={{ display: "block" }}>
-                        <span style={label}>Album (facultatif)</span>
-                        <input style={input} list="acs-series-envoi" value={serieEnvoi} onChange={(e) => setSerieEnvoi(e.target.value)} placeholder="Ex. Salon des Plantes · juin 2026" />
-                        <datalist id="acs-series-envoi">{series.map((a) => <option key={a} value={a} />)}</datalist>
-                    </label>
-                </div>
-                <label className="acs-em-action" style={{ ...btn(), display: "inline-block", textAlign: "center", marginTop: 16, cursor: album ? "pointer" : "not-allowed", opacity: album ? 1 : 0.45 }}>
-                    Choisir des photos…
-                    <input type="file" accept="image/*" multiple disabled={!album} style={{ display: "none" }} onChange={(e) => { envoyer(e.target.files); e.target.value = "" }} />
-                </label>
-                {etat && <div><Msg text={etat.t} err={etat.err} /></div>}
-            </div>
-            <GestionPhotos rev={rev} changer={() => setRev((x) => x + 1)} />
+            <Aide>Choisissez une section, ouvrez un album (ou créez-en un), puis glissez-y vos photos : elles sont réduites toutes seules et réservées aux adhérents. Dans un album, cliquez sur des photos pour les sélectionner, puis déplacez-les, légendez-les ou choisissez la couverture. Seules la couverture de chaque section sur l’accueil et les albums mis en « Public » sont visibles des visiteurs.</Aide>
+            <GalerieGestion />
         </>
     )
 }

@@ -25,10 +25,11 @@ export default function GuideAdmin() {
             </p>
 
             <Partie titre="Comment le site est fait" ouvert>
-                <p style={p}>Le site repose sur quatre services gratuits, chacun avec son rôle :</p>
+                <p style={p}>Le site repose sur cinq services gratuits, chacun avec son rôle :</p>
                 <ul style={{ paddingLeft: 20, margin: "0 0 10px" }}>
                     <li style={li}><b>Framer</b> : les pages, les textes, les photos et la mise en page. C’est là qu’on modifie ce que voit le public, puis on clique sur <i>Publish</i>.</li>
-                    <li style={li}><b>Supabase</b> : la base de données. Adhérents, agenda, inscriptions, boutique, galerie, semestriels, demandes d’exposants, collections… Tout ce qu’on gère depuis cette administration y est rangé. C’est aussi lui qui gère la connexion des membres.</li>
+                    <li style={li}><b>Supabase</b> : la base de données. Adhérents, agenda, inscriptions, boutique, galerie, semestriels, demandes d’exposants, collections… Tout ce qu’on gère depuis cette administration y est rangé. C’est aussi lui qui gère la connexion des membres. Pour la galerie, il ne garde que la fiche de chaque photo (section, album, légende, date) : les photos elles-mêmes sont chez Cloudflare.</li>
+                    <li style={li}><b>Cloudflare R2</b> : le stockage des photos de la galerie, en Europe (compartiment « acs-galerie »), 10 Go gratuits, soit plusieurs milliers de photos. Un petit programme (Worker « acs-galerie ») les affiche sur le site et n’accepte les envois et suppressions que d’un administrateur connecté. On n’y conserve qu’une version d’écran (2000 px) et une vignette de chaque photo : gardez vos originaux chez vous. La place utilisée s’affiche en haut de Site › Galerie.</li>
                     <li style={li}><b>Brevo</b> : l’envoi des e-mails (codes de connexion, campagnes). 300 e-mails par jour au maximum.</li>
                     <li style={li}><b>GitHub</b> : un dépôt public qui contient les pages des anciens semestriels, le dépliant du salon, les listes de plantes de « Ma collection » et une petite tâche automatique qui empêche Supabase de se mettre en veille. Aucune donnée d’adhérent n’y est stockée, et il ne faut jamais en mettre.</li>
                 </ul>
@@ -40,6 +41,7 @@ export default function GuideAdmin() {
                     <li style={li}><A href="https://framer.com">Framer</A> : compte « A.C.S. Armorique Cactus Succulentes », projet du site.</li>
                     <li style={li}><A href="https://supabase.com/dashboard">Supabase</A> : organisation « ACS », projet hébergé en Irlande. On s’y connecte avec le compte GitHub.</li>
                     <li style={li}><A href="https://github.com/Flokfloyd/acs-site-images">GitHub</A> : dépôt <span style={code}>Flokfloyd/acs-site-images</span>.</li>
+                    <li style={li}><A href="https://dash.cloudflare.com">Cloudflare</A> : compte de Florentin (connexion par GitHub), compartiment R2 <span style={code}>acs-galerie</span> (Europe) et Worker <span style={code}>acs-galerie</span>. Paiement à l’usage avec une carte enregistrée : rien n’est facturé tant qu’on reste sous 10 Go de photos.</li>
                     <li style={li}><A href="https://app.brevo.com">Brevo</A> : envoi des e-mails, branché dans Supabase (Authentication › Emails › SMTP).</li>
                     <li style={li}>AssoConnect : toujours utilisé pour encaisser les adhésions et les ventes au salon.</li>
                 </ul>
@@ -80,7 +82,7 @@ export default function GuideAdmin() {
                 <h4 style={h4}>Communication</h4>
                 <ul style={{ paddingLeft: 20, margin: "0 0 10px" }}>
                     <li style={li}><b>Campagnes e-mail</b> : écrire aux adhérents, à partir d’un modèle (AG, cotisation, sortie, salon…) et vers un groupe (à jour ou en retard de cotisation, bureau, bénévoles, exposants, inscrits à une sortie, ou des personnes cochées une à une). Toujours s’envoyer un test d’abord ; une confirmation est demandée avant l’envoi. Après l’envoi : reçus, ouverts, cliqués et adresses en erreur.</li>
-                    <li style={li}><b>Galerie</b> : on choisit la catégorie et éventuellement un album, puis on envoie les photos : elles sont réduites toutes seules et réservées aux adhérents. Dans « Ranger les photos », on coche plusieurs miniatures pour les changer d’un coup. L’étoile ☆ choisit la couverture publique de chaque catégorie : jamais de personne reconnaissable.</li>
+                    <li style={li}><b>Galerie</b> : rangée comme Google Photos, en <i>sections</i> (Salon des Plantes, Sortie, Voyage…) qui contiennent des <i>albums</i>. Le fil « Galerie › Section … › Album … » indique toujours où l’on est. On peut créer, renommer et réordonner les sections (leur ordre est celui des vignettes de l’accueil), créer un album, puis y glisser autant de photos qu’on veut : elles sont réduites toutes seules et la date de prise de vue est lue dans la photo. Dans un album, un clic sélectionne une photo (Maj + clic pour une suite) : on peut alors la déplacer vers un autre album, la légender, en faire la couverture de l’album ou de la section sur l’accueil, ou la supprimer ; on glisse une photo sur une autre pour changer l’ordre. Tout est réservé aux adhérents, sauf la couverture de chaque section sur l’accueil et les albums mis en « Public » (leurs photos défilent quand un visiteur clique sur la vignette de la section) : jamais de personne reconnaissable dans ce qui est public.</li>
                     <li style={li}><b>Semestriels</b> : pour un nouveau numéro, on charge le PDF final et la couverture, on coche « Publier ». Les visiteurs lisent les 5 premières pages, les adhérents tout le numéro ; l’interrupteur du haut peut ouvrir la lecture à tous.</li>
                 </ul>
                 <h4 style={h4}>Site et boutique</h4>
