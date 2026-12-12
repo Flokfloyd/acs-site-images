@@ -88,6 +88,7 @@ export default function GuideAdmin() {
                 <h4 style={h4}>Site et boutique</h4>
                 <ul style={{ paddingLeft: 20, margin: "0 0 10px" }}>
                     <li style={li}><b>Articles</b> : de nouveaux articles sous les guides de la page Cultiver, avec la même présentation (titre, repère, chapeau, photo, texte, deux photos de plus). Dans le texte, les boutons G et I mettent en gras ou en italique les mots sélectionnés. Les adhérents peuvent aussi proposer un article depuis leur espace (Contribuer › Proposer un article) : il arrive ici marqué « ✉ À relire », jamais publié sans vous.</li>
+                    <li style={li}><b>Fiches</b> : la fiche de chaque genre de la carte Cultiver (338 genres) : points et zone sur la carte, pays, fiche Culture, fiche Botanique, liste des espèces. On peut corriger une fiche ou ajouter un genre ; en « Brouillon » il reste invisible, en « Publié » il apparaît sur la carte et il est reconnu dans « Ma collection ». Chaque enregistrement garde l’ancienne version (« Revenir à la version précédente »). La photo vient toujours d’iNaturalist. Si la base ne répond pas, la carte affiche les fiches d’origine.</li>
                     <li style={li}><b>Bibliothèque</b> : les livres de référence en bas de la page Cultiver ; les 4 « favoris » s’affichent d’emblée, les autres se déplient avec un filtre par plante.</li>
                     <li style={li}><b>Boutique</b> : les articles de la page Boutique. Sans prix ou avec un stock à 0, l’article s’affiche « Rupture ». Les formats se notent dans « variantes », une ligne par format : « nom ; prix ». L’interrupteur du haut rend la page réservée aux adhérents ou ouverte à tous. Les adhérents remplissent un panier (quantités par format) et l’envoient par e-mail à l’association : rien n’est payé en ligne, le bureau confirme par retour.</li>
                 </ul>
@@ -108,7 +109,7 @@ export default function GuideAdmin() {
 
             <Partie titre="Le calendrier de l’année">
                 <ul style={{ paddingLeft: 20, margin: "0 0 10px" }}>
-                    <li style={li}><b>Chaque mois</b> : import AssoConnect, sauvegarde.</li>
+                    <li style={li}><b>Chaque mois</b> : import AssoConnect, sauvegarde (le zip contient aussi les photos de la galerie rangées chez Cloudflare).</li>
                     <li style={li}><b>Automne</b> : créer la campagne d’adhésion de l’année suivante sur AssoConnect, puis l’ajouter ici avec son lien. Elle s’affiche à partir de sa date d’ouverture (le 1er janvier par défaut, modifiable).</li>
                     <li style={li}><b>Février</b> : assemblée générale. Mettre à jour la composition du bureau sur la page L’association (Framer) si elle change.</li>
                     <li style={li}><b>Hiver – printemps</b> : ouvrir les demandes d’exposants (Salon des plantes › Exposants et réglages), traiter les demandes au fil de l’eau, fixer les dates dans l’agenda. Quand le dépliant est prêt : charger le PDF et publier la liste des exposants.</li>
