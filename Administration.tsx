@@ -634,6 +634,8 @@ Contenu
 - donnees/acs-donnees.xlsx : les mêmes données en classeur Excel (une feuille par table), pour consulter facilement.
   Les textes très longs y sont coupés ; le fichier .json, lui, est complet.
 - fichiers/ : tous les fichiers déposés sur le site (${nF} fichiers : photos, PDF, justificatifs…), rangés par dossier.
+  Les photos de la galerie (rangées chez Cloudflare R2) sont dans fichiers/galerie-r2/ : un dossier par photo,
+  d.jpg = image affichée, v.jpg = vignette ; le lien avec la légende et l'album est dans la table « photos ».
 ${manquants ? `- fichiers-manquants.txt : ${manquants} fichier(s) n'ont pas pu être copiés (voir la liste).\n` : ""}
 Ce fichier contient les données personnelles des adhérents et la comptabilité :
 à garder sur votre ordinateur (et une copie sur un support à vous), jamais en partage public ni sur GitHub.
@@ -704,15 +706,27 @@ function Sauvegarde() {
                     setEtat(`Copie des fichiers… ${Math.round((fait / Math.max(total, 1)) * 100)} % (${(fait / 1e6).toFixed(0)} / ${(total / 1e6).toFixed(0)} Mo)`)
                 }
             }
+            // photos de la galerie, rangées sur Cloudflare R2 (hors Supabase) : grande image et vignette
+            const r2 = "https://acs-galerie.florentin-guitton.workers.dev/p/"
+            const enR2: string[] = []
+            for (const ph of (tables.photos || []) as any[]) for (const u of [ph.image_url, ph.vignette_url]) if (typeof u === "string" && u.startsWith(r2)) enR2.push(u)
+            for (let k = 0; k < enR2.length; k += 4) {
+                await Promise.all(enR2.slice(k, k + 4).map(async (u) => {
+                    try { const r = await fetch(u); if (!r.ok) throw new Error("HTTP " + r.status); zip.file(`fichiers/galerie-r2/${u.slice(r2.length)}`, await r.arrayBuffer(), { compression: "STORE" }) }
+                    catch (e) { manquants.push(`galerie-r2/${u.slice(r2.length)} (${String((e as Error).message || e)})`) }
+                }))
+                setEtat(`Copie des photos de la galerie… ${Math.min(k + 4, enR2.length)} / ${enR2.length}`)
+            }
+            const nFichiers = fichiers.length + enR2.length
             if (manquants.length) zip.file("fichiers-manquants.txt", manquants.join("\n"))
-            zip.file("LISEZMOI.txt", LISEZMOI(j, Object.keys(tables).length, fichiers.length - manquants.length, manquants.length))
+            zip.file("LISEZMOI.txt", LISEZMOI(j, Object.keys(tables).length, nFichiers - manquants.length, manquants.length))
             setEtat("Création du zip…")
             const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } })
             const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `acs-sauvegarde-${j}.zip`; document.body.appendChild(a); a.click(); a.remove()
             setTimeout(() => URL.revokeObjectURL(a.href), 60000)
             try { localStorage.setItem("acs-derniere-sauvegarde", d.toISOString()) } catch (e) {}
             setDerniere(d.toISOString())
-            setEtat(manquants.length ? `Zip prêt (${(blob.size / 1e6).toFixed(0)} Mo) — ${manquants.length} fichier(s) non copiés, voir fichiers-manquants.txt dans le zip.` : `Zip prêt (${(blob.size / 1e6).toFixed(0)} Mo) : ${Object.keys(tables).length} tables et ${fichiers.length} fichiers. Rangez-le dans le dossier des sauvegardes.`)
+            setEtat(manquants.length ? `Zip prêt (${(blob.size / 1e6).toFixed(0)} Mo) — ${manquants.length} fichier(s) non copiés, voir fichiers-manquants.txt dans le zip.` : `Zip prêt (${(blob.size / 1e6).toFixed(0)} Mo) : ${Object.keys(tables).length} tables et ${nFichiers} fichiers (dont ${enR2.length} images de la galerie). Rangez-le dans le dossier des sauvegardes.`)
         } catch (e) { setEtat("Échec : " + String((e as Error).message || e)) }
         setEnCours(false)
     }
