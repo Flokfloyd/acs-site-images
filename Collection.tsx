@@ -3,7 +3,7 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { C, font, serif, Squelette, CH } from "./AcsBase.tsx"
-import { COTE_MONDE, GENRES as GENRES_CARTE, pt } from "./CarteMonde.tsx"
+import { COTE_MONDE, pt, chargerDonneesCarte, typeDuGenre } from "./CarteMonde.tsx"
 
 const URL_ESPECES = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@main/data/especes.json"
 const URL_LODE = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@main/data/lode-index.json"
@@ -37,7 +37,8 @@ const FAMILLES_SUCC: [string, string[]][] = [
 ]
 const FAMILLE_SUCC: Record<string, string> = Object.fromEntries(FAMILLES_SUCC.flatMap(([f, l]) => l.map((g) => [g, f])))
 // famille d’un genre succulent (null si inconnue)
-export const familleSucc = (g: string): string | null => (CRASSULACEES.has(g) ? "Crassulacées" : FAMILLE_SUCC[g] || null)
+// (un genre ajouté dans l’administration, Site › Fiches, est reconnu d’après sa fiche)
+export const familleSucc = (g: string): string | null => (CRASSULACEES.has(g) ? "Crassulacées" : FAMILLE_SUCC[g] || typeDuGenre(g) || null)
 // type affiché : l’ancien « Autres succulentes » est reclassé d’après le genre, tout type inconnu va en « Autre »
 const typeP = (t?: string | null, nom?: string | null) => (t && TYPES.includes(t) ? t : (t === "Autres succulentes" && nom && familleSucc(genreDe(nom))) || "Autre")
 // genres de la famille des Crassulacées : classés automatiquement (la base d’espèces les range sinon en « Autres succulentes »)
@@ -649,7 +650,8 @@ export default function Collection({ client, email, auteur }: { client: any; ema
 // ---------- synthèse : chiffres, graphiques et carte de la collection ----------
 type Carte = { COTE_MONDE: string; GENRES: { n: string; pts: [number, number][] }[]; pt: (lon: number, lat: number) => [number, number] }
 // la carte du monde et l’aire des genres viennent de la carte de la page Cultiver
-const chargerCarte = () => Promise.resolve<Carte | null>({ COTE_MONDE, GENRES: GENRES_CARTE, pt })
+if (typeof window !== "undefined") setTimeout(() => chargerDonneesCarte(), 2000)   // fiches à jour pour reconnaître les genres ajoutés
+const chargerCarte = () => chargerDonneesCarte().then((d): Carte => ({ COTE_MONDE, GENRES: d.GENRES, pt }))
 
 function Barres({ titre, sous, lignes, unite = "", max: maxImpose, fmt }: { titre: string; sous?: string; lignes: [string, number, string?][]; unite?: string; max?: number; fmt?: (v: number) => string }) {
     // la ligne « N autres » cumule le reste : elle ne fixe pas l’échelle et n’a pas de barre

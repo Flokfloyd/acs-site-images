@@ -1,5 +1,6 @@
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
+import { sb, memoLire, memoEcrire } from "./AcsBase.tsx"
 
 // Trait de côte du monde (Natural Earth 1:110 m, domaine public), projection Natural Earth centrée sur 10° E.
 // Seules les limites côté mer sont gardées, comme pour la carte de Bretagne.
@@ -1254,6 +1255,76 @@ const FAMILLES: [string, string[]][] = [
 const FAMILLE: Record<string, string> = Object.fromEntries(FAMILLES.flatMap(([f, l]) => l.map((n) => [n, f])))
 const famille = (n: string) => FAMILLE[n] || "Autres familles"
 
+// ---------- Fiches des genres : modifiables dans l'administration (Site › Fiches) ----------
+// Les données ci-dessus restent la référence intégrée au site. La base garde une copie que l'administration modifie ;
+// la carte ne la télécharge que si une fiche a changé depuis l'import (date dans « fiches_etat »), puis la garde dans le navigateur.
+export type LigneFiche = { nom: string; ordre: number; categorie: Cat; famille: string | null; note: string; points: [number, number][]; zone: string; pays: string[]; culture: any[] | null; bota: any[] | null; fiche_comme: string | null; especes: string[]; especes_ref: string | null; especes_nb: number | null; especes_source: string | null; observe: boolean; publie: boolean; modifie_le?: string; modifie_par?: string | null }
+export type DonneesCarte = { GENRES: Genre[]; LODE: typeof LODE; AUTRES: typeof AUTRES; CULTURE: typeof CULTURE; BOTA: typeof BOTA; FICHE_COMME: typeof FICHE_COMME; FAMILLES: [string, string[]][]; famille: (n: string) => string; source: "site" | "base" }
+const IMPORT_FICHES = Date.parse("2026-12-12T12:00:00Z")
+const DONNEES_SITE: DonneesCarte = { GENRES, LODE, AUTRES, CULTURE, BOTA, FICHE_COMME, FAMILLES, famille, source: "site" }
+export function depuisLignes(lignes: LigneFiche[]): DonneesCarte {
+    const ls = lignes.filter((r) => r.publie).sort((a, b) => a.ordre - b.ordre || a.nom.localeCompare(b.nom))
+    const d: DonneesCarte = { GENRES: [], LODE: {}, AUTRES: {}, CULTURE: {} as any, BOTA: {} as any, FICHE_COMME: {}, FAMILLES: [], famille, source: "base" }
+    const fam: Record<string, string> = {}
+    for (const r of ls) {
+        d.GENRES.push({ n: r.nom, c: r.categorie, zone: r.zone, note: r.note, pays: r.pays || [], pts: (r.points || []) as [number, number][] })
+        if (r.especes_ref != null) d.LODE[r.nom] = [r.especes_ref, r.especes_nb ?? (r.especes || []).length, r.observe ? 1 : 0, (r.especes || []).join("|")]
+        else if (r.especes_source != null) d.AUTRES[r.nom] = [r.especes_source, (r.especes || []).join("|")]
+        if (r.culture) (d.CULTURE as any)[r.nom] = r.culture
+        if (r.bota) (d.BOTA as any)[r.nom] = r.bota
+        if (r.fiche_comme) d.FICHE_COMME[r.nom] = r.fiche_comme
+        if (r.famille) { fam[r.nom] = r.famille; let f = d.FAMILLES.find((x) => x[0] === r.famille); if (!f) d.FAMILLES.push((f = [r.famille, []])); f[1].push(r.nom) }
+    }
+    d.famille = (n: string) => fam[n] || "Autres familles"
+    return d
+}
+let donnees: DonneesCarte = DONNEES_SITE
+let chargement: Promise<DonneesCarte> | null = null
+// une seule fois par page ; en cas de souci (hors ligne, base indisponible), la carte garde ses données intégrées
+export function chargerDonneesCarte(): Promise<DonneesCarte> {
+    return (chargement ??= (async () => {
+        try {
+            const c = sb(); if (!c) return donnees
+            const { data, error } = await c.from("fiches_etat").select("maj").maybeSingle()
+            if (error || !data) return donnees
+            const maj = Date.parse(data.maj)
+            if (maj === IMPORT_FICHES) return (donnees = DONNEES_SITE)
+            const cache = memoLire<{ maj: number; lignes: LigneFiche[] }>("fiches-genres")
+            if (cache && cache.maj === maj && cache.lignes?.length) return (donnees = depuisLignes(cache.lignes))
+            let lignes: LigneFiche[] = []
+            for (let i = 0; ; i += 500) {
+                const r = await c.from("fiches_genres").select("nom,ordre,categorie,famille,note,points,zone,pays,culture,bota,fiche_comme,especes,especes_ref,especes_nb,especes_source,observe,publie").order("ordre").range(i, i + 499)
+                if (r.error) return donnees
+                lignes = lignes.concat(r.data || [])
+                if (!r.data || r.data.length < 500) break
+            }
+            if (!lignes.length) return donnees
+            memoEcrire("fiches-genres", { maj, lignes })
+            return (donnees = depuisLignes(lignes))
+        } catch (e) { return donnees }
+    })())
+}
+export function useDonneesCarte(): DonneesCarte {
+    const [d, setD] = React.useState<DonneesCarte>(() => {
+        if (donnees.source === "base") return donnees
+        const cache = memoLire<{ maj: number; lignes: LigneFiche[] }>("fiches-genres")
+        return cache?.lignes?.length ? depuisLignes(cache.lignes) : DONNEES_SITE
+    })
+    React.useEffect(() => { let vivant = true; chargerDonneesCarte().then((x) => { if (vivant) setD(x) }); return () => { vivant = false } }, [])
+    return d
+}
+// pour « Ma collection » : type d'un genre AJOUTÉ dans l'administration, d'après sa fiche
+// (les genres d'origine gardent exactement le classement qu'ils ont aujourd'hui)
+const TYPE_DE_CAT: Record<string, string> = { Cactées: "Cactus", Mésembs: "Aizoacées", Caudex: "Caudex", Bulbes: "Bulbes" }
+const NOMS_SITE = new Set(GENRES.map((g) => g.n))
+export function typeDuGenre(g: string): string | null {
+    if (NOMS_SITE.has(g)) return null
+    const x = donnees.GENRES.find((y) => y.n === g)
+    if (!x) return null
+    return x.c === "Succulentes" ? (donnees.famille(g) !== "Autres familles" ? donnees.famille(g) : null) : TYPE_DE_CAT[x.c] || null
+}
+export const MELANGES_SUBSTRAT = MELANGES
+
 const serif = "'Fraunces', Georgia, serif"
 const sans = "'Poppins', system-ui, sans-serif"
 const CATS: ["Tous" | Cat, string][] = [["Tous", "Tous"], ["Cactées", "Cactées"], ["Mésembs", "Mésembs"], ["Caudex", "Caudex"], ["Bulbes", "Bulbes"], ["Succulentes", "Autres succulentes"]]
@@ -1344,6 +1415,7 @@ const FONDU = "linear-gradient(to right, transparent 0, #000 4%, #000 96%, trans
 const PARALLELES = [23.44, 0, -23.44]   // tropique du Cancer, équateur, tropique du Capricorne
 
 export default function CarteMonde(props) {
+    const { GENRES, LODE, AUTRES, CULTURE, BOTA, FICHE_COMME, FAMILLES, famille } = useDonneesCarte()
     const { encre = "#1d1612", vert = "#4a7a36", accent = "#b5543a", fond = "#efe6d6" } = props
     const carteFond = "#f6f0e6", trait = "rgba(29,22,18,0.16)"
     const ref = React.useRef<HTMLDivElement>(null)
