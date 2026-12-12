@@ -242,7 +242,7 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
         if (!etait || zoom > 1.05) return
         const dx = e.clientX - d.x
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - d.y)) { dx < 0 ? suivant() : precedent(); return }
-        if (!d.moved) { const r = scene2.current!.getBoundingClientRect(), rel = (e.clientX - r.left) / r.width; if (rel < 0.3) precedent(); else if (rel > 0.7) suivant() }
+        if (!d.moved) { const r = scene2.current!.getBoundingClientRect(); (e.clientX - r.left) / r.width < 0.3 ? precedent() : suivant() }
     }
     const lecteur = () => {
         const pad = 16
@@ -263,7 +263,7 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
                 <div ref={scene2} onScroll={(e) => { const el = e.currentTarget; if (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight) centre.current = { x: (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth, y: (el.scrollTop + el.clientHeight / 2) / el.scrollHeight } }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
                     onDoubleClick={() => setZoom((z) => (z > 1 ? 1 : 2))}
                     onWheel={(e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom((z) => Math.max(1, Math.min(4, +(z - e.deltaY * 0.01).toFixed(2)))) } }}
-                    style={{ position: "relative", flex: 1, minHeight: 0, overflow: zoom > 1 ? "auto" : "hidden", cursor: zoom > 1 ? "grab" : "zoom-in", touchAction: "none", userSelect: "none", scrollbarWidth: "none" }}>
+                    style={{ position: "relative", flex: 1, minHeight: 0, overflow: zoom > 1 ? "auto" : "hidden", cursor: zoom > 1 ? "grab" : "pointer", touchAction: "none", userSelect: "none", scrollbarWidth: "none" }}>
                     <div style={{ minWidth: "100%", minHeight: "100%", width: lw + pad * 2, height: lh + pad * 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
                         {scene(lw, lh, false)}
                     </div>
