@@ -244,7 +244,7 @@ function ProposerArticle({ moi }: { moi: Adherent }) {
         const { error } = f.id ? await client.from("articles").update(row).eq("id", f.id) : await client.from("articles").insert({ ...row, propose_par: moi.email.toLowerCase(), publie: false, ordre: 500 })
         if (error) return setMsg({ t: "Envoi impossible : " + error.message, err: true })
         setMsg({ t: f.id ? "Proposition modifiée." : "Merci ! Votre article est transmis au bureau, qui le relira avant publication.", err: false })
-        setF(vide()); charger(); try { window.scrollTo({ top: 0, behavior: "smooth" }) } catch (e) {}
+        setF(vide()); charger()
     }
     const retirer = async (p: Proposition) => {
         if (!window.confirm(`Retirer votre proposition « ${p.titre} » ?`)) return
@@ -274,7 +274,7 @@ function ProposerArticle({ moi }: { moi: Adherent }) {
                 <button className="acs-em-action" style={btn()} onClick={envoyer}>{f.id ? "Enregistrer les modifications" : "Envoyer au bureau"}</button>
                 {f.id && <button style={btn(false)} onClick={() => { setF(vide()); setMsg({ t: "", err: false }) }}>Annuler</button>}
             </div>
-            <Msg t={msg.t} err={msg.err} />
+            <Msg text={msg.t} err={msg.err} />
         </div>
         {mes && mes.length > 0 && <div style={box}>
             <span style={label}>Mes propositions</span>
