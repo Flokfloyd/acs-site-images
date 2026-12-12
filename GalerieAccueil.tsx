@@ -17,8 +17,8 @@ async function envoyerR2(cle: string, b: Blob) {
 }
 async function supprimerR2(cle: string) { await fetch(`${R2}/p/${cle}`, { method: "DELETE", headers: await enTetesAdmin() }).catch(() => null) }
 async function placeR2(): Promise<{ octets: number; photos: number } | null> { try { const r = await fetch(`${R2}/usage`, { headers: await enTetesAdmin() }); return r.ok ? await r.json() : null } catch (e) { return null } }
-// ordre d'affichage : ordre choisi à la main, puis date de prise de vue, puis date d'envoi
-export const parOrdre = (a: Photo, b: Photo) => (a.ordre ?? 100) - (b.ordre ?? 100) || String(a.prise_le || "~").localeCompare(String(b.prise_le || "~")) || String(a.cree_le || "").localeCompare(String(b.cree_le || ""))
+// ordre d'affichage : ordre choisi à la main, puis date de prise de vue, puis la plus récemment envoyée d'abord (comme avant)
+export const parOrdre = (a: Photo, b: Photo) => (a.ordre ?? 100) - (b.ordre ?? 100) || String(a.prise_le || "~").localeCompare(String(b.prise_le || "~")) || String(b.cree_le || "").localeCompare(String(a.cree_le || ""))
 
 // date de prise de vue lue dans la photo (EXIF), sinon null
 async function datePhoto(f: File): Promise<string | null> {
