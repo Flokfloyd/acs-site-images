@@ -15,6 +15,7 @@ import { ZONES_SALON, ouvrirFormulairePapier } from "./InscriptionSalon.tsx"
 import GuideAdmin from "./GuideAdmin.tsx"
 import GalerieGestion from "./GalerieGestion.tsx"
 import FichesAdmin from "./FichesAdmin.tsx"
+import { CLE_EMAIL, EMAIL_DEFAUT, emailValide, chargerTextes } from "./EditionTextes.tsx"
 import ComptaAdmin, { VUES_COMPTA, type Vue as VueCompta } from "./ComptaAdmin.tsx"
 import { NavSections, type Rubrique } from "./NavSections.tsx"
 import { TachesAdmin, RetroplanningAdmin, AlertesRetroplanning, preparerEditionSuivante, CONFIRMER_SUIVANT, salonPasse } from "./PlanningSalon.tsx"
@@ -477,6 +478,34 @@ function TextesPagesAdmin() {
                     </a>
                 ) })}
             </div>
+            <EmailContactAdmin />
+        </div>
+    )
+}
+
+// e-mail de contact de l'association : boutique, page Adhésion, inscription au salon (et formulaire papier)
+function EmailContactAdmin() {
+    const client = sb()!
+    const [v, setV] = React.useState<string | null>(null)
+    const [msg, setMsg] = React.useState<{ t: string; err: boolean } | null>(null)
+    React.useEffect(() => { client.from("textes_site").select("texte").eq("cle", CLE_EMAIL).maybeSingle().then(({ data }: any) => setV(data?.texte || EMAIL_DEFAUT)) }, [])
+    const enregistrer = async () => {
+        const e = (v || "").trim()
+        if (!emailValide(e)) return setMsg({ t: "Adresse e-mail incomplète.", err: true })
+        const r = e === EMAIL_DEFAUT ? await client.from("textes_site").delete().eq("cle", CLE_EMAIL) : await client.from("textes_site").upsert({ cle: CLE_EMAIL, texte: e, maj_le: new Date().toISOString() })
+        if (r.error) return setMsg({ t: r.error.message, err: true })
+        chargerTextes(true); setMsg({ t: "Enregistré : la nouvelle adresse s’affiche sur le site.", err: false })
+    }
+    if (v == null) return null
+    return (
+        <div style={{ marginTop: 16, paddingTop: 14, borderTop: `1px solid var(--cl-C-line, ${C.line})`, display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end" }}>
+            <label style={{ flex: "1 1 260px", display: "flex", flexDirection: "column", gap: 4 }}>
+                <span style={{ fontSize: 13, fontWeight: 600 }}>E-mail de contact de l’association</span>
+                <span style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})` }}>Affiché dans la boutique, la page Adhésion et l’inscription au salon.</span>
+                <input type="email" value={v} onChange={(e) => { setV(e.target.value); setMsg(null) }} style={{ ...input, marginTop: 4 }} />
+            </label>
+            <button style={{ ...small(), height: 48 }} onClick={enregistrer}>Enregistrer</button>
+            {msg && <span role="status" style={{ flex: "1 1 100%", fontSize: 13, color: msg.err ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-mute, ${C.mute})` }}>{msg.t}</span>}
         </div>
     )
 }
