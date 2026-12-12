@@ -17,6 +17,73 @@ function Partie(props: { titre: string; ouvert?: boolean; children: React.ReactN
     )
 }
 
+// schéma des services du site : cliquer une case affiche son rôle, son compte et ce qu'il faut surveiller
+const SERVICES: { k: string; x: number; y: number; t: string; s: string; c?: string; gh?: boolean; coeur?: boolean; d: string }[] = [
+    { k: "vis", x: 250, y: 40, t: "Visiteurs, adhérents", s: "Ordinateur, téléphone", d: "Ils arrivent par l’adresse du site, qui mène aux pages Framer. Les adhérents se connectent avec leur e-mail et un code personnel, vérifiés par Supabase." },
+    { k: "dom", x: 40, y: 160, t: "Nom de domaine", s: "AssoConnect, puis OVH", c: "compte AssoConnect", d: "armorique-cactus-succulentes.com est aujourd’hui chez AssoConnect (compte de l’association). En février : transfert chez OVH puis branchement vers Framer. À surveiller : le renouvellement annuel." },
+    { k: "fra", x: 250, y: 160, t: "Framer", s: "Pages et hébergement", c: "compte A.C.S.", coeur: true, d: "Le site lui-même : pages, mise en page, hébergement. Compte « A.C.S. Armorique Cactus Succulentes ». Formule Basic offerte un an : redemander la remise avant le 22 novembre 2027." },
+    { k: "hel", x: 460, y: 160, t: "HelloAsso", s: "Paiement des adhésions", c: "compte de l’asso", d: "Paiements en ligne des adhésions et au stand du salon. Compte de l’association, géré par le président. Le lien de la campagne se colle dans Adhérents › Adhésions." },
+    { k: "git", x: 40, y: 300, t: "GitHub", s: "Copie du code, images", c: "Flokfloyd", d: "Compte Flokfloyd, dépôt acs-site-images : copie de tout le code du site et images publiques (dont le dépliant). C’est aussi la clé d’entrée de Supabase et de Cloudflare : à protéger en priorité (double authentification)." },
+    { k: "sup", x: 250, y: 300, t: "Supabase", s: "Membres, compta, fichiers", c: "via GitHub", gh: true, coeur: true, d: "La base : adhérents, agenda, collections, comptabilité, PDF des semestriels, fiches des genres. Organisation « ACS », projet en Irlande, connexion avec le compte GitHub. Gratuit ; se met en veille après 7 jours sans visite." },
+    { k: "clo", x: 460, y: 300, t: "Cloudflare R2", s: "Photos de la galerie", c: "via GitHub", gh: true, d: "Photos de la galerie (compartiment et programme « acs-galerie », en Europe). Compte de Florentin, connexion avec GitHub. Gratuit jusqu’à 10 Go, transfert jamais facturé ; jauge dans Site › Galerie." },
+    { k: "bre", x: 250, y: 420, t: "Brevo", s: "Envoi des e-mails", c: "compte de Florentin", d: "Envoie les codes de connexion et les campagnes, branché dans Supabase. Compte de Florentin. Gratuit, 300 e-mails par jour. À changer avec le domaine : l’expéditeur laposte.net est refusé." },
+]
+function SchemaServices() {
+    const [sel, setSel] = React.useState<string | null>(null)
+    const txt = `var(--ct-C-txt, ${C.txt})`, mute = `var(--ct-C-mute, ${C.mute})`, acc = `var(--cl-C-accent, ${C.accent})`, ligne = `var(--cl-C-line, ${C.line})`
+    const fl = { fill: "none", stroke: mute, strokeWidth: 1, markerEnd: "url(#acs-fl)" } as const
+    const choisi = SERVICES.find((n) => n.k === sel)
+    // sur téléphone le schéma serait illisible : les services s'affichent en cases, sans les flèches
+    const boite = React.useRef<HTMLDivElement>(null)
+    const [etroit, setEtroit] = React.useState(false)
+    React.useEffect(() => {
+        const el = boite.current; if (!el || typeof ResizeObserver === "undefined") return
+        const ro = new ResizeObserver(() => setEtroit(el.clientWidth < 560)); ro.observe(el); return () => ro.disconnect()
+    }, [])
+    return (
+        <div ref={boite} style={{ margin: "6px 0 16px" }}>
+            {etroit ? <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                {SERVICES.filter((n) => n.k !== "vis").map((n) => { const on = sel === n.k; return (
+                    <button key={n.k} aria-pressed={on} onClick={() => setSel(on ? null : n.k)} style={{ textAlign: "left", padding: "10px 12px", font: "inherit", cursor: "pointer", color: txt,
+                        background: n.coeur ? "var(--cb-rgba-155-189-138-0p1, rgba(155,189,138,0.10))" : `var(--cb-C-panel, ${C.panel})`, border: `${on ? 2 : 1}px solid ${on || n.coeur ? acc : ligne}`, outline: "none" }}>
+                        <div style={{ fontSize: 14, fontWeight: 600 }}>{n.t}</div>
+                        <div style={{ fontSize: 12, color: mute, lineHeight: 1.4 }}>{n.s}</div>
+                        {n.c && <div style={{ fontSize: 11, marginTop: 2, color: n.gh ? `var(--ct-C-accent, ${C.accent})` : mute }}>{n.c}</div>}
+                    </button>
+                ) })}
+            </div> :
+            <svg viewBox="0 0 680 500" role="img" aria-label="Schéma des services du site et des comptes qui les gèrent" style={{ display: "block", width: "100%", height: "auto", fontFamily: "Poppins, sans-serif" }}>
+                <defs><marker id="acs-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" /></marker></defs>
+                <line x1={340} y1={100} x2={340} y2={156} {...fl} />
+                <line x1={220} y1={200} x2={246} y2={200} {...fl} />
+                <line x1={430} y1={200} x2={456} y2={200} {...fl} />
+                <line x1={340} y1={240} x2={340} y2={296} {...fl} />
+                <path d="M400 240 L400 268 L550 268 L550 296" {...fl} />
+                <path d="M130 300 L130 260 L290 260 L290 244" {...fl} />
+                <line x1={250} y1={340} x2={224} y2={340} {...fl} />
+                <line x1={460} y1={340} x2={434} y2={340} {...fl} strokeDasharray="4 3" />
+                <line x1={340} y1={380} x2={340} y2={416} {...fl} />
+                {SERVICES.map((n) => {
+                    const h = n.k === "vis" ? 60 : 80, cx = n.x + 90, on = sel === n.k
+                    return (
+                        <g key={n.k} role="button" tabIndex={0} aria-label={n.t} aria-pressed={on} style={{ cursor: "pointer", outline: "none" }}
+                            onClick={() => setSel(on ? null : n.k)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSel(on ? null : n.k) } }}>
+                            <rect x={n.x} y={n.y} width={180} height={h} fill={n.coeur ? "var(--cb-rgba-155-189-138-0p1, rgba(155,189,138,0.10))" : `var(--cb-C-panel, ${C.panel})`} stroke={on || n.coeur ? acc : ligne} strokeWidth={on ? 2 : 1} />
+                            <text x={cx} y={n.y + 22} textAnchor="middle" dominantBaseline="central" fill={txt} fontSize={14} fontWeight={600}>{n.t}</text>
+                            <text x={cx} y={n.y + 40} textAnchor="middle" dominantBaseline="central" fill={mute} fontSize={12}>{n.s}</text>
+                            {n.c && <text x={cx} y={n.y + 60} textAnchor="middle" dominantBaseline="central" fill={n.gh ? `var(--ct-C-accent, ${C.accent})` : mute} fontSize={11}>{n.c}</text>}
+                        </g>
+                    )
+                })}
+            </svg>}
+            <div style={{ borderLeft: `3px solid ${acc}`, background: "var(--cb-rgba-155-189-138-0p07, rgba(155,189,138,0.07))", padding: "10px 14px", marginTop: 8, fontSize: 14, lineHeight: 1.6, minHeight: 48 }}>
+                {choisi ? <><b style={{ color: `var(--ct-C-accent, ${C.accent})` }}>{choisi.t}</b> · {choisi.d}</> : "Cliquez sur un service pour voir à quoi il sert, avec quel compte on s’y connecte et ce qu’il faut surveiller."}
+            </div>
+            <p style={{ fontSize: 12, color: mute, margin: "8px 0 0", lineHeight: 1.5 }}>{etroit ? "Sur ordinateur, un schéma montre aussi les liens entre services. " : ""}Contour vert : le cœur du site. <span style={{ color: `var(--ct-C-accent, ${C.accent})` }}>via GitHub</span> : on se connecte avec le compte GitHub Flokfloyd. {etroit ? "" : "Pointillé : Cloudflare vérifie auprès de Supabase qu’on est administrateur."}</p>
+        </div>
+    )
+}
+
 export default function GuideAdmin() {
     return (
         <div style={{ ...font, color: `var(--ct-C-txt, ${C.txt})` }}>
@@ -25,7 +92,8 @@ export default function GuideAdmin() {
             </p>
 
             <Partie titre="Comment le site est fait" ouvert>
-                <p style={p}>Le site repose sur cinq services gratuits, chacun avec son rôle :</p>
+                <p style={p}>Le site repose sur plusieurs services gratuits, chacun avec son rôle :</p>
+                <SchemaServices />
                 <ul style={{ paddingLeft: 20, margin: "0 0 10px" }}>
                     <li style={li}><b>Framer</b> : les pages, les textes, les photos et la mise en page. C’est là qu’on modifie ce que voit le public, puis on clique sur <i>Publish</i>.</li>
                     <li style={li}><b>Supabase</b> : la base de données. Adhérents, agenda, inscriptions, boutique, galerie, semestriels, demandes d’exposants, collections… Tout ce qu’on gère depuis cette administration y est rangé. C’est aussi lui qui gère la connexion des membres. Pour la galerie, il ne garde que la fiche de chaque photo (section, album, légende, date) : les photos elles-mêmes sont chez Cloudflare.</li>
