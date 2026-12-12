@@ -80,6 +80,13 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
     const [pret, setPret] = React.useState(false)
     const [vw, setVw] = React.useState(1200)
     const overlay = React.useRef<HTMLDivElement>(null)
+    // lecture en grand, comme la liseuse des semestriels : zoom, déplacement, plein écran
+    const [zoom, setZoom] = React.useState(1)
+    const [nat, setNat] = React.useState(false)
+    const scene2 = React.useRef<HTMLDivElement>(null)
+    const [taille, setTaille] = React.useState({ w: 1000, h: 700 })
+    const ptrs = React.useRef(new Map<number, { x: number; y: number }>())
+    const glisse = React.useRef({ x: 0, y: 0, sl: 0, st: 0, moved: false, pinch: 0, z0: 1 })
     const [img, setImg] = React.useState<Record<string, string>>(IMG_2026)
     const [RATIO, setRatio] = React.useState(RATIO_2026)
     React.useEffect(() => {
@@ -101,14 +108,36 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
         const ro = new ResizeObserver(maj)
         ro.observe(el); maj(); setPret(true)
         window.addEventListener("resize", maj)
-        const fs = () => { if (!document.fullscreenElement) setPlein(false) }
+        const fs = () => setNat(!!document.fullscreenElement)
         document.addEventListener("fullscreenchange", fs)
         return () => { ro.disconnect(); window.removeEventListener("resize", maj); document.removeEventListener("fullscreenchange", fs) }
     }, [])
     React.useEffect(() => { [..."ABCDEF"].forEach((k) => { const i = new Image(); i.src = img[k] }) }, [img])
+    // en zoomant, la vue reste centrée sur ce que l'on regardait
+    const centre = React.useRef({ x: 0.5, y: 0.5 })
+    React.useLayoutEffect(() => {
+        const el = scene2.current
+        if (!el) return
+        el.scrollLeft = centre.current.x * el.scrollWidth - el.clientWidth / 2
+        el.scrollTop = centre.current.y * el.scrollHeight - el.clientHeight / 2
+    }, [zoom])
+    React.useEffect(() => {
+        const el = scene2.current
+        if (!plein || !el) return
+        const ro = new ResizeObserver(() => setTaille({ w: el.clientWidth, h: el.clientHeight }))
+        ro.observe(el); setTaille({ w: el.clientWidth, h: el.clientHeight })
+        return () => ro.disconnect()
+    }, [plein])
     React.useEffect(() => {
         if (!plein) return
-        const h = (e: KeyboardEvent) => { if (e.key === "Escape") fermer(); else if (e.key === "ArrowRight") suivant(); else if (e.key === "ArrowLeft") precedent() }
+        const h = (e: KeyboardEvent) => {
+            if (e.key === "Escape" && !document.fullscreenElement) fermer()
+            else if (e.key === "ArrowRight") { setZoom(1); suivant() }
+            else if (e.key === "ArrowLeft") { setZoom(1); precedent() }
+            else if (e.key === "+" || e.key === "=") setZoom((z) => Math.min(4, +(z + 0.5).toFixed(1)))
+            else if (e.key === "-") setZoom((z) => Math.max(1, +(z - 0.5).toFixed(1)))
+            else if (e.key === "f" || e.key === "F") basculerPleinEcran()
+        }
         window.addEventListener("keydown", h)
         const o = document.body.style.overflow; document.body.style.overflow = "hidden"
         return () => { window.removeEventListener("keydown", h); document.body.style.overflow = o }
@@ -129,11 +158,16 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
 
     const suivant = () => setEtape((e) => (e + 1) % 4)
     const precedent = () => setEtape((e) => (e + 3) % 4)
-    const ouvrir = () => { setPlein(true); setTimeout(() => { const el: any = overlay.current; if (el && el.requestFullscreen) el.requestFullscreen().catch(() => {}) }, 30) }
-    const fermer = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); setPlein(false) }
+    const ouvrir = () => { setZoom(1); setPlein(true); setTimeout(() => overlay.current?.focus(), 50) }
+    const fermer = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); setPlein(false); setZoom(1) }
+    const basculerPleinEcran = () => {
+        const el: any = overlay.current
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+        else if (el && el.requestFullscreen) el.requestFullscreen().catch(() => {})
+    }
 
     // la scène, dimensionnée pour une largeur et une hauteur données
-    const scene = (largeur: number, hauteurMax: number) => {
+    const scene = (largeur: number, hauteurMax: number, clic = true) => {
         const pw0 = largeur / 3
         const ph0 = pw0 / RATIO
         const n = etape === 2 ? 3 : etape === 1 ? 2 : 1
@@ -141,7 +175,7 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
         const H = ph0 * echelle
         const decal = etape === 1 ? pw0 / 2 : 0
         return (
-            <div onClick={suivant} title="Cliquer pour déplier" style={{ position: "relative", width: largeur, height: H, perspective: 2400, cursor: "pointer", opacity: pret ? 1 : 0, transition: "height 950ms cubic-bezier(.62,.04,.24,1), opacity 400ms" }}>
+            <div onClick={clic ? suivant : undefined} title={clic ? "Cliquer pour déplier" : undefined} style={{ position: "relative", width: largeur, height: H, perspective: 2400, cursor: clic ? "pointer" : "inherit", opacity: pret ? 1 : 0, transition: "height 950ms cubic-bezier(.62,.04,.24,1), opacity 400ms" }}>
                 <div style={{ position: "absolute", left: "50%", top: 0, width: 3 * pw0, height: ph0, marginLeft: -1.5 * pw0, transformStyle: "preserve-3d", transformOrigin: "50% 0", transform: `scale(${echelle}) translateX(${decal}px) rotateY(${retourne ? 180 : 0}deg)`, transition: anim }}>
                     <div style={{ position: "absolute", left: pw0, top: 0, width: pw0, height: ph0, transformStyle: "preserve-3d", boxShadow: retourne ? "none" : "0 22px 50px rgba(0,0,0,0.35)" }}>
                         <div style={face("E")} />
@@ -173,15 +207,86 @@ export default function Depliant(props: { hauteurMax: number; fondClair: boolean
         </div>
     )
 
+    // ---------- lecture en grand (même présentation que la liseuse des semestriels) ----------
+    const L = { bg: "var(--cb-C-bg, #15100d)", panel: "var(--cb-C-panel, #241c17)", line: "var(--cl-C-line, rgba(246,240,230,0.16))", txt: "var(--ct-C-txt, #f6f0e6)", mut: "var(--ct-C-mut, #b9ab98)", acc: "var(--cb-C-acc, #9bbd8a)", accTxt: "var(--ct-C-accTxt, #1d1612)" }
+    const puce = (actif: boolean): React.CSSProperties => ({ font: `500 13px ${FONT}`, color: actif ? L.accTxt : L.txt, background: actif ? L.acc : "transparent", border: `1px solid ${actif ? "var(--cl-C-acc, #9bbd8a)" : L.line}`, borderRadius: 0, padding: "8px 12px", cursor: "pointer", whiteSpace: "nowrap", flex: "0 0 auto" })
+    const ico: React.CSSProperties = { font: `500 18px ${FONT}`, color: L.txt, background: "transparent", border: `1px solid ${L.line}`, borderRadius: 0, width: 44, height: 44, cursor: "pointer", flex: "0 0 auto", display: "inline-flex", alignItems: "center", justifyContent: "center" }
+    const aller = (i: number) => { setZoom(1); setEtape(i) }
+    React.useEffect(() => { if (zoom <= 1) centre.current = { x: 0.5, y: 0.5 } }, [zoom])
+    const etroit = taille.w < 640
+    const onDown = (e: React.PointerEvent) => {
+        const el = scene2.current; if (!el) return
+        ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+        ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+        const d = glisse.current
+        d.x = e.clientX; d.y = e.clientY; d.sl = el.scrollLeft; d.st = el.scrollTop; d.moved = false
+        if (ptrs.current.size === 2) { const [a, b] = Array.from(ptrs.current.values()); d.pinch = Math.hypot(a.x - b.x, a.y - b.y); d.z0 = zoom }
+    }
+    const onMove = (e: React.PointerEvent) => {
+        const el = scene2.current; if (!el || !ptrs.current.has(e.pointerId)) return
+        ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+        const d = glisse.current
+        if (ptrs.current.size === 2 && d.pinch > 0) { const [a, b] = Array.from(ptrs.current.values()); setZoom(Math.max(1, Math.min(4, +(d.z0 * Math.hypot(a.x - b.x, a.y - b.y) / d.pinch).toFixed(2)))); d.moved = true; return }
+        const dx = e.clientX - d.x, dy = e.clientY - d.y
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) d.moved = true
+        if (zoom > 1) { el.scrollLeft = d.sl - dx; el.scrollTop = d.st - dy }
+    }
+    const onUp = (e: React.PointerEvent) => {
+        const d = glisse.current, etait = ptrs.current.has(e.pointerId)
+        ptrs.current.delete(e.pointerId)
+        if (ptrs.current.size < 2) d.pinch = 0
+        if (!etait || zoom > 1.05) return
+        const dx = e.clientX - d.x
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - d.y)) { dx < 0 ? suivant() : precedent(); return }
+        if (!d.moved) { const r = scene2.current!.getBoundingClientRect(); (e.clientX - r.left) / r.width < 0.3 ? precedent() : suivant() }
+    }
+    const lecteur = () => {
+        const pad = 16
+        const lw = Math.max(200, taille.w - pad * 2) * zoom, lh = Math.max(200, taille.h - pad * 2) * zoom
+        const fleche = (cote: "g" | "d"): React.CSSProperties => ({ position: "absolute", [cote === "g" ? "left" : "right"]: 8, top: "50%", transform: "translateY(-50%)", color: L.txt, background: "var(--cb-rgba-21-16-13-0p55, rgba(21,16,13,0.55))", width: 40, height: 56, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, pointerEvents: "none" })
+        return (
+            <div ref={overlay} tabIndex={0} role="dialog" aria-label="Dépliant du salon" style={{ position: "fixed", top: 0, left: 0, width: "100vw", height: "100dvh", zIndex: 99999, background: L.bg, color: L.txt, fontFamily: FONT, display: "flex", flexDirection: "column", overflow: "hidden", outline: "none", touchAction: "manipulation" }}>
+                {/* barre du haut : les étapes du dépliant, plein écran, fermer */}
+                <div style={{ display: "flex", gap: 8, alignItems: "center", padding: "10px 12px", background: L.panel, borderBottom: `1px solid ${L.line}`, overflowX: "auto", scrollbarWidth: "none" }}>
+                    {ETAPES.map((x, i) => <button key={i} style={puce(i === etape)} onClick={() => aller(i)}>{etroit ? i + 1 : x.titre}</button>)}
+                    <span style={{ flex: 1 }} />
+                    <button style={ico} aria-label={nat ? "Quitter le plein écran" : "Plein écran"} title={nat ? "Quitter le plein écran" : "Plein écran"} onClick={basculerPleinEcran}>{nat
+                        ? <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ display: "block" }}><path d="M6 1v5H1M10 1v5h5M6 15v-5H1M10 15v-5h5" /></svg>
+                        : <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ display: "block" }}><path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" /></svg>}</button>
+                    <button style={ico} aria-label="Fermer" onClick={fermer}>✕</button>
+                </div>
+                {/* scène : cliquer à droite ou balayer pour déplier, double-clic ou pincer pour zoomer */}
+                <div ref={scene2} onScroll={(e) => { const el = e.currentTarget; if (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight) centre.current = { x: (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth, y: (el.scrollTop + el.clientHeight / 2) / el.scrollHeight } }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+                    onDoubleClick={() => setZoom((z) => (z > 1 ? 1 : 2))}
+                    onWheel={(e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom((z) => Math.max(1, Math.min(4, +(z - e.deltaY * 0.01).toFixed(2)))) } }}
+                    style={{ position: "relative", flex: 1, minHeight: 0, overflow: zoom > 1 ? "auto" : "hidden", cursor: zoom > 1 ? "grab" : "pointer", touchAction: zoom > 1 ? "none" : "pan-y", userSelect: "none", scrollbarWidth: "none" }}>
+                    <div style={{ minWidth: "100%", minHeight: "100%", width: lw + pad * 2, height: lh + pad * 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        {scene(lw, lh, false)}
+                    </div>
+                    {zoom <= 1.05 && <div aria-hidden style={fleche("g")}>‹</div>}
+                    {zoom <= 1.05 && <div aria-hidden style={fleche("d")}>›</div>}
+                </div>
+                {/* barre du bas : précédent, suivant, étape, zoom */}
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "8px 12px", background: L.panel, borderTop: `1px solid ${L.line}` }}>
+                    <div style={{ display: "flex", gap: 8 }}>
+                        <button style={ico} aria-label="Étape précédente" onClick={() => { setZoom(1); precedent() }}>‹</button>
+                        <button style={ico} aria-label="Étape suivante" onClick={() => { setZoom(1); suivant() }}>›</button>
+                    </div>
+                    <span style={{ font: `500 13px ${FONT}`, color: L.mut, textAlign: "center" }}>{etroit ? `${etape + 1} / ${ETAPES.length}` : `${ETAPES[etape].titre} · ${etape + 1} / ${ETAPES.length}`}</span>
+                    <div style={{ display: "flex", gap: 8 }}>
+                        <button style={ico} aria-label="Zoom arrière" onClick={() => setZoom((z) => Math.max(1, +(z - 0.5).toFixed(1)))}>−</button>
+                        <button style={ico} aria-label="Zoom avant" onClick={() => setZoom((z) => Math.min(4, +(z + 0.5).toFixed(1)))}>+</button>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
     return (
         <div ref={ref} style={{ width: "100%", fontFamily: FONT, color: coul.txt, userSelect: "none" }}>
             {scene(W, Math.min(props.hauteurMax || 760, vh * 0.78))}
             <div style={{ marginTop: 22 }}>{commandes(false)}</div>
-            {plein && typeof document !== "undefined" && createPortal(
-                <div ref={overlay} style={{ position: "fixed", inset: 0, zIndex: 99999, background: "var(--cb-tok-DhFyvqA2j, var(--token-DhFyvqA2j, #15100d))", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18, padding: 16, boxSizing: "border-box", fontFamily: FONT }}>
-                    {scene(vw - 32, vh - 130)}
-                    {commandes(true)}
-                </div>, document.body)}
+            {plein && typeof document !== "undefined" && createPortal(lecteur(), document.body)}
         </div>
     )
 }

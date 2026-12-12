@@ -1193,7 +1193,7 @@ function Fiche({ p, genres, client, email, auteur, onFermer }: { p: Plante; genr
 
             {titre("Culture")}
             <div style={grille}>
-                {T("t_min", "Température minimale (°C)", "-5", "number")}
+                {T("t_min", "Température min. (°C)", "-5", "number")}
                 {S("exposition", "Exposition", EXPOS.map((e) => [e, e]))}
                 {S("arrosage", "Besoin en eau", ARROSAGES.map((e) => [e, e]))}
                 {S("substrat", "Substrat", SUBSTRATS.slice(1).map((s, i) => [i + 1, s]))}
