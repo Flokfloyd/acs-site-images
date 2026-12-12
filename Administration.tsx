@@ -342,6 +342,75 @@ function Jauge({ titre, val, max, note }: { titre: string; val: number; max: num
         {note && <div style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 6 }}>{note}</div>}
     </div>
 }
+// consommation du mois, jour après jour, en pourcentage du plafond de chaque service (courbes cumulées)
+function ConsoMois({ jours }: { jours: { jour: string; site: number; base: number }[] }) {
+    const moisDispo = Array.from(new Set(jours.map((j) => j.jour.slice(0, 7)))).sort().reverse()
+    const [m, setM] = React.useState(moisDispo[0])
+    const [sel, setSel] = React.useState<number | null>(null)
+    // le dessin suit la largeur réelle : textes toujours lisibles, sur ordinateur comme sur téléphone
+    const [cadre, setCadre] = React.useState<HTMLDivElement | null>(null)
+    const [larg, setLarg] = React.useState(600)
+    React.useEffect(() => { if (!cadre || typeof ResizeObserver === "undefined") return; const o = new ResizeObserver(([e]) => setLarg(Math.round(e.contentRect.width))); o.observe(cadre); return () => o.disconnect() }, [cadre])
+    if (!m) return null
+    const [an, mo] = m.split("-").map(Number)
+    const nbJ = new Date(an, mo, 0).getDate()
+    const auj = new Date(), estCourant = m === auj.toISOString().slice(0, 7)
+    const dernier = estCourant ? auj.getDate() : nbJ
+    const parJour = new Map(jours.filter((j) => j.jour.startsWith(m)).map((j) => [Number(j.jour.slice(8, 10)), j]))
+    let cs = 0, cb = 0
+    const pts = Array.from({ length: dernier }, (_, i) => { const j = parJour.get(i + 1); cs += Number(j?.site || 0); cb += Number(j?.base || 0); return { j: i + 1, site: cs, base: cb } })
+    const series = [
+        { nom: "Transfert de la base (Supabase)", cle: "base" as const, max: LIMITES.supabaseTransfert, classe: "acs-conso-base" },
+        { nom: "Bande passante du site (Framer)", cle: "site" as const, max: LIMITES.framer, classe: "acs-conso-site" },
+    ]
+    const pc = (s: (typeof series)[number], p: (typeof pts)[number]) => (p[s.cle] / s.max) * 100
+    const plus = Math.max(...pts.flatMap((p) => series.map((s) => pc(s, p))), 0)
+    const haut = [5, 10, 20, 25, 50, 100].find((x) => x >= plus * 1.15) || 100
+    const W = Math.max(280, larg), etroit = W < 520, H = etroit ? 200 : 230, g = 40, d = 14, h = 12, b = 28
+    const X = (j: number) => g + ((j - 1) * (W - g - d)) / (nbJ - 1)
+    const Y = (v: number) => h + (H - h - b) * (1 - Math.min(v, haut) / haut)
+    const grad = [0, 0.25, 0.5, 0.75, 1].map((k) => k * haut)
+    const fmt = (v: number) => `${v < 1 && v > 0 ? v.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) : Math.round(v)} %`
+    const dateJ = (j: number) => `${j} ${MOIS_FR[mo - 1]}`
+    const fin = pts[pts.length - 1]
+    // étiquettes au bout des courbes (à gauche du point en fin de mois), écartées si elles se chevauchent
+    const aGauche = X(fin.j) > W - 120
+    const yFin = series.map((s) => Y(pc(s, fin)))
+    if (Math.abs(yFin[0] - yFin[1]) < 16) { const mil = (yFin[0] + yFin[1]) / 2, haute = yFin[0] <= yFin[1] ? 0 : 1; yFin[haute] = mil - 8; yFin[1 - haute] = mil + 8 }
+    return (
+        <div style={{ border: `1px solid var(--cl-C-line, ${C.line})`, padding: 14, background: `var(--cb-C-panel2, ${C.panel2})`, marginBottom: 16 }}>
+            <style>{".acs-conso-base{stroke:#9bbd8a;fill:#9bbd8a;background:#9bbd8a}.acs-conso-site{stroke:#5b9be6;fill:#5b9be6;background:#5b9be6}html.acs-clair .acs-conso-base{stroke:#4f7a32;fill:#4f7a32;background:#4f7a32}html.acs-clair .acs-conso-site{stroke:#3366cc;fill:#3366cc;background:#3366cc}"}</style>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
+                <div>
+                    <div style={{ fontSize: 15, fontWeight: 600 }}>Consommation du mois, en % du plafond gratuit</div>
+                    <div style={{ fontSize: 12, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 2 }}>Cumul jour après jour : 100 % = plafond atteint. Survolez ou touchez la courbe pour le détail.</div>
+                </div>
+                {moisDispo.length > 1 && <select aria-label="Mois affiché" value={m} onChange={(e) => { setM(e.target.value); setSel(null) }} style={{ ...input, width: "auto", padding: "6px 10px", fontSize: 13 }}>{moisDispo.map((x) => <option key={x} value={x}>{moisFr(x)}</option>)}</select>}
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 8, fontSize: 12.5 }}>
+                {series.map((s) => <span key={s.cle} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span className={s.classe} style={{ width: 14, height: 2, display: "inline-block" }} />{s.nom}</span>)}
+            </div>
+            <div ref={setCadre} style={{ position: "relative" }}>
+                <svg viewBox={`0 0 ${W} ${H}`} style={{ display: "block", width: "100%", height: "auto", marginTop: 6, touchAction: "manipulation" }} onMouseLeave={() => setSel(null)} role="img"
+                    aria-label={`Consommation de ${moisFr(m)} : ${series.map((s) => `${s.nom} ${fmt(pc(s, fin))}`).join(", ")}`}>
+                    {grad.map((v) => <g key={v}><line x1={g} x2={W - d} y1={Y(v)} y2={Y(v)} style={{ stroke: v ? "var(--cl-rgba-246-240-230-0p08, rgba(246,240,230,0.08))" : "var(--cl-rgba-246-240-230-0p3, rgba(246,240,230,0.3))" }} /><text x={g - 6} y={Y(v) + 4} textAnchor="end" fontSize="11" style={{ fill: `var(--ct-C-mute, ${C.mute})` }}>{v} %</text></g>)}
+                    {(etroit ? [1, 15, nbJ] : [1, 8, 15, 22, nbJ]).map((j) => <text key={j} x={X(j)} y={H - b + 18} textAnchor={j === 1 ? "start" : j === nbJ ? "end" : "middle"} fontSize="11" style={{ fill: `var(--ct-C-mute, ${C.mute})` }}>{dateJ(j)}</text>)}
+                    {sel != null && <line x1={X(sel)} x2={X(sel)} y1={h} y2={Y(0)} strokeDasharray="3 3" style={{ stroke: "var(--cl-rgba-246-240-230-0p25, rgba(246,240,230,0.25))" }} />}
+                    {series.map((s) => <path key={s.cle} className={s.classe} d={pts.map((p, i) => `${i ? "L" : "M"}${X(p.j).toFixed(1)},${Y(pc(s, p)).toFixed(1)}`).join("")} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" style={{ fill: "none" }} />)}
+                    {series.map((s, k) => <g key={"f" + s.cle}><circle className={s.classe} cx={X(fin.j)} cy={Y(pc(s, fin))} r={4} strokeWidth={2} style={{ stroke: `var(--cb-C-panel2, ${C.panel2})` }} /><text x={aGauche ? X(fin.j) - 9 : X(fin.j) + 9} y={yFin[k] + (aGauche ? -8 : 4)} textAnchor={aGauche ? "end" : "start"} fontSize="12" style={{ fill: `var(--ct-C-txt, ${C.txt})` }}>{s.cle === "base" ? "Supabase" : "Framer"} {fmt(pc(s, fin))}</text></g>)}
+                    {sel != null && series.map((s) => { const p = pts[sel - 1]; return p && <circle key={"s" + s.cle} className={s.classe} cx={X(sel)} cy={Y(pc(s, p))} r={5} strokeWidth={2} style={{ stroke: `var(--cb-C-panel2, ${C.panel2})` }} /> })}
+                    {pts.map((p) => <rect key={p.j} x={X(p.j) - (W - g - d) / (nbJ - 1) / 2} y={0} width={(W - g - d) / (nbJ - 1)} height={H} fill="transparent" onMouseEnter={() => setSel(p.j)} onClick={() => setSel(p.j)} />)}
+                </svg>
+                {sel != null && pts[sel - 1] && (
+                    <div style={{ position: "absolute", top: 0, left: `${Math.min(70, Math.max(0, (X(sel) / W) * 100 - 15))}%`, background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "8px 10px", fontSize: 12.5, pointerEvents: "none", boxShadow: "0 4px 14px rgba(0,0,0,0.25)", maxWidth: 260 }}>
+                        <strong style={{ fontWeight: 600 }}>Au {dateJ(sel)}</strong>
+                        {series.map((s) => { const p = pts[sel - 1]; return <div key={s.cle} style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 3 }}><span className={s.classe} style={{ width: 10, height: 2, display: "inline-block", flex: "none" }} /><span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>{s.cle === "base" ? "Supabase" : "Framer"}</span><b style={{ fontWeight: 600, marginLeft: "auto", paddingLeft: 8 }}>{fmt(pc(s, p))}</b><span style={{ color: `var(--ct-C-mute, ${C.mute})` }}>({taille(p[s.cle])})</span></div> })}
+                    </div>
+                )}
+            </div>
+        </div>
+    )
+}
 function StatistiquesSite() {
     const client = sb()!
     const [d, setD] = React.useState<any>(null)
@@ -363,10 +432,11 @@ function StatistiquesSite() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginBottom: 16 }}>
                 <Jauge titre="Bande passante du site (Framer), ce mois-ci" val={Number(ce.site)} max={LIMITES.framer} note="Formule Basic : 50 Go par mois." />
-                <Jauge titre="Transfert de la base (Supabase), ce mois-ci" val={Number(ce.base)} max={LIMITES.supabaseTransfert} note="Mesure prudente : fichiers et données additionnés, comparés à une seule réserve de 5 Go. Supabase en accorde en réalité deux par mois (5 Go hors cache et 5 Go servis depuis le cache) : le chiffre réel est donc toujours plus bas. Chiffres exacts : Supabase, page Usage." />
+                <Jauge titre="Transfert de la base (Supabase), ce mois-ci" val={Number(ce.base)} max={LIMITES.supabaseTransfert} note="Estimation prudente : le chiffre officiel (Supabase, page Usage) est plus bas." />
                 <Jauge titre="Photos et documents stockés" val={Number(d.fichiers_octets)} max={LIMITES.supabaseFichiers} note="Offre gratuite : 1 Go en tout." />
                 <Jauge titre="Taille de la base de données" val={Number(d.base_octets)} max={LIMITES.supabaseBase} note="Offre gratuite : 500 Mo." />
             </div>
+            {(d.jours || []).length > 0 && <ConsoMois jours={d.jours} />}
             {mois.length > 0 && <div style={{ overflowX: "auto" }}>
                 <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 14 }}>
                     <thead><tr style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 12 }}>{["Mois", "Visites", "Pages vues", "Adhérents connectés", "Site (Framer)", "Base (Supabase)"].map((h, i) => <th key={h} style={{ ...cell, borderTop: "none", textAlign: i ? "right" : "left", fontWeight: 600 }}>{h}</th>)}</tr></thead>
