@@ -430,9 +430,9 @@ function StatistiquesSite() {
                 {[["Visites ce mois-ci", n(ce.visites)], ["Pages vues", n(ce.vues)], ["Adhérents connectés", n(ce.adherents)], ["Jours de connexion", n(ce.connexions)]].map(([t, v]) =>
                     <div key={t} style={{ border: `1px solid var(--cl-C-line, ${C.line})`, padding: 14, background: `var(--cb-C-panel2, ${C.panel2})` }}><div style={{ fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}>{t}</div><div style={{ fontSize: 24, fontWeight: 600, marginTop: 4 }}>{v}</div></div>)}
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginBottom: 16 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, marginBottom: 16 }}>
                 <Jauge titre="Bande passante du site (Framer), ce mois-ci" val={Number(ce.site)} max={LIMITES.framer} note="Formule Basic : 50 Go par mois." />
-                <Jauge titre="Transfert de la base (Supabase), ce mois-ci" val={Number(ce.base)} max={LIMITES.supabaseTransfert} note="Estimation prudente : le chiffre officiel (Supabase, page Usage) est plus bas." />
+                <Jauge titre="Transfert de la base (Supabase), ce mois-ci" val={Number(ce.base)} max={LIMITES.supabaseTransfert} note="Estimation, voir Supabase, page Usage." />
                 <Jauge titre="Photos et documents stockés" val={Number(d.fichiers_octets)} max={LIMITES.supabaseFichiers} note="Offre gratuite : 1 Go en tout." />
                 <Jauge titre="Taille de la base de données" val={Number(d.base_octets)} max={LIMITES.supabaseBase} note="Offre gratuite : 500 Mo." />
             </div>
