@@ -137,6 +137,14 @@ function chargerTarif() {
     return chargeTarif
 }
 const montant = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ","))
+// tarif de la cotisation en cours, pour les boutons « Adhérer · 20 € » (20 € tant que la base n'a pas répondu)
+export function useTarif(): string { const e = useEtat(); React.useEffect(() => { chargerTarif() }, []); return `${montant(e.tarif || 20)} €` }
+// e-mail de contact de l'association, réglable dans l'administration (Site › Textes, photos et accès des pages)
+export const EMAIL_DEFAUT = "asso-acs@laposte.net"
+export const CLE_EMAIL = "contact.email"
+export const emailValide = (v: string) => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v.trim())
+export function emailContact(): string { chargerTextes(); const v = (etat.textes[CLE_EMAIL] || "").trim(); return emailValide(v) ? v : EMAIL_DEFAUT }
+export function useEmailContact(): string { const e = useEtat(); React.useEffect(() => { chargerTextes() }, []); const v = (e.textes[CLE_EMAIL] || "").trim(); return emailValide(v) ? v : EMAIL_DEFAUT }
 // remplace le premier montant « NN € » du texte par le tarif en cours
 const avecTarif = (t: string, v: number | null) => (v ? t.replace(/\d+(?:[.,]\d+)?\s?€/, `${montant(v)} €`) : t)
 

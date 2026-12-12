@@ -4,6 +4,7 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { addPropertyControls, ControlType } from "framer"
+import { useEmailContact, EMAIL_DEFAUT } from "./EditionTextes.tsx"
 import { sb, imgLeger } from "./AcsBase.tsx"
 
 type Produit = { id: string; nom: string; categorie?: string; prix: number; description?: string; image_url?: string; stock?: number | null; variantes?: string | null }
@@ -148,6 +149,7 @@ function Panier({ lignes, email, accent, maj, fermer }: { lignes: Ligne[]; email
  * @framerSupportedLayoutHeight auto
  */
 export default function BoutiqueLive(props: { email: string; accent: string; nombre?: number; sombre?: boolean }) {
+    const contact = useEmailContact()
     const [liste, setListe] = React.useState<Produit[] | null>(null)
     const [ouvert, setOuvert] = React.useState<Produit | null>(null)
     const [panier, setPanier] = React.useState<Ligne[]>([])
@@ -172,7 +174,7 @@ export default function BoutiqueLive(props: { email: string; accent: string; nom
     const ouvrir = (p: Produit) => { history.replaceState(null, "", "#" + ancre(p)); setOuvert(p) }
     const fermer = () => { history.replaceState(null, "", window.location.pathname + window.location.search); setOuvert(null) }
 
-    const email = props.email || "asso-acs@laposte.net"
+    const email = props.email && props.email !== EMAIL_DEFAUT ? props.email : contact
     const accent = props.accent || "#3f6b2c"
     const sombre = !!props.sombre
     const encre = sombre ? "#f6f0e6" : "#1d1612", texte = sombre ? "rgba(246,240,230,0.72)" : "#3a3027"

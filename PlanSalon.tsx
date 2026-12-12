@@ -798,9 +798,24 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
     const ech = taille.w / vue.w
     const versPlan = (cx: number, cy: number): [number, number] => { const r = svgRef.current!.getBoundingClientRect(); return [vue.x + (cx - r.left) / ech, vue.y + (cy - r.top) / ech] }
     const glisse = React.useRef<{ mode: "deplace" | "vue" | "point" | "item"; x: number; y: number; vx: number; vy: number; fait: number[]; memo: boolean; idx?: number; id?: string } | null>(null)
+    // deux doigts sur téléphone ou tablette : pincer pour zoomer, glisser pour se déplacer
+    const doigts = React.useRef(new Map<number, [number, number]>())
+    const pince = React.useRef<{ d: number; w: number; px: number; py: number } | null>(null)
+    const debutPince = () => {
+        const [a, b] = [...doigts.current.values()], r = svgRef.current!.getBoundingClientRect()
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2
+        pince.current = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, w: vue.w, px: vue.x + ((mx - r.left) / r.width) * vue.w, py: vue.y + ((my - r.top) / r.width) * vue.w }
+        glisse.current = null
+    }
+    const zoomer = (f: number) => setVue((v) => { const w = Math.min(400, Math.max(6, v.w * f)), r = (taille.h / taille.w), cx = v.x + v.w / 2, cy = v.y + (v.w * r) / 2; return { x: cx - w / 2, y: cy - (w * r) / 2, w } })
     const down = (ev: React.PointerEvent) => {
         if (!els) return
         try { (ev.currentTarget as Element).setPointerCapture(ev.pointerId) } catch {}
+        if (ev.pointerType === "touch") {
+            doigts.current.set(ev.pointerId, [ev.clientX, ev.clientY])
+            if (doigts.current.size === 2) { debutPince(); return }
+            if (doigts.current.size > 2) return
+        }
         let id = (ev.target as Element).closest("[data-id]")?.getAttribute("data-id")
         const [px, py] = versPlan(ev.clientX, ev.clientY)
         const poignee = (ev.target as Element).getAttribute("data-poignee")
@@ -823,6 +838,14 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         }
     }
     const move = (ev: React.PointerEvent) => {
+        if (doigts.current.has(ev.pointerId)) doigts.current.set(ev.pointerId, [ev.clientX, ev.clientY])
+        const pc = pince.current
+        if (pc && doigts.current.size >= 2) {
+            const [a, b] = [...doigts.current.values()], r = svgRef.current!.getBoundingClientRect()
+            const w = Math.min(400, Math.max(6, (pc.w * pc.d) / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1)))
+            const fx = ((a[0] + b[0]) / 2 - r.left) / r.width, fy = ((a[1] + b[1]) / 2 - r.top) / r.width
+            setVue({ x: pc.px - fx * w, y: pc.py - fy * w, w }); return
+        }
         const g = glisse.current; if (!g) return
         if (g.mode === "vue") { setVue((v) => ({ ...v, x: g.vx - (ev.clientX - g.x) / ech, y: g.vy - (ev.clientY - g.y) / ech })); return }
         const [px, py] = versPlan(ev.clientX, ev.clientY)
@@ -847,7 +870,11 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
         const dx = r05(px - g.x) - g.fait[0], dy = r05(py - g.y) - g.fait[1]
         if (dx || dy) { deplacer(dx, dy, g.memo); g.memo = false; g.fait = [g.fait[0] + dx, g.fait[1] + dy] }
     }
-    const up = () => { glisse.current = null }
+    const up = (ev?: React.PointerEvent) => {
+        if (ev) doigts.current.delete(ev.pointerId)
+        if (doigts.current.size < 2) pince.current = null
+        glisse.current = null
+    }
     React.useEffect(() => {
         const el = svgRef.current; if (!el) return
         const roue = (ev: WheelEvent) => {
@@ -965,9 +992,11 @@ export default function PlanSalon({ client, etroit }: { client: any; etroit: boo
                         <span style={{ flex: 1 }}>Placer <b>{enCours.nom}</b> : cliquez une table libre en salle ou une rangée le long d’une allée du terrain.</span>
                         <button onClick={() => setAPlacer(null)} style={{ ...small(), background: `var(--cb-C-bg, ${C.bg})`, color: `var(--ct-C-txt, ${C.txt})` }}>Annuler</button></div>}
                     <div style={{ position: "absolute", left: 10, bottom: 8, right: 10, color: "var(--ct-rgba-255-255-255-0p5, rgba(255,255,255,0.5))", fontSize: 12, fontFamily: "Poppins, sans-serif", pointerEvents: "none" }}>
-                        {mode === "placer" ? "Choisissez un exposant à droite puis cliquez sa place · glisser un stand : le changer de place dans sa rangée · molette : zoom · glisser le fond : se déplacer"
+                        {mode === "placer" ? "Choisissez un exposant à droite puis cliquez sa place · glisser un stand : le changer de place dans sa rangée · molette, pincement ou + − : zoom · glisser le fond : se déplacer"
                             : "Disposition : déplacer les allées, rangées et repères (au 0,5 m) · Maj + clic : plusieurs · R : tourner · Suppr · Ctrl+Z"}</div>
                     <div style={{ position: "absolute", right: 8, top: enCours ? 54 : 8, display: "flex", gap: 6 }}>
+                        <button style={{ ...small(), background: "var(--cb-plan-bouton, #000)", width: 34, padding: 0 }} onClick={() => zoomer(1 / 1.4)} aria-label="Zoomer">+</button>
+                        <button style={{ ...small(), background: "var(--cb-plan-bouton, #000)", width: 34, padding: 0 }} onClick={() => zoomer(1.4)} aria-label="Dézoomer">−</button>
                         <button style={{ ...small(), background: "var(--cb-plan-bouton, #000)" }} onClick={() => cadrer()}>Tout voir</button>
                         <button style={{ ...small(), background: "var(--cb-plan-bouton, #000)" }} onClick={annuler} disabled={!histo.current.length}>Défaire</button>
                     </div>

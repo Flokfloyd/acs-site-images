@@ -3,6 +3,7 @@
 // réglée dans l’administration › Adhésions et paiements). Sans la base, les valeurs de secours ci-dessous servent.
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
+import { useEmailContact } from "./EditionTextes.tsx"
 import { sb } from "./AcsBase.tsx"
 
 type Campagne = { annee: number; ouverture: string; tarif: number; lien: string | null; message: string | null }
@@ -10,7 +11,6 @@ const SECOURS: Campagne[] = [
     { annee: 2026, ouverture: "2025-12-01", tarif: 20, lien: "https://www.armorique-cactus-succulentes.com/collect/choice/649064-n-campagne-d-adhesion-2026", message: null },
     { annee: 2027, ouverture: "2027-01-01", tarif: 20, lien: null, message: null },
 ]
-const MAIL = "asso-acs@laposte.net"
 const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` }
 const choisir = (l: Campagne[]) => [...l].filter((c) => c.ouverture <= aujourdhui()).sort((a, b) => b.annee - a.annee)[0] ?? [...l].sort((a, b) => a.annee - b.annee)[0]
 
@@ -37,6 +37,7 @@ const titre3: React.CSSProperties = { fontFamily: "Fraunces, Georgia, serif", fo
  * @framerSupportedLayoutHeight auto
  */
 export default function CampagneAdhesion(props: { partie: "titre" | "formules" | "bouton" }) {
+    const MAIL = useEmailContact()
     const c = useCampagne()
     const partie = props.partie || "formules"
 

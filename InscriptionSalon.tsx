@@ -2,6 +2,7 @@
 // Les demandes arrivent dans l’administration, onglet « Salon ». Aucun compte n’est nécessaire pour l’exposant.
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
+import { emailContact, useEmailContact } from "./EditionTextes.tsx"
 import { C, font, serif, sb } from "./AcsBase.tsx"
 
 export const ZONES_SALON = ["Petite salle", "Entre les salles", "Grande salle", "Terrain de sport"] as const
@@ -51,13 +52,14 @@ ${ligne("Catégorie de végétaux", rempli?.categorie, "60 caractères au plus, 
 ${ligne("Surface du stand demandée", rempli?.metres ? `${rempli.metres} m²` : "", "en m²")}
 ${ligne("Nombre de tables souhaitées", rempli ? String(rempli.tables ?? "") : "", "tables de 0,80 × 1,80 m, selon le stock")}
 <h2>Remarques</h2><div class="cadre">${rempli?.commentaire ? echap(rempli.commentaire) : ""}</div>
-<p class="pied">La contribution demandée est fixée par l’association selon la place attribuée ; elle vous sera communiquée avec la confirmation. Vos coordonnées servent uniquement à l’organisation du salon.<br>À renvoyer à : asso-acs@laposte.net · ou à remettre à un membre du bureau.</p>
+<p class="pied">La contribution demandée est fixée par l’association selon la place attribuée ; elle vous sera communiquée avec la confirmation. Vos coordonnées servent uniquement à l’organisation du salon.<br>À renvoyer à : ${echap(emailContact())} · ou à remettre à un membre du bureau.</p>
 ${ligne("Date et signature", "")}</div></body></html>`)
     w.document.close()
     return true
 }
 
 export default function InscriptionSalon(props: { titre?: string }) {
+    const mail = useEmailContact()
     const [reg, setReg] = React.useState<Reglages | null | undefined>(undefined)
     const [d, setD] = React.useState<Demande>(vide)
     const [autre, setAutre] = React.useState("")   // surface libre (case « Autre »)
@@ -96,7 +98,7 @@ export default function InscriptionSalon(props: { titre?: string }) {
             edition, profil: d.profil, nom: d.nom.trim(), contact: t(d.contact), email: d.email.trim().toLowerCase(), telephone: t(d.telephone), ville: t(d.ville),
             departement: t(d.departement), siret: d.profil === "Professionnel" ? t(d.siret) : null, categorie: d.categorie.trim(), zone_1: d.zone_1, zone_2: d.zone_2 || null, metres: Number(d.metres) || 4, tables: Number(d.tables) || 0, commentaire: t(d.commentaire),
         })
-        if (error) { setEtat(""); setErr(/demandes_salon|schema cache|exist/i.test(error.message) ? "Les demandes en ligne ouvriront très bientôt. En attendant, utilisez le formulaire à imprimer." : /row-level|policy/i.test(error.message) ? "Les demandes pour cette édition sont closes. Écrivez-nous à asso-acs@laposte.net." : "Envoi impossible : " + error.message); return }
+        if (error) { setEtat(""); setErr(/demandes_salon|schema cache|exist/i.test(error.message) ? "Les demandes en ligne ouvriront très bientôt. En attendant, utilisez le formulaire à imprimer." : /row-level|policy/i.test(error.message) ? "Les demandes pour cette édition sont closes. Écrivez-nous à " + mail + "." : "Envoi impossible : " + error.message); return }
         setEtat("ok")
     }
 
@@ -127,7 +129,7 @@ export default function InscriptionSalon(props: { titre?: string }) {
             {reg?.message && <p style={{ margin: "0 0 16px", color: `var(--ct-C-mute, ${C.mute})` }}>{reg.message}</p>}
             {ferme ? (
                 <div style={{ border: `1px solid var(--cl-C-line, ${C.line})`, padding: 20 }}>
-                    <p style={{ margin: "0 0 14px" }}>Les demandes en ligne pour le salon {edition} sont closes. Pour une demande tardive, écrivez à asso-acs@laposte.net.</p>
+                    <p style={{ margin: "0 0 14px" }}>Les demandes en ligne pour le salon {edition} sont closes. Pour une demande tardive, écrivez à {mail}.</p>
                     {papier}
                 </div>
             ) : (

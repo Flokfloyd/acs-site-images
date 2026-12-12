@@ -3,7 +3,7 @@ import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 import { sb, LIENS_MEMBRE, adherentLeger, pagesAcces, memoLire, oublierMemoires } from "./AcsBase.tsx"
 import { lancerStatistiques } from "./StatsSite.tsx"
-import { PanneauEdition } from "./EditionTextes.tsx"
+import { PanneauEdition, useTarif } from "./EditionTextes.tsx"
 
 const POLICE = "Poppins, sans-serif"
 
@@ -84,6 +84,7 @@ function etatMemorise(): { email: string | null; moi: any } {
 const useAvantAffichage = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
 
 export default function BoutonMembre(props: { page: string; pageAdmin: string; compact: boolean; adhesion: boolean; accent: string }) {
+    const tarif = useTarif()
     React.useEffect(() => { lancerStatistiques() }, [])
     const page = props.page || "/espace-membre"
     const pageAdmin = props.pageAdmin || "/admin"
@@ -136,8 +137,8 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
     const plein: React.CSSProperties = { ...style, background: `var(--cb-C-accent, ${accent})`, border: `1px solid var(--cb-C-accent, ${accent})`, color: "var(--ct-tok-jJEdZAe14, var(--token-jJEdZAe14, #16120f))" }
     const adh = !props.adhesion ? null
         : connecte && aJour ? <a href={page + "#profil"} title={`Adhésion ${annee} à jour`} style={plein}>{nomMembre || "Adhérent"}</a>
-        : connecte && moi ? <a href="/adhesion" style={plein}>Renouveler · 20 €</a>
-        : <a href="/adhesion" style={plein}>Adhérer · 20 €</a>
+        : connecte && moi ? <a href="/adhesion" style={plein}>Renouveler · {tarif}</a>
+        : <a href="/adhesion" style={plein}>Adhérer · {tarif}</a>
 
     // Avant que le JavaScript du site soit chargé (page dessinée par le serveur), on affiche déjà les deux versions de l'encart :
     // le petit script placé dans l'en-tête du site (« Vitesse · encart membre immédiat ») ajoute la classe acs-co si une connexion
@@ -147,7 +148,7 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
             <div style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 10 }}>
                 <a href={page} className="acs-pre-deco" style={style}>Connexion</a>
                 <a href={page} className="acs-pre-co" style={style}>Membres <span aria-hidden style={{ fontSize: 10, opacity: 0.8 }}>▾</span></a>
-                {props.adhesion && <a href="/adhesion" className="acs-pre-deco" style={plein}>Adhérer · 20 €</a>}
+                {props.adhesion && <a href="/adhesion" className="acs-pre-deco" style={plein}>Adhérer · {tarif}</a>}
                 {props.adhesion && <a href={page + "#profil"} className="acs-pre-co acs-pre-adh" style={plein}></a>}
             </div>
         )

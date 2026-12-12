@@ -13,6 +13,7 @@ class ErreurChargement extends React.Component<{ children: any }, { err: boolean
     render() { return this.state.err ? <div style={{ ...box, textAlign: "center" }}><p style={muted}>La collection n’a pas pu se charger.</p><button style={{ ...btn(), marginTop: 12 }} onClick={() => location.reload()}>Recharger la page</button></div> : this.props.children }
 }
 import { NavSections, type Rubrique } from "./NavSections.tsx"
+import { useTarif } from "./EditionTextes.tsx"
 // chargés seulement quand ils s’affichent (carte du salon, planning des bénévoles) : l’espace membre s’ouvre plus vite
 const TachesBenevolesDiffere = React.lazy(() => import("./PlanningSalon.tsx").then((m) => ({ default: m.TachesBenevoles })))
 const TachesBenevoles = (p: any) => <React.Suspense fallback={null}><TachesBenevolesDiffere {...p} /></React.Suspense>
@@ -787,6 +788,7 @@ export function exporter(nom: string, entetes: string[], lignes: any[][]) {
 }
 
 function VueEnsemble({ moi, aller }: { moi: Adherent; aller: (o: any) => void }) {
+    const tarif = useTarif()
     const adhesions = useTable("adhesions", "annee", moi.email)
     const inscr = useTable("inscriptions", "cree_le", moi.email)
     const bureau = useRpc("bureau")
@@ -802,7 +804,7 @@ function VueEnsemble({ moi, aller }: { moi: Adherent; aller: (o: any) => void })
                     <p style={{ margin: "0 0 6px", fontSize: 20, fontWeight: 600, color: aJour ? `var(--ct-C-txt, ${C.txt})` : `var(--ct-C-danger, ${C.danger})` }}>{aJour ? `À jour pour ${annee}` : "À renouveler"}</p>
                     <p style={muted}>{derniere ? [derniere.formule, derniere.debut && derniere.fin ? `du ${dateFr(derniere.debut)} au ${dateFr(derniere.fin)}` : derniere.fin ? `jusqu’au ${dateFr(derniere.fin)}` : ""].filter(Boolean).join(" · ") : `Dernière cotisation : ${moi.cotisation_annee ?? "—"}.`}</p>
                     <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
-                        {!aJour && <a href="/adhesion" style={{ ...btn(), textDecoration: "none" }}>Renouveler · 20 €</a>}
+                        {!aJour && <a href="/adhesion" style={{ ...btn(), textDecoration: "none" }}>Renouveler · {tarif}</a>}
                         {derniere?.recu_url && <a href={derniere.recu_url} target="_blank" rel="noreferrer" style={{ ...btn(false), textDecoration: "none" }}>Reçu {derniere.annee}</a>}
                         <button className="acs-em-action" style={btn(false)} onClick={() => aller("profil")}>Mon profil</button>
                     </div>
