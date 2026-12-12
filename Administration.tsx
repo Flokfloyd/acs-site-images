@@ -217,6 +217,9 @@ const CHAMPS_ARTICLE: Champ[] = [
     { k: "legende2", t: "Légende de la photo 2", type: "text" },
     { k: "photo3_url", t: "Photo 3 (placée là où vous écrivez [photo 3])", type: "fichier", dossier: "articles", accept: "image/*", taille: 1600 },
     { k: "legende3", t: "Légende de la photo 3", type: "text" },
+    { k: "thematique", t: "Thématique (choisissez dans la liste ou écrivez-en une nouvelle)", type: "text", suggestions: ["Culture", "Évènement", "Sortie", "Voyage"], place: "Culture" },
+    { k: "publie_le", t: "Date de l’article (sert au tri « les plus récents »)", type: "date" },
+    { k: "favori", t: "Favori : affiché sur la page Cultiver (3 au plus, les autres sont dans « Tous les articles »)", type: "bool" },
     { k: "ordre", t: "Ordre d’affichage", type: "number" },
     { k: "publie", t: "Publié sur le site", type: "bool" },
 ]
@@ -226,7 +229,7 @@ function CultiverAdmin({ sous }: { sous: "articles" | "livres" }) {
     return <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
         {sous === "articles" ? <>
             <Aide>Les articles s’ajoutent sous les guides de la page Cultiver, avec la même présentation, et s’ouvrent sur une page à eux. Mise en forme : sélectionnez des mots puis cliquez sur G (gras) ou I (italique) ; les boutons Intertitre, Puce et + Photo 2 / 3 font le reste. Une ligne vide sépare les paragraphes. Cochez « Publié » quand l’article est prêt. Les articles proposés par les adhérents (espace membre › Contribuer) arrivent ici marqués « ✉ À relire » : relisez, ajustez, puis cochez « Publié » ; un « Message à l’auteur » s’affiche dans son espace.</Aide>
-            <Editeur table="articles" ordre="ordre" titre="Articles" champs={CHAMPS_ARTICLE} nouveau={(l) => ({ ordre: (l.length + 1) * 10, publie: false })} resume={(r) => `${r.propose_par && !r.publie ? "✉ À relire · " : ""}${r.titre}${r.publie ? "" : " (brouillon)"}${r.auteur_nom ? " · " + r.auteur_nom : ""}`} />
+            <Editeur table="articles" ordre="ordre" titre="Articles" champs={CHAMPS_ARTICLE} nouveau={(l) => ({ ordre: (l.length + 1) * 10, publie: false })} resume={(r) => `${r.propose_par && !r.publie ? "✉ À relire · " : ""}${r.favori ? "★ " : ""}${r.titre}${r.thematique ? " · " + r.thematique : ""}${r.publie ? "" : " (brouillon)"}${r.auteur_nom ? " · " + r.auteur_nom : ""}`} />
         </> : <>
             <Aide>La bibliothèque est en bas de la page Cultiver, visible de tous. Les 4 livres cochés « Favori » s’affichent d’emblée ; les autres apparaissent avec « Voir toute la bibliothèque », où l’on peut filtrer par plante. Mots-clés : uniquement des genres ou familles de plantes (Cactaceae, Lithops…). Photographiez la couverture : elle est réduite automatiquement.</Aide>
             <Editeur table="livres" ordre="ordre" titre="Livres" champs={CHAMPS_LIVRE} nouveau={(l) => ({ ordre: (l.length + 1) * 10, langue: "Français", favori: false })} resume={(r) => `${r.favori ? "★ " : ""}${r.titre}${r.auteurs ? " · " + r.auteurs : ""}`} />
