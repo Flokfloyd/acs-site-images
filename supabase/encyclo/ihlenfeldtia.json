@@ -1,0 +1,60 @@
+[
+ {
+  "genre": "Ihlenfeldtia",
+  "nom": "vanzylii",
+  "auteur": "(L.Bolus) H.E.K.Hartmann",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur jaune de 7 cm",
+   "Bushmanland"
+  ],
+  "resume": "Petite plante compacte d’environ 10 cm, aux feuilles triangulaires fortement carénées, et aux grandes fleurs jaune chrome souvent à base blanche, qui rougissent en vieillissant.",
+  "botanique": [
+   [
+    "Port",
+    "Compact, environ 10 rameaux, jusqu’à 10 cm"
+   ],
+   [
+    "Feuilles",
+    "Étalées, triangulaires en coupe, fortement carénées, papilleuses, sans dents"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 7 cm, jaune chrome souvent à base blanche, rougissant avec l’âge ; ouverte de midi au crépuscule, en hiver et début de printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Kenhardt, nord-ouest du Bushmanland (Cap-Nord)",
+   "altitude": "",
+   "milieu": "Pentes de quartzite blanc ; environ 125 mm de pluie par an, surtout en hiver",
+   "points": [
+    [
+     21.15,
+     -29.35
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Cheiridopsis vanzylii L.Bolus (1929)",
+  "classement": "Préoccupation mineure. Powell et al. (2017) ont réintégré Ihlenfeldtia et Odontophorus dans Cheiridopsis.",
+  "sources": [
+   {
+    "t": "Llifle – Ihlenfeldtia vanzylii",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/27533/Ihlenfeldtia_vanzylii"
+   },
+   {
+    "t": "Plazi – Powell et al. (2017), Cheiridopsis vanzylii",
+    "u": "https://treatment.plazi.org/id/287EB65BFFCEFFE37277A552E97DABF6/2"
+   },
+   {
+    "t": "Liste rouge SANBI – Ihlenfeldtia",
+    "u": "https://redlist.sanbi.org/genus.php?genus=195"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

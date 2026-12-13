@@ -1,0 +1,72 @@
+[
+ {
+  "genre": "Rhombophyllum",
+  "nom": "dolabriforme",
+  "auteur": "(L.) Schwantes",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Feuilles en serpe",
+   "Cap-Oriental"
+  ],
+  "resume": "Petit arbuste nain jusqu’à 30 cm, aux feuilles en forme de serpe à deux lobes près de la pointe, ponctuées de points blancs en relief ; fleurs jaunes jusqu’à 4 cm en hiver austral.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste nain, jusqu’à 0,3 m, racines fibreuses"
+   ],
+   [
+    "Feuilles",
+    "En serpe, deux lobes près de l’apex, vert terne à points blancs saillants"
+   ],
+   [
+    "Fleur",
+    "Jaune, jusqu’à 4 cm, solitaire ou par trois, juin à août"
+   ],
+   [
+    "Fruit",
+    "Capsule brun-rouge à 5 loges"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : de Graaff-Reinet vers le sud jusqu’à Aberdeen, et de Willowmore vers l’est jusqu’à Makhanda (Grahamstown)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     24.53,
+     -32.25
+    ],
+    [
+     24.06,
+     -32.48
+    ],
+    [
+     23.49,
+     -33.29
+    ],
+    [
+     26.53,
+     -33.31
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Endémique d’Afrique du Sud, préoccupation mineure.",
+  "sources": [
+   {
+    "t": "SANBI Biodiversity Advisor – Rhombophyllum dolabriforme (Burgoyne & Bredenkamp 2019 ; Klak 2012)",
+    "u": "https://biodiversityadvisor.sanbi.org/search/detail/d7dddfba-224c-4d15-bdc7-45a74127aa23"
+   },
+   {
+    "t": "Wikispecies – Rhombophyllum",
+    "u": "https://species.wikimedia.org/wiki/Rhombophyllum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

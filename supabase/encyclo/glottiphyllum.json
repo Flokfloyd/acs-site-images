@@ -1,0 +1,48 @@
+[
+ {
+  "genre": "Glottiphyllum",
+  "nom": "linguiforme",
+  "auteur": "(L.) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Espèce type",
+   "Feuilles en langue"
+  ],
+  "resume": "Espèce type du genre, aux feuilles courtes et charnues « en forme de langue », lisses, ovales et sans marques, couvertes d’une pruine cireuse pâle qui s’efface au toucher.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Compactes, lisses, ovales, sans bosse apicale ; pruine cireuse pâle ; face inférieure plate"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : centre du Petit Karoo, près d’Oudtshoorn (Cap-Occidental)",
+   "altitude": "",
+   "milieu": "Sols rocailleux de schistes, à l’abri des buissons",
+   "points": [
+    [
+     22.2,
+     -33.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Linguiforme : « en forme de langue ». Pousse avec le rare G. cruciatum et le répandu G. depressum ; ressemble à G. carnosum, aux feuilles plus épaisses à bout bossu.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Glottiphyllum linguiforme",
+    "u": "https://wikipedia.com/wiki/Glottiphyllum_linguiforme"
+   },
+   {
+    "t": "Wikipédia (en, IPFS) – Glottiphyllum linguiforme",
+    "u": "https://en.wikipedia-on-ipfs.org/wiki/Glottiphyllum_linguiforme"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

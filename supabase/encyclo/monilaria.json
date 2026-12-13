@@ -1,0 +1,72 @@
+[
+ {
+  "genre": "Monilaria",
+  "nom": "moniliformis",
+  "auteur": "(Thunb.) Ihlenf. & S.Jörg.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Tiges en collier",
+   "Repos estival"
+  ],
+  "resume": "Le « collier de perles » : un petit buisson de 15 cm dont les tiges, étranglées en segments comme des perles, semblent mortes en été ; en hiver il porte deux sortes de feuilles et une fleur blanche parfumée de 4 cm.",
+  "botanique": [
+   [
+    "Port",
+    "Petit buisson en coussin, jusqu’à 15 cm"
+   ],
+   [
+    "Tiges",
+    "Segments en perles, couverts de gaines sèches"
+   ],
+   [
+    "Feuilles",
+    "Deux sortes : une petite paire en gaine fermée, puis deux longues feuilles cylindriques"
+   ],
+   [
+    "Fleur",
+    "Blanche, environ 40 mm, terminale, sur long pédoncule, parfumée, ouverte de midi à la fin d’après-midi"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Occidental (districts de Vanrhynsdorp et Vredendal), Knersvlakte",
+   "altitude": "",
+   "milieu": "Sites quartzeux et rocheux du Knersvlakte, rochers près de la côte",
+   "points": [
+    [
+     18.74,
+     -31.61
+    ],
+    [
+     18.5,
+     -31.67
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mesembryanthemum moniliforme Thunb. ; Conophyllum moniliforme ; Mitrophyllum moniliforme ; Monilaria peersii",
+  "classement": "Croissance en automne et en hiver, floraison au printemps ; pousse avec des Argyroderma.",
+  "sources": [
+   {
+    "t": "Llifle – Monilaria moniliformis",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/34336/Monilaria_moniliformis"
+   },
+   {
+    "t": "Llifle – Monilaria peersii",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/34342/Monilaria_peersii"
+   },
+   {
+    "t": "Succulent Plant Gateway – Monilaria",
+    "u": "https://gateway.myspecies.info/monilaria"
+   },
+   {
+    "t": "POWO – Monilaria moniliformis",
+    "u": "https://powo.science.kew.org/taxon/363773-1"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
