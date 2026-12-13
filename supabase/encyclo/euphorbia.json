@@ -1,0 +1,199 @@
+[
+ {
+  "genre": "Euphorbia",
+  "nom": "obesa",
+  "auteur": "Hook.f. 1903",
+  "ex_genre": "",
+  "couleur": "#9bb35a",
+  "badges": [
+   "Balle de baseball",
+   "CITES"
+  ],
+  "resume": "La « balle de baseball » : une boule presque parfaite, sans épines, qui ressemble à une pierre ; rare endémique du Grand Karoo, sauvée de justesse de la surcollecte.",
+  "botanique": [
+   [
+    "Tige",
+    "Unique, non ramifiée, ferme, jusqu’à 20 cm de haut et 9 cm de diamètre"
+   ],
+   [
+    "Cyathes",
+    "En été, sur des « yeux » floraux le long des angles près de l’apex"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Grand Karoo, au sud de Graaff-Reinet (Cap-Oriental)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     24.5,
+     -32.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Protégée par la loi sud-africaine et la CITES ; rare dans la nature mais bien établie en culture. Sous-espèces obesa et symmetrica. Série Meleuphorbia.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Euphorbia obesa",
+    "u": "https://pza.sanbi.org/node/10232"
+   },
+   {
+    "t": "POWO – Euphorbia obesa",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:347540-1"
+   },
+   {
+    "t": "Wikispecies – Euphorbia obesa",
+    "u": "https://species.wikimedia.org/wiki/Euphorbia_obesa_subsp._symmetrica"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Euphorbia",
+  "nom": "meloformis",
+  "auteur": "Aiton",
+  "ex_genre": "",
+  "couleur": "#9bb35a",
+  "badges": [
+   "Euphorbe melon",
+   "Quasi menacée"
+  ],
+  "resume": "Petite euphorbe sans épines en dôme, rarement plus haute que 10 cm, proche d’E. obesa dont elle se distingue par ses pédoncules longs et persistants.",
+  "botanique": [
+   [
+    "Port",
+    "Compact, en dôme, rarement plus de 100 mm"
+   ],
+   [
+    "Inflorescence",
+    "Pédoncules longs persistant longtemps sur la plante"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, biome du Karoo",
+   "altitude": "",
+   "milieu": "Paysages plats",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Quasi menacée (liste rouge sud-africaine) : aire réduite, dégradation de l’habitat et récolte illégale pour le commerce international.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Euphorbia meloformis",
+    "u": "https://pza.sanbi.org/node/12975"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Euphorbia",
+  "nom": "stellispina",
+  "auteur": "Haw.",
+  "ex_genre": "",
+  "couleur": "#9bb35a",
+  "badges": [
+   "Épines étoilées",
+   "Résistante"
+  ],
+  "resume": "Euphorbe architecturale du Karoo central et du Namaqualand, survivante des paysages les plus durs, des étés à 45 °C aux hivers à −5 °C.",
+  "botanique": [
+   [
+    "Port",
+    "Plante succulente architecturale"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : du Gordonia au Grand Karoo (Cap-Nord, Cap-Occidental)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     21.0,
+     -28.0
+    ],
+    [
+     22.5,
+     -32.3
+    ],
+    [
+     18.0,
+     -30.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte environ −5 °C en hiver (SANBI)."
+  },
+  "synonymes": "",
+  "classement": "Non menacée.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Euphorbia stellispina",
+    "u": "https://pza.sanbi.org/node/10233"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Euphorbia",
+  "nom": "tuberosa",
+  "auteur": "L.",
+  "ex_genre": "",
+  "couleur": "#9bb35a",
+  "badges": [
+   "Géophyte",
+   "Hiver"
+  ],
+  "resume": "Euphorbe géophyte à tubercule, favorite des collectionneurs, des biomes Fynbos et Karoo succulent ; à garder au sec pendant son repos.",
+  "botanique": [
+   [
+    "Port",
+    "Géophyte à tubercule"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, régions à pluies d’hiver (Fynbos et Karoo succulent)",
+   "altitude": "60 à 1 100 m",
+   "milieu": "Plaines et pentes sableuses ou pierreuses",
+   "points": [
+    [
+     18.5,
+     -32.0
+    ],
+    [
+     19.5,
+     -33.5
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "En pot qu’on peut déplacer, pour la garder au sec au repos (SANBI)."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Préoccupation mineure, répandue.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Euphorbia tuberosa",
+    "u": "https://pza.sanbi.org/node/12118"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "genre": "Aloe",
+  "nom": "polyphylla",
+  "auteur": "Schönland ex Pillans",
+  "ex_genre": "",
+  "couleur": "#e05a3a",
+  "badges": [
+   "Aloès spirale",
+   "Lesotho"
+  ],
+  "resume": "L’« aloès spirale » du Lesotho : une rosette sans tige dont les feuilles forment une spirale parfaite à cinq rangs, horaire ou antihoraire ; fleurs rouges à pointes jaune verdâtre.",
+  "botanique": [
+   [
+    "Rosette",
+    "Sans tige, 60–80 cm de diamètre, 30–50 cm de haut"
+   ],
+   [
+    "Feuilles",
+    "5 rangs de 15–30 feuilles en spirale ; dents marginales blanches à vert pâle et une épine apicale brune"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, sur hampe ramifiée au printemps, généralement rouge à pointe jaune verdâtre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Montagnes Maluti du Lesotho (un relevé à la frontière de l’État-Libre)",
+   "altitude": "2 000 à 2 500 m",
+   "milieu": "Prairies d’altitude",
+   "points": [
+    [
+     28.3,
+     -29.4
+    ],
+    [
+     28.5,
+     -29.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "En danger. Série Rhodacanthae avec A. glauca, A. lineata et A. pratensis. Ne rejette pas : régénération par graines. Award of Garden Merit de la RHS ; nocive si ingérée.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Aloe polyphylla",
+    "u": "https://pza.sanbi.org/node/9730"
+   },
+   {
+    "t": "Wikipédia (en) – Aloe polyphylla",
+    "u": "https://en.wikipedia.com/wiki/Spiral_aloe"
+   },
+   {
+    "t": "RHS – Aloe polyphylla",
+    "u": "https://www.rhs.org.uk/Plants/135837/Aloe-polyphylla/Details"
+   },
+   {
+    "t": "JSTOR Global Plants – Aloe polyphylla",
+    "u": "https://plants.jstor.org/compilation/aloe.polyphylla"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

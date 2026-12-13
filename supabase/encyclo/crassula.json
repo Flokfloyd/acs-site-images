@@ -1,0 +1,74 @@
+[
+ {
+  "genre": "Crassula",
+  "nom": "ovata",
+  "auteur": "(Mill.) Druce",
+  "ex_genre": "",
+  "couleur": "#9bb35a",
+  "badges": [
+   "Arbre de jade",
+   "Fourré"
+  ],
+  "resume": "L’« arbre de jade », sans doute la crassula la plus cultivée au monde : arbuste succulent jusqu’à 2 m aux feuilles ovales, élément des fourrés de l’Est du Cap et du KwaZulu-Natal.",
+  "botanique": [
+   [
+    "Port",
+    "Arbre succulent jusqu’à 2 m"
+   ],
+   [
+    "Feuilles",
+    "Ovales (ovata = en forme d’œuf), charnues"
+   ],
+   [
+    "Racines",
+    "Renflées, pour survivre aux sécheresses"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, de Willowmore à East London, au nord jusqu’à Queenstown et au KwaZulu-Natal ; aussi Mozambique",
+   "altitude": "",
+   "milieu": "Collines rocheuses, fourré de vallée avec aloès, euphorbes et Portulacaria afra",
+   "points": [
+    [
+     23.5,
+     -33.3
+    ],
+    [
+     27.9,
+     -33.0
+    ],
+    [
+     26.9,
+     -31.9
+    ],
+    [
+     30.5,
+     -29.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Peu rustique (H2) : serre froide hors gel (RCP)."
+  },
+  "synonymes": "",
+  "classement": "Décrite en Angleterre en 1768. Proche de C. arborescens, du Petit et du Karoo central, à feuilles presque rondes et cireuses. Plante CAM capable de « CAM-idling » en sécheresse.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Crassula ovata",
+    "u": "https://pza.sanbi.org/node/9968"
+   },
+   {
+    "t": "PlantZAfrica (archive) – Crassula ovata",
+    "u": "https://plantzafrica.com/plantcd/crassovat.html"
+   },
+   {
+    "t": "RCP Garden – Crassula ovata",
+    "u": "https://garden.rcplondon.ac.uk/Plant/DetailsNext/359"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
