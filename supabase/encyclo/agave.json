@@ -1,0 +1,236 @@
+[
+ {
+  "genre": "Agave",
+  "nom": "stricta",
+  "auteur": "Salm-Dyck 1859",
+  "ex_genre": "",
+  "couleur": "#6f8f5a",
+  "badges": [
+   "Agave hérisson",
+   "Rejette"
+  ],
+  "resume": "L’« agave hérisson » : rosettes denses de feuilles étroites et piquantes, sur une tige courte ramifiée, qui rejettent, fait rare chez les agaves ; hampe dressée de 2 m à fleurs rouge pourpre.",
+  "botanique": [
+   [
+    "Port",
+    "Tige courte, couchée, ramifiée ; rosettes denses de 40–70 cm de haut et 60–80 cm de large"
+   ],
+   [
+    "Feuilles",
+    "Étroites, raides, piquantes, parfois teintées de rouge l’été"
+   ],
+   [
+    "Fleur",
+    "Rouge pourpre, en grappe dressée de 2 m, en été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : nord-ouest de l’Oaxaca et sud-ouest du Puebla (vallée de Tehuacán-Cuicatlán)",
+   "altitude": "",
+   "milieu": "Biome tropical à saison sèche",
+   "points": [
+    [
+     -97.4,
+     18.4
+    ],
+    [
+     -97.1,
+     17.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Préfère au moins 10 °C selon Wikipédia : hivernage au sec et hors gel."
+  },
+  "synonymes": "Echinoagave stricta (Salm-Dyck) A.Vázquez, Rosales & García-Mor. 2024 ; Agave striata subsp. stricta ; Agave echinoides",
+  "classement": "Préoccupation mineure. Placée en 2024 dans le nouveau genre Echinoagave, nom retenu par POWO. Award of Garden Merit.",
+  "sources": [
+   {
+    "t": "POWO – Agave stricta (Echinoagave stricta)",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77338873-1/general-information"
+   },
+   {
+    "t": "Wikipédia (en) – Agave stricta",
+    "u": "https://wikipedia.com/wiki/Agave_stricta"
+   },
+   {
+    "t": "eFloraMex (UNAM) – Agave stricta",
+    "u": "https://efloramex.ib.unam.mx/cdm_dataportal/taxon/2556645c-85cb-407d-b05b-6fe59e1ac6d3"
+   },
+   {
+    "t": "Useful Tropical Plants – Agave stricta",
+    "u": "https://tropical.theferns.info/viewtropical.php?id=Agave+stricta"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Agave",
+  "nom": "parryi",
+  "auteur": "Engelm. 1875",
+  "ex_genre": "",
+  "couleur": "#8aa6a0",
+  "badges": [
+   "Agave de Parry",
+   "Très rustique"
+  ],
+  "resume": "L’« agave de Parry » : rosette compacte gris-vert aux feuilles larges marquées de l’empreinte des feuilles précédentes, à épine terminale noire ; l’un des agaves les plus rustiques, qui meurt après sa floraison jaune.",
+  "botanique": [
+   [
+    "Rosette",
+    "Compacte, sans tige, 15–75 cm de haut et 25–85 cm de diamètre, en colonies par rejets"
+   ],
+   [
+    "Feuilles",
+    "Glauques, ovales, dents sombres, épine terminale brun foncé à noire"
+   ],
+   [
+    "Fleur",
+    "Jaune vif, sur une hampe d’environ 3,5 m, une seule fois (monocarpique)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Du centre de l’Arizona et du sud-ouest du Nouveau-Mexique (et ouest du Texas) au Sonora, Chihuahua, Durango, Zacatecas et Guanajuato",
+   "altitude": "900 à 2 700 m",
+   "milieu": "Pentes rocheuses ouvertes : prairies, chaparral, chênaies, forêts de pins et chênes",
+   "points": [
+    [
+     -112.0,
+     34.5
+    ],
+    [
+     -108.5,
+     32.5
+    ],
+    [
+     -110.5,
+     30.0
+    ],
+    [
+     -107.0,
+     28.5
+    ],
+    [
+     -105.0,
+     24.5
+    ],
+    [
+     -102.5,
+     23.0
+    ],
+    [
+     -101.3,
+     21.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −21 °C, à condition d’un froid sec (Wikipédia, Oregon State University)."
+  },
+  "synonymes": "Agave chihuahuana ; A. couesii ; A. huachucensis ; A. neomexicana ; A. patonii",
+  "classement": "Variétés huachucensis (la plus cultivée), truncata, couesii, et subsp. neomexicana. Dédié au botaniste C.C. Parry. Pollinisé par les insectes et les colibris. Préoccupation mineure. Award of Garden Merit.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Agave parryi",
+    "u": "https://Www.Wikipedia.org/wiki/Agave_parryi"
+   },
+   {
+    "t": "ASU – Agave parryi",
+    "u": "https://www.asu.edu/lib/camartin/plants/Plant%20html%20files/agaveparryi.html"
+   },
+   {
+    "t": "Llifle – Agave parryi",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Agavaceae/247/Agave_parryi"
+   },
+   {
+    "t": "Oregon State University – Agave parryi",
+    "u": "https://landscapeplants.oregonstate.edu/plants/agave-parryi"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Agave",
+  "nom": "americana",
+  "auteur": "L. 1753",
+  "ex_genre": "",
+  "couleur": "#8aa6a0",
+  "badges": [
+   "Agave d’Amérique",
+   "Grande taille"
+  ],
+  "resume": "L’« agave d’Amérique », espèce type du genre et la plus cultivée au monde : énorme rosette jusqu’à 3,7 m de large, qui rejette librement et meurt après une hampe florale pouvant dépasser 10 m.",
+  "botanique": [
+   [
+    "Rosette",
+    "Très grande, jusqu’à 3,7 m de large"
+   ],
+   [
+    "Reproduction",
+    "Rhizomateuse, rejette librement ; monocarpique"
+   ],
+   [
+    "Hampe",
+    "Jusqu’à 10 m"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud des États-Unis (Arizona, Texas) et Mexique ; naturalisée dans de nombreuses régions du monde",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -111.0,
+     32.0
+    ],
+    [
+     -99.0,
+     28.0
+    ],
+    [
+     -101.0,
+     25.5
+    ],
+    [
+     -100.3,
+     25.7
+    ],
+    [
+     -100.9,
+     22.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Espèce polymorphe, nombreuses sous-espèces et variétés (‘Marginata’, var. picta…), s’hybride avec A. salmiana. Préoccupation mineure. La sève peut provoquer une dermatite allergique sévère.",
+  "sources": [
+   {
+    "t": "POWO – Agave americana",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:319063-2/general-information"
+   },
+   {
+    "t": "Wikipédia (en) – Agave americana",
+    "u": "https://Www.Wikipedia.org/wiki/Century_plant"
+   },
+   {
+    "t": "Arizona-Sonora Desert Museum – genre Agave",
+    "u": "https://desertmuseum.org/books/nhsd_agave.php?print=y"
+   },
+   {
+    "t": "Feedipedia – Agave americana",
+    "u": "https://feedipedia.org/node/192"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
