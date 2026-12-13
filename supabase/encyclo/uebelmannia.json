@@ -1,0 +1,78 @@
+[
+ {
+  "genre": "Uebelmannia",
+  "nom": "pectinifera",
+  "auteur": "Buining 1967",
+  "ex_genre": "",
+  "couleur": "#5a3a4a",
+  "badges": [
+   "Épines en peigne",
+   "En danger"
+  ],
+  "resume": "Colonne solitaire à peau ferme vert sombre à pourpre ou brun-rouge, granuleuse et couverte d’écailles cireuses blanches, aux épines alignées en peigne sur des côtes verticales ; fleurs jaunes.",
+  "botanique": [
+   [
+    "Tige",
+    "Solitaire, 10–50 (–100) cm, peau granuleuse à écailles cireuses blanches"
+   ],
+   [
+    "Côtes",
+    "Environ 18 (jusqu’à 29 chez flavispina)"
+   ],
+   [
+    "Épines",
+    "Pectinées, en peigne (pectinifera)"
+   ],
+   [
+    "Fleur",
+    "Jaune"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil, Minas Gerais : un seul secteur au nord-est de Diamantina (Serra do Espinhaço), environ 3 000 km²",
+   "altitude": "650 à 1 350 m",
+   "milieu": "Campo rupestre : savane sèche d’altitude et rochers de quartzite",
+   "points": [
+    [
+     -43.5,
+     -18.1
+    ],
+    [
+     -43.75,
+     -18.2
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −1 °C au mieux selon World of Succulents : à garder hors gel."
+  },
+  "synonymes": "",
+  "classement": "En danger ; plus fréquente en collection que dans la nature. Sous-espèces flavispina, horrida, eriocactoides (Lodé). Sœur d’U. nuda décrite en 2024. Genre dédié au pépiniériste suisse Werner Uebelmann.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Uebelmannia pectinifera",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/14312/Uebelmannia_pectinifera"
+   },
+   {
+    "t": "Wikipédia (en) – Uebelmannia pectinifera",
+    "u": "https://en.wikipedia.org/wiki/Uebelmannia_pectinifera"
+   },
+   {
+    "t": "World of Succulents – Uebelmannia pectinifera",
+    "u": "https://worldofsucculents.com/uebelmannia-pectinifera/"
+   },
+   {
+    "t": "Taxon (2024) – Uebelmannia nuda",
+    "u": "https://bv.fapesp.br/pt/publicacao/272061//"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

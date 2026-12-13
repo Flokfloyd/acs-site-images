@@ -1,0 +1,142 @@
+[
+ {
+  "genre": "Melocactus",
+  "nom": "matanzanus",
+  "auteur": "León 1934",
+  "ex_genre": "",
+  "couleur": "#c03a5a",
+  "badges": [
+   "Bonnet turc",
+   "Cuba"
+  ],
+  "resume": "Le « bonnet turc nain » : l’un des plus petits Melocactus, qui forme jeune son céphalium laineux hérissé de soies brun-rouge, d’où sortent de petites fleurs rose carmin.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse, vert vif, 7–9 cm, croissance limitée par le céphalium"
+   ],
+   [
+    "Côtes",
+    "8 à 9 ou plus"
+   ],
+   [
+    "Épines",
+    "Gris-brun ou blanches, 1 centrale jusqu’à 50 mm, 7–8 radiales de 30–50 mm"
+   ],
+   [
+    "Céphalium",
+    "Jusqu’à 9 cm de haut et 5–6 cm de large, soies brun-rouge"
+   ],
+   [
+    "Fleur",
+    "Rose à carmin, environ 2 cm, à peine sortie du céphalium"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-centre de Cuba (province de Matanzas)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -81.6,
+     23.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Cactus matanzanus (León) Borg ; Melocactus actinacanthus",
+  "classement": "Nommé d’après la province de Matanzas.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Melocactus matanzanus",
+    "u": "https://en.wikipedia.com/wiki/Melocactus_matanzanus"
+   },
+   {
+    "t": "Llifle – Melocactus matanzanus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1965/Cactus_matanzanus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "azureus",
+  "auteur": "Buining & Brederoo 1971",
+  "ex_genre": "",
+  "couleur": "#7a9ab8",
+  "badges": [
+   "Bleu givré",
+   "Calcaire"
+  ],
+  "resume": "L’un des Melocactus brésiliens les plus recherchés pour son épiderme bleu givré ; céphalium à laine blanche ou brune et soies rougeâtres, petites fleurs rose à magenta.",
+  "botanique": [
+   [
+    "Tige",
+    "(9–)14–30 (–45) cm de haut, 14–20 cm de diamètre, bleu givré"
+   ],
+   [
+    "Côtes",
+    "9–10"
+   ],
+   [
+    "Épines",
+    "Noires à rougeâtres voilées de gris, 7–11 radiales robustes jusqu’à 5 cm"
+   ],
+   [
+    "Céphalium",
+    "3,5–12 cm de haut, laine blanche (subsp. ferreophilus) ou brune (subsp. azureus), soies rougeâtres"
+   ],
+   [
+    "Fleur",
+    "Rose à magenta, 15–23 mm, du printemps à la fin de l’automne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : centre et nord de Bahia",
+   "altitude": "450 à 800 m",
+   "milieu": "Affleurements calcaires bas",
+   "points": [
+    [
+     -41.5,
+     -11.5
+    ],
+    [
+     -42.0,
+     -12.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Sous-espèces azureus et ferreophilus. Populations fragmentées et vulnérables. Réputé plus difficile à cultiver que les autres Melocactus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Melocactus azureus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/18932/Melocactus_azureus"
+   },
+   {
+    "t": "Wikipédia (en) – Melocactus azureus",
+    "u": "https://en.wikipedia.org/wiki/Melocactus_azureus"
+   },
+   {
+    "t": "POWO – Melocactus azureus",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:156751-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
