@@ -1,0 +1,107 @@
+[
+ {
+  "genre": "Faucaria",
+  "nom": "tigrina",
+  "auteur": "(Haw.) Schwantes",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Gueule de tigre",
+   "En danger",
+   "AGM"
+  ],
+  "resume": "La « gueule de tigre » : petite plante sans tige d’environ 8 cm, aux feuilles triangulaires bordées de longues dents molles comme des fils ; grandes fleurs jaunes en automne.",
+  "botanique": [
+   [
+    "Port",
+    "Sans tige, environ 80 mm de diamètre, en touffes"
+   ],
+   [
+    "Feuilles",
+    "Triangulaires, par paires, à longues dents molles filiformes"
+   ],
+   [
+    "Fleur",
+    "Jaune, grande, en automne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : fourré d’Albany, Cap-Oriental, près de Makhanda",
+   "altitude": "",
+   "milieu": "Fourré d’Albany",
+   "points": [
+    [
+     26.53,
+     -33.31
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mesembryanthemum tigrinum Haw. (1795)",
+  "classement": "Espèce type du genre. En danger (Liste rouge sud-africaine) : seulement quatre sous-populations, menacées par l’urbanisation et le surpâturage. AGM de la RHS.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Faucaria tigrina",
+    "u": "https://pza.sanbi.org/node/11296"
+   },
+   {
+    "t": "Wikipédia (en) – Faucaria tigrina",
+    "u": "https://en.wikipedia.org/wiki/Faucaria_tigrina"
+   },
+   {
+    "t": "Groen & van der Maesen – Révision du genre Faucaria (Bothalia)",
+    "u": "https://www.researchgate.net/publication/287921940_Revision_of_the_genus_Faucaria_Ruschioideae_Aizoaceae_in_South_Africa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Faucaria",
+  "nom": "felina",
+  "auteur": "(L.) Schwantes",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Gueule de tigre",
+   "Cap-Oriental"
+  ],
+  "resume": "Faucaria aux feuilles ponctuées et dentées, partageant avec tigrina le nom de « gueule de tigre » ; ses deux anciennes sous-espèces ne sont plus retenues par POWO.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Ponctuées et dentées, comme tout le genre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : centre-sud du Cap-Oriental, cœur de l’aire du genre",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     25.6,
+     -33.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Faucaria felina subsp. britteniae (= F. britteniae) ; subsp. tuberculosa (= F. tuberculosa)",
+  "classement": "Groen (révision) distinguait les sous-espèces felina et britteniae ; tuberculosa est aujourd’hui une espèce à part.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Faucaria felina",
+    "u": "https://wikipedia.com/wiki/Faucaria_felina"
+   },
+   {
+    "t": "Groen & van der Maesen – Révision du genre Faucaria (Bothalia)",
+    "u": "https://www.researchgate.net/publication/287921940_Revision_of_the_genus_Faucaria_Ruschioideae_Aizoaceae_in_South_Africa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

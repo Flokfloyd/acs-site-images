@@ -1,0 +1,121 @@
+[
+ {
+  "genre": "Fenestraria",
+  "nom": "rhopalophylla",
+  "auteur": "(Schltr. & Diels) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Doigts de bébé",
+   "Feuilles à fenêtre"
+  ],
+  "resume": "Les « doigts de bébé » : seule espèce du genre, en tapis de feuilles cylindriques enfouies dans le sable, dont seule l’extrémité translucide (la fenêtre) dépasse pour capter la lumière.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Plus ou moins cylindriques, élargies au bout, à fenêtre translucide"
+   ],
+   [
+    "Fleur",
+    "Blanche (subsp. rhopalophylla) ou jaune d’or (subsp. aurantiaca)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Côte de Namibie et du Namaqualand, rarement à plus de 40 km de la mer ; l’Orange sépare les deux sous-espèces",
+   "altitude": "",
+   "milieu": "Sols sableux très secs, pluies d’hiver de 100 mm ou moins ; plantes presque enterrées",
+   "points": [
+    [
+     15.16,
+     -26.65
+    ],
+    [
+     16.87,
+     -29.25
+    ],
+    [
+     17.07,
+     -29.68
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Genre monotypique. Subsp. rhopalophylla (fleurs blanches) au nord de l’Orange, en Namibie ; subsp. aurantiaca (fleurs jaunes) au sud, en Afrique du Sud.",
+  "sources": [
+   {
+    "t": "Ruth Bancroft Garden – Fenestraria rhopalophylla",
+    "u": "https://www.ruthbancroftgarden.org/plants/fenestraria-rhopalophylla/"
+   },
+   {
+    "t": "JungleDragon – Fenestraria",
+    "u": "https://www.jungledragon.com/specie/21977/fenestraria.html"
+   },
+   {
+    "t": "Llifle – Fenestraria rhopalophylla subsp. aurantiaca",
+    "u": "https://llifle.eu/Encyclopedia/SUCCULENTS/Family/Aizoaceae/11324/Fenestraria_rhopalophylla_subs._aurantiaca"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Fenestraria",
+  "nom": "rhopalophylla subsp. aurantiaca",
+  "auteur": "(N.E.Br.) H.E.K.Hartmann",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur jaune d’or"
+  ],
+  "resume": "Sous-espèce sud-africaine des « doigts de bébé », reconnaissable à ses fleurs jaune d’or, jamais blanches, jusqu’à 7 cm, dès la fin de l’été.",
+  "botanique": [
+   [
+    "Fleur",
+    "Jaune d’or, jusqu’à 7 cm, solitaire ou par trois"
+   ],
+   [
+    "Tige",
+    "Absente ou très réduite"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : côte du Namaqualand, au sud de l’Orange",
+   "altitude": "",
+   "milieu": "Sols sableux ou calcaires",
+   "points": [
+    [
+     16.87,
+     -29.25
+    ],
+    [
+     17.07,
+     -29.68
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Fenestraria aurantiaca",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Llifle – Fenestraria rhopalophylla subsp. aurantiaca",
+    "u": "https://llifle.eu/Encyclopedia/SUCCULENTS/Family/Aizoaceae/11324/Fenestraria_rhopalophylla_subs._aurantiaca"
+   },
+   {
+    "t": "RHS – Fenestraria rhopalophylla subsp. aurantiaca",
+    "u": "https://www.rhs.org.uk/plants/308635/fenestraria-rhopalophylla-subsp-aurantiaca/details"
+   },
+   {
+    "t": "Ruth Bancroft Garden – Fenestraria rhopalophylla",
+    "u": "https://www.ruthbancroftgarden.org/plants/fenestraria-rhopalophylla/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

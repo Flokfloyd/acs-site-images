@@ -1,0 +1,94 @@
+[
+ {
+  "genre": "Frithia",
+  "nom": "pulchra",
+  "auteur": "N.E.Br. 1926",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Pluies d’été",
+   "Feuilles à fenêtre"
+  ],
+  "resume": "Petite plante à feuilles en massue terminées par une fenêtre, des plaques rocheuses de quartzite du Magaliesberg ; l’une des rares mésembs des pluies d’été.",
+  "botanique": [
+   [
+    "Feuilles",
+    "En massue, à fenêtre au sommet"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : région de pluies d’été, Magaliesberg près de Rustenburg",
+   "altitude": "Vers 1 700 m",
+   "milieu": "Plaques rocheuses exposées, racines dans les fentes de quartzites grossiers",
+   "points": [
+    [
+     27.3,
+     -25.7
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Trouvée en 1906 par Olive Nation au sommet du Magaliesberg ; genre nommé par N.E. Brown en l’honneur de Frank Frith, espèce décrite en 1926. Pulchra : « belle ».",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Frithia pulchra",
+    "u": "https://pza.sanbi.org/node/10278"
+   },
+   {
+    "t": "Enjoy Succulents – Frithia pulchra (T. Heijnsdijk)",
+    "u": "https://enjoysucculents.com/tag/aizoaceae-mesembryanthemaceae/page/2/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Frithia",
+  "nom": "humilis",
+  "auteur": "Burgoyne",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Très localisé",
+   "Pluies d’été"
+  ],
+  "resume": "La plus petite des deux Frithia, limitée au Gauteng et au Mpumalanga ; toutes ses populations réunies couvrent moins de 2 hectares.",
+  "botanique": [
+   [
+    "Port",
+    "Plus petit que F. pulchra"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Gauteng et Mpumalanga (est de l’aire du genre)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     28.74,
+     -25.81
+    ],
+    [
+     29.23,
+     -25.87
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Frithia pulchra var. minor de Boer (nom invalide)",
+  "classement": "Populations très fragmentées mais produisant beaucoup de graines. Humilis : « plus petit que les autres de son espèce ».",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Frithia humilis",
+    "u": "https://pza.sanbi.org/node/10277"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

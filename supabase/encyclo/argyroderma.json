@@ -1,0 +1,102 @@
+[
+ {
+  "genre": "Argyroderma",
+  "nom": "delaetii",
+  "auteur": "C.A.Maass 1928",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Knersvlakte",
+   "Quartz"
+  ],
+  "resume": "Argyroderma des plaques de quartz blanc des environs de Vanrhynsdorp ; une forme à feuilles jaunes pousse parfois à côté de la forme grise habituelle.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Grisâtres (parfois jaunes)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Occidental, environs de Vanrhynsdorp, Knersvlakte",
+   "altitude": "",
+   "milieu": "Plaques de quartz, sol limoneux parmi les cailloux blancs",
+   "points": [
+    [
+     18.74,
+     -31.61
+    ],
+    [
+     18.6,
+     -31.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Le genre Argyroderma est limité au Knersvlakte (sud du Namaqualand).",
+  "sources": [
+   {
+    "t": "Succulent-plant.com – Aizoaceae",
+    "u": "https://www.succulent-plant.com/families/aizoaceae.html"
+   },
+   {
+    "t": "Enjoy Succulents – Cheiridopsis et Knersvlakte",
+    "u": "https://enjoysucculents.com/tag/vygies/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Argyroderma",
+  "nom": "pearsonii",
+  "auteur": "(N.E.Br.) Schwantes 1929",
+  "ex_genre": "",
+  "couleur": "#9a4fb0",
+  "badges": [
+   "Fleur pourpre",
+   "Knersvlakte"
+  ],
+  "resume": "Argyroderma formant une paire de feuilles hémisphériques gris-vert ; fleurs le plus souvent dans les tons pourpres, à étamines jaune pâle.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Une paire, hémisphériques, gris-vert"
+   ],
+   [
+    "Fleur",
+    "Pourpre, étamines jaune pâle"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Knersvlakte (sud du Namaqualand)",
+   "altitude": "",
+   "milieu": "Plaques de quartzite",
+   "points": [
+    [
+     18.6,
+     -31.4
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Arroser en fin d’été, comme le genre (succulent-plant.com)."
+   ]
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Succulent-plant.com – Aizoaceae",
+    "u": "https://www.succulent-plant.com/families/aizoaceae.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

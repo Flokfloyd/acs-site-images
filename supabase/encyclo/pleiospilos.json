@@ -1,0 +1,233 @@
+[
+ {
+  "genre": "Pleiospilos",
+  "nom": "nelii",
+  "auteur": "Schwantes 1930",
+  "ex_genre": "",
+  "couleur": "#e8963a",
+  "badges": [
+   "Mimétisme",
+   "Feuilles en galet"
+  ],
+  "resume": "Le « caillou fendu » : une ou deux paires de feuilles hémisphériques gris-vert, ponctuées, qui imitent un galet éclaté. L’un des meilleurs exemples de mimétisme chez les plantes.",
+  "botanique": [
+   [
+    "Feuilles",
+    "1 à 2 paires, très charnues, hémisphériques, gris-vert, ponctuées"
+   ],
+   [
+    "Floraison",
+    "En hiver chez cette espèce"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : végétation clairsemée du Karoo, à la limite du Cap-Occidental et du Cap-Oriental",
+   "altitude": "",
+   "milieu": "Karoo clairsemé",
+   "points": [
+    [
+     23.49,
+     -33.29
+    ],
+    [
+     24.0,
+     -33.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Décrit en 1930 en l’honneur du professeur G.C. Nel. Pollinisé par les insectes ; menacé surtout par le surpâturage et le piétinement du bétail.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Pleiospilos nelii",
+    "u": "https://pza.sanbi.org/node/10798"
+   },
+   {
+    "t": "Succulent Plant Gateway – Pleiospilos",
+    "u": "https://gateway.myspecies.info/node/6943"
+   },
+   {
+    "t": "Wikipédia (en) – Pleiospilos",
+    "u": "https://en.wikipedia.org/wiki/Pleiospilos"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pleiospilos",
+  "nom": "bolusii",
+  "auteur": "(Hook.f.) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur parfumée",
+   "AGM"
+  ],
+  "resume": "Pleiospilos aux feuilles plus longues et plus anguleuses que nelii, comme une pile de cailloux ; fleurs jaunes souvent parfumées de noix de coco, en août-septembre.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Plus longues et plus anguleuses que chez P. nelii, aspect de pierres empilées"
+   ],
+   [
+    "Fleur",
+    "Jaune, en marguerite, souvent parfumée de noix de coco"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Oriental",
+   "altitude": "750 à 1 100 m",
+   "milieu": "",
+   "points": [
+    [
+     24.53,
+     -32.25
+    ],
+    [
+     24.06,
+     -32.48
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mesembryanthemum bolusii Hook.f. ; Pleiospilos beaufortensis ; P. barbarae",
+  "classement": "Nommé en l’honneur du botaniste sud-africain Harry Bolus. AGM de la RHS. Menacé par le pâturage des chèvres et moutons et la collecte illégale.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Pleiospilos bolusii",
+    "u": "https://en.wikipedia.org/wiki/Pleiospilos_bolusii"
+   },
+   {
+    "t": "RHS – Pleiospilos bolusii",
+    "u": "https://www.rhs.org.uk/plants/106217/pleiospilos-bolusii/details"
+   },
+   {
+    "t": "NC State Extension – Pleiospilos bolusii",
+    "u": "https://plants.ces.ncsu.edu/plants/pleiospilos-bolusii/common-name/african-living-rock/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pleiospilos",
+  "nom": "compactus",
+  "auteur": "(Aiton) Schwantes",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Espèce variable",
+   "Karoo"
+  ],
+  "resume": "Pleiospilos compact à touffu, très variable, qui regroupe depuis la révision du genre la plupart des anciennes espèces ; feuilles ponctuées, à bosse dorsale, deux fois plus longues que larges.",
+  "botanique": [
+   [
+    "Port",
+    "Nain, compact à touffu, plus de 4 ramifications"
+   ],
+   [
+    "Feuilles",
+    "Ponctuées, bosse dorsale et renflements latéraux, plus de deux fois plus longues que larges"
+   ],
+   [
+    "Fleur",
+    "Solitaire, jaune"
+   ],
+   [
+    "Fruit",
+    "Capsule à 9–15 loges, souvent à pédoncule persistant"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : sud-est du Tanqua Karoo, Petit et Grand Karoo",
+   "altitude": "",
+   "milieu": "Pentes de schistes",
+   "points": [
+    [
+     20.0,
+     -32.4
+    ],
+    [
+     22.2,
+     -33.6
+    ],
+    [
+     20.85,
+     -33.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Sous-espèces compactus, canus et minor. La révision du genre a ramené la plupart des 38 anciennes espèces à des formes de compactus, trois partant dans Tanquana.",
+  "sources": [
+   {
+    "t": "SANBI Biodiversity Advisor – Pleiospilos compactus (Klak 2013)",
+    "u": "https://biodiversityadvisor.sanbi.org/search/detail/3e58a3a4-e1d0-4377-b0b1-ca57961b2482"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Pleiospilos nelii",
+    "u": "https://pza.sanbi.org/node/10798"
+   },
+   {
+    "t": "Wikipédia (en) – Pleiospilos",
+    "u": "https://en.wikipedia.org/wiki/Pleiospilos"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pleiospilos",
+  "nom": "simulans",
+  "auteur": "(Marloth) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#e8963a",
+  "badges": [
+   "En danger critique",
+   "Plante-foie"
+  ],
+  "resume": "La « plante-foie » : petit Pleiospilos bas aux feuilles succulentes et aux fleurs jaunes à orange à nombreux pétales ; en danger critique à cause de la collecte.",
+  "botanique": [
+   [
+    "Port",
+    "Petit, bas, vivace"
+   ],
+   [
+    "Fleur",
+    "Orange ou jaune, à nombreux pétales"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "Mesembryanthemum simulans",
+  "classement": "La plus connue du genre selon SANBI. En danger critique (Liste rouge sud-africaine), menacée par la collecte.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Pleiospilos simulans",
+    "u": "https://en.wikipedia.org/wiki/Pleiospilos_simulans"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Pleiospilos nelii",
+    "u": "https://pza.sanbi.org/node/10798"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

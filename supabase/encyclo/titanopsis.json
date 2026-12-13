@@ -1,0 +1,78 @@
+[
+ {
+  "genre": "Titanopsis",
+  "nom": "calcarea",
+  "auteur": "(Marloth) Schwantes",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Feuilles verruqueuses"
+  ],
+  "resume": "Titanopsis d’Afrique du Sud ; le nom du genre évoque la fleur, rayonnante comme un soleil.",
+  "botanique": [
+   [
+    "Fleur",
+    "Rayonnante, d’où le nom du genre (Titan, le soleil)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Titanopsis vient de Titan (le soleil) et opsis (apparence), d’après la fleur.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Titanopsis",
+    "u": "https://en.wikipedia.org/wiki/Titanopsis"
+   },
+   {
+    "t": "Wikipédia (en) – Titanopsis (genre)",
+    "u": "https://EN.wikipedia.com/wiki/Titanopsis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Titanopsis",
+  "nom": "hugo-schlechteri",
+  "auteur": "(Tischer) Dinter & Schwantes",
+  "ex_genre": "",
+  "couleur": "#e8963a",
+  "badges": [
+   "Pluies d’hiver"
+  ],
+  "resume": "Titanopsis de Namibie et d’Afrique du Sud, adapté aux pluies d’hiver, saison où il fleurit.",
+  "botanique": [
+   [
+    "Cycle",
+    "Croissance et floraison avec les pluies d’hiver"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie et Afrique du Sud",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Le genre a une aire disjointe en trois zones d’Afrique australe, aux régimes de pluies différents.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Titanopsis",
+    "u": "https://en.wikipedia.org/wiki/Titanopsis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
