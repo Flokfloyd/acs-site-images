@@ -1,0 +1,52 @@
+[
+ {
+  "genre": "Trichodiadema",
+  "nom": "densum",
+  "auteur": "(Haw.) Schwantes",
+  "ex_genre": "",
+  "couleur": "#c03a8e",
+  "badges": [
+   "Couronne d’épines",
+   "AGM RHS"
+  ],
+  "resume": "Petite mésemb dont chaque feuille charnue se termine par une touffe de soies, la « couronne d’épines » qui distingue le genre ; fleurs solitaires en marguerite.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Charnues, terminées par une touffe de soies"
+   ],
+   [
+    "Fleur",
+    "Solitaire, en marguerite"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (Cap)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     21.0,
+     -33.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Award of Garden Merit de la RHS. Partage avec Delosperma la membrane de capsule réduite à un rebord.",
+  "sources": [
+   {
+    "t": "RHS – Trichodiadema densum",
+    "u": "https://www.rhs.org.uk/Plants/18331/Trichodiadema-densum/Details"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Delosperma (comparaison avec Trichodiadema)",
+    "u": "https://pza.sanbi.org/delosperma"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,70 @@
+[
+ {
+  "genre": "Delosperma",
+  "nom": "cooperi",
+  "auteur": "(Hook.f.) L.Bolus",
+  "ex_genre": "",
+  "couleur": "#c03a8e",
+  "badges": [
+   "Rustique",
+   "Couvre-sol"
+  ],
+  "resume": "Le « pourpier de Cooper » : mésemb tapissante aux feuilles cylindriques et aux fleurs pourpre-rose abondantes de l’été à l’automne ; l’une des rares très rustiques.",
+  "botanique": [
+   [
+    "Port",
+    "Tapis dense, tiges retombantes, s’étend jusqu’à environ 1 m"
+   ],
+   [
+    "Fleur",
+    "Pourpre-rose vif, environ 5 cm, de l’été à l’automne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (État-Libre, ancien Transvaal) et Lesotho",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     27.0,
+     -28.5
+    ],
+    [
+     28.2,
+     -29.6
+    ],
+    [
+     28.0,
+     -26.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte jusqu’à environ −29 °C au sec (Wikipédia) ; en climat humide, sol très drainant en plein soleil, sinon serre froide (RHS)."
+  },
+  "synonymes": "Mesembryanthemum cooperi Hook.f.",
+  "classement": "Genre surtout des régions à pluies d’été, 162 espèces (SANBI). Nommé d’après Thomas Cooper, collecteur en Afrique du Sud.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Delosperma",
+    "u": "https://pza.sanbi.org/node/10028"
+   },
+   {
+    "t": "Wikipédia (en) – Delosperma cooperi",
+    "u": "https://en.wikipedia.com/wiki/Delosperma_cooperi"
+   },
+   {
+    "t": "Llifle – Delosperma cooperi",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/21889/Mesembryanthemum_cooperi"
+   },
+   {
+    "t": "RHS – Delosperma cooperi",
+    "u": "https://www.rhs.org.uk/plants/67143/wd/details"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

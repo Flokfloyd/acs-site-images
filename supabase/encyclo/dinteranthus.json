@@ -1,0 +1,118 @@
+[
+ {
+  "genre": "Dinteranthus",
+  "nom": "microspermus",
+  "auteur": "(Dinter & Derenb.) Schwant.",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Plante-caillou",
+   "Quartz"
+  ],
+  "resume": "Petite mésemb sans tige, qui pousse hors du sol, contrairement à D. vanzylii ; elle imite en forme et en couleur les cailloux de quartz de son habitat.",
+  "botanique": [
+   [
+    "Port",
+    "Acaule, non enterré"
+   ],
+   [
+    "Épiderme",
+    "Glabre (subsp. microspermus) ou velouté ponctué de vert par des papilles (subsp. puberulus)"
+   ],
+   [
+    "Fruit",
+    "Capsule à 6–10 loges, valves largement ailées"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest du Cap-Nord (Namaqualand) et sud-est de la Namibie",
+   "altitude": "",
+   "milieu": "Pentes de quartz, régions à pluies d’été",
+   "points": [
+    [
+     18.5,
+     -28.8
+    ],
+    [
+     19.5,
+     -29.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Sous-espèces microspermus et puberulus (N.E.Br.) N.Sauer, géographiquement séparées. Le genre honore Kurt Dinter.",
+  "sources": [
+   {
+    "t": "Llifle – Dinteranthus microspermus",
+    "u": "https://llifle.info/Encyclopedia/Plant/Family/Aizoaceae/14626/Dinteranthus_microspermus"
+   },
+   {
+    "t": "Llifle – D. microspermus subsp. puberulus",
+    "u": "https://www.llifle.net/Encyclopedia/SUCCULENTS/Family/Aizoaceae/14630/Dinteranthus_puberulus"
+   },
+   {
+    "t": "Wikipédia (en) – Dinteranthus",
+    "u": "https://EN.wikipedia.com/wiki/Dinteranthus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Dinteranthus",
+  "nom": "vanzylii",
+  "auteur": "(L.Bolus) Schwantes",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Plante-caillou",
+   "Bushmanland"
+  ],
+  "resume": "Dinteranthus du Bushmanland, enterré dans le sol à la différence de D. microspermus ; décrit d’abord comme Lithops.",
+  "botanique": [
+   [
+    "Port",
+    "Corps à demi enterré"
+   ],
+   [
+    "Feuilles",
+    "Carène marquée sous la feuille, caractère du genre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Nord, Bushmanland",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     19.5,
+     -29.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops vanzylii",
+  "classement": "Décrit par L. Bolus en 1932. Le genre demande encore moins d’eau que Lithops (Wikipédia).",
+  "sources": [
+   {
+    "t": "Desert-Tropicals – Dinteranthus vanzijlii",
+    "u": "https://desert-tropicals.com/Plants/Aizoaceae/Dinteranthus_vanzylii.html"
+   },
+   {
+    "t": "GBIF – Dinteranthus vanzylii",
+    "u": "https://gbif.org/species/3705956"
+   },
+   {
+    "t": "Wikipédia (en) – Dinteranthus",
+    "u": "https://EN.wikipedia.com/wiki/Dinteranthus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

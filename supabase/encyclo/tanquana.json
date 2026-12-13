@@ -1,0 +1,98 @@
+[
+ {
+  "genre": "Tanquana",
+  "nom": "prismatica",
+  "auteur": "(Marloth) H.E.K.Hartmann & Liede",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Tanqua Karoo",
+   "Fleurit l’hiver"
+  ],
+  "resume": "Petite mésemb en touffes aux feuilles en doigts sans carène, vertes ponctuées, qui virent au bronze rouge au soleil ; fleurs jaunes en hiver.",
+  "botanique": [
+   [
+    "Feuilles",
+    "3,5–4 × 3 cm, en doigt, s’épaississant vers l’apex, vertes ponctuées de foncé, bronze en plein soleil"
+   ],
+   [
+    "Fleur",
+    "Sessile, jaune, jusqu’à 4 cm"
+   ],
+   [
+    "Floraison",
+    "Hiver"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique du Tanqua Karoo, centre du Cap-Occidental",
+   "altitude": "",
+   "milieu": "Collines pierreuses et plaines très arides",
+   "points": [
+    [
+     20.0,
+     -32.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Genre de 3 espèces séparé de Pleiospilos : feuilles sans carène et capsules différentes. Nom tiré du Tanqua Karoo.",
+  "sources": [
+   {
+    "t": "Llifle – Tanquana prismatica",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/19686/Tanquana_prismatica"
+   },
+   {
+    "t": "Operation Wildflower – Tanquana prismatica",
+    "u": "https://operationwildflower.org.za/index.php/albums/mesembs/tanquana-prismatica-il-2-7091"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Tanquana",
+  "nom": "hilmarii",
+  "auteur": "(L.Bolus) H.E.K.Hartmann & Liede",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "En danger critique",
+   "Petit Karoo"
+  ],
+  "resume": "Espèce du Petit Karoo occidental, classée en danger critique en Afrique du Sud : ses populations fragmentées déclinent à cause des récoltes pour les collectionneurs.",
+  "botanique": [
+   [
+    "Statut",
+    "En danger critique (liste rouge sud-africaine)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Petit Karoo, au sud de Laingsburg (Cap-Occidental)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     20.85,
+     -33.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Pleiospilos hilmarii",
+  "classement": "Une sous-population a perdu 95 % de ses individus en 20 ans. N’acheter que des plantes issues de semis.",
+  "sources": [
+   {
+    "t": "Jardin botanique de Stellenbosch – Tanquana hilmarii",
+    "u": "https://sun.gardenexplorer.org/taxon-297.aspx"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
