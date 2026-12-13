@@ -1,0 +1,635 @@
+[
+ {
+  "genre": "Acanthocalycium",
+  "nom": "spiniflorum",
+  "auteur": "(K.Schum.) Backeb. 1935",
+  "ex_genre": "",
+  "couleur": "#d9a5d0",
+  "badges": [
+   "Espèce type du genre",
+   "Facile",
+   "Fleur rose lilas"
+  ],
+  "resume": "L’espèce qui a donné son nom au genre et la plus répandue : une grosse boule hérissée d’épines fines et serrées, qui finit en courte colonne et se couvre l’été de fleurs rose lilas à blanches.",
+  "botanique": [
+   [
+    "Port",
+    "Le plus souvent solitaire, rejette lentement par la base ; boule aplatie au sommet puis courte colonne de 12–15 cm, jusqu’à 60 cm en climat chaud"
+   ],
+   [
+    "Côtes",
+    "16 à 20"
+   ],
+   [
+    "Épines",
+    "10 à 20 par aréole, fines et droites, 0,5 à 4 cm, jaunâtres à brunes à pointe sombre, grisant avec l’âge"
+   ],
+   [
+    "Fleur",
+    "Entonnoir de 4–5 cm, mauve pâle, rose ou blanc, en été"
+   ],
+   [
+    "Fruit",
+    "Petite boule d’environ 1 cm, s’ouvrant en long"
+   ]
+  ],
+  "formes": "La forme violaceum, de Córdoba, se distingue par ses fleurs lilas pâle et ses épines couleur miel.",
+  "repartition": {
+   "texte": "Catamarca, Córdoba, La Rioja, San Luis, Santiago del Estero",
+   "altitude": "surtout 1 000–1 500 m (de 450 à 2 400 m)",
+   "milieu": "Broussailles sèches du Monte et du Chaco, sols de montagne aux hivers froids",
+   "points": [
+    [
+     -67,
+     -27.6
+    ],
+    [
+     -64.4,
+     -31.4
+    ],
+    [
+     -67,
+     -29.4
+    ],
+    [
+     -66,
+     -33.2
+    ],
+    [
+     -64,
+     -27.8
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Pousse plutôt vite et fleurit facilement."
+   ]
+  },
+  "synonymes": "Echinopsis spiniflora ; Lobivia spiniflora ; A. violaceum (forme à fleur lilas)",
+  "classement": "Accepté comme espèce par POWO (Kew), qui y range aussi A. peitscherianum.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "POWO (Kew) – Acanthocalycium spiniflorum",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1627-2"
+   },
+   {
+    "t": "Llifle – Acanthocalycium spiniflorum",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/75/Lobivia_spiniflora"
+   },
+   {
+    "t": "Llifle – f. violaceum",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/77/Echinopsis_violacea"
+   },
+   {
+    "t": "Wikipédia (en) – Acanthocalycium spiniflorum",
+    "u": "https://en.wikipedia.com/wiki/Echinopsis_spiniflora"
+   },
+   {
+    "t": "RHS – Echinopsis spiniflora",
+    "u": "https://www.rhs.org.uk/Plants/31990/Echinopsis-spiniflora/Details"
+   },
+   {
+    "t": "The Last Cactus Classification – Acanthocalycium",
+    "u": "https://thelastcactusclassification.top/category/acanthocalycium/page/2"
+   }
+  ],
+  "courte": false,
+  "publie": true
+ },
+ {
+  "genre": "Acanthocalycium",
+  "nom": "thionanthum",
+  "auteur": "(Speg.) Backeb. 1935",
+  "ex_genre": "",
+  "couleur": "#e8d24a",
+  "badges": [
+   "Très variable",
+   "Facile",
+   "Fleur jaune soufre"
+  ],
+  "resume": "Le plus collectionné du genre chez nous : une boule vert sombre à gris-vert, aux épines noires puis grises, connue pour ses fleurs jaune soufre, mais qui existe aussi en blanc, rose, orange ou rouge selon les populations.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, boule puis courte colonne jusqu’à 12 cm de haut et 10 cm de large ; vieilles parties grisées"
+   ],
+   [
+    "Côtes",
+    "9 à 15, arrondies et un peu bosselées"
+   ],
+   [
+    "Épines",
+    "5 à 10 radiales et 1 à 4 centrales, de 0,5 à 3 cm, noires ou brun clair, grisant ou jaunissant avec l’âge"
+   ],
+   [
+    "Fleur",
+    "Cloche d’environ 5 cm, jaune soufre ou citron, parfois blanche, rose, orange ou rouge"
+   ]
+  ],
+  "formes": "Beaucoup de noms circulent pour ses formes locales (chionanthum, brevispinum aux épines courtes, aurantiacum, hovenii…) : ce sont des variations d’une même espèce, que l’on garde pour l’étiquette et la provenance.",
+  "repartition": {
+   "texte": "Salta, Tucumán, Catamarca",
+   "altitude": "1 500 à 3 000 m",
+   "milieu": "Pentes de montagne",
+   "points": [
+    [
+     -65.4,
+     -24.8
+    ],
+    [
+     -65.9,
+     -26.6
+    ],
+    [
+     -67,
+     -27.6
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Très tolérant au froid sec, beaucoup moins au froid humide."
+   ]
+  },
+  "synonymes": "Echinopsis thionantha ; Lobivia thionantha ; A. chionanthum, brevispinum, griseum, catamarcense, minutum",
+  "classement": "POWO range sous cette espèce glaucum et ferrarii, comme sous-espèces ; Lode les garde comme espèces.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Acanthocalycium thionanthum",
+    "u": "https://mail.cactus-art.biz/schede/ACANTHOCALYCIUM/Acanthocalycium_thionanthum/Acanthocalycium_thionanthum/Acanthocalycium_thionanthum.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Acanthocalycium thionanthum",
+    "u": "https://en.wikipedia.org/wiki/Acanthocalycium_thionanthum"
+   },
+   {
+    "t": "Kiesling, Catálogo de las Plantas Vasculares de la Argentina",
+    "u": "https://www.cactuspro.com/biblio_fichiers/pdf/KieslingRoberto/Catálogo_de_las_Plantas_Vasculares_de_la_Argentina.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true
+ },
+ {
+  "genre": "Acanthocalycium",
+  "nom": "glaucum",
+  "auteur": "F.Ritter 1964",
+  "ex_genre": "",
+  "couleur": "#e9b52c",
+  "badges": [
+   "Épiderme bleuté",
+   "Rejette peu",
+   "Fleur jaune"
+  ],
+  "resume": "Reconnaissable entre tous à sa peau gris-bleu poudrée de cire, qui contraste avec des épines sombres ; une plante compacte aux grandes fleurs jaunes, parfois teintées de rouge.",
+  "botanique": [
+   [
+    "Port",
+    "Boule aplatie à court cylindre, jusqu’à 15 cm de haut et 8 cm de large ; racine tubéreuse"
+   ],
+   [
+    "Côtes",
+    "8 à 14, arrondies"
+   ],
+   [
+    "Épines",
+    "5 à 10 radiales jusqu’à 2,5 cm, sombres à base claire ; centrale absente ou une à deux"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 6 cm, jaune ou jaune et rouge, en été"
+   ],
+   [
+    "Fruit",
+    "Boule vert foncé d’environ 2 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Catamarca (région de Belén)",
+   "altitude": "non précisée dans nos sources",
+   "milieu": "non précisé dans nos sources",
+   "points": [
+    [
+     -67,
+     -27.6
+    ]
+   ]
+  },
+  "culture": {
+   "eau": "Prudent : la racine tubéreuse craint l’excès d’eau.",
+   "sol": "Très minéral, pour la racine tubéreuse.",
+   "multi": "Surtout par semis : rejette rarement.",
+   "plus": [
+    "Ne pas toucher la pruine (la cire bleue) : elle ne se reforme pas."
+   ],
+   "froid": "Les sources divergent : −5 °C au sec pour Cactus Art, −12 °C brièvement pour Llifle."
+  },
+  "synonymes": "Echinopsis glaucina ; A. thionanthum subsp. glaucum ; A. aurantiacum",
+  "classement": "Sous-espèce de thionanthum pour POWO ; espèce pour Lode.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Acanthocalycium glaucum",
+    "u": "https://www.cactus-art.biz/schede/ACANTHOCALYCIUM/Acanthocalycium_glaucum/Acanthocalycium_glaucum/Acanthocalycium_glaucum.htm"
+   },
+   {
+    "t": "Llifle – Acanthocalycium glaucum",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/52/Acanthocalycium_glaucum"
+   }
+  ],
+  "courte": false,
+  "publie": true
+ },
+ {
+  "genre": "Acanthocalycium",
+  "nom": "ferrarii",
+  "auteur": "Rausch 1976",
+  "ex_genre": "",
+  "couleur": "#d9483b",
+  "badges": [
+   "Rare en collection",
+   "Haute altitude",
+   "Fleur rouge, orange ou jaune"
+  ],
+  "resume": "Une boule très épineuse des hauteurs de Tucumán, aux fleurs de couleur changeante d’une plante à l’autre (rouge carmin, orange ou jaune) ; peu courante en collection.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, jusqu’à 12 cm de diamètre, vert à gris-vert"
+   ],
+   [
+    "Côtes",
+    "Jusqu’à 18"
+   ],
+   [
+    "Épines",
+    "Environ 9 radiales jusqu’à 2 cm, 1 à 4 centrales jusqu’à 1,5 cm"
+   ],
+   [
+    "Fleur",
+    "Environ 5 cm, rouge carmin, orange ou jaune"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Tucumán, au nord de Santa María (vers Quilmes)",
+   "altitude": "2 000 à 3 500 m",
+   "milieu": "Broussailles du Monte et de la prépuna, sur sol rocheux ; menacé par les prélèvements dans la nature",
+   "points": [
+    [
+     -65.9,
+     -26.6
+    ]
+   ]
+  },
+  "culture": {
+   "expo": "Lumière vive, un peu tamisée l’après-midi.",
+   "plus": [
+    "Pousse facilement et fleurit volontiers malgré sa rareté."
+   ]
+  },
+  "synonymes": "A. thionanthum subsp. ferrarii ; Echinopsis thionantha subsp. ferrarii ; Lobivia thionantha var. ferrarii ; A. variiflorum (nom non valide)",
+  "classement": "Sous-espèce de thionanthum pour POWO ; espèce pour Lode.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Acanthocalycium ferrarii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/45/Acanthocalycium_ferrarii"
+   },
+   {
+    "t": "Wikipédia (en) – subsp. ferrarii",
+    "u": "https://en.wikipedia.org/wiki/Acanthocalycium_thionanthum_subsp._ferrarii"
+   },
+   {
+    "t": "Kiesling, Catálogo de las Plantas Vasculares de la Argentina",
+    "u": "https://www.cactuspro.com/biblio_fichiers/pdf/KieslingRoberto/Catálogo_de_las_Plantas_Vasculares_de_la_Argentina.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true
+ },
+ {
+  "genre": "Acanthocalycium",
+  "nom": "klimpelianum",
+  "auteur": "(Weidlich & Werderm.) Backeb. 1935",
+  "ex_genre": "",
+  "couleur": "#f4efe6",
+  "badges": [
+   "Croissance lente",
+   "Fleur blanche"
+  ],
+  "resume": "Un cousin de spiniflorum aux épines centrales plus fortes, dont la plus basse pointe souvent vers le bas, et aux fleurs blanches ; souvent vendu sous le nom de peitscherianum.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, pousse assez lentement ; longueur des épines très variable selon la population"
+   ],
+   [
+    "Côtes",
+    "17 à 20, aiguës"
+   ],
+   [
+    "Épines",
+    "1 à 4 centrales de 1 à 6 cm, droites ou un peu arquées, brunâtres puis grises ; 6 à 10 radiales plus courtes"
+   ],
+   [
+    "Fleur",
+    "Blanche, parfois rosée, 3 à 4 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Córdoba",
+   "altitude": "vers 1 000 m",
+   "milieu": "non précisé dans nos sources",
+   "points": [
+    [
+     -64.4,
+     -31.4
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Pousse lentement : patience pour la floraison."
+   ]
+  },
+  "synonymes": "A. peitscherianum ; A. spiniflorum var. klimpelianum ; Echinopsis klimpeliana",
+  "classement": "Espèce pour Lode et le Catalogue of Life (GBIF) ; POWO le range dans spiniflorum.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Desert Tropicals – Acanthocalycium klimpelianum",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Acanthocal_peitsch.html"
+   },
+   {
+    "t": "Llifle – A. peitscherianum (= klimpelianum)",
+    "u": "https://www.llifle.net/Encyclopedia/CACTI/Family/Cactaceae/16196/Echinopsis_peitscherana"
+   },
+   {
+    "t": "GBIF – Acanthocalycium klimpelianum",
+    "u": "https://gbif.org/species/7283733"
+   },
+   {
+    "t": "POWO (Kew) – A. peitscherianum",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1626-2"
+   },
+   {
+    "t": "Kiesling, Catálogo de las Plantas Vasculares de la Argentina",
+    "u": "https://www.cactuspro.com/biblio_fichiers/pdf/KieslingRoberto/Catálogo_de_las_Plantas_Vasculares_de_la_Argentina.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true
+ },
+ {
+  "genre": "Acanthocalycium",
+  "nom": "leucanthum",
+  "auteur": "(Gillies ex Salm-Dyck) Schlumpb. 2012",
+  "ex_genre": "ex Echinopsis",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Fleur de nuit",
+   "Grande taille",
+   "Fleur blanche"
+  ],
+  "resume": "Longtemps classé dans Echinopsis : une grosse plante gris-vert armée d’une longue épine centrale recourbée, qui ouvre la nuit des fleurs blanches en long entonnoir, jusqu’à 20 cm.",
+  "botanique": [
+   [
+    "Port",
+    "Le plus souvent solitaire, parfois en petits groupes ; jusqu’à 35 cm (rarement 80 cm) pour 12 cm de large"
+   ],
+   [
+    "Côtes",
+    "12 à 14, obtuses"
+   ],
+   [
+    "Épines",
+    "Une centrale épaisse et brune, recourbée vers le haut, de 5 à 10 cm ; 8 à 10 radiales arquées jusqu’à 2,5 cm"
+   ],
+   [
+    "Fleur",
+    "Blanche, parfois rosée, nocturne, en entonnoir jusqu’à 20 cm"
+   ],
+   [
+    "Fruit",
+    "Charnu, rouge verdâtre à rouge vif"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Très large, du nord-ouest au centre de l’Argentine (de Salta à Buenos Aires, Mendoza, San Juan, La Pampa…)",
+   "altitude": "de la plaine à 1 000 m, jusqu’à 2 300 m selon certaines sources",
+   "milieu": "Broussailles sèches de plaine et de piémont",
+   "points": [
+    [
+     -65.4,
+     -24.8
+    ],
+    [
+     -65.9,
+     -26.6
+    ],
+    [
+     -67,
+     -27.6
+    ],
+    [
+     -67,
+     -29.4
+    ],
+    [
+     -64.4,
+     -31.4
+    ],
+    [
+     -66,
+     -33.2
+    ],
+    [
+     -68.8,
+     -33
+    ],
+    [
+     -68.5,
+     -31
+    ],
+    [
+     -64,
+     -27.8
+    ],
+    [
+     -65,
+     -37
+    ],
+    [
+     -62,
+     -37
+    ]
+   ]
+  },
+  "culture": {
+   "sol": "Très drainant, dans un pot profond : la plante devient grande.",
+   "plus": [
+    "Fleurs nocturnes : à guetter le soir."
+   ],
+   "froid": "Rusticité non documentée de façon fiable dans nos sources : à compléter par les membres."
+  },
+  "synonymes": "Echinopsis leucantha ; Echinocactus leucanthus ; Cereus leucanthus ; Echinopsis cordobensis, baldiana…",
+  "classement": "Rattaché à Acanthocalycium en 2012 (Schlumpberger), choix suivi par POWO et Lode.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Acanthocalycium leucanthum",
+    "u": "https://en.wikipedia.org/wiki/Acanthocalycium_leucanthum"
+   },
+   {
+    "t": "Llifle – Echinopsis leucantha",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8248/Cereus_leucanthus"
+   }
+  ],
+  "courte": false,
+  "publie": true
+ },
+ {
+  "genre": "Acanthocalycium",
+  "nom": "rhodotrichum",
+  "auteur": "(K.Schum.) Schlumpb.",
+  "ex_genre": "ex Echinopsis",
+  "couleur": "#f7f3ea",
+  "badges": [],
+  "resume": "Fiche courte : espèce rattachée au genre en 2012, d’une aire beaucoup plus orientale, de l’est de la Bolivie au centre-ouest du Brésil, au Paraguay et à l’Uruguay. Une sous-espèce chacoanum est reconnue par Lode.",
+  "botanique": [],
+  "formes": "",
+  "repartition": {
+   "texte": "Est de la Bolivie, centre-ouest du Brésil, Paraguay, Uruguay",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -63.2,
+     -17.8
+    ],
+    [
+     -55.5,
+     -20.5
+    ],
+    [
+     -58,
+     -23
+    ],
+    [
+     -56,
+     -32.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Acanthocalycium",
+    "u": "https://en.wikipedia.org/wiki/Acanthocalycium"
+   }
+  ],
+  "courte": true,
+  "publie": true
+ },
+ {
+  "genre": "Acanthocalycium",
+  "nom": "rhodotrichum subsp. chacoanum",
+  "auteur": "",
+  "ex_genre": "ex Echinopsis",
+  "couleur": "#f7f3ea",
+  "badges": [],
+  "resume": "Fiche courte : sous-espèce du Chaco, rattachée à rhodotrichum. Aucune information détaillée dans nos sources pour l’instant.",
+  "botanique": [],
+  "formes": "",
+  "repartition": {
+   "texte": "Chaco (Paraguay, Bolivie)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -58,
+     -23
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "u": ""
+   }
+  ],
+  "courte": true,
+  "publie": true
+ },
+ {
+  "genre": "Acanthocalycium",
+  "nom": "klinglerianum",
+  "auteur": "(Cárdenas) Lodé",
+  "ex_genre": "ex Echinopsis",
+  "couleur": "#f7f3ea",
+  "badges": [],
+  "resume": "Fiche courte : la seule espèce bolivienne du genre, décrite par Cárdenas et rattachée à Acanthocalycium par Lode. Aucune information détaillée dans nos sources pour l’instant.",
+  "botanique": [],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -63.2,
+     -17.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Acanthocalycium",
+    "u": "https://en.wikipedia.org/wiki/Acanthocalycium"
+   }
+  ],
+  "courte": true,
+  "publie": true
+ }
+]
