@@ -1,0 +1,428 @@
+{
+"Acanthocalycium spiniflorum": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/112299026/medium.jpeg",
+"c": "(c) Juan Pablo Ortiz, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 870040
+},
+"Acanthocalycium thionanthum": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/252998082/medium.jpeg",
+"c": "(c) Josh van der Meulen, some rights reserved (CC BY-NC-ND)",
+"l": "cc-by-nc-nd",
+"t": 870259
+},
+"Acanthocalycium glaucum": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/457078501/medium.jpg",
+"c": "(c) Valentinus T, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 870716
+},
+"Acanthocalycium ferrarii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/62740633/medium.jpg",
+"c": "(c) Martin Lowry, niektoré práva vyhradené (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 773760
+},
+"Leuchtenbergia principis": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/89331955/medium.jpeg",
+"c": "(c) P Gonzalez Zamora, some rights reserved (CC BY)",
+"l": "cc-by",
+"t": 186122
+},
+"Ferocactus alamosanus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/244654161/medium.jpeg",
+"c": "(c) Alejandro Colmenero, some rights reserved (CC BY-SA)",
+"l": "cc-by-sa",
+"t": 273943
+},
+"Ferocactus chrysacanthus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/27699050/medium.jpeg",
+"c": "(c) Joey Santore, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 206420
+},
+"Ferocactus chrysacanthus subsp. grandiflorus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/27699050/medium.jpeg",
+"c": "(c) Joey Santore, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 206421
+},
+"Ferocactus diguetii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/21450374/medium.jpeg",
+"c": "(c) Jose Luis Leon de la Luz, some rights reserved (CC BY)",
+"l": "cc-by",
+"t": 281806
+},
+"Ferocactus echidne": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/744615/medium.JPG",
+"c": "(c) Opuntia Cadereytensis, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 274271
+},
+"Ferocactus emoryi": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/29431552/medium.jpg",
+"c": "(c) Lauren Harter, some rights reserved (CC BY-NC-SA)",
+"l": "cc-by-nc-sa",
+"t": 162933
+},
+"Ferocactus emoryi subsp. rectispinus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/6234069/medium.jpeg",
+"c": "(c) spheller, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 537612
+},
+"Ferocactus flavovirens": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/1132535/medium.JPG",
+"c": "(c) Opuntia Cadereytensis, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 274272
+},
+"Ferocactus fordii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/9011605/medium.jpeg",
+"c": "(c) Vince Scheidt, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 273630
+},
+"Ferocactus fordii subsp. borealis": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/35763842/medium.jpg",
+"c": "(c) jrebman, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 314238
+},
+"Ferocactus glaucescens": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/514840640/medium.jpg",
+"c": "(c) Amante Darmanin, some rights reserved (CC BY)",
+"l": "cc-by",
+"t": 274273
+},
+"Lithops amicorum": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/32811942/medium.jpeg",
+"c": "(c) Alan Horstmann, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589266
+},
+"Ferocactus gracilis": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/11105117/medium.jpeg",
+"c": "(c) Monica Resnik, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 273595
+},
+"Ferocactus gracilis subsp. coloratus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/5164489/medium.jpeg",
+"c": "(c) Jose Luis Leon de la Luz, some rights reserved (CC BY)",
+"l": "cc-by",
+"t": 314133
+},
+"Ferocactus gracilis subsp. gatesii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/31213176/medium.jpg",
+"c": "(c) hardy_huebener, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 314134
+},
+"Ferocactus gracilis subsp. tortulispinus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/5816658/medium.jpeg",
+"c": "(c) José Arce Smith, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 1164038
+},
+"Ferocactus haematacanthus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/60693503/medium.jpeg",
+"c": "(c) Alexis López Hernández, some rights reserved (CC BY)",
+"l": "cc-by",
+"t": 207204
+},
+"Ferocactus histrix": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/244407977/medium.jpeg",
+"c": "(c) Jose Antonio Aranda Pineda, some rights reserved (CC BY-NC-SA)",
+"l": "cc-by-nc-sa",
+"t": 204958
+},
+"Ferocactus johnstonianus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/212298811/medium.jpg",
+"c": "(c) Tristin Raymond, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 207205
+},
+"Ferocactus latispinus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/6211856/medium.jpeg",
+"c": "(c) luiszuniga_ecopil, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 273944
+},
+"Ferocactus lindsayi": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/243317131/medium.jpg",
+"c": "(c) P Gonzalez Zamora, some rights reserved (CC BY)",
+"l": "cc-by",
+"t": 274325
+},
+"Ferocactus macrodiscus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/658368/medium.JPG",
+"c": "(c) leonen, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 273596
+},
+"Ferocactus macrodiscus subsp. septentrionalis": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/10835651/medium.jpeg",
+"c": "(c) Ulises Guzmán, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 314135
+},
+"Ferocactus peninsulae": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/32475017/medium.jpeg",
+"c": "(c) Joey Santore, some rights reserved (CC BY)",
+"l": "cc-by",
+"t": 274326
+},
+"Ferocactus pottsii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/17372610/medium.jpg",
+"c": "(c) Whitney Tsai Nakashima, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 274327
+},
+"Ferocactus robustus": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/9605045/medium.jpeg",
+"c": "(c) Gerardo Tapia Hervert Calderón., some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 281816
+},
+"Ferocactus viridescens": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/16853872/medium.jpg",
+"c": "(c) dannybowie, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 68601
+},
+"Ferocactus viridescens subsp. littoralis": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/81468417/medium.jpeg",
+"c": "(c) Cristian A. D. Meling L., some rights reserved (CC BY-NC-SA)",
+"l": "cc-by-nc-sa",
+"t": 859854
+},
+"Ferocactus wislizeni": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/476710017/medium.jpg",
+"c": "(c) CK2AZ, some rights reserved (CC BY)",
+"l": "cc-by",
+"t": 162935
+},
+"Ferocactus wislizeni subsp. ajoensis": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/68494886/medium.jpeg",
+"c": "(c) gergew, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 1074945
+},
+"Lithops aucampiae": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/446591610/medium.jpeg",
+"c": "(c) Michael J. Papay, some rights reserved (CC BY)",
+"l": "cc-by",
+"t": 186099
+},
+"Lithops bromfieldii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/15139353/medium.jpg",
+"c": "(c) juddkirkel, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589267
+},
+"Lithops coleorum": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/15104751/medium.jpg",
+"c": "(c) Andrew Hankey, some rights reserved (CC BY-SA)",
+"l": "cc-by-sa",
+"t": 589268
+},
+"Lithops comptonii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/15512032/medium.jpg",
+"c": "(c) _3foxes, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589269
+},
+"Lithops dinteri": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/416960048/medium.jpeg",
+"c": "(c) Karel du Toit, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 571060
+},
+"Lithops divergens": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/158795653/medium.jpeg",
+"c": "(c) Ayanda Masombuka, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589270
+},
+"Lithops dorotheae": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/167817200/medium.jpeg",
+"c": "(c) sgbrck, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589271
+},
+"Lithops francisci": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/605917080/medium.jpg",
+"c": "(c) sgbrck, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 439751
+},
+"Lithops fulviceps": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/718834191/medium.jpg",
+"c": "(c) chisu_lavender, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 439752
+},
+"Lithops gesineae": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/718939824/medium.jpg",
+"c": "(c) chisu_lavender, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 1536130
+},
+"Lithops lesliei subsp. lesliei": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/15415218/medium.jpg",
+"c": "(c) georgfritz, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 600130
+},
+"Lithops geyeri": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/16191105/medium.jpg",
+"c": "(c) pietermier, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589273
+},
+"Lithops gracilidelineata": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/499976140/medium.jpeg",
+"c": "(c) karel, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589274
+},
+"Lithops hallii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/710970500/medium.jpg",
+"c": "(c) C Niemandt, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 571061
+},
+"Lithops helmutii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/617325162/medium.jpg",
+"c": "(c) carlfrederick, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589275
+},
+"Lithops herrei": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/408270017/medium.jpeg",
+"c": "(c) Karel du Toit, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589276
+},
+"Lithops hookeri": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/131944857/medium.jpg",
+"c": "(c) C Niemandt, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 571065
+},
+"Lithops julii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/15155710/medium.jpg",
+"c": "(c) juddkirkel, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589277
+},
+"Lithops karasmontana": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/15109157/medium.jpg",
+"c": "(c) Gawie Malan, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 571067
+},
+"Lithops lesliei": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/655415853/medium.jpg",
+"c": "(c) Natalie Vos, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589278
+},
+"Lithops localis": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/15866635/medium.jpg",
+"c": "(c) Brian du Preez, some rights reserved (CC BY-SA)",
+"l": "cc-by-sa",
+"t": 589279
+},
+"Lithops marmorata": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/539948708/medium.jpg",
+"c": "(c) Panayoti Kelaidis, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589280
+},
+"Lithops meyeri": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/16056754/medium.jpg",
+"c": "(c) Jean Audissou, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589281
+},
+"Lithops naureeniae": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/332319250/medium.jpg",
+"c": "(c) Karel du Toit, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589282
+},
+"Lithops olivacea": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/15223547/medium.jpg",
+"c": "(c) juddkirkel, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589283
+},
+"Lithops optica": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/15949468/medium.jpg",
+"c": "(c) Jean Audissou, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 439754
+},
+"Lithops otzeniana": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/127220344/medium.jpeg",
+"c": "(c) David Gwynne-Evans, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589284
+},
+"Lithops pseudotruncatella": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/398296451/medium.jpeg",
+"c": "(c) sgbrck, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589285
+},
+"Lithops ruschiorum": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/422218635/medium.jpeg",
+"c": "(c) jambobwana, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 439755
+},
+"Lithops salicola": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/127220068/medium.jpeg",
+"c": "(c) David Gwynne-Evans, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 571069
+},
+"Lithops schwantesii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/29508037/medium.jpeg",
+"c": "(c) Marion Maclean, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589286
+},
+"Lithops vallis-mariae": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/624248842/medium.jpg",
+"c": "(c) Jesse Kalwij, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 439756
+},
+"Lithops verruculosa": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/718222492/medium.jpg",
+"c": "(c) chisu_lavender, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589288
+},
+"Lithops villetii": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/718801782/medium.jpg",
+"c": "(c) chisu_lavender, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589289
+},
+"Lithops viridis": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/718940462/medium.jpg",
+"c": "(c) chisu_lavender, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 589290
+},
+"Lithops werneri": {
+"u": "https://inaturalist-open-data.s3.amazonaws.com/photos/718259032/medium.jpg",
+"c": "(c) chisu_lavender, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc",
+"t": 439757
+}
+}

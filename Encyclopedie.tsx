@@ -52,6 +52,19 @@ async function photoLibre(tx: any, signal?: AbortSignal): Promise<any> {
     return tx?.default_photo || null
 }
 
+// photos iNaturalist déjà choisies (licences libres) : liste tenue à jour dans le dépôt, évite les appels à l'API
+type PhotoStock = { u: string; c: string; l: string; t: number }
+let stockPromesse: Promise<Record<string, PhotoStock>> | null = null
+const chargerStock = () => stockPromesse ||= fetch("https://raw.githubusercontent.com/Flokfloyd/acs-site-images/espace-membre/supabase/encyclo/photos-inat.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+if (typeof window !== "undefined") chargerStock()
+
+// « (c) Jean Dupont, some rights reserved (CC BY-NC) » → « © Jean Dupont · CC BY-NC · iNaturalist »
+function creditCourt(a: string) {
+    const lic = (a.match(/\(([^()]*CC[^()]*)\)\s*$/) || [])[1] || (/CC0|public domain|no rights/i.test(a) ? "CC0" : "")
+    const nom = (a.match(/uploaded by ([^,(]+)/i) || [])[1]?.trim() || a.replace(/^\(c\)\s*/i, "").replace(/,.*$/, "").replace(/\s*\(.*$/, "").trim()
+    return ["© " + nom, lic].filter(Boolean).join(" · ")
+}
+
 // bandeau de la page d'entrée (ordinateur) : 5 espèces au hasard parmi les fiches publiées, avec photo sous licence libre
 type Vignette = { genre: string; nom: string; photo: string; credit: string }
 let cacheBandeau: Vignette[] | null = null
@@ -66,7 +79,10 @@ function useBandeau(actif: boolean) {
             const l = ((data || []) as any[]).filter((x) => !/subsp\.|var\./.test(x.nom))
             for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]] }
             const r: Vignette[] = []
+            const stock = await chargerStock()
+            for (const x of l) { const ph = stock[`${x.genre} ${x.nom}`]; if (r.length < 5 && ph) r.push({ genre: x.genre, nom: x.nom, photo: ph.u, credit: ph.c }) }
             for (const x of l.slice(0, 14)) {
+                if (r.some((v) => v.genre === x.genre && v.nom === x.nom)) continue
                 if (r.length >= 5 || fini) break
                 try {
                     const nom = `${x.genre} ${x.nom}`
@@ -104,7 +120,8 @@ function useInatEspece(nom: string | null) {
                         const o = await (await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tx.id}&quality_grade=research&captive=false&geo=true&per_page=200&order_by=votes`, { signal: ctl?.signal })).json()
                         pts = (o.results || []).map((x: any) => x.geojson?.coordinates).filter(Boolean)
                     } catch (e) {}
-                    const ph = await photoLibre(tx, ctl?.signal)
+                    const st = (await chargerStock())[nom]
+                    const ph = st ? { medium_url: st.u, attribution: st.c } : await photoLibre(tx, ctl?.signal)
                     cacheInat.set(nom, { id: tx.id, photo: ph?.medium_url?.replace("/medium.", "/large."), credit: ph?.attribution, pts, obs: tx.observations_count || 0 })
                 }
             } catch (e) { cacheInat.set(nom, "erreur") }
@@ -402,7 +419,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                             <div style={{ aspectRatio: "1 / 1", background: carteFond, overflow: "hidden", border: `1px solid ${trait}` }}><img src={x.photo} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /></div>
                             <div style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: 16, lineHeight: 1.2, marginTop: 7, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{x.genre} {x.nom}</div>
                         </button>
-                        <figcaption style={{ fontSize: 10.5, opacity: 0.55, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={x.credit}>{x.credit} · iNaturalist</figcaption>
+                        <figcaption style={{ fontSize: 11.5, opacity: 0.65, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={x.credit}>{creditCourt(x.credit)}</figcaption>
                     </figure>))}
             </div>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 18px", alignItems: "center", justifyContent: "space-between", borderTop: `1px solid ${trait}`, paddingTop: 14 }}>
@@ -420,9 +437,9 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                             <div key={x.n} style={{ border: `1px solid ${trait}`, background: fondFiche, padding: "12px 14px", display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
                                 <button onClick={() => allerGenre(x.n)} style={{ all: "unset", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
                                     <span style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: 20, lineHeight: 1.15 }}>{x.n}</span>
-                                    <span style={{ fontSize: 11.5, fontWeight: 600, color: n ? vert : encre, opacity: n ? 1 : 0.5, whiteSpace: "nowrap" }}>{n ? `${n} fiche${n > 1 ? "s" : ""}` : x.c === "Succulentes" ? famille(x.n) || "Succulente" : x.c}</span>
+                                    <span style={{ fontSize: 11.5, fontWeight: 600, whiteSpace: "nowrap" }}>{(() => { const ne = LODE[x.n]?.[3] ? LODE[x.n][3].split("|").length : AUTRES[x.n] ? AUTRES[x.n][1].split("|").length : 0; return <><span style={{ opacity: 0.5 }}>{ne ? `${ne} espèce${ne > 1 ? "s" : ""}` : x.c === "Succulentes" ? famille(x.n) || "Succulente" : x.c}</span>{n ? <span style={{ color: vert }}>{` · ${n} fiche${n > 1 ? "s" : ""}`}</span> : null}</> })()}</span>
                                 </button>
-                                {x.note ? <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5, opacity: 0.85 }}>{x.note}</p> : null}
+                                {x.note ? <button onClick={() => allerGenre(x.n)} style={{ all: "unset", cursor: "pointer", fontSize: 13.5, lineHeight: 1.5, opacity: 0.85, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" } as any}>{x.note}</button> : null}
                                 <div style={{ display: "flex", gap: 16, marginTop: "auto", paddingTop: 4, fontSize: 12.5, fontWeight: 500 }}>
                                     <button onClick={() => allerGenre(x.n)} style={{ all: "unset", cursor: "pointer", color: encre }}>Ouvrir le genre</button>
                                     <a href={`/cultiver#carte-${x.n}`} style={{ color: vert, textDecoration: "none" }}>Sur la carte →</a>
