@@ -1,0 +1,84 @@
+[
+ {
+  "genre": "Coryphantha",
+  "nom": "elephantidens",
+  "auteur": "(Lem.) Lem. 1868",
+  "ex_genre": "",
+  "couleur": "#f2c0cf",
+  "badges": [
+   "Dents d’éléphant",
+   "Autofertile"
+  ],
+  "resume": "Coryphantha bas et aplati aux gros tubercules renflés d’un côté, laineux à la base, portant des épines brun-jaune ; fleurs roses ou blanches à gorge rouge, parfois jaunes, autofertiles.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse aplatie, au ras du sol, parfois en touffes"
+   ],
+   [
+    "Tubercules",
+    "Gros, renflés d’un côté, laineux à la base ; pas de côtes"
+   ],
+   [
+    "Épines",
+    "2–5 par groupe, jusqu’à 2 cm, brun-jaune, parfois à pointe noire"
+   ],
+   [
+    "Fleur",
+    "Rose ou blanche à gorge rouge, parfois jaune ; autofertile"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest et centre du Mexique (Morelos, Hidalgo, Veracruz, Oaxaca…)",
+   "altitude": "",
+   "milieu": "Notamment en forêt basse caducifoliée (Morelos)",
+   "points": [
+    [
+     -99.1,
+     18.8
+    ],
+    [
+     -98.8,
+     20.4
+    ],
+    [
+     -96.9,
+     19.5
+    ],
+    [
+     -96.7,
+     17.1
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mammillaria elephantidens Lem. 1838 ; Coryphantha sulcolanata ; Mammillaria cornimamma",
+  "classement": "Décrite en 1838. Série Retusae. Sous-espèce bumamma (Lodé). Le genre, sans côtes mais à tubercules sillonnés, compte 57 espèces.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Coryphantha elephantidens",
+    "u": "https://en.wikipedia.org/wiki/Coryphantha_elephantidens"
+   },
+   {
+    "t": "Horticultural Flora of South-eastern Australia – Coryphantha elephantidens",
+    "u": "https://hortflora.rbg.vic.gov.au/taxon/ad8e65dc-5340-11e7-b82b-005056b0018f"
+   },
+   {
+    "t": "Wikispecies – Coryphantha elephantidens",
+    "u": "https://species.wikimedia.org/wiki/Coryphantha_elephantidens"
+   },
+   {
+    "t": "Earth.com – Coryphantha sulcolanata",
+    "u": "https://www.earth.com/plant-encyclopedia/Angiosperms/Cactaceae/coryphantha-elephantidens-elephantidens/en/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

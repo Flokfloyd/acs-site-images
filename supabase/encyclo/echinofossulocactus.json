@@ -1,0 +1,43 @@
+[
+ {
+  "genre": "Echinofossulocactus",
+  "nom": "multicostatus",
+  "auteur": "(Hildm. ex K.Schum.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#c8b8d8",
+  "badges": [
+   "Cactus cerveau",
+   "Côtes ondulées"
+  ],
+  "resume": "Le « cactus cerveau » : petite boule aux très nombreuses côtes fines et ondulées, comme des circonvolutions ; populaire en culture.",
+  "botanique": [
+   [
+    "Côtes",
+    "Très nombreuses, fines, ondulées (multicostatus)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Déserts du Mexique",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "Stenocactus multicostatus (Hildm. ex K.Schum.) A.Berger ; Echinocactus multicostatus",
+  "classement": "Lodé retient le nom Echinofossulocactus (plutôt que Stenocactus). Mentionné dès 1890 comme Echinocactus multicostatus. Award of Garden Merit.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Stenocactus multicostatus",
+    "u": "https://wikipedia.com/wiki/Stenocactus_lloydii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

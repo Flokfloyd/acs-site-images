@@ -158,5 +158,79 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "reichenbachii",
+  "auteur": "(Terscheck ex Walp.) F.Haage 1859",
+  "ex_genre": "",
+  "couleur": "#e05aa0",
+  "badges": [
+   "Dentelle",
+   "Rustique"
+  ],
+  "resume": "Petit Echinocereus à épines pectinées fines, du Kansas au nord-est du Mexique ; les fleurs et fruits sont couverts de fines épines en soies.",
+  "botanique": [
+   [
+    "Épines",
+    "Fines, pectinées ; centrales souvent absentes au Texas"
+   ],
+   [
+    "Fleur",
+    "Tube et fruit couverts d’épines fines en soies (groupe reichenbachii)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Du sud-ouest du Kansas et du Colorado au centre du Texas, au Nouveau-Mexique, à l’Oklahoma et au nord-est du Mexique",
+   "altitude": "",
+   "milieu": "Biome subtropical",
+   "points": [
+    [
+     -100.0,
+     37.3
+    ],
+    [
+     -98.0,
+     35.0
+    ],
+    [
+     -99.0,
+     31.5
+    ],
+    [
+     -103.5,
+     33.5
+    ],
+    [
+     -100.3,
+     25.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Nommé d’abord Echinocactus reichenbachii par Terscheck en 1843. Variétés et sous-espèces : albertii, fitchii, albispinus, armatus (Lodé), burrensis, caespitosus, baileyi. Groupe incluant E. rigidissimus et E. pseudopectinatus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Echinocereus reichenbachii",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:132437-1"
+   },
+   {
+    "t": "Flora of North America via SEINet – Echinocereus reichenbachii",
+    "u": "https://biokic4.rc.asu.edu/sandbox/dev/taxa/index.php?tid=18159"
+   },
+   {
+    "t": "Wikipédia (en) – Echinocereus reichenbachii",
+    "u": "https://www.wikipedia.org/wiki/Echinocereus_reichenbachii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

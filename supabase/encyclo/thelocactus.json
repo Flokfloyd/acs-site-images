@@ -142,5 +142,91 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Thelocactus",
+  "nom": "bicolor",
+  "auteur": "(Galeotti ex Pfeiff.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e05aa0",
+  "badges": [
+   "Gloire du Texas",
+   "AGM"
+  ],
+  "resume": "La « gloire du Texas » : boule côtelée souvent solitaire, aux épines très variables rouges et blanches, couronnée au printemps de grandes fleurs rose pourpre brillant, souvent bicolores.",
+  "botanique": [
+   [
+    "Tige",
+    "Généralement solitaire, globuleuse côtelée, jusqu’à 20 cm"
+   ],
+   [
+    "Épines",
+    "Très variables : 1–4 centrales, 8–15 radiales, souvent rougeâtres et blanches"
+   ],
+   [
+    "Fleur",
+    "Rose pourpre brillant, souvent bicolore, jusqu’à 8–10 cm, printemps et début d’été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Désert de Chihuahua et broussaille tamaulipéenne : du Texas (Big Bend, Rio Grande City) au nord-est du Mexique jusqu’au San Luis Potosí",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -103.2,
+     29.3
+    ],
+    [
+     -98.8,
+     26.4
+    ],
+    [
+     -101.0,
+     25.4
+    ],
+    [
+     -100.0,
+     23.5
+    ],
+    [
+     -100.9,
+     22.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus bicolor ; Thelocactus schottii",
+  "classement": "Décrite par Pfeiffer en 1848 ; bicolor = fleurs bicolores. Sous-espèces bolaensis (Sierra Bola, épines blanches denses), flavidispinus (épines jaunes, Texas), heterochromus (Durango, fleurs jusqu’à 10 cm), schwarzii. Rare au Texas. Award of Garden Merit.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Thelocactus bicolor",
+    "u": "https://en.wikipedia.org/wiki/Thelocactus_bicolor"
+   },
+   {
+    "t": "Llifle – Thelocactus bicolor",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15809/Thelocactus_bicolor_var._texensis"
+   },
+   {
+    "t": "Lady Bird Johnson Wildflower Center – Thelocactus bicolor",
+    "u": "https://www.wildflower.org/plants/result.php?id_plant=THBI"
+   },
+   {
+    "t": "Thelocactus (cactus-mall) – T. bicolor",
+    "u": "https://www.thelocactus.cactus-mall.com/Species_Files/bicolor.html"
+   },
+   {
+    "t": "RHS – Thelocactus bicolor",
+    "u": "https://www.rhs.org.uk/Plants/106272/wd/Details"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
