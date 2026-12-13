@@ -1,7 +1,6 @@
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 import { sb, memoLire, memoEcrire, estMembre } from "./AcsBase.tsx"
-import Encyclopedie from "./Encyclopedie.tsx"
 
 // Trait de côte du monde (Natural Earth 1:110 m, domaine public), projection Natural Earth centrée sur 10° E.
 // Seules les limites côté mer sont gardées, comme pour la carte de Bretagne.
@@ -1420,8 +1419,9 @@ export default function CarteMonde(props) {
     const { encre = "#1d1612", vert = "#4a7a36", accent = "#b5543a", fond = "#efe6d6" } = props
     // Encyclopédie : réservée aux adhérents connectés (bouton sous la liste des pays, ou lien #encyclopedie-Genre-espece)
     const [membre, setMembre] = React.useState<string | null>(null)
-    const [ency, setEncy] = React.useState<{ g: string | null; e: string | null } | null>(null)
     React.useEffect(() => {
+        // anciens liens /cultiver#encyclopedie-… : l'encyclopédie a maintenant sa propre page
+        if (typeof location !== "undefined" && /^#encyclopedie/.test(location.hash)) { location.replace("/encyclopedie" + location.hash); return }
         const c = sb(); if (!c) return
         let fini = false
         c.auth.getSession().then(({ data }: any) => {
@@ -1429,8 +1429,6 @@ export default function CarteMonde(props) {
             estMembre(em).then((ok) => {
                 if (!ok || fini) return
                 setMembre(em)
-                const m = (typeof location !== "undefined" ? location.hash : "").match(/^#encyclopedie(?:-([A-Za-z×-]+?))?(?:-([^-][^#]*))?$/)
-                if (m) setEncy({ g: m[1] || null, e: m[2] ? decodeURIComponent(m[2]).replace(/_/g, " ") : null })
             })
         })
         return () => { fini = true }
@@ -1781,12 +1779,6 @@ export default function CarteMonde(props) {
         </div>
     )
 
-    if (ency && membre) return (
-        <div ref={ref} style={{ width: "100%", minWidth: 0, contain: "inline-size" }}>
-            <Encyclopedie donnees={{ GENRES, LODE, AUTRES, CULTURE, BOTA, FICHE_COMME, FAMILLES, famille, source: "site" }} outils={{ COTE_MONDE, pt, MELANGES }} genreInitial={ency.g} especeInitiale={ency.e} email={membre}
-                encre={encre} vert={vert} etroit={etroit} onFermer={() => { setEncy(null); try { history.replaceState(null, "", location.pathname + location.search) } catch (e) {} ; setTimeout(() => ref.current?.scrollIntoView?.({ block: "start" }), 30) }} />
-        </div>
-    )
     return (
         <div ref={ref} style={{ width: "100%", minWidth: 0, contain: "inline-size", display: "flex", flexDirection: "column", gap: etroit ? 18 : 24 }}>
             <style>{`.acs-defil{scrollbar-width:thin;scrollbar-color:rgba(29,22,18,0.28) transparent}
@@ -1831,8 +1823,8 @@ export default function CarteMonde(props) {
                 <div style={{ flex: etroit ? "none" : "1 1 0", width: etroit ? "100%" : undefined, minWidth: 0 }}><div style={{ position: etroit || !tient ? "static" : "sticky", top: 96 }}>{fiche}</div></div>
                 <div style={{ flex: etroit ? "none" : "1.25 1 0", width: etroit ? "100%" : undefined, minWidth: 0, display: "flex", flexDirection: "column" }}>{liste}
                     {membre && <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "auto", paddingTop: 18 }}>
-                        <button onClick={() => { setEncy({ g: sel, e: null }); setTimeout(() => ref.current?.scrollIntoView?.({ block: "start" }), 30) }}
-                            style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", fontFamily: sans, fontSize: 14, fontWeight: 600, padding: "11px 18px", background: encre, color: fond, width: etroit ? "100%" : "auto", textAlign: "center" }}>Accéder à l’encyclopédie →</button>
+                        <a href={`/encyclopedie#encyclopedie-${sel}`}
+                            style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", fontFamily: sans, fontSize: 14, fontWeight: 600, padding: "11px 18px", background: encre, color: fond, width: etroit ? "100%" : "auto", textAlign: "center", textDecoration: "none" }}>Accéder à l’encyclopédie →</a>
                     </div>}
                 </div>
             </div>

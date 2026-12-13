@@ -70,7 +70,7 @@
   "classement": "Accepté comme espèce par POWO (Kew), qui y range aussi A. peitscherianum.",
   "sources": [
    {
-    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 3 – référence de l’ACS",
     "u": ""
    },
    {
@@ -157,10 +157,10 @@
    ]
   },
   "synonymes": "Echinopsis thionantha ; Lobivia thionantha ; A. chionanthum, brevispinum, griseum, catamarcense, minutum",
-  "classement": "POWO range sous cette espèce glaucum et ferrarii, comme sous-espèces ; Lode les garde comme espèces.",
+  "classement": "POWO range sous cette espèce glaucum et ferrarii, comme sous-espèces ; Lodé les garde comme espèces.",
   "sources": [
    {
-    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 3 – référence de l’ACS",
     "u": ""
    },
    {
@@ -235,10 +235,10 @@
    "froid": "Les sources divergent : −5 °C au sec pour Cactus Art, −12 °C brièvement pour Llifle."
   },
   "synonymes": "Echinopsis glaucina ; A. thionanthum subsp. glaucum ; A. aurantiacum",
-  "classement": "Sous-espèce de thionanthum pour POWO ; espèce pour Lode.",
+  "classement": "Sous-espèce de thionanthum pour POWO ; espèce pour Lodé.",
   "sources": [
    {
-    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 3 – référence de l’ACS",
     "u": ""
    },
    {
@@ -302,10 +302,10 @@
    ]
   },
   "synonymes": "A. thionanthum subsp. ferrarii ; Echinopsis thionantha subsp. ferrarii ; Lobivia thionantha var. ferrarii ; A. variiflorum (nom non valide)",
-  "classement": "Sous-espèce de thionanthum pour POWO ; espèce pour Lode.",
+  "classement": "Sous-espèce de thionanthum pour POWO ; espèce pour Lodé.",
   "sources": [
    {
-    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 3 – référence de l’ACS",
     "u": ""
    },
    {
@@ -371,10 +371,10 @@
    ]
   },
   "synonymes": "A. peitscherianum ; A. spiniflorum var. klimpelianum ; Echinopsis klimpeliana",
-  "classement": "Espèce pour Lode et le Catalogue of Life (GBIF) ; POWO le range dans spiniflorum.",
+  "classement": "Espèce pour Lodé et le Catalogue of Life (GBIF) ; POWO le range dans spiniflorum.",
   "sources": [
    {
-    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 3 – référence de l’ACS",
     "u": ""
    },
    {
@@ -495,10 +495,10 @@
    "froid": "Rusticité non documentée de façon fiable dans nos sources : à compléter par les membres."
   },
   "synonymes": "Echinopsis leucantha ; Echinocactus leucanthus ; Cereus leucanthus ; Echinopsis cordobensis, baldiana…",
-  "classement": "Rattaché à Acanthocalycium en 2012 (Schlumpberger), choix suivi par POWO et Lode.",
+  "classement": "Rattaché à Acanthocalycium en 2012 (Schlumpberger), choix suivi par POWO et Lodé.",
   "sources": [
    {
-    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 3 – référence de l’ACS",
     "u": ""
    },
    {
@@ -516,83 +516,203 @@
  {
   "genre": "Acanthocalycium",
   "nom": "rhodotrichum",
-  "auteur": "(K.Schum.) Schlumpb.",
+  "auteur": "(K.Schum.) Schlumpb. 2012",
   "ex_genre": "ex Echinopsis",
   "couleur": "#f7f3ea",
-  "badges": [],
-  "resume": "Fiche courte : espèce rattachée au genre en 2012, d’une aire beaucoup plus orientale, de l’est de la Bolivie au centre-ouest du Brésil, au Paraguay et à l’Uruguay. Une sous-espèce chacoanum est reconnue par Lode.",
-  "botanique": [],
-  "formes": "",
+  "badges": [
+   "Fleur nocturne",
+   "Cespiteux",
+   "Basse altitude"
+  ],
+  "resume": "L’espèce la plus orientale et la plus répandue du genre : des tiges cylindriques gris-vert qui forment des colonies dans les plaines du Chaco jusqu’en Uruguay, et de longues fleurs blanches nocturnes au tube laineux brun-rouge.",
+  "botanique": [
+   [
+    "Port",
+    "Cespiteux, plusieurs tiges dressées ou ascendantes de 30 à 80 cm pour 9 à 12 cm de diamètre ; parfois solitaire en culture"
+   ],
+   [
+    "Épiderme",
+    "Vert grisâtre mat à vert clair"
+   ],
+   [
+    "Côtes",
+    "8 à 13, basses, légèrement sinueuses, séparées par des sillons profonds"
+   ],
+   [
+    "Aréoles",
+    "Espacées de 1,5 à 3 cm, à laine jaunâtre puis gris-blanc"
+   ],
+   [
+    "Épines",
+    "4 à 8 radiales étalées, un peu arquées, jusqu’à 2 cm, jaunâtres à pointe brune ; centrale absente ou unique, brun-rouge, de 1 à 3,5 cm, relevée"
+   ],
+   [
+    "Fleur",
+    "Blanche, nocturne, en long entonnoir de 15 à 19 cm ; péricarpelle à écailles noirâtres et laine brun-rouge, gorge vert pâle"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, environ 4,5 × 2,5 cm, laineux"
+   ]
+  ],
+  "formes": "Espèce variable : plusieurs variétés ont été décrites (argentinensis, brevispina, roseiflora à fleur rosée, spinosior…), aujourd’hui regardées comme des formes locales.",
   "repartition": {
-   "texte": "Est de la Bolivie, centre-ouest du Brésil, Paraguay, Uruguay",
-   "altitude": "",
-   "milieu": "",
+   "texte": "Nord-est de l’Argentine (Formosa, Chaco, Corrientes, Entre Ríos), Paraguay (Chaco et région orientale), est de la Bolivie, Mato Grosso do Sul (Brésil) et Uruguay",
+   "altitude": "0 à 500 m",
+   "milieu": "Prairies et lisières forestières sur sols sableux, broussailles ouvertes ; plus fréquent sur sols alcalins dans le Chaco",
    "points": [
     [
-     -63.2,
-     -17.8
+     -57.6,
+     -25.3
     ],
     [
-     -55.5,
-     -20.5
+     -57.4,
+     -23.4
     ],
     [
-     -58,
-     -23
+     -60,
+     -22
+    ],
+    [
+     -60.6,
+     -17.9
     ],
     [
      -56,
+     -21
+    ],
+    [
+     -58.2,
+     -26.2
+    ],
+    [
+     -60,
+     -27
+    ],
+    [
+     -58.8,
+     -27.5
+    ],
+    [
+     -59,
+     -31
+    ],
+    [
+     -57.5,
+     -32
+    ],
+    [
+     -56.5,
      -32.8
     ]
    ]
   },
-  "culture": {},
-  "synonymes": "",
-  "classement": "",
+  "culture": {
+   "expo": "Plein soleil à mi-ombre en été",
+   "eau": "Régulier en été, sans excès ; au sec en hiver",
+   "sol": "Très drainant et poreux",
+   "engrais": "Riche en potasse pendant la croissance",
+   "multi": "Semis ou rejets, faciles",
+   "froid": "Jusqu’à -7 °C au sec selon Llifle ; espèce de plaine, mieux vaut la garder hors gel sous notre climat humide.",
+   "plus": [
+    "Croissance rapide, floraison abondante une fois la plante adulte."
+   ]
+  },
+  "synonymes": "Echinopsis rhodotricha ; E. chacoana ; E. forbesii ; E. minuana ; E. spegazzinii ; Trichocereus validus…",
+  "classement": "Rattaché à Acanthocalycium en 2012 (Schlumpberger), choix suivi par POWO et Lodé. Lodé y distingue la sous-espèce chacoanum.",
   "sources": [
    {
-    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 3 – référence de l’ACS",
     "u": ""
    },
    {
-    "t": "Wikipédia (en) – Acanthocalycium",
-    "u": "https://en.wikipedia.org/wiki/Acanthocalycium"
+    "t": "Wikipédia (en) – Acanthocalycium rhodotrichum",
+    "u": "https://en.wikipedia.org/wiki/Acanthocalycium_rhodotrichum"
+   },
+   {
+    "t": "Llifle – Echinopsis rhodotricha",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/21017/Echinopsis_rhodotricha"
    }
   ],
-  "courte": true,
+  "courte": false,
   "publie": true
  },
  {
   "genre": "Acanthocalycium",
   "nom": "rhodotrichum subsp. chacoanum",
-  "auteur": "",
+  "auteur": "(Schütz) Lodé",
   "ex_genre": "ex Echinopsis",
   "couleur": "#f7f3ea",
-  "badges": [],
-  "resume": "Fiche courte : sous-espèce du Chaco, rattachée à rhodotrichum. Aucune information détaillée dans nos sources pour l’instant.",
-  "botanique": [],
-  "formes": "",
+  "badges": [
+   "Fleur nocturne",
+   "Épines longues"
+  ],
+  "resume": "La forme du Chaco Boreal : plus de côtes et d’épines que le type, une centrale qui peut dépasser 5 cm dans la nature, et les mêmes grandes fleurs blanches au tube laineux brun.",
+  "botanique": [
+   [
+    "Port",
+    "D’abord globuleux ou ovoïde, puis cylindrique, 30 à 80 cm pour 9 cm de diamètre ; drageonne, parfois solitaire en culture"
+   ],
+   [
+    "Épiderme",
+    "Vert grisâtre mat"
+   ],
+   [
+    "Côtes",
+    "12 à 18, basses, droites ou un peu sinueuses, non tuberculées"
+   ],
+   [
+    "Épines",
+    "7 à 8 radiales étalées jusqu’à 2 cm ; centrale absente ou unique, raide, relevée, de 2,5 à 7 cm dans la nature (plus courte en culture) ; jaunâtres à pointe brune"
+   ],
+   [
+    "Fleur",
+    "Blanche, nocturne, jusqu’à 15 cm, tube très laineux ; fleurit dès 7 à 8 cm de diamètre"
+   ]
+  ],
+  "formes": "Se distingue du type par 12 à 18 côtes (8 à 13 chez rhodotrichum) et 7 à 8 radiales.",
   "repartition": {
-   "texte": "Chaco (Paraguay, Bolivie)",
-   "altitude": "",
-   "milieu": "",
+   "texte": "Paraguay, Chaco Boreal (départements de Boquerón et Presidente Hayes)",
+   "altitude": "Basse altitude, en général sous 300 m",
+   "milieu": "Sous les broussailles denses d’une plaine chaude, sèche l’hiver et inondée par endroits à la saison des pluies",
    "points": [
     [
-     -58,
+     -60.5,
+     -21.5
+    ],
+    [
+     -59.5,
+     -22.5
+    ],
+    [
+     -60.2,
      -23
     ]
    ]
   },
-  "culture": {},
-  "synonymes": "",
-  "classement": "",
+  "culture": {
+   "eau": "Régulier en été, au sec en hiver",
+   "sol": "Très drainant",
+   "multi": "Semis ou rejets",
+   "froid": "Plante de climat chaud : à garder hors gel."
+  },
+  "synonymes": "Echinopsis chacoana ; E. rhodotricha var. chacoana ; E. rhodotricha subsp. chacoana",
+  "classement": "Sous-espèce de rhodotrichum pour Lodé ; POWO l’inclut dans l’espèce sans la distinguer.",
   "sources": [
    {
-    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 3 – référence de l’ACS",
     "u": ""
+   },
+   {
+    "t": "Llifle – Echinopsis rhodotricha subsp. chacoana",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/21021/Echinopsis_rhodotricha_subs._chacoana"
+   },
+   {
+    "t": "Desert Tropicals – Echinopsis rhodotricha ssp. chacoana",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Echinopsis_chacoana.html"
    }
   ],
-  "courte": true,
+  "courte": false,
   "publie": true
  },
  {
@@ -601,35 +721,78 @@
   "auteur": "(Cárdenas) Lodé",
   "ex_genre": "ex Echinopsis",
   "couleur": "#f7f3ea",
-  "badges": [],
-  "resume": "Fiche courte : la seule espèce bolivienne du genre, décrite par Cárdenas et rattachée à Acanthocalycium par Lode. Aucune information détaillée dans nos sources pour l’instant.",
-  "botanique": [],
+  "badges": [
+   "Fleur nocturne",
+   "Solitaire",
+   "Bolivie"
+  ],
+  "resume": "Espèce bolivienne des basses terres de Chiquitos : un corps globuleux vert clair, solitaire, aux côtes aiguës crénelées et aux radiales blanchâtres, qui ouvre la nuit des fleurs blanches en entonnoir.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux, 12 à 14 cm de haut pour 13 cm de diamètre"
+   ],
+   [
+    "Épiderme",
+    "Vert clair"
+   ],
+   [
+    "Côtes",
+    "Environ 13, à arête vive, crénelées"
+   ],
+   [
+    "Aréoles",
+    "Rondes, grises, espacées de 2,5 à 3 cm"
+   ],
+   [
+    "Épines",
+    "5 à 6 radiales subulées, blanchâtres à jaunâtres, de 2 à 3 cm ; centrale le plus souvent absente"
+   ],
+   [
+    "Fleur",
+    "Blanche, nocturne, latérale, en entonnoir jusqu’à 12 cm"
+   ],
+   [
+    "Fruit",
+    "Ellipsoïde, 2 à 3 cm"
+   ]
+  ],
   "formes": "",
   "repartition": {
-   "texte": "Bolivie",
-   "altitude": "",
-   "milieu": "",
+   "texte": "Bolivie, département de Santa Cruz, province de Chiquitos",
+   "altitude": "350 à 450 m",
+   "milieu": "Végétation de type Chaco des basses terres",
    "points": [
     [
-     -63.2,
-     -17.8
+     -60.75,
+     -17.85
+    ],
+    [
+     -60.4,
+     -18.1
     ]
    ]
   },
-  "culture": {},
-  "synonymes": "",
-  "classement": "",
+  "culture": {
+   "froid": "Espèce de basse altitude tropicale : à garder hors gel. Pas de données de rusticité fiables dans nos sources."
+  },
+  "synonymes": "Echinopsis klingleriana Cárdenas 1965",
+  "classement": "Espèce à part entière pour Lodé (combinaison de 2022) ; d’autres auteurs la rangent parmi les synonymes de rhodotrichum. Épithète dédiée au père Elmar Klingler, missionnaire franciscain installé en Bolivie.",
   "sources": [
    {
-    "t": "Taxonomie des Cactaceae (Lode), vol. 3 – référence de l’ACS",
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 3 – référence de l’ACS",
     "u": ""
    },
    {
-    "t": "Wikipédia (en) – Acanthocalycium",
-    "u": "https://en.wikipedia.org/wiki/Acanthocalycium"
+    "t": "Wikipédia (en) – Acanthocalycium klinglerianum",
+    "u": "https://en.wikipedia.org/wiki/Acanthocalycium_klinglerianum"
+   },
+   {
+    "t": "POWO (Kew) – Acanthocalycium klinglerianum",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77249087-1"
    }
   ],
-  "courte": true,
+  "courte": false,
   "publie": true
  }
 ]
