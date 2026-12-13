@@ -1,0 +1,734 @@
+[
+ {
+  "genre": "Conophytum",
+  "nom": "bilobum",
+  "auteur": "(Marloth) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Très variable",
+   "Fleur jaune",
+   "Hiver"
+  ],
+  "resume": "Conophytum à deux lobes en cœur, triangulaires et carénés, bordés de rouge, vert ou pourpre ; décrit comme le plus variable du genre. Grandes fleurs jaunes sans parfum, ouvertes au soleil, en automne.",
+  "botanique": [
+   [
+    "Corps",
+    "Deux lobes charnus triangulaires, carénés, jusqu’à 7 cm ; surface lisse ou ponctuée, bleu-vert à rose brunâtre"
+   ],
+   [
+    "Fleur",
+    "Jaune, assez grande pour le genre, sans parfum, ouverte seulement au soleil"
+   ],
+   [
+    "Cycle",
+    "La paire de feuilles dure un hiver et est remplacée au printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : nord-ouest du pays (Namaqualand, dont le parc national de Namaqua et Concordia)",
+   "altitude": "",
+   "milieu": "Rochers couverts de lichens",
+   "points": [
+    [
+     17.5,
+     -30.2
+    ],
+    [
+     17.95,
+     -29.53
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mesembryanthemum bilobum Marloth ; C. elishae ; C. stylosum ; C. absimile ; C. aequale",
+  "classement": "Bilobum : à deux lobes. Les fleurs de Conophytum se distinguent par leurs pétales soudés en tube.",
+  "sources": [
+   {
+    "t": "Operation Wildflower – Conophytum bilobum",
+    "u": "https://operationwildflower.org.za/index.php/albums/genera/conophytum/conophytum-bilobum-939"
+   },
+   {
+    "t": "Wikiwand – Conophytum bilobum",
+    "u": "https://www.wikiwand.com/en/articles/Conophytum_bilobum"
+   },
+   {
+    "t": "SANBI Biodiversity Advisor – C. bilobum",
+    "u": "https://biodiversityadvisor.sanbi.org/search/detail/b1ec1d79-5184-40cb-b218-b440792b3bbf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "calculus",
+  "auteur": "(A.Berger) N.E.Br. 1922",
+  "ex_genre": "",
+  "couleur": "#e8963a",
+  "badges": [
+   "Boule fermée",
+   "Floraison nocturne"
+  ],
+  "resume": "Les « boutons de marbre » : des boules gris-vert dont la paire de feuilles est entièrement soudée, ne laissant qu’une fente minuscule au sommet ; en touffes denses. Fleurs jaune foncé à orangé, ouvertes la nuit, en automne.",
+  "botanique": [
+   [
+    "Corps",
+    "Boule ronde gris-vert uniforme, fente minuscule au sommet"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 12 mm, jaune foncé à jaune orangé à pointes brunâtres, nocturne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : sud du Namaqualand, du Knersvlakte à Bitterfontein",
+   "altitude": "",
+   "milieu": "Pluies d’hiver seulement, longs étés secs ; zone exploitée pour ses minéraux et son gypse",
+   "points": [
+    [
+     18.6,
+     -31.3
+    ],
+    [
+     18.27,
+     -31.03
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mesembryanthemum calculus A.Berger ; C. komkansicum L.Bolus",
+  "classement": "Subsp. vanzylii, forme locale. La nouvelle paire de feuilles se forme à l’intérieur de la boule.",
+  "sources": [
+   {
+    "t": "Llifle – Conophytum calculus",
+    "u": "https://mail.llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/21981/Conophytum_calculus"
+   },
+   {
+    "t": "Wikipédia (en) – Conophytum calculus",
+    "u": "https://wikipedia.com/wiki/Conophytum_calculus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "wettsteinii",
+  "auteur": "(A.Berger) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Fleur rose",
+   "Facile",
+   "Préoccupation mineure"
+  ],
+  "resume": "Conophytum en coussins, facile et très recherché en collection, aux jolies fleurs roses en automne ; espèce type de la section Wettsteinia.",
+  "botanique": [
+   [
+    "Port",
+    "Coussins nains"
+   ],
+   [
+    "Fleur",
+    "Rose, en automne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : est du Richtersveld jusqu’aux environs de Steinkopf ; une population au nord d’Umdaus",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     17.3,
+     -28.6
+    ],
+    [
+     17.74,
+     -29.26
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Type de la section Wettsteinia (17 espèces). Préoccupation mineure, population stable (Burgoyne 2006).",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Conophytum wettsteinii",
+    "u": "https://pza.sanbi.org/node/9956"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "ficiforme",
+  "auteur": "(Haw.) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Corps en figue",
+   "Breede"
+  ],
+  "resume": "Conophytum aux corps carénés en forme de figue, marqués de points nets disposés en lignes anguleuses en fer à cheval ; fleurs roses ou pourpres.",
+  "botanique": [
+   [
+    "Corps",
+    "Surélevés, carénés, en forme de figue ; points en lignes anguleuses"
+   ],
+   [
+    "Fleur",
+    "Rose ou pourpre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : vallée de la Breede (Cap-Occidental)",
+   "altitude": "",
+   "milieu": "Pentes rocheuses raides, parfois dans les fentes de schistes ou de tillite redressés",
+   "points": [
+    [
+     19.9,
+     -33.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Ficiforme : en forme de figue.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Conophytum ficiforme",
+    "u": "https://pza.sanbi.org/node/9955"
+   },
+   {
+    "t": "Wikipédia (en) – Conophytum truncatum",
+    "u": "https://wikipedia.com/wiki/Conophytum_truncatum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "burgeri",
+  "auteur": "L.Bolus",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "En danger",
+   "Corps unique",
+   "Rougit au soleil"
+  ],
+  "resume": "L’« oignon de Burger », sans doute le plus étrange du genre : un corps unique en forme de petit oignon, à fente minuscule au sommet, qui vire au pourpre ou au rouge en plein soleil.",
+  "botanique": [
+   [
+    "Corps",
+    "Unique, en forme d’oignon, fente minuscule"
+   ],
+   [
+    "Fleur",
+    "Long stigmate (plus de 10 mm)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : endémique du Bushmanland, connu d’une seule localité",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     19.5,
+     -29.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "En danger. Se distingue de C. subterraneum (stigmate de moins de 7 mm, reste vert) et de C. ratum (fente plus grande et enfoncée).",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Conophytum burgeri",
+    "u": "https://wikipedia.com/wiki/Conophytum_burgeri"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Conophytum ficiforme",
+    "u": "https://pza.sanbi.org/node/9955"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "truncatum",
+  "auteur": "(Thunb.) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f2e6a0",
+  "badges": [
+   "Espèce type",
+   "Très variable"
+  ],
+  "resume": "Espèce type du genre, aux têtes aplaties comme tronquées, à petite fente ; très variable, ponctuée parfois de points alignés, parfois sans marques.",
+  "botanique": [
+   [
+    "Corps",
+    "Têtes tronquées, aplaties, petite fente"
+   ],
+   [
+    "Marques",
+    "Points parfois alignés, ou absentes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "Mesembryanthemum truncatum Thunb. ; C. truncatellum ; C. wiggettae ; C. calitzdorpense ; C. steytlervillense…",
+  "classement": "Type du genre. Proche de C. minimum, C. joubertii, C. piluliforme et C. ficiforme.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Conophytum truncatum",
+    "u": "https://wikipedia.com/wiki/Conophytum_truncatum"
+   },
+   {
+    "t": "Wikispecies – C. truncatum subsp. truncatum",
+    "u": "https://species.wikimedia.org/wiki/Conophytum_truncatum_subsp._truncatum"
+   },
+   {
+    "t": "Springer – Conophytum (Illustrated Handbook)",
+    "u": "https://link.springer.com/10.1007/978-3-662-49260-4_36"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "herreanthus",
+  "auteur": "S.A.Hammer 1993",
+  "ex_genre": "",
+  "couleur": "#f7d9e3",
+  "badges": [
+   "Feuilles peu soudées",
+   "Floraison tardive"
+  ],
+  "resume": "Conophytum à part, dont les deux feuilles ne sont soudées que dans leur quart inférieur ; il fut longtemps placé dans un genre à lui, Herreanthus. L’un des derniers à fleurir en automne, en blanc ou rose.",
+  "botanique": [
+   [
+    "Corps",
+    "Deux feuilles opposées, soudées seulement dans le quart inférieur ; vert argenté pâle"
+   ],
+   [
+    "Fleur",
+    "Blanche ou rose pâle (rose plus vif chez subsp. rex), en octobre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (Cap-Nord) : Umdaus (forme type, probablement disparue) et région de Klipbok (subsp. rex)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     17.6,
+     -29.0
+    ],
+    [
+     17.45,
+     -28.85
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Herreanthus meyeri Schwantes",
+  "classement": "Découvert vers 1925 à Umdaus par le missionnaire Gottlieb Meyer ; transféré dans Conophytum en 1993. Nommé d’après Hans Herre. La population d’Umdaus a probablement disparu à cause du braconnage.",
+  "sources": [
+   {
+    "t": "BCSS – Conophytum herreanthus",
+    "u": "https://bcss.org.uk/conophytum-herreanthus/"
+   },
+   {
+    "t": "World of Succulents – Conophytum herreanthus",
+    "u": "https://worldofsucculents.com/conophytum-herreanthus/"
+   },
+   {
+    "t": "POWO – Conophytum herreanthus",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:976044-1"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "jucundum",
+  "auteur": "(N.E.Br.) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#e07fb0",
+  "badges": [
+   "Petites colonies",
+   "AGM"
+  ],
+  "resume": "Conophytum nain aux corps arrondis vert clair et ponctués, formant de petites colonies ; jucundum signifie « agréable ».",
+  "botanique": [
+   [
+    "Corps",
+    "Arrondis, vert clair, ponctués"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest de la Namibie et nord-ouest du Cap (Afrique du Sud)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     16.9,
+     -28.0
+    ],
+    [
+     17.2,
+     -28.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Conophytum gratum",
+  "classement": "Sous-espèces fragile, marlothii et ruschii. AGM de la RHS (sous le nom de C. gratum).",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Conophytum jucundum",
+    "u": "https://wikipedia.com/wiki/Conophytum_gratum"
+   },
+   {
+    "t": "Llifle – Conophytum jucundum",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/21957/Conophytum_jucundum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "minimum",
+  "auteur": "(Haw.) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Fleurs nocturnes parfumées",
+   "Très marqué"
+  ],
+  "resume": "Minuscule Conophytum aux corps ponctués de rouge, parfois en lignes, et aux fleurs nocturnes blanchâtres très parfumées, en étoile.",
+  "botanique": [
+   [
+    "Port",
+    "En coussins, jusqu’à 3 cm de haut"
+   ],
+   [
+    "Corps",
+    "Moins de 1 cm de haut, 6 mm de diamètre, vert-bleu argenté, ponctué de vert sombre ou pourpre"
+   ],
+   [
+    "Fleur",
+    "Nocturne, petite, blanchâtre à jaune pâle, très parfumée"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Occidental",
+   "altitude": "800 à 1 100 m",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "C. wittebergense et de nombreux autres noms",
+  "classement": "Croissance hivernale. Très variable ; les formes les plus marquées sont recherchées.",
+  "sources": [
+   {
+    "t": "Llifle – Conophytum minimum",
+    "u": "https://llifle.eu/Encyclopedia/SUCCULENTS/Family/Aizoaceae/27484/Conophytum_minimum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "minutum",
+  "auteur": "(Haw.) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Lectotype du genre",
+   "Fleur rose"
+  ],
+  "resume": "Petit Conophytum en coussins jusqu’à 30 cm, aux corps lisses gris-vert d’un centimètre et aux fleurs diurnes magenta à rose, parfois blanches près du littoral.",
+  "botanique": [
+   [
+    "Port",
+    "Coussins jusqu’à 300 mm"
+   ],
+   [
+    "Corps",
+    "15 à 20 mm, obconiques, tronqués, ponctués ; gaines papyracées persistantes en collerettes"
+   ],
+   [
+    "Fleur",
+    "Diurne, magenta à rose, parfois blanche ; jusqu’à 2 cm, fin d’été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud",
+   "altitude": "",
+   "milieu": "Plaines ou crêtes de quartz, de gneiss ou de calcaire, parfois en bord de mer",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Désigné lectotype du genre en 1951.",
+  "sources": [
+   {
+    "t": "SANBI Biodiversity Advisor – C. minutum (Hammer 2013)",
+    "u": "https://biodiversityadvisor.sanbi.org/search/detail/998c4ad2-1eeb-4e37-b740-59eebf947005"
+   },
+   {
+    "t": "RHS – Conophytum minutum",
+    "u": "https://www.rhs.org.uk/Plants/158043/Conophytum-minutum/Details"
+   },
+   {
+    "t": "Wikiwand – Conophytum",
+    "u": "https://wikiwand.com/en/articles/Conophytum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "pageae",
+  "auteur": "(N.E.Br.) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Le plus grand",
+   "Vulnérable",
+   "Fleurs nocturnes"
+  ],
+  "resume": "Le plus grand des Conophytum et le plus répandu, en petits monticules ; fleurs parfumées ouvertes la nuit, pollinisées par les papillons.",
+  "botanique": [
+   [
+    "Port",
+    "Petit monticule de plusieurs corps"
+   ],
+   [
+    "Fleur",
+    "Parfumée, nocturne, pollinisée par les papillons de nuit"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud de la Namibie et Namaqualand (Afrique du Sud), première récolte près de Garies",
+   "altitude": "",
+   "milieu": "Affleurements rocheux, falaises, plaines et crêtes de quartz, gneiss, gypse, schiste, dolérite, grès",
+   "points": [
+    [
+     17.98,
+     -30.56
+    ],
+    [
+     17.3,
+     -29.3
+    ],
+    [
+     16.9,
+     -27.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Nommé d’après Mary Maud Page, botaniste anglaise installée en Afrique du Sud en 1911. Vulnérable : l’une des espèces les plus touchées par le commerce illégal.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Conophytum pageae",
+    "u": "https://pza.sanbi.org/conophytum-pageae"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Conophytum pageae (2)",
+    "u": "https://pza.sanbi.org/node/12624"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "lithopsoides",
+  "auteur": "",
+  "ex_genre": "",
+  "couleur": "#c94e9c",
+  "badges": [
+   "Allure de Lithops",
+   "Fleur magenta"
+  ],
+  "resume": "Conophytum qui ressemble à un Lithops, d’où son nom ; fleurs diurnes magenta à base blanche, à long tube et filets formant un anneau jaune à vermillon, en automne.",
+  "botanique": [
+   [
+    "Fleur",
+    "Diurne, magenta à base blanche, long tube ; anneau de filets jaune à vermillon"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Nord, zone de pluies d’hiver (Namaqualand Hardeveld et Richtersveld pour la sous-espèce type)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     17.6,
+     -29.6
+    ],
+    [
+     17.1,
+     -28.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Quatre sous-espèces : lithopsoides, arturolfago, boreale (peut-être disparue dans la nature), koubergense.",
+  "sources": [
+   {
+    "t": "World of Succulents – Conophytum lithopsoides",
+    "u": "https://worldofsucculents.com/conophytum-lithopsoides/"
+   },
+   {
+    "t": "RHS – Conophytum lithopsoides",
+    "u": "https://www.rhs.org.uk/plants/282459/conophytum-lithopsoides/details"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "lithopsoides subsp. koubergense",
+  "auteur": "(L.Bolus) S.A.Hammer",
+  "ex_genre": "",
+  "couleur": "#c94e9c",
+  "badges": [
+   "Une seule colline"
+  ],
+  "resume": "Sous-espèce limitée à une seule colline, le Kouberg, aux corps bruns aplatis et aux fleurs dont le centre est fermé par les staminodes.",
+  "botanique": [
+   [
+    "Corps",
+    "Bruns, aplatis, en touffes denses"
+   ],
+   [
+    "Fleur",
+    "Centre fermé par les staminodes : étamines et stigmates invisibles"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Kouberg, dans le Kamiesberg (Cap-Nord), au sud de l’aire de la sous-espèce type",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     18.2,
+     -30.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Conophytum koubergense L.Bolus (1964)",
+  "classement": "Décrit comme espèce par Louisa Bolus en 1964 ; ses fleurs pourraient justifier de lui rendre ce rang.",
+  "sources": [
+   {
+    "t": "Smale – C. lithopsoides subsp. koubergense",
+    "u": "https://smale-conophytum.co.uk/G4_Conophytum/G4_Cono_lithopsoides_koub.htm"
+   },
+   {
+    "t": "World of Succulents – subsp. koubergense",
+    "u": "https://worldofsucculents.com/conophytum-lithopsoides-koubergense/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "praesectum",
+  "auteur": "N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#9a4fb0",
+  "badges": [
+   "Enfoui dans le quartz",
+   "Fleur pourpre"
+  ],
+  "resume": "Conophytum des environs de Pofadder, aux corps ocre à brun-rouge presque invisibles dans le gravier de quartz ; grandes fleurs roses à pourpres, parfois blanches, jusqu’à 3 cm.",
+  "botanique": [
+   [
+    "Corps",
+    "Brun clair à ocre ou couleur d’argile, souvent rouge-brun"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 3 cm, rose lilas à pourpre, parfois rose pâle ou blanche, en automne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Bushmanland, région de Pofadder (Cap-Nord)",
+   "altitude": "1 000 à 1 150 m",
+   "milieu": "Zones très arides à pluies d’hiver, têtes enfouies dans le gravier de quartz",
+   "points": [
+    [
+     19.39,
+     -29.13
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ophthalmophyllum praesectum ; O. jacobsenianum",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Llifle – Conophytum praesectum",
+    "u": "https://llifle.net/Encyclopedia/SUCCULENTS/Family/Aizoaceae/28071/Conophytum_praesectum"
+   },
+   {
+    "t": "World of Succulents – Conophytum praesectum",
+    "u": "https://worldofsucculents.com/conophytum-praesectum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
