@@ -1,0 +1,150 @@
+[
+ {
+  "genre": "Sempervivum",
+  "nom": "arachnoideum",
+  "auteur": "L. 1753",
+  "ex_genre": "",
+  "couleur": "#e05a8a",
+  "badges": [
+   "Joubarbe toile d’araignée",
+   "Rustique"
+  ],
+  "resume": "La « joubarbe toile d’araignée » : petites rosettes vertes teintées de rouge violacé, reliées d’un feutrage de poils blancs comme une toile ; fleurs rose vif en été.",
+  "botanique": [
+   [
+    "Rosettes",
+    "Petites, vertes teintées de rouge violacé, poils blancs laineux reliant les pointes"
+   ],
+   [
+    "Fleur",
+    "Rose rouge vif à nervure pourpre, 8–10 pétales, sur tige, mai à août"
+   ],
+   [
+    "Fruit",
+    "Follicules, petites graines piriformes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Montagnes d’Europe : Alpes, Apennins (jusqu’au Molise), Pyrénées, Corse, monts Cantabriques, Carpates",
+   "altitude": "1 500 à 3 000 m",
+   "milieu": "Rochers et sols pierreux surtout siliceux, très secs (calcifuge)",
+   "points": [
+    [
+     7.0,
+     45.9
+    ],
+    [
+     10.5,
+     46.5
+    ],
+    [
+     13.0,
+     42.0
+    ],
+    [
+     0.5,
+     42.7
+    ],
+    [
+     9.0,
+     42.2
+    ],
+    [
+     -5.0,
+     43.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Plante de haute montagne, rustique en pleine terre ; sol très drainant."
+  },
+  "synonymes": "Sempervivum doellianum ; S. heterotrichum ; S. sanguineum",
+  "classement": "Très variable. Sous-espèce tomentosum. Protégée localement. Award of Garden Merit (espèce et subsp. tomentosum).",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Sempervivum arachnoideum",
+    "u": "https://en.Wikipedia.com/wiki/Sempervivum_arachnoideum"
+   },
+   {
+    "t": "Flora Europaea via Plazi – Sempervivum arachnoideum",
+    "u": "https://publication.plazi.org/GgServer/html/1213417EFE90FE92CE29F5B84E31C507"
+   },
+   {
+    "t": "Monaco Nature Encyclopedia – Sempervivum arachnoideum",
+    "u": "https://www.monaconatureencyclopedia.com/sempervivum-arachnoideum/?lang=en"
+   },
+   {
+    "t": "Jardin de Capracotta (Unimol) – Sempervivum arachnoideum",
+    "u": "https://giardinocapracotta.unimol.it/en/?p=3287"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Sempervivum",
+  "nom": "tectorum",
+  "auteur": "L. 1753",
+  "ex_genre": "",
+  "couleur": "#c03a5a",
+  "badges": [
+   "Joubarbe des toits",
+   "Rustique"
+  ],
+  "resume": "La « joubarbe des toits » : grandes rosettes de feuilles charnues, sur des tiges fleuries de 10 à 60 cm ; plantée depuis toujours sur les toits et les vieux murs.",
+  "botanique": [
+   [
+    "Port",
+    "Rosettes basales, tiges florales feuillues de 10–60 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Europe centrale et méridionale, des Pyrénées à l’ouest des Balkans ; naturalisée sur les toits et murs bien au-delà",
+   "altitude": "",
+   "milieu": "Endroits très chauds et rocailleux",
+   "points": [
+    [
+     0.5,
+     42.7
+    ],
+    [
+     7.5,
+     46.3
+    ],
+    [
+     13.5,
+     47.0
+    ],
+    [
+     18.0,
+     43.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très rustique en pleine terre, au soleil, sol drainé."
+  },
+  "synonymes": "Sempervivum alpinum",
+  "classement": "Avec S. montanum et S. arachnoideum, la plus répandue des Alpes. Ancienne plante médicinale ; on la croyait capable de protéger la maison de la foudre. Le genre compte une quarantaine d’espèces, du Maroc à l’Iran.",
+  "sources": [
+   {
+    "t": "Info Flora – Sempervivum tectorum",
+    "u": "https://www.infoflora.ch/en/flora/sempervivum-tectorum.html"
+   },
+   {
+    "t": "POWO – Sempervivum tectorum subsp. tectorum",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77225061-1"
+   },
+   {
+    "t": "Wikipédia (en) – Houseleek",
+    "u": "https://en.wikipedia.com/wiki/Houseleek"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

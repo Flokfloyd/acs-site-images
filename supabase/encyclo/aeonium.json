@@ -1,0 +1,126 @@
+[
+ {
+  "genre": "Aeonium",
+  "nom": "arboreum",
+  "auteur": "(L.) Webb & Berthel. 1840",
+  "ex_genre": "",
+  "couleur": "#3a2a2a",
+  "badges": [
+   "Aeonium arbre",
+   "Canaries"
+  ],
+  "resume": "Sous-arbrisseau succulent des Canaries aux tiges ramifiées terminées par des rosettes, et de grandes panicules pyramidales de fleurs jaune vif au printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Sous-arbrisseau ramifié, rosettes au bout des tiges"
+   ],
+   [
+    "Fleur",
+    "Jaune vif, en grandes panicules pyramidales, au printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Ouest des îles Canaries (Tenerife, La Palma, El Hierro, La Gomera, Gran Canaria) et Maroc ; naturalisé en Méditerranée, en Californie, au Royaume-Uni…",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -16.5,
+     28.3
+    ],
+    [
+     -17.9,
+     28.7
+    ],
+    [
+     -18.0,
+     27.75
+    ],
+    [
+     -17.2,
+     28.1
+    ],
+    [
+     -15.6,
+     28.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Sempervivum arboreum L. ; Aeonium manriqueorum ; A. doramae",
+  "classement": "Section Aeonium. Envahissant hors de son aire, par exemple dans le sud tempéré de l’Australie. Cultivars à feuillage pourpre ou panaché.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Aeonium arboreum",
+    "u": "https://EN.wikipedia.com/wiki/Aeonium_arboreum"
+   },
+   {
+    "t": "POWO – Aeonium arboreum",
+    "u": "https://powo.science.kew.org/taxon/272194-1"
+   },
+   {
+    "t": "Wikipédia (en) – Aeonium",
+    "u": "https://Www.Wikipedia.org/wiki/Aeonium"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Aeonium",
+  "nom": "tabuliforme",
+  "auteur": "(Haw.) Webb & Berthel. 1840",
+  "ex_genre": "",
+  "couleur": "#6f8f5a",
+  "badges": [
+   "Assiette",
+   "Monocarpique"
+  ],
+  "resume": "L’« aeonium soucoupe » : une rosette parfaitement plate, comme une assiette, collée aux falaises du nord de Tenerife ; elle meurt après sa floraison, au bout de 3 à 4 ans.",
+  "botanique": [
+   [
+    "Rosette",
+    "Plate (tabuliforme = en forme de table)"
+   ],
+   [
+    "Cycle",
+    "Bisannuel ou vivace, meurt après la floraison (souvent après 3–4 ans)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique du nord de Tenerife (Canaries)",
+   "altitude": "",
+   "milieu": "Biome subtropical",
+   "points": [
+    [
+     -16.4,
+     28.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Sempervivum tabuliforme Haw. 1819 ; Aeonium berthelotianum ; A. macrolepum",
+  "classement": "Section Patinaria. Cultivée sous abri en région tempérée.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Aeonium tabuliforme",
+    "u": "https://en.wikipedia.com/wiki/Aeonium_tabuliforme"
+   },
+   {
+    "t": "POWO – Aeonium tabuliforme",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:272263-1"
+   },
+   {
+    "t": "Wikispecies – Aeonium tabulaeforme",
+    "u": "https://species.wikimedia.org/wiki/Aeonium_tabulaeforme"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
