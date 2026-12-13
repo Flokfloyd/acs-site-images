@@ -1,0 +1,56 @@
+[
+ {
+  "genre": "Obregonia",
+  "nom": "denegrii",
+  "auteur": "Frič 1925",
+  "ex_genre": "",
+  "couleur": "#f0ead6",
+  "badges": [
+   "Genre monotypique",
+   "Tamaulipas"
+  ],
+  "resume": "Cactus bas et aplati à gros tubercules triangulaires en spirale avec un apex très laineux et des fleurs blanc crème ; seule espèce de son genre.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse aplatie, généralement solitaire, grosse racine napiforme"
+   ],
+   [
+    "Tubercules",
+    "Gros, anguleux, lisses, pointus, en spirale, aréole au sommet"
+   ],
+   [
+    "Épines",
+    "0 à 5, courtes, souples, caduques"
+   ],
+   [
+    "Fleur",
+    "Blanc crème, apicale, pollinisée par les abeilles"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : aire très restreinte du Tamaulipas",
+   "altitude": "800 à 1 300 m",
+   "milieu": "Zones rocailleuses ou argileuses, plaines alluviales, matorral dense, presque toujours à l’ombre",
+   "points": [
+    [
+     -99.38,
+     23.41
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ariocarpus denegrii (Frič) W.T.Marshall",
+  "classement": "Genre dédié à Álvaro Obregón. Rapproché autrefois d’Ariocarpus ou de Strombocactus, l’ADN le place près de Lophophora (Lodé). Pousse avec Ariocarpus trigonus et Astrophytum myriostigma.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

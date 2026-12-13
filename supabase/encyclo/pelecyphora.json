@@ -1,0 +1,64 @@
+[
+ {
+  "genre": "Pelecyphora",
+  "nom": "aselliformis",
+  "auteur": "Ehrenb. 1843",
+  "ex_genre": "",
+  "couleur": "#c03a8e",
+  "badges": [
+   "Cactus-hachette",
+   "Géophyte"
+  ],
+  "resume": "Petit cactus presque enterré aux tubercules en forme de hache, garnis de minuscules épines pectinées, et aux fleurs rose pourpre.",
+  "botanique": [
+   [
+    "Tige",
+    "Naine, globuleuse aplatie, au ras du sol, racine fusiforme"
+   ],
+   [
+    "Tubercules",
+    "En spirale, aplatis latéralement en forme de hache"
+   ],
+   [
+    "Épines",
+    "Minuscules, pectinées, jusqu’à 60 par aréole"
+   ],
+   [
+    "Fleur",
+    "Rose pourpre à magenta, près de l’apex"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Nuevo León, San Luis Potosí, Tamaulipas",
+   "altitude": "1 600 à 2 200 m",
+   "milieu": "Collines calcaires rocailleuses et cailloutis, caché entre les pierres",
+   "points": [
+    [
+     -100.7,
+     23.6
+    ],
+    [
+     -100.0,
+     23.9
+    ],
+    [
+     -99.5,
+     23.7
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Le nom signifie « qui porte des haches ». Avec P. strobiliformis, une des deux espèces retenues par Lodé ; la place de certains Escobaria dans le genre reste discutée.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

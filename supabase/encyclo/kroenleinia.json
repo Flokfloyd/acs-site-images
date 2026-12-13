@@ -1,0 +1,80 @@
+[
+ {
+  "genre": "Kroenleinia",
+  "nom": "grusonii",
+  "auteur": "(Hildm.) Lodé 2014",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Coussin de belle-mère",
+   "En danger"
+  ],
+  "resume": "Le célèbre « coussin de belle-mère » : grosse boule à côtes nombreuses couverte d’épines dorées, l’un des cactus les plus cultivés, mais devenu presque introuvable dans la nature.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à courtement colonnaire, jusqu’à 2 m avec l’âge, solitaire ou ramifiée à la base"
+   ],
+   [
+    "Côtes",
+    "Nombreuses, jusqu’à 40 ; apex couvert de laine"
+   ],
+   [
+    "Épines",
+    "Robustes, jaune doré, à cannelures transversales, centrales et radiales de même longueur"
+   ],
+   [
+    "Fleur",
+    "Jaune, dans la laine apicale, pollinisée par les abeilles"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Querétaro et Hidalgo (environs de Mesa de León), plus une population disjointe découverte en 2005 dans le Zacatecas",
+   "altitude": "1 400 à 2 000 m",
+   "milieu": "Pentes rocailleuses calcaires, bords de ravins ; falaises volcaniques au Zacatecas",
+   "points": [
+    [
+     -99.7,
+     20.9
+    ],
+    [
+     -99.3,
+     20.7
+    ],
+    [
+     -103.0,
+     22.8
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Croissance lente : environ 20 ans pour atteindre la maturité (Arboretum de l’Université d’Arizona)."
+   ]
+  },
+  "synonymes": "Echinocactus grusonii Hildm.",
+  "classement": "En danger (UICN). Genre créé par Lodé en 2014 : la génétique place cette espèce à la base, à l’écart des vrais Echinocactus et plus près de Ferocactus. Dédié à Marcel Kroenlein, directeur du Jardin Exotique de Monaco. Tous les auteurs n’ont pas encore adopté ce nom.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Kroenleinia grusonii",
+    "u": "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+   },
+   {
+    "t": "Arizona-Sonora Desert Museum – Golden Barrel",
+    "u": "https://www.desertmuseum.org/visit/sheets/Echgru.pdf"
+   },
+   {
+    "t": "University of Arizona Arboretum – Echinocactus grusonii",
+    "u": "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=833"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "genre": "Echinocactus",
+  "nom": "horizonthalonius",
+  "auteur": "Lem. 1839",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Griffes d’aigle",
+   "Calcaire"
+  ],
+  "resume": "Petit cactus-tonneau gris-bleu à 8 côtes larges, aux épines robustes recourbées « en griffe d’aigle » et aux grandes fleurs rose vif qui s’ouvrent vers midi.",
+  "botanique": [
+   [
+    "Tige",
+    "Généralement solitaire, aplatie à hémisphérique, globuleuse puis courtement cylindrique avec l’âge, gris-vert à gris-bleu, 4–25 cm de haut"
+   ],
+   [
+    "Côtes",
+    "8 en général (7–9), larges et arrondies, parfois spiralées"
+   ],
+   [
+    "Épines",
+    "5–10 par aréole, rosées, grises ou brunes, annelées, la centrale souvent recourbée vers le bas"
+   ],
+   [
+    "Fleur",
+    "Rose vif à magenta, 5–9 cm, ouverte vers midi et fermée la nuit"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Désert de Chihuahua surtout (Nouveau-Mexique, ouest du Texas, nord du Mexique), plus rare dans le désert de Sonora (sud de l’Arizona) et sur le plateau central mexicain",
+   "altitude": "jusqu’à environ 1 500 m",
+   "milieu": "Terrasses et collines calcaires arides",
+   "points": [
+    [
+     -106.5,
+     32.3
+    ],
+    [
+     -103.6,
+     29.9
+    ],
+    [
+     -104.0,
+     27.5
+    ],
+    [
+     -102.0,
+     25.5
+    ],
+    [
+     -112.8,
+     32.0
+    ],
+    [
+     -101.0,
+     22.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Selon Lodé, il forme avec E. platyacanthus et E. texensis le noyau du genre Echinocactus. Var. nicholii pour les populations du désert de Sonora ; une variété est protégée aux États-Unis. Fleurs parfois visitées par des chauves-souris (Lodé).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Flora of North America via SEINet – Echinocactus horizonthalonius",
+    "u": "https://biokic4.rc.asu.edu/sandbox/dev/taxa/index.php?tid=3423"
+   },
+   {
+    "t": "Baker (2022), Diversity – E. horizonthalonius et E. texensis",
+    "u": "https://mdpi.com/1424-2818/14/12/1020"
+   },
+   {
+    "t": "Wikipédia (en) – Echinocactus horizonthalonius",
+    "u": "https://en.wikipedia.org/wiki/Echinocactus_horizonthalonius"
+   },
+   {
+    "t": "The American Southwest – Echinocactus horizonthalonius",
+    "u": "https://www.americansouthwest.net/plants/cacti/echinocactus-horizonthalonius.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

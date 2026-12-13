@@ -1,0 +1,84 @@
+[
+ {
+  "genre": "Epithelantha",
+  "nom": "micromeris",
+  "auteur": "(Engelm.) F.A.C.Weber ex Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#f0ead6",
+  "badges": [
+   "Cactus bouton",
+   "Autofertile"
+  ],
+  "resume": "Le « cactus bouton » : minuscule boule couverte d’un fin manteau d’épines blanches ; ses fleurs rose pâle, parmi les plus petites des cactées, donnent de petits fruits rouges.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse aplatie, solitaire ou en touffes, jusqu’à environ 5 cm"
+   ],
+   [
+    "Épines",
+    "Minuscules, blanches à gris pâle, couvrant entièrement la tige"
+   ],
+   [
+    "Fleur",
+    "Rose pâle, 5 mm, à l’apex, à peine ouverte"
+   ],
+   [
+    "Fruit",
+    "Rouge, allongé, 8–13 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Du sud-est de l’Arizona et du centre du Nouveau-Mexique à l’ouest du Texas et au nord-est du Mexique (jusqu’à Saltillo, Coahuila)",
+   "altitude": "jusqu’à environ 1 500 m",
+   "milieu": "Crêtes rocheuses, plaines graveleuses, coteaux",
+   "points": [
+    [
+     -109.5,
+     31.6
+    ],
+    [
+     -106.6,
+     33.0
+    ],
+    [
+     -100.9,
+     29.4
+    ],
+    [
+     -101.0,
+     25.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mammillaria micromeris Engelm.",
+  "classement": "Seule espèce autofertile du genre (Lodé, d’après Donati & Zanovello 2010). Le nom du genre signifie « fleur sur le mamelon ».",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Epithelantha micromeris",
+    "u": "https://powo.science.kew.org/taxon/92861-2"
+   },
+   {
+    "t": "Flora of North America – Epithelantha",
+    "u": "https://floranorthamerica.org/Epithelantha"
+   },
+   {
+    "t": "Lady Bird Johnson Wildflower Center – Epithelantha micromeris",
+    "u": "https://www.wildflower.org/plants/result.php?id_plant=EPMI2"
+   },
+   {
+    "t": "The American Southwest – Epithelantha micromeris",
+    "u": "https://americansouthwest.net/plants/cacti/epithelantha-micromeris.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

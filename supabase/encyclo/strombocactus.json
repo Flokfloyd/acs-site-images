@@ -1,0 +1,64 @@
+[
+ {
+  "genre": "Strombocactus",
+  "nom": "disciformis",
+  "auteur": "(DC.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f0e6b4",
+  "badges": [
+   "Cactus toupie",
+   "Falaises"
+  ],
+  "resume": "Le « cactus toupie » : petite tête aplatie sans côtes, faite de tubercules imbriqués en spirale, qui vit collée aux falaises calcaires du centre du Mexique.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à turbiniforme, apex laineux très déprimé"
+   ],
+   [
+    "Tubercules",
+    "Rhomboïdes aplatis en spirale, sans côtes"
+   ],
+   [
+    "Épines",
+    "1 à 4 par aréole, souples, caduques"
+   ],
+   [
+    "Fleur",
+    "Apicale, jaune pâle (rose magenta chez la subsp. esperanzae), pollinisée par les abeilles"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Guanajuato, Hidalgo, Querétaro",
+   "altitude": "950 à 2 000 m",
+   "milieu": "Canyons, falaises verticales et pentes très raides sur lutites calcaires presque nues",
+   "points": [
+    [
+     -99.8,
+     21.0
+    ],
+    [
+     -99.2,
+     20.6
+    ],
+    [
+     -100.3,
+     21.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mammillaria disciformis DC.",
+  "classement": "Décrit par De Candolle en 1828, genre créé par Britton et Rose en 1922. Sous-espèce esperanzae. Graines dispersées par les fourmis (Lodé).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
