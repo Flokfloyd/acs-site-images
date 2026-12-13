@@ -1,0 +1,313 @@
+[
+ {
+  "genre": "Adansonia",
+  "nom": "digitata",
+  "auteur": "L.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Baobab africain",
+   "Fleurs pendantes"
+  ],
+  "resume": "Le baobab africain, espèce type et seule de sa section : fleurs et fruits portés au bout de longs pédoncules pendants.",
+  "botanique": [
+   [
+    "Fleur",
+    "Pendante, sur long pédoncule (seule espèce du genre dans ce cas)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique de l’Ouest, du Nord-Est, centrale et australe",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -15.0,
+     14.0
+    ],
+    [
+     38.0,
+     9.0
+    ],
+    [
+     30.0,
+     -20.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Seule espèce de la section Adansonia ; la seule polyploïde du genre.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Baobab",
+    "u": "https://en.Wikipedia.com/wiki/Baobab"
+   },
+   {
+    "t": "New World Encyclopedia – Adansonia",
+    "u": "https://www.newworldencyclopedia.org/entry/Adansonia"
+   },
+   {
+    "t": "CITES CoP17 Prop. 58 – Adansonia grandidieri",
+    "u": "https://cites.org/sites/default/files/fra/cop/17/prop/F-CoP17-Prop-58.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adansonia",
+  "nom": "grandidieri",
+  "auteur": "Baill.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Allée des baobabs",
+   "En danger"
+  ],
+  "resume": "Le plus grand et le plus célèbre des six baobabs de Madagascar, celui de l’allée des Baobabs ; boutons floraux ovoïdes sur pédoncules courts et dressés.",
+  "botanique": [
+   [
+    "Fleur",
+    "Bouton ovoïde, pédoncule court et dressé (section Brevitubae)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Ouest et sud-ouest de Madagascar (deux secteurs)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     44.4,
+     -20.25
+    ],
+    [
+     44.2,
+     -21.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Malgache : renala ou reniala. En danger (UICN 2013) ; proposé à l’annexe II de la CITES en 2016.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Adansonia grandidieri",
+    "u": "https://wikipedia.com/wiki/Renala"
+   },
+   {
+    "t": "POWO – Adansonia grandidieri",
+    "u": "https://powo.science.kew.org/taxon/558630-1"
+   },
+   {
+    "t": "CITES CoP17 Prop. 58 – Adansonia grandidieri",
+    "u": "https://cites.org/sites/default/files/fra/cop/17/prop/F-CoP17-Prop-58.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adansonia",
+  "nom": "madagascariensis",
+  "auteur": "Baill.",
+  "ex_genre": "",
+  "couleur": "#c0392b",
+  "badges": [
+   "Madagascar",
+   "Forêt sèche"
+  ],
+  "resume": "Baobab de Madagascar de 5 à 20 m, des forêts sèches à humides caducifoliées, sur calcaire, grès ou gneiss, parfois sur les tsingy.",
+  "botanique": [
+   [
+    "Port",
+    "Petit à grand arbre, 5 à 20 m"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar (nord et ouest, dont la forêt d’Anjajavy)",
+   "altitude": "",
+   "milieu": "Calcaire, grès ou gneiss",
+   "points": [
+    [
+     47.2,
+     -15.0
+    ],
+    [
+     49.3,
+     -12.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Les arbres du sud-est autrefois rattachés à cette espèce sont des A. za.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Adansonia madagascariensis",
+    "u": "https://en.wikipedia.com/wiki/Adansonia_madagascariensis"
+   },
+   {
+    "t": "Wikipédia (en) – Baobab",
+    "u": "https://en.Wikipedia.com/wiki/Baobab"
+   },
+   {
+    "t": "New World Encyclopedia – Adansonia",
+    "u": "https://www.newworldencyclopedia.org/entry/Adansonia"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adansonia",
+  "nom": "rubrostipa",
+  "auteur": "Jum. & H.Perrier",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Baobab fony",
+   "Madagascar"
+  ],
+  "resume": "Le baobab fony, de 5 à 20 m, des forêts sèches caducifoliées de Madagascar, parfois sur le calcaire des tsingy.",
+  "botanique": [
+   [
+    "Port",
+    "5 à 20 m"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     44.3,
+     -20.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Adansonia fony",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Baobab",
+    "u": "https://en.Wikipedia.com/wiki/Baobab"
+   },
+   {
+    "t": "New World Encyclopedia – Adansonia",
+    "u": "https://www.newworldencyclopedia.org/entry/Adansonia"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adansonia",
+  "nom": "za",
+  "auteur": "Baill.",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Madagascar"
+  ],
+  "resume": "Baobab de Madagascar aux pétales jaune vif, parfois rougis à la base, et au fruit toujours plus long que large.",
+  "botanique": [
+   [
+    "Fleur",
+    "Pétales jaune vif, parfois rougissant à la base"
+   ],
+   [
+    "Fruit",
+    "Plus long que large, de forme très variable"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar (sud et sud-est)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     45.5,
+     -24.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Biostor – clé des Adansonia malgaches",
+    "u": "https://archive.org/download/biostor-164060/biostor-164060.pdf"
+   },
+   {
+    "t": "New World Encyclopedia – Adansonia",
+    "u": "https://www.newworldencyclopedia.org/entry/Adansonia"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adansonia",
+  "nom": "gregorii",
+  "auteur": "F.Muell.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Boab",
+   "Australie"
+  ],
+  "resume": "Le « boab », seul baobab d’Australie et généralement le plus petit du genre, rarement plus de 10 m, souvent à plusieurs troncs.",
+  "botanique": [
+   [
+    "Port",
+    "Rarement plus de 10 m, souvent plusieurs troncs"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l’Australie",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     125.0,
+     -16.5
+    ],
+    [
+     128.5,
+     -15.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Adansonia gibbosa",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Baobab",
+    "u": "https://en.Wikipedia.com/wiki/Baobab"
+   },
+   {
+    "t": "New World Encyclopedia – Adansonia",
+    "u": "https://www.newworldencyclopedia.org/entry/Adansonia"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

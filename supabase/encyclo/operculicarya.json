@@ -1,0 +1,114 @@
+[
+ {
+  "genre": "Operculicarya",
+  "nom": "pachypus",
+  "auteur": "Eggli 1995",
+  "ex_genre": "",
+  "couleur": "#a8c26a",
+  "badges": [
+   "Tronc conique",
+   "En danger"
+  ],
+  "resume": "Petit arbre à caudex de Madagascar, au tronc conique gris argenté jusqu’à 1 m de haut et 50 cm de large, aux rameaux en zigzag souvent terminés par une épine ; fleurs vert-jaune.",
+  "botanique": [
+   [
+    "Tronc",
+    "Jusqu’à 1 m de haut, 50 cm de diamètre, conique à pyramidal, écorce gris argenté"
+   ],
+   [
+    "Rameaux",
+    "Glabres, en zigzag, souvent terminés par une épine"
+   ],
+   [
+    "Feuilles",
+    "1,5 à 3,6 cm, 3 à 4 (5) paires de folioles"
+   ],
+   [
+    "Fleur",
+    "Vert jaunâtre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest de Madagascar : environs de Toliara (vallée de l’Onilahy)",
+   "altitude": "Du niveau de la mer à 500 m",
+   "milieu": "Fourrés secs sur calcaire",
+   "points": [
+    [
+     43.77,
+     -23.55
+    ],
+    [
+     43.67,
+     -23.35
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Décrit par Eggli en 1995 ; auparavant confondu avec O. decaryi. Connu de 5 localités, en danger, aggravé par la collecte.",
+  "sources": [
+   {
+    "t": "Enjoy Succulents – Operculicarya pachypus",
+    "u": "https://enjoysucculents.com/tag/anacardiaceae"
+   },
+   {
+    "t": "Plazi – Randrianasolo & Lowry (2006)",
+    "u": "https://treatment.plazi.org/GgServer/html/50309E67FF8AFF9A023CFBB9FEE044DF"
+   },
+   {
+    "t": "Eggli (1995) – Révision d’Operculicarya (Adansonia, MNHN)",
+    "u": "https://sciencepress.mnhn.fr/en/periodiques/bulletin-du-museum-national-d-histoire-naturelle-4eme-serie-section-b-adansonia-botanique-phytochimie/17/3-4/revision-synoptique-du-genre-operculicarya-anacardiaceae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Operculicarya",
+  "nom": "decaryi",
+  "auteur": "H.Perrier",
+  "ex_genre": "",
+  "couleur": "#a8c26a",
+  "badges": [
+   "Caudex",
+   "Le plus répandu"
+  ],
+  "resume": "Le seul Operculicarya un peu répandu : arbuste ou petit arbre caduc, au tronc renflé, à l’écorce verruqueuse et aux branches tortueuses.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste ou petit arbre caduc, tronc conique ou irrégulièrement renflé, écorce bosselée, branches tortueuses"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     44.5,
+     -22.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Genre décrit par Perrier en 1944, de la famille du pistachier et du manguier (Anacardiaceae).",
+  "sources": [
+   {
+    "t": "Eggli (1995) – Révision d’Operculicarya (Adansonia, MNHN)",
+    "u": "https://sciencepress.mnhn.fr/en/periodiques/bulletin-du-museum-national-d-histoire-naturelle-4eme-serie-section-b-adansonia-botanique-phytochimie/17/3-4/revision-synoptique-du-genre-operculicarya-anacardiaceae"
+   },
+   {
+    "t": "Enjoy Succulents – Operculicarya",
+    "u": "https://enjoysucculents.com/tag/pachycauls/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

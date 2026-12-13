@@ -1,0 +1,396 @@
+[
+ {
+  "genre": "Adenium",
+  "nom": "obesum",
+  "auteur": "(Forssk.) Roem. & Schult.",
+  "ex_genre": "",
+  "couleur": "#e05a7a",
+  "badges": [
+   "Rose du désert",
+   "Caudex"
+  ],
+  "resume": "La « rose du désert » : arbuste ou petit arbre succulent à tiges épaisses et gros caudex à la base, dont la couronne s’étoffe avec l’âge ; fleurs souvent rouges à roses, à gorge plus claire.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste ou petit arbre, tiges pachycaules, caudex renflé"
+   ],
+   [
+    "Fleur",
+    "Souvent rouge et rose, blanchâtre autour de la gorge"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "De l’Afrique de l’Est au sud de l’Arabie",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     38.5,
+     9.0
+    ],
+    [
+     44.2,
+     15.3
+    ],
+    [
+     45.0,
+     12.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Le nom du genre vient du nom vernaculaire « Oddaeyn » ou d’Aden, où il fut récolté. Selon les auteurs, arabicum, socotranum, swazicum, oleifolium et boehmianum en sont des sous-espèces.",
+  "sources": [
+   {
+    "t": "Llifle – Adenium obesum",
+    "u": "https://www.llifle.com/Encyclopedia/PLANT/Family/Apocynaceae/116/Adenium_obesum"
+   },
+   {
+    "t": "Wikiwand – Adenium obesum",
+    "u": "https://wikiwand.com/en/articles/Adenium_obesum"
+   },
+   {
+    "t": "NParks (Singapour) – Adenium obesum",
+    "u": "https://www.nparks.gov.sg/florafaunaweb/flora/1/5/1596"
+   },
+   {
+    "t": "Plaizier – révision d’Adenium (WUR)",
+    "u": "https://edepot.wur.nl/287586"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adenium",
+  "nom": "multiflorum",
+  "auteur": "Klotzsch",
+  "ex_genre": "",
+  "couleur": "#f7d9e3",
+  "badges": [
+   "Lis impala",
+   "Floraison d’hiver"
+  ],
+  "resume": "Le « lis impala », l’Adenium le plus connu d’Afrique du Sud, qui se couvre en hiver de fleurs blanches, roses, cramoisies, rouges ou bicolores.",
+  "botanique": [
+   [
+    "Fleur",
+    "Blanche, rose, cramoisie, rouge ou bicolore, en hiver"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Du sud-est de la Zambie au Malawi, Zimbabwe, Mozambique, jusqu’au Limpopo, Mpumalanga, nord du KwaZulu-Natal et Eswatini",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     30.5,
+     -14.5
+    ],
+    [
+     34.0,
+     -15.5
+    ],
+    [
+     31.0,
+     -19.0
+    ],
+    [
+     31.5,
+     -24.5
+    ],
+    [
+     32.0,
+     -27.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "A. obesum et A. multiflorum sont faciles à confondre (Plaizier).",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Adenium multiflorum",
+    "u": "https://pza.sanbi.org/node/9657"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Adenium",
+    "u": "https://pza.sanbi.org/adenium"
+   },
+   {
+    "t": "Plaizier – révision d’Adenium (WUR)",
+    "u": "https://edepot.wur.nl/287586"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adenium",
+  "nom": "swazicum",
+  "auteur": "Stapf",
+  "ex_genre": "",
+  "couleur": "#e8a0b8",
+  "badges": [
+   "Lis impala d’été",
+   "En danger"
+  ],
+  "resume": "Le « lis impala d’été » d’Eswatini, petit Adenium jusqu’à 0,7 m ; en danger dans son pays à cause de l’agriculture, des barrages et de la collecte.",
+  "botanique": [
+   [
+    "Port",
+    "Jusqu’à 0,7 m"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Eswatini, Afrique du Sud et Mozambique",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     31.8,
+     -26.8
+    ],
+    [
+     32.3,
+     -26.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Adenium obesum subsp. swazicum",
+  "classement": "En danger en Eswatini, protégé par la loi.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – genre Adenium",
+    "u": "https://pza.sanbi.org/genus/adenium"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Adenium",
+    "u": "https://pza.sanbi.org/adenium"
+   },
+   {
+    "t": "Wikiwand – Adenium obesum",
+    "u": "https://wikiwand.com/en/articles/Adenium_obesum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adenium",
+  "nom": "boehmianum",
+  "auteur": "Schinz",
+  "ex_genre": "",
+  "couleur": "#f7d9e3",
+  "badges": [
+   "Poison des Herero",
+   "Namibie"
+  ],
+  "resume": "Adenium surtout namibien, aux fleurs proches de swazicum mais aux feuilles plus larges vert-gris pâle ; son nom herero, ouzuwo, signifie « poison ».",
+  "botanique": [
+   [
+    "Feuilles",
+    "Plus larges, vert grisâtre pâle"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie (plus forte concentration), Botswana, Zambie, Angola",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     15.0,
+     -18.5
+    ],
+    [
+     21.0,
+     -18.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Adenium obesum subsp. boehmianum",
+  "classement": "En danger au Botswana, vulnérable en Zambie, faible risque en Namibie.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Adenium",
+    "u": "https://pza.sanbi.org/adenium"
+   },
+   {
+    "t": "Llifle – Adenium arabicum (groupe obesum)",
+    "u": "https://llifle.com/Encyclopedia/PLANT/Family/Apocynaceae/111/Adenium_arabicum"
+   },
+   {
+    "t": "Llifle – Adenium boehmianum",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Apocynaceae/106/Adenium_boehmianum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adenium",
+  "nom": "oleifolium",
+  "auteur": "Stapf",
+  "ex_genre": "",
+  "couleur": "#e8a0b8",
+  "badges": [
+   "Souche souterraine",
+   "Feuilles étroites"
+  ],
+  "resume": "Petit Adenium de 12 à 40 cm sur une souche souterraine, aux longues feuilles étroites souvent pliées le long de la nervure.",
+  "botanique": [
+   [
+    "Port",
+    "Sous-arbrisseau de 12 à 40 cm, souche souterraine"
+   ],
+   [
+    "Feuilles",
+    "Longues, étroites, souvent pliées"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Botswana, Namibie et Afrique du Sud",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     22.0,
+     -24.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Adenium obesum subsp. oleifolium",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Llifle – Adenium arabicum (groupe obesum)",
+    "u": "https://llifle.com/Encyclopedia/PLANT/Family/Apocynaceae/111/Adenium_arabicum"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Adenium",
+    "u": "https://pza.sanbi.org/adenium"
+   },
+   {
+    "t": "Plaizier – révision d’Adenium (WUR)",
+    "u": "https://edepot.wur.nl/287586"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adenium",
+  "nom": "socotranum",
+  "auteur": "Vierh.",
+  "ex_genre": "",
+  "couleur": "#e05a7a",
+  "badges": [
+   "Géant",
+   "Socotra"
+  ],
+  "resume": "Le géant du genre, endémique de Socotra : un tronc conique massif de plusieurs mètres et jusqu’à 2,4 m de diamètre, comme un baobab miniature.",
+  "botanique": [
+   [
+    "Port",
+    "Caudex conique massif, plusieurs mètres de haut, jusqu’à 2,4 m de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Île de Socotra (Yémen)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     53.9,
+     12.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Adenium obesum subsp. socotranum",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Llifle – Adenium arabicum (groupe obesum)",
+    "u": "https://llifle.com/Encyclopedia/PLANT/Family/Apocynaceae/111/Adenium_arabicum"
+   },
+   {
+    "t": "Wikiwand – Adenium obesum",
+    "u": "https://wikiwand.com/en/articles/Adenium_obesum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Adenium",
+  "nom": "arabicum",
+  "auteur": "Balf.f.",
+  "ex_genre": "",
+  "couleur": "#e05a7a",
+  "badges": [
+   "Caudex trapu",
+   "Arabie"
+  ],
+  "resume": "Proche d’obesum, mais au caudex massif plus trapu et aux grandes feuilles épaisses et charnues.",
+  "botanique": [
+   [
+    "Caudex",
+    "Massif, trapu"
+   ],
+   [
+    "Feuilles",
+    "Grandes, épaisses, charnues"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Yémen et Arabie saoudite",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     43.9,
+     15.1
+    ],
+    [
+     42.5,
+     18.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Adenium obesum subsp. arabicum",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Llifle – Adenium obesum",
+    "u": "https://www.llifle.com/Encyclopedia/PLANT/Family/Apocynaceae/116/Adenium_obesum"
+   },
+   {
+    "t": "Llifle – Adenium arabicum (groupe obesum)",
+    "u": "https://llifle.com/Encyclopedia/PLANT/Family/Apocynaceae/111/Adenium_arabicum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
