@@ -282,5 +282,361 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "hahniana",
+  "auteur": "Werderm. 1929",
+  "ex_genre": "",
+  "couleur": "#c03a5a",
+  "badges": [
+   "Vieille dame",
+   "Quasi menacée"
+  ],
+  "resume": "La « vieille dame » : Mammillaria qui forme vite de grosses touffes, couverte de longs poils axillaires blancs et de 20–30 radiales ; couronne de fleurs rouge pourpre.",
+  "botanique": [
+   [
+    "Port",
+    "Têtes en grosses touffes, croissance rapide"
+   ],
+   [
+    "Épines",
+    "20–30 radiales, une centrale (rarement plus) ; longs poils axillaires blancs"
+   ],
+   [
+    "Fleur",
+    "Rouge pourpré (blanche chez la forme albiflora horticole)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre du Mexique : Querétaro, Guanajuato, Tamaulipas",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -99.9,
+     20.9
+    ],
+    [
+     -100.6,
+     21.1
+    ],
+    [
+     -99.2,
+     23.7
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Quasi menacée (UICN). Sous-espèces bravoae, mendeliana (2–4 centrales, fleurs rose pâle), woodsii ; var. giselana et werdermanniana. Award of Garden Merit.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria hahniana",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/22358/Mammillaria_hahniana"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria hahniana",
+    "u": "https://en.wikipedia.org/wiki/Mammillaria_hahniana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "geminispina",
+  "auteur": "Haw. 1824",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Épines jumelles",
+   "AGM"
+  ],
+  "resume": "Mammillaria à « épines jumelles » : touffes blanches de têtes couvertes de radiales blanches et de centrales souvent par deux ; espèce cultivée de longue date.",
+  "botanique": [
+   [
+    "Épines",
+    "Radiales blanches ; centrales par paires (geminispina)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre et nord-est du Mexique jusqu’au Veracruz",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -99.0,
+     21.5
+    ],
+    [
+     -98.5,
+     20.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Cactus geminispinus ; Mammillaria toaldoae",
+  "classement": "Série Leucocephalae. Sous-espèces geminispina et leucocentra. Décrite par Haworth en 1824. Award of Garden Merit.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Mammillaria geminispina",
+    "u": "https://powo.science.kew.org/taxon/134612-1"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria geminispina",
+    "u": "https://wikipedia.com/wiki/Mammillaria_geminispina"
+   },
+   {
+    "t": "Wikispecies – Mammillaria geminispina",
+    "u": "https://species.wikimedia.org/wiki/Mammillaria_geminispina"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "carmenae",
+  "auteur": "Castañeda 1953",
+  "ex_genre": "",
+  "couleur": "#f2c0cf",
+  "badges": [
+   "Aire minuscule",
+   "Lasiacanthae"
+  ],
+  "resume": "Petite Mammillaria globuleuse ou ovoïde, solitaire ou en touffes, aux aisselles laineuses et sétacées ; connue d’une aire de moins de 100 km² au Tamaulipas.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à ovoïde, 4–10 cm de haut, 3–5 cm de diamètre, sans latex"
+   ],
+   [
+    "Tubercules",
+    "Coniques, aisselles laineuses et sétacées"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, Tamaulipas : entre Ciudad Victoria et Jaumave",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -99.3,
+     23.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Escobariopsis carmenae (Castañeda) Doweld",
+  "classement": "Découverte en 1953 par Marcelino Castañeda près du ranch La Reja et dédiée à sa femme Carmen ; perdue en culture puis retrouvée par Alfred Lau en 1977. Déclin dû à la récolte illégale. Série Lasiacanthae. Forme albiflora.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria carmenae",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20921/Mammillaria_carmenae"
+   },
+   {
+    "t": "Wikispecies – Mammillaria carmenae",
+    "u": "https://species.wikimedia.org/wiki/Mammillaria_carmenae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "theresae",
+  "auteur": "Cutak 1967",
+  "ex_genre": "",
+  "couleur": "#c03a8e",
+  "badges": [
+   "Fleur en crocus",
+   "CITES"
+  ],
+  "resume": "Petite Mammillaria géophyte vert olive teinté de magenta, aux épines plumeuses caractéristiques et aux grandes fleurs roses en crocus, longuement tubulaires ; endémique de la Sierra de Coneto.",
+  "botanique": [
+   [
+    "Tige",
+    "Subglobuleuse à cylindrique, jusqu’à 4 cm de haut, 1–3 cm de diamètre, vert olive teinté de rouge magenta"
+   ],
+   [
+    "Fleur",
+    "Rose, en entonnoir, 3,5 cm de diamètre, tube jusqu’à 5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, Durango : Sierra de Coneto",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -104.8,
+     24.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mammillaria saboae var. theresae",
+  "classement": "Découverte en 1966/67 par Theresa et John Bock. En danger : habitat touché par l’élargissement d’une route et les prélèvements. Groupe de M. saboae, moins facile que la moyenne des Mammillaria.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Mammillaria theresae",
+    "u": "https://cactus-art.biz/schede/MAMMILLARIA/Mammillaria_theresae/Mammillaria_theresae/Mammillaria_theresae.htm"
+   },
+   {
+    "t": "Cactus Art – catalogue Mammillaria theresae",
+    "u": "https://www.cactus-art.biz/catalog/en/Mammillaria-theresae"
+   },
+   {
+    "t": "Étude de conservation de M. theresae (Durango)",
+    "u": "https://archive.org/download/biostor-158278/biostor-158278.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "vetula",
+  "auteur": "Mart. 1832",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Dé à coudre",
+   "Touffes"
+  ],
+  "resume": "La « Mammillaria dé à coudre » : petites tiges cylindriques en touffes denses, couvertes d’épines blanches, dont les rejets se détachent facilement chez la subsp. gracilis.",
+  "botanique": [
+   [
+    "Tiges",
+    "Globuleuses à cylindriques, bleu-vert brillant, jusqu’à 10 cm × 4 cm (subsp. gracilis : 13 cm × 1–3 cm)"
+   ],
+   [
+    "Épines",
+    "11–16 radiales blanches raides de 3–8 mm, 0–5 centrales"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Hidalgo, Guanajuato, Querétaro",
+   "altitude": "",
+   "milieu": "Broussailles sèches et pentes rocheuses, souvent en colonies",
+   "points": [
+    [
+     -99.2,
+     20.5
+    ],
+    [
+     -100.2,
+     21.0
+    ],
+    [
+     -99.9,
+     20.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mammillaria gracilis ; M. fragilis ; M. vetula subsp. gracilis",
+  "classement": "Vetula = « petite vieille ». Sous-espèces vetula et gracilis (rejets plus faciles à détacher).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria vetula",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9162/Cactus_vetulus"
+   },
+   {
+    "t": "NC State Extension – Mammillaria vetula",
+    "u": "https://plants.ces.ncsu.edu/plants/mammillaria-gracilis/"
+   },
+   {
+    "t": "NParks Singapour – Mammillaria vetula subsp. gracilis",
+    "u": "https://nparks.gov.sg/florafaunaweb/flora/6/2/6225"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "longimamma",
+  "auteur": "DC. 1828",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Longs tubercules",
+   "Dolichothele"
+  ],
+  "resume": "Mammillaria aux tubercules très longs et charnus, du sous-genre Dolichothele ; espèce du nord-est du Mexique décrite par De Candolle en 1828.",
+  "botanique": [
+   [
+    "Tubercules",
+    "Très longs (longimamma)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Mexique jusqu’au Veracruz",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -99.0,
+     21.5
+    ],
+    [
+     -99.5,
+     20.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Dolichothele longimamma ; Neomammillaria longimamma ; Mammillaria uberiformis ; M. hexacentra",
+  "classement": "Sous-genre Dolichothele, section Longimammae. Var. uberiformis souvent citée.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Mammillaria longimamma",
+    "u": "https://powo.science.kew.org/taxon/134775-1"
+   },
+   {
+    "t": "Wikispecies – Mammillaria longimamma",
+    "u": "https://species.wikimedia.org/wiki/Mammillaria_longimamma"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
