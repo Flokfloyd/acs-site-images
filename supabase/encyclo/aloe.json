@@ -142,5 +142,79 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aloe",
+  "nom": "arborescens",
+  "auteur": "Mill.",
+  "ex_genre": "",
+  "couleur": "#e05a3a",
+  "badges": [
+   "Aloès candélabre",
+   "Très répandu"
+  ],
+  "resume": "L’« aloès des falaises » (krantz aloe) : arbuste très ramifié de 2–3 m aux rosettes gris-vert à dents pâles, l’un des aloès les plus répandus du sud-est de l’Afrique.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste à têtes multiples, 2–3 m"
+   ],
+   [
+    "Feuilles",
+    "Gris-vert, en rosettes, dents marginales pâles bien visibles"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-est de l’Afrique : de la péninsule du Cap le long des côtes sud et est, jusqu’au Mozambique, au Zimbabwe et au Malawi",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     18.4,
+     -34.1
+    ],
+    [
+     25.6,
+     -33.9
+    ],
+    [
+     31.0,
+     -29.8
+    ],
+    [
+     32.6,
+     -25.9
+    ],
+    [
+     32.7,
+     -19.0
+    ],
+    [
+     35.0,
+     -15.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Aloe mutabilis",
+  "classement": "Malgré son nom (« qui devient arbre »), c’est un grand arbuste ; il a pourtant un numéro d’arbre national sud-africain (28.1). S’hybride avec de nombreux aloès ; usages médicinaux variés.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Aloe arborescens",
+    "u": "https://pza.sanbi.org/node/9690"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – genre Aloe",
+    "u": "https://pza.sanbi.org/genus/aloe?page=8"
+   },
+   {
+    "t": "Bradleya 30 (2012) – taxonomie d’Aloe arborescens",
+    "u": "https://repository.up.ac.za/bitstreams/f7e6deaa-4c78-4f46-93bb-59aa6256860a/download"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

@@ -148,5 +148,175 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Haworthia",
+  "nom": "truncata",
+  "auteur": "Schönland",
+  "ex_genre": "",
+  "couleur": "#6f8f5a",
+  "badges": [
+   "Dents de cheval",
+   "Vulnérable"
+  ],
+  "resume": "Les « dents de cheval » : miniature dont les feuilles épaisses, tronquées net au sommet par une fenêtre translucide, sont alignées sur deux rangs ; petites fleurs blanches à la fin du printemps.",
+  "botanique": [
+   [
+    "Rosette",
+    "Acaule, 25–40 × 10–15 mm, généralement solitaire"
+   ],
+   [
+    "Feuilles",
+    "Distiques, épaisses (env. 15 × 5 mm), tronquées (truncata)"
+   ],
+   [
+    "Racines",
+    "Charnues, superficielles"
+   ],
+   [
+    "Fleur",
+    "Blanche, sur tige grêle de 15–20 cm, fin du printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Petit Karoo, Cap-Occidental (région d’Oudtshoorn et Calitzdorp)",
+   "altitude": "",
+   "milieu": "Région à pluies d’hiver du Petit Karoo",
+   "points": [
+    [
+     22.2,
+     -33.6
+    ],
+    [
+     21.7,
+     -33.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Haworthia truncata var. maughanii (souvent H. maughanii)",
+  "classement": "Vulnérable : collecte, changements d’usage des terres et même les autruches. Var. maughanii à l’ouest, var. tenuis ; cultivar ‘Lime Green’.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Haworthia truncata var. truncata",
+    "u": "https://pza.sanbi.org/node/10369"
+   },
+   {
+    "t": "SANBI Biodiversity Advisor – Haworthia truncata",
+    "u": "https://biodiversityadvisor.sanbi.org/search/detail/5c5668ef-f3d8-4118-af23-a64cbac457b4"
+   },
+   {
+    "t": "Wikipédia (en) – Haworthia truncata",
+    "u": "https://Www.wikipedia.org/wiki/Haworthia_truncata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Haworthia",
+  "nom": "retusa",
+  "auteur": "(L.) Duval",
+  "ex_genre": "",
+  "couleur": "#8fbf7a",
+  "badges": [
+   "Fenêtres",
+   "Riversdale"
+  ],
+  "resume": "Haworthia à feuilles « rétuses », recourbées et terminées par une large fenêtre translucide, endémique d’une très petite zone autour de Riversdale.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Rétuses : extrémité recourbée et aplatie en fenêtre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Cap-Occidental : petite zone autour de Riversdale",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     21.25,
+     -34.1
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Groupe des haworthias rétuses avec H. pygmaea, H. mirabilis, H. emelyae, H. mutica, H. magnifica… Fleur à tube triangulaire, propre au genre Haworthia au sens strict.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Haworthia retusa",
+    "u": "https://Www.Wikipedia.org/wiki/Haworthia_retusa"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – genre Haworthia",
+    "u": "https://pza.sanbi.org/node/12339"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Haworthia",
+  "nom": "cooperi",
+  "auteur": "Baker",
+  "ex_genre": "",
+  "couleur": "#9bd3a0",
+  "badges": [
+   "Fenêtres",
+   "13 variétés"
+  ],
+  "resume": "Haworthia très diverse du Cap-Oriental, aux feuilles translucides striées vers la pointe, parfois entièrement transparentes ; 13 variétés reconnues.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Stries translucides à l’extrémité, parfois pointe entière transparente"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Oriental (montagnes du Cap, Baviaanskloof, Kouga…)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     24.2,
+     -33.6
+    ],
+    [
+     24.0,
+     -33.8
+    ],
+    [
+     25.6,
+     -33.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Catevala cooperi (Baker) Kuntze",
+  "classement": "Variétés cooperi, dielsiana, doldii, gordoniana, gracilis, isabellae, leightonii, picturata (falaises du Baviaanskloof), pilifera, tenera, truncata, venusta…",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Haworthia cooperi",
+    "u": "https://www.wikipedia.com/wiki/Haworthia_cooperi"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Haworthia cooperi var. picturata",
+    "u": "https://pza.sanbi.org/node/12491"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Haworthia (liste des espèces)",
+    "u": "https://pza.sanbi.org/taxonomy/term/5594"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
