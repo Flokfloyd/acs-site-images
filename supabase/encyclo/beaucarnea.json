@@ -1,0 +1,64 @@
+[
+ {
+  "genre": "Beaucarnea",
+  "nom": "recurvata",
+  "auteur": "(K.Koch & Fintelm.) Lem. 1861",
+  "ex_genre": "",
+  "couleur": "#f2e6a0",
+  "badges": [
+   "Pied d’éléphant",
+   "Arbre à caudex"
+  ],
+  "resume": "Le « pied d’éléphant » ou palmier-bouteille, le plus cultivé de son groupe : un arbre au tronc conique massif, des forêts tropicales sèches de l’est du Mexique.",
+  "botanique": [
+   [
+    "Tronc",
+    "Conique, massif, très épais (surtout à Oaxaca), souvent couvert de lichens, mousses et épiphytes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Oaxaca, Puebla, San Luis Potosí, Tamaulipas, Veracruz",
+   "altitude": "",
+   "milieu": "Forêts tropicales sèches, avec Bursera et Neobuxbaumia",
+   "points": [
+    [
+     -96.7,
+     17.1
+    ],
+    [
+     -97.9,
+     18.9
+    ],
+    [
+     -99.0,
+     22.0
+    ],
+    [
+     -98.8,
+     23.7
+    ],
+    [
+     -96.9,
+     19.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Nolina recurvata",
+  "classement": "",
+  "sources": [
+   {
+    "t": "POWO – Beaucarnea recurvata",
+    "u": "https://powo.science.kew.org/taxon/531735-1"
+   },
+   {
+    "t": "Explore Life on Earth – Beaucarnea",
+    "u": "https://explorelifeonearth.org/beaucarnea.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

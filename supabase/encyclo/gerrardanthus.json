@@ -1,0 +1,43 @@
+[
+ {
+  "genre": "Gerrardanthus",
+  "nom": "macrorhizus",
+  "auteur": "Harv. ex Benth. & Hook.f.",
+  "ex_genre": "",
+  "couleur": "#dfe7c4",
+  "badges": [
+   "Caudex",
+   "Cucurbitacée"
+  ],
+  "resume": "Cucurbitacée grimpante à gros caudex, l’une des deux espèces du genre en Afrique du Sud ; elle se distingue de G. tomentosus par ses trois styles.",
+  "botanique": [
+   [
+    "Fleur",
+    "Trois styles (un seul chez G. tomentosus)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Récolté pour la médecine traditionnelle, comme son proche parent G. tomentosus.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Gerrardanthus tomentosus",
+    "u": "https://pza.sanbi.org/node/12399"
+   },
+   {
+    "t": "JSTOR Global Plants – Gerrardanthus macrorhizus",
+    "u": "https://plants.jstor.org/compilation/Gerrardanthus.macrorhizus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

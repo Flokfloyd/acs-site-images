@@ -1,0 +1,72 @@
+[
+ {
+  "genre": "Fockea",
+  "nom": "edulis",
+  "auteur": "(Thunb.) K.Schum. 1895",
+  "ex_genre": "",
+  "couleur": "#dfe7c4",
+  "badges": [
+   "Caudex",
+   "Grimpante"
+  ],
+  "resume": "Caudex gris couvert de petites verrues, jusqu’à 60 cm de diamètre, enterré en partie dans la nature, d’où partent des tiges grimpantes fines jusqu’à 4 m ; petites fleurs blanc verdâtre légèrement parfumées.",
+  "botanique": [
+   [
+    "Caudex",
+    "Gris, verruqueux, jusqu’à 60 cm ; plus rapide quand il est enterré"
+   ],
+   [
+    "Tiges",
+    "Volubiles, fines, jusqu’à 4 m"
+   ],
+   [
+    "Fleur",
+    "Blanc verdâtre, petite, légèrement parfumée, à grand calice en araignée ; pollinisée par des drosophiles"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : provinces du Cap jusqu’au KwaZulu-Natal",
+   "altitude": "",
+   "milieu": "Zones chaudes et sèches, savane sèche, pentes rocheuses",
+   "points": [
+    [
+     25.8,
+     -33.3
+    ],
+    [
+     26.2,
+     -32.7
+    ],
+    [
+     30.0,
+     -29.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Pergularia edulis Thunb. ; Chymocormus edulis ; Fockea glabra ; F. cylindrica",
+  "classement": "Décrit par Thunberg en 1794 (Pergularia edulis), renommé par Schumann en 1895. Son latex serait toxique.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Fockea edulis",
+    "u": "https://www.wikipedia.com/wiki/Fockea_edulis"
+   },
+   {
+    "t": "Kumbula Nursery – Fockea edulis",
+    "u": "https://kumbulanursery.co.za/node/368"
+   },
+   {
+    "t": "JungleDragon – Fockea edulis",
+    "u": "https://www.jungledragon.com/specie/39633/mountain_kambroo.html"
+   },
+   {
+    "t": "Wikipédia (en) – Fockea",
+    "u": "https://EN.wikipedia.com/wiki/Fockea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

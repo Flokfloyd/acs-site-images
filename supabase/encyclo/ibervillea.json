@@ -1,0 +1,48 @@
+[
+ {
+  "genre": "Ibervillea",
+  "nom": "sonorae",
+  "auteur": "(S.Watson) Greene",
+  "ex_genre": "",
+  "couleur": "#dfe7c4",
+  "badges": [
+   "Caudex",
+   "Rare"
+  ],
+  "resume": "Cucurbitacée rare du nord-ouest du Mexique, dont le caudex peut atteindre près d’un mètre de diamètre chez les très vieux sujets ; dormante presque toute l’année, elle sort des tiges grimpantes avec les pluies.",
+  "botanique": [
+   [
+    "Caudex",
+    "Jusqu’à environ 90 cm chez les très vieux sujets"
+   ],
+   [
+    "Cycle",
+    "Repos une grande partie de l’année ; tiges grimpantes avec les pluies saisonnières"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest du Mexique",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -110.9,
+     29.1
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Ses racines servent depuis des siècles à des remèdes contre le diabète.",
+  "sources": [
+   {
+    "t": "U.S. Botanic Garden – Ibervillea sonorae",
+    "u": "https://webarchive.library.unt.edu/eot2008/20090101090529/http://www.usbg.gov/plant-collections/conservation/Ibervillea-sonorae.cfm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

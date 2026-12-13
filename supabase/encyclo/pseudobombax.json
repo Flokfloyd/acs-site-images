@@ -1,0 +1,52 @@
+[
+ {
+  "genre": "Pseudobombax",
+  "nom": "palmeri",
+  "auteur": "(S.Watson) Dugand 1943",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Fleur en blaireau",
+   "Sonora"
+  ],
+  "resume": "Le cuajilote : petit arbre au tronc et aux branches semi-succulents, à l’écorce en plaques, dont les fleurs en « blaireau de rasage » apparaissent en mars.",
+  "botanique": [
+   [
+    "Tronc",
+    "Semi-succulent, écorce en plaques"
+   ],
+   [
+    "Fleur",
+    "Petits pétales et nombreuses grandes étamines (forme de blaireau), en mars"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : sud du Sonora (environs d’Álamos)",
+   "altitude": "",
+   "milieu": "Limite haute de la forêt tropicale caducifoliée et chênaie basse, berges rocheuses",
+   "points": [
+    [
+     -108.93,
+     27.02
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Bombax palmeri S.Watson",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Arizona-Sonora Desert Museum – Pseudobombax palmeri",
+    "u": "https://www.desertmuseum.org/programs/alamos_trees_psepal.php?print=y"
+   },
+   {
+    "t": "Wikispecies – Pseudobombax palmeri",
+    "u": "https://species.wikimedia.org/wiki/Pseudobombax_palmeri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

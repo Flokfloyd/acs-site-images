@@ -1,0 +1,48 @@
+[
+ {
+  "genre": "Sinningia",
+  "nom": "leucotricha",
+  "auteur": "(Hoehne) H.E.Moore 1973",
+  "ex_genre": "",
+  "couleur": "#e8963a",
+  "badges": [
+   "Tubercule",
+   "Rupicole"
+  ],
+  "resume": "Sinningia à tubercule vivant sur les rochers, du Paraná au Brésil, dans un biome tropical à saison sèche.",
+  "botanique": [
+   [
+    "Port",
+    "Lithophyte à tubercule"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Paraná",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -50.0,
+     -24.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "La plupart des Sinningia ont un tubercule pérenne et des tiges fleuries annuelles.",
+  "sources": [
+   {
+    "t": "POWO – Sinningia leucotricha",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:237094-2"
+   },
+   {
+    "t": "Chautems et al. (2019), Candollea – Sinningia",
+    "u": "https://doi.org/10.15553/c2019v741a5"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
