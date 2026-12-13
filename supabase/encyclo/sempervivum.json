@@ -7,7 +7,7 @@
   "couleur": "#e05a8a",
   "badges": [
    "Joubarbe toile d’araignée",
-   "Rustique"
+   "Montagnes"
   ],
   "resume": "La « joubarbe toile d’araignée » : petites rosettes vertes teintées de rouge violacé, reliées d’un feutrage de poils blancs comme une toile ; fleurs rose vif en été.",
   "botanique": [
@@ -56,9 +56,7 @@
     ]
    ]
   },
-  "culture": {
-   "froid": "Plante de haute montagne, rustique en pleine terre ; sol très drainant."
-  },
+  "culture": {},
   "synonymes": "Sempervivum doellianum ; S. heterotrichum ; S. sanguineum",
   "classement": "Très variable. Sous-espèce tomentosum. Protégée localement. Award of Garden Merit (espèce et subsp. tomentosum).",
   "sources": [
@@ -91,7 +89,7 @@
   "couleur": "#c03a5a",
   "badges": [
    "Joubarbe des toits",
-   "Rustique"
+   "Europe"
   ],
   "resume": "La « joubarbe des toits » : grandes rosettes de feuilles charnues, sur des tiges fleuries de 10 à 60 cm ; plantée depuis toujours sur les toits et les vieux murs.",
   "botanique": [
@@ -124,9 +122,7 @@
     ]
    ]
   },
-  "culture": {
-   "froid": "Très rustique en pleine terre, au soleil, sol drainé."
-  },
+  "culture": {},
   "synonymes": "Sempervivum alpinum",
   "classement": "Avec S. montanum et S. arachnoideum, la plus répandue des Alpes. Ancienne plante médicinale ; on la croyait capable de protéger la maison de la foudre. Le genre compte une quarantaine d’espèces, du Maroc à l’Iran.",
   "sources": [
