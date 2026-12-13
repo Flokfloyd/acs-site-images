@@ -181,6 +181,8 @@ export default function FichesAdmin() {
                                 <input list="acs-fiches-familles" value={f.famille || ""} disabled={f.categorie !== "Succulentes"} placeholder={f.categorie === "Succulentes" ? "Ex. Crassulacées" : "Pour « Autres succulentes »"} onChange={(e) => maj({ famille: e.target.value })} style={{ ...champ, opacity: f.categorie === "Succulentes" ? 1 : 0.5 }} />
                                 <datalist id="acs-fiches-familles">{familles.map((x) => <option key={x} value={x} />)}</datalist></label>
                         </div>
+                        <label style={{ display: "flex", flexDirection: "column", gap: 4 }}><span style={etiq}>Présentation dans l’encyclopédie (adhérents) : deux ou trois phrases sur le genre</span>
+                            <textarea value={f.note || ""} onChange={(e) => maj({ note: e.target.value })} rows={3} style={{ ...champ, height: "auto", padding: "8px 10px", lineHeight: 1.5, resize: "vertical" }} /></label>
                     </section>
 
                     {/* 2 · sur la carte */}
@@ -270,9 +272,161 @@ export default function FichesAdmin() {
                             </div>
                         </div>
                     </section>
+                    {selNom && <FichesEspeces genre={selNom} liste={listeEsp} />}
                     <p style={{ ...muted, fontSize: 12 }}>« Enregistrer » met la carte du site à jour pour tous les visiteurs.{f.modifie_le && selNom ? <> Dernière modification : {dateFr(f.modifie_le)}{f.modifie_par ? ` par ${f.modifie_par}` : ""}</> : null}{versions > 0 && <> · <button onClick={revenir} style={{ padding: 0, background: "none", border: "none", color: accent, font: "inherit", textDecoration: "underline", cursor: "pointer" }}>Revenir à la version précédente</button></>}</p>
                 </div>}
             </div>
         </div>
+    )
+}
+
+
+// ---------- 6 · fiches espèces de l'encyclopédie (adhérents) ----------
+type FE = {
+    id?: string; genre: string; nom: string; auteur: string; ex_genre: string; couleur: string; badges: string[]; resume: string; botanique: [string, string][]; formes: string
+    repartition: { texte?: string; altitude?: string; milieu?: string; points?: [number, number][] }; culture: Record<string, any>; synonymes: string; classement: string
+    sources: { t: string; u?: string }[]; photo?: { url: string; credit?: string } | null; courte: boolean; publie: boolean; modifie_le?: string; modifie_par?: string
+}
+const feVide = (genre: string, nom: string): FE => ({ genre, nom, auteur: "", ex_genre: "", couleur: "", badges: [], resume: "", botanique: [["Port", ""], ["Côtes", ""], ["Épines", ""], ["Fleur", ""]], formes: "", repartition: { texte: "", altitude: "", milieu: "", points: [] }, culture: {}, synonymes: "", classement: "", sources: [], photo: null, courte: false, publie: false })
+const CULT_CH: [string, string][] = [["expo", "Exposition"], ["eau", "Arrosage"], ["hiver", "Hiver"], ["sol", "Substrat"], ["engrais", "Engrais"], ["multi", "Multiplication"], ["froid", "Froid (si les sources divergent)"]]
+const epi = (s: string) => String(s || "").replace(/\s*\(.*\)\s*$/, "").trim()
+
+function FichesEspeces({ genre, liste }: { genre: string; liste: string[] }) {
+    const client = sb()!
+    const [fiches, setFiches] = React.useState<FE[] | null>(null)
+    const [ed, setEd] = React.useState<FE | null>(null)
+    const [modif, setModif] = React.useState(false)
+    const [msg, setMsg] = React.useState<{ t: string; err: boolean } | null>(null)
+    const svg = React.useRef<SVGSVGElement>(null)
+    const charger = React.useCallback(async () => { const { data } = await client.from("fiches_especes").select("*").eq("genre", genre).order("nom"); setFiches((data || []) as FE[]) }, [genre])
+    React.useEffect(() => { setEd(null); setMsg(null); charger() }, [genre])
+    const noms = Array.from(new Set([...liste.map(epi).filter(Boolean), ...(fiches || []).map((x) => x.nom)])).sort((a, b) => a.localeCompare(b, "fr"))
+    const ouvrir = (nom: string) => {
+        if (modif && !window.confirm("La fiche en cours n’est pas enregistrée. Continuer ?")) return
+        const f = (fiches || []).find((x) => x.nom === nom); const ex = (liste.find((x) => epi(x) === nom)?.match(/\((.*)\)\s*$/) || [])[1] || ""
+        setEd(f ? JSON.parse(JSON.stringify(f)) : { ...feVide(genre, nom), ex_genre: ex }); setModif(false); setMsg(null)
+    }
+    const m = (p: Partial<FE>) => { setEd((x) => (x ? { ...x, ...p } : x)); setModif(true) }
+    const mr = (p: Partial<FE["repartition"]>) => m({ repartition: { ...(ed!.repartition || {}), ...p } })
+    const mc = (k: string, v: any) => m({ culture: { ...(ed!.culture || {}), [k]: v } })
+    const enregistrer = async () => {
+        if (!ed) return
+        const nom = ed.nom.trim(); if (!nom) return setMsg({ t: "Le nom de l’espèce est vide.", err: true })
+        const cult: Record<string, any> = {}
+        for (const [k] of CULT_CH) if (String(ed.culture?.[k] || "").trim()) cult[k] = String(ed.culture[k]).trim()
+        const plus = (ed.culture?.plus || []).map((x: string) => x.trim()).filter(Boolean); if (plus.length) cult.plus = plus
+        const row: any = { ...ed, nom, culture: cult, badges: ed.badges.map((x) => x.trim()).filter(Boolean), botanique: ed.botanique.filter(([k, v]) => k.trim() && v.trim()), sources: ed.sources.filter((x) => x.t.trim()), photo: ed.photo?.url?.trim() ? ed.photo : null }
+        delete row.modifie_le; delete row.modifie_par
+        const r = ed.id ? await client.from("fiches_especes").update(row).eq("id", ed.id).select().single() : await client.from("fiches_especes").insert(row).select().single()
+        if (r.error) return setMsg({ t: r.error.message, err: true })
+        await charger(); setEd(r.data as FE); setModif(false); setMsg({ t: row.publie ? "Fiche enregistrée et visible des adhérents." : "Brouillon enregistré (invisible des adhérents).", err: false })
+    }
+    const revenir = async () => {
+        if (!ed?.id) return
+        const { data } = await client.from("fiches_especes_versions").select("contenu,le").eq("fiche", ed.id).order("le", { ascending: false }).limit(1).maybeSingle()
+        if (!data) return setMsg({ t: "Aucune version précédente.", err: true })
+        if (!window.confirm(`Remettre la fiche telle qu’elle était le ${dateFr(data.le)} ?`)) return
+        const c = { ...data.contenu }; delete c.id; delete c.modifie_le; delete c.modifie_par
+        const r = await client.from("fiches_especes").update(c).eq("id", ed.id).select().single()
+        if (r.error) return setMsg({ t: r.error.message, err: true })
+        await charger(); setEd(r.data as FE); setModif(false); setMsg({ t: "Version précédente remise en place.", err: false })
+    }
+    const supprimer = async () => {
+        if (!ed?.id || !window.confirm(`Supprimer la fiche de ${genre} ${ed.nom} ? (une copie reste dans l’historique)`)) return
+        const r = await client.from("fiches_especes").delete().eq("id", ed.id)
+        if (r.error) return setMsg({ t: r.error.message, err: true })
+        await charger(); setEd(null); setModif(false); setMsg({ t: "Fiche supprimée.", err: false })
+    }
+    const cliqueCarte = (e: React.MouseEvent<SVGSVGElement>) => {
+        const el = svg.current; if (!el || !ed) return
+        const mx = el.getScreenCTM(); if (!mx) return
+        const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(mx.inverse())
+        mr({ points: [...(ed.repartition.points || []), versLonLat(p.x, p.y)] })
+    }
+    const zone = (t: string, v: string, set: (v: string) => void, rows = 3, place?: string) => (
+        <label style={{ display: "flex", flexDirection: "column", gap: 4 }}><span style={etiq}>{t}</span>
+            <textarea value={v || ""} rows={rows} placeholder={place} onChange={(e) => set(e.target.value)} style={{ ...champ, height: "auto", padding: "8px 10px", lineHeight: 1.5, resize: "vertical" }} /></label>)
+    const grille: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px 14px" }
+
+    return (
+        <section style={bloc}>
+            <span style={titreBloc}>6 · Fiches espèces de l’encyclopédie (adhérents)</span>
+            <p style={{ ...muted, fontSize: 13, margin: 0 }}>Chaque espèce peut avoir une fiche détaillée, lue par les adhérents connectés dans Cultiver › Encyclopédie. Sans fiche, l’espèce s’affiche quand même avec sa photo et ses observations iNaturalist. Les champs de culture laissés vides reprennent le conseil du genre.</p>
+            {fiches === null ? <p style={muted}>Chargement…</p> : (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {noms.map((n) => { const f = fiches.find((x) => x.nom === n), on = ed?.nom === n; return (
+                        <button key={n} onClick={() => ouvrir(n)} aria-pressed={on} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 10px", font: "inherit", fontSize: 13, cursor: "pointer", color: txt, background: on ? "var(--cb-rgba-155-189-138-0p18, rgba(155,189,138,0.18))" : "transparent", border: `1px solid ${on ? `var(--cl-C-accent, ${C.accent})` : ligne}` }}>
+                            <span style={{ fontFamily: serif, fontStyle: "italic" }}>{n}</span>
+                            <span style={{ fontSize: 11, color: f ? (f.publie ? accent : mute) : mute }}>{f ? (f.publie ? "fiche" : "brouillon") : "—"}</span>
+                        </button>) })}
+                    <button onClick={() => { const n = window.prompt("Nom de l’espèce (épithète seule, ex. « glaucum ») :"); if (n?.trim()) ouvrir(n.trim()) }} style={{ ...small(), padding: "6px 10px" }}>+ Autre espèce</button>
+                </div>)}
+            {msg && <div role="status" style={{ padding: "10px 14px", border: `1px solid ${msg.err ? `var(--cl-C-danger, ${C.danger})` : `var(--cl-C-accent, ${C.accent})`}`, fontSize: 14 }}>{msg.t}</div>}
+            {ed && <div style={{ display: "flex", flexDirection: "column", gap: 14, borderTop: `1px solid ${ligne}`, paddingTop: 14 }}>
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+                    <div style={{ fontFamily: serif, fontStyle: "italic", fontSize: 24 }}>{genre} {ed.nom}</div>
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                        <div role="group" aria-label="État" style={{ display: "flex", border: `1px solid ${ligne}` }}>
+                            {([[false, "Brouillon"], [true, "Publiée"]] as const).map(([v, t]) => <button key={t} aria-pressed={ed.publie === v} onClick={() => m({ publie: v })} style={{ height: 40, padding: "0 12px", border: "none", font: "inherit", fontSize: 13, cursor: "pointer", fontWeight: ed.publie === v ? 600 : 400, background: ed.publie === v ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: ed.publie === v ? `var(--ct-C-accentDark, ${C.accentDark})` : txt }}>{t}</button>)}
+                        </div>
+                        <button onClick={enregistrer} style={{ ...btn(), height: 40, padding: "0 16px", fontSize: 13 }}>Enregistrer la fiche</button>
+                    </div>
+                </div>
+                <div style={grille}>
+                    <Champ t="Auteur (ex. F.Ritter 1964)" v={ed.auteur} set={(v) => m({ auteur: v })} />
+                    <Champ t="Ancien genre (ex. ex Echinopsis)" v={ed.ex_genre} set={(v) => m({ ex_genre: v })} />
+                    <Champ t="Repères, séparés par des virgules" v={ed.badges.join(", ")} set={(v) => m({ badges: v.split(",") })} place="Ex. Facile, Fleur jaune" />
+                    <label style={{ display: "flex", flexDirection: "column", gap: 4 }}><span style={etiq}>Couleur de la fleur</span>
+                        <span style={{ display: "flex", gap: 6 }}><input type="color" value={ed.couleur || "#f4efe6"} onChange={(e) => m({ couleur: e.target.value })} style={{ width: 48, height: 40, padding: 0, border: `1px solid ${ligne}`, background: "transparent" }} /><button onClick={() => m({ couleur: "" })} style={{ ...small(), height: 40 }}>Aucune</button></span></label>
+                </div>
+                {zone("L’essentiel (deux lignes en tête de fiche)", ed.resume, (v) => m({ resume: v }), 3)}
+                <label style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13 }}><input type="checkbox" checked={ed.courte} onChange={(e) => m({ courte: e.target.checked })} style={{ width: 18, height: 18 }} />Fiche courte (peu de sources : seulement l’essentiel, la carte et la culture du genre)</label>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                    <span style={titreBloc}>Botanique</span>
+                    {ed.botanique.map(([k, v], i) => (
+                        <div key={i} style={{ display: "grid", gridTemplateColumns: "150px minmax(0,1fr) auto", gap: 6 }}>
+                            <input value={k} onChange={(e) => { const b = ed.botanique.map((x) => [...x] as [string, string]); b[i][0] = e.target.value; m({ botanique: b }) }} style={{ ...champ, height: 38 }} aria-label="Rubrique" />
+                            <input value={v} onChange={(e) => { const b = ed.botanique.map((x) => [...x] as [string, string]); b[i][1] = e.target.value; m({ botanique: b }) }} style={{ ...champ, height: 38 }} aria-label={k} />
+                            <button onClick={() => m({ botanique: ed.botanique.filter((_, j) => j !== i) })} aria-label="Retirer la ligne" style={{ ...small(), height: 38 }}>×</button>
+                        </div>))}
+                    <button onClick={() => m({ botanique: [...ed.botanique, ["", ""]] })} style={{ ...small(), alignSelf: "flex-start" }}>+ Ajouter une ligne</button>
+                    {zone("Formes et variétés (facultatif)", ed.formes, (v) => m({ formes: v }), 2)}
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
+                    <div style={{ flex: "1 1 320px", display: "flex", flexDirection: "column", gap: 6 }}>
+                        <span style={titreBloc}>Répartition</span>
+                        <svg ref={svg} viewBox="0 -16 1000 466" onClick={cliqueCarte} role="img" aria-label="Carte : cliquez pour placer un point" style={{ display: "block", width: "100%", height: "auto", background: "var(--cb-f6f0e6, #f6f0e6)", cursor: "crosshair" }}>
+                            <path d={COTE_MONDE} fill="none" stroke="rgba(29,22,18,0.45)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+                            {(ed.repartition.points || []).map(([lon, lat], i) => { const [x, y] = pt(lon, lat); return <circle key={i} cx={x} cy={y} r={8} fill="#3f6b2c" stroke="#fbf7ef" strokeWidth={3} style={{ cursor: "pointer" }} onClick={(e) => { e.stopPropagation(); mr({ points: (ed.repartition.points || []).filter((_, j) => j !== i) }) }}><title>Cliquer pour retirer</title></circle> })}
+                        </svg>
+                        <span style={{ fontSize: 12, color: mute }}>Cliquez pour placer les lieux cités par les sources (les observations iNaturalist s’ajoutent seules). Cliquez un point pour le retirer.</span>
+                    </div>
+                    <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: 10 }}>
+                        <Champ t="Où (provinces, régions)" v={ed.repartition.texte || ""} set={(v) => mr({ texte: v })} />
+                        <Champ t="Altitude" v={ed.repartition.altitude || ""} set={(v) => mr({ altitude: v })} />
+                        <Champ t="Milieu" v={ed.repartition.milieu || ""} set={(v) => mr({ milieu: v })} />
+                    </div>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    <span style={titreBloc}>Culture (vide = conseil du genre)</span>
+                    {zone("Points propres à l’espèce, un par ligne (affichés en gras en tête)", (ed.culture?.plus || []).join("\n"), (v) => mc("plus", v.split("\n")), 2)}
+                    <div style={grille}>{CULT_CH.map(([k, t]) => <Champ key={k} t={t} v={ed.culture?.[k] || ""} set={(v) => mc(k, v)} />)}</div>
+                </div>
+                <div style={grille}>
+                    <Champ t="Synonymes" v={ed.synonymes} set={(v) => m({ synonymes: v })} italique />
+                    <Champ t="Classement (avis des références)" v={ed.classement} set={(v) => m({ classement: v })} />
+                </div>
+                {zone("Sources, une par ligne : titre | lien", ed.sources.map((x) => x.u ? `${x.t} | ${x.u}` : x.t).join("\n"), (v) => m({ sources: v.split("\n").map((l) => { const [t, u] = l.split("|").map((x) => x.trim()); return { t: t || "", u: u || "" } }) }), 4, "Ex. Llifle – Acanthocalycium glaucum | https://llifle.com/…")}
+                <div style={grille}>
+                    <Champ t="Photo (facultatif : sinon iNaturalist) – adresse" v={ed.photo?.url || ""} set={(v) => m({ photo: { ...(ed.photo || { url: "" }), url: v } })} />
+                    <Champ t="Crédit de la photo" v={ed.photo?.credit || ""} set={(v) => m({ photo: { ...(ed.photo || { url: "" }), credit: v } })} />
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", fontSize: 12, color: mute }}>
+                    {ed.modifie_le && <span>Dernière modification : {dateFr(ed.modifie_le)}{ed.modifie_par ? ` par ${ed.modifie_par}` : ""}</span>}
+                    {ed.id && <button onClick={revenir} style={{ padding: 0, background: "none", border: "none", color: accent, font: "inherit", textDecoration: "underline", cursor: "pointer" }}>Revenir à la version précédente</button>}
+                    {ed.id && <button onClick={supprimer} style={{ padding: 0, background: "none", border: "none", color: `var(--ct-C-danger, ${C.danger})`, font: "inherit", textDecoration: "underline", cursor: "pointer" }}>Supprimer la fiche</button>}
+                </div>
+            </div>}
+        </section>
     )
 }

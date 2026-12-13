@@ -1,0 +1,305 @@
+// Encyclopedie.tsx — Cultiver › D'où viennent nos plantes › Encyclopédie (réservée aux adhérents connectés).
+// Chaque genre de la carte a sa page (données des fiches des genres) ; les espèces ont une fiche détaillée
+// quand elle a été rédigée (table « fiches_especes »). La photo et les observations viennent d'iNaturalist,
+// chargées à part : si iNaturalist ne répond pas, la fiche s'affiche quand même.
+import * as React from "react"
+import { sb } from "./AcsBase.tsx"
+import type { DonneesCarte } from "./CarteMonde.tsx"
+// les outils de carte sont passés par CarteMonde (pas d'import croisé entre les deux fichiers)
+type Outils = { COTE_MONDE: string; pt: (lon: number, lat: number) => [number, number]; MELANGES: string[] }
+
+export type FicheEspece = {
+    id?: string; genre: string; nom: string; auteur: string; ex_genre: string; couleur: string; badges: string[]; resume: string
+    botanique: [string, string][]; formes: string; repartition: { texte?: string; altitude?: string; milieu?: string; points?: [number, number][] }
+    culture: { expo?: string; eau?: string; hiver?: string; sol?: string; engrais?: string; multi?: string; froid?: string; plus?: string[] }
+    synonymes: string; classement: string; sources: { t: string; u?: string }[]; photo?: { url: string; credit?: string; lien?: string } | null
+    courte: boolean; publie: boolean; modifie_le?: string; modifie_par?: string
+}
+
+const serif = "'Fraunces', Georgia, serif", sans = "'Poppins', system-ui, sans-serif"
+const fondFiche = "#f6f0e6", trait = "rgba(29,22,18,0.16)", trait2 = "var(--cl-rgba-29-22-18-0p22, rgba(29,22,18,0.22))"
+const sansAccent = (t: string) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+export const epithete = (s: string) => String(s || "").replace(/\s*\(.*\)\s*$/, "").trim()
+const BZH = "Les sources annoncent parfois des froids de −10 °C ou plus, valables pour une plante bien sèche et un froid bref et sec. Sous notre climat humide, mieux vaut hiverner à l’abri, au sec et hors gel. À confirmer par les membres qui la cultivent."
+const DIFF = ["", "Facile", "Moyenne", "Délicate"]
+
+// ---------- iNaturalist (facultatif, jamais bloquant) ----------
+type Inat = { id: number; photo?: string; credit?: string; pts: [number, number][]; obs: number } | "absent" | "erreur" | undefined
+const cacheInat = new Map<string, Inat>()
+function useInatEspece(nom: string | null) {
+    const [, maj] = React.useState(0)
+    React.useEffect(() => {
+        if (!nom || cacheInat.has(nom)) return
+        cacheInat.set(nom, undefined)
+        let fini = false
+        const ctl = typeof AbortController !== "undefined" ? new AbortController() : null
+        const t = setTimeout(() => ctl?.abort(), 9000)
+        ;(async () => {
+            try {
+                const r = await (await fetch(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(nom)}&per_page=10&locale=fr`, { signal: ctl?.signal })).json()
+                const tx = (r.results || []).find((x: any) => sansAccent(x.name) === sansAccent(nom) && x.iconic_taxon_name === "Plantae") || (r.results || []).find((x: any) => sansAccent(x.name) === sansAccent(nom))
+                if (!tx) { cacheInat.set(nom, "absent") }
+                else {
+                    let pts: [number, number][] = []
+                    try {
+                        const o = await (await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tx.id}&quality_grade=research&captive=false&geo=true&per_page=200&order_by=votes`, { signal: ctl?.signal })).json()
+                        pts = (o.results || []).map((x: any) => x.geojson?.coordinates).filter(Boolean)
+                    } catch (e) {}
+                    cacheInat.set(nom, { id: tx.id, photo: tx.default_photo?.medium_url?.replace("/medium.", "/large."), credit: tx.default_photo?.attribution, pts, obs: tx.observations_count || 0 })
+                }
+            } catch (e) { cacheInat.set(nom, "erreur") }
+            clearTimeout(t)
+            if (!fini) maj((x) => x + 1)
+        })()
+        return () => { fini = true; clearTimeout(t); maj((x) => x + 1) }
+    }, [nom])
+    return nom ? cacheInat.get(nom) : undefined
+}
+
+// ---------- fiches espèces d'un genre (base) ----------
+const cacheFiches = new Map<string, FicheEspece[]>()
+function useFiches(genre: string | null) {
+    const [l, setL] = React.useState<FicheEspece[] | null>(genre ? cacheFiches.get(genre) ?? null : null)
+    React.useEffect(() => {
+        if (!genre) return
+        if (cacheFiches.has(genre)) { setL(cacheFiches.get(genre)!); return }
+        setL(null)
+        const c = sb(); if (!c) { setL([]); return }
+        c.from("fiches_especes").select("*").eq("genre", genre).then(({ data }: any) => { const r = (data || []) as FicheEspece[]; cacheFiches.set(genre, r); setL(r) }, () => setL([]))
+    }, [genre])
+    return l
+}
+
+// ---------- ma collection : espèces que possède la personne connectée ----------
+let maCollection: Promise<Set<string>> | null = null
+function chargerMaCollection(email: string) {
+    if (!maCollection) maCollection = Promise.resolve(sb()?.from("plantes").select("espece").eq("email", email.toLowerCase())).then((r: any) => {
+        const s = new Set<string>()
+        for (const p of r?.data || []) {
+            const mots = sansAccent(epithete(p.espece)).replace(/[«»"']/g, "").split(/\s+/).filter(Boolean)
+            if (mots.length >= 2) { s.add(mots.slice(0, 2).join(" ")); s.add(mots.join(" ")) }
+        }
+        return s
+    }).catch(() => new Set<string>())
+    return maCollection
+}
+const possede = (s: Set<string>, genre: string, nom: string) => { const k = sansAccent(`${genre} ${epithete(nom)}`); return s.has(k) || s.has(k.split(" ").slice(0, 2).join(" ")) }
+
+// ---------- petite carte : points de la fiche + observations iNaturalist ----------
+function CarteEspece({ pts, obs, encre, vert, o }: { pts: [number, number][]; obs: [number, number][]; encre: string; vert: string; o: Outils }) {
+    const { COTE_MONDE, pt } = o
+    const tous = [...pts, ...obs].map(([lo, la]) => pt(lo, la))
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
+    for (const [x, y] of tous) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y) }
+    if (!tous.length) { x0 = 0; y0 = 0; x1 = 1000; y1 = 520 }
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2
+    let lw = Math.max(150, (x1 - x0) * 1.8), lh = Math.max(112, (y1 - y0) * 1.8)
+    if (lw / lh > 4 / 3) lh = lw * 0.75; else lw = lh * 4 / 3
+    const u = lw / 400
+    return (
+        <svg viewBox={`${cx - lw / 2} ${cy - lh / 2} ${lw} ${lh}`} role="img" aria-label="Carte de répartition" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", background: "var(--cb-rgba-74-122-54-0p08, rgba(74,122,54,0.08))" }}>
+            <path d={COTE_MONDE} fill="none" stroke={encre} strokeOpacity={0.45} strokeWidth={1.1 * u} strokeLinejoin="round" />
+            {obs.map(([lo, la], i) => { const [x, y] = pt(lo, la); return <circle key={"o" + i} cx={x} cy={y} r={3 * u} fill={vert} fillOpacity={0.35} /> })}
+            {pts.map(([lo, la], i) => { const [x, y] = pt(lo, la); return <circle key={"p" + i} cx={x} cy={y} r={6 * u} fill={vert} stroke={fondFiche} strokeWidth={2 * u} /> })}
+        </svg>
+    )
+}
+
+export default function Encyclopedie({ donnees, outils, genreInitial, especeInitiale, email, onFermer, encre = "#1d1612", vert = "#4a7a36", etroit = false }: {
+    donnees: DonneesCarte; outils: Outils; genreInitial?: string | null; especeInitiale?: string | null; email: string; onFermer: () => void; encre?: string; vert?: string; etroit?: boolean
+}) {
+    const { GENRES, LODE, AUTRES, CULTURE, BOTA, FICHE_COMME, famille } = donnees
+    const MELANGES_SUBSTRAT = outils.MELANGES
+    const defaut = GENRES.find((x) => x.n === genreInitial)?.n || "Acanthocalycium"
+    const [genre, setGenre] = React.useState<string>(defaut)
+    const [esp, setEsp] = React.useState<string | null>(especeInitiale || null)
+    const [q, setQ] = React.useState("")
+    const [suggOuv, setSuggOuv] = React.useState(false)
+    const [qEsp, setQEsp] = React.useState("")
+    const [mes, setMes] = React.useState<Set<string>>(new Set())
+    const haut = React.useRef<HTMLDivElement>(null), ficheRef = React.useRef<HTMLDivElement>(null)
+    React.useEffect(() => { if (email) chargerMaCollection(email).then(setMes) }, [email])
+    React.useEffect(() => { try { history.replaceState(null, "", `#encyclopedie-${genre}${esp ? "-" + epithete(esp).replace(/\s+/g, "_") : ""}`) } catch (e) {} }, [genre, esp])
+    const fiches = useFiches(genre)
+    const g = GENRES.find((x) => x.n === genre)!
+    const ref = CULTURE[genre] || BOTA[genre] ? genre : FICHE_COMME[genre] || genre
+    const cul = CULTURE[ref], bot = BOTA[ref]
+    const listeGenre = LODE[genre]?.[3] ? LODE[genre][3].split("|") : AUTRES[genre] ? AUTRES[genre][1].split("|") : []
+    const especes = React.useMemo(() => {
+        const vus = new Map<string, { nom: string; ex: string; f?: FicheEspece }>()
+        for (const s of listeGenre) { const n = epithete(s); const ex = (s.match(/\((.*)\)\s*$/) || [])[1] || ""; vus.set(sansAccent(n), { nom: n, ex }) }
+        for (const f of fiches || []) { const k = sansAccent(f.nom); vus.set(k, { nom: f.nom, ex: f.ex_genre || vus.get(k)?.ex || "", f }) }
+        const l = [...vus.values()]
+        return l.sort((a, b) => (b.f ? 1 : 0) - (a.f ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"))
+    }, [genre, fiches])
+    const choisie = esp ? especes.find((x) => sansAccent(x.nom) === sansAccent(epithete(esp))) : null
+    const nomComplet = choisie ? `${genre} ${choisie.nom}` : null
+    const inat = useInatEspece(nomComplet)
+
+    const qq = sansAccent(q.trim())
+    const sugg = qq ? GENRES.filter((x) => sansAccent(x.n).startsWith(qq) || sansAccent(x.n).includes(qq)).slice(0, 8) : []
+    const allerGenre = (n: string) => { setGenre(n); setEsp(null); setQ(""); setSuggOuv(false); setQEsp(""); haut.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }) }
+    const ouvrirEsp = (n: string) => { setEsp(n); if (etroit) setTimeout(() => ficheRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 30) }
+
+    const etiq = (t: string) => <div style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: 1.4, textTransform: "uppercase", color: vert }}>{t}</div>
+    const rub = (lignes: [string, React.ReactNode, boolean?][]) => (
+        <div>{lignes.filter(([, v]) => v).map(([k, v, propre]) => (
+            <div key={k} style={{ display: "grid", gridTemplateColumns: etroit ? "6.8em minmax(0,1fr)" : "8em minmax(0,1fr)", gap: 12, padding: "8px 0", borderTop: `1px solid ${trait}` }}>
+                <span style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: 0.4, color: vert, paddingTop: 2 }}>{k}</span>
+                <span style={{ fontSize: 14.5, lineHeight: 1.5 }}>{v}{propre && <span style={{ marginLeft: 6, fontSize: 10.5, color: vert, border: `1px solid ${vert}`, padding: "0 4px", whiteSpace: "nowrap" }}>propre à l’espèce</span>}</span>
+            </div>))}</div>)
+    const bloc = (titre: string, contenu: React.ReactNode) => (
+        <section style={{ background: fondFiche, border: `1px solid ${trait}`, padding: etroit ? "14px 16px" : "18px 20px", minWidth: 0 }}>
+            <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 21, margin: "0 0 10px" }}>{titre}</h3>{contenu}</section>)
+    const grille2: React.CSSProperties = { display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0,1fr) minmax(0,1fr)", gap: etroit ? 14 : 22 }
+
+    // ----- en-tête du genre -----
+    const faits: [string, string][] = [
+        ["Origine", g?.zone || ""], ["Altitude", bot?.[3] || ""],
+        ["Espèces", especes.length ? `${especes.length} taxon${especes.length > 1 ? "s" : ""}${LODE[genre] ? " (Lode)" : ""}` : ""],
+        ["CITES", bot?.[4] || ""], ["Difficulté", cul ? DIFF[cul[8]] || "" : ""], ["Floraison", cul?.[7] || ""],
+    ].filter(([, v]) => v) as [string, string][]
+    const tete = (
+        <div style={{ background: "var(--cb-rgba-29-22-18-0p04, rgba(29,22,18,0.045))", borderBottom: `1px solid ${trait}`, padding: etroit ? "20px 16px" : "28px 28px 26px", display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0,1.5fr) minmax(0,1fr)", gap: etroit ? 18 : 32, alignItems: "end" }}>
+            <div>
+                <div style={{ fontSize: 13, opacity: 0.7, marginBottom: 6 }}><span style={{ color: vert, fontWeight: 500 }}>{g?.c === "Succulentes" ? famille(genre) || "Succulentes" : g?.c}</span>{g?.pays?.length ? ` · ${g.pays.join(", ")}` : ""}</div>
+                <h2 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? 38 : 52, lineHeight: 1.05, margin: 0 }}>{genre}</h2>
+                {g?.note ? <p style={{ fontSize: 16, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "62ch" }}>{g.note}</p> : null}
+            </div>
+            {faits.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", border: `1px solid ${trait}`, background: fondFiche }}>
+                {faits.map(([k, v], i) => <div key={k} style={{ padding: "9px 12px", borderRight: i % 2 === 0 ? `1px solid ${trait}` : "none", borderBottom: i < faits.length - (faits.length % 2 === 0 ? 2 : 1) ? `1px solid ${trait}` : "none" }}>
+                    <div style={{ fontSize: 11.5, opacity: 0.65 }}>{k}</div><div style={{ fontSize: 14, fontWeight: 600, lineHeight: 1.35 }}>{v}</div></div>)}
+            </div>}
+        </div>)
+
+    // ----- liste des espèces -----
+    const qe = sansAccent(qEsp.trim())
+    const liste = (
+        <nav aria-label="Espèces" style={{ border: `1px solid ${trait}`, background: fondFiche, alignSelf: "start", position: etroit ? "static" : "sticky", top: 96 }}>
+            <p style={{ margin: 0, padding: "10px 14px", fontSize: 12, lineHeight: 1.5, opacity: 0.75, borderBottom: `1px solid ${trait}` }}>{fiches === null ? "Chargement des fiches…" : `${especes.filter((x) => x.f).length} fiche${especes.filter((x) => x.f).length > 1 ? "s" : ""} détaillée${especes.filter((x) => x.f).length > 1 ? "s" : ""} sur ${especes.length}.`} Le carré donne la couleur de la fleur, la coche les espèces de votre collection.</p>
+            {especes.length > 14 && <div style={{ padding: "8px 10px", borderBottom: `1px solid ${trait}` }}><input value={qEsp} onChange={(e) => setQEsp(e.target.value)} placeholder="Chercher une espèce" aria-label="Chercher une espèce" style={{ width: "100%", boxSizing: "border-box", fontFamily: sans, fontSize: 16, padding: "7px 10px", border: `1px solid ${trait2}`, background: "#fffaf2", color: encre, borderRadius: 0 }} /></div>}
+            <div style={{ maxHeight: etroit ? 320 : 620, overflowY: "auto" }}>
+                {especes.filter((x) => !qe || sansAccent(x.nom).includes(qe)).map((x) => {
+                    const actif = choisie?.nom === x.nom, mien = possede(mes, genre, x.nom)
+                    return (
+                        <button key={x.nom} onClick={() => ouvrirEsp(x.nom)} aria-current={actif}
+                            style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", alignItems: "center", gap: 10, width: "100%", minHeight: 42, padding: "8px 12px", borderBottom: `1px solid ${trait}`, borderLeft: `3px solid ${actif ? vert : "transparent"}`, background: actif ? "rgba(74,122,54,0.12)" : "transparent" }}>
+                            <span style={{ width: 11, height: 11, flex: "none", background: x.f?.couleur || "transparent", border: x.f?.couleur ? `1px solid ${trait}` : `1px dashed ${trait2}` }} />
+                            <span style={{ flex: 1, minWidth: 0, fontFamily: serif, fontStyle: "italic", fontSize: 15.5, opacity: x.f ? 1 : 0.6 }}>{x.nom}{x.ex && <span style={{ fontFamily: sans, fontStyle: "normal", fontSize: 11, opacity: 0.7 }}> · {x.ex}</span>}</span>
+                            {mien && <span title="Dans ma collection" aria-label="Dans ma collection" style={{ width: 12, height: 12, flex: "none", background: vert, display: "grid", placeItems: "center" }}><svg width="9" height="9" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke={fondFiche} strokeWidth={2} strokeLinecap="square" /></svg></span>}
+                        </button>)
+                })}
+                {!especes.length && <p style={{ margin: 0, padding: 14, fontSize: 13, opacity: 0.7 }}>Pas encore de liste d’espèces pour ce genre.</p>}
+            </div>
+        </nav>)
+
+    // ----- photo iNaturalist -----
+    const photoUrl = choisie?.f?.photo?.url || (inat && typeof inat === "object" ? inat.photo : undefined)
+    const credit = choisie?.f?.photo?.url ? choisie.f.photo.credit : inat && typeof inat === "object" ? inat.credit : undefined
+    // la photo ouvre le bloc Classification, le crédit posé en bas de l'image
+    const photo = photoUrl ? (
+        <figure style={{ margin: "0 0 12px", position: "relative", aspectRatio: "4 / 3", background: "rgba(29,22,18,0.06)", overflow: "hidden" }}>
+            <img src={photoUrl} alt={nomComplet || ""} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+            {credit && <figcaption style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "5px 8px", fontSize: 10.5, lineHeight: 1.35, color: "#f6f0e6", background: "rgba(29,22,18,0.62)" }}>{credit}{!choisie?.f?.photo?.url && " — via iNaturalist"}</figcaption>}
+        </figure>) : inat === undefined && nomComplet ? <div style={{ aspectRatio: "4 / 3", background: "rgba(29,22,18,0.06)", marginBottom: 12 }} /> : null
+
+    const blocCollection = (mien: boolean) => (
+        <div style={{ border: `1px dashed ${trait2}`, padding: "12px 14px", fontSize: 13.5, lineHeight: 1.55, marginTop: 14 }}>
+            {mien ? <><b style={{ color: vert }}>Dans votre collection.</b> Vos notes de culture et vos photos pourront bientôt être partagées ici, après validation.</>
+                : <><b>Pas dans votre collection.</b> Vous l’avez ? Ajoutez-la depuis « Ma collection ».</>}
+        </div>)
+
+    // ----- fiche de l'espèce -----
+    let ficheVue: React.ReactNode = null
+    if (!choisie) {
+        ficheVue = (
+            <div style={{ border: `1px dashed ${trait2}`, padding: 24, fontSize: 15, lineHeight: 1.6 }}>
+                <div style={{ fontFamily: serif, fontSize: 22, fontWeight: 600, marginBottom: 6 }}>Choisissez une espèce</div>
+                {especes.some((x) => x.f) ? "Les espèces en tête de liste ont une fiche détaillée ; les autres affichent leur photo et leurs observations sur iNaturalist." : "Les fiches détaillées de ce genre sont en cours de rédaction ; chaque espèce affiche déjà sa photo et ses observations sur iNaturalist."}
+                {cul && <div style={{ marginTop: 18 }}>{etiq("Culture du genre")}{rub([["Exposition", cul[2]], ["Arrosage", cul[4]], ["Repos", cul[1]], ["Minimum", cul[3]], ["Substrat", MELANGES_SUBSTRAT[cul[5]] || ""], ["Multiplication", cul[6]]])}</div>}
+            </div>)
+    } else {
+        const f = choisie.f, mien = possede(mes, genre, choisie.nom)
+        const obs = inat && typeof inat === "object" ? inat.pts : []
+        const pts = f?.repartition?.points?.length ? f.repartition.points : obs.length ? [] : (g?.pts || [])
+        const c = f?.culture || {}
+        const CG = { expo: cul?.[2], eau: cul?.[4], hiver: [cul?.[1], cul?.[3]].filter(Boolean).join(" · "), sol: cul ? MELANGES_SUBSTRAT[cul[5]] : "", engrais: "", multi: cul?.[6] }
+        const lienInat = inat && typeof inat === "object" ? `https://www.inaturalist.org/taxa/${inat.id}` : null
+        const entete = (
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "8px 18px", borderBottom: `1px solid ${trait}`, paddingBottom: 14 }}>
+                <div style={{ minWidth: 0 }}>
+                    <h3 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? 28 : 38, lineHeight: 1.1, margin: 0 }}>{genre} {choisie.nom}</h3>
+                    <div style={{ fontSize: 13.5, opacity: 0.65, marginTop: 4 }}>{[f?.auteur, choisie.ex].filter(Boolean).join(" · ")}</div>
+                </div>
+                {f?.badges?.length ? <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{f.badges.map((b, i) => <span key={b} style={{ fontSize: 12, padding: "3px 8px", border: `1px solid ${i === 0 ? vert : trait2}`, color: i === 0 ? vert : encre }}>{b}</span>)}</div> : null}
+            </div>)
+        const resume = (txt: string) => <p style={{ margin: "18px 0", fontSize: 16.5, lineHeight: 1.6, padding: etroit ? "14px 18px" : "18px 24px", background: "rgba(74,122,54,0.10)", borderLeft: `3px solid ${vert}` }}>{txt}</p>
+        const sources = (l: { t: string; u?: string }[]) => (
+            <div style={{ marginTop: 22, fontSize: 13, lineHeight: 1.6 }}>
+                <b>Sources</b>
+                <ol style={{ margin: "6px 0 0", paddingLeft: 20, opacity: 0.85 }}>
+                    {l.map((s, i) => <li key={i}>{s.u ? <a href={s.u} target="_blank" rel="noopener" style={{ color: vert }}>{s.t}</a> : s.t}</li>)}
+                    {lienInat && <li><a href={lienInat} target="_blank" rel="noopener" style={{ color: vert }}>iNaturalist – photo et observations</a></li>}
+                </ol>
+            </div>)
+        const carte = (pts.length || obs.length) ? <CarteEspece pts={pts} obs={obs} encre={encre} vert={vert} o={outils} /> : null
+        if (!f || f.courte) {
+            ficheVue = <>
+                {entete}
+                {resume(f?.resume || "Fiche détaillée à venir. En attendant, la photo et la carte viennent des observations publiées sur iNaturalist.")}
+                <div style={grille2}>
+                    {bloc("Répartition", <>{photo}{f?.repartition?.texte && <p style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.45, margin: "0 0 10px" }}>{f.repartition.texte}</p>}{carte}{obs.length ? <p style={{ fontSize: 12, opacity: 0.6, margin: "6px 0 0" }}>Points clairs : {obs.length} observations iNaturalist dans la nature.</p> : null}</>)}
+                    {bloc("Culture du genre", rub([["Exposition", CG.expo], ["Arrosage", CG.eau], ["Hiver", CG.hiver], ["Substrat", CG.sol], ["Multiplication", CG.multi]]))}
+                </div>
+                {blocCollection(mien)}
+                {sources(f?.sources || [])}
+            </>
+        } else {
+            ficheVue = <>
+                {entete}
+                {resume(f.resume)}
+                <div style={grille2}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: etroit ? 14 : 22, minWidth: 0 }}>
+                        {bloc("Botanique", <>{rub(f.botanique.map(([k, v]) => [k, v] as [string, string]))}{f.formes && <p style={{ fontSize: 13, lineHeight: 1.55, opacity: 0.8, margin: "10px 0 0" }}>{f.formes}</p>}</>)}
+                        {bloc("Culture", <>
+                        {(c.plus || []).map((x) => <p key={x} style={{ margin: "0 0 8px", fontWeight: 500, fontSize: 15 }}>{x}</p>)}
+                        {rub([["Exposition", c.expo || CG.expo, !!c.expo], ["Arrosage", c.eau || CG.eau, !!c.eau], ["Hiver", c.hiver || CG.hiver, !!c.hiver], ["Substrat", c.sol || CG.sol, !!c.sol], ["Engrais", c.engrais || CG.engrais, !!c.engrais], ["Multiplication", c.multi || CG.multi, !!c.multi], ["Froid", c.froid]])}
+                        <div style={{ marginTop: 12, padding: "10px 12px", border: `1px solid ${vert}`, fontSize: 13.5, lineHeight: 1.55 }}><b style={{ color: vert }}>En Bretagne</b> · {BZH}</div>
+                    </>)}
+                    </div>
+                    <div style={{ display: "flex", flexDirection: "column", gap: etroit ? 14 : 22, minWidth: 0 }}>
+                        {bloc("Classification", <>{photo}{rub([["Synonymes", f.synonymes ? <i>{f.synonymes}</i> : ""], ["Classement", f.classement], ["CITES", bot?.[4] || ""]])}{blocCollection(mien)}</>)}
+                        {bloc("Répartition", <>{f.repartition.texte && <p style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.45, margin: "0 0 10px" }}>{f.repartition.texte}</p>}{carte}
+                        {rub([["Altitude", f.repartition.altitude], ["Milieu", f.repartition.milieu]])}
+                        {obs.length ? <p style={{ fontSize: 12, opacity: 0.6, margin: "6px 0 0" }}>Points foncés : provinces citées par les sources · points clairs : {obs.length} observations iNaturalist.</p> : null}</>)}
+                    </div>
+                </div>
+                {sources(f.sources)}
+            </>
+        }
+    }
+
+    return (
+        <div ref={haut} style={{ fontFamily: sans, color: encre, display: "flex", flexDirection: "column", gap: etroit ? 16 : 22, scrollMarginTop: 90 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", justifyContent: "space-between" }}>
+                <button onClick={onFermer} style={{ all: "unset", cursor: "pointer", fontSize: 14, fontWeight: 500, padding: "8px 0", color: encre }}>← Revenir à la carte</button>
+                <div style={{ position: "relative", width: etroit ? "100%" : 320 }}>
+                    <input value={q} onChange={(e) => { setQ(e.target.value); setSuggOuv(true) }} onFocus={() => setSuggOuv(true)} onKeyDown={(e) => { if (e.key === "Enter" && sugg[0]) allerGenre(sugg[0].n); if (e.key === "Escape") setSuggOuv(false) }}
+                        placeholder="Aller à un genre" aria-label="Aller à un genre" style={{ width: "100%", boxSizing: "border-box", fontFamily: sans, fontSize: 16, padding: "9px 12px", border: `1px solid ${trait2}`, background: fondFiche, color: encre, borderRadius: 0 }} />
+                    {suggOuv && sugg.length > 0 && <div role="listbox" style={{ position: "absolute", left: 0, right: 0, top: "calc(100% + 4px)", zIndex: 6, background: fondFiche, border: `1px solid ${trait2}` }}>
+                        {sugg.map((x) => <button key={x.n} role="option" onClick={() => allerGenre(x.n)} style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", justifyContent: "space-between", width: "100%", padding: "9px 12px", borderBottom: `1px solid ${trait}`, fontSize: 14 }}><span style={{ fontFamily: serif, fontStyle: "italic", fontSize: 15.5 }}>{x.n}</span><span style={{ opacity: 0.55, fontSize: 12 }}>{x.c === "Succulentes" ? "Succulente" : x.c}</span></button>)}
+                    </div>}
+                </div>
+            </div>
+            <div style={{ border: `1px solid ${trait}`, background: fondFiche }}>
+                <div style={{ padding: etroit ? "10px 16px 0" : "12px 28px 0", fontSize: 12, letterSpacing: 1.4, textTransform: "uppercase", fontWeight: 600, color: vert }}>Encyclopédie</div>
+                {tete}
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: etroit ? "1fr" : "280px minmax(0,1fr)", gap: etroit ? 18 : 26 }}>
+                {liste}
+                <article ref={ficheRef} style={{ minWidth: 0, scrollMarginTop: 90 }}>{ficheVue}</article>
+            </div>
+            <p style={{ margin: 0, fontSize: 12, lineHeight: 1.55, opacity: 0.6 }}>Fiches rédigées par l’ACS à partir des sources citées : les faits (tailles, altitudes, températures) en sont repris, les textes sont les nôtres. Photos et observations : iNaturalist, sous les licences indiquées par leurs auteurs.</p>
+        </div>
+    )
+}
