@@ -1,0 +1,244 @@
+[
+ {
+  "genre": "Weingartia",
+  "nom": "rauschii",
+  "auteur": "(G.Frank) F.H.Brandt 1978",
+  "ex_genre": "",
+  "couleur": "#c03a8e",
+  "badges": [
+   "Sulco",
+   "Épines noires"
+  ],
+  "resume": "La plus connue des « Sulco » : petites têtes vert sombre à pourprées, en touffes denses, aux courtes épines noires plaquées ; découverte par Walter Rausch près de Zudáñez.",
+  "botanique": [
+   [
+    "Tiges",
+    "Petites, vert foncé à pourprées, en touffes denses"
+   ],
+   [
+    "Épines",
+    "Courtes, noires"
+   ],
+   [
+    "Fruit",
+    "Sphérique, brun-rouge, 0,5 cm, graines noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie, Chuquisaca : crête du Cerro Ayrampo à l’est de Zudáñez",
+   "altitude": "environ 2 700–2 800 m",
+   "milieu": "",
+   "points": [
+    [
+     -64.65,
+     -19.1
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Sulcorebutia rauschii G.Frank ; Rebutia rauschii ; Sulcorebutia tarabucoensis subsp. rauschii",
+  "classement": "Lodé la garde dans Weingartia, sous-genre Sulcorebutia. Certains auteurs la rattachent à W. (Rebutia) canigueralii. Dédiée à Walter Rausch (1928–2022), découvreur de 17 Sulcorebutia.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "BCSS – Sulcorebutia rauschii",
+    "u": "https://bcss.org.uk/sulcorebutia-rauschii/"
+   },
+   {
+    "t": "World of Succulents – Weingartia rauschii",
+    "u": "https://worldofsucculents.com/weingartia-rauschii/"
+   },
+   {
+    "t": "World of Succulents – Rebutia rauschii",
+    "u": "https://worldofsucculents.com/rebutia-rauschii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Weingartia",
+  "nom": "arenacea",
+  "auteur": "(Cárdenas) F.H.Brandt 1979",
+  "ex_genre": "",
+  "couleur": "#f2a81e",
+  "badges": [
+   "Effet sablé",
+   "AGM"
+  ],
+  "resume": "Petite tête solitaire aux épines pectinées fines et serrées, blanchâtres à fauves, qui donnent un aspect sablé ; fleurs jaune profond à orange en couronne au printemps.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse ou aplatie, 2,5–5 cm (rarement 13), solitaire jeune, puis en touffe"
+   ],
+   [
+    "Côtes",
+    "Environ 30, spiralées, très tuberculées"
+   ],
+   [
+    "Épines",
+    "14–16 radiales pectinées, jusqu’à 4–5 mm, finement pubescentes"
+   ],
+   [
+    "Fleur",
+    "Jaune profond à orange, autour de la base, au printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : département de Cochabamba",
+   "altitude": "données divergentes : 1 500–1 600 m (Llifle) ou 2 000–3 400 m (World of Succulents)",
+   "milieu": "Vallées inter-andines à saison sèche",
+   "points": [
+    [
+     -66.15,
+     -17.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Rebutia arenacea Cárdenas 1951 ; Sulcorebutia arenacea",
+  "classement": "Sous-espèces candiae et kamiensis (Lodé). Aire très restreinte selon l’UICN. Award of Garden Merit de la RHS.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Rebutia arenacea",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15056/Rebutia_arenacea"
+   },
+   {
+    "t": "World of Succulents – Rebutia arenacea",
+    "u": "https://worldofsucculents.com/rebutia-arenacea/"
+   },
+   {
+    "t": "RHS – Rebutia arenacea",
+    "u": "https://www.rhs.org.uk/plants/119927/rebutia-arenacea-arenaceous-crown-cactus-crown-cactus/details"
+   },
+   {
+    "t": "Cactus Lexicon – Sulcorebutia arenacea var. candiae",
+    "u": "https://www.cactus-lexicon.org/id/S3dNbmslMkI5REd3byUzRA==/wikiEntry.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Weingartia",
+  "nom": "neumanniana",
+  "auteur": "(Backeb.) Werderm. 1937",
+  "ex_genre": "",
+  "couleur": "#f2a81e",
+  "badges": [
+   "Altiplano",
+   "Cryptique"
+  ],
+  "resume": "Weingartia de l’altiplano, discret parmi les rochers ; la forme kargliana, d’une population isolée du Potosí, est souvent cultivée sous le nom de Weingartia kargliana.",
+  "botanique": [
+   [
+    "Port",
+    "Généralement solitaire"
+   ],
+   [
+    "Côtes",
+    "12–18, spiralées, en tubercules nets (genre)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie, Potosí, Sud Chichas (Tupiza, Iscayachi, Río Blanco…) pour la forme kargliana",
+   "altitude": "3 000 à 3 500 m",
+   "milieu": "Rochers de l’altiplano",
+   "points": [
+    [
+     -65.7,
+     -21.4
+    ],
+    [
+     -65.0,
+     -21.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Rebutia neumanniana (Backeb.) D.R.Hunt ; Weingartia kargliana Rausch 1979",
+  "classement": "La génétique ne soutient pas son rattachement à Gymnocalycium ni à Rebutia : le nom Weingartia reste justifié (Llifle). Lodé garde W. kargliana comme taxon distinct.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Weingartia kargliana",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/18222/Weingartia_kargliana"
+   },
+   {
+    "t": "Wikipédia (en) – Weingartia",
+    "u": "https://www.wikipedia.com/wiki/Weingartia"
+   },
+   {
+    "t": "IPNI – Weingartia kargliana",
+    "u": "https://www.ipni.org/n/268080-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Weingartia",
+  "nom": "neocumingii",
+  "auteur": "Backeb. 1950",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Variable"
+  ],
+  "resume": "Weingartia bolivien très variable, aux nombreuses formes décrites comme espèces ou variétés (hediniana, pulquinensis, sucrensis, trollii…).",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à oblongue, jusqu’à 20 cm, vert frais (genre)"
+   ],
+   [
+    "Côtes",
+    "12–18, spiralées, tuberculées (genre)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie",
+   "altitude": "1 600 à 3 600 m (genre)",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "Weingartia multispina ; W. trollii ; W. hediniana ; W. pulquinensis var. corroana",
+  "classement": "Sous-espèces hediniana, pulquinensis et sucrensis retenues par Lodé.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Weingartia neocumingii",
+    "u": "https://en.wikipedia.org/wiki/Weingartia_neocumingii"
+   },
+   {
+    "t": "EOL – Weingartia",
+    "u": "https://media.eol.org/pages/5196822/articles"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

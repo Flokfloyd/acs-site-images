@@ -1,0 +1,84 @@
+[
+ {
+  "genre": "Frailea",
+  "nom": "castanea",
+  "auteur": "Backeb. 1936",
+  "ex_genre": "",
+  "couleur": "#6a4a3a",
+  "badges": [
+   "Cléistogame",
+   "Miniature"
+  ],
+  "resume": "Minuscule disque brun chocolat à 8–15 côtes plates et épines noires en araignée ; sa grande fleur jaune soufre s’ouvre rarement, car la plante se féconde sans éclore.",
+  "botanique": [
+   [
+    "Tige",
+    "Aplatie, souvent solitaire, 4–5 cm max., brun chocolat à vert rougeâtre"
+   ],
+   [
+    "Côtes",
+    "8 à 15, plates"
+   ],
+   [
+    "Épines",
+    "3–15, minuscules, noires, plaquées vers le bas"
+   ],
+   [
+    "Fleur",
+    "Jaune soufre, jusqu’à 4 cm, s’ouvre seulement par forte chaleur"
+   ],
+   [
+    "Graines",
+    "En forme de chapeau ou de barque"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Brésil (Rio Grande do Sul), nord de l’Uruguay et nord-est de l’Argentine",
+   "altitude": "150 à 300 m",
+   "milieu": "Affleurements rocheux",
+   "points": [
+    [
+     -55.5,
+     -30.5
+    ],
+    [
+     -56.5,
+     -31.0
+    ],
+    [
+     -57.5,
+     -29.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Frailea asterioides ; Astrophytum castaneum",
+  "classement": "Les Frailea sont cléistogames : les boutons produisent des graines sans s’ouvrir. Menaces : pâturage, piétinement, agriculture, feux et collecte.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Frailea castanea",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3524/Frailea_castanea"
+   },
+   {
+    "t": "Cactus Art – Frailea castanea",
+    "u": "https://cactus-art.biz/schede/FRAILEA/Frailea_castanea/Frailea_castanea/Frailea_castanea.htm"
+   },
+   {
+    "t": "World of Succulents – Frailea castanea",
+    "u": "https://worldofsucculents.com/frailea-castanea/"
+   },
+   {
+    "t": "POWO – Frailea castanea",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:105526-2/images"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
