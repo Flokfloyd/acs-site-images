@@ -1,0 +1,125 @@
+[
+ {
+  "genre": "Fouquieria",
+  "nom": "columnaris",
+  "auteur": "(Kellogg) Kellogg ex Curran",
+  "ex_genre": "",
+  "couleur": "#f2e6a0",
+  "badges": [
+   "Boojum",
+   "Cirio",
+   "Pousse en hiver"
+  ],
+  "resume": "Le « boojum » ou cirio : une tige succulente conique comme une bougie renversée, dépassant 18 m, parmi les plantes les plus étranges du monde ; un ocotillo succulent qui pousse en hiver.",
+  "botanique": [
+   [
+    "Port",
+    "Tige principale conique, simple ou ramifiée, plus de 18 m ; buissonnant et épineux jeune"
+   ],
+   [
+    "Cycle",
+    "Croissance en hiver, contrairement à l’ocotillo"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre de la Basse-Californie (des millions de pieds) et petite population sur la côte du golfe au Sonora",
+   "altitude": "",
+   "milieu": "Plaines alluviales et coteaux rocheux du désert de Sonora",
+   "points": [
+    [
+     -114.0,
+     29.5
+    ],
+    [
+     -113.3,
+     28.9
+    ],
+    [
+     -112.4,
+     29.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Tolère environ −4 à 4 °C selon l’arboretum de l’Université d’Arizona."
+  },
+  "synonymes": "Idria columnaris",
+  "classement": "Surnommé « boojum » par Godfrey Sykes, d’après La Chasse au Snark de Lewis Carroll.",
+  "sources": [
+   {
+    "t": "Arizona-Sonora Desert Museum – Fouquieriaceae",
+    "u": "https://desertmuseum.org/books/nhsd_fouquieriaceae.php"
+   },
+   {
+    "t": "Desert Museum – Fouquieriaceae (notes)",
+    "u": "https://desertmuseum.org/books/nhsd_fouquier.php"
+   },
+   {
+    "t": "University of Arizona Arboretum – Fouquieria columnaris",
+    "u": "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=424"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Fouquieria",
+  "nom": "splendens",
+  "auteur": "Engelm. 1848",
+  "ex_genre": "",
+  "couleur": "#e05a3a",
+  "badges": [
+   "Ocotillo",
+   "Désert"
+  ],
+  "resume": "L’ocotillo : tiges semi-succulentes épineuses portant des bouquets de feuilles saisonnières à chaque épine ; présent du nord de l’Arizona et de l’est du Texas au Mexique.",
+  "botanique": [
+   [
+    "Tiges",
+    "Semi-succulentes, épineuses, feuilles en bouquets saisonniers à la base des épines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest des États-Unis (Arizona, Texas) et nord du Mexique",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -111.0,
+     32.2
+    ],
+    [
+     -104.0,
+     30.5
+    ],
+    [
+     -106.0,
+     28.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Sous-espèces splendens, breviflora et campanulata (Henrickson). Ressemblance par convergence avec les Didiereaceae de Madagascar.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Fouquieria",
+    "u": "https://www.wikipedia.org/wiki/Fouquieria"
+   },
+   {
+    "t": "Henrickson (1972), Aliso – révision des Fouquieriaceae",
+    "u": "https://core.ac.uk/download/84114421.pdf"
+   },
+   {
+    "t": "Arizona-Sonora Desert Museum – Fouquieriaceae",
+    "u": "https://desertmuseum.org/books/nhsd_fouquieriaceae.php"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

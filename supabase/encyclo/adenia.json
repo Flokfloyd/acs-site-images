@@ -1,0 +1,60 @@
+[
+ {
+  "genre": "Adenia",
+  "nom": "glauca",
+  "auteur": "Schinz",
+  "ex_genre": "",
+  "couleur": "#c8d36a",
+  "badges": [
+   "Caudex vert",
+   "Préoccupation mineure"
+  ],
+  "resume": "Plante grimpante caduque au gros caudex vert et rond, comme un bonsaï naturel, aux feuilles palmées vert-gris.",
+  "botanique": [
+   [
+    "Caudex",
+    "Vert, renflé, jusqu’à 1 m de long et 2 m ou plus de diamètre"
+   ],
+   [
+    "Feuilles",
+    "Palmées, vert grisâtre"
+   ],
+   [
+    "Port",
+    "Grimpant, parfois arbustif, caduc"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Régions les plus sèches d’Afrique australe",
+   "altitude": "",
+   "milieu": "Bushveld, lieux rocheux ou sols sableux",
+   "points": [
+    [
+     27.0,
+     -24.0
+    ],
+    [
+     25.0,
+     -22.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Préoccupation mineure. À ne pas confondre avec Adenium : le caudex d’Adenia est vert et ses tiges grimpent.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Adenia glauca",
+    "u": "https://pza.sanbi.org/node/12278"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Adenium (différence Adenia/Adenium)",
+    "u": "https://pza.sanbi.org/adenium"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

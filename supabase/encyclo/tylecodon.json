@@ -1,0 +1,48 @@
+[
+ {
+  "genre": "Tylecodon",
+  "nom": "wallichii",
+  "auteur": "(Harv.) Toelken",
+  "ex_genre": "",
+  "couleur": "#f2e6a0",
+  "badges": [
+   "Bonsaï succulent",
+   "Caduc"
+  ],
+  "resume": "Arbuste succulent caduc d’environ 60 cm, aux branches rares et épaisses, qui prend naturellement l’allure d’un bonsaï.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste succulent caduc, environ 600 mm, branches peu nombreuses et épaisses"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Oriental, Cap-Occidental et Cap-Nord",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     19.5,
+     -31.0
+    ],
+    [
+     22.5,
+     -32.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "S’hybride avec la subsp. ecklonianus, T. paniculatus et T. cacalioides là où ils poussent ensemble.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Tylecodon wallichii subsp. wallichii",
+    "u": "https://pza.sanbi.org/node/12632"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,77 @@
+[
+ {
+  "genre": "Dioscorea",
+  "nom": "elephantipes",
+  "auteur": "(L’Hér.) Engl.",
+  "ex_genre": "",
+  "couleur": "#c8d36a",
+  "badges": [
+   "Pied d’éléphant",
+   "Pousse en hiver"
+  ],
+  "resume": "Le « pied d’éléphant » ou « pain des Hottentots » : un énorme tubercule à demi enterré couvert de plaques de liège épaisses comme une carapace de tortue, d’où partent en hiver des tiges grimpantes.",
+  "botanique": [
+   [
+    "Caudex",
+    "Tubercule partiellement enterré, plaques de liège dures gris-brun ; jusqu’à plus de 3 m de tour et près d’1 m de haut, très lent"
+   ],
+   [
+    "Tiges",
+    "Grimpantes, jusqu’à 90 cm (1,5 m selon le RBGE), caduques"
+   ],
+   [
+    "Fleur",
+    "Petite, vert jaunâtre ; plantes mâles et femelles séparées"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Intérieur sec de l’Afrique du Sud, débordant un peu en Namibie",
+   "altitude": "150 à 1 200 m",
+   "milieu": "Fourrés épineux et succulents du Karoo, avec Carissa, Gymnosporia, Rhus, Aloe, Crassula",
+   "points": [
+    [
+     22.0,
+     -33.3
+    ],
+    [
+     24.5,
+     -32.5
+    ],
+    [
+     20.0,
+     -32.5
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Pousse en hiver : arroser d’automne au printemps, garder sec l’été pendant le repos (SANBI).",
+   "plus": [
+    "Respecter le repos estival, indispensable (SANBI)."
+   ]
+  },
+  "synonymes": "Testudinaria elephantipes",
+  "classement": "Repos l’été (il perd ses feuilles vers octobre), croissance en hiver et au printemps. Riche en amidon, d’où son nom de « pain ».",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Dioscorea elephantipes",
+    "u": "https://pza.sanbi.org/node/10058"
+   },
+   {
+    "t": "POWO (Kew) – Dioscorea elephantipes",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:317936-1/general-information"
+   },
+   {
+    "t": "Wikipédia (en) – Dioscorea elephantipes",
+    "u": "https://en.wikipedia.com/wiki/Dioscorea_elephantipes"
+   },
+   {
+    "t": "RBGE – Elephant’s foot yam",
+    "u": "https://stories.rbge.org.uk/archives/23045"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

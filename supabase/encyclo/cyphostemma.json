@@ -1,0 +1,110 @@
+[
+ {
+  "genre": "Cyphostemma",
+  "nom": "juttae",
+  "auteur": "(Dinter & Gilg) Desc.",
+  "ex_genre": "",
+  "couleur": "#8e2c48",
+  "badges": [
+   "Vigne-arbre",
+   "Écorce papyracée"
+  ],
+  "resume": "La « vigne-arbre » de Namibie : un tronc énorme et charnu jaune-vert, à l’écorce blanche qui pend en lambeaux de papier ; grandes feuilles brillantes dentées, caduques, et grappes de baies rouge vin.",
+  "botanique": [
+   [
+    "Tronc",
+    "Caudex énorme, tiges jaune-vert à lambeaux d’écorce blanche papyracée qui réfléchit le soleil"
+   ],
+   [
+    "Port",
+    "Jusqu’à 2 m (parfois 5 m ou plus)"
+   ],
+   [
+    "Feuilles",
+    "Grandes, brillantes, ovales, charnues, dentées, caduques en hiver"
+   ],
+   [
+    "Fruit",
+    "Grappes de baies rouge vin en fin d’été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     17.0,
+     -22.5
+    ],
+    [
+     16.0,
+     -24.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Cissus juttae",
+  "classement": "Nommé d’après Jutta Dinter, épouse du botaniste Kurt Dinter. Cyphostemma : « couronne courbée ». Croissance lente.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Cyphostemma juttae",
+    "u": "https://pza.sanbi.org/node/10015"
+   },
+   {
+    "t": "TreeSA – Cyphostemma juttae",
+    "u": "https://treesa.org/?p=3798"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Cyphostemma",
+  "nom": "currorii",
+  "auteur": "(Hook.f.) Desc.",
+  "ex_genre": "",
+  "couleur": "#8e2c48",
+  "badges": [
+   "Caudex",
+   "Namib"
+  ],
+  "resume": "Arbuste à caudex du sud-ouest de l’Angola et du nord-ouest de la Namibie, des déserts et broussailles sèches.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste à caudex"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest de l’Angola au nord-ouest et centre-ouest de la Namibie",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     13.5,
+     -16.5
+    ],
+    [
+     14.5,
+     -20.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "POWO – Cyphostemma currorii",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:68097-1"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
