@@ -1,0 +1,286 @@
+[
+ {
+  "genre": "Mammillaria",
+  "nom": "plumosa",
+  "auteur": "F.A.C.Weber 1898",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Cactus plume",
+   "Quasi menacé"
+  ],
+  "resume": "Le « cactus plume » : coussins bas entièrement couverts d’épines blanches plumeuses, sans centrale ; petites fleurs blanc crème en fin d’été et fruits rose pourpre.",
+  "botanique": [
+   [
+    "Port",
+    "Têtes globuleuses aplaties jusqu’à 7 cm, en coussins jusqu’à 40 cm de large et 12 cm de haut"
+   ],
+   [
+    "Tubercules",
+    "Mous, cylindriques, sans latex, aisselles laineuses"
+   ],
+   [
+    "Épines",
+    "Environ 40 radiales blanches plumeuses de 3–7 mm, pas de centrale"
+   ],
+   [
+    "Fleur",
+    "Blanc crème à rose terne, jusqu’à 15 mm, fin d’été"
+   ],
+   [
+    "Fruit",
+    "Claviforme, rose pourpre foncé"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Mexique : Coahuila, Nuevo León (et Tamaulipas selon POWO), moins de 7 500 km²",
+   "altitude": "780 à 1 350 m",
+   "milieu": "Fissures de roches calcaires dans le matorral xérophile",
+   "points": [
+    [
+     -101.0,
+     25.4
+    ],
+    [
+     -100.3,
+     25.7
+    ],
+    [
+     -99.6,
+     24.5
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Arroser sans mouiller les épines pour garder son aspect (Llifle).",
+    "Repos frais et sec en hiver pour mieux fleurir (World of Succulents)."
+   ]
+  },
+  "synonymes": "Neomammillaria plumosa ; Chilita plumosa ; Ebnerella plumosa",
+  "classement": "Série Lasiacanthae. Quasi menacée (UICN). Malgré son aspect doux, les épines piquent : prudence en manipulation (Arboretum de l’Université d’Arizona).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Mammillaria plumosa",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:151448-2"
+   },
+   {
+    "t": "University of Arizona Arboretum – Mammillaria plumosa",
+    "u": "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=1197"
+   },
+   {
+    "t": "Llifle – Mammillaria plumosa",
+    "u": "https://llifle.net/Encyclopedia/CACTI/Family/Cactaceae/9352/Chilita_plumosa"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria plumosa",
+    "u": "https://en.wikipedia.org/wiki/Mammillaria_plumosa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "elongata",
+  "auteur": "DC. 1828",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Doigts de dame",
+   "Award of Garden Merit"
+  ],
+  "resume": "Les « doigts de dame » : touffes denses de tiges en doigts, couvertes d’épines rayonnantes entrelacées blanches, dorées ou brunes ; petites fleurs blanches à jaunes au printemps. L’une des Mammillaria les plus variables et cultivées.",
+  "botanique": [
+   [
+    "Tiges",
+    "Cylindriques, dressées ou couchées, 6–15 cm de long, 1,5–3,7 cm de diamètre, en tapis jusqu’à 30 cm"
+   ],
+   [
+    "Épines",
+    "14–30 radiales entrelacées en étoile, blanches à jaune doré ou brunes ; centrales généralement absentes"
+   ],
+   [
+    "Fleur",
+    "Petite, en cloche, blanche à jaune, au printemps"
+   ],
+   [
+    "Fruit",
+    "Rouge, allongé"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre du Mexique : Guanajuato, Hidalgo, Querétaro",
+   "altitude": "1 300 à 2 300 m",
+   "milieu": "Sols calcaires dans le matorral",
+   "points": [
+    [
+     -100.2,
+     21.0
+    ],
+    [
+     -99.2,
+     20.5
+    ],
+    [
+     -99.9,
+     20.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Neomammillaria elongata ; Chilita elongata ; Leptocladodia elongata",
+  "classement": "Sous-espèce echinaria retenue par Lodé. Abondante mais localement touchée par les mines, l’agriculture et le pâturage des chèvres (Llifle, d’après l’UICN). La forme cristata est très répandue en culture.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria elongata",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9107/Chilita_elongata"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria elongata",
+    "u": "https://en.wikipedia.org/wiki/Mammillaria_elongata"
+   },
+   {
+    "t": "Bucknell Greenhouse – Mammillaria elongata",
+    "u": "https://biologygreenhouse.blogs.bucknell.edu/?p=895"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "bocasana",
+  "auteur": "Poselg. 1853",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Houppette",
+   "Épines crochues"
+  ],
+  "resume": "La « houppette » : touffes de têtes rondes voilées de longs poils blancs soyeux qui cachent des centrales jaune brun crochues ; fleurs jaune pâle, rosées ou blanches.",
+  "botanique": [
+   [
+    "Tête",
+    "Hémisphérique à globuleuse, 4–5 cm, en touffes denses"
+   ],
+   [
+    "Épines",
+    "25–30 radiales capillaires blanches de 8–20 mm ; 1–4 centrales jaune brun de 5–12 mm dont 1–2 crochues"
+   ],
+   [
+    "Fleur",
+    "Jaune pâle, rosée ou blanche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre-nord du Mexique",
+   "altitude": "1 650 à 2 300 m",
+   "milieu": "Parois de canyons, roches volcaniques, semi-désert, souvent sous les buissons",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "Neomammillaria bocasana ; Mammillaria eschauzieri",
+  "classement": "Série Stylothelae. Sous-espèce eschauzieri (Lodé). Préoccupation mineure (UICN), protégée contre la récolte au Mexique. Award of Garden Merit.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria bocasana",
+    "u": "https://en.wikipedia.com/wiki/Mammillaria_bocasana"
+   },
+   {
+    "t": "Horticultural Flora of South-eastern Australia – Mammillaria bocasana",
+    "u": "https://hortflora.rbg.vic.gov.au/taxon/ad8ef3d0-5340-11e7-b82b-005056b0018f"
+   },
+   {
+    "t": "Wikispecies – Mammillaria bocasana",
+    "u": "https://species.wikimedia.org/wiki/Mammillaria_bocasana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "spinosissima",
+  "auteur": "Lem. 1838",
+  "ex_genre": "",
+  "couleur": "#e05a8a",
+  "badges": [
+   "Très épineuse",
+   "Colonne"
+  ],
+  "resume": "Mammillaria colonnaire hérissée d’épines denses, blanches à rouges selon les formes ; espèce du centre du Mexique aux nombreuses variantes cultivées.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges cylindriques"
+   ],
+   [
+    "Épines",
+    "Très nombreuses, couleur variable"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, du Durango au Morelos et au Guerrero",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -99.2,
+     18.9
+    ],
+    [
+     -99.5,
+     17.6
+    ],
+    [
+     -104.7,
+     24.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mammillaria polyacantha ; M. auricoma ; M. centraliplumosa ; M. haasii ; M. virginis",
+  "classement": "Série Polyacanthae. Sous-espèces spinosissima, pilcayensis et tepoxtlana. Proches : M. backebergiana et M. meyranii. Le cultivar ‘Rubrispina’ (‘Super Red’) est très répandu.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Mammillaria spinosissima",
+    "u": "https://powo.science.kew.org/taxon/135156-1"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria spinosissima",
+    "u": "https://Www.wikipedia.org/wiki/Mammillaria_spinosissima"
+   },
+   {
+    "t": "Wikispecies – Mammillaria spinosissima",
+    "u": "https://species.wikimedia.org/wiki/Mammillaria_spinosissima"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
