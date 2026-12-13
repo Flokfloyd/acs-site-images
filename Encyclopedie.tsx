@@ -118,28 +118,37 @@ function useInatEspece(nom: string | null) {
         if (!nom || cacheInat.has(nom)) return
         cacheInat.set(nom, undefined)
         let fini = false
-        const ctl = typeof AbortController !== "undefined" ? new AbortController() : null
-        const t = setTimeout(() => ctl?.abort(), 9000)
+        const rafraichir = () => { if (!fini) maj((x) => x + 1) }
+        // délai séparé pour chaque appel : sur mobile, les observations (lourdes) ne doivent pas faire perdre la photo
+        const appel = async (url: string, ms: number) => {
+            const ctl = typeof AbortController !== "undefined" ? new AbortController() : null
+            const t = setTimeout(() => ctl?.abort(), ms)
+            try { return await (await fetch(url, { signal: ctl?.signal })).json() } finally { clearTimeout(t) }
+        }
         ;(async () => {
+            let id: number | null = null, nb = 0
             try {
-                const r = await (await fetch(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(nom)}&per_page=10&locale=fr`, { signal: ctl?.signal })).json()
-                const tx = (r.results || []).find((x: any) => sansAccent(x.name) === sansAccent(nom) && x.iconic_taxon_name === "Plantae") || (r.results || []).find((x: any) => sansAccent(x.name) === sansAccent(nom))
-                if (!tx) { cacheInat.set(nom, "absent") }
-                else {
-                    let pts: [number, number][] = []
-                    try {
-                        const o = await (await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tx.id}&quality_grade=research&captive=false&geo=true&per_page=200&order_by=votes`, { signal: ctl?.signal })).json()
-                        pts = (o.results || []).map((x: any) => x.geojson?.coordinates).filter(Boolean)
-                    } catch (e) {}
-                    const st = (await chargerStock())[nom]
-                    const ph = st ? { medium_url: st.u, attribution: st.c } : await photoLibre(tx, ctl?.signal)
-                    cacheInat.set(nom, { id: tx.id, photo: ph?.medium_url?.replace("/medium.", "/large."), credit: ph?.attribution, pts, obs: tx.observations_count || 0 })
+                // 1. photo : d'abord le stock du dépôt (pas d'appel à l'API), sinon iNaturalist
+                const st = (await chargerStock())[nom]
+                if (st) { id = st.t; cacheInat.set(nom, { id, photo: st.u.replace("/medium.", "/large."), credit: st.c, pts: [], obs: 0 }); rafraichir() }
+                if (!st) {
+                    const r = await appel(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(nom)}&per_page=10&locale=fr`, 15000)
+                    const tx = (r.results || []).find((x: any) => sansAccent(x.name) === sansAccent(nom) && x.iconic_taxon_name === "Plantae") || (r.results || []).find((x: any) => sansAccent(x.name) === sansAccent(nom))
+                    if (!tx) { cacheInat.set(nom, "absent"); rafraichir(); return }
+                    id = tx.id; nb = tx.observations_count || 0
+                    const ph = await photoLibre(tx)
+                    cacheInat.set(nom, { id, photo: ph?.medium_url?.replace("/medium.", "/large."), credit: ph?.attribution, pts: [], obs: nb }); rafraichir()
                 }
-            } catch (e) { cacheInat.set(nom, "erreur") }
-            clearTimeout(t)
-            if (!fini) maj((x) => x + 1)
+            } catch (e) { if (!cacheInat.get(nom)) { cacheInat.set(nom, "erreur"); rafraichir() }; return }
+            // 2. observations pour la carte, sans bloquer la photo
+            try {
+                const o = await appel(`https://api.inaturalist.org/v1/observations?taxon_id=${id}&quality_grade=research&captive=false&geo=true&per_page=200&order_by=votes`, 20000)
+                const pts: [number, number][] = (o.results || []).map((x: any) => x.geojson?.coordinates).filter(Boolean)
+                const cur = cacheInat.get(nom)
+                if (cur && typeof cur === "object") { cacheInat.set(nom, { ...cur, pts, obs: cur.obs || o.total_results || 0 }); rafraichir() }
+            } catch (e) {}
         })()
-        return () => { fini = true; clearTimeout(t); maj((x) => x + 1) }
+        return () => { fini = true }
     }, [nom])
     return nom ? cacheInat.get(nom) : undefined
 }
@@ -277,6 +286,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     const bloc = (titre: string, contenu: React.ReactNode) => (
         <section style={{ background: fondFiche, border: `1px solid ${trait}`, padding: etroit ? "14px 16px" : "18px 20px", minWidth: 0 }}>
             <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 21, margin: "0 0 10px" }}>{titre}</h3>{contenu}</section>)
+    const uneCol = etroit || !large
     const grille2: React.CSSProperties = { display: "grid", gridTemplateColumns: etroit || !large ? "1fr" : "minmax(0,1fr) minmax(0,1fr)", gap: etroit ? 14 : 22 }
 
     // ----- en-tête du genre -----
@@ -398,7 +408,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                         {rub([["Exposition", c.expo || CG.expo, !!c.expo], ["Arrosage", c.eau || CG.eau, !!c.eau], ["Hiver", c.hiver || CG.hiver, !!c.hiver], ["Substrat", c.sol || CG.sol, !!c.sol], ["Engrais", c.engrais || CG.engrais, !!c.engrais], ["Multiplication", c.multi || CG.multi, !!c.multi], ["Froid", c.froid]])}
                         <div style={{ marginTop: 12, padding: "10px 12px", border: `1px solid ${vert}`, fontSize: 13.5, lineHeight: 1.55 }}><b style={{ color: vert }}>En Bretagne</b> · {BZH}</div>
                     </>)}
-                        {sources(f.sources)}
+                        {!uneCol && sources(f.sources)}
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: etroit ? 14 : 22, minWidth: 0 }}>
                         {bloc("Classification", <>{photo}{rub([["Synonymes", f.synonymes ? <i>{f.synonymes}</i> : ""], ["Classement", f.classement], ["CITES", bot?.[4] || ""]])}{blocCollection(mien)}</>)}
@@ -407,6 +417,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                         {obs.length ? <p style={{ fontSize: 12, opacity: 0.6, margin: "6px 0 0" }}>Points foncés : provinces citées par les sources · points clairs : {obs.length} observations iNaturalist.</p> : null}</>)}
                     </div>
                 </div>
+                {uneCol && sources(f.sources)}
             </>
         }
     }
