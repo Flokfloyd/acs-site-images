@@ -1,0 +1,2781 @@
+[
+ {
+  "genre": "Lithops",
+  "nom": "amicorum",
+  "auteur": "D.T.Cole 2006",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Fleur blanche",
+   "Très petit",
+   "Namibie"
+  ],
+  "resume": "L’un des plus petits Lithops (10 à 15 mm), aux corps gris pâle bleutés et aux grandes fleurs blanches, connu des environs d’Aus.",
+  "botanique": [
+   [
+    "Corps",
+    "10 à 15 mm"
+   ],
+   [
+    "Coloration",
+    "Gris pâle à reflet bleuté"
+   ],
+   [
+    "Fleur",
+    "Blanche, grande"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie, environs d’Aus (au sud-est)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     16.3,
+     -26.7
+    ],
+    [
+     16.9,
+     -27.1
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops karasmontana subsp. amicorum",
+  "classement": "Décrit par D.T. Cole en 2006 ; S. Loots l’a depuis placé comme sous-espèce de karasmontana.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Lithops amicorum",
+    "u": "https://en.wikipedia.org/wiki/Lithops_amicorum"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "aucampiae",
+  "auteur": "L.Bolus 1932",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur jaune",
+   "Facile",
+   "Fenêtres sombres"
+  ],
+  "resume": "Lithops brun-rouge à larges fenêtres sombres du Cap-Nord, aux grandes fleurs jaunes ; l’une des espèces les plus tolérantes aux erreurs d’arrosage.",
+  "botanique": [
+   [
+    "Coloration",
+    "Brune à rouge-brun, de rouille à chocolat selon les populations"
+   ],
+   [
+    "Fenêtres",
+    "Lignes sombres à larges fenêtres sombres ; réduites chez la var. koelemanii"
+   ],
+   [
+    "Fleur",
+    "Jaune, grande"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord : Postmasburg, Kuruman, Danielskuil, Griquatown, Olifantshoek, Hopetown (subsp. euniceae)",
+   "altitude": "",
+   "milieu": "Petites colonies dispersées sur quartzite rougeâtre",
+   "points": [
+    [
+     23.07,
+     -28.33
+    ],
+    [
+     23.43,
+     -27.45
+    ],
+    [
+     23.55,
+     -28.19
+    ],
+    [
+     23.25,
+     -28.85
+    ],
+    [
+     22.73,
+     -27.94
+    ],
+    [
+     24.08,
+     -29.62
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Parmi les Lithops les plus faciles en culture, avec lesliei, hookeri et salicola (Wikipédia)."
+   ]
+  },
+  "synonymes": "Lithops aucampiae var. koelemanii ; subsp. euniceae ; var. fluminalis",
+  "classement": "Vulnérable (Liste rouge sud-africaine). AGM de la RHS.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Lithops aucampiae",
+    "u": "https://en.wikipedia.org/wiki/Lithops_aucampiae"
+   },
+   {
+    "t": "Llifle – Lithops aucampiae var. koelemanii",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/12989/Lithops_koelemanii"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "bromfieldii",
+  "auteur": "L.Bolus 1934",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur jaune",
+   "Rubrications rouges"
+  ],
+  "resume": "Lithops de taille moyenne de la région d’Upington, reconnaissable à sa face gris rosé bombée, marquée de jaune-brun et de nombreuses rubrications rouge sang.",
+  "botanique": [
+   [
+    "Coloration",
+    "Gris rosé, fenêtre vert sombre à marques jaune-brun ; nombreuses rubrications sombres à rouge sang"
+   ],
+   [
+    "Face",
+    "Bombée (bulleuse), souvent rougeâtre chez le type"
+   ],
+   [
+    "Fleur",
+    "Jaune, 25 à 35 (45) mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord : autour d’Upington, Keimoes et Griquatown",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     21.4,
+     -28.4
+    ],
+    [
+     21.7,
+     -28.4
+    ],
+    [
+     21.1,
+     -28.7
+    ],
+    [
+     22.6,
+     -28.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops insularis ; L. upingtonensis ; L. rouxii",
+  "classement": "AGM de la RHS.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops bromfieldii",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13051/Lithops_rouxii"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops bromfieldii",
+    "u": "https://en.wikipedia.org/wiki/Lithops_bromfieldii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "coleorum",
+  "auteur": "S.A.Hammer & Uijs 1994",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Petit",
+   "Limpopo",
+   "Sans rubrications"
+  ],
+  "resume": "Petite espèce du Limpopo décrite en 1994, aux corps ponctués d’un dessin ramifié et sans rubrications ; fleurs jaunes.",
+  "botanique": [
+   [
+    "Corps",
+    "Très petit"
+   ],
+   [
+    "Coloration",
+    "Dessin ramifié en points, sans rubrications"
+   ],
+   [
+    "Fleur",
+    "Jaune, jusqu’à 2,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Limpopo : environs d’Ellisras (Lephalale)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     27.7,
+     -23.68
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Dédié à Desmond et Naureen Cole. Vulnérable (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops coleorum",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13604/Lithops_coleorum"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops coleorum",
+    "u": "https://en.wikipedia.org/wiki/Lithops_coleorum"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "comptonii",
+  "auteur": "L.Bolus 1930",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Pluies d’hiver",
+   "Fleur jaune à cœur blanc"
+  ],
+  "resume": "Le Lithops le plus au sud-ouest, du Karoo au nord-est de Ceres, en climat de pluies d’hiver : corps gris ou beige teinté de violet, fenêtres ouvertes à îlots gris, fleurs jaunes à cœur blanc.",
+  "botanique": [
+   [
+    "Coloration",
+    "Gris ou beige teinté de pourpre ; fenêtres ouvertes à îlots gris"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur blanc, petite à moyenne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Occidental et Cap-Nord : Karoo au nord-est de Ceres, vers Calvinia et l’est de Clanwilliam",
+   "altitude": "",
+   "milieu": "Région aride à pluies d’hiver",
+   "points": [
+    [
+     19.8,
+     -33.0
+    ],
+    [
+     19.8,
+     -32.1
+    ],
+    [
+     19.4,
+     -32.1
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Espèce de pluies d’hiver : son cycle est décalé, la floraison et le remplacement des feuilles se font plutôt en été (Wikipédia)."
+   ]
+  },
+  "synonymes": "Lithops weberi ; L. comptonii var. weberi",
+  "classement": "Var. weberi : bleu-gris pruineux ou lilas, marges relevées en « bord de tarte », entre Calvinia et Ceres.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Lithops comptonii",
+    "u": "https://en.wikipedia.org/wiki/Lithops_comptonii"
+   },
+   {
+    "t": "Llifle – Lithops weberi",
+    "u": "https://llifle.info/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13259/Lithops_weberi"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "dinteri",
+  "auteur": "Schwantes 1927",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Points rouges",
+   "Fleur jaune à cœur blanc"
+  ],
+  "resume": "Lithops gris aux fenêtres semées de points rouge sang vifs, du sud de Warmbad au Namaqualand.",
+  "botanique": [
+   [
+    "Coloration",
+    "Gris, fenêtres semées de points rouge sang vifs"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur blanc"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie (sud de Warmbad) et Afrique du Sud (Bushmanland, Namaqualand, autour de Vioolsdrif et Pofadder)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     18.8,
+     -28.8
+    ],
+    [
+     18.7,
+     -28.6
+    ],
+    [
+     17.8,
+     -28.9
+    ],
+    [
+     19.1,
+     -28.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Sous-espèces frederici (Namaqualand, Pofadder) et multipunctata (Warmbad) ; var. brevis vers Vioolsdrif. Vulnérable (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops dinteri",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13190/Lithops_dinteri"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "divergens",
+  "auteur": "L.Bolus 1934",
+  "ex_genre": "",
+  "couleur": "#f2d04a",
+  "badges": [
+   "Lobes divergents",
+   "Pluies d’hiver",
+   "Knersvlakte"
+  ],
+  "resume": "Lithops du Knersvlakte, presque enterré dans l’argile, aux lobes nettement écartés et aux fenêtres comme du verre dépoli ; fleurs jaunes à cœur blanc.",
+  "botanique": [
+   [
+    "Corps",
+    "Lobes divergents, d’où son nom"
+   ],
+   [
+    "Coloration",
+    "Gris ou vert, parfois teinté de bleu ou de rose ; fenêtres en verre dépoli"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur blanc, petite à moyenne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : étroite bande entre Vanrhynsdorp et Garies, surtout dans le Knersvlakte (subsp. amethystina vers Loeriesfontein)",
+   "altitude": "",
+   "milieu": "Presque enterré dans les sols argileux des buttes ; pluies inférieures à 150 mm, surtout l’hiver",
+   "points": [
+    [
+     18.6,
+     -31.3
+    ],
+    [
+     18.3,
+     -31.0
+    ],
+    [
+     18.2,
+     -30.7
+    ],
+    [
+     19.0,
+     -30.7
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Espèce de pluies d’hiver : son cycle est décalé, la floraison et le remplacement des feuilles se font plutôt en été (Wikipédia)."
+   ]
+  },
+  "synonymes": "Lithops comptonii var. divergens ; var. amethystina",
+  "classement": "Quasi menacé (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops divergens",
+    "u": "https://mail.llifle.com/Encyclopedia/Plant/Family/Aizoaceae/13880/Lithops_divergens"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops divergens",
+    "u": "https://en.wikipedia.org/wiki/Lithops_divergens"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "dorotheae",
+  "auteur": "Nel 1939",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Menacé",
+   "Fleur jaune",
+   "Pofadder"
+  ],
+  "resume": "Lithops chamois à rubrications rouges, endémique des environs de Pofadder ; en danger.",
+  "botanique": [
+   [
+    "Corps",
+    "Jusqu’à 30 × 20 mm"
+   ],
+   [
+    "Coloration",
+    "Chamois, rubrications rouges"
+   ],
+   [
+    "Fleur",
+    "Jaune"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord (Bushmanland) : environs de Pofadder, de Pella à Pofadder",
+   "altitude": "",
+   "milieu": "Quartzite feldspathique finement cisaillé",
+   "points": [
+    [
+     19.4,
+     -29.0
+    ],
+    [
+     19.15,
+     -29.1
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Découvert en 1935 par Dorothea Huyssteen. En danger (Liste rouge sud-africaine). AGM de la RHS.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops dorotheae",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13254/Lithops_dorotheae"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops dorotheae",
+    "u": "https://en.wikipedia.org/wiki/Lithops_dorotheae"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "francisci",
+  "auteur": "(Dinter & Schwantes) N.E.Br. 1926",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Désert du Namib",
+   "Fleur jaune"
+  ],
+  "resume": "Lithops gris couvert de nombreux points sombres, d’aire très réduite dans le district de Lüderitz, au désert du Namib.",
+  "botanique": [
+   [
+    "Coloration",
+    "Gris, nombreux points sombres formant parfois des fenêtres"
+   ],
+   [
+    "Fleur",
+    "Jaune, petite"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie, district de Lüderitz (collines du Kovisberg et du Halenberg), désert du Namib",
+   "altitude": "",
+   "milieu": "Désert côtier du Namib",
+   "points": [
+    [
+     15.55,
+     -26.7
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops francisci",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13559/Lithops_francisci"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops francisci",
+    "u": "https://en.wikipedia.org/wiki/Lithops_francisci"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "fulviceps",
+  "auteur": "(N.E.Br.) N.E.Br. 1922",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Points sombres",
+   "Fleur sur pédoncule"
+  ],
+  "resume": "Lithops du sud de la Namibie, gris, brun ou beige, couvert de points sombres et de lignes rouges, dont la fleur jaune est souvent portée sur un long pédoncule.",
+  "botanique": [
+   [
+    "Coloration",
+    "Gris, brun ou beige, nombreux points sombres, souvent lignes et tirets rouges"
+   ],
+   [
+    "Fleur",
+    "Jaune, moyenne, souvent sur long pédoncule"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud de la Namibie (Karasburg, Grünau) et nord du Cap-Nord (ouest d’Upington)",
+   "altitude": "700 à 1 150 m",
+   "milieu": "",
+   "points": [
+    [
+     18.75,
+     -27.5
+    ],
+    [
+     18.75,
+     -27.3
+    ],
+    [
+     18.3,
+     -27.5
+    ],
+    [
+     20.6,
+     -28.4
+    ],
+    [
+     17.6,
+     -27.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Var. lactinea (calcaire, à l’est-sud-est de Keetmanshoop) et laevigata (nord-est de Pofadder).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops fulviceps",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/12956/Lithops_fulviceps"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "gesineae",
+  "auteur": "de Boer 1955",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur parfumée",
+   "Namibie"
+  ],
+  "resume": "Lithops namibien brun à beige, aux fleurs jaunes parfumées.",
+  "botanique": [
+   [
+    "Coloration",
+    "Brun à beige"
+   ],
+   [
+    "Fleur",
+    "Jaune, parfumée"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie : nord d’Aus et sud-sud-ouest de Maltahöhe ; var. annae au sud-ouest d’Helmeringhausen",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     16.3,
+     -26.0
+    ],
+    [
+     16.6,
+     -25.5
+    ],
+    [
+     16.7,
+     -26.1
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Var. annae, au sud-ouest d’Helmeringhausen, sur gneiss.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops gesinae",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13167/Lithops_gesinae"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops gesineae",
+    "u": "https://en.wikipedia.org/wiki/Lithops_gesineae"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "geyeri",
+  "auteur": "Nel 1943",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Petit corps",
+   "Grande fleur",
+   "Richtersveld"
+  ],
+  "resume": "Petit Lithops gris du Richtersveld, proche de marmorata et herrei, qui se distingue par son petit corps et sa fleur relativement grande, jaune vif.",
+  "botanique": [
+   [
+    "Corps",
+    "Petit"
+   ],
+   [
+    "Coloration",
+    "Gris"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur blanc, petite à l’échelle de l’espèce mais grande par rapport au corps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Richtersveld : Helskloof à Eksteenfontein, nord-est de Port Nolloth",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     17.0,
+     -28.6
+    ],
+    [
+     17.2,
+     -28.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Wikipédia le place en synonyme d’herrei",
+  "classement": "Classé rare (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops geyeri",
+    "u": "https://www.llifle.net/Encyclopedia/SUCCULENTS/Family/Aizoaceae/21212/Lithops_geyeri_"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "gracilidelineata",
+  "auteur": "Dinter 1928",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Lignes fines",
+   "Namibie centrale"
+  ],
+  "resume": "Lithops du centre-ouest namibien, gris à brun, parcouru de canaux étroits ; fleurs jaunes de 2 à 4,5 cm.",
+  "botanique": [
+   [
+    "Coloration",
+    "Gris à brun, canaux étroits"
+   ],
+   [
+    "Fleur",
+    "Jaune, 20 à 45 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie : régions d’Usakos et de Swakopmund, Fransfontein ; subsp. brandbergensis sur le Brandberg",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     15.6,
+     -22.0
+    ],
+    [
+     15.2,
+     -22.4
+    ],
+    [
+     15.0,
+     -20.3
+    ],
+    [
+     14.55,
+     -21.13
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Var. waldroniae (60 km au sud-est de Swakopmund, 300 à 400 m) ; subsp. brandbergensis (Brandberg, tons ocre orangé).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops gracilidelineata",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/12335/Lithops_gracilidelineata"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops gracilidelineata",
+    "u": "https://en.wikipedia.org/wiki/Lithops_gracilidelineata"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "hallii",
+  "auteur": "de Boer 1957",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Fleur blanche",
+   "Réseau de canaux"
+  ],
+  "resume": "Lithops variable à fleurs blanches, gris-blanc à brun, souvent parcouru d’un réseau de lignes rouge-brun.",
+  "botanique": [
+   [
+    "Coloration",
+    "Gris-blanc, gris ou brun, réseau de lignes rouge-brun selon les populations"
+   ],
+   [
+    "Fleur",
+    "Blanche, 20 à 45 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord : Prieska, Hopetown, Strydenburg, Upington, Vanwyksvlei",
+   "altitude": "",
+   "milieu": "Calcrète, jaspilite",
+   "points": [
+    [
+     22.75,
+     -29.9
+    ],
+    [
+     24.2,
+     -29.8
+    ],
+    [
+     23.7,
+     -29.95
+    ],
+    [
+     21.2,
+     -28.6
+    ],
+    [
+     22.1,
+     -30.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops salicola var. reticulata (hybride avec salicola)",
+  "classement": "Var. ochracea : Niekerkshoop, Upington, Kenhardt.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops hallii",
+    "u": "https://mail.llifle.com/Encyclopedia/Plant/Family/Aizoaceae/13057/Lithops_hallii"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops hallii",
+    "u": "https://en.wikipedia.org/wiki/Lithops_hallii"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "helmutii",
+  "auteur": "L.Bolus 1933",
+  "ex_genre": "",
+  "couleur": "#f2d04a",
+  "badges": [
+   "Vert pâle",
+   "Pluies d’hiver"
+  ],
+  "resume": "Lithops vert pâle d’une petite zone au nord de Steinkopf ; fleurs jaune d’or à cœur blanc.",
+  "botanique": [
+   [
+    "Coloration",
+    "Vert pâle"
+   ],
+   [
+    "Fleur",
+    "Jaune d’or à cœur blanc"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord : petite zone au nord et nord-est de Steinkopf",
+   "altitude": "",
+   "milieu": "Graviers de quartz",
+   "points": [
+    [
+     17.8,
+     -29.1
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Espèce de pluies d’hiver : son cycle est décalé, la floraison et le remplacement des feuilles se font plutôt en été (Wikipédia)."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Vulnérable (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Lithops helmutii",
+    "u": "https://en.wikipedia.org/wiki/Lithops_helmutii"
+   },
+   {
+    "t": "Operation Wildflower – Lithops helmutii",
+    "u": "https://www.operationwildflower.org.za/index.php/albums/genera-i-l/lithops/lithops-helmutii-thabo-2-10209"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "hermetica",
+  "auteur": "D.T.Cole 2000",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Sperrgebiet",
+   "Vulnérable"
+  ],
+  "resume": "Lithops gris et blanc décrit par D.T. Cole en 2000, du Sperrgebiet (bordure sud du plateau de Tsaus) ; petites fleurs jaunes.",
+  "botanique": [
+   [
+    "Coloration",
+    "Gris et blanc"
+   ],
+   [
+    "Fleur",
+    "Jaune, petite"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie : Sperrgebiet, bordure sud du plateau de Tsaus",
+   "altitude": "",
+   "milieu": "Dolomie et calcrète",
+   "points": [
+    [
+     16.1,
+     -27.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops hermetica",
+    "u": "https://mail.llifle.com/Encyclopedia/Plant/Family/Aizoaceae/14207/Lithops_hermetica"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops hermetica",
+    "u": "https://en.wikipedia.org/wiki/Lithops_hermetica"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "herrei",
+  "auteur": "L.Bolus 1932",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Brouillards côtiers",
+   "Touffes"
+  ],
+  "resume": "Lithops gris de la basse vallée de l’Orange, baignée de brouillards ; il forme des touffes de 10 à 15 têtes.",
+  "botanique": [
+   [
+    "Corps",
+    "Environ 30 × 20 mm, en touffes de 10 à 15"
+   ],
+   [
+    "Coloration",
+    "Gris"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur blanc"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud et Namibie : bande d’environ 70 km le long de l’Orange, d’Alexander Bay à Sendelingsdrif",
+   "altitude": "",
+   "milieu": "Pluies d’hiver et brouillards",
+   "points": [
+    [
+     16.6,
+     -28.55
+    ],
+    [
+     16.9,
+     -28.3
+    ],
+    [
+     16.9,
+     -28.12
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops geyeri (selon Wikipédia)",
+  "classement": "Vulnérable (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops herrei",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13898/Lithops_herrei"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops herrei",
+    "u": "https://en.wikipedia.org/wiki/Lithops_herrei"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "hookeri",
+  "auteur": "(A.Berger) Schwantes 1928",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Facile",
+   "Réseau de canaux"
+  ],
+  "resume": "Lithops brun de taille moyenne à très grande (jusqu’à 46 × 35 mm), au réseau de canaux étroits à larges ; l’un des plus faciles en culture.",
+  "botanique": [
+   [
+    "Corps",
+    "Jusqu’à 46 × 35 mm (en général 30 × 23 mm), jusqu’à 10 têtes"
+   ],
+   [
+    "Coloration",
+    "Brune, réseau de canaux étroits à larges"
+   ],
+   [
+    "Fleur",
+    "Jaune, moyenne à grande"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord : Prieska, Hopetown, Strydenburg, Douglas, Kimberley, Britstown",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     22.75,
+     -29.66
+    ],
+    [
+     24.08,
+     -29.62
+    ],
+    [
+     23.67,
+     -29.94
+    ],
+    [
+     23.77,
+     -29.06
+    ],
+    [
+     24.76,
+     -28.9
+    ],
+    [
+     23.5,
+     -30.5
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Parmi les Lithops les plus faciles en culture (Wikipédia)."
+   ]
+  },
+  "synonymes": "Lithops turbiniformis ; L. marginata ; L. dabneri ; Mesembryanthemum hookeri",
+  "classement": "Nombreuses variétés : dabneri (Kimberley), elephina (Britstown), lutea, marginata, subfenestrata, susannae.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops hookeri",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/21211/Lithops_hookeri_vermiculate"
+   },
+   {
+    "t": "Wikispecies – Lithops hookeri",
+    "u": "https://species.wikimedia.org/wiki/Lithops_hookeri"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "julii",
+  "auteur": "(Dinter & Schwantes) N.E.Br. 1926",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Fleur blanche",
+   "Très variable"
+  ],
+  "resume": "Lithops à fleurs blanches, du sud-est de Warmbad (Namibie) au Bushmanland avec la subsp. fulleri.",
+  "botanique": [
+   [
+    "Fleur",
+    "Blanche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie (Warmbad, Karasburg) et Afrique du Sud (Pofadder, Kenhardt, Upington, Springbok ; subsp. fulleri)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     18.9,
+     -28.6
+    ],
+    [
+     18.75,
+     -28.0
+    ],
+    [
+     19.4,
+     -29.1
+    ],
+    [
+     21.15,
+     -29.3
+    ],
+    [
+     21.0,
+     -28.5
+    ],
+    [
+     18.4,
+     -29.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops fulleri ; L. chrysocephala ; L. maughanii ; L. helmae",
+  "classement": "Sous-espèce fulleri (Afrique du Sud).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops julii",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13037/Lithops_julii"
+   },
+   {
+    "t": "Wikispecies – Lithops julii",
+    "u": "https://species.wikimedia.org/wiki/Lithops_julii"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "karasmontana",
+  "auteur": "(Dinter & Schwantes) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Fleur blanche",
+   "Monts Karas"
+  ],
+  "resume": "Lithops des monts Karas, à fleurs blanches de 3 à 4 cm en automne.",
+  "botanique": [
+   [
+    "Corps",
+    "Jusqu’à 4 cm de haut"
+   ],
+   [
+    "Fleur",
+    "Blanche, 3 à 4 cm, en automne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie : ouest et sud-ouest des grands monts Karas (Klein Karas, Grünau, Ai-Ais) ; subsp. bella et eberlanzii autour d’Aus et Lüderitz",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     18.37,
+     -27.7
+    ],
+    [
+     18.0,
+     -27.5
+    ],
+    [
+     17.5,
+     -27.9
+    ],
+    [
+     16.3,
+     -26.7
+    ],
+    [
+     15.5,
+     -26.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops bella ; L. eberlanzii",
+  "classement": "Var. aiaisensis ; sous-espèces bella et eberlanzii (Loots les réunit désormais). AGM de la RHS.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops karasmontana",
+    "u": "https://llifle.info/Encyclopedia/SUCCULENTS/Family/Aizoaceae/12138/Lithops_karasmontana"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops karasmontana",
+    "u": "https://en.wikipedia.org/wiki/Lithops_karasmontana"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "lesliei",
+  "auteur": "(N.E.Br.) N.E.Br. 1922",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Aire la plus vaste",
+   "Facile",
+   "Botswana"
+  ],
+  "resume": "Le Lithops à la plus vaste aire du genre, du bassin du Vaal jusqu’au Botswana, aux fenêtres en filigrane et aux fleurs jaune d’or.",
+  "botanique": [
+   [
+    "Motifs",
+    "Fenêtre en filigrane"
+   ],
+   [
+    "Fleur",
+    "Jaune d’or"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (Cap-Nord, Nord-Ouest, Gauteng, Limpopo, État-Libre) et sud-est du Botswana, du bassin du Vaal à Pietersburg et Bethlehem",
+   "altitude": "",
+   "milieu": "Prairies et savanes",
+   "points": [
+    [
+     24.76,
+     -28.74
+    ],
+    [
+     24.7,
+     -28.1
+    ],
+    [
+     28.05,
+     -26.2
+    ],
+    [
+     29.45,
+     -23.9
+    ],
+    [
+     28.3,
+     -28.23
+    ],
+    [
+     25.67,
+     -25.22
+    ],
+    [
+     24.73,
+     -26.96
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Parmi les Lithops les plus faciles en culture (Wikipédia)."
+   ]
+  },
+  "synonymes": "Lithops orpenii",
+  "classement": "Deux sous-espèces : lesliei et burchellii. Var. hornii au sud-sud-ouest de Kimberley.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops lesliei",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/12967/Lithops_orpenii"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops lesliei",
+    "u": "https://en.wikipedia.org/wiki/Lithops_lesliei"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "lesliei subsp. burchellii",
+  "auteur": "D.T.Cole 1988",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Lignes ramifiées",
+   "Douglas"
+  ],
+  "resume": "Sous-espèce d’aire restreinte, à 10–20 km au nord-nord-est de Douglas (Cap-Nord).",
+  "botanique": [],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord : nord-nord-est de Douglas",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     23.85,
+     -28.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Décrite par D.T. Cole (1988). Quasi menacée (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops lesliei var. hornii",
+    "u": "https://llifle.net/Encyclopedia/SUCCULENTS/Family/Aizoaceae/12977/Lithops_lesliei_var._hornii"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "lesliei subsp. lesliei",
+  "auteur": "",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur jaune d’or"
+  ],
+  "resume": "La sous-espèce type, à la vaste aire, aux fleurs jaune d’or.",
+  "botanique": [
+   [
+    "Fleur",
+    "Jaune d’or"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud et sud-est du Botswana (bassin du Vaal, Gauteng, Limpopo, État-Libre)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     24.76,
+     -28.74
+    ],
+    [
+     28.05,
+     -26.2
+    ],
+    [
+     29.45,
+     -23.9
+    ],
+    [
+     25.67,
+     -25.22
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Vulnérable (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops lesliei (Pietersburg)",
+    "u": "https://www.llifle.net/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13078/Lithops_lesliei_C032_(Pietersburg_Form)_10_km_SE_of_Pietersburg,_South_Africa"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "localis",
+  "auteur": "(N.E.Br.) Schwantes 1938",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Points translucides",
+   "Facile",
+   "Karoo"
+  ],
+  "resume": "Petit Lithops couleur de terre, à points translucides régulièrement répartis, du sud du Grand Karoo au Petit Karoo ; fleurs jaunes.",
+  "botanique": [
+   [
+    "Corps",
+    "Plus petit que la plupart des Lithops"
+   ],
+   [
+    "Coloration",
+    "Couleur de terre, brun-gris, points translucides régulièrement répartis, petite fenêtre"
+   ],
+   [
+    "Fleur",
+    "Jaune, parfois à cœur blanc, en automne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : sud du Grand Karoo et Petit Karoo, de Laingsburg à Steytlerville",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     20.85,
+     -33.2
+    ],
+    [
+     22.03,
+     -33.22
+    ],
+    [
+     21.6,
+     -33.0
+    ],
+    [
+     23.49,
+     -33.29
+    ],
+    [
+     24.34,
+     -33.33
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops terricolor ; L. peersii",
+  "classement": "Espèce relativement tolérante aux erreurs d’arrosage (Wikipédia).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops localis",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13296/Lithops_localis"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops localis",
+    "u": "https://en.wikipedia.org/wiki/Lithops_localis"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "marmorata",
+  "auteur": "(N.E.Br.) N.E.Br. 1922",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Marbré",
+   "Fleur blanche"
+  ],
+  "resume": "Lithops aux fenêtres marbrées et aux fleurs blanches, de l’est de Kosies à Springbok, Steinkopf et le Bushmanland.",
+  "botanique": [
+   [
+    "Motifs",
+    "Fenêtres marbrées"
+   ],
+   [
+    "Fleur",
+    "Blanche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord : de l’est de Kosies à Springbok et Steinkopf, jusqu’au Bushmanland",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     18.2,
+     -29.5
+    ],
+    [
+     17.9,
+     -29.1
+    ],
+    [
+     18.4,
+     -29.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops framesii",
+  "classement": "Var. elisae dans l’ouest du Bushmanland. Préoccupation mineure.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops marmorata",
+    "u": "https://llifle.net/Encyclopedia/SUCCULENTS/Family/Aizoaceae/14172/Lithops_marmorata_C365_(syn._framesii)_60_km_NE_of_Springbok,_South_Africa"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops marmorata",
+    "u": "https://en.wikipedia.org/wiki/Lithops_marmorata"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "meyeri",
+  "auteur": "L.Bolus 1932",
+  "ex_genre": "",
+  "couleur": "#f2d04a",
+  "badges": [
+   "Richtersveld",
+   "Pluies d’hiver"
+  ],
+  "resume": "Lithops gris à fenêtre diffuse, endémique d’une petite zone du Richtersveld au nord de Lekkersing ; fleurs jaunes à cœur blanc.",
+  "botanique": [
+   [
+    "Coloration",
+    "Gris, fenêtre diffuse, parfois îlots diffus"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur blanc, moyenne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Richtersveld : nord et nord-ouest de Lekkersing",
+   "altitude": "",
+   "milieu": "Parmi de petits cailloux de quartzite",
+   "points": [
+    [
+     17.1,
+     -29.0
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Espèce de pluies d’hiver : son cycle est décalé, la floraison et le remplacement des feuilles se font plutôt en été (Wikipédia)."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Vulnérable (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops meyeri",
+    "u": "https://mail.llifle.com/Encyclopedia/Plant/Family/Aizoaceae/14082/Lithops_meyeri_C272_45_km_NNE_of_Port_Nolloth,_South_Africa"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "naureeniae",
+  "auteur": "D.T.Cole 1980",
+  "ex_genre": "",
+  "couleur": "#f2d04a",
+  "badges": [
+   "Floraison tardive",
+   "Namaqualand"
+  ],
+  "resume": "Lithops du Kamiesberg décrit par Cole en 1980 ; avec olivacea, le dernier des Lithops à fleurs jaunes à fleurir.",
+  "botanique": [
+   [
+    "Corps",
+    "20 à 35 × 8 à 25 mm"
+   ],
+   [
+    "Fleur",
+    "Jaune d’or à cœur blanc, 20 à 35 mm, fin d’automne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Namaqualand : environ 60 km au sud-est de Springbok (Kamiesberg)",
+   "altitude": "",
+   "milieu": "Sur gneiss",
+   "points": [
+    [
+     18.3,
+     -30.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Dédié à Naureen Cole. Vulnérable (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops naureeniae",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13644/Lithops_naureeniae"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops naureeniae",
+    "u": "https://en.wikipedia.org/wiki/Lithops_naureeniae"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "olivacea",
+  "auteur": "L.Bolus 1929",
+  "ex_genre": "",
+  "couleur": "#f2d04a",
+  "badges": [
+   "Vert olive",
+   "Bushmanland"
+  ],
+  "resume": "Lithops vert du Bushmanland, autour d’Aggeneys et Pofadder ; fleurs jaunes à cœur blanc.",
+  "botanique": [
+   [
+    "Coloration",
+    "Verte"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur blanc"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Bushmanland : Aggeneys, Pofadder, Namies",
+   "altitude": "",
+   "milieu": "Graviers de quartzite",
+   "points": [
+    [
+     18.85,
+     -29.2
+    ],
+    [
+     19.4,
+     -29.0
+    ],
+    [
+     19.15,
+     -29.15
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Var. nebrownii : plus brun-rouge, à 70 km à l’ouest-sud-ouest de Pofadder. Vulnérable (Liste rouge sud-africaine). AGM de la RHS.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Lithops olivacea",
+    "u": "https://pza.sanbi.org/lithops-olivacea"
+   },
+   {
+    "t": "Llifle – Lithops olivacea var. nebrownii",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13103/Lithops_olivacea_var._nebrownii"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "optica",
+  "auteur": "(Marloth) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Fleur blanche",
+   "Lüderitz"
+  ],
+  "resume": "Lithops gris de la région de Lüderitz, en forme de petite massue, aux petites fleurs blanches parfois à pointes roses.",
+  "botanique": [
+   [
+    "Corps",
+    "En massue, jusqu’à 20 mm"
+   ],
+   [
+    "Coloration",
+    "Grise"
+   ],
+   [
+    "Fleur",
+    "Blanche, parfois à pointes roses, 12 à 20 mm, en automne"
+   ],
+   [
+    "Fruit",
+    "Capsule le plus souvent à 5 loges"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie : région de Lüderitz",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     15.15,
+     -26.65
+    ],
+    [
+     15.4,
+     -26.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Récolté pour la première fois par Rudolf Marloth en 1909 près de Lüderitz. Forme horticole rubra.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Lithops optica",
+    "u": "https://pza.sanbi.org/node/10553"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "otzeniana",
+  "auteur": "Nel 1937",
+  "ex_genre": "",
+  "couleur": "#f2d04a",
+  "badges": [
+   "Marges festonnées",
+   "Loeriesfontein"
+  ],
+  "resume": "Lithops aux marges festonnées, d’une petite zone à 35–45 km au nord-nord-ouest de Loeriesfontein.",
+  "botanique": [
+   [
+    "Corps",
+    "Jusqu’à 3 cm, en touffes de 2 à 5 (jusqu’à 25)"
+   ],
+   [
+    "Motifs",
+    "Marges festonnées"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur blanc, début d’automne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord : nord-nord-ouest de Loeriesfontein",
+   "altitude": "",
+   "milieu": "Granite décomposé et gneiss",
+   "points": [
+    [
+     19.3,
+     -30.65
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Vulnérable (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops otzeniana",
+    "u": "https://llifle.info/Encyclopedia/Plant/Family/Aizoaceae/13266/Lithops_otzeniana"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops otzeniana",
+    "u": "https://en.wikipedia.org/wiki/Lithops_otzeniana"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "pseudotruncatella",
+  "auteur": "(A.Berger) N.E.Br. 1922",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Floraison précoce",
+   "Windhoek"
+  ],
+  "resume": "Lithops des environs de Windhoek, à points sombres, qui peut fleurir avant le solstice d’été, plus tôt que les autres espèces.",
+  "botanique": [
+   [
+    "Coloration",
+    "Points sombres"
+   ],
+   [
+    "Fleur",
+    "Jaune"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie : autour de Windhoek (rayon d’environ 40 km, extension au nord-est) ; sous-espèces vers Rehoboth et Maltahöhe",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     17.08,
+     -22.56
+    ],
+    [
+     17.2,
+     -22.9
+    ],
+    [
+     18.0,
+     -22.0
+    ],
+    [
+     16.6,
+     -23.5
+    ],
+    [
+     16.2,
+     -24.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mesembryanthemum pseudotruncatellum ; L. alpina ; L. mundtii",
+  "classement": "Sous-espèces archerae (nord-ouest de Maltahöhe), dendritica (Rehoboth), groendrayensis, volkii (presque blanche) ; var. elisabethiae, riehmerae.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops pseudotruncatella",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13629/Lithops_pseudotruncatella_C264_(pallid_Form)_60_km_SSW_of_Windhoek,_Namibia"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "ruschiorum",
+  "auteur": "(Dinter & Schwantes) N.E.Br. 1926",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Côte des Squelettes",
+   "Fleur sur pédoncule"
+  ],
+  "resume": "Lithops de la côte namibienne, sur environ 300 km du Kaokoveld à Swakopmund, gris, aux fleurs jaunes portées sur un long pédoncule.",
+  "botanique": [
+   [
+    "Coloration",
+    "Grise"
+   ],
+   [
+    "Fleur",
+    "Jaune, sur long pédoncule"
+   ],
+   [
+    "Fruit",
+    "Capsule le plus souvent à 5 loges"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie : côte des Squelettes, du Kaokoveld à Swakopmund, jusqu’à 75 km à l’intérieur",
+   "altitude": "",
+   "milieu": "Désert côtier, densité liée aux brouillards",
+   "points": [
+    [
+     14.6,
+     -22.5
+    ],
+    [
+     13.95,
+     -21.77
+    ],
+    [
+     14.28,
+     -22.0
+    ],
+    [
+     13.35,
+     -19.0
+    ],
+    [
+     14.9,
+     -22.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops nelii ; L. ruschiana ; Mesembryanthemum ruschiorum",
+  "classement": "Var. lineata, de Rocky Point à la frontière angolaise.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops ruschiana",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13217/Lithops_ruschiana"
+   },
+   {
+    "t": "Loots et al. (2019), Bothalia – Lithops ruschiorum",
+    "u": "https://doi.org/10.4102/abc.v49i1.2408"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "salicola",
+  "auteur": "L.Bolus 1936",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Fleur blanche",
+   "Facile",
+   "Rustique au sec"
+  ],
+  "resume": "Lithops des cuvettes salées, gris à fenêtres découpées, qui forme vite des touffes de 50 têtes ; fleurs blanches. L’un des plus faciles, supportant un hiver froid au sec.",
+  "botanique": [
+   [
+    "Corps",
+    "Environ 2 cm, touffes jusqu’à 50 têtes"
+   ],
+   [
+    "Coloration",
+    "Gris à vert-gris, fenêtres découpées"
+   ],
+   [
+    "Fleur",
+    "Blanche, 20 à 50 mm, en automne"
+   ],
+   [
+    "Fruit",
+    "Capsule à 5 (6) loges"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Nord et État-Libre (Hopetown, Luckhoff, Petrusville)",
+   "altitude": "",
+   "milieu": "Cuvettes salées, peu ou pas de cailloux, partiellement inondées à la saison des pluies",
+   "points": [
+    [
+     24.1,
+     -29.5
+    ],
+    [
+     24.77,
+     -29.76
+    ],
+    [
+     24.66,
+     -30.08
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte un hiver froid s’il est au sec (Llifle).",
+   "plus": [
+    "L’une des espèces les plus tolérantes aux erreurs d’arrosage."
+   ]
+  },
+  "synonymes": "Lithops salicola var. reticulata (= hallii × salicola)",
+  "classement": "Quasi menacé (Liste rouge sud-africaine). AGM de la RHS.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops salicola",
+    "u": "https://mail.llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13080/Lithops_salicola"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops salicola",
+    "u": "https://en.wikipedia.org/wiki/Lithops_salicola"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "schwantesii",
+  "auteur": "Dinter 1928",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Rubrications fortes",
+   "Namibie"
+  ],
+  "resume": "Lithops namibien très variable, gris à brun rosé, à rubrications rouge sang, aux fleurs jaunes souvent sur long pédoncule.",
+  "botanique": [
+   [
+    "Corps",
+    "20 à 40 × 15 à 30 mm ; les vieilles feuilles persistent un à deux ans"
+   ],
+   [
+    "Coloration",
+    "Gris à brun orangé ou rosé, rubrications rouge sang"
+   ],
+   [
+    "Fleur",
+    "Jaune, 20 à 36 mm, souvent sur long pédoncule, en automne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie : Maltahöhe, Helmeringhausen, Aus, Bethanien, monts Tiras",
+   "altitude": "",
+   "milieu": "Collines et affleurements calcaires",
+   "points": [
+    [
+     16.98,
+     -24.84
+    ],
+    [
+     16.82,
+     -25.89
+    ],
+    [
+     16.5,
+     -26.2
+    ],
+    [
+     17.15,
+     -26.5
+    ],
+    [
+     16.4,
+     -27.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops gulielmi ; L. kuibisensis ; L. urikosensis ; L. triebneri ; L. christinae",
+  "classement": "Var. marthae, rugosa, urikosensis, triebneri ; subsp. gebseri.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops schwantesii",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/11533/Lithops_gulielmi"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "vallis-mariae",
+  "auteur": "(Dinter & Schwantes) N.E.Br. 1926",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Blanc crayeux",
+   "Mariental"
+  ],
+  "resume": "Lithops blanc crayeux à beige pâle, à surface finement piquetée comme de la pierre ponce, des environs de Mariental ; fleurs jaune paille.",
+  "botanique": [
+   [
+    "Coloration",
+    "Blanc crayeux à beige pâle, surface finement ridée et piquetée"
+   ],
+   [
+    "Fleur",
+    "Jaune paille terne"
+   ],
+   [
+    "Fruit",
+    "Capsule le plus souvent à 5 loges"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie : Mariental, Gibeon, nord de Keetmanshoop (régions Hardap et Karas)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     17.97,
+     -24.63
+    ],
+    [
+     17.75,
+     -25.12
+    ],
+    [
+     18.4,
+     -25.6
+    ],
+    [
+     17.5,
+     -25.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mesembryanthemum vallis-mariae ; var. margarethae",
+  "classement": "Croissance très lente selon Cactus Art. Préoccupation mineure (UICN). GBIF le cite aussi sous Dinteranthus vallis-mariae (Fearn, 2015).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops vallis-mariae",
+    "u": "https://mail.llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13117/Lithops_vallis-mariae"
+   },
+   {
+    "t": "Cactus Art – Lithops vallis-mariae C060",
+    "u": "https://www.cactus-art.biz/catalog/en/Lithops-vallis-mariae-C060-30km-South-South-West-of-Mariental,-Namibia"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops vallis-mariae",
+    "u": "https://en.wikipedia.org/wiki/Lithops_vallis-mariae"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "verruculosa",
+  "auteur": "Nel 1943",
+  "ex_genre": "",
+  "couleur": "#e8a0b8",
+  "badges": [
+   "Verrues rouges",
+   "Fleur de couleur variable"
+  ],
+  "resume": "Lithops reconnaissable à ses petites verrues rouges luisantes en relief, aux fleurs de couleurs très variables : presque blanches, jaunes ou roses.",
+  "botanique": [
+   [
+    "Corps",
+    "Touffes de 2 à 4 (jusqu’à 7)"
+   ],
+   [
+    "Coloration",
+    "Gris à brun-gris, petits points rouges en relief"
+   ],
+   [
+    "Fleur",
+    "Couleur variable : blanche, jaune ou rose"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord : entre Kenhardt, le sud de Prieska, Brandvlei et l’est de Gamoep",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     21.15,
+     -29.6
+    ],
+    [
+     22.5,
+     -30.0
+    ],
+    [
+     20.8,
+     -30.4
+    ],
+    [
+     21.8,
+     -30.1
+    ],
+    [
+     19.4,
+     -29.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops inae ; var. glabra",
+  "classement": "Var. glabra : gris-bleu clair à très peu de points rouges, au sud de Kenhardt. Préoccupation mineure (SANBI).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops verruculosa",
+    "u": "https://www.llifle.net/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13065/Lithops_verruculosa"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "villetii",
+  "auteur": "L.Bolus 1950",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Fleur blanche",
+   "Namaqualand"
+  ],
+  "resume": "Lithops gris-vert à réseau brun-rouge et marges nettes, aux fenêtres ouvertes, du district de Calvinia ; fleurs blanches.",
+  "botanique": [
+   [
+    "Coloration",
+    "Gris-vert, réseau brun-rouge, marges distinctes, fenêtres le plus souvent ouvertes"
+   ],
+   [
+    "Fleur",
+    "Blanche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Namaqualand (district de Calvinia) : entre Kliprand et Loeriesfontein ; subsp. deboeri et kennedyi vers Gamoep et Pofadder",
+   "altitude": "",
+   "milieu": "Terrains minéraux de la zone à pluies d’hiver",
+   "points": [
+    [
+     19.4,
+     -30.7
+    ],
+    [
+     18.72,
+     -30.37
+    ],
+    [
+     19.0,
+     -29.9
+    ],
+    [
+     19.3,
+     -29.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Lithops deboeri",
+  "classement": "Sous-espèces deboeri (gris bleuté ou rougeâtre, à l’est de Gamoep) et kennedyi (brun-rouge, entre Pofadder et Loeriesfontein). Dédié à C.T. Villet.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops villetii",
+    "u": "https://llifle.eu/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13246/Lithops_villetii"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops villetii",
+    "u": "https://en.wikipedia.org/wiki/Lithops_villetii"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "viridis",
+  "auteur": "H.A.Lückh. 1958",
+  "ex_genre": "",
+  "couleur": "#f2d04a",
+  "badges": [
+   "Vert",
+   "Pluies d’hiver",
+   "Très localisé"
+  ],
+  "resume": "Lithops au corps vert, couleur rare dans le genre, à fenêtres ouvertes sans motifs, d’une petite zone au sud de Loeriesfontein.",
+  "botanique": [
+   [
+    "Corps",
+    "Relativement haut, lobes un peu divergents à sommet bombé"
+   ],
+   [
+    "Coloration",
+    "Vert, fenêtres ouvertes sans motifs"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur blanc, petite à moyenne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Nord : petite zone au sud de Loeriesfontein",
+   "altitude": "",
+   "milieu": "Sur schistes, environ 100 mm de pluie par an",
+   "points": [
+    [
+     19.4,
+     -31.1
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Espèce de pluies d’hiver : son cycle est décalé, la floraison et le remplacement des feuilles se font plutôt en été (Wikipédia)."
+   ]
+  },
+  "synonymes": "Lithops comptonii var. viridis",
+  "classement": "Nommé pour sa couleur verte. Aucun cultivar nommé. Vulnérable (Liste rouge sud-africaine).",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Lithops viridis",
+    "u": "https://en.wikipedia.org/wiki/Lithops_viridis"
+   },
+   {
+    "t": "Lithops Scrapbook – les espèces",
+    "u": "https://scrapbooklithops.com/species.html"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops (genre, statuts de la Liste rouge)",
+    "u": "https://en.wikipedia.org/wiki/Lithops"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lithops",
+  "nom": "werneri",
+  "auteur": "Schwantes & H.Jacobsen 1951",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "En danger critique",
+   "Erongo"
+  ],
+  "resume": "L’un des plus petits Lithops, gris pâle à lignes ramifiées et points bleutés, connu d’une seule population de 4 km² dans les monts Erongo ; en danger critique.",
+  "botanique": [
+   [
+    "Corps",
+    "Parmi les plus petits du genre, paires trapues et bosselées"
+   ],
+   [
+    "Coloration",
+    "Gris pâle à gris verdâtre, lignes ramifiées brunes, nombreux points translucides bleutés"
+   ],
+   [
+    "Fleur",
+    "Jaune, 12 à 28 mm, au parfum épicé"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie : une seule population dans les monts Erongo, district de Karibib (25 à 40 km au nord-nord-est d’Usakos)",
+   "altitude": "",
+   "milieu": "Mince couche de gravier (environ 2 cm) sur dalle de granite",
+   "points": [
+    [
+     15.75,
+     -21.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Dédié à Werner Triebner, premier collecteur. En danger critique (UICN) ; la collecte illégale a fortement réduit la population.",
+  "sources": [
+   {
+    "t": "Cole & Cole (2006), liste des Lithops – référence de la carte ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lithops werneri",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/13608/Lithops_werneri"
+   },
+   {
+    "t": "Wikipédia (en) – Lithops werneri",
+    "u": "https://en.wikipedia.org/wiki/Lithops_werneri"
+   },
+   {
+    "t": "World of Succulents – Lithops werneri",
+    "u": "https://worldofsucculents.com/lithops-werneri-living-stones/"
+   },
+   {
+    "t": "Mongabay (2026) – Lithops werneri",
+    "u": "https://news.mongabay.com/short-article/2026/08/rare-living-stone-plant-found-in-a-tiny-area-in-namibia-is-critically-endangered/"
+   },
+   {
+    "t": "Lithops Scrapbook – The return of Lithops werneri",
+    "u": "https://www.scrapbooklithops.com/werneri.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
