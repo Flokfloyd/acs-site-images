@@ -1,0 +1,86 @@
+[
+ {
+  "genre": "Escobaria",
+  "nom": "vivipara",
+  "auteur": "(Nutt.) Buxb. 1951",
+  "ex_genre": "",
+  "couleur": "#c03a8e",
+  "badges": [
+   "Très rustique",
+   "Rocaille"
+  ],
+  "resume": "Petite cactée en coussins qui monte jusqu’aux prairies du Canada : l’une des plus rustiques, aux fleurs jaunes, roses, rouges ou pourpres de 2 à 5 cm.",
+  "botanique": [
+   [
+    "Tiges",
+    "Globuleuses, environ 7 cm, généralement en groupes"
+   ],
+   [
+    "Fleur",
+    "Jaune, rose, rouge ou pourpre, 2–5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Ouest de l’Amérique du Nord, du nord du Mexique aux prairies canadiennes (jusqu’au Manitoba)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -100.8,
+     47.3
+    ],
+    [
+     -104.0,
+     40.0
+    ],
+    [
+     -106.5,
+     35.0
+    ],
+    [
+     -111.0,
+     34.0
+    ],
+    [
+     -98.0,
+     50.0
+    ],
+    [
+     -106.0,
+     29.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Rustique et tolérant à l’humidité : une des cactées recommandées pour la rocaille en extérieur (NARGS)."
+  },
+  "synonymes": "Cactus viviparus Nutt. 1813 ; Coryphantha vivipara ; Pelecyphora vivipara (Aquino & Sánchez) ; Escobaria deserti ; E. arizonica",
+  "classement": "Récolté par Nuttall en 1811 près de Fort Mandan (Dakota du Nord). Complexe de 9 variétés. Des études récentes le placent dans Pelecyphora ; Lodé le garde dans Escobaria.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Escobaria vivipara",
+    "u": "https://Www.wikipedia.org/wiki/Escobaria_vivipara"
+   },
+   {
+    "t": "NARGS – Escobaria vivipara",
+    "u": "https://nargs.org/node/3510"
+   },
+   {
+    "t": "iNaturalist – Escobaria vivipara",
+    "u": "https://www.inaturalist.org/guide_taxa/1490344"
+   },
+   {
+    "t": "University of Arizona Arboretum – Escobaria vivipara",
+    "u": "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=924"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
