@@ -1,0 +1,76 @@
+[
+ {
+  "genre": "Dorotheanthus",
+  "nom": "bellidiformis",
+  "auteur": "(Burm.f.) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#e05aa0",
+  "badges": [
+   "Ficoïde glaciale",
+   "Annuelle"
+  ],
+  "resume": "La « Livingstone daisy » ou bokbaaivygie : annuelle succulente d’hiver, en tapis de rameaux rougeâtres et feuilles en spatule, couverte au printemps de fleurs brillantes de toutes couleurs ; l’une des fleurs sauvages sud-africaines les plus exportées.",
+  "botanique": [
+   [
+    "Port",
+    "Annuelle d’hiver, couvre-sol bas, rameaux étalés rougeâtres"
+   ],
+   [
+    "Feuilles",
+    "Charnues, un peu molles, gris-vert, en spatule"
+   ],
+   [
+    "Fleur",
+    "Brillante, nombreuses combinaisons de couleurs, au printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, du Namaqualand à Stilbaai, surtout sur plaines sableuses",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     17.9,
+     -30.0
+    ],
+    [
+     18.2,
+     -32.5
+    ],
+    [
+     18.5,
+     -33.5
+    ],
+    [
+     21.4,
+     -34.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Cleretum bellidiforme (Burm.f.) G.D.Rowley (nom retenu par SANBI et POWO) ; Mesembryanthemum criniflorum ; M. bellidiforme",
+  "classement": "Préoccupation mineure. Se ressème facilement. Rowley l’a transférée dans Cleretum en 1979 ; elle reste très connue sous Dorotheanthus.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Cleretum bellidiforme",
+    "u": "https://pza.sanbi.org/node/12002"
+   },
+   {
+    "t": "Wikipédia (en) – Cleretum bellidiforme",
+    "u": "https://en.wikipedia.com/wiki/Livingstone_daisy"
+   },
+   {
+    "t": "Kumbula Nursery – Dorotheanthus bellidiformis",
+    "u": "https://kumbulanursery.co.za/node/420"
+   },
+   {
+    "t": "CASABIO – Dorotheanthus bellidiformis",
+    "u": "https://casabio.org/taxa/dorotheanthus-bellidiformis?page=2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

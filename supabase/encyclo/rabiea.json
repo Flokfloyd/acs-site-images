@@ -1,0 +1,64 @@
+[
+ {
+  "genre": "Rabiea",
+  "nom": "jamesii",
+  "auteur": "(L.Bolus) L.Bolus",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Endémique",
+   "Cradock"
+  ],
+  "resume": "Minuscule mésemb en touffes de 3 cm, à racines épaissies, aux feuilles pointues ponctuées de cellules à tanin vert foncé ; fleurs jaunes solitaires en hiver.",
+  "botanique": [
+   [
+    "Port",
+    "Arbrisseau nain cespiteux, jusqu’à 3 cm"
+   ],
+   [
+    "Feuilles",
+    "Effilées d’une base large vers une pointe, non carénées, épiderme à cellules à tanin vert foncé"
+   ],
+   [
+    "Fleur",
+    "Solitaire, jaune, mai à août"
+   ],
+   [
+    "Fruit",
+    "Capsule ligneuse brun-rouge, 7–10 loges"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Oriental : district de Cradock",
+   "altitude": "",
+   "milieu": "Affleurements rocheux de sédiments du Karoo",
+   "points": [
+    [
+     25.6,
+     -32.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Données insuffisantes (DD). Genre de 6 espèces aux fleurs jaune vif à orange, ouvertes de midi au crépuscule ; dédié au pasteur W.A. Rabie.",
+  "sources": [
+   {
+    "t": "SANBI Biodiversity Advisor – Rabiea jamesii (Flora of the Eastern Cape)",
+    "u": "https://biodiversityadvisor.sanbi.org/search/detail/29d6d58a-2dfd-4ea1-b2bc-b51eabc691d9"
+   },
+   {
+    "t": "Operation Wildflower – Rabiea",
+    "u": "https://operationwildflower.org.za/index.php/albums/mesembs/rabiea-sp-il-2-6156"
+   },
+   {
+    "t": "myspecies – genre Rabiea",
+    "u": "https://gateway.myspecies.info/rabiea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

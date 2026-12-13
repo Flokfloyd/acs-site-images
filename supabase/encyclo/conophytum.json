@@ -730,5 +730,116 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "obcordellum",
+  "auteur": "(Haw.) N.E.Br. 1922",
+  "ex_genre": "",
+  "couleur": "#a8c8b0",
+  "badges": [
+   "Ornementé",
+   "Fleur parfumée"
+  ],
+  "resume": "L’un des plus spectaculaires Conophytum : petites têtes vert bleuté à vert jaune, ornées de lignes et de points vert-noir, en coussins ; une fleur parfumée sort de la fente en automne.",
+  "botanique": [
+   [
+    "Port",
+    "Têtes de 8–20 mm en coussins de 20–30 mm de haut"
+   ],
+   [
+    "Feuilles",
+    "Une paire soudée par tête, renouvelée chaque année ; dessus bleu-vert à vert jaune, lignes et points vert-noir"
+   ],
+   [
+    "Fleur",
+    "Une seule, parfumée, en automne"
+   ],
+   [
+    "Fruit",
+    "Capsule à 4–6 loges, graines minuscules"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Occidental : grand Cederberg et Tanqua (Ceres) Karoo",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     19.1,
+     -32.4
+    ],
+    [
+     19.9,
+     -32.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Sous-espèces obcordellum, ceresianum, rolfii, stenandrum. Dormance estivale protégée par les restes secs des anciennes feuilles. Décrit correctement en 1811.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Conophytum obcordellum subsp. obcordellum",
+    "u": "https://pza.sanbi.org/node/9952"
+   },
+   {
+    "t": "PlantZAfrica (archive) – Conophytum obcordellum",
+    "u": "https://plantzafrica.com/plantcd/conophytobcord.html"
+   },
+   {
+    "t": "Wikispecies – Conophytum obcordellum",
+    "u": "https://species.wikimedia.org/wiki/Conophytum_obcordellum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "pellucidum",
+  "auteur": "Schwantes",
+  "ex_genre": "",
+  "couleur": "#8a6a4a",
+  "badges": [
+   "Le plus « lithops »",
+   "Fenêtres"
+  ],
+  "resume": "Le Conophytum le plus proche d’un Lithops : têtes brunes à fenêtre plate ou bombée, ornées de « bulles » et de motifs, fleurs blanches à roses ; une super-espèce aux nombreuses variantes.",
+  "botanique": [
+   [
+    "Tête",
+    "Brune, fenêtrée, ornée ; fente longue (subsp. pellucidum)"
+   ],
+   [
+    "Fleur",
+    "Blanche à rose ; tricolore rose, blanc et orange chez var. lilianum"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (endémique)",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "Conophytum areolatum ; C. elegans ; C. fenestratum ; C. lilianum ; C. pardicolor",
+  "classement": "Variantes : var. lilianum (nain, fleurs brillantes), var. neohallii (en damier, sans bulles), var. terricolor (fenêtre sombre déprimée), subsp. cupreatum (papilles). Annexe III.",
+  "sources": [
+   {
+    "t": "SANBI Biodiversity Advisor – Conophytum pellucidum var. terricolor",
+    "u": "https://biodiversityadvisor.sanbi.org/search/detail/f97f1285-b90a-4a08-8717-1c48c0478d99"
+   },
+   {
+    "t": "Wikispecies – Conophytum pellucidum subsp. pellucidum",
+    "u": "https://species.wikimedia.org/wiki/Conophytum_pellucidum_subsp._pellucidum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
