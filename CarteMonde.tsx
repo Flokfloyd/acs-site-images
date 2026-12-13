@@ -1478,7 +1478,7 @@ export default function CarteMonde(props) {
         const m = location.hash.match(/^#carte-(.+)$/); if (!m) return
         const n = decodeURIComponent(m[1]); if (!GENRES.some((x) => x.n === n)) return
         hashLu.current = true; setSel(n)
-        setTimeout(() => ref.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 120)
+        for (const d of [300, 1200]) setTimeout(() => { const el = ref.current; if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" }) }, d)
     }, [GENRES])
     const r = etroit ? (visibles.length > 120 ? 4.2 : 5) : visibles.length > 120 ? 3.5 : 4.4
     // ---- Vue zoomable (molette, pincement, glisser, boutons + / −)

@@ -41,6 +41,50 @@ const DIFF = ["", "Facile", "Moyenne", "Délicate"]
 // ---------- iNaturalist (facultatif, jamais bloquant) ----------
 type Inat = { id: number; photo?: string; credit?: string; pts: [number, number][]; obs: number } | "absent" | "erreur" | undefined
 const cacheInat = new Map<string, Inat>()
+// photo iNaturalist : on privilégie une photo sous licence libre (CC0, CC BY…) plutôt que « tous droits réservés »
+async function photoLibre(tx: any, signal?: AbortSignal): Promise<any> {
+    if (tx?.default_photo?.license_code) return tx.default_photo
+    try {
+        const d = await (await fetch(`https://api.inaturalist.org/v1/taxa/${tx.id}`, { signal })).json()
+        const l = (d.results?.[0]?.taxon_photos || []).map((x: any) => x.photo).find((p: any) => p?.license_code)
+        if (l) return l
+    } catch (e) {}
+    return tx?.default_photo || null
+}
+
+// bandeau de la page d'entrée (ordinateur) : 5 espèces au hasard parmi les fiches publiées, avec photo sous licence libre
+type Vignette = { genre: string; nom: string; photo: string; credit: string }
+let cacheBandeau: Vignette[] | null = null
+function useBandeau(actif: boolean) {
+    const [v, setV] = React.useState<Vignette[] | null>(cacheBandeau)
+    React.useEffect(() => {
+        if (!actif || cacheBandeau) return
+        const c = sb(); if (!c) return
+        let fini = false
+        ;(async () => {
+            const { data } = await c.from("fiches_especes").select("genre,nom").eq("publie", true).limit(2000)
+            const l = ((data || []) as any[]).filter((x) => !/subsp\.|var\./.test(x.nom))
+            for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]] }
+            const r: Vignette[] = []
+            for (const x of l.slice(0, 14)) {
+                if (r.length >= 5 || fini) break
+                try {
+                    const nom = `${x.genre} ${x.nom}`
+                    const q = await (await fetch(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(nom)}&per_page=5`)).json()
+                    const tx = (q.results || []).find((t: any) => sansAccent(t.name) === sansAccent(nom))
+                    if (!tx) continue
+                    const ph = await photoLibre(tx)
+                    if (!ph?.license_code || !ph?.medium_url) continue
+                    r.push({ genre: x.genre, nom: x.nom, photo: ph.medium_url, credit: ph.attribution || "" })
+                } catch (e) {}
+            }
+            if (!fini && r.length >= 3) { cacheBandeau = r; setV(r) }
+        })()
+        return () => { fini = true }
+    }, [actif])
+    return v
+}
+
 function useInatEspece(nom: string | null) {
     const [, maj] = React.useState(0)
     React.useEffect(() => {
@@ -60,7 +104,8 @@ function useInatEspece(nom: string | null) {
                         const o = await (await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tx.id}&quality_grade=research&captive=false&geo=true&per_page=200&order_by=votes`, { signal: ctl?.signal })).json()
                         pts = (o.results || []).map((x: any) => x.geojson?.coordinates).filter(Boolean)
                     } catch (e) {}
-                    cacheInat.set(nom, { id: tx.id, photo: tx.default_photo?.medium_url?.replace("/medium.", "/large."), credit: tx.default_photo?.attribution, pts, obs: tx.observations_count || 0 })
+                    const ph = await photoLibre(tx, ctl?.signal)
+                    cacheInat.set(nom, { id: tx.id, photo: ph?.medium_url?.replace("/medium.", "/large."), credit: ph?.attribution, pts, obs: tx.observations_count || 0 })
                 }
             } catch (e) { cacheInat.set(nom, "erreur") }
             clearTimeout(t)
@@ -347,8 +392,19 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     const lettres: [string, typeof tous][] = []
     for (const x of tous) { const l = sansAccent(x.n).charAt(0).toUpperCase(); const d = lettres[lettres.length - 1]; if (d && d[0] === l) d[1].push(x); else lettres.push([l, [x]]) }
     const colonnes = etroit ? 1 : large ? 3 : 2
+    const vignettes = useBandeau(!genre && !etroit)
     const accueil = !genre ? (
         <div style={{ display: "flex", flexDirection: "column", gap: etroit ? 16 : 22 }}>
+            {!etroit && vignettes && <div style={{ display: "grid", gridTemplateColumns: `repeat(${vignettes.length}, minmax(0,1fr))`, gap: 10 }}>
+                {vignettes.map((x) => (
+                    <figure key={x.genre + x.nom} style={{ margin: 0, minWidth: 0 }}>
+                        <button onClick={() => { setGenre(x.genre); setEsp(x.nom); haut.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }) }} style={{ all: "unset", cursor: "pointer", display: "block", width: "100%" }} aria-label={`${x.genre} ${x.nom}`}>
+                            <div style={{ aspectRatio: "1 / 1", background: carteFond, overflow: "hidden", border: `1px solid ${trait}` }}><img src={x.photo} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /></div>
+                            <div style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: 16, lineHeight: 1.2, marginTop: 7, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{x.genre} {x.nom}</div>
+                        </button>
+                        <figcaption style={{ fontSize: 10.5, opacity: 0.55, marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={x.credit}>{x.credit} · iNaturalist</figcaption>
+                    </figure>))}
+            </div>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 18px", alignItems: "center", justifyContent: "space-between", borderTop: `1px solid ${trait}`, paddingTop: 14 }}>
                 <div role="tablist" aria-label="Catégories" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {CATS.map((c) => <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 13.5, fontWeight: 500, padding: "6px 12px", border: `1px solid ${cat === c ? encre : trait2}`, background: cat === c ? encre : "transparent", color: cat === c ? fondFiche : encre }}>{c}</button>)}
