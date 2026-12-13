@@ -58,7 +58,7 @@ let stockPromesse: Promise<Record<string, PhotoStock>> | null = null
 const chargerStock = () => stockPromesse ||= fetch("https://raw.githubusercontent.com/Flokfloyd/acs-site-images/espace-membre/supabase/encyclo/photos-inat.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
 if (typeof window !== "undefined") chargerStock()
 // textes des genres (une phrase pour l'accueil, quelques lignes pour la page du genre), rédigés par l'ACS d'après Lodé
-type TexteGenre = { court?: string; long?: string; alt?: string }
+type TexteGenre = { court?: string; long?: string; alt?: string; src?: string }
 let textesPromesse: Promise<Record<string, TexteGenre>> | null = null
 const chargerTextes = () => textesPromesse ||= fetch("https://raw.githubusercontent.com/Flokfloyd/acs-site-images/espace-membre/supabase/encyclo/genres-textes.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
 function useTextesGenres() {
@@ -78,9 +78,9 @@ function creditCourt(a: string) {
 type Vignette = { genre: string; nom: string; photo: string; credit: string }
 let cacheBandeau: Vignette[] | null = null
 function useBandeau(actif: boolean) {
-    const [v, setV] = React.useState<Vignette[] | null>(cacheBandeau)
+    const [v, setV] = React.useState<Vignette[] | null>(null)
     React.useEffect(() => {
-        if (!actif || cacheBandeau) return
+        if (!actif) return
         const c = sb(); if (!c) return
         let fini = false
         ;(async () => {
@@ -89,9 +89,10 @@ function useBandeau(actif: boolean) {
             for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]] }
             const r: Vignette[] = []
             const stock = await chargerStock()
-            for (const x of l) { const ph = stock[`${x.genre} ${x.nom}`]; if (r.length < 5 && ph) r.push({ genre: x.genre, nom: x.nom, photo: ph.u, credit: ph.c }) }
-            for (const x of l.slice(0, 14)) {
-                if (r.some((v) => v.genre === x.genre && v.nom === x.nom)) continue
+            // un seul par genre, pour varier ; ordre tiré au sort à chaque visite
+            for (const x of l) { const ph = stock[`${x.genre} ${x.nom}`]; if (r.length < 5 && ph && !r.some((v) => v.genre === x.genre)) r.push({ genre: x.genre, nom: x.nom, photo: ph.u, credit: ph.c }) }
+            for (const x of l.slice(0, 20)) {
+                if (r.some((v) => v.genre === x.genre)) continue
                 if (r.length >= 5 || fini) break
                 try {
                     const nom = `${x.genre} ${x.nom}`
@@ -103,7 +104,8 @@ function useBandeau(actif: boolean) {
                     r.push({ genre: x.genre, nom: x.nom, photo: ph.medium_url, credit: ph.attribution || "" })
                 } catch (e) {}
             }
-            if (!fini && r.length >= 3) { cacheBandeau = r; setV(r) }
+            for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]] }
+            if (!fini && r.length >= 3) setV(r)
         })()
         return () => { fini = true }
     }, [actif])
@@ -288,7 +290,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
             <div>
                 <div style={{ fontSize: 13, opacity: 0.7, marginBottom: 6 }}><span style={{ color: vert, fontWeight: 500 }}>{g?.c === "Succulentes" ? famille(genre) || "Succulentes" : g?.c}</span>{g?.pays?.length ? ` · ${g.pays.join(", ")}` : ""}</div>
                 <h2 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? 38 : 52, lineHeight: 1.05, margin: 0 }}>{genre}</h2>
-                {textes[genre]?.long ? <><p style={{ fontSize: 15.5, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "68ch" }}>{textes[genre].long}</p><p style={{ fontSize: 11.5, opacity: 0.6, margin: "6px 0 0" }}>D’après Lodé, Taxonomie des Cactaceae (texte de l’ACS).</p></> : g?.note ? <p style={{ fontSize: 16, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "62ch" }}>{g.note}</p> : null}
+                {textes[genre]?.long ? <><p style={{ fontSize: 15.5, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "68ch" }}>{textes[genre].long}</p><p style={{ fontSize: 11.5, opacity: 0.6, margin: "6px 0 0" }}>{textes[genre].src || "D’après Lodé, Taxonomie des Cactaceae (texte de l’ACS)."}</p></> : g?.note ? <p style={{ fontSize: 16, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "62ch" }}>{g.note}</p> : null}
             </div>
             {faits.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", border: `1px solid ${trait}`, background: fondFiche }}>
                 {faits.map(([k, v], i) => <div key={k} style={{ padding: "9px 12px", borderRight: i % 2 === 0 ? `1px solid ${trait}` : "none", borderBottom: i < faits.length - (faits.length % 2 === 0 ? 2 : 1) ? `1px solid ${trait}` : "none" }}>
