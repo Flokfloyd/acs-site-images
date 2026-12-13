@@ -1,0 +1,126 @@
+[
+ {
+  "genre": "Aztekium",
+  "nom": "ritteri",
+  "auteur": "(Boed.) Boed. ex A.Berger 1929",
+  "ex_genre": "",
+  "couleur": "#c8c3a8",
+  "badges": [
+   "Cactus aztèque",
+   "Rides"
+  ],
+  "resume": "Minuscule cactus gris-vert aux côtes plissées de rides transversales, évoquant une sculpture aztèque ; fleurs blanches à bande rose, plus petites que 15 mm, deux fois par été.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse aplatie, 2–6 cm, 3 cm de haut, gris-vert à vert olive, puis en touffes"
+   ],
+   [
+    "Côtes",
+    "6 à 11, à tubercules triangulaires très comprimés formant des côtes secondaires"
+   ],
+   [
+    "Épines",
+    "1 à 3, seulement sur les jeunes aréoles, 3–4 mm, souples, blanchâtres"
+   ],
+   [
+    "Fleur",
+    "Blanche à bande rose, 7–14 mm, en début et en milieu d’été"
+   ],
+   [
+    "Fruit",
+    "Petit, rose pâle, inclus dans la laine apicale"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Nuevo León, vallée de Rayones (Sierra Madre orientale)",
+   "altitude": "850 à 1 045 m",
+   "milieu": "Ravins et pentes abruptes de schistes altérés, plutôt à l’ombre, dans le matorral",
+   "points": [
+    [
+     -100.07,
+     25.02
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Aztekium valdezii (souvent rattaché)",
+  "classement": "Découvert par F. Ritter en 1929 à Rayones. Annexe I de la CITES. Le nom évoque la ressemblance avec des sculptures aztèques.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Aztekium ritteri",
+    "u": "https://en.wikipedia.com/wiki/Aztekium_ritteri"
+   },
+   {
+    "t": "Wikipédia (en) – Aztekium",
+    "u": "https://EN.wikipedia.com/wiki/Aztekium"
+   },
+   {
+    "t": "HandWiki – Aztekium ritteri",
+    "u": "https://handwiki.org/wiki/Biology:Aztekium_ritteri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Aztekium",
+  "nom": "hintonii",
+  "auteur": "Glass & W.A.Fitz Maur. 1991",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Gypse",
+   "Grandes fleurs"
+  ],
+  "resume": "Le plus grand des deux Aztekium : jusqu’à 10 cm, à 10–18 côtes sillonnées, aux fleurs magenta de 3 cm ; il ne pousse que sur le gypse pur.",
+  "botanique": [
+   [
+    "Tige",
+    "Jusqu’à 10 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "10 à 18, sillonnées"
+   ],
+   [
+    "Fleur",
+    "Magenta, jusqu’à 3 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Nuevo León (Galeana)",
+   "altitude": "",
+   "milieu": "Falaises et collines de gypse pur, au soleil, avec Geohintonia mexicana",
+   "points": [
+    [
+     -100.07,
+     24.83
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Découvert par George S. Hinton à Galeana en 1991.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Aztekium",
+    "u": "https://EN.wikipedia.com/wiki/Aztekium"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

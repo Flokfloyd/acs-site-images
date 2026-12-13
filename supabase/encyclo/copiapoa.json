@@ -1,0 +1,278 @@
+[
+ {
+  "genre": "Copiapoa",
+  "nom": "cinerea",
+  "auteur": "(Phil.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#d9d4c8",
+  "badges": [
+   "Cendré",
+   "Camanchaca"
+  ],
+  "resume": "L’une des cactées les plus admirées : tiges blanc crayeux couleur de cendre, apex laineux et rares épines noir de jais ; elle vit des brouillards côtiers de l’Atacama.",
+  "botanique": [
+   [
+    "Tige",
+    "Gris cendré à blanche (cinerea = cendré), apex couvert de laine"
+   ],
+   [
+    "Épines",
+    "Peu nombreuses, noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord du Chili, régions d’Antofagasta (quebradas de Taltal) et d’Atacama",
+   "altitude": "20 à environ 850 m",
+   "milieu": "Désert côtier très aride baigné par les brouillards du matin et du soir",
+   "points": [
+    [
+     -70.5,
+     -25.4
+    ],
+    [
+     -70.6,
+     -26.1
+    ],
+    [
+     -70.4,
+     -25.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus cinereus Phil. 1860",
+  "classement": "Sous-espèces cinerea, columna-alba, haseltoniana (Lodé), krainziana. Préoccupation mineure. Graines dispersées par les fourmis. Croissance lente, sensible à la pourriture : souvent greffée.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Copiapoa cinerea",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1380/Copiapoa_cinerea"
+   },
+   {
+    "t": "Wikipédia (en) – Copiapoa cinerea",
+    "u": "https://en.wikipedia.org/wiki/Copiapoa_cinerea"
+   },
+   {
+    "t": "Chilean Endemics (RBGE) – Copiapoa cinerea",
+    "u": "https://chileanendemics.rbge.org.uk/taxa/copiapoa-cinerea-phil-britton-rose-subsp-cinerea"
+   },
+   {
+    "t": "Curriculum nacional du Chili – Copiapoa cinerea",
+    "u": "https://curriculumnacional.cl/estudiante/621/articles-254781_recurso_pdf.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "cinerascens",
+  "auteur": "(Salm-Dyck) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#d9d4c8",
+  "badges": [
+   "Coussins",
+   "Pan de Azúcar"
+  ],
+  "resume": "Copiapoa qui forme avec le temps des coussins denses de nombreuses têtes recouvertes d’une cire grisâtre, longtemps solitaire au début.",
+  "botanique": [
+   [
+    "Port",
+    "Longtemps solitaire, puis coussins denses de nombreuses têtes"
+   ],
+   [
+    "Tige",
+    "Couverte de cire grisâtre (plus verte chez var. intermedia)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord du Chili, du sud-ouest d’Antofagasta au nord-ouest d’Atacama (parc national Pan de Azúcar, Chañaral, Barquito)",
+   "altitude": "du niveau de la mer à moins de 100 m (var. intermedia)",
+   "milieu": "",
+   "points": [
+    [
+     -70.6,
+     -26.1
+    ],
+    [
+     -70.65,
+     -26.35
+    ],
+    [
+     -70.5,
+     -25.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Var. intermedia au sud de l’aire, à tiges plus petites et plus vertes.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Copiapoa cinerascens",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1420/Copiapoa_cinerascens"
+   },
+   {
+    "t": "POWO – Copiapoa cinerascens",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:65009-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "hypogaea",
+  "auteur": "F.Ritter 1980",
+  "ex_genre": "",
+  "couleur": "#8a7a6a",
+  "badges": [
+   "Souterrain",
+   "AGM"
+  ],
+  "resume": "Le « copiapoa souterrain » : petite tête aplatie gris-brun à l’épiderme ridé, presque entièrement enterrée sur une racine napiforme ; fleurs jaunes parfumées en été.",
+  "botanique": [
+   [
+    "Tige",
+    "Généralement solitaire, aplatie, 3–6,5 cm, gris-brun à verdâtre, épiderme ridé, à fleur de sol ou enterrée"
+   ],
+   [
+    "Côtes",
+    "10 à 14, un peu spiralées, crénelées"
+   ],
+   [
+    "Racine",
+    "Tubéreuse-napiforme, reliée par un col étroit"
+   ],
+   [
+    "Fleur",
+    "Diurne, apicale, jaune parfumée, 30–40 mm de large"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord du Chili, environs de Chañaral et Barquito",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -70.6,
+     -26.3
+    ],
+    [
+     -70.65,
+     -26.35
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Copiapoa barquitensis (forme à épiderme lisse)",
+  "classement": "La subsp. laui est souvent traitée comme espèce à part (C. laui). Award of Garden Merit.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Copiapoa hypogaea",
+    "u": "https://Www.Wikipedia.org/wiki/Copiapoa_hypogaea"
+   },
+   {
+    "t": "Llifle – Copiapoa hypogaea",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/881/Copiapoa_hypogaea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "humilis",
+  "auteur": "(Phil.) Hutchison 1953",
+  "ex_genre": "",
+  "couleur": "#4a5a3a",
+  "badges": [
+   "Géophyte",
+   "Racine tubéreuse"
+  ],
+  "resume": "Petite copiapoa vert sombre à presque noire, en touffes sur une racine tubéreuse ; espèce variable aux nombreuses sous-espèces, dont la célèbre tenuissima.",
+  "botanique": [
+   [
+    "Tiges",
+    "Globuleuses, vert foncé à noirâtres ou brunes, souvent en touffes"
+   ],
+   [
+    "Côtes",
+    "8 à 14"
+   ],
+   [
+    "Épines",
+    "0–4 centrales, 7–13 radiales"
+   ],
+   [
+    "Fleur",
+    "3–4 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord du Chili, Antofagasta (et Atacama pour certaines sous-espèces)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -70.45,
+     -25.0
+    ],
+    [
+     -70.4,
+     -24.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus humilis Phil. ; Copiapoa chaniaralensis ; C. tenuissima ; C. tocopillana ; C. varispinata ; C. paposoensis",
+  "classement": "Sous-espèces humilis, australis, longispina, tenuissima (petites tiges de 2–5 cm vert olive à pourpre noir, près de Paposo, hors de portée des brouillards), tocopillana, varispinata. Sous-genre Mammillopoa.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Copiapoa humilis",
+    "u": "https://powo.science.kew.org/taxon/65028-2"
+   },
+   {
+    "t": "Horticultural Flora of South-eastern Australia – Copiapoa humilis",
+    "u": "https://hortflora.rbg.vic.gov.au/taxon/ad8e61b8-5340-11e7-b82b-005056b0018f"
+   },
+   {
+    "t": "Ministère de l’Environnement du Chili – Copiapoa humilis",
+    "u": "https://clasificacionespecies.mma.gob.cl/wp-content/uploads/2019/10/Copiapoa_humilis.pdf"
+   },
+   {
+    "t": "Llifle – Copiapoa humilis subsp. tenuissima",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1138/Copiapoa_tenuissima"
+   },
+   {
+    "t": "Chilean Endemics (RBGE) – C. humilis subsp. tenuissima",
+    "u": "https://chileanendemics.rbge.org.uk/taxa/copiapoa-humilis-phil-hutchison-subsp-tenuissima-hunt-hunt"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
