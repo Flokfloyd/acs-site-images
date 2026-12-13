@@ -1,0 +1,64 @@
+[
+ {
+  "genre": "Cotyledon",
+  "nom": "orbiculata",
+  "auteur": "L.",
+  "ex_genre": "",
+  "couleur": "#e08a3a",
+  "badges": [
+   "Oreilles de cochon",
+   "Variable"
+  ],
+  "resume": "Les « oreilles de cochon » : arbuste bas à croissance rapide aux feuilles épaisses vertes à grises, souvent bordées de rouge, qui fleurit surtout en hiver.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste bas"
+   ],
+   [
+    "Feuilles",
+    "Épaisses, vertes à grises, souvent liserées de rouge"
+   ],
+   [
+    "Floraison",
+    "Surtout juin–août ; en plein été dans les régions à pluies d’hiver"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Toute l’Afrique du Sud",
+   "altitude": "",
+   "milieu": "Affleurements rocheux en prairie, fynbos et Karoo",
+   "points": [
+    [
+     18.5,
+     -33.5
+    ],
+    [
+     22.0,
+     -32.0
+    ],
+    [
+     27.5,
+     -30.0
+    ],
+    [
+     29.0,
+     -25.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Cinq variétés, distinguées par la forme des feuilles et des fleurs. Formes cultivées comme ‘Elk Horns’ ou ‘Silver Waves’.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Cotyledon orbiculata",
+    "u": "https://pza.sanbi.org/node/9961"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,174 @@
+[
+ {
+  "genre": "Gasteria",
+  "nom": "armstrongii",
+  "auteur": "Schönland",
+  "ex_genre": "",
+  "couleur": "#2f6b3a",
+  "badges": [
+   "Feuilles plates",
+   "Vulnérable"
+  ],
+  "resume": "Gasteria naine aux feuilles très sombres, rugueuses et tuberculées, disposées sur deux rangs ; endémique de quelques sites le long du Gamtoos.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Distiques, très sombres, rétuses, tuberculées"
+   ],
+   [
+    "Fleur",
+    "Rose-rouge vif, inflorescences solitaires, janvier–février"
+   ],
+   [
+    "Graines",
+    "Noires, aplaties, 3–4 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Cap-Oriental : plaines du renosterveld entre Jeffreys Bay et le Gamtoos",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     24.9,
+     -34.0
+    ],
+    [
+     25.0,
+     -33.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Gasteria nitida var. armstrongii",
+  "classement": "Vulnérable. Proche de G. nitida, bien plus grande et à feuilles lisses en rosette. Série Multifariae. Bien établie en culture.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Gasteria armstrongii",
+    "u": "https://pza.sanbi.org/node/10292"
+   },
+   {
+    "t": "Wikipédia (en) – Gasteria armstrongii",
+    "u": "https://Www.Wikipedia.org/wiki/Gasteria_armstrongii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gasteria",
+  "nom": "carinata",
+  "auteur": "(Mill.) Duval",
+  "ex_genre": "",
+  "couleur": "#2f6b3a",
+  "badges": [
+   "Langue de bœuf carénée"
+  ],
+  "resume": "Petite gasteria acaule, très variable, aux feuilles carénées et tuberculées, qui forme des touffes denses ; se multiplie facilement par bouture de feuille.",
+  "botanique": [
+   [
+    "Port",
+    "Acaule, 30–180 mm, touffes de 15–60 (80) cm"
+   ],
+   [
+    "Racines",
+    "Charnues, jusqu’à 6 mm"
+   ],
+   [
+    "Feuilles",
+    "Carénées, très variables en forme, couleur et texture"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest du Cap-Occidental (Bredasdorp, Langeberg, Mossel Bay à la Gouritz)",
+   "altitude": "",
+   "milieu": "Végétation sclérophylle ouverte",
+   "points": [
+    [
+     20.0,
+     -34.5
+    ],
+    [
+     22.1,
+     -34.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Variétés carinata, glabra (à l’est, feuilles lisses) et verrucosa (Bredasdorp, très tuberculée).",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Gasteria carinata",
+    "u": "https://pza.sanbi.org/node/10296"
+   },
+   {
+    "t": "Wikipédia (en) – Gasteria",
+    "u": "https://Www.Wikipedia.org/wiki/Gasteria"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gasteria",
+  "nom": "batesiana",
+  "auteur": "G.D.Rowley",
+  "ex_genre": "",
+  "couleur": "#2f6b3a",
+  "badges": [
+   "Feuilles verruqueuses"
+  ],
+  "resume": "Petite gasteria aux feuilles rugueuses tuberculées et cassantes, qui forme vite des touffes ; la plus septentrionale du genre.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Rugueuses, pointues, tuberculées, en rosette à l’âge adulte"
+   ],
+   [
+    "Floraison",
+    "Octobre à décembre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est de l’Afrique du Sud : du nord de la Tugela (KwaZulu-Natal) à la vallée de l’Olifants (Limpopo), Mpumalanga",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     30.8,
+     -28.5
+    ],
+    [
+     30.9,
+     -25.5
+    ],
+    [
+     30.5,
+     -24.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Menacée par son usage comme porte-bonheur en médecine traditionnelle. Variété dolomitica au Mpumalanga. Proche de G. croucheri.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Gasteria batesiana",
+    "u": "https://pza.sanbi.org/node/10289"
+   },
+   {
+    "t": "Wikipédia (en) – Gasteria batesiana",
+    "u": "https://www.wikipedia.com/wiki/Gasteria_batesiana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -64,5 +64,83 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aloe",
+  "nom": "ferox",
+  "auteur": "Mill.",
+  "ex_genre": "",
+  "couleur": "#e05a3a",
+  "badges": [
+   "Aloès amer",
+   "CITES II"
+  ],
+  "resume": "L’« aloès amer », l’une des plantes sud-africaines les plus connues : un grand aloès à tronc unique de 2–3 m (jusqu’à 6 m), à rosette terminale et « jupon » de feuilles sèches, aux dents brun-rouge redoutables.",
+  "botanique": [
+   [
+    "Port",
+    "Tronc unique, 2–3 m (jusqu’à 6 m), feuilles mortes persistantes en jupon"
+   ],
+   [
+    "Feuilles",
+    "En rosette, dents marginales brun-rouge, parfois des épines sur les faces"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, du sud-ouest du Cap (à l’est de Swellendam) au sud du KwaZulu-Natal, sud-est de l’État-Libre et sud du Lesotho, sur plus de 1 000 km",
+   "altitude": "",
+   "milieu": "Fynbos herbeux, bords du Karoo, milieux ouverts ou buissonnants",
+   "points": [
+    [
+     20.4,
+     -34.0
+    ],
+    [
+     24.0,
+     -33.5
+    ],
+    [
+     27.0,
+     -33.0
+    ],
+    [
+     30.0,
+     -30.0
+    ],
+    [
+     27.5,
+     -30.5
+    ],
+    [
+     28.0,
+     -30.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Aloe candelabrum (forme du KwaZulu-Natal)",
+  "classement": "Ferox = « féroce », allusion aux dents. Annexe II de la CITES. Longue histoire d’usage médicinal : la sève séchée donne l’« aloès du Cap » laxatif. Visité par les oiseaux nectarivores.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Aloe ferox",
+    "u": "https://pza.sanbi.org/node/9706"
+   },
+   {
+    "t": "PlantZAfrica (archive) – Aloe ferox",
+    "u": "https://plantzafrica.com/plantab/aloeferox.html"
+   },
+   {
+    "t": "Operation Wildflower – Aloe ferox",
+    "u": "https://operationwildflower.org.za/index.php/albums/aloes/aloe-ferox-thabo-24-1895"
+   },
+   {
+    "t": "SANBI – avis de commerce non préjudiciable (NDF) Aloe ferox",
+    "u": "https://www.sanbi.org/wp-content/uploads/2026/03/Aloe-ferox-NDF-supporting-document.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

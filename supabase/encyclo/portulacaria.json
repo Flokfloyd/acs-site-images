@@ -1,0 +1,72 @@
+[
+ {
+  "genre": "Portulacaria",
+  "nom": "afra",
+  "auteur": "Jacq.",
+  "ex_genre": "",
+  "couleur": "#9bb35a",
+  "badges": [
+   "Spekboom",
+   "Bonsaï"
+  ],
+  "resume": "Le « spekboom » ou arbre à éléphants : arbuste succulent toujours vert aux petites feuilles rondes et tiges rouges, très utilisé en bonsaï et pour restaurer les fourrés grâce à sa forte fixation de carbone.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste ou petit arbre de 2–5 m (1,5–2 m en jardin), parfois en tapis bas ; branches épaisses cassantes"
+   ],
+   [
+    "Feuilles",
+    "Opposées, petites, rondes, juteuses, un peu acides"
+   ],
+   [
+    "Fleur",
+    "Petite, étoilée, rose, en masse de fin d’hiver au printemps, souvent irrégulière en culture"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (dominant dans le « Spekboomveld » du Cap-Oriental), KwaZulu-Natal et Eswatini",
+   "altitude": "",
+   "milieu": "Zones sèches et bushveld, souvent rocheuses ; pentes, vallées et plaines chaudes",
+   "points": [
+    [
+     25.5,
+     -33.4
+    ],
+    [
+     24.0,
+     -33.0
+    ],
+    [
+     30.5,
+     -28.5
+    ],
+    [
+     31.5,
+     -26.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Famille des Didiereaceae (classée autrefois dans les Portulacaceae). Fourrage important. Trois espèces en Afrique du Sud avec P. armiana et P. pygmaea.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Portulacaria afra",
+    "u": "https://pza.sanbi.org/node/10817"
+   },
+   {
+    "t": "University of Pretoria – Portulacaria afra",
+    "u": "https://repository.up.ac.za/handle/2263/8442"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Portulacaria armiana",
+    "u": "https://pza.sanbi.org/node/10818"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

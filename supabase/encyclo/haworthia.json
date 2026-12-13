@@ -1,0 +1,66 @@
+[
+ {
+  "genre": "Haworthia",
+  "nom": "cymbiformis",
+  "auteur": "(Haw.) Duval",
+  "ex_genre": "",
+  "couleur": "#9bd3a0",
+  "badges": [
+   "Fenêtres",
+   "Préoccupation mineure"
+  ],
+  "resume": "Petite haworthia en touffes de rosettes vert clair aux feuilles molles en forme de barque, à extrémités translucides (« fenêtres de cathédrale »).",
+  "botanique": [
+   [
+    "Port",
+    "Touffes de rosettes jusqu’à 150 mm"
+   ],
+   [
+    "Feuilles",
+    "Épaisses, charnues, vert clair, en barque (cymbiformis), non recourbées"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Cap-Oriental : entre Port Elizabeth, le fleuve Mbhashe et Cathcart à l’intérieur",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     25.6,
+     -33.9
+    ],
+    [
+     28.7,
+     -32.2
+    ],
+    [
+     27.1,
+     -32.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Ne supporte pas le gel (SANBI)."
+  },
+  "synonymes": "Aloe cymbiformis Haw.",
+  "classement": "Souvent confondue avec H. cooperi. Var. ramosa à tige feuillée, sur falaises. Graines dispersées par le vent.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Haworthia cymbiformis",
+    "u": "https://pza.sanbi.org/node/10368"
+   },
+   {
+    "t": "Wikipédia (en) – Haworthia cymbiformis",
+    "u": "https://Www.Wikipedia.org/wiki/Haworthia_cymbiformis"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Haworthia cymbiformis var. ramosa",
+    "u": "https://pza.sanbi.org/node/12437"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
