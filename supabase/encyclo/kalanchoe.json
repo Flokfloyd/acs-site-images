@@ -6,10 +6,10 @@
   "ex_genre": "",
   "couleur": "#c8b89a",
   "badges": [
-   "Oreilles de chat",
-   "Velouté"
+   "Velouté",
+   "Madagascar"
   ],
-  "resume": "Le « panda » ou « oreilles de chat » : petit arbuste entièrement couvert de poils feutrés, du centre de Madagascar ; espèce variable très répandue en culture.",
+  "resume": "Petit arbuste entièrement couvert de poils feutrés, du centre de Madagascar ; espèce variable très répandue en culture.",
   "botanique": [
    [
     "Port",
@@ -110,10 +110,10 @@
   "ex_genre": "",
   "couleur": "#c8b89a",
   "badges": [
-   "Mère de milliers",
-   "Bulbilles"
+   "Bulbilles",
+   "Isalo"
   ],
-  "resume": "La « mère de milliers » : kalanchoe glabre qui porte sur le bord de ses feuilles d’innombrables plantules ; originaire du massif de l’Isalo, il s’est naturalisé sur plusieurs continents.",
+  "resume": "Kalanchoe glabre qui porte sur le bord de ses feuilles d’innombrables plantules ; originaire du massif de l’Isalo, il s’est naturalisé sur plusieurs continents.",
   "botanique": [
    [
     "Port",
@@ -137,8 +137,8 @@
    ]
   },
   "culture": {},
-  "synonymes": "Bryophyllum daigremontianum",
-  "classement": "Sous-genre Bryophyllum, section Invasores : espèces qui se propagent facilement et deviennent envahissantes en climat chaud. À ne pas laisser s’échapper au jardin.",
+  "synonymes": "",
+  "classement": "Sous-genre Bryophyllum, section Invasores ; espèces de ce groupe naturalisées sur tous les continents sauf l’Antarctique, surtout entre 20° et 40° de latitude.",
   "sources": [
    {
     "t": "Plazi – Kalanchoe daigremontiana",
