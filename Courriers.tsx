@@ -60,6 +60,14 @@ function rueLignes(f: Foyer): string[] {
     const cp = String(f.code_postal || "").trim()
     if (cp) { const i = a.lastIndexOf(cp); if (i > 0) { const reste = sansAcc(a.slice(i + cp.length).replace(/[,\s.]/g, "")); if (!reste || reste === sansAcc(String(f.ville || "").replace(/[,\s.]/g, ""))) a = a.slice(0, i) } }
     a = a.replace(/[,\s]+$/, "")
+    // morceaux en double (« 3, rue X, 3, rue X ») et numéro isolé (« 3, rue X » → « 3 rue X »)
+    a = a.split("\n").map((ligne) => {
+        const vus = new Set<string>(), m: string[] = []
+        for (const x of ligne.split(/\s*,\s*/)) { const k = sansAcc(x).replace(/\s+/g, " ").trim(); if (!k || vus.has(k)) continue; vus.add(k); m.push(x.trim()) }
+        const r: string[] = []
+        for (let i = 0; i < m.length; i++) { if (/^\d+\s*(bis|ter|[a-d])?$/i.test(m[i]) && m[i + 1]) { r.push(`${m[i]} ${m[i + 1]}`); i++ } else r.push(m[i]) }
+        return r.join(", ")
+    }).join("\n")
     const out: string[] = []
     for (const l of a.split("\n")) { const x = l.trim(); if (!x) continue; if (x.length > 32 && x.includes(",")) out.push(...x.split(/\s*,\s*/).filter(Boolean)); else out.push(x) }
     return out
