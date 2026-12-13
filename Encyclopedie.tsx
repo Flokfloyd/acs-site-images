@@ -170,9 +170,10 @@ function useFiches(genre: string | null) {
 // ---------- ma collection : espèces que possède la personne connectée ----------
 let maCollection: Promise<Set<string>> | null = null
 function chargerMaCollection(email: string) {
-    if (!maCollection) maCollection = Promise.resolve(sb()?.from("plantes").select("espece").eq("email", email.toLowerCase())).then((r: any) => {
+    if (!maCollection) maCollection = Promise.resolve(sb()?.from("plantes").select("espece,statut,nb_leves,nb_vivants").eq("email", email.toLowerCase())).then((r: any) => {
         const s = new Set<string>()
         for (const p of r?.data || []) {
+            if (p.statut === "semis" && (p.nb_vivants ?? p.nb_leves ?? 0) <= 0) continue // semis sans plant vivant : pas de coche
             const mots = sansAccent(epithete(p.espece)).replace(/[«»"']/g, "").split(/\s+/).filter(Boolean)
             if (mots.length >= 2) { s.add(mots.slice(0, 2).join(" ")); s.add(mots.join(" ")) }
         }
