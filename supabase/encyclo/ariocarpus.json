@@ -1,0 +1,636 @@
+[
+ {
+  "genre": "Ariocarpus",
+  "nom": "agavoides",
+  "auteur": "(Castañeda) E.F.Anderson 1962",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Tubercules allongés",
+   "Aire très réduite"
+  ],
+  "resume": "Petit Ariocarpus aux tubercules allongés rappelant une agave miniature, d’abord décrit dans un genre à part, Neogomesia. Il peut garder quelques épines à l’âge adulte, cas rare dans le genre.",
+  "botanique": [
+   [
+    "Tubercules",
+    "Allongés, d’où le nom « semblable à une agave »"
+   ],
+   [
+    "Épines",
+    "Parfois présentes chez l’adulte, contrairement aux autres espèces"
+   ],
+   [
+    "Fruit",
+    "Baie brun-rouge en massue, près de 2,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : collines calcaires du Tamaulipas et de San Luis Potosí (subsp. sanluisensis)",
+   "altitude": "Vers 1 200 m",
+   "milieu": "Collines calcaires rocailleuses, piémont sec de la Sierra Madre orientale",
+   "points": [
+    [
+     -99.72,
+     23.0
+    ],
+    [
+     -100.3,
+     22.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Neogomesia agavoides Castañeda",
+  "classement": "Décrit d’abord comme Neogomesia agavoides par Castañeda en 1941. Vulnérable (UICN).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ariocarpus agavoides",
+    "u": "https://en.wikipedia.org/wiki/Ariocarpus_agavoides"
+   },
+   {
+    "t": "Llifle – Ariocarpus agavoides subsp. sanluisensis",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/852/Ariocarpus_agavoides_subs._potosinus"
+   },
+   {
+    "t": "Encyclopedia.com – Agave living-rock cactus",
+    "u": "https://www.encyclopedia.com/environment/applied-and-social-sciences-magazines/cactus-agave-living-rock"
+   },
+   {
+    "t": "Wikipédia (en) – Ariocarpus (genre)",
+    "u": "https://en.wikipedia.org/wiki/Ariocarpus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ariocarpus",
+  "nom": "agavoides subsp. sanluisensis",
+  "auteur": "Sotom., Arred., Sánchez Barra & Mart.Mend. 2003",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "San Luis Potosí"
+  ],
+  "resume": "Forme de San Luis Potosí décrite en 2003 ; beaucoup d’auteurs (POWO, Llifle) la rattachent simplement à A. agavoides.",
+  "botanique": [],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : San Luis Potosí",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -100.3,
+     22.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Publiée dans le British Cactus and Succulent Journal en 2003 ; mise en synonymie d’A. agavoides par POWO.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Ariocarpus agavoides subsp. sanluisensis",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:327675-2"
+   },
+   {
+    "t": "Llifle – Ariocarpus agavoides subsp. sanluisensis",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/852/Ariocarpus_agavoides_subs._potosinus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ariocarpus",
+  "nom": "bravoanus",
+  "auteur": "H.M.Hern. & E.F.Anderson 1992",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Menacé",
+   "San Luis Potosí"
+  ],
+  "resume": "Ariocarpus géophyte, généralement solitaire, en rosette de tubercules vert sombre et verruqueux, décrit en 1992 et connu de très peu de localités de San Luis Potosí.",
+  "botanique": [
+   [
+    "Port",
+    "Généralement solitaire, en rosette, enfoncé dans le sol"
+   ],
+   [
+    "Tubercules",
+    "Vert sombre, verruqueux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : San Luis Potosí (environs de Núñez), sur plaines de gravier calcaire",
+   "altitude": "",
+   "milieu": "Matorral xérophile sur calcaire",
+   "points": [
+    [
+     -100.7,
+     22.65
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Décrit par Hernández et Anderson en 1992, qui le jugeaient proche d’A. agavoides. En danger, menacé par la collecte.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ariocarpus bravoanus",
+    "u": "https://en.wikipedia.org/wiki/Ariocarpus_bravoanus"
+   },
+   {
+    "t": "Llifle – Ariocarpus bravoanus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2073/Ariocarpus_bravoanus"
+   },
+   {
+    "t": "POWO – Ariocarpus bravoanus",
+    "u": "https://powo.science.kew.org/taxon/301152-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ariocarpus",
+  "nom": "bravoanus subsp. hintonii",
+  "auteur": "(Stuppy & N.P.Taylor) E.F.Anderson & W.A.Fitz Maur. 1998",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Floraison précoce"
+  ],
+  "resume": "Sous-espèce du nord de San Luis Potosí, solitaire, en rosette de tubercules triangulaires rugueux vert sombre ; souvent la première du genre à fleurir en culture.",
+  "botanique": [
+   [
+    "Tubercules",
+    "Triangulaires, rugueux, vert sombre et verruqueux"
+   ],
+   [
+    "Floraison",
+    "Août à octobre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : nord de San Luis Potosí",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -100.6,
+     23.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ariocarpus fissuratus var. hintonii Stuppy & N.P.Taylor ; A. hintonii hort.",
+  "classement": "D’abord décrit comme variété de fissuratus ; Anderson et Fitz Maurice l’ont rattaché à bravoanus. Certaines plantes de bravoanus lui ressemblent beaucoup.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ariocarpus bravoanus subsp. hintonii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/26090/Ariocarpus_hintonii"
+   },
+   {
+    "t": "Wikipédia (en) – Ariocarpus bravoanus",
+    "u": "https://en.wikipedia.org/wiki/Ariocarpus_bravoanus"
+   },
+   {
+    "t": "Living Rocks of Mexico – Anderson",
+    "u": "https://living-rocks.com/anderson.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ariocarpus",
+  "nom": "fissuratus",
+  "auteur": "(Engelm.) K.Schum. 1894",
+  "ex_genre": "",
+  "couleur": "#e07fb0",
+  "badges": [
+   "Texas",
+   "Très lent",
+   "Sans épines"
+  ],
+  "resume": "La « roche vivante » du Texas : une rosette en étoile de tubercules charnus, plats et fissurés, presque au ras du sol, jusqu’à 20 cm. Les fleurs roses s’ouvrent en octobre et début novembre.",
+  "botanique": [
+   [
+    "Port",
+    "Géophyte, solitaire, rarement drageonnant, jusqu’à 20 cm"
+   ],
+   [
+    "Tubercules",
+    "Deltoïdes à hémisphériques, sans épines, plaqués au sol"
+   ],
+   [
+    "Fleur",
+    "Rose, au centre de la plante, en octobre-novembre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest du Texas et nord du Mexique (Coahuila, Chihuahua, Durango, Zacatecas)",
+   "altitude": "",
+   "milieu": "Plaines, crêtes et collines calcaires sèches",
+   "points": [
+    [
+     -103.2,
+     29.3
+    ],
+    [
+     -102.07,
+     26.98
+    ],
+    [
+     -102.18,
+     25.44
+    ],
+    [
+     -104.1,
+     25.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mammillaria fissurata Engelm. ; Roseocactus fissuratus ; A. intermedius ; A. lloydii",
+  "classement": "Décrit par Engelmann en 1856 (Mammillaria fissurata), transféré dans Ariocarpus par Schumann en 1894. Très camouflé dans son milieu.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ariocarpus fissuratus",
+    "u": "https://en.wikipedia.org/wiki/Ariocarpus_fissuratus"
+   },
+   {
+    "t": "Llifle – Ariocarpus fissuratus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/26134/Ariocarpus_fissuratus_f._rubra"
+   },
+   {
+    "t": "Living Rocks of Mexico – A. fissuratus",
+    "u": "https://living-rocks.com/fissuratus.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ariocarpus",
+  "nom": "fissuratus subsp. lloydii",
+  "auteur": "(Rose) U.Guzmán",
+  "ex_genre": "",
+  "couleur": "#e07fb0",
+  "badges": [
+   "Forme du sud",
+   "Plus bombé"
+  ],
+  "resume": "Forme méridionale de fissuratus, plus grande et plus bombée, aux tubercules arrondis et peu fissurés ; dans la nature, elle passe progressivement à la forme typique.",
+  "botanique": [
+   [
+    "Tige",
+    "Plus haute, arrondie et convexe, dépassant du sol"
+   ],
+   [
+    "Tubercules",
+    "Arrondis, peu ou pas fissurés"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre du Mexique : sud du Coahuila (Parras), nord du Zacatecas, est du Durango (Nazas, Peñón Blanco)",
+   "altitude": "500 à 1 500 m",
+   "milieu": "Crêtes calcaires sèches et collines basses du désert de Chihuahua",
+   "points": [
+    [
+     -102.18,
+     25.44
+    ],
+    [
+     -104.11,
+     25.22
+    ],
+    [
+     -103.0,
+     24.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ariocarpus lloydii Rose ; A. fissuratus var. lloydii",
+  "classement": "Décrit par Rose en 1911 comme A. lloydii, aujourd’hui rattaché à fissuratus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ariocarpus lloydii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2120/Ariocarpus_lloydii"
+   },
+   {
+    "t": "Living Rocks of Mexico – A. fissuratus",
+    "u": "https://living-rocks.com/fissuratus.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ariocarpus",
+  "nom": "kotschoubeyanus",
+  "auteur": "(Lem. ex K.Schum.) K.Schum. 1898",
+  "ex_genre": "",
+  "couleur": "#b8325e",
+  "badges": [
+   "Très plat",
+   "Fleur cramoisie"
+  ],
+  "resume": "Petit Ariocarpus très plat, enfoui au ras du sol : une rosette en étoile de 3 à 7 cm, sans épines, aux fleurs généralement cramoisies.",
+  "botanique": [
+   [
+    "Tige",
+    "3 à 7 cm, vert olive sombre, aplatie au sommet"
+   ],
+   [
+    "Tubercules",
+    "Spiralés, triangulaires, 5 à 13 mm, sillon laineux au milieu"
+   ],
+   [
+    "Fleur",
+    "Cramoisie, 1,5 à 2,5 cm ; une population à fleurs blanches"
+   ],
+   [
+    "Fruit",
+    "Allongé, 8 à 18 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Mexique : Coahuila, Nuevo León, jusqu’à Querétaro",
+   "altitude": "1 000 à 1 900 m",
+   "milieu": "Plaines limoneuses du désert de Chihuahua",
+   "points": [
+    [
+     -100.53,
+     26.0
+    ],
+    [
+     -101.0,
+     25.0
+    ],
+    [
+     -100.0,
+     22.6
+    ],
+    [
+     -99.9,
+     20.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Nommé d’après la famille Kotchoubeï. Formes : macdowellii (petite, fleurs mauve pâle), elephantidens (grande, fleurs pourpre foncé, Querétaro). Menacé par la perte d’habitat.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ariocarpus kotschoubeyanus",
+    "u": "https://en.wikipedia.org/wiki/Ariocarpus_kotschoubeyanus"
+   },
+   {
+    "t": "Llifle – Ariocarpus kotschoubeyanus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2137/Ariocarpus_kotschoubeyanus_var._macdowellii"
+   },
+   {
+    "t": "Living Rocks of Mexico – A. kotschoubeyanus",
+    "u": "https://living-rocks.com/kotschoubeyanus.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ariocarpus",
+  "nom": "retusus",
+  "auteur": "Scheidw. 1838",
+  "ex_genre": "",
+  "couleur": "#f3efe2",
+  "badges": [
+   "Espèce type",
+   "Fleur blanche"
+  ],
+  "resume": "Espèce type du genre, l’une des plus grandes, aux tubercules triangulaires ; fleurs crème ou blanches, parfois à nervure médiane rougeâtre.",
+  "botanique": [
+   [
+    "Tubercules",
+    "Triangulaires"
+   ],
+   [
+    "Fleur",
+    "Crème ou blanche, parfois à nervure rougeâtre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : du nord de Saltillo (Coahuila) à San Luis Potosí, aussi Nuevo León, Tamaulipas et Zacatecas",
+   "altitude": "",
+   "milieu": "Pentes rocheuses calcaires, végétation semi-désertique",
+   "points": [
+    [
+     -101.0,
+     25.6
+    ],
+    [
+     -100.4,
+     25.1
+    ],
+    [
+     -100.98,
+     22.15
+    ],
+    [
+     -101.5,
+     23.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Anhalonium prismaticum Lem. ; A. furfuraceus ; A. elongatus ; A. confusus",
+  "classement": "Décrit en 1838 par Scheidweiler à partir de plantes envoyées par Galeotti ; c’est la description qui fonde le genre.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ariocarpus retusus",
+    "u": "https://en.wikipedia.org/wiki/Ariocarpus_retusus"
+   },
+   {
+    "t": "Llifle – Ariocarpus retusus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2079/Ariocarpus_retusus"
+   },
+   {
+    "t": "Wikipédia (en) – Ariocarpus (genre)",
+    "u": "https://en.wikipedia.org/wiki/Ariocarpus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ariocarpus",
+  "nom": "scaphirostris",
+  "auteur": "Boed. 1930",
+  "ex_genre": "",
+  "couleur": "#c94e9c",
+  "badges": [
+   "Nuevo León",
+   "Fleur magenta"
+  ],
+  "resume": "Ariocarpus du Nuevo León à fleurs magenta d’environ 4 cm ; l’une des espèces à l’aire la plus réduite.",
+  "botanique": [
+   [
+    "Fleur",
+    "Magenta, environ 4 cm"
+   ],
+   [
+    "Fruit",
+    "Verdâtre, 9 à 15 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Nuevo León (Rayones)",
+   "altitude": "Jusqu’à 1 400 m",
+   "milieu": "Sous les calcaires, pentes sèches",
+   "points": [
+    [
+     -100.08,
+     25.02
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ariocarpus scapharostrus (orthographe originale)",
+  "classement": "Décrit par Bödeker en 1930 ; l’orthographe a été corrigée par Hunt en 1991.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ariocarpus scaphirostris",
+    "u": "https://en.wikipedia.org/wiki/Ariocarpus_scaphirostris"
+   },
+   {
+    "t": "Revista Cactáceas y Suculentas Mexicanas (2011) – distribution d’Ariocarpus",
+    "u": "https://biblat.unam.mx/hevila/Cactaceasysuculentasmexicanas/2011/vol56/no2/3.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ariocarpus",
+  "nom": "trigonus",
+  "auteur": "(F.A.C.Weber) K.Schum. 1898",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur jaune",
+   "Grand"
+  ],
+  "resume": "Grand Ariocarpus aux longs tubercules triangulaires, comme des feuilles, et aux fleurs jaunes en couronne autour du sommet laineux ; jusqu’à 30 cm de diamètre.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, parfois en groupes âgés, jusqu’à 30 cm"
+   ],
+   [
+    "Racine",
+    "Très épaisse, en betterave"
+   ],
+   [
+    "Fleur",
+    "Jaunâtre, jusqu’à 5 cm, nombreuses, en couronne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Tamaulipas et Nuevo León, sur une aire de plus de 400 km",
+   "altitude": "600 à 1 200 m",
+   "milieu": "Calcaires, souvent en grandes colonies",
+   "points": [
+    [
+     -99.38,
+     23.41
+    ],
+    [
+     -99.9,
+     24.6
+    ],
+    [
+     -100.0,
+     25.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Anhalonium trigonum F.A.C.Weber ; A. retusus subsp. trigonus",
+  "classement": "Parfois traité comme sous-espèce de retusus (Anderson et Fitz Maurice).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ariocarpus trigonus",
+    "u": "https://en.wikipedia.org/wiki/Ariocarpus_trigonus"
+   },
+   {
+    "t": "Llifle – Ariocarpus retusus subsp. trigonus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2095/Anhalonium_trigonum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

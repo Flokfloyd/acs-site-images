@@ -1,0 +1,394 @@
+[
+ {
+  "genre": "Astrophytum",
+  "nom": "asterias",
+  "auteur": "(Zucc.) Lem.",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Sans épines",
+   "Texas",
+   "Fleur à cœur rouge"
+  ],
+  "resume": "L’« oursin » des Astrophytum : un dôme aplati sans épines, à 8 côtes ponctuées de touffes blanches, aux fleurs jaunes à cœur orangé.",
+  "botanique": [
+   [
+    "Port",
+    "Court et aplati, environ 6 cm de haut pour 15 de large"
+   ],
+   [
+    "Côtes",
+    "8, ponctuées de touffes blanches"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur orangé-rouge"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Petites zones du sud du Texas et du nord-est du Mexique",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -98.0,
+     26.4
+    ],
+    [
+     -98.8,
+     25.2
+    ],
+    [
+     -99.5,
+     25.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Groupe à fleurs à cœur rouge et fruit s’ouvrant à la base, avec capricorne et coahuilense.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Astrophytum (genre)",
+    "u": "https://en.wikipedia.org/wiki/Astrophytum"
+   },
+   {
+    "t": "NC State Extension – Astrophytum",
+    "u": "https://plants.ces.ncsu.edu/plants/astrophytum/common-name/star-cactus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Astrophytum",
+  "nom": "capricorne",
+  "auteur": "(A.Dietr.) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Épines tordues",
+   "Fleur à cœur rouge",
+   "AGM"
+  ],
+  "resume": "Astrophytum gris-vert à 7 à 9 côtes saillantes, aux très longues épines tordues comme des cornes de chèvre et aux grandes fleurs jaunes à cœur rouge.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux à ovale, gris-vert"
+   ],
+   [
+    "Côtes",
+    "7 à 9, saillantes"
+   ],
+   [
+    "Épines",
+    "Très longues, tordues"
+   ],
+   [
+    "Fleur",
+    "Jaune à cœur rouge, en été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord du Mexique : Coahuila",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -102.5,
+     26.5
+    ],
+    [
+     -101.5,
+     26.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Astrophytum senile ; A. niveum ; A. crassispinoides",
+  "classement": "Variétés : crassispinum, minus, niveum, senile, aureum. AGM de la RHS.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Astrophytum capricorne",
+    "u": "https://en.wikipedia.org/wiki/Astrophytum_capricorne"
+   },
+   {
+    "t": "Wikipédia (en) – Astrophytum (genre)",
+    "u": "https://en.wikipedia.org/wiki/Astrophytum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Astrophytum",
+  "nom": "caput-medusae",
+  "auteur": "(Velazco & Nevárez) D.R.Hunt 2003",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Tubercules en doigts",
+   "Rare"
+  ],
+  "resume": "Astrophytum hors norme : au lieu de côtes, de longs tubercules très fins comme des doigts, jusqu’à 19 cm, partant d’une grosse racine ; décrit en 2002 comme genre à part (Digitostigma).",
+  "botanique": [
+   [
+    "Tubercules",
+    "Très fins, lisses, cartilagineux, 2 à 5 mm de large, jusqu’à 190 mm"
+   ],
+   [
+    "Épiderme",
+    "Couvert de points blancs (trichomes)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Nuevo León (localité non divulguée)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -99.9,
+     25.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Digitostigma caput-medusae Velazco & Nevárez",
+  "classement": "Décrit par Velazco et Nevárez en 2002 dans le genre Digitostigma, placé dans Astrophytum par Hunt en 2003 (sous-genre Stigmatodactylus).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Astrophytum caput-medusae",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3593/Astrophytum_caput-medusae"
+   },
+   {
+    "t": "Biostor – Astrophytum, Hunt 2003",
+    "u": "https://archive.org/download/biostor-157884/biostor-157884.pdf"
+   },
+   {
+    "t": "Wikipédia (en) – Astrophytum (genre)",
+    "u": "https://en.wikipedia.org/wiki/Astrophytum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Astrophytum",
+  "nom": "coahuilense",
+  "auteur": "(H.Moeller) Kanfer",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "5 côtes",
+   "Fleur à cœur rouge"
+  ],
+  "resume": "Astrophytum à 5 côtes, très ressemblant à myriostigma, mais apparenté au groupe asterias-capricorne par son fruit rouge à vert olive s’ouvrant à la base et ses fleurs à cœur rouge.",
+  "botanique": [
+   [
+    "Côtes",
+    "5"
+   ],
+   [
+    "Fruit",
+    "Rouge à vert olive, s’ouvrant à la base, jusqu’à 200 graines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Coahuila et Durango",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -103.2,
+     25.6
+    ],
+    [
+     -102.8,
+     26.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Astrophytum myriostigma var. coahuilense",
+  "classement": "Croisé avec myriostigma, il ne donne généralement pas de fruits.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Astrophytum coahuilense",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1850/Astrophytum_coahuilense"
+   },
+   {
+    "t": "POWO – Astrophytum coahuilense",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:25929-2"
+   },
+   {
+    "t": "Wikipédia (en) – Astrophytum (genre)",
+    "u": "https://en.wikipedia.org/wiki/Astrophytum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Astrophytum",
+  "nom": "myriostigma",
+  "auteur": "Lem. 1839",
+  "ex_genre": "",
+  "couleur": "#f2e6a0",
+  "badges": [
+   "Mitre d’évêque",
+   "Sans épines",
+   "Espèce type"
+  ],
+  "resume": "La « mitre d’évêque » : un Astrophytum sans épines, à 3 à 7 côtes (souvent 5) qui dessinent une étoile, couvert de points blancs ; fleurs jaune crème de 4 à 6 cm.",
+  "botanique": [
+   [
+    "Côtes",
+    "3 à 7, le plus souvent 5"
+   ],
+   [
+    "Épines",
+    "Absentes"
+   ],
+   [
+    "Fleur",
+    "Jaune crème, parfois à base orange ou rouge, 4 à 6 cm"
+   ],
+   [
+    "Fruit",
+    "Rougeâtre, velu, 2 à 2,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Hauts plateaux du nord-est et du centre du Mexique",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -100.9,
+     22.4
+    ],
+    [
+     -99.7,
+     23.2
+    ],
+    [
+     -101.2,
+     24.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus myriostigma ; A. prismaticum ; A. columnare ; A. tulense ; A. nuda",
+  "classement": "Espèce type du genre, décrite par Lemaire en 1839.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Astrophytum myriostigma",
+    "u": "https://www.wikipedia.com/wiki/Astrophytum_nuda"
+   },
+   {
+    "t": "Wikipédia (en) – Astrophytum (genre)",
+    "u": "https://en.wikipedia.org/wiki/Astrophytum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Astrophytum",
+  "nom": "ornatum",
+  "auteur": "(DC.) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Le plus grand",
+   "Épineux",
+   "AGM"
+  ],
+  "resume": "Le plus grand et le plus haut des Astrophytum, à 8 côtes souvent spiralées et épineuses, aux fleurs jaune canari de 7 à 8 cm tout l’été.",
+  "botanique": [
+   [
+    "Côtes",
+    "8 en général, souvent spiralées"
+   ],
+   [
+    "Épines",
+    "Une centrale et 5 à 10 radiales"
+   ],
+   [
+    "Fleur",
+    "Jaune canari, 7 à 8 cm, tout l’été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : plateau central",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -99.6,
+     20.9
+    ],
+    [
+     -99.0,
+     20.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Astrophytum glabrescens",
+  "classement": "AGM de la RHS.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Astrophytum ornatum",
+    "u": "https://en.wikipedia.org/wiki/Astrophytum_ornatum"
+   },
+   {
+    "t": "DELTA – Astrophytum",
+    "u": "https://www.delta-intkey.com/cactus/www/astrophy.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Astrophytum (genre)",
+    "u": "https://en.wikipedia.org/wiki/Astrophytum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
