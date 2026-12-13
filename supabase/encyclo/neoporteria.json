@@ -1,0 +1,158 @@
+[
+ {
+  "genre": "Neoporteria",
+  "nom": "napina",
+  "auteur": "(Phil.) Backeb. 1935",
+  "ex_genre": "",
+  "couleur": "#e7b7c8",
+  "badges": [
+   "Racine napiforme",
+   "Atacama"
+  ],
+  "resume": "Petit géophyte du désert d’Atacama : une tête de 2 à 4 cm, brun-vert à grisâtre, posée sur une grosse racine en navet ; tubercules à petites épines noires.",
+  "botanique": [
+   [
+    "Tige",
+    "Solitaire, globuleuse aplatie, 2–4 cm, vert foncé à brun-vert, grisâtre ou rougeâtre"
+   ],
+   [
+    "Racine",
+    "Grosse racine pivotante en navet, séparée de la tige par un col étroit"
+   ],
+   [
+    "Côtes",
+    "Divisées en tubercules à aréole laineuse"
+   ],
+   [
+    "Épines",
+    "Courtes, noires, en araignée"
+   ],
+   [
+    "Fruit",
+    "Rouge, laineux, s’ouvrant souvent à la base"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili, région d’Atacama : vallée du río Huasco entre Vallenar et Huasco",
+   "altitude": "20 à environ 200 m",
+   "milieu": "L’une des zones les plus arides du monde : rochers et dunes, sols sablo-argileux, graviers",
+   "points": [
+    [
+     -71.2,
+     -28.45
+    ],
+    [
+     -70.8,
+     -28.55
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Eriosyce napina (Phil.) Katt. ; Echinocactus napinus Phil. ; Neochilenia napina ; Thelocephala napina",
+  "classement": "Décrit par Philippi en 1872. Lodé la range dans Neoporteria, sous-genre Thelocephala ; ailleurs on trouve surtout Eriosyce napina. Nombreuses formes (lembckei, duripulpa…). Densités jusqu’à 25 pieds au m² près de Huasco (Huntington).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Eriosyce napina",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:976327-1"
+   },
+   {
+    "t": "Llifle – Eriosyce napina",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2370/Eriosyce_napina"
+   },
+   {
+    "t": "World of Succulents – Eriosyce napina",
+    "u": "https://worldofsucculents.com/eriosyce-napina/"
+   },
+   {
+    "t": "Huntington ISI 2006-2 – Eriosyce napina",
+    "u": "https://media.huntington.org/ISI/ISI2006/2006-02.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Neoporteria",
+  "nom": "subgibbosa",
+  "auteur": "(Haw.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e05a8a",
+  "badges": [
+   "Quisquito",
+   "Falaises côtières"
+  ],
+  "resume": "Le « quisquito » : cactus côtier du Chili très variable, globuleux puis allongé et couché, jusqu’à 1 m de long, aux fleurs roses et aux fruits rouge vif.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse puis allongée et couchée, vert jaunâtre à vert foncé, jusqu’à 100 cm de long et 6–25 cm de diamètre"
+   ],
+   [
+    "Fleur",
+    "Rose"
+   ],
+   [
+    "Fruit",
+    "Allongé, rouge vif, s’ouvrant par un pore basal"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Côte du Chili, du sud de la région d’Atacama (Huasco) jusqu’au Bío-Bío (Concepción)",
+   "altitude": "",
+   "milieu": "Promontoires rocheux côtiers exposés aux embruns, falaises, aussi vallées transversales",
+   "points": [
+    [
+     -71.2,
+     -28.5
+    ],
+    [
+     -71.4,
+     -30.5
+    ],
+    [
+     -71.6,
+     -33.0
+    ],
+    [
+     -72.3,
+     -35.3
+    ],
+    [
+     -73.0,
+     -36.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Eriosyce subgibbosa (Haw.) Katt. ; Echinocactus subgibbosus Haw. ; Chilenia subgibbosa",
+  "classement": "Décrit par Haworth en 1831. Espèce parmi les plus variables : var. castanea au sud, var. litoralis au nord, subsp. nigrihorrida, vallenarensis… Menacée par l’urbanisation et les cultures (fiche officielle chilienne).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Earth.com – Eriosyce subgibbosa",
+    "u": "https://www.earth.com/plant-encyclopedia/Angiosperms/Cactaceae/eriosyce-subgibbosa/en/"
+   },
+   {
+    "t": "Ministère de l’Environnement du Chili – fiche Eriosyce subgibbosa",
+    "u": "https://clasificacionespecies.mma.gob.cl/wp-content/uploads/2019/10/Eriosyce-subgibbosa_P06R5_RCE.pdf"
+   },
+   {
+    "t": "Chilean Endemics (RBGE) – Eriosyce subgibbosa",
+    "u": "https://chileanendemics.rbge.org.uk/taxa/eriosyce-subgibbosa-haw-katt-subsp-subgibbosa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

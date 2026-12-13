@@ -1,0 +1,210 @@
+[
+ {
+  "genre": "Turbinicarpus",
+  "nom": "valdezianus",
+  "auteur": "(Möller) Glass & R.A.Foster 1977",
+  "ex_genre": "",
+  "couleur": "#e7b7c8",
+  "badges": [
+   "Épines plumeuses",
+   "Très lent"
+  ],
+  "resume": "L’un des plus petits et des plus lents Turbinicarpus : une petite colonne à demi enterrée, entièrement voilée de minuscules épines blanches plumeuses, aux fleurs blanc rosé à rose vif au printemps.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse puis cylindrique, 3–5 cm de haut, 1–2 cm de diamètre, à moitié enterrée"
+   ],
+   [
+    "Racine",
+    "Grosse racine pivotante"
+   ],
+   [
+    "Épines",
+    "25–30 par aréole, blanches, plumeuses, 0,5 mm, étalées à plat"
+   ],
+   [
+    "Fleur",
+    "1 à 5 au printemps, blanc rosé à rose vif à nervure médiane plus foncée"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Coahuila, Nuevo León et San Luis Potosí",
+   "altitude": "1 400 à 1 600 m",
+   "milieu": "Désert de Chihuahua, entre roches calcaires",
+   "points": [
+    [
+     -101.0,
+     25.3
+    ],
+    [
+     -100.2,
+     25.0
+    ],
+    [
+     -100.9,
+     22.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −4 °C au sec selon World of Succulents."
+  },
+  "synonymes": "Pelecyphora valdeziana ; Normanbokea valdeziana ; Neolloydia valdeziana",
+  "classement": "Section Normanbokea. De nombreuses plantes ont été prélevées par des collectionneurs sur les sites connus (Llifle).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Turbinicarpus valdezianus",
+    "u": "https://www.wikipedia.com/wiki/Turbinicarpus_valdezianus"
+   },
+   {
+    "t": "Llifle – Turbinicarpus valdezianus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1544/Pelecyphora_plumosa"
+   },
+   {
+    "t": "World of Succulents – Turbinicarpus valdezianus",
+    "u": "https://worldofsucculents.com/turbinicarpus-valdezianus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Turbinicarpus",
+  "nom": "pseudopectinatus",
+  "auteur": "(Backeb.) Glass & R.A.Foster 1977",
+  "ex_genre": "",
+  "couleur": "#e7b7c8",
+  "badges": [
+   "Épines pectinées",
+   "Racine pivotante"
+  ],
+  "resume": "Petite tête aplatie vert bleuté, blanchie par ses épines pectinées serrées, sans épine centrale, sur une racine charnue.",
+  "botanique": [
+   [
+    "Tige",
+    "Solitaire, globuleuse aplatie, 2–3 cm de haut, 2–3,5 cm de diamètre, vert bleuté"
+   ],
+   [
+    "Tubercules",
+    "Allongés verticalement, 3 mm"
+   ],
+   [
+    "Épines",
+    "Pectinées, denses, blanches, pas de centrale"
+   ],
+   [
+    "Racine",
+    "Pivotante, charnue"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Mexique : Coahuila, Nuevo León, San Luis Potosí, Tamaulipas",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -101.0,
+     25.4
+    ],
+    [
+     -100.0,
+     24.5
+    ],
+    [
+     -100.6,
+     23.0
+    ],
+    [
+     -99.4,
+     23.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Pelecyphora pseudopectinata Backeb.",
+  "classement": "Décrit par Backeberg en 1935 comme Pelecyphora. Lodé retient aussi la subsp. jarmilae. Fleurs roses ou blanches.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Turbinicarpus pseudopectinatus",
+    "u": "https://www.wikipedia.org/wiki/Turbinicarpus_pseudopectinatus"
+   },
+   {
+    "t": "POWO – Turbinicarpus pseudopectinatus",
+    "u": "https://powo.science.kew.org/taxon/259029-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Turbinicarpus",
+  "nom": "alonsoi",
+  "auteur": "Glass & S.Arias 1996",
+  "ex_genre": "",
+  "couleur": "#c03a8e",
+  "badges": [
+   "Guanajuato",
+   "Hybride supposé"
+  ],
+  "resume": "Turbinicarpus robuste aux gros tubercules triangulaires aplatis, du Guanajuato ; Lodé le considère comme un hybride stabilisé probable entre Turbinicarpus et Strombocactus.",
+  "botanique": [
+   [
+    "Tige",
+    "Solitaire, globuleuse, 6–9 cm de diamètre"
+   ],
+   [
+    "Tubercules",
+    "Aplatis, triangulaires, jusqu’à 1,5 × 1,3 cm"
+   ],
+   [
+    "Racine",
+    "Pivotante peu développée"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Guanajuato",
+   "altitude": "",
+   "milieu": "Falaises de schiste (Lodé)",
+   "points": [
+    [
+     -100.1,
+     21.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Décrit en 1996 et dédié à Alonso García Luna, son découvreur.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Turbinicarpus alonsoi",
+    "u": "https://en.wikipedia.com/wiki/Turbinicarpus_alonsoi"
+   },
+   {
+    "t": "Wikipédia (en) – Turbinicarpus",
+    "u": "https://en.Wikipedia.com/wiki/Turbinicarpus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
