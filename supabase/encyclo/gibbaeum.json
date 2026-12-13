@@ -1,0 +1,111 @@
+[
+ {
+  "genre": "Gibbaeum",
+  "nom": "heathii",
+  "auteur": "(N.E.Br.) L.Bolus",
+  "ex_genre": "",
+  "couleur": "#f7d9e3",
+  "badges": [
+   "Petit Karoo",
+   "Quartz",
+   "Préoccupation mineure"
+  ],
+  "resume": "L’un des Gibbaeum les plus appréciés : une plante compacte et robuste en touffes, qui pousse entre les cailloux de quartz et s’enfonce à moitié dans le sol en saison sèche.",
+  "botanique": [
+   [
+    "Port",
+    "Robuste, compact, en touffes ; partiellement enterré en saison sèche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Petit Karoo (Cap-Occidental), de Swellendam à Montagu et Ladismith",
+   "altitude": "",
+   "milieu": "Dans et autour des affleurements de quartz",
+   "points": [
+    [
+     20.44,
+     -34.02
+    ],
+    [
+     20.12,
+     -33.79
+    ],
+    [
+     21.27,
+     -33.49
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Préoccupation mineure (Liste rouge sud-africaine). L’une des trois espèces du genre qui atteignent aussi le Grand Karoo.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Gibbaeum heathii",
+    "u": "https://pza.sanbi.org/node/12088"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Gibbaeum",
+    "u": "https://pza.sanbi.org/gibbaeum"
+   },
+   {
+    "t": "Wikipédia (en) – Gibbaeum",
+    "u": "https://EN.wikipedia.com/wiki/Gibbaeum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gibbaeum",
+  "nom": "pilosulum",
+  "auteur": "",
+  "ex_genre": "",
+  "couleur": "#c94e9c",
+  "badges": [
+   "Poils dressés",
+   "Vulnérable"
+  ],
+  "resume": "Seul Gibbaeum à longs poils dressés ; ses paires de feuilles arrondies poussent enfoncées dans le sol. Fleurs rose vif à pourpres de 1,2 à 1,6 cm en juillet-août.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Paires arrondies, enfoncées dans le sol, à longs poils dressés"
+   ],
+   [
+    "Fleur",
+    "Rose vif à pourpre, 1,2 à 1,6 cm, juillet-août (hiver austral)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : ouest du Petit Karoo, entre Ladismith et Barrydale",
+   "altitude": "",
+   "milieu": "Plaques de quartz, souvent avec G. heathii",
+   "points": [
+    [
+     20.72,
+     -33.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Très proche de G. nuciforme, qui pousse parfois à moins d’un kilomètre. Vulnérable (érosion des sols, piétinement du bétail).",
+  "sources": [
+   {
+    "t": "Enjoy Succulents – Gibbaeum pilosulum",
+    "u": "https://enjoysucculents.com/2018/07/"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – genre Gibbaeum",
+    "u": "https://pza.sanbi.org/genus/gibbaeum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

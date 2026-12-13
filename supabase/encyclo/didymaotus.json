@@ -1,0 +1,48 @@
+[
+ {
+  "genre": "Didymaotus",
+  "nom": "lapidiformis",
+  "auteur": "(Marloth) N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f7d9e3",
+  "badges": [
+   "Vulnérable",
+   "Fleurs par paires"
+  ],
+  "resume": "« Un Lithops aux stéroïdes » selon SANBI : deux feuilles charnues triangulaires couchées au sol, avec une fleur de chaque côté de la paire ; floraison en septembre.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Deux, opposées, charnues, triangulaires, à plat sur le sol"
+   ],
+   [
+    "Fleur",
+    "Par paires, de chaque côté des feuilles, en septembre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : petite zone de l’est du Tanqua Karoo, près de Ceres (Cap-Occidental)",
+   "altitude": "",
+   "milieu": "Schistes argileux sableux, à découvert ; pluies d’hiver",
+   "points": [
+    [
+     19.9,
+     -32.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Vulnérable : habitat très localisé, et une route a traversé l’une des rares populations dans les années 1920.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Didymaotus lapidiformis",
+    "u": "https://pza.sanbi.org/node/10044"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "genre": "Aloinopsis",
+  "nom": "rubrolineata",
+  "auteur": "(N.E.Br.) Schwantes",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Racine tubéreuse",
+   "Cap-Oriental"
+  ],
+  "resume": "Aloinopsis en rosettes de 8 à 12 feuilles charnues triangulaires à spatulées, sur une tige courte devenant tubéreuse avec l’âge ; comme le genre, il garde une grosse racine tubéreuse.",
+  "botanique": [
+   [
+    "Tige",
+    "Presque nulle, irrégulièrement tubéreuse avec l’âge, 1,5 à 2,5 cm d’épaisseur"
+   ],
+   [
+    "Feuilles",
+    "8 à 12 en rosette, 2,3 à 5 cm de long, triangulaires-oblongues à spatulées, aiguës"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (flore du Cap-Oriental)",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {
+   "plus": [
+    "La plupart des Aloinopsis poussent en hiver et réagissent mal à un excès d’eau à contre-saison (Wikipédia)."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Endémique d’Afrique du Sud, préoccupation mineure. Genre proche de Titanopsis, Deilanthe et Nananthus ; la plupart des espèces poussent en hiver et craignent l’eau à contre-saison.",
+  "sources": [
+   {
+    "t": "SANBI Biodiversity Advisor – Aloinopsis rubrolineata",
+    "u": "https://biodiversityadvisor.sanbi.org/search/detail/91f64142-203c-41d0-a77c-3d6618531491"
+   },
+   {
+    "t": "Wikipédia (en) – Aloinopsis",
+    "u": "https://en.Wikipedia.com/wiki/Aloinopsis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

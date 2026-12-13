@@ -1,0 +1,43 @@
+[
+ {
+  "genre": "Lapidaria",
+  "nom": "margaretae",
+  "auteur": "(Schwantes) Dinter & Schwantes",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Namibie",
+   "Genre monotypique"
+  ],
+  "resume": "Unique espèce de son genre, d’abord décrite en 1919 comme Mesembryanthemum près de Warmbad, dans le sud de la Namibie.",
+  "botanique": [],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud de la Namibie (Warmbad) et Afrique du Sud voisine",
+   "altitude": "660 à 1 100 m",
+   "milieu": "",
+   "points": [
+    [
+     18.73,
+     -28.45
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Mesembryanthemum margaretae Schwantes ; Argyroderma margaretae ; A. roseatum ; Dinteranthus margaretae",
+  "classement": "Décrit par Schwantes en 1919, placé dans Lapidaria par Dinter et Schwantes en 1927.",
+  "sources": [
+   {
+    "t": "SANBI Biodiversity Advisor – Lapidaria margaretae",
+    "u": "https://biodiversityadvisor.sanbi.org/search/detail/05d808b1-5a60-4e14-9aa9-8e7a5c05924e"
+   },
+   {
+    "t": "Wikispecies – Lapidaria margaretae",
+    "u": "https://species.wikimedia.org/wiki/Lapidaria_margaretae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

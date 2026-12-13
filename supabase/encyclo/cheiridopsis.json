@@ -1,0 +1,107 @@
+[
+ {
+  "genre": "Cheiridopsis",
+  "nom": "pillansii",
+  "auteur": "L.Bolus",
+  "ex_genre": "",
+  "couleur": "#f2e6a0",
+  "badges": [
+   "Grandes touffes",
+   "Namaqualand"
+  ],
+  "resume": "Cheiridopsis formant de grosses touffes denses de 6 à 10 cm de haut et jusqu’à 50 cm de large, aux feuilles épaisses gris pâle à bleu-vert ; fleurs crème à jaunes, parfois teintées.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes denses, 6 à 10 cm de haut, jusqu’à 50 cm de diamètre"
+   ],
+   [
+    "Feuilles",
+    "Plus ou moins dressées, gris blanchâtre pâle à bleu-vert, épaisses (1 à 2,5 cm), jusqu’à 4,5 cm, en capuchon, sans dents"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : du Namaqualand aux régions sèches à pluies d’hiver du Cap-Occidental",
+   "altitude": "",
+   "milieu": "Plaines et rochers ; pionnier des milieux perturbés comme les bords de route",
+   "points": [
+    [
+     17.9,
+     -30.2
+    ],
+    [
+     18.7,
+     -31.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Cheiridopsis : « semblable à une manche », d’après la gaine sèche qui protège les feuilles en repos.",
+  "sources": [
+   {
+    "t": "Enjoy Succulents – Cheiridopsis pillansii",
+    "u": "https://enjoysucculents.com/tag/vygies/"
+   },
+   {
+    "t": "HortFlora (RBG Victoria) – Cheiridopsis",
+    "u": "https://hortflora.rbg.vic.gov.au/taxon/ad8e2fe0-5340-11e7-b82b-005056b0018f"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Cheiridopsis",
+  "nom": "purpurea",
+  "auteur": "L.Bolus 1931",
+  "ex_genre": "",
+  "couleur": "#c94e9c",
+  "badges": [
+   "Rare",
+   "Richtersveld",
+   "Magenta"
+  ],
+  "resume": "Petit Cheiridopsis en touffes, endémique du Richtersveld, aux fleurs magenta-rose intense.",
+  "botanique": [
+   [
+    "Port",
+    "Petites touffes, 1 à 2 paires de feuilles par rameau"
+   ],
+   [
+    "Fleur",
+    "Magenta-rose intense"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Richtersveld (Karrachabberg et montagnes voisines), Cap-Nord",
+   "altitude": "",
+   "milieu": "Fissures des bandes de quartzite dans le grès, Succulent Karoo",
+   "points": [
+    [
+     17.0,
+     -28.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Décrit en 1931 par Louisa Bolus. Classé rare (aire réduite, milieu très spécialisé).",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Cheiridopsis purpurea",
+    "u": "https://pza.sanbi.org/node/9912"
+   },
+   {
+    "t": "Wikipédia (en) – Cheiridopsis purpurea",
+    "u": "https://wikipedia.com/wiki/Cheiridopsis_purpurea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
