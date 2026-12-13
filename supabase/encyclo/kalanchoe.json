@@ -1,0 +1,156 @@
+[
+ {
+  "genre": "Kalanchoe",
+  "nom": "tomentosa",
+  "auteur": "Baker 1882",
+  "ex_genre": "",
+  "couleur": "#c8b89a",
+  "badges": [
+   "Oreilles de chat",
+   "Velouté"
+  ],
+  "resume": "Le « panda » ou « oreilles de chat » : petit arbuste entièrement couvert de poils feutrés, du centre de Madagascar ; espèce variable très répandue en culture.",
+  "botanique": [
+   [
+    "Port",
+    "Sous-arbrisseau succulent"
+   ],
+   [
+    "Pilosité",
+    "Toutes les parties couvertes de poils denses formant un velours"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre-est de Madagascar (pays Betsileo)",
+   "altitude": "",
+   "milieu": "Biome tropical à saison sèche",
+   "points": [
+    [
+     47.1,
+     -21.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Décrit par Baker en 1882 sur du matériel reçu du pays Betsileo ; épitype désigné par G.F. Smith en 2023. Groupe des kalanchoes veloutés avec K. eriophylla.",
+  "sources": [
+   {
+    "t": "POWO – Kalanchoe tomentosa",
+    "u": "https://powo.science.kew.org/taxon/274502-1"
+   },
+   {
+    "t": "Smith (2023), Phytotaxa – Kalanchoe tomentosa",
+    "u": "https://tb.plazi.org/GgServer/html/039087E7FFB0FF95FF01FB38FF59A266"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Kalanchoe",
+  "nom": "beharensis",
+  "auteur": "Drake 1903",
+  "ex_genre": "",
+  "couleur": "#c8b89a",
+  "badges": [
+   "Oreille d’éléphant",
+   "Arborescent"
+  ],
+  "resume": "L’« oreille d’éléphant » : grand kalanchoe arborescent de Madagascar aux grandes feuilles veloutées, jusqu’à 3,5 m dans la nature (environ 1 m en culture).",
+  "botanique": [
+   [
+    "Port",
+    "Arborescent, 3,3–3,7 m dans la nature, 0,9–1,2 m en culture"
+   ],
+   [
+    "Feuilles",
+    "Grandes, veloutées, poils trifurqués"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-est de Madagascar (région Anosy, Behara)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     46.4,
+     -24.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Kalanchoe vantieghemii Hamet",
+  "classement": "Nommé d’après Behara, à la pointe sud de Madagascar. Espèce variable, nombreux dérivés horticoles.",
+  "sources": [
+   {
+    "t": "NParks Singapour – Kalanchoe beharensis",
+    "u": "https://www.nparks.gov.sg/florafaunaweb/flora/6/9/6926"
+   },
+   {
+    "t": "Smith et al. (2021), Flowering Plants of Africa – Kalanchoe beharensis",
+    "u": "https://core.ac.uk/download/459156611.pdf"
+   },
+   {
+    "t": "Smith (2023), Phytotaxa – Kalanchoe beharensis",
+    "u": "https://treatment.plazi.org/id/03C4D72F-FFE9-B13F-C9AB-FB62FC5FF8F6"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Kalanchoe",
+  "nom": "daigremontiana",
+  "auteur": "Raym.-Hamet & H.Perrier 1914",
+  "ex_genre": "",
+  "couleur": "#c8b89a",
+  "badges": [
+   "Mère de milliers",
+   "Bulbilles"
+  ],
+  "resume": "La « mère de milliers » : kalanchoe glabre qui porte sur le bord de ses feuilles d’innombrables plantules ; originaire du massif de l’Isalo, il s’est naturalisé sur plusieurs continents.",
+  "botanique": [
+   [
+    "Port",
+    "Glabre, dressé, non pruineux"
+   ],
+   [
+    "Reproduction",
+    "Plantules (bulbilles) sur les marges des feuilles"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest de Madagascar (Isalo, province de Toliara) ; naturalisé ailleurs (Sicile, Calabre, Algérie…)",
+   "altitude": "",
+   "milieu": "Gneiss du massif de l’Isalo",
+   "points": [
+    [
+     45.3,
+     -22.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Bryophyllum daigremontianum",
+  "classement": "Sous-genre Bryophyllum, section Invasores : espèces qui se propagent facilement et deviennent envahissantes en climat chaud. À ne pas laisser s’échapper au jardin.",
+  "sources": [
+   {
+    "t": "Plazi – Kalanchoe daigremontiana",
+    "u": "https://publication.plazi.org/GgServer/html/8F098797FFFCFFF1FF5F893CA130F88A"
+   },
+   {
+    "t": "Shtein & Smith (2021), Phytotaxa – kalanchoes grimpants de Madagascar",
+    "u": "https://publication.plazi.org/GgServer/html/039C87D7FF96CD69FF32DF94FA4BFAEB"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

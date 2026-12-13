@@ -1,0 +1,76 @@
+[
+ {
+  "genre": "Stapelia",
+  "nom": "gigantea",
+  "auteur": "N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#c89a5a",
+  "badges": [
+   "Plante charogne",
+   "Fleur géante"
+  ],
+  "resume": "La « plante charogne » géante : touffes de tiges à 4 angles sans épines, d’où sortent à la base des fleurs en étoile de 10 à 40 cm, les plus grandes de la région, à odeur de charogne.",
+  "botanique": [
+   [
+    "Tiges",
+    "Dressées, à 4 angles, jusqu’à 25 cm, très ramifiées à la base"
+   ],
+   [
+    "Fleur",
+    "En soucoupe étoilée, 100–400 mm, la plus grande du genre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud-Est : Afrique du Sud, Eswatini, Mozambique, Zimbabwe, Botswana, Zambie, Malawi",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     31.0,
+     -27.5
+    ],
+    [
+     32.5,
+     -25.5
+    ],
+    [
+     31.0,
+     -19.0
+    ],
+    [
+     28.3,
+     -15.4
+    ],
+    [
+     34.0,
+     -13.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Stapelia nobilis ; S. marlothii ; S. youngii ; Ceropegia gigantea",
+  "classement": "Espèce très variable. Award of Garden Merit. Considérée comme toxique dans certains usages traditionnels.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Stapelia gigantea",
+    "u": "https://pza.sanbi.org/node/12395"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – genre Stapelia",
+    "u": "https://pza.sanbi.org/genus/stapelia"
+   },
+   {
+    "t": "World of Succulents – Stapelia gigantea",
+    "u": "https://worldofsucculents.com/stapelia-gigantea/"
+   },
+   {
+    "t": "RHS – Stapelia gigantea",
+    "u": "https://www.rhs.org.uk/plants/17744/wd/details"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

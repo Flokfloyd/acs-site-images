@@ -1,0 +1,121 @@
+[
+ {
+  "genre": "Echeveria",
+  "nom": "elegans",
+  "auteur": "Rose 1905",
+  "ex_genre": "",
+  "couleur": "#9ec3c8",
+  "badges": [
+   "Boule de neige mexicaine",
+   "AGM"
+  ],
+  "resume": "La « boule de neige mexicaine » : rosettes serrées de feuilles charnues vert bleuté pâle, qui forment des tapis ; hampes roses portant des fleurs roses à pointe jaune en hiver et au printemps.",
+  "botanique": [
+   [
+    "Port",
+    "5–10 cm de haut, tapis jusqu’à 50 cm"
+   ],
+   [
+    "Feuilles",
+    "Charnues, vert-bleu pâle, en rosettes serrées"
+   ],
+   [
+    "Fleur",
+    "Rose à pointe jaune, sur hampes roses de 25 cm, hiver-printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Mexique jusqu’au Veracruz",
+   "altitude": "",
+   "milieu": "Semi-désert, biome subtropical",
+   "points": [
+    [
+     -100.0,
+     24.0
+    ],
+    [
+     -99.0,
+     21.0
+    ],
+    [
+     -97.0,
+     19.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echeveria albicans ; E. perelegans ; E. potosina",
+  "classement": "Série Urceolatae. Var. tuxpanensis du Michoacán. Award of Garden Merit ; cultivars ‘Alba’, ‘Hyaliana’…",
+  "sources": [
+   {
+    "t": "POWO – Echeveria elegans",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:86934-2"
+   },
+   {
+    "t": "Wikipédia (en) – Echeveria elegans",
+    "u": "https://Www.Wikipedia.org/wiki/Echeveria_elegans"
+   },
+   {
+    "t": "Wikispecies – Echeveria elegans",
+    "u": "https://species.wikimedia.org/wiki/Echeveria_elegans_var._elegans"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echeveria",
+  "nom": "lilacina",
+  "auteur": "Kimnach & Moran 1980",
+  "ex_genre": "",
+  "couleur": "#c8c3d8",
+  "badges": [
+   "Écheveria fantôme"
+  ],
+  "resume": "L’« écheveria fantôme » : rosette symétrique de 12–25 cm aux feuilles en spatule gris argenté, croissance lente ; fleurs rose pâle ou corail sur courtes hampes rougeâtres.",
+  "botanique": [
+   [
+    "Port",
+    "Jusqu’à 15 cm de haut"
+   ],
+   [
+    "Feuilles",
+    "Gris argenté, spatulées, charnues, rosette de 12–25 cm"
+   ],
+   [
+    "Fleur",
+    "Rose pâle ou corail, grappes courtes arquées sur tiges rougeâtres"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Nuevo León",
+   "altitude": "",
+   "milieu": "Désert et broussailles sèches",
+   "points": [
+    [
+     -100.3,
+     25.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Résistante à la sécheresse.",
+  "sources": [
+   {
+    "t": "POWO – Echeveria lilacina",
+    "u": "https://powo.science.kew.org/taxon/86992-2"
+   },
+   {
+    "t": "Wikipédia (en) – Echeveria lilacina",
+    "u": "https://en.Wikipedia.com/wiki/Echeveria_lilacina"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

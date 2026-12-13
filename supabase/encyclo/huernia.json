@@ -1,0 +1,59 @@
+[
+ {
+  "genre": "Huernia",
+  "nom": "zebrina",
+  "auteur": "N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#c89a5a",
+  "badges": [
+   "Petite chouette"
+  ],
+  "resume": "La « petite chouette » : touffes de tiges gris-vert à 4–5 angles dentés, et en fin d’été des fleurs étoilées jaune rayé de bordeaux autour d’un anneau rouge vin brillant, à odeur désagréable qui attire les mouches.",
+  "botanique": [
+   [
+    "Tiges",
+    "4–5 angles, gris-vert, jusqu’à 6 cm, dents coniques"
+   ],
+   [
+    "Fleur",
+    "Étoilée, jaune rayé de bordeaux, anneau central brillant rouge vin, fin d’été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Namibie, Botswana, Afrique du Sud",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     17.0,
+     -22.5
+    ],
+    [
+     25.0,
+     -22.0
+    ],
+    [
+     28.0,
+     -25.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Huernia confusa E.Phillips",
+  "classement": "Sous-espèces zebrina et magniflora.",
+  "sources": [
+   {
+    "t": "RHS – Huernia zebrina",
+    "u": "https://www.rhs.org.uk/plants/156645/huernia-zebrina/details"
+   },
+   {
+    "t": "JSTOR Global Plants – Huernia zebrina",
+    "u": "https://plants.jstor.org/compilation/Huernia.zebrina"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
