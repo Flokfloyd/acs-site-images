@@ -1,0 +1,110 @@
+[
+ {
+  "genre": "Notocactus",
+  "nom": "rutilans",
+  "auteur": "Dän. & Krainz 1948",
+  "ex_genre": "",
+  "couleur": "#f0a0b8",
+  "badges": [
+   "Rose",
+   "Uruguay"
+  ],
+  "resume": "Petit Notocactus généralement solitaire aux nombreuses épines raides multicolores, à centrales brun-rouge, très apprécié pour ses fleurs roses.",
+  "botanique": [
+   [
+    "Tige",
+    "Petite, généralement solitaire"
+   ],
+   [
+    "Épines",
+    "Nombreuses, raides, piquantes, de couleurs variées, centrales brun-rouge"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Uruguay, près de la frontière brésilienne",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -55.5,
+     -31.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Parodia rutilans (Dän. & Krainz) N.P.Taylor ; rattaché par certains à Parodia mueller-melchersii",
+  "classement": "Lodé le garde comme espèce de Notocactus avec la subsp. veenianus ; d’autres auteurs le placent en synonyme de Parodia mueller-melchersii, une espèce du biome Pampa (Rio Grande do Sul et Uruguay, 150–300 m).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Parodia rutilans",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/17651/Parodia_rutilans"
+   },
+   {
+    "t": "Pittella et al. (2020), Iheringia – Parodia mueller-melchersii",
+    "u": "https://isb.emnuvens.com.br/iheringia/article/download/894/497/4274"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Notocactus",
+  "nom": "herteri",
+  "auteur": "(Werderm.) Buining & Kreuz. 1950",
+  "ex_genre": "",
+  "couleur": "#c03a8e",
+  "badges": [
+   "Grande taille",
+   "Aire restreinte"
+  ],
+  "resume": "Grand Notocactus, souvent solitaire, à l’aire très restreinte entre le Rio Grande do Sul et le nord de l’Uruguay ; bien connu en collection.",
+  "botanique": [
+   [
+    "Port",
+    "Grand, solitaire ou se ramifiant lentement à la base"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (Rio Grande do Sul) et Uruguay (Rivera, Artigas, Cerro Galgo), environ 4 500 km²",
+   "altitude": "",
+   "milieu": "Biome subtropical",
+   "points": [
+    [
+     -55.5,
+     -30.9
+    ],
+    [
+     -56.5,
+     -30.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Parodia herteri (Werderm.) N.P.Taylor ; Echinocactus herteri Werderm.",
+  "classement": "Lodé retient aussi la subsp. roseoluteus. Les plantes cultivées ne viennent pas de la nature, mais des prélèvements locaux pourraient la menacer (Llifle, d’après l’UICN).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Parodia herteri",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20458/Parodia_herteri"
+   },
+   {
+    "t": "POWO – Parodia herteri",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:282133-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

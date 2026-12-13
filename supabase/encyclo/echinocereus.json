@@ -1,0 +1,162 @@
+[
+ {
+  "genre": "Echinocereus",
+  "nom": "knippelianus",
+  "auteur": "Liebner 1895",
+  "ex_genre": "",
+  "couleur": "#e7a0c8",
+  "badges": [
+   "Côtes larges",
+   "Chair molle"
+  ],
+  "resume": "Petit Echinocereus à tiges vert foncé presque noires, molles et à peine sorties du sol, à 5–7 côtes larges presque sans épines ; fleurs roses à pourpre ou blanches.",
+  "botanique": [
+   [
+    "Tiges",
+    "Globuleuses, vert à vert noirâtre, chair molle, 3–8 cm, solitaires ou jusqu’à 50 en groupe, au ras du sol"
+   ],
+   [
+    "Côtes",
+    "5 à 7, basses et larges"
+   ],
+   [
+    "Épines",
+    "0 à 4, jaune pâle, droites ou tordues, 1,5–6 cm, très variables"
+   ],
+   [
+    "Fleur",
+    "Courte, en entonnoir, rose à pourpre clair ou blanche, 2,5–4 cm, près de l’apex ou sur les flancs"
+   ],
+   [
+    "Fruit",
+    "Sphérique, pourpre, s’ouvrant verticalement"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Mexique : sud-est du Coahuila, Nuevo León, Tamaulipas, San Luis Potosí",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -101.0,
+     25.3
+    ],
+    [
+     -100.3,
+     24.9
+    ],
+    [
+     -99.7,
+     23.9
+    ],
+    [
+     -100.6,
+     23.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Cereus knippelianus (Liebner) Orcutt",
+  "classement": "Décrit par Liebner en 1895, dédié à l’horticulteur Carl Knippel de Halberstadt. Lodé retient aussi la subsp. kruegeri.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Echinocereus knippelianus",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:87919-2"
+   },
+   {
+    "t": "Wikipédia (en) – Echinocereus knippelianus",
+    "u": "https://en.wikipedia.org/wiki/Echinocereus_knippelianus"
+   },
+   {
+    "t": "Wikipédia (en) – Echinocereus",
+    "u": "https://Www.Wikipedia.org/wiki/Echinocereus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "rigidissimus",
+  "auteur": "(Engelm.) F.Haage 1897",
+  "ex_genre": "",
+  "couleur": "#e05aa0",
+  "badges": [
+   "Hérisson arc-en-ciel",
+   "Épines en bandes"
+  ],
+  "resume": "L’« hérisson arc-en-ciel » : colonne trapue entièrement couverte d’épines pectinées dont la couleur change d’année en année, formant des bandes roses, rouges, blanches ou jaunes ; grandes fleurs rose vif à gorge blanche.",
+  "botanique": [
+   [
+    "Tige",
+    "Solitaire, cylindrique, jusqu’à 30 cm de haut et 4–9 cm de large, 16–23 côtes"
+   ],
+   [
+    "Épines",
+    "15–23 radiales pectinées, 6–10 mm, sans centrale, en bandes colorées"
+   ],
+   [
+    "Fleur",
+    "Rose vif ou magenta à base blanche, 6–9 cm, au printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud de l’Arizona et sud-ouest du Nouveau-Mexique jusqu’au centre du Mexique ; subsp. rubispinus seulement au Mexique",
+   "altitude": "1 200 à 1 700 m (Arizona)",
+   "milieu": "Affleurements calcaires, collines graveleuses, flancs de canyons, prairies",
+   "points": [
+    [
+     -110.9,
+     31.5
+    ],
+    [
+     -108.6,
+     31.6
+    ],
+    [
+     -108.5,
+     29.5
+    ],
+    [
+     -107.5,
+     27.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocereus pectinatus var. rigidissimus",
+  "classement": "Sans épine centrale, il appartient au groupe d’E. reichenbachii et non à celui d’E. pectinatus qui lui ressemble. Sous-espèces rigidissimus et rubispinus. Drageonne rarement : multiplication par semis.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Echinocereus rigidissimus",
+    "u": "https://en.wikipedia.org/wiki/Echinocereus_rigidissimus"
+   },
+   {
+    "t": "Flora of North America via SEINet – Echinocereus rigidissimus",
+    "u": "https://biokic4.rc.asu.edu/sandbox/dev/taxa/index.php?tid=31987"
+   },
+   {
+    "t": "NEON Biorepository – Echinocereus rigidissimus",
+    "u": "https://biorepo.neonscience.org/portal/taxa/index.php?tid=30179"
+   },
+   {
+    "t": "Lady Bird Johnson Wildflower Center – Echinocereus rigidissimus",
+    "u": "https://www.wildflower.org/plants/result.php?id_plant=ECRI3"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
