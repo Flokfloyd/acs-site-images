@@ -62,5 +62,91 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Haworthia",
+  "nom": "attenuata",
+  "auteur": "(Haw.) Haw.",
+  "ex_genre": "",
+  "couleur": "#2f6b3a",
+  "badges": [
+   "Plante zèbre",
+   "Vulnérable"
+  ],
+  "resume": "La « plante zèbre » : petite rosette sans tige, en touffes, aux feuilles vert foncé effilées, barrées de tubercules blancs ; l’une des succulentes en pot les plus vendues.",
+  "botanique": [
+   [
+    "Port",
+    "Petite, acaule, cespiteuse"
+   ],
+   [
+    "Feuilles",
+    "Vert foncé, effilées vers la pointe (attenuata), à tubercules blancs"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (genre endémique d’Afrique australe)",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "Haworthiopsis attenuata (Haw.) G.D.Rowley (nom retenu aujourd’hui par SANBI)",
+  "classement": "Vulnérable dans la nature, malgré une production commerciale massive. Plante « intelezi » de la médecine traditionnelle xhosa. Classée aujourd’hui dans Haworthiopsis (ancien sous-genre Hexangulares de Haworthia) ; laissée ici sous Haworthia, le nom le plus courant en collection.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Haworthiopsis attenuata",
+    "u": "https://pza.sanbi.org/node/12435"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – genre Haworthiopsis",
+    "u": "https://pza.sanbi.org/node/12110"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Haworthia",
+  "nom": "limifolia",
+  "auteur": "Marloth",
+  "ex_genre": "",
+  "couleur": "#2f6b3a",
+  "badges": [
+   "Feuilles en lime",
+   "Surexploitée"
+  ],
+  "resume": "Rosette aux feuilles dures, rugueuses et striées comme une lime ; très demandée en médecine traditionnelle, elle est devenue menacée dans la nature.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Dures, rugueuses, à crêtes (limifolia = feuilles en lime)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique australe (genre présent en Afrique du Sud, Namibie et Eswatini)",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "Haworthiopsis limifolia (Marloth) G.D.Rowley (nom retenu aujourd’hui par SANBI)",
+  "classement": "Cinq variétés : arcana, gigantea, glaucophylla, limifolia, ubomboensis. Cultivée en très grand nombre pour le marché des plantes en pot.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Haworthiopsis limifolia",
+    "u": "https://pza.sanbi.org/node/12503"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – genre Haworthiopsis",
+    "u": "https://pza.sanbi.org/node/12110"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
