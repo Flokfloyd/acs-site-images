@@ -4,7 +4,7 @@
 // « - » = liste à puces ; **gras** ; _italique_ ; [photo 2] et [photo 3] placent les photos supplémentaires.
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb, memoLire, memoEcrire } from "./AcsBase.tsx"
+import { sb, memoLire, memoEcrire, imgLeger } from "./AcsBase.tsx"
 
 const serif = "'Fraunces', Georgia, serif"
 const sans = "'Poppins', system-ui, sans-serif"
@@ -81,7 +81,7 @@ function Carte({ a, lien }: { a: Article; lien: string }) {
     const theme = (a as any).thematique as string | undefined
     return (
         <a href={`${lien}#${a.slug}`} style={{ display: "flex", flexDirection: "column", background: "var(--cb-tok-OBbwrOGFr, var(--token-OBbwrOGFr, #fbf7ef))", textDecoration: "none", color: "var(--ct-tok-SyM5YMWPl, var(--token-SyM5YMWPl, #1d1612))" }}>
-            <div style={{ position: "relative", height: 200, background: "var(--cb-tok-rn_U1u7Lc, var(--token-rn_U1u7Lc, #e6dccb))", overflow: "hidden" }}>{a.photo_url && <img src={a.photo_url} alt="" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
+            <div style={{ position: "relative", height: 200, background: "var(--cb-tok-rn_U1u7Lc, var(--token-rn_U1u7Lc, #e6dccb))", overflow: "hidden" }}>{a.photo_url && <img {...imgLeger(a.photo_url)} alt="" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}</div>
             <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 10, fontFamily: sans }}>
                 {(theme || repere) && <span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 10px", fontSize: 13, fontWeight: 600, color: "var(--ct-tok-UvgZ28Xx9, var(--token-UvgZ28Xx9, #6b5d50))" }}>
                     {theme && <span style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", padding: "3px 8px", background: "var(--cb-tok-rn_U1u7Lc, var(--token-rn_U1u7Lc, #e6dccb))", color: "var(--ct-tok-SyM5YMWPl, var(--token-SyM5YMWPl, #1d1612))" }}>{theme}</span>}
