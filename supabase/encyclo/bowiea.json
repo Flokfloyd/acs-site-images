@@ -1,0 +1,68 @@
+[
+ {
+  "genre": "Bowiea",
+  "nom": "volubilis",
+  "auteur": "Harv. ex Hook.f.",
+  "ex_genre": "",
+  "couleur": "#9bd3a0",
+  "badges": [
+   "Oignon grimpant",
+   "Médicinale"
+  ],
+  "resume": "L’« oignon grimpant » : un gros bulbe vert à la surface du sol, d’où part une tige florale grimpante caduque qui fait la photosynthèse à la place des feuilles, jusqu’à 3–4 m.",
+  "botanique": [
+   [
+    "Bulbe",
+    "Gros, vert, en surface"
+   ],
+   [
+    "Tige",
+    "Inflorescence grimpante et ramifiée, photosynthétique, caduque, 3–4 m"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique de l’Est (Kenya, Tanzanie, Ouganda) jusqu’au sud-est de l’Afrique du Sud (Cap-Oriental au Limpopo) ; subsp. gariepensis dans la basse vallée de l’Orange",
+   "altitude": "",
+   "milieu": "Basse et moyenne altitude : vallées boisées, sous les buissons, sur les rochers",
+   "points": [
+    [
+     27.0,
+     -33.0
+    ],
+    [
+     30.5,
+     -29.0
+    ],
+    [
+     29.5,
+     -24.0
+    ],
+    [
+     37.0,
+     -3.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Genre monotypique dédié à James Bowie (Kew). Subsp. gariepensis à fleurs blanches. L’une des six plantes médicinales devenues rares par surexploitation en Afrique du Sud.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Bowiea volubilis",
+    "u": "https://pza.sanbi.org/node/9838"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Bowiea gariepensis",
+    "u": "https://pza.sanbi.org/node/12618"
+   },
+   {
+    "t": "Wikipédia (en) – Bowiea",
+    "u": "https://Www.wikipedia.org/wiki/Bowiea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

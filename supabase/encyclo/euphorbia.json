@@ -195,5 +195,230 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Euphorbia",
+  "nom": "horrida",
+  "auteur": "Boiss.",
+  "ex_genre": "",
+  "couleur": "#8aa6b0",
+  "badges": [
+   "Tonneau africain",
+   "CITES II"
+  ],
+  "resume": "Le « tonneau de lait africain » : touffes de colonnes gris-bleu à argentées, à 10–20 côtes profondes et ondulées armées de rangées d’épines jusqu’à 4 cm ; un bel exemple de convergence avec les cactus.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes irrégulières jusqu’à 1–1,5 m"
+   ],
+   [
+    "Tiges",
+    "Globuleuses à cylindriques, jusqu’à 1 m × 15 cm, gris-bleu à gris argenté"
+   ],
+   [
+    "Côtes",
+    "8–20, ailées, profondes, ondulées"
+   ],
+   [
+    "Épines",
+    "Restes de pédoncules jusqu’à 4 cm"
+   ],
+   [
+    "Feuilles",
+    "Rudimentaires, vite caduques"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (Cap), notamment au nord de Willowmore",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     23.5,
+     -33.1
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Garder au sec en hiver ; arrosage modéré en croissance (RHS).",
+   "plus": [
+    "Latex irritant : manipuler avec des gants."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Horrida = « hérissée ». Annexe II de la CITES. Hôte du gui parasite Viscum minimum. Latex toxique et corrosif. Award of Garden Merit.",
+  "sources": [
+   {
+    "t": "Llifle – Euphorbia horrida",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/13381/Euphorbia_horrida"
+   },
+   {
+    "t": "Horticultural Flora of South-eastern Australia – Euphorbia horrida",
+    "u": "https://hortflora.rbg.vic.gov.au/taxon/ad9ba31e-5340-11e7-b82b-005056b0018f"
+   },
+   {
+    "t": "RHS – Euphorbia horrida",
+    "u": "https://www.rhs.org.uk/Plants/48584/Euphorbia-horrida/Details"
+   },
+   {
+    "t": "NParks Singapour – Euphorbia horrida",
+    "u": "https://www.nparks.gov.sg/florafaunaweb/flora/6/2/6227"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Euphorbia",
+  "nom": "mammillaris",
+  "auteur": "L.",
+  "ex_genre": "",
+  "couleur": "#9bb35a",
+  "badges": [
+   "Épi de maïs",
+   "Pousse vite"
+  ],
+  "resume": "Le « épi de maïs africain » : petit arbuste à croissance rapide, aux tiges épaisses dressées vert crayeux, côtelées et couvertes de tubercules ; la forme panachée blanche rosit au soleil et au froid.",
+  "botanique": [
+   [
+    "Port",
+    "Arbrisseau, 30–60 cm à maturité"
+   ],
+   [
+    "Tiges",
+    "Épaisses, dressées, côtelées, vert crayeux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, province du Cap",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     22.0,
+     -33.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Souvent écrit à tort « mamillaris ». Cultivar ‘Variegata’ beige-blanc, teinté de magenta et de rose au soleil, en sécheresse ou au froid.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Euphorbia mammillaris",
+    "u": "https://www.Wikipedia.org/wiki/Euphorbia_mammillaris"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Euphorbia",
+  "nom": "milii",
+  "auteur": "Des Moul. 1826",
+  "ex_genre": "",
+  "couleur": "#e0402e",
+  "badges": [
+   "Épine du Christ",
+   "Madagascar"
+  ],
+  "resume": "La célèbre « couronne d’épines » : arbuste épineux semi-succulent de Madagascar aux bractées rouges, cultivé et naturalisé dans les régions chaudes du monde entier.",
+  "botanique": [
+   [
+    "Port",
+    "Sous-arbrisseau ou arbuste semi-succulent, épineux"
+   ],
+   [
+    "Inflorescence",
+    "Cyathes entourés de bractées (cyathophylles) rougeâtres"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar (le « vrai » E. milii serait du sud-est, région de Tolagnaro) ; introduite en Asie, Amérique, Canaries…",
+   "altitude": "",
+   "milieu": "Désert et broussailles sèches",
+   "points": [
+    [
+     47.0,
+     -25.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Euphorbia splendens ; E. bojeri ; E. breonii",
+  "classement": "Nommée d’après le baron Milius, gouverneur de l’île Bourbon (1818–1821). Son identité exacte a été clarifiée en 2021 (néotype de Tolagnaro). Section Goniostema. Toxique et médicinale.",
+  "sources": [
+   {
+    "t": "POWO – Euphorbia milii",
+    "u": "https://powo.science.kew.org/taxon/347359-1"
+   },
+   {
+    "t": "Haevermans & Hetterscheid (2021), Phytotaxa – Euphorbia milii",
+    "u": "https://tb.plazi.org/GgServer/html/03AFF21F2C28EB72738F034D0482EC76"
+   },
+   {
+    "t": "NParks Singapour – Euphorbia milii",
+    "u": "https://www.nparks.gov.sg/florafaunaweb/flora/2/0/2005"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Euphorbia",
+  "nom": "decaryi",
+  "auteur": "Guillaumin 1934",
+  "ex_genre": "",
+  "couleur": "#5a6a3a",
+  "badges": [
+   "Naine",
+   "En danger"
+  ],
+  "resume": "Petite euphorbe tubéreuse rampante, toujours verte, de moins de 15 cm, aux feuilles ondulées en rosette ; endémique du sud de Madagascar et menacée par la perte d’habitat.",
+  "botanique": [
+   [
+    "Port",
+    "Sous-arbrisseau tubéreux étalé, moins de 15 cm"
+   ],
+   [
+    "Floraison",
+    "Avril à juin"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud de Madagascar",
+   "altitude": "",
+   "milieu": "Forêts et fourrés secs, zones rocheuses",
+   "points": [
+    [
+     46.5,
+     -24.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "En danger (UICN). Dédiée au botaniste Raymond Decary.",
+  "sources": [
+   {
+    "t": "POWO – Euphorbia decaryi",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:346228-1"
+   },
+   {
+    "t": "Wikipédia (en) – Euphorbia decaryi",
+    "u": "https://www.Wikipedia.org/wiki/Euphorbia_decaryi"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

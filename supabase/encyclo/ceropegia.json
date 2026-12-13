@@ -1,0 +1,76 @@
+[
+ {
+  "genre": "Ceropegia",
+  "nom": "woodii",
+  "auteur": "Schltr. 1894",
+  "ex_genre": "",
+  "couleur": "#a8a0b8",
+  "badges": [
+   "Chaîne des cœurs",
+   "Retombante"
+  ],
+  "resume": "La « chaîne des cœurs » : liane succulente persistante aux petites feuilles charnues en cœur et aux tubercules aériens le long des tiges ; petites fleurs rosées en lanterne. L’une des Ceropegia les plus cultivées.",
+  "botanique": [
+   [
+    "Port",
+    "Grimpante ou retombante, persistante"
+   ],
+   [
+    "Feuilles",
+    "Petites, charnues, en cœur"
+   ],
+   [
+    "Tiges",
+    "Tubercules aériens aux nœuds"
+   ],
+   [
+    "Fleur",
+    "Petite, rosée, à base renflée garnie de poils dirigés vers le bas"
+   ],
+   [
+    "Fruit",
+    "Follicules fusiformes, 50–70 × 3 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (sud-est) et Zimbabwe ; la subsp. linearis est limitée au littoral du sud du KwaZulu-Natal",
+   "altitude": "",
+   "milieu": "Grimpe parmi les buissons, base à l’ombre",
+   "points": [
+    [
+     30.5,
+     -29.5
+    ],
+    [
+     30.0,
+     -25.0
+    ],
+    [
+     31.0,
+     -20.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ceropegia linearis subsp. woodii (Schltr.) H.Huber ; C. leptocarpa ; C. schoenlandii",
+  "classement": "Proche de C. sandersonii, aux feuilles également en cœur. Facile en suspension.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Ceropegia linearis subsp. woodii",
+    "u": "https://pza.sanbi.org/node/12239"
+   },
+   {
+    "t": "Wikispecies – Ceropegia woodii",
+    "u": "https://species.wikimedia.org/wiki/Ceropegia_woodii"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Ceropegia sandersonii",
+    "u": "https://pza.sanbi.org/node/12244"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
