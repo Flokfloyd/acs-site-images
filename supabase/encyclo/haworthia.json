@@ -209,6 +209,10 @@
    {
     "t": "Wikipédia (en) – Haworthia truncata",
     "u": "https://Www.wikipedia.org/wiki/Haworthia_truncata"
+   },
+   {
+    "t": "Haworthia Updates – H. truncata",
+    "u": "https://haworthia-updates.haworthia.org/?p=19352"
    }
   ],
   "courte": false,
@@ -218,7 +222,7 @@
  {
   "genre": "Haworthia",
   "nom": "retusa",
-  "auteur": "(L.) Duval",
+  "auteur": "",
   "ex_genre": "",
   "couleur": "#8fbf7a",
   "badges": [
