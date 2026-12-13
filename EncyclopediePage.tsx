@@ -28,7 +28,7 @@ function Contenu({ moi, retour }: { moi: any; retour: string }) {
     return (
         <div ref={ref} style={{ width: "100%", minWidth: 0 }}>
             <Encyclopedie donnees={donnees} outils={{ COTE_MONDE, pt, MELANGES: MELANGES_SUBSTRAT }} genreInitial={h.g} especeInitiale={h.e}
-                email={String(moi?.email || "")} auteur={auteur} etroit={w < 760} onFermer={() => { window.location.href = retour }} />
+                email={String(moi?.email || "")} auteur={auteur} etroit={w < 760} large={w >= 1040} onFermer={() => { window.location.href = retour }} />
         </div>
     )
 }

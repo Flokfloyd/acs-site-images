@@ -121,8 +121,8 @@ function CarteEspece({ pts, obs, encre, vert, o }: { pts: [number, number][]; ob
     )
 }
 
-export default function Encyclopedie({ donnees, outils, genreInitial, especeInitiale, email, auteur, onFermer, encre = "#1d1612", vert = "#4a7a36", etroit = false }: {
-    donnees: DonneesCarte; outils: Outils; genreInitial?: string | null; especeInitiale?: string | null; email: string; auteur?: string | null; onFermer: () => void; encre?: string; vert?: string; etroit?: boolean
+export default function Encyclopedie({ donnees, outils, genreInitial, especeInitiale, email, auteur, onFermer, encre = "#1d1612", vert = "#4a7a36", etroit = false, large = true }: {
+    donnees: DonneesCarte; outils: Outils; genreInitial?: string | null; especeInitiale?: string | null; email: string; auteur?: string | null; onFermer: () => void; encre?: string; vert?: string; etroit?: boolean; large?: boolean
 }) {
     const clair = useClair(); appliquerTheme(clair)
     if (!clair) { encre = "#f6f0e6"; vert = "#9bbd8a" }
@@ -180,7 +180,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     const bloc = (titre: string, contenu: React.ReactNode) => (
         <section style={{ background: fondFiche, border: `1px solid ${trait}`, padding: etroit ? "14px 16px" : "18px 20px", minWidth: 0 }}>
             <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 21, margin: "0 0 10px" }}>{titre}</h3>{contenu}</section>)
-    const grille2: React.CSSProperties = { display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0,1fr) minmax(0,1fr)", gap: etroit ? 14 : 22 }
+    const grille2: React.CSSProperties = { display: "grid", gridTemplateColumns: etroit || !large ? "1fr" : "minmax(0,1fr) minmax(0,1fr)", gap: etroit ? 14 : 22 }
 
     // ----- en-tête du genre -----
     const faits: [string, string][] = [
