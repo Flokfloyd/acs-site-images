@@ -270,14 +270,11 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                 {f?.badges?.length ? <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{f.badges.map((b, i) => <span key={b} style={{ fontSize: 12, padding: "3px 8px", border: `1px solid ${i === 0 ? vert : trait2}`, color: i === 0 ? vert : encre }}>{b}</span>)}</div> : null}
             </div>)
         const resume = (txt: string) => <p style={{ margin: "18px 0", fontSize: 16.5, lineHeight: 1.6, padding: etroit ? "14px 18px" : "18px 24px", background: vertFond, borderLeft: `3px solid ${vert}` }}>{txt}</p>
-        const sources = (l: { t: string; u?: string }[]) => (
-            <div style={{ marginTop: 22, fontSize: 13, lineHeight: 1.6 }}>
-                <b>Sources</b>
-                <ol style={{ margin: "6px 0 0", paddingLeft: 20, opacity: 0.85 }}>
-                    {l.map((s, i) => <li key={i}>{s.u ? <a href={s.u} target="_blank" rel="noopener" style={{ color: vert }}>{s.t}</a> : s.t}</li>)}
-                    {lienInat && <li><a href={lienInat} target="_blank" rel="noopener" style={{ color: vert }}>iNaturalist – photo et observations</a></li>}
-                </ol>
-            </div>)
+        const sources = (l: { t: string; u?: string }[]) => bloc("Sources",
+            <ol style={{ margin: 0, paddingLeft: 20, fontSize: 13.5, lineHeight: 1.6 }}>
+                {l.map((s, i) => <li key={i} style={{ padding: "3px 0" }}>{s.u ? <a href={s.u} target="_blank" rel="noopener" style={{ color: vert }}>{s.t}</a> : s.t}</li>)}
+                {lienInat && <li style={{ padding: "3px 0" }}><a href={lienInat} target="_blank" rel="noopener" style={{ color: vert }}>iNaturalist – photo et observations</a></li>}
+            </ol>)
         const carte = (pts.length || obs.length) ? <CarteEspece pts={pts} obs={obs} encre={encre} vert={vert} o={outils} /> : null
         if (!f || f.courte) {
             ficheVue = <>
@@ -285,10 +282,12 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                 {resume(f?.resume || "Fiche détaillée à venir. En attendant, la photo et la carte viennent des observations publiées sur iNaturalist.")}
                 <div style={grille2}>
                     {bloc("Répartition", <>{photo}{f?.repartition?.texte && <p style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.45, margin: "0 0 10px" }}>{f.repartition.texte}</p>}{carte}{obs.length ? <p style={{ fontSize: 12, opacity: 0.6, margin: "6px 0 0" }}>Points clairs : {obs.length} observations iNaturalist dans la nature.</p> : null}</>)}
-                    {bloc("Culture du genre", rub([["Exposition", CG.expo], ["Arrosage", CG.eau], ["Hiver", CG.hiver], ["Substrat", CG.sol], ["Multiplication", CG.multi]]))}
+                    <div style={{ display: "flex", flexDirection: "column", gap: etroit ? 14 : 22, minWidth: 0 }}>
+                        {bloc("Culture du genre", rub([["Exposition", CG.expo], ["Arrosage", CG.eau], ["Hiver", CG.hiver], ["Substrat", CG.sol], ["Multiplication", CG.multi]]))}
+                        {sources(f?.sources || [])}
+                    </div>
                 </div>
                 {blocCollection(mien)}
-                {sources(f?.sources || [])}
             </>
         } else {
             ficheVue = <>
@@ -302,6 +301,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                         {rub([["Exposition", c.expo || CG.expo, !!c.expo], ["Arrosage", c.eau || CG.eau, !!c.eau], ["Hiver", c.hiver || CG.hiver, !!c.hiver], ["Substrat", c.sol || CG.sol, !!c.sol], ["Engrais", c.engrais || CG.engrais, !!c.engrais], ["Multiplication", c.multi || CG.multi, !!c.multi], ["Froid", c.froid]])}
                         <div style={{ marginTop: 12, padding: "10px 12px", border: `1px solid ${vert}`, fontSize: 13.5, lineHeight: 1.55 }}><b style={{ color: vert }}>En Bretagne</b> · {BZH}</div>
                     </>)}
+                        {sources(f.sources)}
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: etroit ? 14 : 22, minWidth: 0 }}>
                         {bloc("Classification", <>{photo}{rub([["Synonymes", f.synonymes ? <i>{f.synonymes}</i> : ""], ["Classement", f.classement], ["CITES", bot?.[4] || ""]])}{blocCollection(mien)}</>)}
@@ -310,14 +310,18 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                         {obs.length ? <p style={{ fontSize: 12, opacity: 0.6, margin: "6px 0 0" }}>Points foncés : provinces citées par les sources · points clairs : {obs.length} observations iNaturalist.</p> : null}</>)}
                     </div>
                 </div>
-                {sources(f.sources)}
             </>
         }
     }
 
     return (
         <div ref={haut} style={{ fontFamily: sans, color: encre, display: "flex", flexDirection: "column", gap: etroit ? 16 : 22, scrollMarginTop: 90 }}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: etroit ? "18px 10px" : "16px 24px", alignItems: "flex-end", justifyContent: "space-between" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: etroit ? 16 : 24, minWidth: 0 }}>
+                    <p style={{ margin: 0, fontFamily: sans, fontSize: 12, fontWeight: 600, lineHeight: 1.2, letterSpacing: 1.68, textTransform: "uppercase", color: clair ? "#4a6b3b" : "#b9d4a8" }}>Genres et espèces</p>
+                    <h1 style={{ margin: 0, fontFamily: serif, fontSize: etroit ? 36 : 48, fontWeight: 600, lineHeight: 1.05, letterSpacing: etroit ? -0.72 : -0.96, color: encre }}>Encyclopédie</h1>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 22px", width: etroit ? "100%" : "auto", justifyContent: etroit ? "flex-start" : "flex-end" }}>
                 <button onClick={onFermer} style={{ all: "unset", cursor: "pointer", fontSize: 14, fontWeight: 500, padding: "8px 0", color: encre }}>← Revenir à la carte</button>
                 <div style={{ position: "relative", width: etroit ? "100%" : 320 }}>
                     <input value={q} onChange={(e) => { setQ(e.target.value); setSuggOuv(true) }} onFocus={() => setSuggOuv(true)} onKeyDown={(e) => { if (e.key === "Enter" && sugg[0]) allerGenre(sugg[0].n); if (e.key === "Escape") setSuggOuv(false) }}
@@ -326,9 +330,9 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                         {sugg.map((x) => <button key={x.n} role="option" onClick={() => allerGenre(x.n)} style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", justifyContent: "space-between", width: "100%", padding: "9px 12px", borderBottom: `1px solid ${trait}`, fontSize: 14 }}><span style={{ fontFamily: serif, fontStyle: "italic", fontSize: 15.5 }}>{x.n}</span><span style={{ opacity: 0.55, fontSize: 12 }}>{x.c === "Succulentes" ? "Succulente" : x.c}</span></button>)}
                     </div>}
                 </div>
+                </div>
             </div>
             <div style={{ border: `1px solid ${trait}`, background: fondFiche }}>
-                <div style={{ padding: etroit ? "10px 16px 0" : "12px 28px 0", fontSize: 12, letterSpacing: 1.4, textTransform: "uppercase", fontWeight: 600, color: vert }}>Encyclopédie</div>
                 {tete}
             </div>
             <div style={{ display: "grid", gridTemplateColumns: etroit ? "1fr" : "280px minmax(0,1fr)", gap: etroit ? 18 : 26 }}>
