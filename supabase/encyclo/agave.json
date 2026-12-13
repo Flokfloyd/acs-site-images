@@ -232,5 +232,215 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Agave",
+  "nom": "victoriae-reginae",
+  "auteur": "T.Moore 1875",
+  "ex_genre": "",
+  "couleur": "#2f4a3a",
+  "badges": [
+   "Agave de la reine Victoria",
+   "En danger critique"
+  ],
+  "resume": "L’« agave de la reine Victoria » : petite rosette géométrique de feuilles vert olive sculptées de lignes blanches, à marge cornée sans dents et épine noire ; elle fleurit après 20 à 30 ans puis meurt.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Vert olive, lignes blanches sur les deux faces, marge cornée entière, épine terminale noire"
+   ],
+   [
+    "Fleur",
+    "Crème, en grappe dressée jusqu’à 4 m, tube court en entonnoir"
+   ],
+   [
+    "Cycle",
+    "Monocarpique, floraison après 20–30 ans"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord du Mexique, désert de Chihuahua : ouest du Nuevo León et extrême est du Coahuila (subsp. swobodae : sud du Coahuila et nord-est du Durango)",
+   "altitude": "",
+   "milieu": "Collines calcaires",
+   "points": [
+    [
+     -100.5,
+     25.4
+    ],
+    [
+     -101.0,
+     25.3
+    ],
+    [
+     -102.5,
+     25.3
+    ],
+    [
+     -103.5,
+     25.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Agave ferdinandi-regis ; « maguey noa »",
+  "classement": "En danger critique (UICN) et protégé au Mexique (NOM-059). La révision de 2011 sépare A. nickelsiae (sud-est du Coahuila) et A. pintilla (Durango).",
+  "sources": [
+   {
+    "t": "González-Elizondo et al. (2011), Acta Botánica Mexicana – le complexe Agave victoriae-reginae",
+    "u": "https://www.repositoriodigital.ipn.mx/bitstream/123456789/8360/1/Acta%20Botanica%20Mexicana%2095.pdf"
+   },
+   {
+    "t": "eFloraMex (UNAM) – Agave victoriae-reginae",
+    "u": "https://efloramex.ib.unam.mx/cdm_dataportal/taxon/233c280d-5e8a-4757-8b82-608fc72dc235"
+   },
+   {
+    "t": "University of Arizona Arboretum – Agave victoriae-reginae",
+    "u": "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=42"
+   },
+   {
+    "t": "Wikipédia (en) – Agave victoriae-reginae",
+    "u": "https://en.wikipedia.com/wiki/Agave_victoriae-reginae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Agave",
+  "nom": "bracteosa",
+  "auteur": "S.Watson ex Engelm.",
+  "ex_genre": "",
+  "couleur": "#6f8f5a",
+  "badges": [
+   "Agave araignée",
+   "Sans épines"
+  ],
+  "resume": "L’« agave araignée » : petite rosette de feuilles fines, recourbées, sans épines ni dents, en fontaine ; inflorescence en goupillon de fleurs crème. Contrairement à la plupart des agaves, elle ne meurt pas toujours après la floraison.",
+  "botanique": [
+   [
+    "Rosette",
+    "Solitaire ou en touffes, jusqu’à 45 (60) cm, colonies jusqu’à 1,2 m"
+   ],
+   [
+    "Feuilles",
+    "Vert moyen, 50–70 × 3–5 cm, fines, recourbées, sans épine, marges finement denticulées, surface rugueuse"
+   ],
+   [
+    "Fleur",
+    "Crème, en épi de 1,2–1,8 m, début d’été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Mexique, désert du Coahuila",
+   "altitude": "",
+   "milieu": "Falaises calcaires, fissures avec très peu de terre ; 400–500 mm de pluie par an",
+   "points": [
+    [
+     -101.0,
+     25.4
+    ],
+    [
+     -100.3,
+     25.7
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Rejette librement. Formes panachées. Plus tolérante à l’humidité et à l’ombre que la plupart des agaves (Cactus Art).",
+  "sources": [
+   {
+    "t": "Huntington ISI 2019-7 – Agave bracteosa",
+    "u": "https://media.huntington.org/ISI/ISI2019/2019-07.html"
+   },
+   {
+    "t": "Cactus Art – Agave bracteosa",
+    "u": "https://cactus-art.biz/schede/AGAVE/Agave_bracteosa/Agave_bracteosa/Agave_bracteosa.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Agave bracteosa",
+    "u": "https://wikiwand.com/EN/Agave_bracteosa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Agave",
+  "nom": "univittata",
+  "auteur": "Haw. 1831",
+  "ex_genre": "",
+  "couleur": "#6f8f5a",
+  "badges": [
+   "Agave à bande centrale",
+   "Texas–Mexique"
+  ],
+  "resume": "Agave en touffes, sans tige, aux feuilles marquées d’une bande pâle centrale et bordées de dents ; plus connue en culture sous le nom d’A. lophantha.",
+  "botanique": [
+   [
+    "Rosette",
+    "Sans tige, 30–60 cm de haut, 50–100 cm de large, en touffes"
+   ],
+   [
+    "Feuilles",
+    "30–70 cm × 3–5 cm, bande centrale, dents marginales"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Texas et Mexique (Coahuila, Nuevo León, Tamaulipas, San Luis Potosí, Veracruz, Puebla)",
+   "altitude": "0 à 1 500 m",
+   "milieu": "Fréquente sur calcaire et plaines sableuses",
+   "points": [
+    [
+     -98.5,
+     26.5
+    ],
+    [
+     -101.0,
+     25.4
+    ],
+    [
+     -100.3,
+     25.7
+    ],
+    [
+     -98.5,
+     23.7
+    ],
+    [
+     -100.0,
+     22.0
+    ],
+    [
+     -97.0,
+     19.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Agave lophantha Schiede ex Kunth ; A. heteracantha ; A. caerulescens",
+  "classement": "Le nom A. lophantha, retenu par Gentry et très utilisé, est considéré comme incorrect par la Flora of North America au profit d’A. univittata.",
+  "sources": [
+   {
+    "t": "Llifle – Agave lophantha (= A. univittata)",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Agavaceae/25300/Agave_lophantha"
+   },
+   {
+    "t": "Flora of North America via SEINet – Agave univittata",
+    "u": "https://biokic4.rc.asu.edu/sandbox/dev/taxa/index.php?tid=18876"
+   },
+   {
+    "t": "Useful Tropical Plants – Agave univittata",
+    "u": "https://tropical.theferns.info/viewtropical.php?id=Agave+lophantha"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
