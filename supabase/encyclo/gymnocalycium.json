@@ -180,5 +180,365 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "mihanovichii",
+  "auteur": "(Frič & Gürke) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#c03a5a",
+  "badges": [
+   "Chaco",
+   "Cultivars greffés"
+  ],
+  "resume": "Gymnocalycium du Chaco, du Paraguay au nord-est de l’Argentine ; ses mutants sans chlorophylle rouges, jaunes ou orange, greffés sur Hylocereus, sont parmi les cactus les plus vendus.",
+  "botanique": [
+   [
+    "Port",
+    "Sous-arbrisseau succulent globuleux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Paraguay et nord-est de l’Argentine (Chaco, Formosa)",
+   "altitude": "",
+   "milieu": "Biome subtropical",
+   "points": [
+    [
+     -58.0,
+     -22.0
+    ],
+    [
+     -60.5,
+     -26.0
+    ],
+    [
+     -59.0,
+     -25.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Gymnocalycium mihanovichii",
+    "u": "https://powo.science.kew.org/taxon/115434-2"
+   },
+   {
+    "t": "Pilbeam (1995), Gymnocalycium: A Collector’s Guide",
+    "u": "https://opuntiads.com/oblog/wp-content/uploads/2017/05/Gymnocalycium-book.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "baldianum",
+  "auteur": "(Speg.) Speg. 1925",
+  "ex_genre": "",
+  "couleur": "#c03a5a",
+  "badges": [
+   "Gymno araignée",
+   "Catamarca"
+  ],
+  "resume": "Petit Gymnocalycium nain de la province de Catamarca, aux épines en araignée plaquées et aux fleurs vives ; dédié à J. Baldi, ami de Spegazzini.",
+  "botanique": [
+   [
+    "Port",
+    "Petit, globuleux aplati"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l’Argentine : province de Catamarca",
+   "altitude": "1 000 à 2 000 m",
+   "milieu": "Désert et broussailles sèches",
+   "points": [
+    [
+     -65.8,
+     -28.5
+    ],
+    [
+     -66.2,
+     -27.7
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus baldianus Speg. 1905",
+  "classement": "Décrit par Spegazzini en 1905, placé dans Gymnocalycium en 1925. Évaluations UICN divergentes (LC et VU) selon les sources reprises par POWO.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Gymnocalycium baldianum",
+    "u": "https://en.wikipedia.com/wiki/Gymnocalycium_baldianum"
+   },
+   {
+    "t": "POWO – Gymnocalycium baldianum",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:115357-2/general-information"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "saglionis",
+  "auteur": "(Cels) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f0ead6",
+  "badges": [
+   "Gymno géant",
+   "Très répandu"
+  ],
+  "resume": "Le « gymno géant » : grosse boule solitaire du nord-ouest de l’Argentine, aux épines robustes recourbées, la plus grande du genre.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux, grand, solitaire"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l’Argentine, de Salta et Jujuy à La Rioja",
+   "altitude": "240 à 2 600 m",
+   "milieu": "",
+   "points": [
+    [
+     -65.4,
+     -24.8
+    ],
+    [
+     -65.3,
+     -23.6
+    ],
+    [
+     -66.9,
+     -29.4
+    ],
+    [
+     -65.8,
+     -27.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus saglionis Cels ; Brachycalycium tilcarense ; G. saglionis subsp. tilcarense",
+  "classement": "Décrit par Cels en 1847, dédié à J. Saglio, collecteur français vers 1840. Sous-espèce tilcarense.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Gymnocalycium saglionis",
+    "u": "https://en.wikipedia.org/wiki/Gymnocalycium_saglionis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "spegazzinii",
+  "auteur": "Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#a08a6a",
+  "badges": [
+   "Épines plaquées",
+   "Haute altitude"
+  ],
+  "resume": "Gymnocalycium solitaire très aplati, aux épines caractéristiques dirigées sur les côtés ou vers le bas, plaquées contre le corps ; très variable selon les populations.",
+  "botanique": [
+   [
+    "Tige",
+    "Solitaire, très aplatie, brun foncé à presque noire chez certaines formes"
+   ],
+   [
+    "Épines",
+    "Robustes, latérales ou dirigées vers le bas, longueur variable"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l’Argentine (Salta, Catamarca, Tucumán) et Bolivie (Tarija, Chuquisaca)",
+   "altitude": "1 300 à 3 600 m",
+   "milieu": "",
+   "points": [
+    [
+     -65.8,
+     -25.0
+    ],
+    [
+     -66.4,
+     -26.5
+    ],
+    [
+     -65.6,
+     -26.8
+    ],
+    [
+     -64.7,
+     -21.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus loricatus Speg. ; Gymnocalycium loricatum",
+  "classement": "Sous-espèces spegazzinii (Argentine) et cardenasianum (Bolivie, épines très fortes et tordues), plus des formes : punillense, sarkae, unguispinum, horizonthalonium. Dédié au botaniste C.L. Spegazzini.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Gymnocalycium spegazzinii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/997/Echinocactus_loricatus"
+   },
+   {
+    "t": "Wikipédia (en) – Gymnocalycium spegazzinii",
+    "u": "https://en.wikipedia.org/wiki/Gymnocalycium_spegazzinii"
+   },
+   {
+    "t": "Llifle – G. spegazzinii var. punillense",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1007/Gymnocalycium_spegazzinii_var._punillense"
+   },
+   {
+    "t": "Llifle – G. spegazzinii subsp. cardenasianum",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/995/Gymnocalycium_cardenasianum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "ragonesei",
+  "auteur": "A.Cast. 1950",
+  "ex_genre": "",
+  "couleur": "#5a4a3a",
+  "badges": [
+   "Caillou brun",
+   "Sols salés"
+  ],
+  "resume": "Minuscule Gymnocalycium à peau sombre, comme un caillou brun rond, à demi enterré en bordure de prairies salées ; fleurs blanches de juin à septembre (hémisphère sud).",
+  "botanique": [
+   [
+    "Tige",
+    "Très petite, brun foncé, à demi enterrée"
+   ],
+   [
+    "Fleur",
+    "Blanche, souvent en groupes"
+   ],
+   [
+    "Fruit",
+    "Ovoïde à fusiforme, vert-brun, jusqu’à 2,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : Catamarca (et Córdoba), aire de moins de 100 km²",
+   "altitude": "100 à 200 (–400) m",
+   "milieu": "Bord de prairies salines ; avec G. schickendantzii et Setiechinopsis mirabilis",
+   "points": [
+    [
+     -65.0,
+     -29.4
+    ],
+    [
+     -64.6,
+     -29.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Section Quehliana. Décrit par A. Castellanos en 1950, dédié au botaniste A.E. Ragonese. Souvent mal orthographié « ragonesii ».",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Gymnocalycium ragonesei",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/21425/Gymnocalycium_ragonesei"
+   },
+   {
+    "t": "Wikipédia (en) – Gymnocalycium ragonesei",
+    "u": "https://en.wikipedia.org/wiki/Gymnocalycium_ragonesei"
+   },
+   {
+    "t": "POWO – Gymnocalycium ragonesei",
+    "u": "https://powo.science.kew.org/taxon/115490-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "horstii",
+  "auteur": "Buining 1970",
+  "ex_genre": "",
+  "couleur": "#e7b7c8",
+  "badges": [
+   "Miche de pain",
+   "En danger"
+  ],
+  "resume": "Gymnocalycium globuleux brillant en forme de miche de pain, aux fleurs blanches à roses, du Rio Grande do Sul ; en danger à cause des prélèvements pour le commerce.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse, luisante (subsp. horstii)"
+   ],
+   [
+    "Fleur",
+    "Blanche à rose"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Brésil : Rio Grande do Sul",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -53.5,
+     -30.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Deux sous-espèces. Décrit par Buining en 1970.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Gymnocalycium horstii",
+    "u": "https://en.wikipedia.org/wiki/Gymnocalycium_horstii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
