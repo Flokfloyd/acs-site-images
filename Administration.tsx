@@ -15,6 +15,7 @@ import { ZONES_SALON, ouvrirFormulairePapier } from "./InscriptionSalon.tsx"
 import GuideAdmin from "./GuideAdmin.tsx"
 import GalerieGestion from "./GalerieGestion.tsx"
 import FichesAdmin from "./FichesAdmin.tsx"
+import Courriers from "./Courriers.tsx"
 import { CLE_EMAIL, EMAIL_DEFAUT, emailValide, chargerTextes } from "./EditionTextes.tsx"
 import ComptaAdmin, { VUES_COMPTA, type Vue as VueCompta } from "./ComptaAdmin.tsx"
 import { NavSections, type Rubrique } from "./NavSections.tsx"
@@ -42,7 +43,7 @@ function useEtroit(seuil = 640): [(el: HTMLElement | null) => void, boolean] {
 const nomPrenom = (a: any) => [a?.nom ? String(a.nom).toUpperCase() : "", a?.prenom].filter(Boolean).join(" ")
 const parNom = (x: any, y: any) => (nomPrenom(x) || x.email || "").localeCompare(nomPrenom(y) || y.email || "", "fr", { sensitivity: "base" })
 
-const ONGLETS = [["agenda", "Agenda"], ["billets", "Contrôle des billets"], ["paiements", "Adhésions et paiements"], ["adherents", "Adhérents"], ["compta", "Comptabilité"], ["salon", "Salon"], ["boutique", "Boutique"], ["campagnes", "Campagnes e-mail"], ["sondages", "Sondages"], ["galerie", "Galerie"], ["fiches", "Fiches"], ["pages", "Photos et textes des pages"], ["semestriels", "Semestriels"], ["cultiver", "Cultiver"], ["guide", "Guide"]] as const
+const ONGLETS = [["agenda", "Agenda"], ["billets", "Contrôle des billets"], ["paiements", "Adhésions et paiements"], ["adherents", "Adhérents"], ["compta", "Comptabilité"], ["salon", "Salon"], ["boutique", "Boutique"], ["campagnes", "Campagnes e-mail"], ["sondages", "Sondages"], ["galerie", "Galerie"], ["fiches", "Fiches"], ["courriers", "Courriers papier"], ["pages", "Photos et textes des pages"], ["semestriels", "Semestriels"], ["cultiver", "Cultiver"], ["guide", "Guide"]] as const
 type O = (typeof ONGLETS)[number][0]
 const lireHash = (): O => {
     if (typeof window === "undefined") return "agenda"
@@ -56,7 +57,7 @@ const RUBRIQUES: Rubrique[] = [
     { k: "membres", titre: "Adhérents", desc: "Fichier, adhésions, accès", icone: "adherents", sous: [["adherents:fichier", "Fichier des adhérents"], ["paiements", "Adhésions"], ["adherents:acces", "Accès et codes"]] },
     { k: "compta", titre: "Comptabilité", desc: "Tableau de bord, journal, états, budget", icone: "compta", sous: VUES_COMPTA.map(([k, t]) => ["compta:" + k, t] as [string, string]) },
     { k: "salon", titre: "Salon des plantes", desc: "Exposants, page Salon, plan, bénévoles", icone: "salon", sous: [["salon:exposants", "Exposants et page Salon"], ["salon:fiches", "Fiches producteurs"], ["salon:plan", "Plan du salon"], ["salon:planning", "Tâches des bénévoles"], ["salon:retro", "Rétroplanning"]] },
-    { k: "communication", titre: "Communication", desc: "E-mails et sondages", icone: "communication", sous: [["campagnes", "Campagnes e-mail"], ["sondages", "Sondages"]] },
+    { k: "communication", titre: "Communication", desc: "E-mails, sondages, courriers papier", icone: "communication", sous: [["campagnes", "Campagnes e-mail"], ["sondages", "Sondages"], ["courriers", "Courriers papier"]] },
     { k: "site", titre: "Site", desc: "Textes et photos, Cultiver, semestriels, galerie, boutique", icone: "site", sous: [["pages", "Textes, photos et accès des pages"], ["cultiver:articles", "Articles"], ["fiches", "Fiches"], ["cultiver:livres", "Bibliothèque"], ["semestriels", "Semestriels"], ["galerie", "Galerie"], ["boutique", "Boutique"]] },
     { k: "guide", titre: "Suivi et outils", desc: "Guide, rappels, statistiques, sauvegarde", icone: "guide", sous: [["guide", "Guide, statistiques et sauvegarde"]] },
 ]
@@ -170,6 +171,7 @@ export default function Administration(props: { pageMembre: string }) {
             {onglet === "sondages" && <SondagesAdmin moi={email} ouvrirCampagne={ouvrirCampagne} />}
             {onglet === "galerie" && <GalerieAdmin />}
             {onglet === "fiches" && <FichesAdmin />}
+            {onglet === "courriers" && <Courriers />}
             {onglet === "pages" && <><div style={{ display: "grid", gap: 10, marginBottom: 14 }}><Aide>Pages réservées aux adhérents : choisissez ici qui peut voir chaque page. Les autres pages du site sont toujours ouvertes à tous ; un événement peut aussi être réservé aux adhérents depuis l’agenda.</Aide><AccesPage page="boutique" nom="Boutique" /><AccesPage page="semestriels" nom="Semestriels" reservee="Adhérents (visiteurs : 5 pages d’aperçu)" /></div><PhotosPagesAdmin /><TextesPagesAdmin /></>}
             {onglet === "guide" && <><GuideAdmin /><Editeur table="rappels_admin" ordre="a_partir_du" titre="Rappels de l’administration" champs={CHAMPS_RAPPEL} nouveau={() => ({ chaque_annee: false, fait: false })} resume={(r) => `${r.titre} · affiché dès le ${dateFr(r.a_partir_du)}${r.fait ? " · fait" : ""}`} /><StatistiquesSite /></>}
             {onglet === "semestriels" && <><ProtectionSemestriels /><Aide>Pour un nouveau numéro : choisissez le PDF final et cochez « Publier ». La couverture est prise automatiquement sur la première page du PDF (vous pouvez la remplacer par une image). Il apparaît aussitôt dans la liseuse du site.</Aide>
