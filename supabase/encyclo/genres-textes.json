@@ -1,7 +1,8 @@
 {
  "Acanthocalycium": {
   "court": "Cactus globuleux d’Argentine dont le tube floral est couvert d’écailles piquantes.",
-  "long": "« Calice épineux » : le tube floral porte des écailles piquantes, trait distinctif du genre. Plantes surtout solitaires, globuleuses à côtes aiguës. Les fleurs diurnes naissent près du sommet, et non sur les flancs comme chez Echinopsis ; blanches, roses ou rouges, elles sont pollinisées surtout par les abeilles. Nord-ouest et centre de l’Argentine, de 300 à 3 300 m, sur pentes sèches et caillouteuses."
+  "long": "« Calice épineux » : le tube floral porte des écailles piquantes, trait distinctif du genre. Plantes surtout solitaires, globuleuses à côtes aiguës. Les fleurs diurnes naissent près du sommet, et non sur les flancs comme chez Echinopsis ; blanches, roses ou rouges, elles sont pollinisées surtout par les abeilles. Nord-ouest et centre de l’Argentine, de 300 à 3 300 m, sur pentes sèches et caillouteuses.",
+  "alt": "300 à 3 300 m"
  },
  "Acanthocephala": {
   "court": "Petits cactus du sud du Brésil entièrement couverts d’épines fines et serrées.",
@@ -9,14 +10,820 @@
  },
  "Acharagma": {
   "court": "Petits cactus du nord-est du Mexique, sans sillon ni glande sur les tubercules.",
-  "long": "« Sans sillon » : à la différence de Coryphantha et Escobaria, les tubercules n’ont ni sillon aréolaire ni glande à nectar. Petites plantes solitaires ou en touffes, globuleuses à courtement cylindriques, souvent densément épineuses ; fleurs apicales autostériles, crème ou jaunes teintées de rose. Aire très réduite au Coahuila et au Nuevo León, de 1 000 à 2 650 m, sur sols pierreux."
+  "long": "« Sans sillon » : à la différence de Coryphantha et Escobaria, les tubercules n’ont ni sillon aréolaire ni glande à nectar. Petites plantes solitaires ou en touffes, globuleuses à courtement cylindriques, souvent densément épineuses ; fleurs apicales autostériles, crème ou jaunes teintées de rose. Aire très réduite au Coahuila et au Nuevo León, de 1 000 à 2 650 m, sur sols pierreux.",
+  "alt": "1 000 à 2 650 m"
  },
  "Airampoa": {
   "court": "Petites oponces des Andes en coussins, dont les fruits servent de colorant rouge.",
-  "long": "Du quechua « ayrampo », rouge grenat, couleur de la pulpe des fruits utilisée comme teinture. Petites oponces très articulées en coussins ras, à épines fines, glochides et petites feuilles caduques. Fleurs en coupe, du jaune au rouge violacé, au stigmate vert émeraude. Précordillère, puna et altiplano, de 1 800 à 4 000 m : Argentine, Bolivie, Chili et sud du Pérou."
+  "long": "Du quechua « ayrampo », rouge grenat, couleur de la pulpe des fruits utilisée comme teinture. Petites oponces très articulées en coussins ras, à épines fines, glochides et petites feuilles caduques. Fleurs en coupe, du jaune au rouge violacé, au stigmate vert émeraude. Précordillère, puna et altiplano, de 1 800 à 4 000 m : Argentine, Bolivie, Chili et sud du Pérou.",
+  "alt": "1 800 à 4 000 m"
  },
  "Ancistrocactus": {
   "court": "Cactus du Texas et du nord-est du Mexique à épine centrale en hameçon.",
-  "long": "Du grec « ancistron », hameçon : une épine centrale, souvent la plus longue, est toujours crochue. Plantes solitaires à racine napiforme, aux tubercules munis de glandes à nectar. Petites fleurs autostériles crème, verdâtres, jaune citron ou rose pâle ; fruit charnu en massue. Du Texas au nord-est du Mexique, de 20 à 1 700 m, sur sols sableux, argileux ou calcaires, parfois gypseux."
+  "long": "Du grec « ancistron », hameçon : une épine centrale, souvent la plus longue, est toujours crochue. Plantes solitaires à racine napiforme, aux tubercules munis de glandes à nectar. Petites fleurs autostériles crème, verdâtres, jaune citron ou rose pâle ; fruit charnu en massue. Du Texas au nord-est du Mexique, de 20 à 1 700 m, sur sols sableux, argileux ou calcaires, parfois gypseux.",
+  "alt": "20 à 1 700 m"
+ },
+ "Aporocactus": {
+  "court": "Cactus épiphytes du Mexique aux longues tiges pendantes et aux fleurs roses à écarlates.",
+  "long": "« Cactus impénétrable », d’après l’enchevêtrement de ses tiges. Plantes épiphytes ou rupicoles à longues tiges cylindriques rampantes ou retombantes, munies de racines aériennes et d’épines courtes. Les fleurs diurnes, un peu zygomorphes, durent plusieurs jours ; roses à rouge écarlate, elles sont pollinisées par les colibris. Forêts claires de chênes des montagnes du centre et du sud du Mexique, sur les branches où s’accumule l’humus.",
+  "alt": "200 à 2 700 m"
+ },
+ "Ariocarpus": {
+  "court": "Cactus géophytes sans épines, aux tubercules géométriques et à grosse racine napiforme.",
+  "long": "Le nom évoque la ressemblance du fruit avec celui d’Aria, ancien nom grec d’un arbre. Plantes compactes, solitaires ou en petites touffes, enfoncées dans le sol, à racine napiforme et tubercules géométriques sans côtes ni épines ; les aréoles sont très laineuses près du sommet. Fleurs blanches, jaunes, roses ou magenta. Désert de Chihuahua et vallée du Rio Grande, du nord du Mexique au Texas, de 50 à 2 200 m.",
+  "alt": "50 à 2 200 m"
+ },
+ "Armatocereus": {
+  "court": "Grands cierges ramifiés des Andes, aux tiges étranglées et souvent très épineuses.",
+  "long": "« Cierge armé », pour les longues épines de plusieurs espèces. Arbustes ou arbres ramifiés jusqu’à 12 m, aux tiges colonnaires marquées d’étranglements et portant 3 à 16 côtes saillantes. Les grandes fleurs nocturnes, surtout blanches, sont pollinisées par les chauves-souris ; les fruits charnus sont comestibles. Zones arides de Colombie, d’Équateur et du Pérou, du niveau de la mer à 3 300 m, parmi les rochers et au fond des ravins.",
+  "alt": "0 à 3 300 m"
+ },
+ "Arrojadoa": {
+  "court": "Cierges grêles du nordeste brésilien, fleurissant à travers un céphalium en anneau.",
+  "long": "Genre dédié à Miguel Arrojado Lisboa, ingénieur des chemins de fer brésiliens. Tiges grêles, érigées ou retombantes, solitaires ou ramifiées dès la base, à petites épines souvent sétacées. Les fleurs tubulaires, rouges, roses, pourpres ou jaunes, sortent d’un céphalium annulaire au sommet et sont visitées par les colibris. Caatinga du nordeste du Brésil (Bahia, Minas Gerais, Pernambuco, Piauí), de 270 à 1 100 m environ.",
+  "alt": "270 à 1 100 m"
+ },
+ "Arthrocereus": {
+  "court": "Petits cierges brésiliens aux grandes fleurs nocturnes blanches à long tube.",
+  "long": "« Cierge articulé » : le nom vient de la première espèce décrite, aux tiges segmentées, aujourd’hui placée dans Schlumbergera ; les espèces actuelles ont des tiges cylindriques non articulées. Plantes solitaires ou buissonnantes, à aréoles serrées et épines fines et nombreuses. Fleurs nocturnes à long tube, blanches à rose lilas, pollinisées par les sphinx. Savanes sèches et rochers du Minas Gerais et du Mato Grosso, de 450 à 1 500 m.",
+  "alt": "450 à 1 500 m"
+ },
+ "Astrophytum": {
+  "court": "Les « plantes-étoiles » du Mexique, souvent couvertes de flocons blancs, à fleurs jaunes.",
+  "long": "« Plante-étoile », d’après la silhouette de plusieurs espèces. Plantes généralement solitaires, aplaties à courtement colonnaires, le plus souvent ponctuées de flocons blancs (trichomes), à côtes nettes ou, chez A. caput-medusae, à longs tubercules. Épines présentes ou non selon l’espèce. Fleurs apicales jaunes, parfois à cœur rouge, pollinisées par les abeilles. Désert de Chihuahua, plateau central mexicain et sud du Texas, de 100 à 2 000 m.",
+  "alt": "100 à 2 000 m"
+ },
+ "Austrocactus": {
+  "court": "Petits cactus de Patagonie, très résistants au froid, à épines droites ou crochues.",
+  "long": "« Cactus austral », pour son origine sud-américaine. Petites plantes basses, solitaires ou ramifiées à la base, aux tiges tendres et à côtes basses divisées en tubercules ; épines droites ou crochues. Les fleurs en cloche, diurnes, naissent près du sommet et sont pollinisées par les abeilles. Patagonie argentine et chilienne, presque du niveau de la mer à 4 000 m, sur sols pierreux ou sableux.",
+  "alt": "0 à 4 000 m"
+ },
+ "Austrocylindropuntia": {
+  "court": "Oponces andines à tiges cylindriques, en coussins ou en buissons, aux feuilles persistantes.",
+  "long": "« Opuntia cylindrique du sud », par analogie avec Cylindropuntia d’Amérique du Nord, dont il diffère par ses épines sans gaine papyracée. Plantes en larges coussins, buissons ou arbustes, à tiges cylindriques de croissance continue, petites feuilles cylindriques plus ou moins persistantes et racines tubéreuses. Fleurs en coupe jaunes, roses ou rouges. Hauts plateaux andins de l’Équateur à l’Argentine, de 1 500 à 4 550 m, souvent en plein soleil.",
+  "alt": "1 500 à 4 550 m"
+ },
+ "Aylostera": {
+  "court": "Petits cactus andins en coussins, aux fleurs rouges à long tube nées à la base.",
+  "long": "« Flûte robuste », pour le long tube floral. Petites plantes ramifiées formant des coussins de tiges globuleuses aplaties, aux aréoles portant poils ou soies et aux épines fines. Les fleurs, rouges, orange ou blanches, naissent près de la base ; style et étamines sont soudés au tube à leur base. Hautes montagnes du nord de l’Argentine et du sud de la Bolivie, de 1 360 à 4 300 m, dans les fissures de rochers.",
+  "alt": "1 360 à 4 300 m"
+ },
+ "Aztekium": {
+  "court": "Petits cactus rares du Nuevo León, aux côtes ridées évoquant des sculptures aztèques.",
+  "long": "Le nom vient des plis transversaux des côtes, qui évoquaient pour l’auteur la sculpture aztèque. Plantes petites à moyennes, solitaires ou en touffes, globuleuses à sommet déprimé, à épiderme vert-gris et épines peu nombreuses et caduques. Fleurs apicales blanc rosé à magenta ; petits fruits enfoncés dans la laine du sommet. Pentes abruptes de schistes du Nuevo León, au pied de la Sierra Madre, plutôt à l’ombre, de 600 à 1 200 m.",
+  "alt": "600 à 1 200 m"
+ },
+ "Azureocereus": {
+  "court": "Grands cierges bleutés du Pérou, pouvant atteindre 10 m de haut.",
+  "long": "« Cierge bleu », pour la teinte de l’épiderme pruineux. Plantes robustes, dressées, peu ramifiées, jusqu’à 10 m, dont les branches partent à partir d’un mètre de haut ; épines fortes, plus nombreuses dans la zone fleurie. Fleurs nocturnes blanches, tubulaires et courbes, à odeur désagréable, pollinisées par les chauves-souris. Endémique du Pérou (Apurímac, Ayacucho, Cuzco), dans les vallées et sur les rochers, en plein soleil.",
+  "alt": "1 500 à 2 500 m"
+ },
+ "Backebergia": {
+  "court": "Cierge mexicain à une seule espèce, coiffé d’un céphalium doré au sommet des tiges.",
+  "long": "Genre dédié à Curt Backeberg, auteur très prolifique sur les cactées. Espèce unique aux tiges colonnaires jusqu’à 6 m (parfois 9), ramifiées avec l’âge et marquées d’étranglements, terminées par un céphalium cylindrique de laine et de soies dorées qui noircissent en vieillissant. Les fleurs nocturnes sortent de ce céphalium. Forêts tropicales sèches de l’ouest du Mexique (Colima, Guerrero, Jalisco, Michoacán), de 100 à 600 m.",
+  "alt": "100 à 600 m"
+ },
+ "Bergerocactus": {
+  "court": "Buissons très épineux dorés de la côte Pacifique, entre Californie et Basse-Californie.",
+  "long": "Genre dédié à Alwin Berger, longtemps conservateur du jardin Hanbury de La Mortola. Espèce unique formant de larges buissons de tiges cylindriques minces, ramifiées près de la base et entièrement couvertes d’épines jaune d’or. Fleurs diurnes jaunes pollinisées par les abeilles ; fruits épineux de la couleur des tiges. Côte pacifique, du sud-ouest de la Californie au nord-ouest de la Basse-Californie, en plein soleil près de la mer."
+ },
+ "Blossfeldia": {
+  "court": "Le plus petit cactus : des boutons gris-vert sans épines, cachés dans les fissures de rochers.",
+  "long": "Genre dédié à Harry Blossfeld, qui le découvrit. Plantes minuscules en forme de bouton, gris-vert et sans épines, d’abord solitaires puis en petits groupes. Les fleurs, crème à rose pâle, sont autofertiles ; le fruit sec libère de très nombreuses graines minuscules. Nord de l’Argentine et sud de la Bolivie, de 1 100 à 3 200 m, au ras des fissures de parois rocheuses où il passe presque inaperçu.",
+  "alt": "1 100 à 3 200 m"
+ },
+ "Bolivicactus": {
+  "court": "Cactus globuleux des Andes boliviennes, à épines centrales souvent crochues.",
+  "long": "« Cactus de Bolivie », d’après l’origine de l’espèce type. Plantes globuleuses à courtement colonnaires, à 13–21 côtes plus ou moins tuberculées et 4 à 8 épines centrales fines, souvent crochues. Les fleurs, nées au sommet sur un tube court et laineux, sont jaunes, orange ou rouges. Cordillère orientale, surtout dans le sud de la Bolivie et jusqu’au nord de l’Argentine, de 850 à 3 600 m, sur pentes dénudées.",
+  "alt": "850 à 3 600 m"
+ },
+ "Borzicactus": {
+  "court": "Cierges andins rampants ou retombants, aux fleurs tubulaires rouges pollinisées par les colibris.",
+  "long": "Genre dédié à Antonio Borzì, directeur du jardin botanique de Palerme. Plantes dressées, rampantes ou retombantes, à longues tiges cylindriques et côtes arrondies, aux épines courtes et nombreuses. Fleurs diurnes un peu zygomorphes, à long tube légèrement courbe, rouges à écarlates, orangées ou roses, visitées par les colibris. Souvent sur les rochers des contreforts andins de l’Équateur et du Pérou, de 30 à 3 500 m.",
+  "alt": "30 à 3 500 m"
+ },
+ "Brachycereus": {
+  "court": "Cierge court des Galápagos, en touffes serrées sur les laves nues.",
+  "long": "« Cierge court », pour la taille modeste de ses tiges. Espèce unique formant des touffes denses de tiges cylindriques ramifiées dès la base, à 18–22 côtes basses et épines jaunes noircissant avec l’âge, qui couvrent l’épiderme. Fleurs blanches nées près de la base. Endémique des îles Galápagos, du niveau de la mer à environ 500 m, sur les zones les plus arides, en plein soleil.",
+  "alt": "0 à 500 m"
+ },
+ "Bragaia": {
+  "court": "Cierge de Bahia à une seule espèce, découvert récemment dans la caatinga.",
+  "long": "Genre dédié à Alexander Braga Nascimento, qui découvrit la plante. Espèce unique, difficile à rattacher aux genres connus : racines tubéreuses, tiges cylindriques peu ramifiées, ligneuses à la base, jusqu’à 4 m, à 10–12 côtes et longues épines fines. Fleurs nocturnes tubulaires, latérales, à tube presque nu. Endémique de Bahia (Brésil), à l’ombre dans la forêt sèche (caatinga), vers 500 m.",
+  "alt": "500 m environ"
+ },
+ "Brasilicereus": {
+  "court": "Cierges fins du Brésil oriental, aux fleurs nocturnes blanchâtres.",
+  "long": "« Cierge du Brésil ». Arbustes rarement ramifiés, à tiges cylindriques fines, dressées ou inclinées, à côtes étroites, aréoles laineuses et épines fines. Fleurs nocturnes courtes, en cloche, blanchâtres à vert pâle, pollinisées par les chauves-souris ; fruits gardant les restes de la fleur. Forêts sèches de Bahia et du Minas Gerais, souvent sur inselbergs de granite ou de gneiss, de 40 à 950 m.",
+  "alt": "40 à 950 m"
+ },
+ "Brasiliopuntia": {
+  "court": "Oponces arborescentes d’Amérique du Sud, à tronc net et raquettes minces.",
+  "long": "« Opuntia du Brésil », bien que le genre soit aussi présent en Argentine, en Bolivie, au Paraguay et au Pérou. Plantes arborescentes à tronc bien défini et épineux, portant des tiges cylindriques puis des raquettes minces ; petites feuilles vite caduques. Fleurs jaunes sur les articles terminaux ; fruits charnus aux couleurs variées, couverts de glochides. Forêts sèches ou humides, en plaine comme en relief."
+ },
+ "Brasiliparodia": {
+  "court": "Petits cactus du sud du Brésil en touffes, souvent parmi les mousses.",
+  "long": "« Parodia du Brésil », pour le distinguer de Parodia, surtout argentin. Petites plantes globuleuses à allongées, solitaires ou en touffes, à côtes basses découpées en tubercules spiralés et longues racines fibreuses. Épines radiales fines et entremêlées, centrales plus fortes, parfois crochues. Montagnes du Rio Grande do Sul et de Santa Catarina, jusqu’à environ 1 000 m, à l’ombre parmi herbes, mousses et fougères sur affleurements rocheux.",
+  "alt": "jusqu’à 1 000 m"
+ },
+ "Browningia": {
+  "court": "Cierges arborescents des Andes, au tronc épineux et aux branches fleuries souvent nues.",
+  "long": "Genre dédié à Webster E. Browning, directeur de l’Institut anglais de Santiago. Plantes généralement arborescentes et ramifiées, en candélabre ou colonnaires ; chez certaines espèces, le tronc est très épineux alors que les tiges fleuries sont presque nues. Fleurs nocturnes restant ouvertes le matin, blanches à rouge orangé, pollinisées par chauves-souris et colibris. Pentes rocheuses arides, du sud de la Colombie au nord du Chili.",
+  "alt": "400 à 3 000 m"
+ },
+ "Calymmanthium": {
+  "court": "Cactus arbustif du Pérou dont la fleur déchire la tige pour sortir.",
+  "long": "« Fleur enveloppée », car le bouton se développe sous l’écorce de la tige qu’il déchire pour éclore. Espèce unique arbustive à arborescente, très ramifiée, à tiges anguleuses segmentées et épines raides. Les fleurs, rougeâtres ou brunâtres, tubulaires le jour puis en cloche la nuit, sont pollinisées par les chauves-souris. Endémique du nord-est du Pérou, de 950 à 1 800 m, parmi les arbustes près des rivières.",
+  "alt": "950 à 1 800 m"
+ },
+ "Carnegiea": {
+  "court": "Le saguaro, cierge géant du désert de Sonora.",
+  "long": "Genre dédié au philanthrope Andrew Carnegie, dont la fondation finança des travaux sur les cactées. Espèce unique, géante et à croissance lente, aux tiges colonnaires épaisses ramifiées en candélabre. Les fleurs blanches et parfumées s’ouvrent près du sommet, pollinisées la nuit par les chauves-souris et le jour par des oiseaux et des insectes. Désert de Sonora, en Arizona, Californie et Sonora, sur collines et sols rocailleux."
+ },
+ "Castellanosia": {
+  "court": "Cierge arborescent du Chaco bolivien aux fleurs pourpres nocturnes.",
+  "long": "Genre dédié au botaniste argentin Alberto Castellanos. Espèce unique arborescente, ramifiée dès la base, aux tiges cylindriques étranglées ; les tiges fleuries portent de longues soies grises à brunes. Fleurs nocturnes en cloche, rouge pourpré, pollinisées par les chauves-souris ; fruits jaune verdâtre. Vallées sèches boisées du Río Caine jusqu’au Chaco bolivien et au Paraguay.",
+  "alt": "530 à 2 330 m"
+ },
+ "Cephalocereus": {
+  "court": "Cierges du Mexique, dont le « vieillard », fleurissant dans un pseudocéphalium laineux.",
+  "long": "« Cierge à tête », pour la zone fleurie laineuse près du sommet. Plantes colonnaires dressées, solitaires ou peu ramifiées, aux aréoles serrées ; les épines radiales, fines ou en longs poils, couvrent parfois tout l’épiderme. Fleurs nocturnes blanc rosé, pollinisées par les chauves-souris. Endémique du Mexique, en peuplements marquant le paysage, dans les ravins et sur les pentes fortes."
+ },
+ "Cephalocleistocactus": {
+  "court": "Cierge bolivien à fleurs rouges tubulaires sortant d’un pseudocéphalium latéral.",
+  "long": "« Cactus fermé à tête » : le nom réunit ses deux traits, une fleur tubulaire presque close et une zone fleurie garnie de soies. Espèce unique arbustive, colonnaire, ramifiée dès la base, à côtes basses marquées d’un sillon en V et épines très fines. Fleurs diurnes rouges, probablement pollinisées par les colibris. Endémique d’une petite zone du département de La Paz (Bolivie), vers 2 000 m.",
+  "alt": "2 000 m environ"
+ },
+ "Cereus": {
+  "court": "Grands cierges d’Amérique du Sud, souvent arborescents, aux fleurs nocturnes blanches.",
+  "long": "« Cierge », pour la forme en chandelle des tiges. Arbustes ou arbres souvent très ramifiés, avec un tronc net, à tiges anguleuses et côtes bien développées, aréoles larges et laineuses, épines fines et nombreuses. Les fleurs nocturnes en entonnoir, blanches à jaunes, sont pollinisées par les sphinx et les chauves-souris. Vaste aire en Amérique du Sud, surtout à l’ombre dans les fourrés épineux et forêts sèches.",
+  "alt": "0 à 3 200 m"
+ },
+ "Cipocereus": {
+  "court": "Cierges courts des montagnes du Minas Gerais, aux fruits pruineux bleus.",
+  "long": "« Cierge de Cipó », d’après la Serra do Cipó. Arbustes colonnaires courts, parfois ramifiés, à tiges ligneuses et 4 à 21 côtes ; épines parfois absentes. Les fleurs nocturnes, encore ouvertes le lendemain, blanc verdâtre ou rouge jaunâtre, sont visitées par abeilles, colibris et chauves-souris ; fruits fortement pruineux de bleu. Endémique des montagnes du Minas Gerais, de 500 à 1 500 m, sur rochers et sables quartzeux.",
+  "alt": "500 à 1 500 m"
+ },
+ "Cleistocactus": {
+  "court": "Cierges grêles des Andes aux fleurs tubulaires presque fermées, pollinisées par les colibris.",
+  "long": "« Cactus fermé », car les fleurs tubulaires s’ouvrent à peine. Arbustes à tiges cylindriques souvent grêles, dressées, retombantes ou rampantes, aux épines centrales et radiales peu différenciées. Fleurs étroites, droites ou un peu courbes, jaunes, orange, rouges, roses ou vertes, parfois de deux ou trois couleurs. Zones semi-arides boisées des Andes et du piémont, de 100 à 3 000 m.",
+  "alt": "100 à 3 000 m"
+ },
+ "Cochemiea": {
+  "court": "Cousins de Mammillaria de Basse-Californie, aux tiges couchées et fleurs rouges en tube.",
+  "long": "Nom tiré, avec une orthographe altérée, des Indiens Cochimi de Basse-Californie. Plantes ramifiées à nombreuses tiges allongées, dressées ou couchées, aux tubercules spiralés sans sillon ; l’épine centrale est le plus souvent crochue. Les fleurs, nées à l’aisselle des tubercules, sont zygomorphes, rouge vif, pollinisées par les colibris. Endémique de la péninsule de Basse-Californie, surtout à basse altitude près de l’océan, sur falaises et rochers.",
+  "alt": "0 à 1 800 m"
+ },
+ "Coleocephalocereus": {
+  "court": "Cierges brésiliens dont le céphalium fleuri est enfoncé dans la tige.",
+  "long": "« Cierge à céphalium engainé » : la zone fleurie, faite de laine et de soies, est comme enfouie dans la tige. Plantes dressées, semi-dressées ou rampantes, globuleuses allongées à colonnaires. Les fleurs, le plus souvent nocturnes et pollinisées par chauves-souris et sphinx, sont diurnes et visitées par les colibris dans le sous-genre Buiningia. Endémique de l’est du Brésil, sur affleurements et terrasses de granite."
+ },
+ "Consolea": {
+  "court": "Oponces arborescentes des Caraïbes, au tronc épineux et petites fleurs changeantes.",
+  "long": "Genre dédié à Michelangelo Console, botaniste du jardin de Palerme. Plantes arborescentes à un ou plusieurs troncs cylindriques très épineux, portant des raquettes arrondies à allongées, aux bords souvent recourbés. Les petites fleurs diurnes changent de teinte, du jaune au rouge. Forêts sèches des îles Caraïbes (Bahamas, Cuba, Hispaniola, Jamaïque, Porto Rico…) et sud de la Floride, souvent près de la mer.",
+  "alt": "0 à 50 m"
+ },
+ "Copiapoa": {
+  "court": "Cactus du désert d’Atacama, souvent cireux et blanchâtres, aux fleurs jaunes.",
+  "long": "Nom tiré de la province de Copiapó (Chili), où les premières espèces furent décrites. Plantes globuleuses à allongées, des plus naines aux plus massives, solitaires ou formant des buttes de centaines de têtes ; épiderme parfois cireux, sommet souvent très laineux. Fleurs courtes, jaune pâle, parfois teintées de rouge. Endémique du nord du Chili, le long de la côte de l’Atacama, du niveau de la mer à environ 1 500 m.",
+  "alt": "0 à 1 500 m"
+ },
+ "Corryocactus": {
+  "court": "Cierges andins très épineux, aux fleurs jaunes à rouges en coupe.",
+  "long": "Genre dédié à Thomas A. Corry, ingénieur des chemins de fer du sud du Pérou, qui aida Britton et Rose sur le terrain. Arbustes ou petits arbres colonnaires, ramifiés dès la base, dressés ou couchés, très épineux (jusqu’à 24 cm chez C. brevistylus). Fleurs diurnes à tube court et épais, jaunes, orange, saumon ou rouges ; fruits charnus et juteux. Andes et côte pacifique du Pérou, de la Bolivie et du nord du Chili, en plein soleil.",
+  "alt": "50 à 3 800 m"
+ },
+ "Corynopuntia": {
+  "court": "Oponces naines en touffes, aux articles en massue, des déserts du nord du Mexique.",
+  "long": "« Opuntia en massue », pour la forme des articles. Plantes naines très ramifiées, à petits segments cylindriques ou claviformes, tuberculés et sans côtes ; épines à gaine limitée à la pointe, souvent une plus forte et aplatie ; glochides présents. Fleurs surtout jaune clair. Déserts de Mojave et de Chihuahua, du nord du Mexique au sud-ouest des États-Unis, presque du niveau de la mer à 2 500 m.",
+  "alt": "0 à 2 500 m"
+ },
+ "Coryphantha": {
+  "court": "Cactus mexicains aux tubercules sillonnés et aux grandes fleurs nées au sommet.",
+  "long": "« Fleur au sommet », car les fleurs s’ouvrent à l’apex des tiges. Plantes solitaires ou en touffes, globuleuses à cylindriques, à tubercules saillants marqués d’un sillon ; épines de force variable, souvent courbes, rarement crochues ; aisselles laineuses vers le sommet. Grandes fleurs diurnes nées dans le sillon des jeunes tubercules. Mexique et sud des États-Unis, en petites colonies dispersées dans les prairies et le matorral.",
+  "alt": "500 à 2 700 m"
+ },
+ "Cryptocereus": {
+  "court": "Cactus épiphyte du sud du Mexique aux tiges plates en zigzag.",
+  "long": "« Cierge caché », car il est longtemps passé inaperçu dans une région pourtant bien explorée. Espèce unique épiphyte, grimpante puis retombante, aux tiges aplaties profondément lobées en zigzag ; aréoles et épines minuscules. Grandes fleurs nocturnes parfumées, blanches à l’intérieur et pourprées à l’extérieur, pollinisées par sphinx et chauves-souris. Forêts tropicales humides du sud du Mexique, de 180 à 800 m.",
+  "alt": "180 à 800 m"
+ },
+ "Cumarinia": {
+  "court": "Petit cactus mexicain à épines en hameçon, aux fleurs et fruits parfumés.",
+  "long": "Le nom évoque la coumarine, dont l’odeur rappelle celle de ses fleurs et fruits. Espèce unique, petite, rejetant à la base, aux longs tubercules cylindriques tendres et sillonnés, et aux longues épines fines en hameçon. Petites fleurs autofertiles jaune rosé ; fruits cylindriques rouge carmin puis sombres. San Luis Potosí et Tamaulipas, jusqu’à 1 600 m, à l’ombre sur calcaire, dans les fissures et poches d’humus.",
+  "alt": "jusqu’à 1 600 m"
+ },
+ "Cumulopuntia": {
+  "court": "Oponces andines en coussins très épineux, du littoral jusqu’à l’altiplano.",
+  "long": "« Amas d’Opuntias », pour leur port en monticules compacts. Plantes basses aux articles globuleux à ovoïdes, formant des coussins très épineux ; petites feuilles vite tombées, glochides présents, épines surtout dans le haut des articles. Fleurs jaunes, orange ou rouges. Andes du Pérou, de la Bolivie, du Chili et de l’Argentine : l’un des rares genres présents du niveau de la mer jusqu’à l’altiplano, en plein soleil."
+ },
+ "Cylindropuntia": {
+  "court": "Les chollas : oponces à tiges cylindriques et épines dans une gaine de papier.",
+  "long": "« Opuntia cylindrique », par opposition aux oponces à raquettes. Arbustes ou petits arbres très ramifiés, aux articles cylindriques souvent tuberculés qui se détachent facilement ; épines enveloppées d’une gaine papyracée caduque ; glochides présents. Fleurs bien ouvertes, jaunes, vertes, rouges, bronze ou magenta. Surtout Mexique et sud-ouest des États-Unis, jusqu’aux Antilles, souvent en peuplements denses.",
+  "alt": "0 à 2 100 m"
+ },
+ "Dendrocereus": {
+  "court": "Cierges-arbres des Caraïbes, à tronc massif de plus d’un mètre de diamètre.",
+  "long": "« Cierge-arbre », pour son port arborescent. Plantes de plus de 10 m, au tronc épais pouvant dépasser 1 m de diamètre, aux branches dressées ou retombantes à 3–5 côtes anguleuses très crénelées ; épines petites ou absentes. Grandes fleurs nocturnes parfumées, blanches à vert jaunâtre teinté de rose. Fourrés côtiers secs de Cuba et d’Hispaniola ; D. nudiflorus est très menacé."
+ },
+ "Denmoza": {
+  "court": "Cactus argentin d’abord globuleux puis colonnaire, aux fleurs tubulaires écarlates.",
+  "long": "Nom formé par anagramme de Mendoza, province où il fut trouvé. Espèce unique, généralement solitaire, d’abord globuleuse puis colonnaire, à côtes nombreuses (jusqu’à 30) ; les épines changent beaucoup entre plante jeune et adulte. Les fleurs tubulaires, un peu zygomorphes, rouge écarlate, sont visitées par les colibris. Contreforts andins de l’ouest argentin, de 600 à 3 500 m, en plein soleil sur pentes pierreuses.",
+  "alt": "600 à 3 500 m"
+ },
+ "Discocactus": {
+  "court": "Cactus en disque du Brésil, coiffés d’un céphalium laineux et aux fleurs blanches parfumées.",
+  "long": "« Cactus-disque », pour la forme très aplatie des premières espèces décrites. Plantes basses, généralement solitaires, à côtes tuberculées et épines fortes souvent courbes ; à maturité, un céphalium laineux hérissé de soies se forme au sommet. Les fleurs nocturnes, blanches, très parfumées, sont pollinisées par les sphinx. Plateaux et montagnes du Brésil, jusqu’en Bolivie et au Paraguay, au ras du sol en petites colonies."
+ },
+ "Disocactus": {
+  "court": "Cactus épiphytes des forêts nébuleuses d’Amérique centrale, aux fleurs souvent rouges.",
+  "long": "« Cactus double », car les pièces internes et externes de la fleur ont la même longueur. Plantes épiphytes ou rupicoles, à tiges côtelées ou aplaties, épines fines ou absentes. Grandes fleurs de formes diverses, souvent tubulaires, blanches, roses ou rouges, la plupart pollinisées par les colibris. Forêts nébuleuses du sud du Mexique et d’Amérique centrale, de 700 à 2 100 m environ.",
+  "alt": "700 à 2 100 m"
+ },
+ "Echinocactus": {
+  "court": "Les « cactus-oursins », gros cactus globuleux et très épineux du Mexique.",
+  "long": "« Cactus-oursin », pour leur forme globuleuse hérissée d’épines. Plantes globuleuses à courtement colonnaires, solitaires ou en touffes, à côtes nombreuses et sommet très laineux ; grandes aréoles sans glande à nectar, épines fortes. Fleurs jaunes ou roses nées dans la laine du sommet, aux écailles terminées en pointe. Mexique et sud-ouest des États-Unis, dans des milieux très variés, souvent parmi buissons et herbes."
+ },
+ "Echinocereus": {
+  "court": "Cactus en touffes du Mexique et des États-Unis, aux grandes fleurs vives à stigmate vert.",
+  "long": "« Cierge-hérisson », pour leurs tiges souvent allongées et épineuses. Plantes basses, solitaires ou en buissons et coussins denses, globuleuses à cylindriques, côtelées, aux épines très variables. Les fleurs diurnes, souvent éclatantes (roses, magenta, rouges, jaunes, parfois brunes ou blanches), ont presque toujours un stigmate vert et un tube épineux. Vaste aire au Mexique et dans l’ouest des États-Unis, dans des milieux très variés.",
+  "alt": "0 à 2 700 m"
+ },
+ "Echinofossulocactus": {
+  "court": "Petits cactus mexicains à côtes fines et ondulées très nombreuses.",
+  "long": "« Cactus-hérisson à sillons », pour ses épines et ses côtes séparées par de profonds sillons. Petites plantes basses, aplaties à courtement cylindriques, généralement solitaires, à côtes fines et ondulées, parfois jusqu’à 120 ; les épines supérieures, larges et en dague, contrastent avec les inférieures, fines et vitreuses. Petites fleurs apicales blanchâtres, jaunes ou violacées. Mexique central et du nord, au ras du sol, souvent à l’ombre des herbes.",
+  "alt": "600 à 2 800 m"
+ },
+ "Echinomastus": {
+  "court": "Petits cactus globuleux des déserts du nord du Mexique et du sud-ouest des États-Unis.",
+  "long": "« Hérisson-sein », pour leur forme globuleuse couverte d’épines. Plantes solitaires, globuleuses à courtement cylindriques, dont les épines radiales cachent l’épiderme ; côtes basses spiralées, tubercules sillonnés, souvent munis de glandes à nectar. Fleurs apicales blanches, jaunes, roses, magenta ou pourpres, pollinisées par les abeilles. Petites colonies localisées dans les déserts et prairies, souvent sur calcaire, du nord du Mexique à l’Utah.",
+  "alt": "200 à 2 400 m"
+ },
+ "Echinopsis": {
+  "court": "Cactus sud-américains aux grandes fleurs souvent nocturnes, blanches et parfumées.",
+  "long": "« Semblable à un hérisson », pour leur aspect globuleux et épineux. Plantes globuleuses à allongées, parfois en cierge, souvent en touffes, à côtes droites saillantes ; épines droites ou courbes. Les grandes fleurs, en majorité nocturnes et blanches, parfois jaunes ou rouges, ont un long tube. Argentine, Bolivie, Brésil, Paraguay, Uruguay, en prairies rocheuses et zones boisées, souvent dans les fissures de rochers.",
+  "alt": "400 à 2 400 m"
+ },
+ "Epiphyllum": {
+  "court": "Cactus épiphytes à tiges en feuilles, aux grandes fleurs nocturnes blanches très parfumées.",
+  "long": "« Sur la feuille » : les premiers botanistes croyaient voir les fleurs naître sur des feuilles, qui sont en réalité des tiges aplaties (phylloclades). Plantes épiphytes à tiges plates crénelées ou lobées, munies de racines aériennes. Fleurs nocturnes à très long tube, blanches ou jaune pâle, très parfumées, pollinisées par les sphinx et les chauves-souris. Vaste aire tropicale américaine, sur les arbres des forêts.",
+  "alt": "0 à 2 200 m"
+ },
+ "Epithelantha": {
+  "court": "Minuscules cactus couverts d’un duvet d’épines blanches, aux petits fruits rouges.",
+  "long": "« Fleur sur le mamelon », car les fleurs s’ouvrent au sommet des tubercules. Plantes minuscules, solitaires ou en touffes, très variables, entièrement couvertes d’épines minuscules où centrales et radiales se confondent. Petites fleurs blanches à rose pâle ; fruits rouges en massue. Calcaire ou basalte du nord du Mexique et du sud des États-Unis (Arizona, Nouveau-Mexique, Texas), dans les cailloutis et fissures du matorral."
+ },
+ "Eriocephala": {
+  "court": "Cactus colonnaires d’Amérique du Sud au sommet laineux incliné vers le soleil.",
+  "long": "« Tête laineuse », pour la laine abondante du sommet. Plantes devenant massives et colonnaires, au sommet très laineux et typiquement incliné vers le soleil ; côtes nombreuses, épines fines et souples. Les fleurs, jaune pâle à tube couvert de laine brune, ont des stigmates toujours jaunes. Forêts humides et pentes rocheuses de Misiones, du Rio Grande do Sul, du Paraguay et de l’Uruguay.",
+  "alt": "500 à 2 200 m"
+ },
+ "Eriosyce": {
+  "court": "Gros cactus du Chili au sommet laineux, aux épines fortes recourbées vers le haut.",
+  "long": "« Figue laineuse », pour le fruit laineux de la plupart des espèces. Grosses plantes généralement solitaires et globuleuses, au sommet plus ou moins laineux, à 18–42 côtes tuberculées et épines fortes recourbées vers le haut. Fleurs en coupe, roses à rouges ou jaunâtres, enfoncées autour du sommet. Au sens strict, du littoral de l’Atacama jusqu’aux Andes chiliennes, sur sols purement minéraux très arides."
+ },
+ "Escobaria": {
+  "court": "Petits cactus d’Amérique du Nord, du Mexique jusqu’au Canada, très résistants au froid.",
+  "long": "Genre dédié aux frères Rómulo et Numa Escobar, fondateurs d’une école d’agriculture au Mexique. Petites plantes basses, solitaires ou en touffes, globuleuses à cylindriques, sans côtes, couvertes d’épines courtes et fines. Fleurs apicales roses, magenta ou pourpres, aux pièces externes ciliées ; fruits souvent rouges. Vaste aire du nord du Mexique jusqu’au sud du Canada, sur sols calcaires et rocailleux.",
+  "alt": "800 à 2 650 m"
+ },
+ "Escontria": {
+  "court": "Cierge arborescent du sud du Mexique qui forme de véritables forêts.",
+  "long": "Genre dédié à Blas Escontría, gouverneur de San Luis Potosí. Espèce unique arborescente, jusqu’à 7 m, très ramifiée avec l’âge, à tiges à 7–8 côtes triangulaires et aréoles serrées. Les fleurs jaunâtres, nocturnes mais encore ouvertes le jour, portent des écailles imbriquées translucides. Domine le paysage de bois secs et de matorral au sud du Mexique (Guerrero, Michoacán, Oaxaca, Puebla), de 200 à 1 600 m.",
+  "alt": "200 à 1 600 m"
+ },
+ "Espostoa": {
+  "court": "Cierges laineux des Andes péruviennes, fleurissant dans un céphalium latéral.",
+  "long": "Genre dédié à Nicolás Esposto, botaniste péruvien fondateur de l’École d’agriculture de La Molina. Buissons ou arbres colonnaires, ramifiés depuis la base ou à mi-hauteur, à côtes nombreuses et épines fortes ou chevelues couvrant parfois l’épiderme. Sur les tiges adultes, un céphalium latéral porte les fleurs nocturnes blanchâtres. Vallées sèches à l’ouest des Andes, en Équateur et au Pérou, de 450 à 2 800 m.",
+  "alt": "450 à 2 800 m"
+ },
+ "Espostoopsis": {
+  "court": "Cierge laineux de Bahia, couvert de poils blancs, voisin d’Espostoa.",
+  "long": "« Semblable à Espostoa ». Espèce unique arbustive, à tiges colonnaires ramifiées depuis la base et protégées par des poils blancs ; 22–28 côtes basses, épines fines cachées dans les poils. Les fleurs nocturnes blanchâtres sortent d’un céphalium latéral laineux. Endémique du nord de Bahia (Brésil), dans la caatinga des collines arides, de 250 à 750 m, parmi les rochers.",
+  "alt": "250 à 750 m"
+ },
+ "Estevesia": {
+  "court": "Petit cierge du Goiás à une seule espèce, aux grandes fleurs nocturnes blanches.",
+  "long": "Genre dédié à Eddie Esteves Pereira, spécialiste des cactées du Brésil, qui découvrit la plante. Espèce unique à tiges cylindriques jusqu’à 50 cm pour 3 cm de diamètre, racines napiformes, 7–10 côtes et une quarantaine d’épines fines jaune pâle par aréole. Fleurs nocturnes blanches de 13 à 17 cm. Cerrado du Goiás (Brésil), vers 790 m, sur affleurements de granite parmi herbes et broméliacées.",
+  "alt": "790 m environ"
+ },
+ "Eulychnia": {
+  "court": "Cierges candélabres du désert côtier de l’Atacama, nourris par les brouillards.",
+  "long": "« Beau candélabre », d’après leur port. Plantes à croissance lente, arborescentes ou arbustives, très ramifiées, souvent avec un tronc, à 9–16 côtes, grosses aréoles laineuses et longues épines souples. Les fleurs, diurnes mais restant ouvertes la nuit, naissent près du sommet. Régions très arides de l’Atacama, près du littoral pacifique, du nord du Chili au sud du Pérou, dès le niveau de la mer."
+ },
+ "Facheiroa": {
+  "court": "Cierges ramifiés du nord du Brésil, fleurissant dans un céphalium latéral.",
+  "long": "Du nom populaire « facheiro », donné au Brésil à plusieurs cierges. Arbustes ou petits arbres très ramifiés à tronc court, à 12–25 côtes étroites et épines fines nombreuses. Sauf chez F. squamosa, un céphalium latéral se forme sur les branches adultes et porte les fleurs nocturnes tubulaires. Endémique des montagnes du nord du Brésil, de 370 à plus de 1 000 m, souvent sur calcaire.",
+  "alt": "370 à 1 000 m et plus"
+ },
+ "Ferocactus": {
+  "court": "Gros cactus barils aux épines crochues et colorées.",
+  "long": "« Cactus féroce », pour la taille et la force des épines. Plantes souvent massives, solitaires ou en touffes, globuleuses à cylindriques, en forme de tonneau, à côtes marquées ; grandes aréoles munies de glandes à nectar ; épines centrales très fortes, parfois annelées ou crochues. Fleurs autour du sommet, jaunes, orange, rouges ou violacées. Vaste aire du Mexique au sud-ouest des États-Unis, en zones arides sur sols rocailleux."
+ },
+ "Floribunda": {
+  "court": "Cierge court du Minas Gerais à floraison abondante, aux fruits pruineux bleutés.",
+  "long": "« Florifère », pour son abondante floraison. Espèce unique arbustive, courtement colonnaire, aux tiges semi-dressées à retombantes ramifiées dès la base, à 13–18 côtes arrondies et épines courtes. Fleurs diurnes près du sommet, au tube rose-rouge ou pourpre et aux pétales blanchâtres, probablement visitées par les colibris ; fruits rougeâtres pruineux de bleu. Endémique du Minas Gerais, dans le campo rupestre de la Serra Geral, de 800 à 1 000 m.",
+  "alt": "800 à 1 000 m"
+ },
+ "Frailea": {
+  "court": "Cactus nains d’Amérique du Sud, aux fleurs jaunes souvent autofécondées sans s’ouvrir.",
+  "long": "Genre dédié à Manuel Fraile, responsable de la collection de cactées du département de l’Agriculture des États-Unis. Plantes naines, solitaires ou en touffes, globuleuses à courtement allongées, aux épines minuscules et inoffensives. Les fleurs jaune pâle, autofertiles, peuvent se féconder sans s’ouvrir (cléistogamie) ou s’ouvrir pour les insectes. Vaste aire du Paraguay au sud du Brésil et à l’Argentine, souvent à l’ombre des herbes.",
+  "alt": "20 à 900 m"
+ },
+ "Geohintonia": {
+  "court": "Cactus bleuté du Nuevo León à côtes profondes et fleurs magenta, d’aire très réduite.",
+  "long": "Genre dédié à George S. Hinton, botaniste mexicain qui le découvrit. Espèce unique, solitaire, globuleuse puis colonnaire, à épiderme vert bleuté et côtes profondes non tuberculées ; quelques épines papyracées vite caduques. Fleurs apicales rose vif à magenta ; fruits cachés dans la laine du sommet. Colonies importantes mais d’aire très réduite dans le Nuevo León, vers 1 200 m avec Aztekium hintonii.",
+  "alt": "1 200 m environ"
+ },
+ "Glandulicactus": {
+  "court": "Cactus du désert de Chihuahua à longues épines en hameçon et fleurs brun-rouge.",
+  "long": "« Cactus à glandes », pour ses glandes à nectar. Plantes généralement solitaires, globuleuses à cylindriques, à épiderme vert bleuté et racine fusiforme ; côtes très tuberculées et sillonnées ; épines centrales crochues, souvent très longues. Les fleurs, rouge-brun à presque noires, naissent dans le sillon aréolaire. Désert de Chihuahua, de part et d’autre du Rio Grande, parmi les herbes au pied des arbustes.",
+  "alt": "800 à 2 300 m"
+ },
+ "Grusonia": {
+  "court": "Oponce du Coahuila en touffes impénétrables, à tiges segmentées sans glochides.",
+  "long": "Genre dédié à Hermann Gruson, collectionneur allemand de cactées. Espèce unique formant des touffes denses et impénétrables de tiges segmentées, à côtes basses tuberculées et aréoles feutrées de blanc ; pas de glochides chez l’adulte, épines sans gaine. Fleurs jaunes près du sommet ; fruits au goût désagréable. Endémique, en vastes colonies, des vallées de la Sierra de la Paila et du bassin de Mapimí, de 1 200 à 2 000 m.",
+  "alt": "1 200 à 2 000 m"
+ },
+ "Gymnocalycium": {
+  "court": "Cactus globuleux d’Amérique du Sud au tube floral nu, très appréciés en collection.",
+  "long": "« Calice nu » : le tube floral ne porte ni poils ni épines, seulement de larges écailles bordées de blanc translucide. Plantes basses, généralement solitaires, globuleuses à courtement cylindriques, à côtes arrondies souvent marquées d’un « menton » sous l’aréole ; épines jamais crochues. Fleurs blanches, crème, jaunes, roses ou rouges. Très vaste aire, surtout en Argentine, jusqu’en Bolivie, au Paraguay, au Brésil et en Uruguay."
+ },
+ "Haageocereus": {
+  "court": "Cierges péruviens très épineux, du littoral à brouillards jusqu’aux Andes.",
+  "long": "Genre dédié à Walter Haage, horticulteur et auteur allemand spécialisé en cactées. Plantes buissonnantes à arborescentes, couchées, rampantes ou dressées, à tiges ramifiées depuis la base, jusqu’à 26 côtes et parfois plus de 50 épines par aréole. Les fleurs nocturnes, encore ouvertes le matin, sont blanches, vert pâle ou rouge terne. Surtout au Pérou, jusqu’à l’extrême nord du Chili, dès le niveau de la mer grâce aux brouillards côtiers.",
+  "alt": "300 à 1 820 m"
+ },
+ "Hamatocactus": {
+  "court": "Cactus du désert de Chihuahua aux épines en hameçon et fleurs jaunes à cœur rouge.",
+  "long": "« Cactus à crochets », pour ses épines centrales recourbées en hameçon. Plantes globuleuses s’allongeant avec l’âge, généralement solitaires, à côtes sinueuses et spiralées, épines centrales souples et crochues. Fleurs parfumées jaune soyeux, orange ou jaunes à cœur rouge, pollinisées par les abeilles. Populations dispersées du désert de Chihuahua, du nord du Mexique au Texas, sur terrasses calcaires, souvent sous les arbustes.",
+  "alt": "0 à 1 550 m"
+ },
+ "Harrisia": {
+  "court": "Cierges grêles et souvent rampants, aux grandes fleurs nocturnes blanches.",
+  "long": "Genre dédié à William Harris, botaniste irlandais en charge des jardins publics de la Jamaïque. Plantes surtout arbustives, aux branches grêles non segmentées, dressées, arquées ou couchées et appuyées sur la végétation ; épines inférieures plus longues, dont le nombre augmente avec l’âge. Grandes fleurs nocturnes blanches. Floride, Caraïbes et Amérique du Sud jusqu’en Argentine, à l’ombre des fourrés secs, dès le niveau de la mer."
+ },
+ "Hatiora": {
+  "court": "Petits cactus épiphytes du Brésil aux articles en bouteille et fleurs jaunes ou roses.",
+  "long": "Genre dédié à Thomas Hariot, mathématicien et naturaliste anglais. Plantes épiphytes, plus rarement rupicoles, très ramifiées, dressées puis retombantes, à courts articles cylindriques ou en forme de bouteille ; aréoles minuscules, épines absentes ou en soies. Petites fleurs en cloche au bout des tiges, jaunes à orangées ou roses. Forêts humides du sud-est du Brésil, de 300 à 1 500 m, sur les fourches des arbres.",
+  "alt": "300 à 1 500 m"
+ },
+ "Heliocereus": {
+  "court": "Cactus épiphytes ou rupicoles d’Amérique centrale aux grandes fleurs rouges diurnes.",
+  "long": "« Cierge du soleil », car les fleurs s’ouvrent le jour. Plantes buissonnantes, épiphytes ou rupicoles, à longues tiges couchées ou grimpantes, à côtes et épines peu nombreuses. Les grandes fleurs en entonnoir, orange à rouge pourpré, rarement blanches, durent plusieurs jours et sont pollinisées par les colibris. Forêts de chênes et savanes du Mexique et d’Amérique centrale, sur les arbres ou dans l’humus entre les rochers.",
+  "alt": "1 500 à 2 000 m"
+ },
+ "Hylocereus": {
+  "court": "Cactus lianes à tiges triangulaires, dont les fruits sont les pitayas ou fruits du dragon.",
+  "long": "« Cierge de la forêt ». Plantes lianes robustes, épiphytes ou grimpantes, à tiges généralement triangulaires dépassant parfois 10 m, accrochées par des racines aériennes ; épines courtes ou absentes. Les grandes fleurs nocturnes, blanches, atteignent 30 cm chez H. calcaratus, les plus grandes de la famille. Forêts tropicales sèches ou humides d’Amérique, du niveau de la mer à 2 200 m.",
+  "alt": "0 à 2 200 m"
+ },
+ "Isolatocereus": {
+  "court": "Cierge ramifié du centre du Mexique, aux populations dispersées et isolées.",
+  "long": "« Cierge isolé », car ses populations, étendues, sont séparées les unes des autres. Espèce unique, colonnaire et arborescente, très ramifiée sur un tronc court, à 5–7 côtes et aréoles serrées. Nombreuses fleurs nocturnes blanches, en chapelet au sommet des tiges, pollinisées par les chauves-souris ; fruits rouge orangé. Endémique du centre du Mexique, en forêts sur basalte, de 300 à 2 300 m.",
+  "alt": "300 à 2 300 m"
+ },
+ "Jasminocereus": {
+  "court": "Cierge arborescent des Galápagos aux fleurs diurnes parfumées.",
+  "long": "« Cierge à fleur de jasmin », probablement pour le parfum de ses fleurs. Espèce unique arborescente jusqu’à 8 m, très ramifiée, à tiges étranglées portant 18–20 côtes et une quarantaine d’épines raides par aréole. Les fleurs, diurnes selon Lodé (et non nocturnes comme l’indiquent d’autres ouvrages), naissent au bout des tiges. Endémique des Galápagos, du niveau de la mer à environ 1 000 m, souvent isolé sur les laves.",
+  "alt": "0 à 1 000 m"
+ },
+ "Kroenleinia": {
+  "court": "Le « coussin de belle-mère » : gros cactus globuleux doré du centre du Mexique.",
+  "long": "Genre dédié à Marcel Kroenlein, directeur du Jardin exotique de Monaco de 1969 à 1993. Espèce unique, globuleuse puis courtement colonnaire jusqu’à 2 m, solitaire ou en touffes, à côtes nombreuses (jusqu’à 40) et sommet très laineux ; épines fortes, centrales et radiales de même longueur. Fleurs nées dans la laine du sommet. Centre du Mexique, de 1 400 à 2 000 m environ, sur pentes calcaires et bords de ravins.",
+  "alt": "1 400 à 2 000 m"
+ },
+ "Lagenosocereus": {
+  "court": "Cierge de Bahia en forme de bouteille à long col, coiffé d’un céphalium laineux.",
+  "long": "« Cierge en flacon », d’après sa silhouette. Espèce unique, généralement non ramifiée, jusqu’à 1,5 m, à base globuleuse et tige cylindrique, à 13–16 côtes, épines radiales courtes et centrales jusqu’à 3 cm. Un céphalium laineux se forme au sommet ; les fleurs nocturnes blanches à blanc rosé y apparaissent par 2 à 5. Endémique d’une très petite zone du Morro do Chapéu (Bahia), dans le campo rupestre sur sables quartzeux.",
+  "alt": "900 à 1 550 m"
+ },
+ "Lasiocereus": {
+  "court": "Cierges du nord du Pérou fleurissant dans un pseudocéphalium laineux.",
+  "long": "« Cierge laineux », pour la zone fleurie laineuse des tiges adultes. Arbustes ou petits arbres à tiges colonnaires jusqu’à 3 m, à côtes étroites, nombreuses et tuberculées, aux épines fines. Les fleurs nocturnes, courtes, blanches à l’intérieur et sombres à l’extérieur, couvertes de laine et de soies, sont pollinisées par les chauves-souris. Pentes rocheuses d’Amazonas et de Cajamarca (Pérou), de 500 à 2 600 m.",
+  "alt": "500 à 2 600 m"
+ },
+ "Lemaireocereus": {
+  "court": "Cierges arborescents du Mexique et du Guatemala, aux épines courtes renflées à la base.",
+  "long": "Genre dédié au botaniste français Charles Lemaire. Plantes arborescentes à tiges colonnaires ramifiées depuis la base, à côtes minces, aréoles rondes blanchâtres et épines courtes et raides, renflées à la base. Fleurs près du sommet, blanc ivoire chez L. hollianus, jaune orangé à rouge carmin chez L. lepidanthus. Zones volcaniques à forêts basses épineuses de Puebla et du Guatemala, de 250 à 1 800 m.",
+  "alt": "250 à 1 800 m"
+ },
+ "Leocereus": {
+  "court": "Cierge grêle du Brésil oriental aux fleurs nocturnes blanches.",
+  "long": "Genre dédié à Antonio Pacheco Leão, directeur du jardin botanique de Rio de Janeiro. Espèce unique arbustive, dressée ou étalée, rarement ramifiée, à tiges cylindriques grêles et ligneuses, côtes basses et épines courtes et fines. Fleurs nocturnes tubulaires blanches, pollinisées par les chauves-souris ; fruits rouges. Cerrado, caatinga et campo rupestre de Bahia, du Minas Gerais et du Piauí, sur grès.",
+  "alt": "0 à 1 200 m"
+ },
+ "Lepidocoryphantha": {
+  "court": "Cactus en touffes du désert de Chihuahua, aux longs tubercules et fleurs magenta.",
+  "long": "« Coryphantha à écailles », car l’ovaire porte quelques écailles, absentes chez Coryphantha. Plantes globuleuses allongées formant de larges touffes, à racines charnues, tiges tendres et longs tubercules coniques sillonnés ; épines courbes et souples. Fleurs rose vif à magenta, à bande médiane plus sombre et pétales ciliés. Prairies sèches et montagnes du désert de Chihuahua, du nord du Mexique au Texas et au Nouveau-Mexique.",
+  "alt": "800 à 2 230 m"
+ },
+ "Lepismium": {
+  "court": "Cactus épiphytes d’Amérique du Sud aux tiges variées et petites fleurs blanches.",
+  "long": "Nom tiré des petites écailles portées par les aréoles. Plantes épiphytes ou rupicoles, rampantes ou retombantes, aux articles cylindriques, anguleux, ailés ou plats, ramifiés au milieu comme au sommet des tiges ; petites épines souvent présentes. Fleurs latérales, plutôt en cloche, le plus souvent blanches à rosées. Forêts humides tropicales et subtropicales, de la Bolivie au Brésil et à l’Argentine, de 300 à 2 050 m.",
+  "alt": "300 à 2 050 m"
+ },
+ "Leptocereus": {
+  "court": "Cierges des Caraïbes à côtes minces et longues épines fines.",
+  "long": "« Cierge fin », pour les côtes minces de plusieurs espèces. Arbustes ou petits arbres à tronc ligneux, dressés, retombants ou couchés, très ramifiés, à tiges segmentées aux côtes fines et crantées ; épines longues et aiguës. Fleurs diurnes ou nocturnes, blanchâtres, vert pâle, jaunes ou roses, visitées notamment par les chauves-souris. Cuba, Hispaniola, Porto Rico et petites îles voisines, des plaines côtières aux montagnes calcaires."
+ },
+ "Leuchtenbergia": {
+  "court": "Longs tubercules qui lui donnent l’allure d’un agave.",
+  "long": "Genre dédié au prince Maximilien de Beauharnais, duc de Leuchtenberg. Espèce unique, généralement solitaire, à grosse racine charnue et tige sans côtes, faite de longs tubercules triangulaires terminés chacun par une aréole ; épines longues, papyracées, souples et souvent tordues. Grandes fleurs parfumées jaune soyeux. Vaste aire dans le désert de Chihuahua, mais en colonies éparses et jamais abondantes, sur sols minéraux et calcaires.",
+  "alt": "1 400 à 1 800 m"
+ },
+ "Leuenbergeria": {
+  "court": "Cactées primitives à vraies feuilles larges, arbustes ou arbres d’Amérique tropicale.",
+  "long": "Genre dédié à Beat Leuenberger, conservateur des collections tropicales du jardin botanique de Berlin-Dahlem. Arbustes ou arbres ligneux ramifiés, portant de larges feuilles charnues caduques et des épines à leur aisselle ; contrairement à Pereskia, l’écorce se forme très tôt et la tige n’a pas de stomates. Grandes fleurs diurnes en roue, solitaires. Savanes et forêts sèches des Antilles, d’Amérique centrale, de Colombie et du Brésil."
+ },
+ "Lobivia": {
+  "court": "Petits cactus andins aux fleurs courtes de toutes les couleurs, parfois bicolores.",
+  "long": "Nom formé par anagramme de « Bolivia », où furent trouvées les premières espèces. Plantes généralement petites, solitaires ou en touffes, globuleuses puis allongées, parfois en coussins, à côtes basses ou tuberculées et épines très variables. Les fleurs, courtes, couvrent presque toutes les couleurs, du blanc au violet. Hauts plateaux andins de Bolivie, d’Argentine et du Pérou, souvent au ras du sol parmi herbes et rochers.",
+  "alt": "1 000 à 4 600 m"
+ },
+ "Lophocereus": {
+  "court": "Cierges du désert de Sonora, dont les tiges adultes se couvrent de longues soies.",
+  "long": "« Cierge à aigrette », pour les touffes de soies portées au sommet des tiges adultes. Arbustes sans tronc, très ramifiés (L. schottii) ou peu ramifiés (L. marginatus), à côtes nettes et épines courtes. Chez L. schottii, la zone fleurie, très allongée, se hérisse de longues épines souples en brosse. Désert de Sonora et Mexique, sur plaines alluviales, dunes et bas de collines.",
+  "alt": "0 à 600 m"
+ },
+ "Lophophora": {
+  "court": "Petits cactus sans épines du Mexique et du Texas, aux touffes de poils blancs.",
+  "long": "« Qui porte une aigrette », pour les touffes de poils des aréoles. Petites plantes géophytes, solitaires ou en touffes denses, à tiges charnues très aplaties et côtes basses tuberculées, sans épines, sur une énorme racine napiforme. Fleurs apicales blanchâtres, crème, roses, rarement rouges, à bande médiane plus sombre. Largement répandu au Mexique, plus rare au Texas, sur terrasses calcaires rocheuses.",
+  "alt": "750 à 1 700 m"
+ },
+ "Loxanthocereus": {
+  "court": "Cierges péruviens à fleurs obliques rouges, pollinisées par les colibris.",
+  "long": "« Cierge à fleurs obliques », d’après la forme des fleurs. Plantes moyennes à tiges minces ramifiées latéralement, dressées à retombantes, à côtes peu marquées et épines nombreuses, sétacées à aiguës. Les fleurs diurnes, à long tube mince et oblique, un peu zygomorphes, vont du rouge orangé à l’écarlate. Endémique du Pérou, sur les rochers des montagnes et près de la côte, de 50 à 3 300 m.",
+  "alt": "50 à 3 300 m"
+ },
+ "Lymanbensonia": {
+  "court": "Cactus épiphytes andins à tiges plates, aux fleurs étroites orange à magenta.",
+  "long": "Genre dédié à Lyman Benson, botaniste nord-américain spécialiste des cactées. Plantes terrestres ou épiphytes, buissonnantes, dressées ou pendantes, à tiges généralement aplaties et crantées, aux aréoles portant épines, soies ou laine. Fleurs latérales en cloche étroite, orange, rouge pourpré à magenta, ou blanches chez L. brevispina. À l’ombre sur les arbres ou les rochers, en Bolivie, en Équateur et au Pérou, de 1 700 à 2 500 m.",
+  "alt": "1 700 à 2 500 m"
+ },
+ "Maihuenia": {
+  "court": "Cactées de Patagonie en vastes coussins, aux petites feuilles persistantes.",
+  "long": "Du mapuche « maihuén », nom donné à la plante. Plantes basses en coussins compacts pouvant atteindre plusieurs mètres de large, à longue racine napiforme (jusqu’à 40 cm) et petites feuilles coniques persistantes ; une épine centrale aplatie, parfois absente. Fleurs terminales, largement ouvertes, jaunes ou blanches. Patagonie argentine et chilienne, en zones arides ouvertes, souvent sur sols volcaniques, dès le niveau de la mer."
+ },
+ "Maihueniopsis": {
+  "court": "Petites oponces andines en coussins compacts, de la Patagonie à la puna.",
+  "long": "« Semblable à Maihuenia », d’après une ressemblance superficielle. Plantes basses en coussins compacts de tiges segmentées qui ne se détachent pas facilement, riches en mucilage, à racines tubéreuses ; articles globuleux à ovoïdes, à feuilles minuscules vite caduques. Souvent en colonies abondantes, des plaines de Patagonie à la puna argentine et aux hautes montagnes de Bolivie, du Chili et du Pérou."
+ },
+ "Mammillaria": {
+  "court": "Le grand genre des « mamelons » : petits cactus tuberculés aux fleurs en couronne.",
+  "long": "« Fait de mamelons », pour les tubercules qui couvrent les tiges. Plantes basses, généralement petites, globuleuses à allongées, souvent en coussins ; tubercules sans sillon ni glande, portant au sommet des épines radiales très variées et des centrales souvent crochues. Les petites fleurs naissent à l’aisselle des anciens tubercules et forment souvent une couronne autour du sommet ; surtout roses à pourprées, mais de presque toutes les couleurs."
+ },
+ "Marniera": {
+  "court": "Cactus épiphyte du sud du Mexique aux tiges plates très découpées en arête de poisson.",
+  "long": "Genre dédié à Julien Marnier-Lapostolle, botaniste et explorateur français. Espèce unique, épiphyte vigoureuse, grimpante et étalée, aux tiges plates découpées en lobes longs et fins. Grandes fleurs nocturnes très parfumées, blanches à pièces externes pourprées, à long tube, pollinisées surtout par les papillons de nuit ; gros fruits verts très épineux. Endémique des forêts tropicales humides de basse altitude du Chiapas et du Tabasco."
+ },
+ "Marshallocereus": {
+  "court": "Cierges d’Amérique centrale aux tiges vert sombre brillant marquées de pruine en V.",
+  "long": "Genre dédié à William T. Marshall, cofondateur de la Cactus & Succulent Society of America. Plantes colonnaires arborescentes ramifiées dès la base, sans tronc net, aux tiges vert sombre brillant marquées de pruine en V à chaque reprise de croissance ; 6–10 côtes épaisses, épines courtes. Fleurs nocturnes en entonnoir, écailleuses. Forêts sèches sur sols volcaniques, du Guatemala au Costa Rica, parfois au bord des rivières.",
+  "alt": "0 à 50 m"
+ },
+ "Matucana": {
+  "court": "Cactus globuleux des hautes vallées andines du Pérou, aux fleurs souvent zygomorphes.",
+  "long": "Nom tiré de la ville de Matucana, près de Lima, où le genre fut découvert. Plantes basses, solitaires ou en touffes, globuleuses à courtement cylindriques, à côtes basses ; épines très variables, nombreuses et couvrantes ou totalement absentes. Fleurs près du sommet, en entonnoir à tube plus ou moins long. Endémique des hautes vallées andines du Pérou, le plus souvent en plein soleil dans les canyons et sur les falaises."
+ },
+ "Melocactus": {
+  "court": "Les « cactus-melons », coiffés à maturité d’un céphalium laineux d’où naissent fleurs et fruits.",
+  "long": "« Cactus-melon », pour leur forme globuleuse. Plantes solitaires, globuleuses à cylindriques, à 8–27 côtes nettes et épines courbes, parfois un peu crochues. Après une phase juvénile sans fleurs, la tige cesse de grossir et un céphalium laineux et soyeux se forme au sommet ; il porte ensuite fleurs et fruits. Régions tropicales, du Brésil au Mexique et dans les Caraïbes, souvent sur rochers cristallins."
+ },
+ "Micranthocereus": {
+  "court": "Cierges endémiques du Brésil, très épineux, aux petites fleurs nées d’un pseudocéphalium.",
+  "long": "« Cierge à petites fleurs ». Tiges solitaires ou ramifiées dès la base, dressées à retombantes, à côtes étroites densément épineuses ; les aréoles de la base développent souvent une épinosité très fournie. Les petites fleurs, diurnes à nocturnes, sortent d’un pseudocéphalium latéral, superficiel ou enfoncé. Endémique de Bahia et du Minas Gerais, dans le campo rupestre, sur sols quartzeux et rocailleux.",
+  "alt": "375 à 1 685 m"
+ },
+ "Micropuntia": {
+  "court": "Minuscules oponces des déserts de l’Ouest américain, aux tiges caduques en saison sèche.",
+  "long": "« Petite oponce », pour sa taille minuscule. Petites plantes basses très ramifiées en touffes, à racines tubéreuses ; les tiges cylindriques à claviformes tombent en saison sèche et la plante survit grâce à ses racines. Aréoles laineuses à petites épines et épines plus longues, souvent dirigées vers le bas. Fleurs assez grandes en cloche. Déserts du nord de l’Arizona, de la Californie, du Nevada et de l’Utah, de 1 200 à 1 900 m.",
+  "alt": "1 200 à 1 900 m"
+ },
+ "Mila": {
+  "court": "Petit cactus en touffes des vallées sèches de la région de Lima, aux fleurs jaunes.",
+  "long": "Nom formé par anagramme de Lima, département où le genre fut trouvé. Espèce unique très variable, formant des touffes basses de courtes tiges ovoïdes à cylindriques, dressées ou couchées, à côtes peu marquées et épines aux nombre, longueur et couleur très changeants. Fleurs jaunes près du sommet, parfois teintées de rouge à l’extérieur. Endémique du Pérou (Ancash, Ica, Lima), dans les vallées sèches et collines dénudées, souvent au pied des rochers."
+ },
+ "Miqueliopuntia": {
+  "court": "Oponce du sud de l’Atacama en larges touffes de tiges cylindriques glauques.",
+  "long": "Genre dédié à Friedrich Miquel, directeur du jardin botanique d’Utrecht. Espèce unique formant des touffes de plusieurs mètres de diamètre, à tiges articulées cylindriques glauques, tubercules saillants, feuilles charnues vite caduques et nombreuses longues épines sans gaine. Fleurs incomplètement ouvertes, blanches, jaunes ou roses. Zones très dénudées du sud de l’Atacama (Chili), de 80 à 1 550 m environ, en plein soleil.",
+  "alt": "80 à 1 550 m"
+ },
+ "Mitrocereus": {
+  "court": "Cierge géant de la vallée de Tehuacán, coiffé d’une « mitre » laineuse.",
+  "long": "« Cierge mitre », pour la coiffe laineuse qui se forme au sommet des tiges fleuries. Espèce unique massive, colonnaire, dépassant 12 m, ramifiée sur un tronc épais, à épiderme vert grisâtre et côtes profondes ; trois épines centrales dont l’inférieure plus forte. Fleurs nocturnes dans la laine du sommet. Aire restreinte mais abondante sur collines calcaires de Puebla et du nord de l’Oaxaca, de 1 700 à 2 130 m.",
+  "alt": "1 700 à 2 130 m"
+ },
+ "Monvillea": {
+  "court": "Cierges grêles et retombants d’Amérique du Sud, aux fleurs nocturnes blanches.",
+  "long": "Genre dédié au baron Hippolyte Boissel de Monville, botaniste français. Plantes retombantes, couchées ou arquées, formant des buissons très ramifiés de tiges grêles et allongées, à 6–9 côtes tuberculées et épines courtes. Fleurs nocturnes à long tube presque nu, encore ouvertes le matin, blanches ou jaunes. Large aire du Brésil au Paraguay, à la Bolivie et au nord de l’Argentine, sous les arbres, de 40 à 2 030 m.",
+  "alt": "40 à 2 030 m"
+ },
+ "Morangaya": {
+  "court": "Cactus retombant de Basse-Californie aux tiges de 4 m et fleurs orange.",
+  "long": "Genre dédié à Reid Moran et Edgar Lindsay, botanistes de San Diego. Espèce unique aux tiges cylindriques retombantes, jusqu’à 4 m, très ramifiées et munies de racines aériennes ; épines très nombreuses à la base des tiges. Fleurs diurnes, ouvertes tôt le matin, orange à rouge pâle. Endémique d’une petite zone de montagne du sud de la Basse-Californie, dans les forêts de pins et de chênes, sur blocs rocheux.",
+  "alt": "800 à 2 000 m"
+ },
+ "Myrtillocactus": {
+  "court": "Cierges mexicains bleutés aux petits fruits comestibles comme des myrtilles.",
+  "long": "« Cactus myrtille », pour ses petits fruits comestibles. Arbustes ou petits arbres très ramifiés, plus larges que hauts, ne dépassant pas 5 m, à 5–8 côtes larges et cuticule épaisse, souvent pruineuse. Petites fleurs blanches à verdâtres, en roue, groupées par aréole, ouvertes jour et nuit. Mexique et Guatemala, dans les déserts et forêts sèches, souvent parmi les mezquites sur sols calcaires.",
+  "alt": "20 à 2 500 m"
+ },
+ "Neobesseya": {
+  "court": "Petits cactus tuberculés des Grandes Plaines au nord du Mexique, très rustiques.",
+  "long": "Genre dédié à Charles Bessey, professeur de botanique au Nebraska. Petites plantes globuleuses à allongées, solitaires ou en coussins, aux tubercules arrondis munis d’un sillon et aux épines fines pubescentes. Fleurs largement ouvertes, jaune crème, jaune verdâtre ou rosées, aux pièces externes ciliées. Très vaste aire du nord du Mexique jusqu’au nord des États-Unis, avec une population isolée à Cuba.",
+  "alt": "400 à 2 700 m"
+ },
+ "Neobuxbaumia": {
+  "court": "Grands cierges colonnaires du Mexique, à côtes nombreuses et fleurs nocturnes.",
+  "long": "Genre dédié au botaniste autrichien Franz Buxbaum. Plantes arborescentes colonnaires massives, solitaires ou ramifiées, à côtes souvent nombreuses (jusqu’à 36 et plus) ; épines plus nombreuses et accompagnées de soies dans la zone fleurie. Fleurs nocturnes près du sommet, étroitement en cloche, blanches ou roses, encore ouvertes le matin. Mexique, sur collines souvent abruptes, parmi buissons et rochers calcaires."
+ },
+ "Neolloydia": {
+  "court": "Petits cactus en touffes du Mexique et du Texas, aux fleurs magenta.",
+  "long": "Genre dédié à Francis E. Lloyd, botaniste américain qui contribua à l’œuvre de Britton et Rose. Petites plantes basses en touffes, globuleuses à cylindriques, au sommet laineux, sans véritables côtes mais à tubercules coniques sillonnés ; une ou deux épines centrales droites. Fleurs magenta ou lilas nées au pied du sillon des jeunes tubercules. Petites populations dispersées du Mexique au Texas, sur pentes et cailloutis calcaires.",
+  "alt": "400 à 2 200 m"
+ },
+ "Neoporteria": {
+  "court": "Cactus chiliens très variables, du littoral aux Andes, aux fleurs souvent roses.",
+  "long": "Genre dédié à Carlos Porter, entomologiste et naturaliste chilien. Plantes généralement solitaires, aplaties à allongées, de 1 cm à 1 m selon l’espèce, à racines fibreuses ou napiformes ; côtes crénelées, aréoles au sommet des tubercules, épines très variables. Fleurs diurnes près du sommet. Chili, de la côte pacifique jusqu’aux Andes, sur sols caillouteux parmi les rochers.",
+  "alt": "0 à 4 200 m"
+ },
+ "Neoraimondia": {
+  "court": "Grands cierges candélabres du Pérou aux aréoles qui s’allongent en excroissances épineuses.",
+  "long": "Genre dédié à Antonio Raimondi, naturaliste et géographe qui parcourut le Pérou toute sa vie. Plantes robustes en candélabre, jusqu’à 15 m, ramifiées depuis la base, à tiges vert grisâtre et côtes nettes. Les grosses aréoles continuent de croître en excroissances feutrées de brun, portant des épines souples jusqu’à 25 cm et, chaque année, de nouvelles fleurs. Zones désertiques pierreuses du Pérou et de Bolivie, de 50 à 2 800 m environ.",
+  "alt": "50 à 2 800 m"
+ },
+ "Neowerdermannia": {
+  "court": "Petits cactus aplatis de l’altiplano, enfoncés dans le sol à plus de 4 000 m.",
+  "long": "Genre dédié à Erich Werdermann, directeur du musée botanique et de l’herbier de Berlin. Petites plantes solitaires, globuleuses aplaties, à forte racine, à côtes nombreuses et spiralées divisées en tubercules ; épines centrales raides, parfois crochues. Petites fleurs blanches à rose lilas au sommet des jeunes tubercules. Précordillère et altiplano, du sud du Pérou au nord de l’Argentine, de 2 200 à près de 4 330 m, sur sols minéraux.",
+  "alt": "2 200 à 4 330 m"
+ },
+ "Notocactus": {
+  "court": "Cactus sud-américains de taille moyenne aux grandes fleurs jaunes à stigmate rouge.",
+  "long": "« Cactus austral », pour son origine sud-américaine. Plantes de taille moyenne, solitaires ou en touffes, s’allongeant avec l’âge, à côtes plus ou moins tuberculées, aréoles laineuses et épines droites ou souples, rarement crochues. Assez grandes fleurs autour du sommet, le plus souvent jaunes, parfois roses, orange ou pourpres. Très vaste aire du sud du Brésil à l’Uruguay, au Paraguay et à l’Argentine, des rochers moussus aux prairies."
+ },
+ "Nyctocereus": {
+  "court": "Cierge grimpant du Mexique aux grandes fleurs nocturnes blanches parfumées.",
+  "long": "« Cierge de la nuit », pour ses fleurs nocturnes. Espèce unique buissonnante, en touffes de tiges cylindriques tendres, dressées, grimpantes ou retombantes, jusqu’à 6 m et plus, sur racines tubéreuses ; 10–13 côtes, épines courtes et fines. Grandes fleurs de 15 à 20 cm, blanches, parfumées, pollinisées par les chauves-souris. Endémique du Mexique, sur sols organiques ou rocailleux souvent volcaniques.",
+  "alt": "800 à 2 500 m"
+ },
+ "Obregonia": {
+  "court": "Petit cactus du Tamaulipas aux tubercules en artichaut et sommet très laineux.",
+  "long": "Genre dédié à Álvaro Obregón, figure de la révolution mexicaine et président du Mexique. Espèce unique, petite et aplatie, généralement solitaire, à grosse racine napiforme et sommet très laineux ; sans côtes, elle porte de gros tubercules anguleux et pointus en spirale. Épines peu nombreuses, courtes, vite caduques. Fleurs blanc crème au sommet. Endémique d’une aire très réduite du Tamaulipas, dans le matorral sur sols rocailleux ou argileux.",
+  "alt": "800 à 1 300 m"
+ },
+ "Opuntia": {
+  "court": "Les oponces à raquettes, l’un des plus grands genres de cactées.",
+  "long": "Le nom viendrait d’Opus, ancienne ville grecque. Arbustes ou arbres, souvent avec un tronc, formés d’articles généralement aplatis en raquettes ; petites feuilles vite caduques, glochides et poils dans les aréoles, épines sans gaine. Fleurs diurnes, souvent autofertiles, nées sur le bord des raquettes. Énorme aire, du Canada à la Patagonie ; plusieurs espèces se sont naturalisées sur d’autres continents.",
+  "alt": "0 à 4 100 m"
+ },
+ "Oreocereus": {
+  "court": "Cierges des hautes Andes, souvent couverts de longs poils blancs.",
+  "long": "« Cierge des montagnes ». Plantes colonnaires buissonnantes, ramifiées depuis la base, jusqu’à 3 m, plus ou moins couvertes de poils blancs et d’épines ; 10–25 côtes arrondies, aréoles larges et très épineuses, centrales robustes. Fleurs diurnes un peu zygomorphes, tubulaires, sous le sommet. Hautes montagnes et hauts plateaux andins, du Pérou au nord du Chili et de l’Argentine, en plein soleil parmi les rochers.",
+  "alt": "1 300 à 4 250 m"
+ },
+ "Oroya": {
+  "court": "Cactus globuleux des hautes vallées péruviennes aux épines en peigne entrelacées.",
+  "long": "Nom tiré de la région minière de La Oroya (Pérou). Plantes basses, aplaties, généralement solitaires, à racines tubéreuses et épiderme vert olive ; 24–30 côtes, aréoles étroites et allongées portant 16 à 24 épines raides en peigne, entrelacées, sans centrale. Fleurs en entonnoir à tube court, près du sommet. Deux espèces très variables, endémiques des hautes vallées andines du Pérou, au ras du sol parmi rochers et graminées.",
+  "alt": "2 600 à 4 300 m"
+ },
+ "Ortegocactus": {
+  "court": "Petit cactus gris-vert d’Oaxaca aux fleurs jaune vif, d’une seule colline calcaire.",
+  "long": "Genre dédié à la famille de Francisco Ortega, guide zapotèque qui trouva la plante pour MacDougall. Espèce unique, d’abord solitaire puis en touffes, à tiges globuleuses vert grisâtre pâle et tubercules aplatis en spirale ; épines blanches à pointe noire. Fleurs jaune vif nées à l’aisselle des tubercules supérieurs. Endémique d’une aire minuscule de l’Oaxaca, en altitude, sur rochers calcaires escarpés.",
+  "alt": "1 600 à 2 500 m"
+ },
+ "Pachycereus": {
+  "court": "Cierges massifs du Mexique, dont le cardón, l’un des plus grands cactus.",
+  "long": "« Cierge épais », pour ses tiges colonnaires massives. Plantes arborescentes, parfois très ramifiées, à 7–17 côtes aiguës, avec parfois une zone fleurie distincte ; aréoles feutrées, souvent reliées par un sillon dans la zone fleurie. Fleurs généralement nocturnes, restant ouvertes une partie du jour suivant. Du nord au sud du Mexique et dans les îles du golfe de Californie, en vastes peuplements qui dominent le paysage."
+ },
+ "Parodia": {
+  "court": "Petits cactus andins aux épines souvent crochues et fleurs jaunes, orange ou rouges.",
+  "long": "Genre dédié à Lorenzo Parodi, agronome et botaniste argentin. Petites plantes globuleuses à courtement colonnaires, solitaires ou en touffes, à côtes nettes ou découpées en tubercules ; épines droites, courbes ou crochues. Fleurs près du sommet, au tube écailleux garni de laine et de soies, jaunes, orange ou rouge vif. Au sens strict, nord-ouest de l’Argentine et sud de la Bolivie, des plaines à la haute montagne, sur sols rocailleux.",
+  "alt": "1 000 à 2 500 m"
+ },
+ "Pediocactus": {
+  "court": "Petits cactus des hauts plateaux de l’Ouest américain, très résistants au froid.",
+  "long": "« Cactus des plaines », pour son habitat des Grandes Plaines. Petites plantes basses, globuleuses à cylindriques, solitaires ou en touffes, sans côtes mais tuberculées ; épines cachant l’épiderme, radiales parfois en peigne, centrales droites ou courbes, parfois liégeuses. Fleurs en cloche au sommet, blanchâtres, jaunes ou roses à magenta. Endémique de l’ouest des États-Unis, sur hauts plateaux et plaines désertiques."
+ },
+ "Pelecyphora": {
+  "court": "Cactus nains mexicains aux tubercules en forme de hache et épines en peigne.",
+  "long": "« Qui porte des haches », pour la forme des tubercules de la première espèce décrite. Plantes naines géophytes, presque enterrées, solitaires ou en touffes, à racine fusiforme et tubercules en spirale ; épines minuscules, souvent en peigne (jusqu’à 60 chez P. aselliformis). Fleurs en entonnoir à la base des tubercules près du sommet. Collines calcaires du Nuevo León, de San Luis Potosí et du Tamaulipas, camouflées parmi les pierres.",
+  "alt": "1 600 à 2 200 m"
+ },
+ "Peniocereus": {
+  "court": "Cierges très grêles, discrets, aux grosses racines tubéreuses et fleurs souvent nocturnes.",
+  "long": "« Cierge en queue », pour leurs tiges longues et minces. Arbustes à tiges fines, couchées ou semi-dressées, peu ramifiées, appuyées sur la végétation, jusqu’à 4 m ; racines tubéreuses ou napiformes, parfois énormes ; épines minuscules. Fleurs diurnes ou nocturnes. Difficiles à repérer hors floraison, ils vivent du Mexique au sud-ouest des États-Unis, sur sols calcaires ou sableux et plaines alluviales.",
+  "alt": "0 à 1 500 m"
+ },
+ "Pereskia": {
+  "court": "Cactées primitives à vraies feuilles, arbustes ou arbres d’Amérique du Sud.",
+  "long": "Genre dédié à Nicolas-Claude Fabri de Peiresc, astronome et naturaliste français (nom déformé). Arbustes ou arbres ramifiés à branches cylindriques peu succulentes, sans côtes, à épiderme vert qui tarde à former de l’écorce ; vraies feuilles larges et épines nombreuses, sans glochides. Fleurs diurnes en roue, solitaires ou en grappes. Amérique du Sud, du niveau de la mer à 2 180 m, en populations localisées parmi les arbustes.",
+  "alt": "0 à 2 180 m"
+ },
+ "Pereskiopsis": {
+  "court": "Oponces à feuilles persistantes du Mexique et du Guatemala, d’allure de Pereskia.",
+  "long": "« Semblable à Pereskia », pour leur ressemblance apparente. Arbustes ou petits arbres irrégulièrement ramifiés, à tiges cylindriques non segmentées et feuilles charnues généralement persistantes ; aréoles laineuses garnies de glochides, épines sans gaine. Du Guatemala au nord du Mexique, en zones côtières, plaines arides et collines basses parmi les broussailles épineuses.",
+  "alt": "10 à 2 100 m"
+ },
+ "Pfeiffera": {
+  "court": "Petits cactus épiphytes des Andes de Bolivie et d’Argentine, aux tiges anguleuses.",
+  "long": "Genre dédié à Ludwig Pfeiffer, médecin et botaniste allemand, auteur de l’Enumeratio Cactearum. Plantes surtout épiphytes, parfois sur rochers ou au sol, dressées à retombantes, aux articles anguleux ou aplatis ramifiés au milieu des tiges ; aréoles à petites écailles, épines fines. Fleurs latérales, parfois nombreuses, jaunâtres, orange ou blanches. Forêts de Bolivie et du nord-ouest de l’Argentine, de 600 à 2 700 m, avec broméliacées et orchidées.",
+  "alt": "600 à 2 700 m"
+ },
+ "Pierrebraunia": {
+  "court": "Cactus brésiliens des falaises aux fleurs tubulaires magenta visitées par les colibris.",
+  "long": "Genre dédié à Pierre J. Braun, botaniste allemand spécialiste des cactées du Brésil. Plantes solitaires, subglobuleuses puis allongées (colonnaires et un peu ramifiées chez P. brauniorum), à 10–17 côtes et épines fines cassantes, sans céphalium. Fleurs tubulaires rose magenta, groupées au sommet, pollinisées par les colibris. Bahia et Minas Gerais, vers 1 000 m, sur falaises et pentes rocheuses en plein soleil.",
+  "alt": "1 000 m environ"
+ },
+ "Pilosocereus": {
+  "court": "Cierges souvent bleutés d’Amérique tropicale, à zone fleurie très laineuse.",
+  "long": "« Cierge poilu », pour l’abondante laine de la zone fleurie de la plupart des espèces. Arbustes ou arbres colonnaires, souvent très ramifiés en candélabre, jusqu’à 10 m, à épiderme gris-vert à bleuté plus ou moins pruineux et 3 à 30 côtes. Les aréoles fleuries deviennent très laineuses, parfois en céphalium latéral. Du Brésil au Mexique, à la Floride et aux Caraïbes, parmi les arbustes des forêts sèches."
+ },
+ "Polaskia": {
+  "court": "Cierges candélabres de Puebla et d’Oaxaca aux petites fleurs blanches à crème.",
+  "long": "Genre dédié à Charles Polaski, collectionneur amateur de l’Oklahoma. Plantes arborescentes jusqu’à 5 m, très ramifiées en candélabre, à tiges vert clair, 7–12 côtes triangulaires sinueuses et aréoles enfoncées ; peu d’épines radiales, centrales souvent absentes. Fleurs diurnes, encore ouvertes la nuit, en urne ou en cloche, blanches à crème. Matorral de Puebla et d’Oaxaca, de 1 500 à 2 300 m et plus, sur sols argileux ou calcaires.",
+  "alt": "1 500 à 2 300 m"
+ },
+ "Praecereus": {
+  "court": "Cierges grêles d’Amérique du Sud aux fleurs nocturnes blanches à tube courbe.",
+  "long": "« Avant Cereus », car le genre est supposé plus ancien que Cereus. Arbustes à tiges cylindriques grêles, dressées à couchées, sans mucilage, très ramifiées à la base ; aréoles rondes sur une petite saillie, épines fines. Fleurs nocturnes blanches à jaune verdâtre, légèrement parfumées, au tube courbe épais et nu. Forêts claires et cerrados d’Amérique du Sud, à l’ombre des arbres et parmi les rochers, dès le niveau de la mer.",
+  "alt": "0 à 2 000 m"
+ },
+ "Pseudorhipsalis": {
+  "court": "Cactus épiphytes à tiges plates d’Amérique tropicale, sans épines.",
+  "long": "« Faux Rhipsalis » : la ressemblance avec Rhipsalis n’est que superficielle, le genre étant plus proche de Disocactus. Plantes buissonnantes, généralement épiphytes, dressées puis arquées, aux tiges d’abord cylindriques puis aplaties ; pas d’épines. Petites fleurs solitaires, blanches, verdâtres ou rosées. Très répandu en zone tropicale d’Amérique centrale et du Sud et aux Caraïbes, sur les arbres des forêts sèches et humides.",
+  "alt": "0 à 1 500 m"
+ },
+ "Pterocactus": {
+  "court": "Oponces naines de Patagonie à grosses racines tubéreuses et graines ailées.",
+  "long": "« Cactus à ailes », pour ses graines ailées. Plantes naines géophytes à grosses racines tubéreuses ; tiges globuleuses ou cylindriques segmentées, qui se détachent et s’enracinent facilement et peuvent disparaître en saison sèche ; épines fines, parfois papyracées. Fleurs en roue sortant du sommet des tiges. Surtout en Patagonie et jusqu’au nord de l’Argentine, en petites colonies sur plaines sableuses ou argileuses."
+ },
+ "Punotia": {
+  "court": "Oponce de l’altiplano en coussins compacts couverts de poils, à plus de 4 000 m.",
+  "long": "Anagramme d’Opuntia qui rappelle aussi la ville de Puno (Pérou). Espèce unique formant de larges coussins compacts de plusieurs mètres, à courts articles cylindriques tuberculés couverts de poils ; une seule épine courte, jaune. Fleurs jaune doré à ovaire poilu. Hauts plateaux andins du Pérou (Puno) et de Bolivie (La Paz), de 4 100 à 4 700 m.",
+  "alt": "4 100 à 4 700 m"
+ },
+ "Quiabentia": {
+  "court": "Oponces arbustives ou arborescentes à feuilles charnues et fleurs roses ou rouges.",
+  "long": "Du nom populaire brésilien « quiabento ». Arbustes (Q. zehntneri) ou arbres (Q. verticillata) aux branches cylindriques succulentes, souvent verticillées, portant des feuilles charnues ovales à spatulées ; aréoles à glochides et nombreuses épines. Fleurs en roue, roses ou rouges, au bout des branches. Forêts sèches et matorrals du Brésil, de la Bolivie, du Paraguay et du nord de l’Argentine.",
+  "alt": "0 à 2 200 m"
+ },
+ "Rapicactus": {
+  "court": "Petits cactus mexicains à grosse racine en navet, presque invisibles dans la nature.",
+  "long": "« Cactus navet », pour leur racine napiforme, souvent plus volumineuse que la partie aérienne et reliée à la tige par un col très mince chez R. subterraneus. Petites plantes généralement solitaires, globuleuses à allongées, sans côtes, à tubercules portant des épines serrées, droites et acérées. Fleurs blanches à roses au sommet. Nord-est du Mexique, dans des niches très arides où peu d’autres cactées poussent."
+ },
+ "Rauhocereus": {
+  "court": "Cierge bleuté du nord du Pérou aux tubercules à facettes caractéristiques.",
+  "long": "Genre dédié à Werner Rauh, botaniste explorateur et directeur du jardin botanique de Heidelberg. Espèce unique colonnaire, ramifiée depuis la base, à tiges vert bleuté de 5–6 côtes découpées en tubercules à facettes ; deux épines centrales plus fortes. Fleurs nocturnes blanches, au tube garni de poils bruns frisés. Endémique du nord du Pérou, de 400 à 2 500 m environ, dans les forêts sèches et fourrés.",
+  "alt": "400 à 2 500 m"
+ },
+ "Rebutia": {
+  "court": "Petits cactus andins en touffes, à floraison abondante, supportant gel et neige.",
+  "long": "Genre dédié à Pierre Rebut, cultivateur français de cactées. Petites plantes basses, solitaires ou en touffes compactes, globuleuses à courtement cylindriques, aux épines souvent minuscules et fines, parfois comme de longs poils blancs. Fleurs le plus souvent autofertiles, à ovaire presque nu, jaunes, orange, roses ou rouges. Montagnes de Bolivie et du nord de l’Argentine, de 1 200 à 3 600 m, au pied des rochers.",
+  "alt": "1 200 à 3 600 m"
+ },
+ "Reicheocactus": {
+  "court": "Petits cactus géophytes du nord-ouest argentin, à côtes nombreuses et épines en peigne.",
+  "long": "Genre dédié à Karl (Carlos) Reiche, botaniste allemand de la flore chilienne. Petites plantes basses, généralement solitaires, à tige cylindrique étranglée au-dessus d’une racine tubéreuse ; chez R. bonnieae, la tige peut disparaître en saison sèche. Côtes nombreuses (24–40) peu marquées, aréoles oblongues à épines minuscules en peigne. Endémique du nord-ouest de l’Argentine, de 1 200 à 3 050 m, parmi les rochers en plein soleil.",
+  "alt": "1 200 à 3 050 m"
+ },
+ "Rhipsalidopsis": {
+  "court": "Cactus épiphytes du sud du Brésil, dont le « cactus de Pâques », aux fleurs roses ou rouges.",
+  "long": "« Semblable à Rhipsalis », d’après une ressemblance superficielle. Petites plantes épiphytes, très ramifiées et retombantes (plus dressées chez R. rosea), aux articles aplatis ou à 3–6 angles, souvent teintés de rouge ; aréoles à soies minuscules, sans épines. Fleurs régulières au bout des tiges, roses ou rouge écarlate. Endémique des forêts humides de montagne du sud du Brésil, de 100 à 2 000 m environ.",
+  "alt": "100 à 2 000 m"
+ },
+ "Rhipsalis": {
+  "court": "Cactus épiphytes à tiges retombantes, le seul genre présent naturellement hors d’Amérique.",
+  "long": "« Ouvrage de vannerie », pour l’enchevêtrement de ses tiges souples. Plantes épiphytes, parfois rupicoles, aux tiges segmentées retombantes, cylindriques, anguleuses, ailées ou plates ; épines généralement absentes chez l’adulte. Petites fleurs et fruits en baies. Grâce à R. baccifera, c’est le genre à la plus vaste aire de la famille : Amérique tropicale, mais aussi Afrique, Madagascar, Sri Lanka et Asie du Sud-Est.",
+  "alt": "0 à 2 650 m"
+ },
+ "Rimacactus": {
+  "court": "Minuscule cactus de l’Atacama, couvert de poils blancs, connu sur à peine 10 km².",
+  "long": "« Cactus des fissures », pour son habitat dans les crevasses de rochers. Espèce unique minuscule, aplatie, de 0,5 à 1 cm de diamètre dans la nature, à racine napiforme et aréoles portant de longs poils blancs qui cachent presque l’épiderme. Les fleurs sont plus grandes que la plante. Aire d’environ 10 km² dans la région d’Antofagasta (Chili), de 400 à 1 000 m, en populations fragmentées et très camouflées.",
+  "alt": "400 à 1 000 m"
+ },
+ "Salmonopuntia": {
+  "court": "Oponce grêle d’Amérique du Sud aux tiges cylindriques teintées de rose à pourpre.",
+  "long": "Le nom évoque la teinte saumonée que prennent les tiges en saison sèche ou au soleil. Espèce unique arbustive, à tiges grêles très ramifiées depuis la base, aux articles cylindriques qui se détachent facilement, souvent teintés de rose à pourpre ; glochides jaunes, épines parfois absentes. Fleurs en roue jaune pâle à blanchâtres. Forêts de piémont de Bolivie, du Paraguay et d’Argentine, de 80 à 2 330 m.",
+  "alt": "80 à 2 330 m"
+ },
+ "Samaipaticereus": {
+  "court": "Cierge arborescent des vallées encaissées de Santa Cruz, en Bolivie.",
+  "long": "Nom tiré de la région de Samaipata (Bolivie). Espèce unique arborescente, très ramifiée sur un tronc, à tiges vert sombre de 4–6 côtes nettes ; en général 5 épines courtes, dont une plus longue dirigée vers le bas. Fleurs nombreuses et autofertiles, nocturnes mais encore ouvertes le lendemain, souvent nées loin sous le sommet. Endémique de la province de Santa Cruz, sur pentes rocheuses de vallées encaissées, de 1 150 à 2 500 m.",
+  "alt": "1 150 à 2 500 m"
+ },
+ "Schlumbergera": {
+  "court": "Les « cactus de Noël », épiphytes des montagnes du sud-est du Brésil.",
+  "long": "Genre dédié par Charles Lemaire à Frédéric Schlumberger, industriel et collectionneur de cactées. Plantes épiphytes ou rupicoles à nombreuses tiges retombantes faites de courts articles aplatis en chaînes, vert feuille rougissant au soleil ; aréoles dans les angles et au bout des articles. Fleurs au bout des tiges. Endémique des forêts humides des montagnes côtières du sud-est du Brésil (Espírito Santo, Minas Gerais, Rio de Janeiro).",
+  "alt": "100 à 2 790 m"
+ },
+ "Sclerocactus": {
+  "court": "Cactus de l’Ouest américain aux redoutables épines crochues, difficiles en culture.",
+  "long": "« Cactus dur », pour leurs épines en hameçon qui s’accrochent facilement. Plantes solitaires ou en touffes, globuleuses à cylindriques, à racine charnue ; côtes tuberculées et épines denses couvrant parfois l’épiderme, papyracées chez S. papyracanthus ; la plus longue centrale est presque toujours crochue. Fleurs assez grandes, parfois parfumées. Ouest des États-Unis, des prairies aux bois de pins et genévriers et au désert de Mojave, sur sols calcaires."
+ },
+ "Selenicereus": {
+  "court": "Cierges grimpants tropicaux aux immenses fleurs nocturnes blanches, dont la « reine de la nuit ».",
+  "long": "« Cierge de Séléné », déesse grecque de la lune, car les fleurs ne s’ouvrent que la nuit. Plantes grimpantes, terrestres ou épiphytes, à tiges longues et grêles dépassant 5 m, finement côtelées, munies de racines aériennes ; épines courtes ou absentes. Fleurs nocturnes pouvant atteindre 40 cm de long et 20 cm de diamètre, blanches à l’intérieur. Vaste aire tropicale, des Caraïbes au Mexique et à l’Amérique du Sud.",
+  "alt": "0 à 2 400 m"
+ },
+ "Setiechinopsis": {
+  "court": "Petit cactus argentin à vie courte, des sols salins, aux fleurs nocturnes à tube soyeux.",
+  "long": "« Echinopsis à soies », pour le tube floral garni de soies. Espèce unique à vie courte (3 à 5 ans), généralement solitaire, à racine épaisse et tige cylindrique très pigmentée, brun-vert à violacé presque noir ; 11–12 côtes basses, aréoles à laine blanche. Fleurs nocturnes autofertiles autour du sommet. Milieux inhabituels pour une cactée : sols salins et saumâtres de l’ouest argentin, de 200 à 1 250 m.",
+  "alt": "200 à 1 250 m"
+ },
+ "Siccobaccatus": {
+  "court": "Cierges bleutés du Brésil à céphalium enfoncé et fruits qui sèchent à maturité.",
+  "long": "« Fruit sec », car le fruit se dessèche à maturité. Plantes colonnaires généralement solitaires, bleutées, à bois très lignifié ; au-delà d’un mètre se forme un céphalium continu, profondément enfoncé, de laine blanche hérissée de longues soies jaunes ou rougeâtres. Fleurs nocturnes blanc ivoire, pollinisées par les chauves-souris. Endémique du Brésil central, de 400 à 760 m, sur chaos rocheux et affleurements calcaires.",
+  "alt": "400 à 760 m"
+ },
+ "Stenocereus": {
+  "court": "Cierges du Mexique et des régions voisines, aux côtes étroites, dont le pitaya agria.",
+  "long": "« Cierge étroit », pour les côtes fines de la plupart des espèces. Plantes colonnaires arborescentes ou arbustives, dressées, retombantes ou même rampantes (S. eruca), parfois en fourrés impénétrables (S. gummosus) ; aréoles feutrées, 1 à 4 épines centrales fortes, parfois en dague. Régions chaudes et sèches du Mexique, de l’Amérique centrale, des Caraïbes et du nord de l’Amérique du Sud."
+ },
+ "Stephanocereus": {
+  "court": "Cierge bleuté de Bahia dont le céphalium forme des anneaux successifs.",
+  "long": "« Cierge couronné », pour son céphalium en anneau. Espèce unique colonnaire, généralement solitaire, de 2 à 5 m, à tiges vert bleuté segmentées selon les rythmes de croissance et 13–18 côtes ; aréoles très laineuses à épines radiales blanches et 1–2 centrales jaune doré. Le céphalium laineux forme un anneau d’où sortent les fleurs nocturnes, puis la tige reprend sa croissance au-dessus. Endémique de Bahia, de 270 à 750 m.",
+  "alt": "270 à 750 m"
+ },
+ "Stetsonia": {
+  "court": "Grand cierge arborescent du Chaco, à tronc épais et longues épines acérées.",
+  "long": "Genre dédié à Francis L. Stetson, avocat new-yorkais passionné de botanique. Espèce unique, massive, jusqu’à 8 m, à tronc épais de 40 cm portant jusqu’à une centaine de branches dressées et arquées, vert bleuté, en massue, à 8–9 côtes ; épine centrale droite et acérée jusqu’à 7 cm. Fleurs nocturnes encore ouvertes le jour. Larges colonies du Chaco, en Argentine, Bolivie et Paraguay, surtout de 100 à 900 m.",
+  "alt": "100 à 900 m (rarement 2 200 m)"
+ },
+ "Strombocactus": {
+  "court": "Petits cactus en toupie du centre du Mexique, accrochés aux falaises calcaires.",
+  "long": "« Cactus toupie », d’après sa forme. Plantes généralement solitaires, globuleuses à cylindriques, au sommet laineux très déprimé, sans côtes mais couvertes de tubercules aplatis imbriqués en spirale ; 1 à 4 épines souples, vite caduques. Fleurs apicales jaune pâle ou rose magenta. Habitats limités mais souvent très peuplés dans les canyons et sur falaises calcaires de Guanajuato, Hidalgo et Querétaro.",
+  "alt": "950 à 2 000 m"
+ },
+ "Strophocactus": {
+  "court": "Cactus épiphytes amazoniens dont les tiges plates se plaquent contre les troncs.",
+  "long": "« Cactus enroulé », car les tiges de certaines espèces s’enroulent autour des troncs. Plantes épiphytes ou rupicoles, grimpantes ou retombantes, aux tiges segmentées anguleuses ou plates, appliquées contre l’écorce ou la roche ; S. testudo vit en association avec des fourmis. Grandes fleurs nocturnes blanches, fortement parfumées, à très long tube. Forêts tropicales humides, souvent au bord de l’eau, de l’Amérique centrale à l’Amazonie.",
+  "alt": "0 à 1 100 m"
+ },
+ "Tacinga": {
+  "court": "Oponces buissonnantes ou lianes de la caatinga brésilienne.",
+  "long": "Nom formé par anagramme de « Catinga », la forêt sèche épineuse du nordeste brésilien. Plantes buissonnantes ou lianes, dressées, grimpantes ou rampantes, aux articles cylindriques ou aplatis ; aréoles noires à glochides caducs, épines fines parfois absentes. Fleurs diurnes ou nocturnes, aux pétales parfois très recourbés vers l’arrière. Caatinga du nordeste brésilien et Venezuela, sur affleurements calcaires ou granitiques."
+ },
+ "Tephrocactus": {
+  "court": "Oponces naines argentines aux articles empilés, souvent gris cendré.",
+  "long": "« Cactus cendré », pour la teinte grise de l’épiderme de certaines espèces. Petites plantes buissonnantes aux nombreux articles globuleux ou cylindriques, parfois comme empilés ; racines parfois tubéreuses, glochides enfoncés dans une cavité, épines parfois absentes (ou papyracées chez certaines espèces). Fleurs en roue au sommet des articles, blanches, roses, jaunes ou orange. Collines et plaines d’Argentine et de Bolivie, jusque dans la puna.",
+  "alt": "250 à 3 800 m"
+ },
+ "Thelocactus": {
+  "court": "Cactus du nord du Mexique et du Texas à gros tubercules et grandes fleurs souvent roses.",
+  "long": "« Cactus à mamelons », pour leurs tubercules marqués. Petites plantes solitaires ou en touffes, globuleuses à cylindriques (jusqu’à 40 cm), à côtes souvent peu distinctes ; aréoles au sommet des tubercules, parfois prolongées d’un sillon ; épines droites, centrales plus longues et plus fortes. Fleurs au sommet. Du sud des États-Unis au nord du Mexique, sur substrats minéraux variés, souvent parmi les herbes."
+ },
+ "Thrixanthocereus": {
+  "court": "Cierges du Pérou au céphalium peu enfoncé et fleurs au calice poilu.",
+  "long": "« Cierge à fleurs chevelues », car le calice porte des poils fins. Plantes colonnaires généralement solitaires, jusqu’à 4 m, très tôt garnies de longs poils à la base ; à l’âge adulte se forme un céphalium de poils et de soies, peu enfoncé contrairement à celui d’Espostoa. Fleurs nocturnes souvent groupées près du sommet. Endémique du Pérou, surtout dans les vallées du Marañón, en forêts de montagne sèches ou humides.",
+  "alt": "400 à 2 670 m"
+ },
+ "Trichocereus": {
+  "court": "Cierges sud-américains aux grandes fleurs souvent nocturnes, à tube poilu.",
+  "long": "« Cactus poilu », pour le tube floral velu. Plantes rampantes, buissonnantes ou arborescentes, parfois colonnaires massives jusqu’à 15 m, à côtes droites, aréoles laineuses et épines très variables. Grandes fleurs en entonnoir, largement ouvertes, nocturnes ou diurnes, à long tube robuste. Très vaste aire des Andes et de leurs piémonts, en Argentine, Bolivie, Chili, Équateur et Pérou, sur sols pierreux ou sableux."
+ },
+ "Turbinicarpus": {
+  "court": "Minuscules cactus mexicains, presque enterrés, au fruit en forme de toupie.",
+  "long": "« Fruit toupie », pour la forme du fruit, en cône renversé. Très petites plantes aplaties à allongées, gardant à l’âge adulte des traits juvéniles, le plus souvent solitaires, sans côtes, à tubercules bas ; aréoles laineuses, épines peu nombreuses et souples. Fleurs au sommet, blanches, crème, jaunâtres ou rosées. Endémique du Mexique, très camouflé et souvent presque enterré parmi herbes et broussailles.",
+  "alt": "800 à 2 600 m"
+ },
+ "Uebelmannia": {
+  "court": "Cactus rares du Minas Gerais, à épiderme cireux ou papilleux, sur sables de quartz.",
+  "long": "Genre dédié à Werner Uebelmann, pépiniériste suisse et prospecteur de cactées au Brésil. Plantes généralement solitaires, plutôt petites, globuleuses à cylindriques (exceptionnellement 1,5 m), à épiderme lisse, papilleux ou cireux et côtes aiguës nombreuses ; épines cassantes, en peigne chez U. pectinifera. Petites fleurs jaunes. Endémique des montagnes du Minas Gerais, sur sols acides de sable de quartz blanc presque pur.",
+  "alt": "650 à 1 460 m"
+ },
+ "Vatricania": {
+  "court": "Cierge bolivien dont les tiges adultes portent un céphalium de laine rousse.",
+  "long": "Genre dédié à Louis Vatrican, directeur du Jardin exotique de Monaco de 1935 à 1969. Espèce unique colonnaire, ramifiée depuis la base, jusqu’à 5 m pour 10 cm de diamètre, à 27 côtes faiblement tuberculées et épines courtes. Les tiges adultes développent un céphalium longitudinal de laine rousse puis grise. Fleurs nocturnes près du sommet. Endémique de Bolivie, en véritables forêts sur sols pierreux, de 800 à 2 000 m.",
+  "alt": "800 à 2 000 m"
+ },
+ "Weberbauerocereus": {
+  "court": "Cierges des hautes vallées du Pérou, aux nombreuses épines fines et fleurs nocturnes.",
+  "long": "Genre dédié à August Weberbauer, botaniste allemand qui dirigea les jardins botanique et zoologique de Lima. Arbustes ou arbres colonnaires ramifiés depuis la base, parfois sur un tronc, à 8–25 côtes, grandes aréoles laineuses et 20 à 60 épines radiales fines. Fleurs nocturnes tubulaires, encore ouvertes le matin. Hautes vallées du Pérou et de la Bolivie (La Paz), sur pentes rocheuses baignées de brouillards.",
+  "alt": "540 à 3 500 m"
+ },
+ "Weberocereus": {
+  "court": "Cactus épiphytes des forêts humides d’Amérique centrale, aux fleurs nocturnes parfumées.",
+  "long": "« Cierge de Weber », genre dédié au botaniste français Frédéric Weber. Plantes épiphytes ou rupicoles, à tiges pendantes jusqu’à 2 m, minces, plates puis à 3–6 angles ou cylindriques, souvent munies de racines aériennes ; épines fines. Fleurs nocturnes latérales de 3 à 6 cm, blanches à pièces externes verdâtres, au parfum suave. Forêts tropicales humides d’Amérique centrale jusqu’en Équateur, du niveau de la mer à 2 500 m.",
+  "alt": "0 à 2 500 m"
+ },
+ "Weingartia": {
+  "court": "Cactus andins de Bolivie, incluant les Sulcorebutia, souvent presque enterrés.",
+  "long": "Genre dédié à Wilhelm Weingart, botaniste allemand spécialiste des cactées. Plantes globuleuses à sommet aplati, parfois courtement colonnaires (jusqu’à 30 cm), solitaires ou en touffes, à racines plus ou moins napiformes et côtes très tuberculées ; chez les Sulcorebutia, aréoles linéaires et épines en peigne plaquées. Hautes montagnes et hauts plateaux de Bolivie et du nord de l’Argentine, souvent camouflés parmi les herbes.",
+  "alt": "1 600 à 3 600 m"
+ },
+ "Wigginsia": {
+  "court": "Cactus globuleux de la pampa à sommet laineux et fleurs jaunes aux étamines sensibles.",
+  "long": "Genre dédié à Ira L. Wiggins, botaniste spécialiste de la flore de Basse-Californie. Plantes basses, généralement solitaires, globuleuses ou aplaties, au sommet garni d’une masse de laine née des aréoles fleuries ; côtes aiguës et profondes, épines courtes et fortes, peu nombreuses. Fleurs jaunes, le plus souvent autofertiles, aux étamines sensibles au toucher. Petites colonies de la pampa et des affleurements rocheux, de l’Argentine au sud du Brésil."
+ },
+ "Yavia": {
+  "court": "Cactus nain presque souterrain de la Puna, à la frontière argentino-bolivienne.",
+  "long": "Nom tiré de Yavi, département de Jujuy (Argentine). Espèce unique naine, d’environ 3 cm, géophyte, presque entièrement souterraine, à sommet ombiliqué et longue racine napiforme ; jusqu’à 40 côtes à peine visibles, épines minuscules en peigne. Fleurs en cloche blanches à roses ; fruits enfoncés dans la plante. Zones désertiques du nord de l’Argentine et du sud de la Bolivie, au ras du sol sur pentes rocheuses.",
+  "alt": "3 600 à 3 800 m"
+ },
+ "Yungasocereus": {
+  "court": "Cierge des Yungas boliviennes aux petites fleurs nocturnes un peu zygomorphes.",
+  "long": "Nom tiré de la province des Yungas (La Paz, Bolivie) ; en aymara, « yungas » désigne les terres chaudes. Espèce unique arbustive à arborescente, colonnaire, de 4 à 5 m, à 6–10 côtes peu marquées et épines courtes. Fleurs nocturnes encore ouvertes le jour, plutôt petites, étroites et un peu zygomorphes. Endémique de Bolivie, dans les forêts tropicales chaudes et humides, de 1 450 à 2 550 m environ.",
+  "alt": "1 450 à 2 550 m"
  }
 }

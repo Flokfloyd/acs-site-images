@@ -58,7 +58,7 @@ let stockPromesse: Promise<Record<string, PhotoStock>> | null = null
 const chargerStock = () => stockPromesse ||= fetch("https://raw.githubusercontent.com/Flokfloyd/acs-site-images/espace-membre/supabase/encyclo/photos-inat.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
 if (typeof window !== "undefined") chargerStock()
 // textes des genres (une phrase pour l'accueil, quelques lignes pour la page du genre), rédigés par l'ACS d'après Lodé
-type TexteGenre = { court?: string; long?: string }
+type TexteGenre = { court?: string; long?: string; alt?: string }
 let textesPromesse: Promise<Record<string, TexteGenre>> | null = null
 const chargerTextes = () => textesPromesse ||= fetch("https://raw.githubusercontent.com/Flokfloyd/acs-site-images/espace-membre/supabase/encyclo/genres-textes.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
 function useTextesGenres() {
@@ -279,17 +279,13 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
 
     // ----- en-tête du genre -----
     const faits: [string, string][] = [
-        ["Origine", g?.zone || ""], ["Altitude", bot?.[3] || ""],
+        ["Origine", g?.zone || ""], ["Altitude", textes[genre]?.alt || bot?.[3] || ""],
         ["Espèces", especes.length ? `${especes.length} taxon${especes.length > 1 ? "s" : ""}${LODE[genre] ? " (Lodé)" : ""}` : ""],
         ["CITES", bot?.[4] || ""], ["Difficulté", cul ? DIFF[cul[8]] || "" : ""], ["Floraison", cul?.[7] || ""],
     ].filter(([, v]) => v) as [string, string][]
     const tete = (
         <div style={{ background: bandeau, borderBottom: `1px solid ${trait}`, padding: etroit ? "20px 16px" : "28px 28px 26px", display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0,1.5fr) minmax(0,1fr)", gap: etroit ? 18 : 32, alignItems: "end" }}>
             <div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 20px", marginBottom: 14, fontSize: 13.5, fontWeight: 500 }}>
-                    <button onClick={() => allerGenre(null)} style={{ all: "unset", cursor: "pointer", color: encre }}>← Tous les genres</button>
-                    <a href={`/cultiver#carte-${genre}`} style={{ color: vert, textDecoration: "none" }}>Voir sur la carte →</a>
-                </div>
                 <div style={{ fontSize: 13, opacity: 0.7, marginBottom: 6 }}><span style={{ color: vert, fontWeight: 500 }}>{g?.c === "Succulentes" ? famille(genre) || "Succulentes" : g?.c}</span>{g?.pays?.length ? ` · ${g.pays.join(", ")}` : ""}</div>
                 <h2 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? 38 : 52, lineHeight: 1.05, margin: 0 }}>{genre}</h2>
                 {textes[genre]?.long ? <><p style={{ fontSize: 15.5, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "68ch" }}>{textes[genre].long}</p><p style={{ fontSize: 11.5, opacity: 0.6, margin: "6px 0 0" }}>D’après Lodé, Taxonomie des Cactaceae (texte de l’ACS).</p></> : g?.note ? <p style={{ fontSize: 16, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "62ch" }}>{g.note}</p> : null}
@@ -467,7 +463,10 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                     <h1 style={{ margin: 0, fontFamily: serif, fontSize: etroit ? 36 : 48, fontWeight: 600, lineHeight: 1.05, letterSpacing: etroit ? -0.72 : -0.96, color: encre }}>Encyclopédie</h1>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 22px", width: etroit ? "100%" : "auto", justifyContent: etroit ? "flex-start" : "flex-end" }}>
-                <button onClick={onFermer} style={{ all: "unset", cursor: "pointer", fontSize: 14, fontWeight: 500, padding: "8px 0", color: encre }}>← Revenir à la carte</button>
+                {genre ? <>
+                    <button onClick={() => allerGenre(null)} style={{ all: "unset", cursor: "pointer", fontSize: 14, fontWeight: 500, padding: "8px 0", color: encre }}>← Tous les genres</button>
+                    <a href={`/cultiver#carte-${genre}`} style={{ fontSize: 14, fontWeight: 500, padding: "8px 0", color: vert, textDecoration: "none" }}>Voir sur la carte →</a>
+                </> : <button onClick={onFermer} style={{ all: "unset", cursor: "pointer", fontSize: 14, fontWeight: 500, padding: "8px 0", color: encre }}>← Revenir à la carte</button>}
                 <div style={{ position: "relative", width: etroit ? "100%" : 320 }}>
                     <input value={q} onChange={(e) => { setQ(e.target.value); setSuggOuv(true) }} onFocus={() => setSuggOuv(true)} onKeyDown={(e) => { if (e.key === "Enter" && sugg[0]) allerGenre(sugg[0].n); if (e.key === "Escape") setSuggOuv(false) }}
                         placeholder="Aller à un genre" aria-label="Aller à un genre" style={{ width: "100%", boxSizing: "border-box", fontFamily: sans, fontSize: 16, padding: "9px 12px", border: `1px solid ${trait2}`, background: fondFiche, color: encre, borderRadius: 0 }} />
