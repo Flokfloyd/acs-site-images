@@ -52,7 +52,20 @@ function balise(t: string) {
 }
 const nomComplet = (f: Foyer) => `${f.prenom || ""} ${String(f.nom || "").toUpperCase()}`.trim()
 const prenomsFoyer = (f: Foyer) => [f.prenom, String(f.conjoint || "").trim().split(/\s+/)[0]].filter(Boolean).join(", ")
-const lignesAdresse = (f: Foyer) => [nomComplet(f), f.conjoint || "", ...String(f.adresse || "").split(/\n|,\s*(?=\d)/), `${f.code_postal || ""} ${f.ville || ""}`.trim()].map((x) => x.trim()).filter(Boolean)
+const sansAcc = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+// la rue seule : l'adresse saisie contient souvent déjà « , 35000 Rennes » (et parfois « France ») ; on l'enlève, puis on coupe les lignes trop longues aux virgules
+function rueLignes(f: Foyer): string[] {
+    let a = String(f.adresse || "").replace(/\r/g, "").trim()
+    a = a.replace(/[,\s]*france\s*$/i, "")
+    const cp = String(f.code_postal || "").trim()
+    if (cp) { const i = a.lastIndexOf(cp); if (i > 0) { const reste = sansAcc(a.slice(i + cp.length).replace(/[,\s.]/g, "")); if (!reste || reste === sansAcc(String(f.ville || "").replace(/[,\s.]/g, ""))) a = a.slice(0, i) } }
+    a = a.replace(/[,\s]+$/, "")
+    const out: string[] = []
+    for (const l of a.split("\n")) { const x = l.trim(); if (!x) continue; if (x.length > 32 && x.includes(",")) out.push(...x.split(/\s*,\s*/).filter(Boolean)); else out.push(x) }
+    return out
+}
+const villeLigne = (f: Foyer) => `${f.code_postal || ""} ${f.ville || ""}`.trim()
+const lignesAdresse = (f: Foyer) => [nomComplet(f), f.conjoint || "", ...rueLignes(f), villeLigne(f)].map((x) => String(x).trim()).filter(Boolean)
 
 const VERT = "#4f7a32", ENCRE = "#1d1612", FILET = "#cfdcc4", TEINTE = "#f1f5ec"
 // variables utilisables dans les textes : {annee}, {annee_precedente}, {tarif}, {demi_tarif}, {email}, {telephones}, {retour}
@@ -76,7 +89,7 @@ function htmlEtiquettes(foyers: Foyer[], e: Etiq, test = false) {
     const pages: string[] = []
     const pos = (k: number) => { const c = k % e.cols, r = Math.floor(k / e.cols); return `left:${e.gauche + c * (e.l + e.ecartH)}mm;top:${e.haut + r * (e.h + e.ecartV)}mm;width:${e.l}mm;height:${e.h}mm` }
     const etiquette = (f: Foyer) => {
-        const rue = String(f.adresse || "").split(/\n/).map((x) => x.trim()).filter(Boolean)
+        const rue = rueLignes(f)
         return `<div class="nm">${esc(nomComplet(f))}</div>${f.conjoint ? `<div>${esc(f.conjoint)}</div>` : ""}${rue.map((x) => `<div>${esc(x)}</div>`).join("")}<div class="cp">${esc(`${f.code_postal || ""} ${String(f.ville || "").toUpperCase()}`.trim())}</div>`
     }
     for (let i = 0; i < Math.max(1, cases.length); i += parPage) {
@@ -87,7 +100,8 @@ function htmlEtiquettes(foyers: Foyer[], e: Etiq, test = false) {
     }
     return `<style>${CSS}.et{position:absolute;display:flex;align-items:center;padding:0 5mm 0 6mm;font-size:${e.police}pt;line-height:1.32}
 .in{border-left:2px solid ${VERT};padding-left:3.2mm}.nm{font-weight:700;letter-spacing:.01em}.cp{font-weight:600;letter-spacing:.03em;margin-top:1pt}
-.et.test{justify-content:center;border:1px dashed #9a9a9a;font-size:14pt;color:#999}</style>${pages.join("")}`
+.et.test{justify-content:center;border:1px dashed #9a9a9a;font-size:14pt;color:#999}.in{max-width:100%;overflow-wrap:anywhere}</style>${pages.join("")}
+<script>(function(){function ajuster(){document.querySelectorAll(".et:not(.test)").forEach(function(e){var i=e.querySelector(".in"),t=${e.police};e.style.fontSize=t+"pt";while(t>6&&(i.offsetHeight>e.clientHeight-2||i.scrollWidth>i.clientWidth+1)){t-=0.25;e.style.fontSize=t+"pt"}})}ajuster();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajuster)})()<\/script>`
 }
 
 function htmlBulletin(f: Foyer, c: Ctx) {
@@ -102,7 +116,7 @@ function htmlBulletin(f: Foyer, c: Ctx) {
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;margin-top:5mm">
 <div><h3 style="margin-top:0">Adhérent</h3>${ch("Nom", String(f.nom || "").toUpperCase())}${ch("Prénom", f.prenom)}${ch("Date de naissance")}${ch("E-mail", f.email)}${ch("Portable", f.telephone)}</div>
 <div><h3 style="margin-top:0">Conjoint</h3>${ch("Nom", (cn || "").toUpperCase())}${ch("Prénom", cp || "")}${ch("Date de naissance")}${ch("E-mail")}${ch("Portable")}</div></div>
-<div style="margin-top:2mm"><h3>Adresse</h3><div style="display:grid;grid-template-columns:1fr;gap:0">${ch("Rue", f.adresse)}</div>
+<div style="margin-top:2mm"><h3>Adresse</h3><div style="display:grid;grid-template-columns:1fr;gap:0">${ch("Rue", rueLignes(f).join(", "))}</div>
 <div style="display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:0 6mm">${ch("Code postal", f.code_postal)}${ch("Ville", f.ville)}<div class="ch" style="grid-template-columns:11mm 1fr"><span class="l">Fixe</span><span class="v">&nbsp;</span></div></div></div>
 <div style="display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:4mm;margin-top:3mm">
 <div class="bloc"><div class="sur" style="margin-bottom:5pt">Règlement</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 6pt"><span class="case">Espèces</span><span class="case">Chèque</span><span class="case">Carte bancaire</span><span class="case">Virement</span><span class="case" style="grid-column:1/-1">Paiement en ligne (site internet)</span></div></div>
