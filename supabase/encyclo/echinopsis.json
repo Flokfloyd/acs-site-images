@@ -68,54 +68,5 @@
   "courte": false,
   "publie": true,
   "photo": null
- },
- {
-  "genre": "Echinopsis",
-  "nom": "oxygona",
-  "auteur": "(Link) Zucc. ex Pfeiff. & Otto 1839",
-  "ex_genre": "",
-  "couleur": "#f2c0cf",
-  "badges": [
-   "Espèce type",
-   "Rejette"
-  ],
-  "resume": "L’Echinopsis le plus répandu en culture et espèce type du genre (sous le nom d’E. eyriesii) : boule côtelée qui rejette abondamment et porte de grandes fleurs en long tube.",
-  "botanique": [
-   [
-    "Port",
-    "Globuleux, rejetant"
-   ]
-  ],
-  "formes": "",
-  "repartition": {
-   "texte": "Sud du Brésil, Uruguay, nord-est de l’Argentine (aire du genre)",
-   "altitude": "",
-   "milieu": "",
-   "points": []
-  },
-  "culture": {},
-  "synonymes": "Echinopsis eyriesii (nom illégitime, espèce type) ; E. brasiliensis ; E. adolfofriedrichii",
-  "classement": "Avec E. bridgesii, l’une des deux grandes espèces d’Echinopsis au sens strict selon le New Cactus Lexicon.",
-  "sources": [
-   {
-    "t": "Lodé, Taxonomie des Cactaceae (2015)",
-    "u": ""
-   },
-   {
-    "t": "Wikipédia (en) – Echinopsis",
-    "u": "https://EN.wikipedia.com/wiki/Echinopsis"
-   },
-   {
-    "t": "Wikispecies – Echinopsis",
-    "u": "https://species.wikimedia.org/wiki/Echinopsis"
-   },
-   {
-    "t": "Cactus and Succulent Journal – Echinopsis s.s. et Trichocereus",
-    "u": "https://bioone.org/journals/cactus-and-succulent-journal/volume-83/issue-6/0007-9367-83.6.248/Echinopsis-sensu-stricto-and-Trichocereus-Differentiating-the-Genera/10.2985/0007-9367-83.6.248.full"
-   }
-  ],
-  "courte": false,
-  "publie": true,
-  "photo": null
  }
 ]
