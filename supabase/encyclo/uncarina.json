@@ -1,0 +1,131 @@
+[
+ {
+  "genre": "Uncarina",
+  "nom": "grandidieri",
+  "auteur": "(Baill.) Stapf 1895",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Arbre piège à souris",
+   "Madagascar"
+  ],
+  "resume": "Le « sésame succulent » ou arbre piège à souris : arbuste ou petit arbre pachycaule du sud de Madagascar, couvert au début de l’été de fleurs jaunes à gorge sombre, suivies de fruits hérissés de crochets.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste ramifié ou petit arbre pachycaule de 3 à 5 m, tiges épaissies avec l’âge"
+   ],
+   [
+    "Feuilles",
+    "Poilues, collantes, 3 à 5 lobes, caduques en hiver"
+   ],
+   [
+    "Fleur",
+    "Jaune vif à gorge pourpre foncé, rappelle un pétunia, éphémère"
+   ],
+   [
+    "Fruit",
+    "Capsule aplatie à crochets recourbés qui s’accrochent au pelage"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud et sud-ouest de Madagascar",
+   "altitude": "",
+   "milieu": "Forêts sèches et fourrés",
+   "points": [
+    [
+     44.5,
+     -23.0
+    ],
+    [
+     45.5,
+     -24.5
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Repos hivernal sans feuilles : garder plutôt sec.",
+   "plus": [
+    "Arrosage généreux pendant la pousse (Top Tropicals)."
+   ]
+  },
+  "synonymes": "Harpagophytum grandidieri Baill.",
+  "classement": "Décrit d’abord dans Harpagophytum par Baillon. Repos en hiver. Les fruits accrochés aux lémuriens et au bétail dispersent les graines.",
+  "sources": [
+   {
+    "t": "POWO – Uncarina grandidieri",
+    "u": "https://powo.science.kew.org/taxon/676020-1"
+   },
+   {
+    "t": "Llifle – Uncarina grandidieri",
+    "u": "https://llifle.com/Encyclopedia/TREES/Family/Pedaliaceae/15879/Uncaria_grandidieri"
+   },
+   {
+    "t": "University of Arizona Arboretum – Uncarina grandidieri",
+    "u": "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=1090"
+   },
+   {
+    "t": "San Diego Zoo – Hooked on Survival",
+    "u": "https://blogs.sandiegozoo.org/zoonooz/hooked-on-survival/"
+   },
+   {
+    "t": "Humbert – Les Pédaliacées de Madagascar",
+    "u": "https://archive.org/download/biostor-255663/biostor-255663.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Uncarina",
+  "nom": "roeoesliana",
+  "auteur": "W.Rauh",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Madagascar",
+   "Petites fleurs"
+  ],
+  "resume": "Arbuste caduc de 2 m au caudex irrégulier, endémique du sud-ouest de Madagascar ; il a les plus petites fleurs du genre, jaunes à cœur vert.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste caduc jusqu’à 2 m, caudex irrégulier à la base"
+   ],
+   [
+    "Fleur",
+    "Jaune vif à gorge verte, les plus petites du genre"
+   ],
+   [
+    "Fruit",
+    "Capsule de 3,5 à 5 cm à crochets en harpon"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest de Madagascar (Toliara, district de Tolanaro)",
+   "altitude": "100 à 500 m",
+   "milieu": "",
+   "points": [
+    [
+     46.9,
+     -25.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Proche d’U. decaryi et d’U. grandidieri.",
+  "sources": [
+   {
+    "t": "Llifle – Uncarina roeoesliana",
+    "u": "https://llifle.com/Encyclopedia/TREES/Family/Pedaliaceae/31008/Uncarina_roeoesliana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

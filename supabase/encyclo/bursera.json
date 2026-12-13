@@ -1,0 +1,122 @@
+[
+ {
+  "genre": "Bursera",
+  "nom": "microphylla",
+  "auteur": "A.Gray 1861",
+  "ex_genre": "",
+  "couleur": "#c5643a",
+  "badges": [
+   "Arbre éléphant",
+   "Sonora"
+  ],
+  "resume": "L’« arbre éléphant » : petit arbre au tronc épaissi semi-succulent, aux branches courtes et à la sève aromatique, du désert de Sonora.",
+  "botanique": [
+   [
+    "Port",
+    "Grand arbuste ou petit arbre, tronc épaissi"
+   ],
+   [
+    "Réserve",
+    "Eau stockée dans les tissus du tronc et des grosses branches"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Désert de Sonora : Arizona, Basse-Californie, Sonora",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -112.1,
+     33.3
+    ],
+    [
+     -113.0,
+     28.0
+    ],
+    [
+     -111.5,
+     29.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Famille de l’encens et de la myrrhe (Burseraceae). Les populations de Phoenix sont la limite nord de l’espèce.",
+  "sources": [
+   {
+    "t": "Arizona-Sonora Desert Museum – Burseraceae",
+    "u": "https://desertmuseum.org/books/nhsd_burseraceae.php"
+   },
+   {
+    "t": "Wikipédia (en) – Bursera microphylla",
+    "u": "https://www.wikipedia.org/wiki/Bursera_microphylla"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Bursera",
+  "nom": "fagaroides",
+  "auteur": "(Kunth) Engl. 1883",
+  "ex_genre": "",
+  "couleur": "#c5643a",
+  "badges": [
+   "Copal",
+   "Mexique"
+  ],
+  "resume": "Copal parfumé : arbuste ou arbre aromatique répandu au Mexique, du Sonora à l’Oaxaca, jusqu’au sud de l’Arizona ; feuilles froissées au parfum de Zanthoxylum.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Folioles plus longues et étroites que chez B. microphylla, odorantes au froissement"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud de l’Arizona et Mexique (Sonora à Oaxaca)",
+   "altitude": "",
+   "milieu": "Milieux secs et rocailleux, biome tropical à saison sèche",
+   "points": [
+    [
+     -110.9,
+     31.5
+    ],
+    [
+     -110.9,
+     29.1
+    ],
+    [
+     -100.4,
+     20.6
+    ],
+    [
+     -96.7,
+     17.1
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Elaphrium fagaroides Kunth ; Bursera obovata ; B. schaffneri",
+  "classement": "Décrit par Kunth en 1824 sur du matériel de Querétaro. Se multiplie facilement par graines ou boutures.",
+  "sources": [
+   {
+    "t": "POWO – Bursera fagaroides",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30045017-2"
+   },
+   {
+    "t": "Wikipédia (en) – Bursera fagaroides",
+    "u": "https://www.wikipedia.com/wiki/Bursera_fagaroides"
+   },
+   {
+    "t": "University of Arizona Arboretum – Bursera fagaroides",
+    "u": "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=1294"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

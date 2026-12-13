@@ -1,0 +1,94 @@
+[
+ {
+  "genre": "Jatropha",
+  "nom": "podagrica",
+  "auteur": "Hook. 1848",
+  "ex_genre": "",
+  "couleur": "#e0402e",
+  "badges": [
+   "Plante de la goutte",
+   "Caudex",
+   "Toxique"
+  ],
+  "resume": "La « plante de la goutte » : arbuste à caudex court et noueux, aux grandes feuilles peltées lobées et aux petites fleurs rouge corail en cymes terminales.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste de 1 à 2 m (souvent moins de 1 m en culture), caudex jusqu’à environ 30 cm"
+   ],
+   [
+    "Tiges",
+    "Charnues, noueuses, tordues, à cicatrices hérissées"
+   ],
+   [
+    "Feuilles",
+    "Peltées, coriaces, profondément lobées (3–5), jusqu’à 30 cm, caduques"
+   ],
+   [
+    "Fleur",
+    "Petite, rouge corail, en cymes longuement pédonculées à pédicelles rouges"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Du sud du Mexique (Chiapas, Oaxaca, Veracruz) au Nicaragua",
+   "altitude": "",
+   "milieu": "Biome tropical à saison sèche",
+   "points": [
+    [
+     -92.6,
+     16.7
+    ],
+    [
+     -96.7,
+     17.1
+    ],
+    [
+     -96.9,
+     19.5
+    ],
+    [
+     -90.5,
+     14.6
+    ],
+    [
+     -87.2,
+     14.1
+    ],
+    [
+     -86.3,
+     12.1
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Peu rustique (H1B selon la RHS) : à garder au chaud.",
+   "plus": [
+    "Toxique : porter des gants (RHS)."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Souvent confondu en herbier avec J. platyphylla du Mexique, aux feuilles peltées comparables. Plante nocive si ingérée.",
+  "sources": [
+   {
+    "t": "POWO – Jatropha podagrica",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:350415-1"
+   },
+   {
+    "t": "Dehgan (2012), Flora Neotropica – Jatropha podagrica",
+    "u": "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=20441"
+   },
+   {
+    "t": "NTBG – Jatropha podagrica",
+    "u": "https://ntbg.org/database/plants/detail/jatropha-podagrica"
+   },
+   {
+    "t": "RHS – Jatropha podagrica",
+    "u": "https://www.rhs.org.uk/plants/116612/wd/details"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

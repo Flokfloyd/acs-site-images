@@ -1,0 +1,138 @@
+[
+ {
+  "genre": "Dorstenia",
+  "nom": "gigas",
+  "auteur": "Schweinf. ex Balf.f. 1884",
+  "ex_genre": "",
+  "couleur": "#9bb35a",
+  "badges": [
+   "Figuier de Socotra",
+   "Endémique"
+  ],
+  "resume": "Le « figuier de Socotra », de la famille du figuier : un tronc renflé en bouteille et des feuilles larges aux nervures creusées ; le géant du genre, comme l’indique son nom.",
+  "botanique": [
+   [
+    "Tronc",
+    "Caudex en bouteille"
+   ],
+   [
+    "Feuilles",
+    "Larges, gaufrées, aux nervures profondes, en bout de rameaux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique de l’île de Socotra",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     53.9,
+     12.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Décrit par Schweinfurth. Supporte mal les excès prolongés de chaleur ou de froid en culture.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Dorstenia gigas",
+    "u": "https://en.wikipedia.org/wiki/Dorstenia_gigas"
+   },
+   {
+    "t": "UC Davis Botanical Conservatory – Dorstenia",
+    "u": "https://conservatory.ucdavis.edu/collections/arid/dorstenia"
+   },
+   {
+    "t": "Llifle – Dorstenia gigas",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Moraceae/16420/Dorstenia_gigas"
+   },
+   {
+    "t": "World of Succulents – Dorstenia",
+    "u": "https://worldofsucculents.com/grow-care-dorstenia/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Dorstenia",
+  "nom": "foetida",
+  "auteur": "(Forssk.) Schweinf. 1896",
+  "ex_genre": "",
+  "couleur": "#9bb35a",
+  "badges": [
+   "Caudex",
+   "Très variable"
+  ],
+  "resume": "Petite succulente de la famille du figuier, au tronc conique vert foncé à acajou ; espèce très variable, la plus courante du genre en culture.",
+  "botanique": [
+   [
+    "Tronc",
+    "Conique, vert foncé à acajou, jusqu’à 15 cm de diamètre et 30–40 cm de haut, écorce qui pèle"
+   ],
+   [
+    "Port",
+    "Sous-arbrisseau ramifié ou non"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique de l’Est (Éthiopie, Érythrée, Somalie, Kenya, Tanzanie…) et péninsule arabique (Arabie saoudite, Yémen, Oman)",
+   "altitude": "",
+   "milieu": "Brousse succulente caducifoliée, lieux ouverts, affleurements rocheux",
+   "points": [
+    [
+     38.7,
+     9.0
+    ],
+    [
+     45.3,
+     2.0
+    ],
+    [
+     37.9,
+     -0.5
+    ],
+    [
+     35.7,
+     -6.2
+    ],
+    [
+     44.2,
+     15.4
+    ],
+    [
+     54.1,
+     17.0
+    ],
+    [
+     42.5,
+     18.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Kosaria foetida",
+  "classement": "À Oman, ses tubercules sont cuits et consommés.",
+  "sources": [
+   {
+    "t": "POWO – Dorstenia foetida",
+    "u": "https://powo.science.kew.org/taxon/851554-1"
+   },
+   {
+    "t": "Wikipédia (en) – Dorstenia foetida",
+    "u": "https://www.wikipedia.com/wiki/Dorstenia_foetida"
+   },
+   {
+    "t": "Llifle – Dorstenia foetida",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Moraceae/11249/Kosaria_foetida"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
