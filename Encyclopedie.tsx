@@ -121,6 +121,27 @@ function CarteEspece({ pts, obs, encre, vert, o }: { pts: [number, number][]; ob
     )
 }
 
+// nombre de fiches détaillées publiées par genre (page d'entrée)
+let cacheNb: Record<string, number> | null = null
+function useNbFiches() {
+    const [nb, setNb] = React.useState<Record<string, number> | null>(cacheNb)
+    React.useEffect(() => {
+        if (cacheNb) return
+        const c = sb(); if (!c) return
+        ;(async () => {
+            const t: Record<string, number> = {}
+            for (let i = 0; ; i += 1000) {
+                const { data, error } = await c.from("fiches_especes").select("genre").eq("publie", true).range(i, i + 999)
+                if (error || !data) break
+                for (const r of data as any[]) t[r.genre] = (t[r.genre] || 0) + 1
+                if (data.length < 1000) break
+            }
+            cacheNb = t; setNb(t)
+        })()
+    }, [])
+    return nb
+}
+
 export default function Encyclopedie({ donnees, outils, genreInitial, especeInitiale, email, auteur, onFermer, encre = "#1d1612", vert = "#4a7a36", etroit = false, large = true }: {
     donnees: DonneesCarte; outils: Outils; genreInitial?: string | null; especeInitiale?: string | null; email: string; auteur?: string | null; onFermer: () => void; encre?: string; vert?: string; etroit?: boolean; large?: boolean
 }) {
@@ -128,8 +149,10 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     if (!clair) { encre = "#f6f0e6"; vert = "#9bbd8a" }
     const { GENRES, LODE, AUTRES, CULTURE, BOTA, FICHE_COMME, famille } = donnees
     const MELANGES_SUBSTRAT = outils.MELANGES
-    const defaut = GENRES.find((x) => x.n === genreInitial)?.n || "Acanthocalycium"
-    const [genre, setGenre] = React.useState<string>(defaut)
+    const defaut = GENRES.find((x) => x.n === genreInitial)?.n || null
+    const [genre, setGenre] = React.useState<string | null>(defaut)
+    const [cat, setCat] = React.useState<string>("Tous")
+    const nbFiches = useNbFiches()
     const [esp, setEsp] = React.useState<string | null>(especeInitiale || null)
     const [q, setQ] = React.useState("")
     const [suggOuv, setSuggOuv] = React.useState(false)
@@ -137,12 +160,12 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     const [mes, setMes] = React.useState<Set<string>>(new Set())
     const haut = React.useRef<HTMLDivElement>(null), ficheRef = React.useRef<HTMLDivElement>(null)
     React.useEffect(() => { if (email) chargerMaCollection(email).then(setMes) }, [email])
-    React.useEffect(() => { try { history.replaceState(null, "", `#encyclopedie-${genre}${esp ? "-" + epithete(esp).replace(/\s+/g, "_") : ""}`) } catch (e) {} }, [genre, esp])
+    React.useEffect(() => { try { history.replaceState(null, "", !genre ? "#encyclopedie" : `#encyclopedie-${genre}${esp ? "-" + epithete(esp).replace(/\s+/g, "_") : ""}`) } catch (e) {} }, [genre, esp])
     const fiches = useFiches(genre)
     const g = GENRES.find((x) => x.n === genre)!
-    const ref = CULTURE[genre] || BOTA[genre] ? genre : FICHE_COMME[genre] || genre
+    const ref = !genre ? "" : CULTURE[genre] || BOTA[genre] ? genre : FICHE_COMME[genre] || genre
     const cul = CULTURE[ref], bot = BOTA[ref]
-    const listeGenre = LODE[genre]?.[3] ? LODE[genre][3].split("|") : AUTRES[genre] ? AUTRES[genre][1].split("|") : []
+    const listeGenre = !genre ? [] : LODE[genre]?.[3] ? LODE[genre][3].split("|") : AUTRES[genre] ? AUTRES[genre][1].split("|") : []
     const especes = React.useMemo(() => {
         const vus = new Map<string, { nom: string; ex: string; f?: FicheEspece }>()
         for (const s of listeGenre) { const n = epithete(s); const ex = (s.match(/\((.*)\)\s*$/) || [])[1] || ""; vus.set(sansAccent(n), { nom: n, ex }) }
@@ -167,7 +190,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
 
     const qq = sansAccent(q.trim())
     const sugg = qq ? GENRES.filter((x) => sansAccent(x.n).startsWith(qq) || sansAccent(x.n).includes(qq)).slice(0, 8) : []
-    const allerGenre = (n: string) => { setGenre(n); setEsp(null); setQ(""); setSuggOuv(false); setQEsp(""); haut.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }) }
+    const allerGenre = (n: string | null) => { setGenre(n); setEsp(null); setQ(""); setSuggOuv(false); setQEsp(""); haut.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }) }
     const ouvrirEsp = (n: string) => { setEsp(n); if (etroit) setTimeout(() => ficheRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 30) }
 
     const etiq = (t: string) => <div style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: 1.4, textTransform: "uppercase", color: vert }}>{t}</div>
@@ -191,6 +214,10 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     const tete = (
         <div style={{ background: bandeau, borderBottom: `1px solid ${trait}`, padding: etroit ? "20px 16px" : "28px 28px 26px", display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0,1.5fr) minmax(0,1fr)", gap: etroit ? 18 : 32, alignItems: "end" }}>
             <div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 20px", marginBottom: 14, fontSize: 13.5, fontWeight: 500 }}>
+                    <button onClick={() => allerGenre(null)} style={{ all: "unset", cursor: "pointer", color: encre }}>← Tous les genres</button>
+                    <a href={`/cultiver#carte-${genre}`} style={{ color: vert, textDecoration: "none" }}>Voir sur la carte →</a>
+                </div>
                 <div style={{ fontSize: 13, opacity: 0.7, marginBottom: 6 }}><span style={{ color: vert, fontWeight: 500 }}>{g?.c === "Succulentes" ? famille(genre) || "Succulentes" : g?.c}</span>{g?.pays?.length ? ` · ${g.pays.join(", ")}` : ""}</div>
                 <h2 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? 38 : 52, lineHeight: 1.05, margin: 0 }}>{genre}</h2>
                 {g?.note ? <p style={{ fontSize: 16, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "62ch" }}>{g.note}</p> : null}
@@ -314,6 +341,41 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
         }
     }
 
+    // ----- page d'entrée : tous les genres, de A à Z -----
+    const CATS = ["Tous", ...Array.from(new Set(GENRES.map((x) => x.c)))]
+    const tous = GENRES.filter((x) => cat === "Tous" || x.c === cat).slice().sort((a, b) => a.n.localeCompare(b.n, "fr"))
+    const lettres: [string, typeof tous][] = []
+    for (const x of tous) { const l = sansAccent(x.n).charAt(0).toUpperCase(); const d = lettres[lettres.length - 1]; if (d && d[0] === l) d[1].push(x); else lettres.push([l, [x]]) }
+    const colonnes = etroit ? 1 : large ? 3 : 2
+    const accueil = !genre ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: etroit ? 16 : 22 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 18px", alignItems: "center", justifyContent: "space-between", borderTop: `1px solid ${trait}`, paddingTop: 14 }}>
+                <div role="tablist" aria-label="Catégories" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {CATS.map((c) => <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 13.5, fontWeight: 500, padding: "6px 12px", border: `1px solid ${cat === c ? encre : trait2}`, background: cat === c ? encre : "transparent", color: cat === c ? fondFiche : encre }}>{c}</button>)}
+                </div>
+                <span style={{ fontSize: 13, opacity: 0.65 }}>{tous.length} genres · {Object.values(nbFiches || {}).reduce((a, b) => a + b, 0) || "…"} fiches d’espèces</span>
+            </div>
+            {!etroit && <nav aria-label="Lettres" style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>{lettres.map(([l]) => <a key={l} href={`#lettre-${l}`} onClick={(e) => { e.preventDefault(); document.getElementById(`lettre-${l}`)?.scrollIntoView({ behavior: "smooth", block: "start" }) }} style={{ fontFamily: serif, fontSize: 16, fontWeight: 600, padding: "2px 8px", color: vert, textDecoration: "none", border: `1px solid ${trait}` }}>{l}</a>)}</nav>}
+            {lettres.map(([l, xs]) => (
+                <section key={l} id={`lettre-${l}`} style={{ scrollMarginTop: 96 }}>
+                    <h2 style={{ fontFamily: serif, fontSize: 26, fontWeight: 600, margin: "0 0 8px", color: vert }}>{l}</h2>
+                    <div style={{ display: "grid", gridTemplateColumns: `repeat(${colonnes}, minmax(0,1fr))`, gap: 10 }}>
+                        {xs.map((x) => { const n = nbFiches?.[x.n] || 0; return (
+                            <div key={x.n} style={{ border: `1px solid ${trait}`, background: fondFiche, padding: "12px 14px", display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
+                                <button onClick={() => allerGenre(x.n)} style={{ all: "unset", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+                                    <span style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: 20, lineHeight: 1.15 }}>{x.n}</span>
+                                    <span style={{ fontSize: 11.5, fontWeight: 600, color: n ? vert : encre, opacity: n ? 1 : 0.5, whiteSpace: "nowrap" }}>{n ? `${n} fiche${n > 1 ? "s" : ""}` : x.c === "Succulentes" ? famille(x.n) || "Succulente" : x.c}</span>
+                                </button>
+                                {x.note ? <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5, opacity: 0.85 }}>{x.note}</p> : null}
+                                <div style={{ display: "flex", gap: 16, marginTop: "auto", paddingTop: 4, fontSize: 12.5, fontWeight: 500 }}>
+                                    <button onClick={() => allerGenre(x.n)} style={{ all: "unset", cursor: "pointer", color: encre }}>Ouvrir le genre</button>
+                                    <a href={`/cultiver#carte-${x.n}`} style={{ color: vert, textDecoration: "none" }}>Sur la carte →</a>
+                                </div>
+                            </div>) })}
+                    </div>
+                </section>))}
+        </div>) : null
+
     return (
         <div ref={haut} style={{ fontFamily: sans, color: encre, display: "flex", flexDirection: "column", gap: etroit ? 16 : 22, scrollMarginTop: 90 }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: etroit ? "18px 10px" : "16px 24px", alignItems: "flex-end", justifyContent: "space-between" }}>
@@ -332,13 +394,14 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                 </div>
                 </div>
             </div>
+            {!genre ? accueil : <>
             <div style={{ border: `1px solid ${trait}`, background: fondFiche }}>
                 {tete}
             </div>
             <div style={{ display: "grid", gridTemplateColumns: etroit ? "1fr" : "280px minmax(0,1fr)", gap: etroit ? 18 : 26 }}>
                 {liste}
                 <article ref={ficheRef} style={{ minWidth: 0, scrollMarginTop: 90 }}>{ficheVue}</article>
-            </div>
+            </div></>}
             <p style={{ margin: 0, fontSize: 12, lineHeight: 1.55, opacity: 0.6 }}>Fiches rédigées par l’ACS à partir des sources citées : les faits (tailles, altitudes, températures) en sont repris, les textes sont les nôtres. Photos et observations : iNaturalist, sous les licences indiquées par leurs auteurs.</p>
         </div>
     )

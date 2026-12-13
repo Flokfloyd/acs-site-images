@@ -1471,6 +1471,15 @@ export default function CarteMonde(props) {
     const visibles = GENRES.filter((g) => (cat === "Tous" || g.c === cat) && (cat !== "Succulentes" || !fam || famille(g.n) === fam) && correspond(g))
     const g = GENRES.find((x) => x.n === sel) || null
     const choisir = (n: string) => { setSel((s) => (s === n ? null : n)); setSuggOuv(false) }
+    // lien direct depuis l'encyclopédie : /cultiver#carte-Genre ouvre la fiche du genre sur la carte
+    const hashLu = React.useRef(false)
+    React.useEffect(() => {
+        if (hashLu.current || typeof location === "undefined") return
+        const m = location.hash.match(/^#carte-(.+)$/); if (!m) return
+        const n = decodeURIComponent(m[1]); if (!GENRES.some((x) => x.n === n)) return
+        hashLu.current = true; setSel(n)
+        setTimeout(() => ref.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 120)
+    }, [GENRES])
     const r = etroit ? (visibles.length > 120 ? 4.2 : 5) : visibles.length > 120 ? 3.5 : 4.4
     // ---- Vue zoomable (molette, pincement, glisser, boutons + / −)
     const BX = 0, BY = -16, BW = 1000, BH = 466
@@ -1819,11 +1828,11 @@ export default function CarteMonde(props) {
                 </div>
             </div>
             {carte}
-            <div style={{ display: "flex", flexDirection: etroit ? "column" : "row", gap: etroit ? 28 : 48, alignItems: membre && !etroit ? "stretch" : "flex-start", marginTop: etroit ? 0 : 8 }}>
+            <div style={{ display: "flex", flexDirection: etroit ? "column" : "row", gap: etroit ? 28 : 48, alignItems: !etroit ? "stretch" : "flex-start", marginTop: etroit ? 0 : 8 }}>
                 <div style={{ flex: etroit ? "none" : "1 1 0", width: etroit ? "100%" : undefined, minWidth: 0 }}><div style={{ position: etroit || !tient ? "static" : "sticky", top: 96 }}>{fiche}</div></div>
                 <div style={{ flex: etroit ? "none" : "1.25 1 0", width: etroit ? "100%" : undefined, minWidth: 0, display: "flex", flexDirection: "column" }}>{liste}
-                    {membre && <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "auto", paddingTop: 18 }}>
-                        <a href={`/encyclopedie#encyclopedie-${sel}`}
+                    {<div style={{ display: "flex", justifyContent: "flex-end", marginTop: "auto", paddingTop: 18 }}>
+                        <a href={sel ? `/encyclopedie#encyclopedie-${sel}` : "/encyclopedie"}
                             style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", fontFamily: sans, fontSize: 14, fontWeight: 600, padding: "11px 18px", background: encre, color: fond, width: etroit ? "100%" : "auto", textAlign: "center", textDecoration: "none" }}>Accéder à l’encyclopédie →</a>
                     </div>}
                 </div>
