@@ -57,6 +57,15 @@ type PhotoStock = { u: string; c: string; l: string; t: number }
 let stockPromesse: Promise<Record<string, PhotoStock>> | null = null
 const chargerStock = () => stockPromesse ||= fetch("https://raw.githubusercontent.com/Flokfloyd/acs-site-images/espace-membre/supabase/encyclo/photos-inat.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
 if (typeof window !== "undefined") chargerStock()
+// textes des genres (une phrase pour l'accueil, quelques lignes pour la page du genre), rédigés par l'ACS d'après Lodé
+type TexteGenre = { court?: string; long?: string }
+let textesPromesse: Promise<Record<string, TexteGenre>> | null = null
+const chargerTextes = () => textesPromesse ||= fetch("https://raw.githubusercontent.com/Flokfloyd/acs-site-images/espace-membre/supabase/encyclo/genres-textes.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+function useTextesGenres() {
+    const [t, setT] = React.useState<Record<string, TexteGenre>>({})
+    React.useEffect(() => { chargerTextes().then(setT) }, [])
+    return t
+}
 
 // « (c) Jean Dupont, some rights reserved (CC BY-NC) » → « © Jean Dupont · CC BY-NC · iNaturalist »
 function creditCourt(a: string) {
@@ -215,6 +224,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     const [genre, setGenre] = React.useState<string | null>(defaut)
     const [cat, setCat] = React.useState<string>("Tous")
     const nbFiches = useNbFiches()
+    const textes = useTextesGenres()
     const [esp, setEsp] = React.useState<string | null>(especeInitiale || null)
     const [q, setQ] = React.useState("")
     const [suggOuv, setSuggOuv] = React.useState(false)
@@ -282,7 +292,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                 </div>
                 <div style={{ fontSize: 13, opacity: 0.7, marginBottom: 6 }}><span style={{ color: vert, fontWeight: 500 }}>{g?.c === "Succulentes" ? famille(genre) || "Succulentes" : g?.c}</span>{g?.pays?.length ? ` · ${g.pays.join(", ")}` : ""}</div>
                 <h2 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? 38 : 52, lineHeight: 1.05, margin: 0 }}>{genre}</h2>
-                {g?.note ? <p style={{ fontSize: 16, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "62ch" }}>{g.note}</p> : null}
+                {textes[genre]?.long ? <><p style={{ fontSize: 15.5, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "68ch" }}>{textes[genre].long}</p><p style={{ fontSize: 11.5, opacity: 0.6, margin: "6px 0 0" }}>D’après Lodé, Taxonomie des Cactaceae (texte de l’ACS).</p></> : g?.note ? <p style={{ fontSize: 16, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "62ch" }}>{g.note}</p> : null}
             </div>
             {faits.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", border: `1px solid ${trait}`, background: fondFiche }}>
                 {faits.map(([k, v], i) => <div key={k} style={{ padding: "9px 12px", borderRight: i % 2 === 0 ? `1px solid ${trait}` : "none", borderBottom: i < faits.length - (faits.length % 2 === 0 ? 2 : 1) ? `1px solid ${trait}` : "none" }}>
@@ -439,7 +449,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                                     <span style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: 20, lineHeight: 1.15 }}>{x.n}</span>
                                     <span style={{ fontSize: 11.5, fontWeight: 600, whiteSpace: "nowrap" }}>{(() => { const ne = LODE[x.n]?.[3] ? LODE[x.n][3].split("|").length : AUTRES[x.n] ? AUTRES[x.n][1].split("|").length : 0; return <><span style={{ opacity: 0.5 }}>{ne ? `${ne} espèce${ne > 1 ? "s" : ""}` : x.c === "Succulentes" ? famille(x.n) || "Succulente" : x.c}</span>{n ? <span style={{ color: vert }}>{` · ${n} fiche${n > 1 ? "s" : ""}`}</span> : null}</> })()}</span>
                                 </button>
-                                {x.note ? <button onClick={() => allerGenre(x.n)} style={{ all: "unset", cursor: "pointer", fontSize: 13.5, lineHeight: 1.5, opacity: 0.85, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" } as any}>{x.note}</button> : null}
+                                {textes[x.n]?.court || x.note ? <button onClick={() => allerGenre(x.n)} style={{ all: "unset", cursor: "pointer", fontSize: 13.5, lineHeight: 1.5, opacity: 0.85, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" } as any}>{textes[x.n]?.court || x.note}</button> : null}
                                 <div style={{ display: "flex", gap: 16, marginTop: "auto", paddingTop: 4, fontSize: 12.5, fontWeight: 500 }}>
                                     <button onClick={() => allerGenre(x.n)} style={{ all: "unset", cursor: "pointer", color: encre }}>Ouvrir le genre</button>
                                     <a href={`/cultiver#carte-${x.n}`} style={{ color: vert, textDecoration: "none" }}>Sur la carte →</a>
