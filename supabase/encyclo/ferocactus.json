@@ -1,0 +1,3200 @@
+[
+ {
+  "genre": "Ferocactus",
+  "nom": "acanthodes",
+  "auteur": "(Lem.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Grand cierge",
+   "Épines rouges à jaunes",
+   "Désert"
+  ],
+  "resume": "Le grand Ferocactus des déserts de Californie et d’Arizona : globuleux dans sa jeunesse puis colonnaire, il peut atteindre 2 m, armé de centrales aplaties et annelées, du gris clair au rouge ou au jaune.",
+  "botanique": [
+   [
+    "Port",
+    "Généralement solitaire ; globuleux jeune, puis colonne jusqu’à 2 m (exceptionnellement 3 m) pour 30 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "Environ 2,5 cm de haut, tuberculées"
+   ],
+   [
+    "Épines",
+    "Une centrale principale de 7 à 15 cm, dirigée vers le bas, plus ou moins crochue, et trois centrales auxiliaires de 5 à 7,5 cm disposées en croix ; aplaties, annelées, du gris clair au rouge ou au jaune, noircissant avec l’âge"
+   ],
+   [
+    "Fleur",
+    "Jaune, souvent teintée de rouge, 4 à 6 cm, au sommet, en mai-juin"
+   ],
+   [
+    "Fruit",
+    "Charnu, écailleux, jaune ou jaune verdâtre, environ 5 × 2,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest des États-Unis (Californie, Arizona, Nevada, Utah) et nord-ouest du Mexique (Basse-Californie, Sonora)",
+   "altitude": "0 à 1 750 m",
+   "milieu": "Piémonts graveleux ou rocheux, parois de canyons, cônes de déjection, bords d’oueds ; souvent sur les pentes exposées au sud",
+   "points": [
+    [
+     -116.4,
+     33.3
+    ],
+    [
+     -115.5,
+     33.9
+    ],
+    [
+     -113.6,
+     32.9
+    ],
+    [
+     -112.3,
+     33.5
+    ],
+    [
+     -115.1,
+     36.1
+    ],
+    [
+     -113.6,
+     37.1
+    ],
+    [
+     -115.6,
+     31.0
+    ],
+    [
+     -113.8,
+     31.6
+    ]
+   ]
+  },
+  "culture": {
+   "eau": "Régulier en été en laissant sécher, sec en hiver",
+   "hiver": "Repos frais et sec, indispensable à la floraison",
+   "froid": "Demande une protection légère contre le gel ; supporte un gel léger occasionnel (Llifle).",
+   "multi": "Semis uniquement",
+   "plus": [
+    "Fleurit à partir de 15 à 18 cm de diamètre."
+   ]
+  },
+  "synonymes": "Ferocactus cylindraceus ; Echinocactus acanthodes ; Echinocactus viridescens var. cylindraceus",
+  "classement": "Lodé retient le nom acanthodes ; POWO et la plupart des auteurs américains utilisent Ferocactus cylindraceus.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus cylindraceus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10102/Ferocactus_cylindraceus"
+   },
+   {
+    "t": "Llifle – Ferocactus acanthodes",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10113/Ferocactus_acanthodes"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "acanthodes subsp. eastwoodiae",
+  "auteur": "(L.D.Benson) Lodé 2013",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Épines paille",
+   "Arizona"
+  ],
+  "resume": "Forme d’Arizona central au port colonnaire, dont les épines denses, jaunâtres à couleur paille, masquent en partie la tige.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, cylindrique, de court à haut, jusqu’à 3 m pour 30 cm de diamètre"
+   ],
+   [
+    "Épines",
+    "Denses, jaunâtres à couleur paille, cachant en partie la tige"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis : Arizona central (comté de Pinal) et canyon de Havasupai, en bordure du Grand Canyon",
+   "altitude": "",
+   "milieu": "Deux petites stations désertiques très éloignées l’une de l’autre",
+   "points": [
+    [
+     -111.2,
+     33.0
+    ],
+    [
+     -112.7,
+     36.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus cylindraceus subsp. eastwoodiae ; F. acanthodes var. eastwoodiae ; F. eastwoodiae",
+  "classement": "Sous-espèce d’acanthodes pour Lodé (2013) ; rattachée à cylindraceus par N.P. Taylor.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus cylindraceus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10102/Ferocactus_cylindraceus"
+   },
+   {
+    "t": "Llifle – Ferocactus cylindraceus subsp. eastwoodiae",
+    "u": "https://mail.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/13964/Ferocactus_cylindraceus_subs._eastwoodiae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "acanthodes subsp. lecontei",
+  "auteur": "(Engelm.) Lodé",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Centrales droites",
+   "Rustique au sec"
+  ],
+  "resume": "Forme d’altitude moyenne aux centrales droites, non tordues et non crochues, souvent plaquées contre la tige.",
+  "botanique": [
+   [
+    "Épines",
+    "Centrales de 5 à 7 cm, ni tordues ni crochues, souvent appliquées contre la tige"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis : sud du Nevada, sud-ouest de l’Utah, sud de la Californie et une grande partie de l’Arizona",
+   "altitude": "700 à 1 500 m",
+   "milieu": "",
+   "points": [
+    [
+     -115.0,
+     36.0
+    ],
+    [
+     -113.6,
+     37.1
+    ],
+    [
+     -116.0,
+     34.0
+    ],
+    [
+     -112.0,
+     34.5
+    ],
+    [
+     -110.9,
+     32.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus cylindraceus subsp. lecontei ; Echinocactus lecontei ; F. acanthodes var. lecontei",
+  "classement": "Sous-espèce d’acanthodes pour Lodé ; de cylindraceus pour N.P. Taylor.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus cylindraceus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10102/Ferocactus_cylindraceus"
+   },
+   {
+    "t": "Llifle – Ferocactus lecontei",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/13971/Ferocactus_lecontei"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "acanthodes subsp. rostii",
+  "auteur": "(Britton & Rose) Lodé",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Épines dorées",
+   "Colonnaire"
+  ],
+  "resume": "Forme colonnaire à tige plus fine que le type et aux épines plus arquées, qui blanchissent puis deviennent dorées à maturité.",
+  "botanique": [
+   [
+    "Port",
+    "Colonnes jusqu’à 3 m pour 30 cm de diamètre, tige plus fine que le type"
+   ],
+   [
+    "Épines",
+    "Plus arquées, devenant dorées à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Indiquée de Californie par Llifle",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -116.2,
+     33.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus rostii ; F. acanthodes var. rostii ; Echinocactus rostii",
+  "classement": "Sous-espèce pour Lodé ; Llifle la range parmi les synonymes de cylindraceus.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus cylindraceus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10102/Ferocactus_cylindraceus"
+   },
+   {
+    "t": "Llifle – Ferocactus rostii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10106/Ferocactus_rostii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "alamosanus",
+  "auteur": "(Britton & Rose) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#d9c24a",
+  "badges": [
+   "Épines jaunes",
+   "Sonora"
+  ],
+  "resume": "Ferocactus du nord-ouest mexicain, globuleux aplati à courtement colonnaire, entièrement armé d’épines jaunes, aux fleurs jaune verdâtre.",
+  "botanique": [
+   [
+    "Port",
+    "Le plus souvent solitaire ; globuleux aplati à courtement colonnaire, au moins 30 cm de diamètre, jusqu’à 1 m de haut"
+   ],
+   [
+    "Côtes",
+    "12 à 20, étroites, à arête vive ou arrondie (environ 20 chez la sous-espèce type)"
+   ],
+   [
+    "Épines",
+    "Toutes jaunes ; une centrale jusqu’à 6 cm, anguleuse, un peu aplatie ; en général 8 radiales de 3 à 4 cm"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, jaune verdâtre, jusqu’à 4,5 × 3,5 cm"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, jaune, jusqu’à 4 cm, s’ouvrant par un pore basal"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Sonora (région d’Álamos), Chihuahua, Durango",
+   "altitude": "",
+   "milieu": "Forêt décidue",
+   "points": [
+    [
+     -108.9,
+     27.0
+    ],
+    [
+     -108.4,
+     27.6
+    ],
+    [
+     -107.5,
+     26.5
+    ],
+    [
+     -106.5,
+     25.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus alamosanus ; Ferocactus pottsii var. alamosanus ; Parrycactus alamosanus",
+  "classement": "Espèce de Britton & Rose (1913, puis 1922). Épithète tirée d’Álamos, localité type. Quasi menacée (UICN).",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (de) – Ferocactus alamosanus",
+    "u": "https://de.wikipedia.org/wiki/Ferocactus_alamosanus"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus alamosanus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_alamosanus"
+   },
+   {
+    "t": "Llifle – Ferocactus alamosanus",
+    "u": "https://llifle.net/Encyclopedia/CACTI/Family/Cactaceae/1694/Ferocactus_alamosanus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "alamosanus subsp. reppenhagenii",
+  "auteur": "(G.Unger) N.P.Taylor 1998",
+  "ex_genre": "",
+  "couleur": "#d9c24a",
+  "badges": [
+   "Presque cierge",
+   "Michoacán"
+  ],
+  "resume": "La forme du sud-ouest mexicain, à environ 1 000 km du type : tige plus étroite, presque cierge chez les vieux sujets, à côtes moins nombreuses et plus arrondies.",
+  "botanique": [
+   [
+    "Port",
+    "Peu épais, presque cierge chez les vieilles plantes, de 70 à 100 cm"
+   ],
+   [
+    "Côtes",
+    "12 à 18, plus arrondies que chez le type ; aréoles se rejoignant"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Michoacán, Colima, Jalisco, Guerrero, Oaxaca",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -102.6,
+     18.9
+    ],
+    [
+     -103.7,
+     19.2
+    ],
+    [
+     -104.0,
+     20.0
+    ],
+    [
+     -101.5,
+     18.0
+    ],
+    [
+     -97.5,
+     17.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus reppenhagenii ; Parrycactus reppenhagenii",
+  "classement": "Sous-espèce pour N.P. Taylor ; Cactus Art et Llifle la traitent comme espèce, en raison de la distance entre les deux aires.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus reppenhagenii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1707/Ferocactus_reppenhagenii"
+   },
+   {
+    "t": "Llifle – Ferocactus alamosanus",
+    "u": "https://llifle.net/Encyclopedia/CACTI/Family/Cactaceae/1694/Ferocactus_alamosanus"
+   },
+   {
+    "t": "Cactus Art – Ferocactus reppenhagenii",
+    "u": "https://cactus-art.biz/schede/FEROCACTUS/Ferocactus_reppenhagenii/Ferocactus_reppenhagenii/Ferocactus%20reppenhagenii.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "chrysacanthus",
+  "auteur": "(Orcutt) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e8b23a",
+  "badges": [
+   "Épines dorées",
+   "Endémique insulaire",
+   "Menacé"
+  ],
+  "resume": "Endémique de l’île de Cèdres, au large de la Basse-Californie : un Ferocactus de taille modeste, à centrales épaisses et tordues, dorées ou parfois rouges, sur des radiales fines et blanches.",
+  "botanique": [
+   [
+    "Port",
+    "Généralement solitaire, rarement jusqu’à 6 têtes ; globuleux à cylindrique, jusqu’à 30 (40) cm de diamètre et 90 (100) cm de haut, vert grisâtre mat"
+   ],
+   [
+    "Côtes",
+    "13 à 22, tuberculées"
+   ],
+   [
+    "Épines",
+    "4 à 10 centrales épaisses, jusqu’à 10,5 cm, tordues et plus ou moins crochues, jaune d’or ou parfois rouges ; 4 à 12 radiales fines et blanches jusqu’à 5 cm"
+   ],
+   [
+    "Fleur",
+    "Près du sommet, jaune ou jaune brunâtre, parfois orange, 4,5 à 5 cm de diamètre, en été"
+   ],
+   [
+    "Fruit",
+    "Jaune, environ 3 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, Basse-Californie : île de Cèdres et île San Benito Ouest",
+   "altitude": "",
+   "milieu": "Climat insulaire chaud, peu pluvieux mais assez humide",
+   "points": [
+    [
+     -115.2,
+     28.2
+    ],
+    [
+     -115.6,
+     28.3
+    ]
+   ]
+  },
+  "culture": {
+   "sol": "Très drainant",
+   "hiver": "Au sec, vers 10 °C",
+   "froid": "Supporte un gel léger occasionnel (Llifle).",
+   "multi": "Semis ; souvent greffé jeune",
+   "plus": [
+    "Croissance assez lente."
+   ]
+  },
+  "synonymes": "Echinocactus chrysacanthus ; Ferocactus chrysacanthus f. rubrispinus",
+  "classement": "Espèce décrite par Orcutt en 1899 à partir d’un spécimen de l’île de Cèdres. En danger (UICN).",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus chrysacanthus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12323/Ferocactus_chrysacanthus"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus chrysacanthus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_chrysacanthus"
+   },
+   {
+    "t": "Cactus Art – Ferocactus chrysacanthus",
+    "u": "https://www.cactus-art.biz/schede/FEROCACTUS/Ferocactus_chrysacanthus/Ferocactus_chrysacanthus/Ferocactus_chrysacanthus.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "chrysacanthus subsp. grandiflorus",
+  "auteur": "(G.E.Linds.) N.P.Taylor 1998",
+  "ex_genre": "",
+  "couleur": "#c8402e",
+  "badges": [
+   "Fleur rouge"
+  ],
+  "resume": "La sous-espèce continentale de la péninsule de Vizcaíno, reconnaissable à ses fleurs rouges à rouge orangé.",
+  "botanique": [
+   [
+    "Fleur",
+    "Rouge à rouge orangé"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, Basse-Californie du Sud : péninsule de Vizcaíno",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -114.6,
+     27.6
+    ],
+    [
+     -114.0,
+     27.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus fordii var. grandiflorus ; Ferocactus grandiflorus",
+  "classement": "Sous-espèce reconnue par POWO, l’UICN et le New Cactus Lexicon.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus chrysacanthus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12323/Ferocactus_chrysacanthus"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus chrysacanthus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_chrysacanthus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "diguetii",
+  "auteur": "(F.A.C.Weber) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#c8402e",
+  "badges": [
+   "Géant",
+   "Endémique insulaire",
+   "Fleur rouge"
+  ],
+  "resume": "Le plus grand des Ferocactus : une colonne vert foncé de 2 à 4 m, endémique de quelques îles du golfe de Californie, aux fleurs rouge vif à orange.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux aplati jeune puis colonnaire ; en général 2 m, jusqu’à 4 m, pour 60 à 100 cm de diamètre ; vert foncé"
+   ],
+   [
+    "Côtes",
+    "25 à 35 chez l’adulte, jusqu’à 3 cm de haut, légèrement tuberculées"
+   ],
+   [
+    "Aréoles",
+    "Allongées, environ 1 × 2 cm, à laine fauve devenant gris crayeux"
+   ],
+   [
+    "Épines",
+    "4 à 8 par aréole dont une centrale ; jaune clair, parfois rougeâtres, subulées, non crochues, jusqu’à 7 cm"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, environ 4 cm, rouge vif à orange, de mars à mai"
+   ],
+   [
+    "Fruit",
+    "Jusqu’à 3 cm, sec à maturité, s’ouvrant par un pore basal"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : îles du golfe de Californie (Carmen, Santa Catalina, Cerralvo, Danzante, San Diego, Monserrate, Santa Cruz)",
+   "altitude": "",
+   "milieu": "Pentes graveleuses et collines rocheuses du désert de Sonora, avec Bursera microphylla et Pachycereus pringlei",
+   "points": [
+    [
+     -111.1,
+     25.95
+    ],
+    [
+     -110.78,
+     25.62
+    ],
+    [
+     -109.85,
+     24.25
+    ],
+    [
+     -111.25,
+     25.8
+    ],
+    [
+     -110.7,
+     25.2
+    ],
+    [
+     -111.0,
+     25.7
+    ]
+   ]
+  },
+  "culture": {
+   "sol": "Très drainant",
+   "hiver": "Au sec, vers 10 °C",
+   "froid": "Supporte un gel léger occasionnel (Cactus Art).",
+   "multi": "Semis uniquement",
+   "plus": [
+    "Lent à s’installer, puis pousse bien."
+   ]
+  },
+  "synonymes": "Echinocactus diguetii",
+  "classement": "Décrit en 1898 par F.A.C. Weber ; dédié à Léon Diguet, explorateur français. Lodé ne retient pas de sous-espèce (la forme carmenensis, plus petite, est parfois distinguée).",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Ferocactus diguetii",
+    "u": "https://cactus-art.biz/schede/FEROCACTUS/Ferocactus_diguetii/Ferocactus_diguetii/Ferocactus_diguetii.htm"
+   },
+   {
+    "t": "Llifle – Ferocactus diguetii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/16050/Ferocactus_diguetii"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus diguetii",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_diguetii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "echidne",
+  "auteur": "(DC.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e8d24a",
+  "badges": [
+   "Petite taille",
+   "Fleur citron"
+  ],
+  "resume": "Petit Ferocactus du centre-est mexicain, globuleux aplati, à côtes aiguës et épines jaune ambré, aux fleurs jaune citron ou verdâtre.",
+  "botanique": [
+   [
+    "Port",
+    "Le plus souvent solitaire ; subglobuleux à globuleux aplati, 12 à 35 cm de haut pour 12 à 20 (30) cm ; vert jaunâtre à vert grisâtre"
+   ],
+   [
+    "Côtes",
+    "13 à 21, aiguës, non tuberculées"
+   ],
+   [
+    "Aréoles",
+    "Espacées de 2,5 à 3 cm, jaunâtres et ovales"
+   ],
+   [
+    "Épines",
+    "Une centrale de 3 à 5 cm, jaune verdâtre à ambrée ; 7 (à 9) radiales plus courtes, ambrées puis grises"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, 2 à 4,5 cm, jaune citron ou jaune verdâtre, de fin de printemps en été"
+   ],
+   [
+    "Fruit",
+    "Globuleux à ovoïde, environ 3,5 × 1,5 cm, vert clair à blanc teinté de rose"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre-est du Mexique : Hidalgo, Querétaro, Guanajuato, San Luis Potosí, Nuevo León, Tamaulipas",
+   "altitude": "300 à 1 860 m (jusqu’à 2 400 m)",
+   "milieu": "Sols volcaniques et calcaires, entre matorral submontagnard et forêt tropicale décidue ; abondant dans la barranca de Metztitlán",
+   "points": [
+    [
+     -98.7,
+     20.6
+    ],
+    [
+     -99.4,
+     20.9
+    ],
+    [
+     -99.9,
+     20.7
+    ],
+    [
+     -100.8,
+     21.0
+    ],
+    [
+     -100.1,
+     22.1
+    ],
+    [
+     -100.0,
+     24.0
+    ],
+    [
+     -99.4,
+     23.5
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Au-dessus de 5 °C en repos",
+   "froid": "Brièvement vers -5 °C en repos, au sec (Llifle).",
+   "multi": "Semis uniquement"
+  },
+  "synonymes": "Echinocactus echidne ; Echinocactus dolichacanthus ; Parrycactus echidne",
+  "classement": "Décrit par de Candolle (1834) ; transféré dans Ferocactus en 1922. La forme rafaelensis (Sierra de Álvarez), à fleurs virant au rouge-violet, est rattachée au type.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus echidne",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1690/Ferocactus_echidne"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus echidne",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_echidne"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "echidne subsp. victoriensis",
+  "auteur": "(Rose) Lodé 2022",
+  "ex_genre": "",
+  "couleur": "#e8d24a",
+  "badges": [
+   "Centrales longues",
+   "Tamaulipas"
+  ],
+  "resume": "Forme de la région de Ciudad Victoria, plus cylindrique que le type et à centrales plus longues.",
+  "botanique": [
+   [
+    "Port",
+    "Subglobuleux à cylindrique, 30 à 100 cm, environ 20 (30) cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "13 à 21, aiguës"
+   ],
+   [
+    "Épines",
+    "Centrale de 4,5 à 10 cm, jaune verdâtre à ambrée"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, Tamaulipas : Ciudad Victoria et environs",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -99.15,
+     23.73
+    ],
+    [
+     -99.3,
+     23.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus victoriensis ; F. echidne var. victoriensis ; Echinocactus victoriensis",
+  "classement": "Combinaison de Lodé (2020, publiée 2022) ; variété pour G.E. Lindsay (1955).",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus victoriensis",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1706/Ferocactus_victoriensis"
+   },
+   {
+    "t": "Llifle – Ferocactus echidne",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1690/Ferocactus_echidne"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "emoryi",
+  "auteur": "(Engelm.) Orcutt",
+  "ex_genre": "",
+  "couleur": "#c8402e",
+  "badges": [
+   "Grand barril",
+   "Fleur rouge",
+   "Centrale crochue"
+  ],
+  "resume": "Grand Ferocactus solitaire du désert de Sonora, à centrale épaisse et crochue, aux fleurs rouges et aux fruits jaunes persistants.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ; globuleux jeune puis cylindre trapu de 30 à 90 cm (jusqu’à 2,5 m) pour 30 à 60 (100) cm"
+   ],
+   [
+    "Côtes",
+    "15 à 32, légèrement encochées au-dessus des aréoles"
+   ],
+   [
+    "Aréoles",
+    "Ovales, à laine brune, espacées de 2 à 2,5 cm"
+   ],
+   [
+    "Épines",
+    "Une centrale épaisse, courbée à crochue (surtout chez les jeunes) ; 5 à 9 radiales étalées de 2,5 à 5 cm ; rougeâtres à couleur corne"
+   ],
+   [
+    "Fleur",
+    "6 à 7,5 cm, rougeâtre à l’extérieur, rouge vif à l’intérieur, parfois à tépales intérieurs jaunes"
+   ],
+   [
+    "Fruit",
+    "Oblong, jaune vif, 2,5 à 5 cm, persistant, s’ouvrant par un pore basal"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis (sud-ouest de l’Arizona) et Mexique (Sonora, Sinaloa)",
+   "altitude": "0 à 1 200 m",
+   "milieu": "Collines, cônes de déjection, mesas et plaines graveleuses ou sableuses, souvent sur calcaire ou basalte",
+   "points": [
+    [
+     -113.5,
+     32.6
+    ],
+    [
+     -112.4,
+     32.1
+    ],
+    [
+     -112.0,
+     33.0
+    ],
+    [
+     -112.9,
+     30.6
+    ],
+    [
+     -111.0,
+     28.9
+    ],
+    [
+     -109.9,
+     26.8
+    ]
+   ]
+  },
+  "culture": {
+   "sol": "Très drainant",
+   "hiver": "Au sec, vers 10 °C",
+   "froid": "Supporte un gel léger occasionnel (Llifle).",
+   "multi": "Semis uniquement"
+  },
+  "synonymes": "Echinocactus emoryi ; Ferocactus covillei",
+  "classement": "Lodé ne retient que la sous-espèce rectispinus ; POWO admet aussi covillei.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus emoryi",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/21495/Ferocactus_emoryi"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus emoryi",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_emoryi"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "emoryi subsp. rectispinus",
+  "auteur": "(Engelm.) N.P.Taylor 1998",
+  "ex_genre": "",
+  "couleur": "#e8b23a",
+  "badges": [
+   "Centrales géantes"
+  ],
+  "resume": "La forme de Basse-Californie du Sud, célèbre pour ses centrales droites et dressées, parmi les plus longues du genre (jusqu’à 25 cm signalés).",
+  "botanique": [
+   [
+    "Port",
+    "Jusqu’à environ 1,5 m pour 50 cm"
+   ],
+   [
+    "Côtes",
+    "Environ 21"
+   ],
+   [
+    "Épines",
+    "Centrales plus dressées et très longues, jusqu’à 25 cm voire davantage selon Wikipédia"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Basse-Californie du Sud",
+   "altitude": "",
+   "milieu": "Souvent sur les hautes falaises côtières",
+   "points": [
+    [
+     -112.0,
+     26.3
+    ],
+    [
+     -111.6,
+     25.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus emoryi var. rectispinus ; Ferocactus rectispinus",
+  "classement": "Sous-espèce acceptée par POWO.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus rectispinus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/21500/Ferocactus_rectispinus"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus emoryi",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_emoryi"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "flavovirens",
+  "auteur": "(Scheidw.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e8c23a",
+  "badges": [
+   "Forme des touffes",
+   "Tehuacán"
+  ],
+  "resume": "Ferocactus cespiteux de la vallée de Tehuacán, qui forme avec l’âge des buttes de plus de 2 m de large, à quatre centrales robustes et rayonnantes.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire jeune, puis buttes de nombreuses têtes jusqu’à 1 m de haut et plus de 2 m de large"
+   ],
+   [
+    "Tiges",
+    "Globuleuses à cylindriques, vert clair ou mat, 30 à 40 cm pour 10 à 20 cm"
+   ],
+   [
+    "Côtes",
+    "Le plus souvent 13 (11 à 12), aiguës, un peu sinueuses"
+   ],
+   [
+    "Épines",
+    "4 (à 6) centrales robustes jusqu’à 8 cm, la plus basse dirigée vers le bas ; 12 à 20 radiales aciculaires, brun clair puis grises"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, jaune à jaune rougeâtre, jusqu’à 3 cm"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, rouge, jusqu’à 2,8 cm, à écailles brunes ciliées"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : sud-est du Puebla et nord de l’Oaxaca (vallée de Tehuacán-Cuicatlán)",
+   "altitude": "1 600 à 1 900 m",
+   "milieu": "Pentes calcaires sèches",
+   "points": [
+    [
+     -97.45,
+     18.35
+    ],
+    [
+     -97.6,
+     18.2
+    ],
+    [
+     -97.3,
+     18.0
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Totalement au sec, vers 10 °C",
+   "froid": "Gel léger jusqu’à environ -6 °C selon Llifle.",
+   "multi": "Semis et rejets"
+  },
+  "synonymes": "Echinocactus flavovirens ; Bisnaga flavovirens ; Parrycactus flavovirens",
+  "classement": "Décrit par Scheidweiler en 1841 ; épithète latine « jaune-vert », d’après la couleur des tiges.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus flavovirens",
+    "u": "https://llifle.eu/Encyclopedia/CACTI/Family/Cactaceae/4312/Ferocactus_flavovirens"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus flavovirens",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_flavovirens"
+   },
+   {
+    "t": "Cactus Lexicon – Ferocactus flavovirens",
+    "u": "https://www.cactus-lexicon.org/id/WE9obEdBem0weG8lM0Q=/wikiEntry.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "fordii",
+  "auteur": "(Orcutt) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#d07aa8",
+  "badges": [
+   "Petite taille",
+   "Fleur rose",
+   "Floraison précoce"
+  ],
+  "resume": "Petit Ferocactus de la côte pacifique de Basse-Californie, à épiderme gris-vert et fleurs pourpres à rose pâle, qui fleurit dès 7 à 8 cm de diamètre.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, rejetant parfois ; globuleux aplati puis un peu allongé, jusqu’à 40 cm de haut et 30 cm, souvent moins de 20 cm de large ; sommet déprimé ; gris-vert"
+   ],
+   [
+    "Côtes",
+    "Environ 21"
+   ],
+   [
+    "Épines",
+    "4 centrales de 2 à 4 cm, l’inférieure large, aplatie, recourbée et annelée, gris-rouge à brunâtres ; environ 15 radiales blanchâtres étalées"
+   ],
+   [
+    "Fleur",
+    "Diurne, pourpre à rose pâle (ou orange), jusqu’à 4 cm, en été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : côte pacifique de Basse-Californie et Basse-Californie du Sud, de San Quintín à la péninsule de Vizcaíno",
+   "altitude": "0 à 1 200 m",
+   "milieu": "Matorral de Sonora sur sables plats, dunes côtières et zones herbeuses",
+   "points": [
+    [
+     -115.9,
+     30.5
+    ],
+    [
+     -115.4,
+     29.7
+    ],
+    [
+     -114.8,
+     28.6
+    ],
+    [
+     -114.2,
+     27.7
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Totalement au sec, vers 10 °C",
+   "froid": "Supporte un gel léger occasionnel (Llifle).",
+   "multi": "Semis uniquement"
+  },
+  "synonymes": "Echinocactus fordii",
+  "classement": "Selon Llifle, les plantes cultivées sous ce nom appartiennent le plus souvent à la sous-espèce borealis ; la forme « brevispinus » des catalogues n’est pas décrite.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus fordii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12330/Ferocactus_fordii"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus fordii",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_fordii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "fordii subsp. borealis",
+  "auteur": "N.P.Taylor 2002",
+  "ex_genre": "",
+  "couleur": "#d07aa8",
+  "badges": [
+   "Forme cultivée"
+  ],
+  "resume": "La forme septentrionale, plus petite et à épines plus courtes que le type ; c’est elle que l’on rencontre le plus souvent en culture sous le nom de F. fordii.",
+  "botanique": [
+   [
+    "Port",
+    "Adulte vers 20 cm de diamètre, plus petit que le type"
+   ],
+   [
+    "Épines",
+    "Plus courtes que chez le type"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Basse-Californie, au tiers de la péninsule, près de la côte (de San Quintín vers le sud)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -115.9,
+     30.4
+    ],
+    [
+     -115.7,
+     30.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Sous-espèce de N.P. Taylor (2002) ; titulaire de l’Award of Garden Merit de la RHS.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus fordii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12330/Ferocactus_fordii"
+   },
+   {
+    "t": "Llifle – Ferocactus fordii subsp. borealis",
+    "u": "https://llifle.eu/Encyclopedia/CACTI/Family/Cactaceae/12332/Ferocactus_fordii_subs._borealis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "glaucescens",
+  "auteur": "(DC.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f0d84a",
+  "badges": [
+   "Épiderme glauque",
+   "Fleur citron",
+   "Facile"
+  ],
+  "resume": "L’un des plus beaux Ferocactus en culture : un corps bleu-gris glauque à 11-15 côtes, des épines jaune clair et des fleurs jaune citron qui durent longtemps.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ou drageonnant à la base, puis butte de plusieurs têtes ; jusqu’à 55 cm de haut et 50 cm ; gris glauque"
+   ],
+   [
+    "Côtes",
+    "11 à 15"
+   ],
+   [
+    "Épines",
+    "6 ou 7 radiales droites de 2,5 à 4 cm, jaune clair ; centrale absente ou unique, semblable"
+   ],
+   [
+    "Fleur",
+    "Jaune citron, en entonnoir, 3 à 4 cm, de fin de printemps en été ; dès 13 cm de diamètre"
+   ],
+   [
+    "Fruit",
+    "Blanc, environ 2 cm"
+   ]
+  ],
+  "formes": "Formes cultivées : f. nudus (épines absentes ou rares), cristée, panachée, cv. Split Rock (monstrueuse).",
+  "repartition": {
+   "texte": "Centre-est du Mexique : Hidalgo (Metztitlán, Tolimán, Jacala), Querétaro, Guanajuato, San Luis Potosí",
+   "altitude": "550 à 2 300 m",
+   "milieu": "Forêt sèche décidue et matorral sur collines et blocs calcaires ; en Hidalgo, plutôt sur les versants nord",
+   "points": [
+    [
+     -98.75,
+     20.6
+    ],
+    [
+     -99.9,
+     20.9
+    ],
+    [
+     -99.2,
+     21.0
+    ],
+    [
+     -100.4,
+     21.0
+    ],
+    [
+     -100.0,
+     21.9
+    ]
+   ]
+  },
+  "culture": {
+   "eau": "Généreux en été, environ une fois par semaine",
+   "hiver": "Totalement au sec, vers 10 °C",
+   "froid": "Supporte un gel léger sporadique (Llifle).",
+   "multi": "Semis ; bouturage possible"
+  },
+  "synonymes": "Echinocactus glaucescens ; Ferocactus pfeifferi ; Bisnaga glaucescens",
+  "classement": "Décrit par de Candolle en 1828. Formes horticoles : f. nudus (quasi sans épines), cristées, panachées, cv. Split Rock. AGM de la RHS.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus glaucescens",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1532/Ferocactus_glaucescens"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus glaucescens",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_glaucescens"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "gracilis",
+  "auteur": "H.E.Gates 1933",
+  "ex_genre": "",
+  "couleur": "#c8402e",
+  "badges": [
+   "Épines rouges",
+   "Fleur rouge"
+  ],
+  "resume": "Le « fire barrel » de Basse-Californie : une colonne vert foncé aux centrales rouges à pointe jaune disposées en croix, et des fleurs rougeâtres.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ; globuleux puis cylindrique, en général 70 cm (jusqu’à 1,5 m, rarement 3 m) pour 30 cm ; vert foncé"
+   ],
+   [
+    "Côtes",
+    "16 à 24, aiguës, environ 2 cm"
+   ],
+   [
+    "Épines",
+    "7 à 13 centrales en deux séries, rouges à pointe jaune, grises ou brunes, annelées, les 4 principales en croix, jusqu’à 7 cm et 5 mm de large ; 8 à 12 radiales blanchâtres jusqu’à 6 cm"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, environ 4 cm, rougeâtre, de fin de printemps au début de l’été"
+   ],
+   [
+    "Fruit",
+    "Oblong, jaunâtre, environ 2,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, Basse-Californie : du sud de la Sierra San Pedro Mártir jusqu’au-delà de Punta Prieta",
+   "altitude": "10 à 300 m",
+   "milieu": "Collines rocheuses, cônes de déjection, plaines limoneuses et graveleuses",
+   "points": [
+    [
+     -115.4,
+     30.6
+    ],
+    [
+     -115.0,
+     29.9
+    ],
+    [
+     -114.3,
+     29.0
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Au-dessus de 5 °C en repos",
+   "froid": "Vers -2 °C en repos selon Llifle.",
+   "multi": "Semis uniquement"
+  },
+  "synonymes": "Ferocactus peninsulae var. gracilis",
+  "classement": "Lodé y reconnaît trois sous-espèces : coloratus, gatesii et tortulispinus.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus gracilis",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11980/Ferocactus_gracilis"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus gracilis",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_gracilis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "gracilis subsp. coloratus",
+  "auteur": "(H.E.Gates) N.P.Taylor 1998",
+  "ex_genre": "",
+  "couleur": "#c8402e",
+  "badges": [
+   "Épines larges"
+  ],
+  "resume": "Forme plus basse que le type, aux centrales plus larges et vivement colorées de rouge.",
+  "botanique": [
+   [
+    "Port",
+    "En général moins de 1 m"
+   ],
+   [
+    "Épines",
+    "Centrales les plus larges dépassant souvent 5 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : centre de la Basse-Californie, au sud de la sous-espèce type (région d’El Rosario)",
+   "altitude": "Basse altitude",
+   "milieu": "Collines rocheuses et plaines graveleuses, avec Idria columnaris",
+   "points": [
+    [
+     -115.7,
+     30.1
+    ],
+    [
+     -114.8,
+     29.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus coloratus ; F. gracilis var. coloratus ; F. viscainensis",
+  "classement": "Sous-espèce pour N.P. Taylor.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus coloratus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11983/Ferocactus_coloratus"
+   },
+   {
+    "t": "Llifle – Ferocactus gracilis",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11980/Ferocactus_gracilis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "gracilis subsp. gatesii",
+  "auteur": "(G.E.Linds.) N.P.Taylor 1998",
+  "ex_genre": "",
+  "couleur": "#c8402e",
+  "badges": [
+   "Endémique insulaire"
+  ],
+  "resume": "Forme des îlots de la baie de Los Ángeles, plus haute que le type, aux centrales courbées mais non crochues.",
+  "botanique": [
+   [
+    "Port",
+    "Jusqu’à 1,5 m (parfois 3 m)"
+   ],
+   [
+    "Épines",
+    "Centrales courbées mais non crochues, environ 3 mm de large"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : îlots de la baie de Los Ángeles (golfe de Californie)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -113.5,
+     29.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus gatesii",
+  "classement": "Sous-espèce pour N.P. Taylor.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus gatesii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11996/Ferocactus_gatesii"
+   },
+   {
+    "t": "Cactus Art – Ferocactus gatesii",
+    "u": "https://www.cactus-art.biz/schede/FEROCACTUS/Ferocactus_gatesii/Ferocactus_gatesii/Ferocactus_gatesii.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "gracilis subsp. tortulispinus",
+  "auteur": "(H.E.Gates) Lodé",
+  "ex_genre": "",
+  "couleur": "#c8402e",
+  "badges": [
+   "Épines tordues"
+  ],
+  "resume": "Forme à tiges plus courtes, souvent aplaties au sommet, aux épines grises très tordues.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges nettement plus courtes, souvent aplaties au sommet"
+   ],
+   [
+    "Épines",
+    "Grises, très tordues"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : nord-centre de la Basse-Californie",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -115.2,
+     30.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus tortulispinus ; F. cylindraceus var. tortulispinus",
+  "classement": "Rattachée à gracilis par Lodé ; Llifle et Bravo la placent sous cylindraceus.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus tortulispinus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/13973/Ferocactus_tortulispinus"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus gracilis",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_gracilis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "haematacanthus",
+  "auteur": "(Salm-Dyck) Bravo ex Backeb. & F.M.Knuth",
+  "ex_genre": "",
+  "couleur": "#a8407a",
+  "badges": [
+   "Épines rouge sang",
+   "Fleur pourpre"
+  ],
+  "resume": "Ferocactus d’altitude du Puebla et du Veracruz, aux épines rouge sang et aux grandes fleurs rose-pourpre.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, 30 à 120 cm pour 25 à 36 cm ; vert bleuté puis vert"
+   ],
+   [
+    "Côtes",
+    "13 à 17 ; aréoles confluentes chez l’adulte"
+   ],
+   [
+    "Épines",
+    "Rougeâtres à rouges : 4 centrales de 4 à 8 cm, 6 à 7 radiales de 2,5 à 3,5 cm"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, rose-pourpre à pourpre, 6 à 7 cm"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, pourpre foncé, 2 à 3,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Puebla et Veracruz",
+   "altitude": "Au-dessus de 2 200 m",
+   "milieu": "",
+   "points": [
+    [
+     -97.6,
+     18.6
+    ],
+    [
+     -97.3,
+     18.9
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus electracanthus var. haematacanthus ; Bisnaga haematacantha ; Ferocactus stainesii var. haematacanthus",
+  "classement": "Décrit par Salm-Dyck en 1850 ; épithète grecque « épine de sang ». Espèce rare, à aire restreinte.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus haematacanthus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_haematacanthus"
+   },
+   {
+    "t": "Llifle – Ferocactus haematacanthus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4307/Ferocactus_haematacanthus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "histrix",
+  "auteur": "(DC.) G.E.Linds. 1955",
+  "ex_genre": "",
+  "couleur": "#e8c23a",
+  "badges": [
+   "Côtes nombreuses",
+   "Fruit comestible"
+  ],
+  "resume": "Grand Ferocactus du plateau central mexicain, glauque, à 25-40 côtes, dont les fruits acidulés (« acitrón ») sont consommés.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux puis colonnaire, dépassant 1 m"
+   ],
+   [
+    "Côtes",
+    "25 à 40 chez l’adulte ; épiderme bleu-vert"
+   ],
+   [
+    "Épines",
+    "1 à 4 centrales droites ou un peu courbes, aplaties, jusqu’à 9 cm, jaune clair brunissant ; 6 à 9 radiales jusqu’à 8 cm"
+   ],
+   [
+    "Fleur",
+    "Jaune, de taille moyenne, au printemps ; vers 10 ans en nature, plus tôt en culture"
+   ],
+   [
+    "Fruit",
+    "Petit, comestible, au goût acidulé"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique central : Hidalgo, Querétaro, Guanajuato, San Luis Potosí, Aguascalientes, Jalisco, Zacatecas, Durango",
+   "altitude": "1 200 à 2 600 m",
+   "milieu": "Matorral xérophile et pentes volcaniques",
+   "points": [
+    [
+     -99.0,
+     20.5
+    ],
+    [
+     -100.0,
+     21.0
+    ],
+    [
+     -100.5,
+     21.3
+    ],
+    [
+     -101.0,
+     22.2
+    ],
+    [
+     -102.3,
+     21.9
+    ],
+    [
+     -103.0,
+     21.5
+    ],
+    [
+     -102.6,
+     22.8
+    ],
+    [
+     -104.6,
+     24.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus histrix ; Ferocactus melocactiformis ; F. electracanthus ; Bisnaga histrix",
+  "classement": "Décrit par de Candolle en 1828 ; épithète latine « hérisson ».",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus histrix",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_histrix"
+   },
+   {
+    "t": "Llifle – Bisnaga histrix",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4302/Bisnaga_histrix"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "johnstonianus",
+  "auteur": "Britton & Rose 1923",
+  "ex_genre": "",
+  "couleur": "#e8c23a",
+  "badges": [
+   "Épines denses",
+   "Endémique insulaire"
+  ],
+  "resume": "Endémique de l’île Ángel de la Guarda : un barril densément couvert de 22 à 25 épines fines et dorées par aréole, peu commun en culture.",
+  "botanique": [
+   [
+    "Port",
+    "Généralement solitaire ; globuleux à courtement cylindrique, jusqu’à 60-100 cm pour 30 à 35 cm"
+   ],
+   [
+    "Côtes",
+    "24 à 35, jusqu’à 2 cm, légèrement tuberculées"
+   ],
+   [
+    "Épines",
+    "22 à 25 par aréole, fines, 5 à 7 cm, centrales et radiales semblables, non crochues ; jaune d’or (parfois rougeâtres) puis brunâtres"
+   ],
+   [
+    "Fleur",
+    "Environ 5 × 3,5 cm, jaunâtre, tépales externes parfois rougeâtres"
+   ],
+   [
+    "Fruit",
+    "2,5 à 3 cm, s’ouvrant par un large pore basal"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : île Ángel de la Guarda (golfe de Californie)",
+   "altitude": "0 à 400 m",
+   "milieu": "",
+   "points": [
+    [
+     -113.4,
+     29.4
+    ],
+    [
+     -113.2,
+     29.25
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Totalement au sec, vers 10 °C",
+   "froid": "Supporte un gel léger occasionnel (Llifle).",
+   "multi": "Semis uniquement, graines rares ; semis sensibles à la pourriture"
+  },
+  "synonymes": "Echinocactus johnstonianus ; Ferocactus acanthodes var. johnstonianus",
+  "classement": "Dédié au botaniste I.M. Johnston. Llifle le considère comme une population possible de cylindraceus ou un lien avec wislizeni.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus johnstonianus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12581/Ferocactus_johnstonianus"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus johnstonianus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_johnstonianus"
+   },
+   {
+    "t": "Cactus Lexicon – Ferocactus johnstonianus",
+    "u": "https://www.cactus-lexicon.org/id/NVNnc1pNd0k3Y3MlM0Q=/wikiEntry.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "latispinus",
+  "auteur": "(Haw.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#b06aa0",
+  "badges": [
+   "Épines plates",
+   "Floraison d’hiver"
+  ],
+  "resume": "La « langue du diable » : un Ferocactus globuleux aux centrales larges et aplaties, dont la plus basse est recourbée en griffe, qui fleurit en fin d’automne ou en début d’hiver.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux, 30 cm à 1 m pour environ 40 cm ; vert clair"
+   ],
+   [
+    "Côtes",
+    "Environ 21, aiguës"
+   ],
+   [
+    "Épines",
+    "Aplaties, rougeâtres à blanches : 4 centrales de 4 à 5 cm et 4 à 9 mm de large ; 9 à 15 radiales chez la sous-espèce type"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, pourpre ou jaunâtre, jusqu’à 4 cm, fin d’automne ou début d’hiver ; fleurit jeune"
+   ],
+   [
+    "Fruit",
+    "Ovale, écailleux, jusqu’à 2,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : du sud-est du Durango au Puebla (Zacatecas, Aguascalientes, San Luis Potosí, Jalisco, Guanajuato, Querétaro, Hidalgo, État de Mexico)",
+   "altitude": "600 à 2 600 m",
+   "milieu": "Souvent à l’abri de plantes nourricières ; forêts de chênes, prairies, plaines limoneuses, affleurements rocheux",
+   "points": [
+    [
+     -104.0,
+     23.5
+    ],
+    [
+     -102.6,
+     22.8
+    ],
+    [
+     -102.3,
+     21.9
+    ],
+    [
+     -101.0,
+     22.2
+    ],
+    [
+     -102.8,
+     21.0
+    ],
+    [
+     -101.0,
+     21.0
+    ],
+    [
+     -100.0,
+     20.6
+    ],
+    [
+     -99.0,
+     20.3
+    ],
+    [
+     -98.2,
+     19.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ -4 °C selon Wikipédia."
+  },
+  "synonymes": "Cactus latispinus ; Echinocactus latispinus ; Ferocactus recurvus ; Bisnaga latispina",
+  "classement": "Décrit par Haworth en 1824. Lodé y reconnaît les sous-espèces greenwoodii et spiralis.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus latispinus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_latispinus"
+   },
+   {
+    "t": "Llifle – Ferocactus latispinus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4260/Cactus_latispinus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "latispinus subsp. greenwoodii",
+  "auteur": "(Glass) N.P.Taylor 2005",
+  "ex_genre": "",
+  "couleur": "#b06aa0",
+  "badges": [
+   "Oaxaca"
+  ],
+  "resume": "Forme de l’Oaxaca, à 4 ou 5 radiales seulement et à épines d’épaisseur plus homogène.",
+  "botanique": [
+   [
+    "Épines",
+    "4 à 5 radiales ; épines d’épaisseur à peu près égale"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Oaxaca",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -96.7,
+     17.1
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus recurvus var. greenwoodii ; F. latispinus var. greenwoodii",
+  "classement": "Sous-espèce pour N.P. Taylor.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus latispinus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_latispinus"
+   },
+   {
+    "t": "Llifle – Ferocactus recurvus var. greenwoodii",
+    "u": "https://llifle.net/Encyclopedia/CACTI/Family/Cactaceae/4275/Ferocactus_recurvus_var._greenwoodii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "latispinus subsp. spiralis",
+  "auteur": "(Karw. ex Pfeiff.) N.P.Taylor 1998",
+  "ex_genre": "",
+  "couleur": "#b06aa0",
+  "badges": [
+   "Côtes spiralées"
+  ],
+  "resume": "Forme méridionale, jusqu’à 1 m, souvent à côtes en spirale et à 5-7 radiales ; elle ne fleurit pas aussi jeune que le type.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux à cylindrique, jusqu’à 1 m, côtes souvent en spirale"
+   ],
+   [
+    "Épines",
+    "5 à 7 radiales"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Veracruz, Puebla, sud de l’Oaxaca",
+   "altitude": "",
+   "milieu": "Prairies et pentes rocheuses semi-arides",
+   "points": [
+    [
+     -97.4,
+     18.5
+    ],
+    [
+     -97.2,
+     18.0
+    ],
+    [
+     -96.9,
+     17.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus spiralis ; Ferocactus recurvus",
+  "classement": "Ferocactus recurvus est un nom rejeté pour ce taxon.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus latispinus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_latispinus"
+   },
+   {
+    "t": "Llifle – Cactus recurvus",
+    "u": "https://mail.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4287/Cactus_recurvus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "lindsayi",
+  "auteur": "Bravo 1966",
+  "ex_genre": "",
+  "couleur": "#e8d870",
+  "badges": [
+   "Très lent",
+   "Rare"
+  ],
+  "resume": "Dernier Ferocactus découvert (1964), endémique d’une petite zone du bas Balsas : très lent, à épiderme gris-vert virant au bleu-pourpre au soleil.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ; globuleux puis semi-cylindrique, jusqu’à 60 cm pour 40 cm ; gris-vert à bleu-pourpre au soleil"
+   ],
+   [
+    "Côtes",
+    "13 à 18"
+   ],
+   [
+    "Épines",
+    "Une centrale droite et plus forte, 7 à 8 radiales ; rouges ou jaunes au sommet, puis grises à pointe presque noire"
+   ],
+   [
+    "Fleur",
+    "Jaune pâle, en cloche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : bas Balsas, entre Michoacán et Guerrero (barrage d’El Infiernillo)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -101.9,
+     18.3
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Au sec, vers 10 °C",
+   "froid": "Supporte un gel léger occasionnel (Cactus Art).",
+   "multi": "Semis uniquement",
+   "plus": [
+    "Croissance extrêmement lente."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Décrit par Helia Bravo en 1966 ; dédié au botaniste George E. Lindsay.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Ferocactus lindsayi",
+    "u": "https://cactus-art.biz/schede/FEROCACTUS/Ferocactus_lindsayi/Ferocactus_lindsayi/Ferocactus_lindsayi.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus lindsayi",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_lindsayi"
+   },
+   {
+    "t": "Llifle – Ferocactus lindsayi",
+    "u": "https://www.llifle.net/Encyclopedia/CACTI/Family/Cactaceae/1689/Ferocactus_lindsayi"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "macrodiscus",
+  "auteur": "(Mart.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#d86a9a",
+  "badges": [
+   "Aplati",
+   "Fleur rose"
+  ],
+  "resume": "Ferocactus très aplati des hauts plateaux, jusqu’à 46 cm de large pour 10 cm de haut, aux fleurs roses comptant près de 200 tépales.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux très aplati, environ 10 cm de haut pour jusqu’à 46 cm de large ; bleu-vert"
+   ],
+   [
+    "Côtes",
+    "13 à 21"
+   ],
+   [
+    "Aréoles",
+    "5 à 10 mm de long"
+   ],
+   [
+    "Épines",
+    "1 à 4 centrales d’environ 3,5 cm, 6 à 8 radiales de 2 à 3 cm ; jaunes à rouges, courbes"
+   ],
+   [
+    "Fleur",
+    "Rose, environ 5 cm, à environ 200 tépales en spirale, du début du printemps à l’été"
+   ],
+   [
+    "Fruit",
+    "Rouge, sphérique, environ 4 × 3 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : San Luis Potosí, Querétaro, Guanajuato, Puebla, Oaxaca",
+   "altitude": "2 300 à 2 600 m",
+   "milieu": "Forêts de chênes et prairies",
+   "points": [
+    [
+     -100.9,
+     22.1
+    ],
+    [
+     -100.0,
+     20.8
+    ],
+    [
+     -101.2,
+     21.0
+    ],
+    [
+     -97.7,
+     18.6
+    ],
+    [
+     -97.0,
+     17.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus macrodiscus ; Bisnaga macrodisca",
+  "classement": "Décrit par Martius en 1832. Vulnérable (UICN).",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus macrodiscus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_macrodiscus"
+   },
+   {
+    "t": "Llifle – Ferocactus macrodiscus var. septentrionalis",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4320/Ferocactus_macrodiscus_var._septentrionalis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "macrodiscus subsp. septentrionalis",
+  "auteur": "(J.Meyrán) N.P.Taylor 1998",
+  "ex_genre": "",
+  "couleur": "#d86a9a",
+  "badges": [
+   "Épines droites"
+  ],
+  "resume": "Forme septentrionale à épiderme vert jaunâtre, à grandes aréoles et à épines droites et fortes.",
+  "botanique": [
+   [
+    "Épiderme",
+    "Vert jaunâtre"
+   ],
+   [
+    "Aréoles",
+    "1,5 à 2,5 cm de long"
+   ],
+   [
+    "Épines",
+    "Droites et fortes ; 4 centrales, 6 à 8 radiales"
+   ],
+   [
+    "Fleur",
+    "Rose bordé de blanc, environ 4 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Guanajuato",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -101.0,
+     21.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus macrodiscus var. septentrionalis ; Bisnaga macrodisca subsp. septentrionalis",
+  "classement": "Décrite comme variété par Meyrán (1987).",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus macrodiscus var. septentrionalis",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4320/Ferocactus_macrodiscus_var._septentrionalis"
+   },
+   {
+    "t": "Desert Tropicals – Ferocactus macrodiscus ssp. septentrionalis",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Ferocactus_septentrionalis.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "peninsulae",
+  "auteur": "(F.A.C.Weber) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e07a3a",
+  "badges": [
+   "Centrale crochue",
+   "Basse-Californie"
+  ],
+  "resume": "Grand Ferocactus de la péninsule de Basse-Californie, bleu-vert, aux quatre centrales en croix dont l’inférieure aplatie est fortement crochue.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, dressé, en général 70 cm (jusqu’à 2,5 m) pour 40 cm ; bleu-vert foncé"
+   ],
+   [
+    "Côtes",
+    "12 à 20, saillantes, aiguës"
+   ],
+   [
+    "Épines",
+    "4 centrales en croix, rougeâtres à pointe jaune, grises ou brunes, l’inférieure aplatie, fortement crochue et annelée ; 6 à 13 radiales brunâtres ou blanches"
+   ],
+   [
+    "Fleur",
+    "Largement en entonnoir, 5 à 6 cm, rouge à jaune à nervure médiane orange à rouge, du printemps à l’automne"
+   ],
+   [
+    "Fruit",
+    "Globuleux, jaunâtre, 2,5 à 3,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Basse-Californie et surtout Basse-Californie du Sud",
+   "altitude": "0 à 450 m",
+   "milieu": "Lieux rocheux, zones sableuses et collines",
+   "points": [
+    [
+     -112.3,
+     27.3
+    ],
+    [
+     -111.6,
+     26.0
+    ],
+    [
+     -110.9,
+     24.6
+    ],
+    [
+     -110.2,
+     23.5
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Au-dessus de 5 °C en repos",
+   "froid": "Vers -2 °C en repos selon Llifle.",
+   "multi": "Semis uniquement",
+   "plus": [
+    "Fleurit à partir de 20 à 25 cm de diamètre."
+   ]
+  },
+  "synonymes": "Echinocactus peninsulae ; Ferocactus horridus",
+  "classement": "Lodé y reconnaît les sous-espèces santamaria et townsendianus, que certains auteurs traitent comme espèces.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus peninsulae",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11977/Ferocactus_peninsulae"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus peninsulae",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_peninsulae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "peninsulae subsp. santamaria",
+  "auteur": "(Britton & Rose) Lodé",
+  "ex_genre": "",
+  "couleur": "#e8c23a",
+  "badges": [
+   "Fleur jaune",
+   "Épines rouges"
+  ],
+  "resume": "Forme de la baie de Santa María et de l’île Magdalena : un barril massivement armé d’épines rouges, à centrale principale droite et fleurs jaunes.",
+  "botanique": [
+   [
+    "Port",
+    "Sphérique à courtement colonnaire, un peu conique, jusqu’à 75 cm pour 25 cm"
+   ],
+   [
+    "Épines",
+    "Robustes, rouges ; centrale principale droite ou légèrement courbe"
+   ],
+   [
+    "Fleur",
+    "Jaune"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : sud-ouest de la Basse-Californie du Sud (baie de Santa María, San Carlos, île Magdalena)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -112.1,
+     24.8
+    ],
+    [
+     -112.15,
+     24.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus santa-maria ; F. peninsulae var. santa-maria ; F. townsendianus var. santa-maria",
+  "classement": "Sous-espèce pour Pilbeam & Bowdery et pour Lodé ; espèce pour Britton & Rose.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus santa-maria",
+    "u": "https://mail.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1746/Ferocactus_santa-maria"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus santa-maria",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_santa-maria"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "peninsulae subsp. townsendianus",
+  "auteur": "(Britton & Rose) Lodé",
+  "ex_genre": "",
+  "couleur": "#e07a3a",
+  "badges": [
+   "Fleur orange"
+  ],
+  "resume": "Forme du sud de la Basse-Californie du Sud, conique, à centrale principale fortement crochue et fleurs orange ou rouges.",
+  "botanique": [
+   [
+    "Port",
+    "Un peu conique, plus haut que large"
+   ],
+   [
+    "Épines",
+    "Centrale principale fortement crochue"
+   ],
+   [
+    "Fleur",
+    "Orange ou rouge"
+   ],
+   [
+    "Fruit",
+    "Presque globuleux, jaune, environ 2,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : sud de la Basse-Californie du Sud (plaine de Magdalena, Santa Margarita, région du Cap)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -111.7,
+     24.6
+    ],
+    [
+     -109.9,
+     22.95
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus townsendianus ; F. peninsulae var. townsendianus",
+  "classement": "Sous-espèce pour Pilbeam & Bowdery et Lodé ; espèce pour d’autres auteurs.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus peninsulae",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11977/Ferocactus_peninsulae"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus townsendianus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_townsendianus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "piliferus",
+  "auteur": "(Lem.) G.Unger",
+  "ex_genre": "",
+  "couleur": "#e8743a",
+  "badges": [
+   "Épines rouges",
+   "Cespiteux"
+  ],
+  "resume": "Le « Mexican fire barrel » : un Ferocactus colonnaire, souvent en grosses touffes, aux épines rouge vif ou jaunes mêlées de soies blanches.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ou en grosses touffes, jusqu’à 3 m pour 50 cm"
+   ],
+   [
+    "Côtes",
+    "13 à 20, aiguës jeunes puis arrondies ; aréoles presque confluentes"
+   ],
+   [
+    "Épines",
+    "Rouge vif ou jaunes, étalées, un peu courbes : 6 à 12 centrales jusqu’à 5 cm ; radiales réduites à de nombreuses soies blanchâtres"
+   ],
+   [
+    "Fleur",
+    "Jaune à rouge, en couronne autour de l’apex, jusqu’à 4 cm"
+   ],
+   [
+    "Fruit",
+    "Jaune, ovoïde, 3 à 4 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Mexique (désert de Chihuahua) : Coahuila, Durango, Nuevo León, San Luis Potosí, Tamaulipas, Zacatecas",
+   "altitude": "",
+   "milieu": "Pentes calcaires rocheuses",
+   "points": [
+    [
+     -101.0,
+     25.4
+    ],
+    [
+     -100.0,
+     24.7
+    ],
+    [
+     -100.6,
+     23.5
+    ],
+    [
+     -103.6,
+     25.5
+    ],
+    [
+     -99.6,
+     23.4
+    ],
+    [
+     -102.2,
+     24.3
+    ]
+   ]
+  },
+  "culture": {
+   "sol": "Minéral, très drainant, peu de matière organique",
+   "eau": "Prudent : trop d’eau et d’ombre rendent la plante molle",
+   "hiver": "Totalement au sec",
+   "multi": "Semis uniquement",
+   "plus": [
+    "Fleurit vers 20 cm de diamètre."
+   ]
+  },
+  "synonymes": "Ferocactus pilosus ; Echinocactus pilosus ; Ferocactus stainesii ; F. pringlei",
+  "classement": "Lodé retient le nom piliferus ; POWO et Wikipédia utilisent Ferocactus pilosus. Forme flavispinus à épines jaunes.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus pilosus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_pilosus"
+   },
+   {
+    "t": "Llifle – Ferocactus pilosus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/13424/Ferocactus_pilosus"
+   },
+   {
+    "t": "Llifle – Ferocactus piliferus f. flavispinus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/13438/Ferocactus_piliferus_f._flavispinus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "pottsii",
+  "auteur": "(Salm-Dyck) Backeb. 1961",
+  "ex_genre": "",
+  "couleur": "#f0d84a",
+  "badges": [
+   "Épiderme glauque",
+   "Peu épineux"
+  ],
+  "resume": "Ferocactus glauque aux larges côtes bleutées et aux épines grises relativement faibles, qui laissent voir le corps ; fruits jaunes persistants.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux à courtement cylindrique, jusqu’à 1 m pour 50 cm ; vert glauque"
+   ],
+   [
+    "Côtes",
+    "13 à 25, larges et obtuses"
+   ],
+   [
+    "Épines",
+    "Droites, grises : une centrale jusqu’à 7,5 cm, 3 à 8 radiales jusqu’à 4,5 cm"
+   ],
+   [
+    "Fleur",
+    "En coupe, jaune, jusqu’à 4,5 × 3,5 cm ; en été (juillet-août au Ruth Bancroft Garden)"
+   ],
+   [
+    "Fruit",
+    "Sphérique, jaune, jusqu’à 4 cm, persistant"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Chihuahua, Sonora, Sinaloa (sierras de la frontière Sonora-Chihuahua)",
+   "altitude": "240 à 1 000 m",
+   "milieu": "Forêt tropicale décidue jusqu’à la forêt de pins",
+   "points": [
+    [
+     -108.5,
+     27.6
+    ],
+    [
+     -108.9,
+     27.0
+    ],
+    [
+     -108.2,
+     26.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus pottsii ; Ferocactus guirocobensis",
+  "classement": "Décrit par Salm-Dyck en 1850 ; dédié à John Potts, directeur de la Monnaie de Chihuahua. Quasi menacé (UICN).",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus pottsii",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_pottsii"
+   },
+   {
+    "t": "Llifle – Ferocactus pottsii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15546/Ferocactus_pottsii"
+   },
+   {
+    "t": "Ruth Bancroft Garden – Ferocactus pottsii",
+    "u": "https://www.ruthbancroftgarden.org/plants/ferocactus-pottsii/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "robustus",
+  "auteur": "(Pfeiff.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e8b23a",
+  "badges": [
+   "Colonies",
+   "Petites têtes"
+  ],
+  "resume": "Le Ferocactus en colonies : des centaines de petites têtes vert foncé luisant forment avec l’âge des buttes de 1 m de haut sur 3 à 5 m de large.",
+  "botanique": [
+   [
+    "Port",
+    "Colonies de centaines de têtes, 90 à 100 cm de haut pour 3 (5) m de large"
+   ],
+   [
+    "Tiges",
+    "Globuleuses à claviformes, vert foncé luisant à gris rougeâtre, 8 à 16 cm"
+   ],
+   [
+    "Côtes",
+    "Jusqu’à 8, saillantes, tuberculées ; aréoles peu nombreuses et espacées"
+   ],
+   [
+    "Épines",
+    "4 à 6 centrales brunes, rougeâtres ou couleur corne, droites, annelées, l’inférieure jusqu’à 6 cm ; 10 à 14 radiales"
+   ],
+   [
+    "Fleur",
+    "Jaune à jaune orangé, 3 à 4 cm, au printemps et à l’automne"
+   ],
+   [
+    "Fruit",
+    "Jaune, 2 à 3 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Puebla, région de Tehuacán",
+   "altitude": "700 à 1 000 m selon Cactus Art",
+   "milieu": "",
+   "points": [
+    [
+     -97.4,
+     18.45
+    ],
+    [
+     -97.6,
+     18.3
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Totalement au sec, vers 10 °C",
+   "froid": "Jusqu’à environ -6 °C selon Cactus Art.",
+   "multi": "Semis ou séparation des têtes"
+  },
+  "synonymes": "Echinocactus robustus ; Ferocactus agglomeratus",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Ferocactus robustus",
+    "u": "https://cactus-art.biz/schede/FEROCACTUS/Ferocactus_robustus/Ferocactus_robustus/Ferocactus_robustus.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus robustus",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_robustus"
+   },
+   {
+    "t": "Llifle – Ferocactus robustus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/21488/Ferocactus_robustus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "schwarzii",
+  "auteur": "G.E.Linds. 1955",
+  "ex_genre": "",
+  "couleur": "#f0d84a",
+  "badges": [
+   "Presque inerme adulte",
+   "Fleur jaune"
+  ],
+  "resume": "Ferocactus du Sinaloa au corps vert vif profondément côtelé, dont les fines épines dorées se raréfient avec l’âge : les vieux sujets sont presque inermes.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux à ellipsoïde, jusqu’à 80 cm pour 50 cm ; vert vif, profondément sillonné"
+   ],
+   [
+    "Épines",
+    "Aciculaires, dorées : 4 à 5 (ou plus) chez le jeune, puis 0 à 2 ; vieux sujets presque inermes"
+   ],
+   [
+    "Fleur",
+    "Jaune, environ 10 cm ; fleurit dès 12 cm de diamètre"
+   ],
+   [
+    "Fruit",
+    "À peu près sphérique, vert olive, se fendant en séchant"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : centre et nord du Sinaloa",
+   "altitude": "30 à 300 m (300 à 900 m selon le Cactus Lexicon)",
+   "milieu": "Quelques stations rocheuses",
+   "points": [
+    [
+     -108.2,
+     25.6
+    ],
+    [
+     -107.6,
+     25.2
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Au sec, vers 10 °C",
+   "froid": "Supporte un gel léger sporadique (Cactus Art).",
+   "multi": "Semis uniquement",
+   "plus": [
+    "Croissance lente."
+   ]
+  },
+  "synonymes": "Parrycactus schwarzii",
+  "classement": "Décrit par G.E. Lindsay en 1955 ; dédié au collecteur Fritz Schwarz.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Ferocactus schwarzii",
+    "u": "https://www.cactus-art.biz/schede/FEROCACTUS/Ferocactus_schwarzii/Ferocactus_schwarzii/Ferocactus_schwarzii.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus schwarzii",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_schwarzii"
+   },
+   {
+    "t": "Llifle – Ferocactus schwarzii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/14457/Ferocactus_schwarzii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "viridescens",
+  "auteur": "(Torr. & A.Gray) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#d8d870",
+  "badges": [
+   "Côtier",
+   "Fleur vert-jaune"
+  ],
+  "resume": "Petit Ferocactus côtier de San Diego et du nord de la Basse-Californie, souvent plus large que haut, aux fleurs jaune verdâtre.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, parfois plus large que haut, 10 à 30 (45) cm pour 10 à 20 (35) cm ; vert pâle à foncé, un peu luisant"
+   ],
+   [
+    "Côtes",
+    "13 à 21, arrondies, encochées au-dessus des aréoles"
+   ],
+   [
+    "Épines",
+    "4 centrales en croix, la principale de 3 à 5 cm ; 10 à 20 radiales de 1 à 2 cm ; roses ou jaunâtres jeunes puis jaunes ou couleur corne"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, 3 à 6 cm, jaune verdâtre, parfois à bande médiane brun-rouge, du printemps au début de l’été"
+   ],
+   [
+    "Fruit",
+    "Jaune vif, 2 à 3,5 cm, acidulé"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis (comté de San Diego, Californie) et nord de la Basse-Californie",
+   "altitude": "0 à 200 m",
+   "milieu": "Collines sableuses et graveleuses près des falaises côtières, chaparral",
+   "points": [
+    [
+     -117.2,
+     32.7
+    ],
+    [
+     -117.1,
+     33.0
+    ],
+    [
+     -117.3,
+     33.2
+    ],
+    [
+     -116.6,
+     31.9
+    ],
+    [
+     -116.4,
+     31.3
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Repos frais et sec, favorable à la floraison",
+   "froid": "Demande une protection légère ; supporte un gel léger occasionnel (Llifle).",
+   "multi": "Semis uniquement"
+  },
+  "synonymes": "Echinocactus viridescens ; Ferocactus orcuttii",
+  "classement": "Lodé y reconnaît la sous-espèce littoralis. Espèce rare en Californie (CNPS 2B.1).",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus viridescens",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/13617/Ferocactus_viridescens"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus viridescens",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_viridescens"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "viridescens subsp. littoralis",
+  "auteur": "(G.E.Linds.) F.Wolf & R.Wolf 2004",
+  "ex_genre": "",
+  "couleur": "#d8d870",
+  "badges": [
+   "Côtes nombreuses"
+  ],
+  "resume": "Forme de la côte ouest de Basse-Californie, à côtes et épines plus nombreuses que le type.",
+  "botanique": [
+   [
+    "Côtes",
+    "21 à 34, non tuberculées"
+   ],
+   [
+    "Épines",
+    "21 à 34 par aréole"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : côte ouest de la Basse-Californie, entre Ensenada et Santo Domingo",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -116.6,
+     31.6
+    ],
+    [
+     -116.3,
+     31.1
+    ],
+    [
+     -116.0,
+     30.75
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus viridescens var. littoralis",
+  "classement": "Variété pour G.E. Lindsay ; sous-espèce pour F. et R. Wolf.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus viridescens",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/13617/Ferocactus_viridescens"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus viridescens",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_viridescens"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "wislizeni",
+  "auteur": "(Engelm.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e8903a",
+  "badges": [
+   "Centrale en hameçon",
+   "Rustique au sec"
+  ],
+  "resume": "Le « fishhook barrel » des déserts de Sonora et de Chihuahua : grand barril penché vers le sud, à centrale inférieure en hameçon, et l’un des Ferocactus les plus résistants au froid.",
+  "botanique": [
+   [
+    "Port",
+    "Généralement solitaire, en barril ou colonne, jusqu’à 2 m (rarement 3 m) pour 45 à 80 cm ; penche souvent vers le sud"
+   ],
+   [
+    "Côtes",
+    "20 à 28 (30), aiguës, plissées en accordéon"
+   ],
+   [
+    "Épines",
+    "4 centrales en croix, gris cendré à blanches ou rougeâtres, les trois supérieures droites de 4 à 5 cm, l’inférieure aplatie et crochue de 8 à 10 cm ; 12 à 20 radiales jusqu’à 5 cm"
+   ],
+   [
+    "Fleur",
+    "4 à 7 cm, jaune à rouge orangé à nervure rougeâtre, en couronne, surtout en été et début d’automne"
+   ],
+   [
+    "Fruit",
+    "Jaune, en forme d’ananas, jusqu’à 5 cm, persistant plus d’un an"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-est de l’Arizona, sud du Nouveau-Mexique, ouest du Texas et nord-ouest du Mexique (Sonora, Chihuahua, Sinaloa)",
+   "altitude": "300 à 1 600 m",
+   "milieu": "Matorral et prairies désertiques, chaparral, bois de pins pignons et genévriers ; pentes rocheuses, jamais dans les oueds",
+   "points": [
+    [
+     -110.9,
+     32.2
+    ],
+    [
+     -109.9,
+     31.6
+    ],
+    [
+     -106.8,
+     32.3
+    ],
+    [
+     -106.4,
+     31.8
+    ],
+    [
+     -110.9,
+     30.0
+    ],
+    [
+     -106.1,
+     28.6
+    ]
+   ]
+  },
+  "culture": {
+   "sol": "Très drainant",
+   "froid": "Environ -15 °C en nature au sec selon Llifle ; au sec indispensable sous notre climat."
+  },
+  "synonymes": "Echinocactus wislizeni",
+  "classement": "Lodé y reconnaît les sous-espèces ajoensis, herrerae et tiburonensis ; POWO place ajoensis en synonymie.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus wislizeni",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/16130/Ferocactus_wislizeni"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "wislizeni subsp. ajoensis",
+  "auteur": "Fencl & Kalas 2013",
+  "ex_genre": "",
+  "couleur": "#e8903a",
+  "badges": [
+   "Colonnaire"
+  ],
+  "resume": "Forme du sud-ouest de l’Arizona, à tige colonnaire élancée, épines plus longues, plus denses et plus robustes, et floraison estivale plus précoce et plus longue.",
+  "botanique": [
+   [
+    "Port",
+    "Tige colonnaire élancée"
+   ],
+   [
+    "Épines",
+    "Plus longues, plus denses et plus robustes que le type"
+   ],
+   [
+    "Fleur",
+    "Floraison plus précoce et plus longue, en été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis, Arizona : comtés de Pima, Pinal, Maricopa et Yuma",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -112.9,
+     32.4
+    ],
+    [
+     -112.0,
+     32.6
+    ],
+    [
+     -112.4,
+     33.3
+    ],
+    [
+     -113.9,
+     32.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus wislizeni var. ajoensis",
+  "classement": "Décrite en 2013 ; POWO la range en synonymie de wislizeni.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus herrerae",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/16136/Ferocactus_herrerae"
+   },
+   {
+    "t": "Llifle – Ferocactus wislizeni",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/16130/Ferocactus_wislizeni"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "wislizeni subsp. herrerae",
+  "auteur": "(J.G.Ortega) Pilbeam & Bowdery 2005",
+  "ex_genre": "",
+  "couleur": "#e8b23a",
+  "badges": [
+   "Côtes spiralées",
+   "Côte pacifique"
+  ],
+  "resume": "Le « twisted barrel » des plaines côtières du Sonora et du Sinaloa : environ 13 côtes parfois spiralées, 6 à 9 centrales grises crochues et radiales blanches tordues.",
+  "botanique": [
+   [
+    "Port",
+    "Généralement solitaire, jusqu’à 2 m pour 40 cm"
+   ],
+   [
+    "Côtes",
+    "Environ 13, aiguës, parfois spiralées"
+   ],
+   [
+    "Épines",
+    "6 à 9 centrales grises, côtelées, crochues au bout, jusqu’à 10 cm, l’une plus large ; radiales blanches, tordues, sétacées"
+   ],
+   [
+    "Fleur",
+    "Jaune à nervure rougeâtre et pointes brunes, en été et début d’automne"
+   ],
+   [
+    "Fruit",
+    "Charnu, vert jaunâtre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : sud-ouest du Sonora, nord-ouest du Sinaloa, Durango",
+   "altitude": "Moins de 400 m",
+   "milieu": "Plaines côtières et collines graveleuses",
+   "points": [
+    [
+     -109.4,
+     26.9
+    ],
+    [
+     -108.1,
+     25.45
+    ],
+    [
+     -108.6,
+     25.8
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Au sec, vers 10 °C",
+   "froid": "Supporte un gel léger sporadique (Llifle)."
+  },
+  "synonymes": "Ferocactus herrerae ; F. wislizeni var. herrerae",
+  "classement": "Espèce pour Ortega (1927) et Wikipédia ; sous-espèce pour Pilbeam & Bowdery et Lodé.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus herrerae",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/16136/Ferocactus_herrerae"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus herrerae",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_herrerae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ferocactus",
+  "nom": "wislizeni subsp. tiburonensis",
+  "auteur": "(G.E.Linds.) Pilbeam & Bowdery 2005",
+  "ex_genre": "",
+  "couleur": "#f0d84a",
+  "badges": [
+   "Endémique insulaire"
+  ],
+  "resume": "Forme de l’île Tiburón, solitaire, à quatre centrales cylindriques en croix et fleurs jaunes.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, jusqu’à 1 m pour 35 cm"
+   ],
+   [
+    "Épines",
+    "4 centrales en croix, de section ronde, jusqu’à 9 cm ; radiales subulées semblables"
+   ],
+   [
+    "Fleur",
+    "Jaune"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : île Tiburón (golfe de Californie)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -112.4,
+     29.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Ferocactus tiburonensis ; F. wislizeni var. tiburonensis",
+  "classement": "Variété pour G.E. Lindsay (1955), espèce pour Backeberg (1961).",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Ferocactus wislizeni",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/16130/Ferocactus_wislizeni"
+   },
+   {
+    "t": "Wikipédia (en) – Ferocactus tiburonensis",
+    "u": "https://en.wikipedia.org/wiki/Ferocactus_tiburonensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

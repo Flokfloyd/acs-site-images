@@ -1,0 +1,116 @@
+[
+ {
+  "genre": "Leuchtenbergia",
+  "nom": "principis",
+  "auteur": "Hook. 1848",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Tubercules très longs",
+   "Fleur jaune parfumée",
+   "Racine napiforme"
+  ],
+  "resume": "Seule espèce de son genre : de longs tubercules triangulaires gris-bleu coiffés d’épines papyracées lui donnent l’allure d’une petite agave. Fleurs jaunes parfumées, diurnes, à l’extrémité des tubercules des plantes adultes.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ou drageonnant lentement ; tige cylindrique de 20 à 35 cm, rarement jusqu’à 70 cm, qui se subérifie à la base avec l’âge"
+   ],
+   [
+    "Racine",
+    "Racine pivotante tubérisée (napiforme), volumineuse"
+   ],
+   [
+    "Tubercules",
+    "Longs et étroits, triangulaires, de 6 à 15 cm, vert grisâtre à glauque, à extrémité tachée de pourpre ; les plus anciens se dessèchent et tombent"
+   ],
+   [
+    "Épines",
+    "À l’extrémité des tubercules, papyracées et souples : 8 à 14 radiales jusqu’à 5 cm, 1 ou 2 centrales plus longues"
+   ],
+   [
+    "Fleur",
+    "Jaune, parfumée, en entonnoir de 5 à 10 cm de diamètre, diurne ; apparaît vers 4 ou 5 ans, par intermittence du printemps à l’automne"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, lisse, vert, environ 3 × 2 cm, sec à maturité, s’ouvrant par la base ; graines noires à brunes, assez grosses"
+   ]
+  ],
+  "formes": "Formes horticoles monstrueuse et cristée. Des hybrides avec Ferocactus sont cultivés sous le nom de × Ferobergia.",
+  "repartition": {
+   "texte": "Nord et centre du Mexique : Coahuila, Nuevo León, Tamaulipas, San Luis Potosí, Zacatecas, Guanajuato, Hidalgo, Chihuahua",
+   "altitude": "",
+   "milieu": "Prairies et matorral du désert de Chihuahua, sur sols calcaires ; pieds isolés, souvent à l’ombre d’agaves, de Hechtia ou d’arbustes",
+   "points": [
+    [
+     -101.1,
+     25.6
+    ],
+    [
+     -100.4,
+     25.4
+    ],
+    [
+     -99.4,
+     23.4
+    ],
+    [
+     -100.9,
+     22.4
+    ],
+    [
+     -102.2,
+     23.6
+    ],
+    [
+     -100.7,
+     21.3
+    ],
+    [
+     -99.2,
+     20.8
+    ],
+    [
+     -104.6,
+     27.2
+    ]
+   ]
+  },
+  "culture": {
+   "expo": "Beaucoup de lumière, plein soleil à légère ombre ; abriter du soleil brûlant de plein été",
+   "eau": "Généreux en croissance, en laissant sécher entre deux : trop sec, l’extrémité des tubercules jaunit ; trop humide, la racine pourrit",
+   "hiver": "Au sec, minimum 5 °C",
+   "sol": "Minéral, très drainant, en pot profond pour la racine",
+   "multi": "Semis, facile ; le bouturage de tubercules s’enracine mal",
+   "froid": "Supporte de brèves périodes jusqu’à -8 °C au sec selon Cactus Art ; la BCSS recommande une protection contre le gel."
+  },
+  "synonymes": "Leuchtenbergia principis var. trachythele ; f. gracilis",
+  "classement": "Genre monotypique, proche de Ferocactus. Dédié à Maximilien de Beauharnais, duc de Leuchtenberg.",
+  "sources": [
+   {
+    "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Leuchtenbergia principis",
+    "u": "https://www.cactus-art.biz/schede/LEUCHTENBERGIA/Leuchtenbergia_principis/Leuchtembergia_principis/Leuchtenbergia_principis.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Leuchtenbergia",
+    "u": "https://en.wikipedia.org/wiki/Leuchtenbergia"
+   },
+   {
+    "t": "BCSS – Leuchtenbergia principis",
+    "u": "https://bcss.org.uk/leuchtenbergia-principis/"
+   },
+   {
+    "t": "Llifle – Leuchtenbergia principis",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12924/Leuchtenbergia_principis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
