@@ -1,0 +1,686 @@
+[
+ {
+  "genre": "Pachypodium",
+  "nom": "lamerei",
+  "auteur": "Drake 1899",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Palmier de Madagascar",
+   "Arbre"
+  ],
+  "resume": "Le « palmier de Madagascar », qui n’est pas un palmier : un arbre ou arbuste succulent à tronc épais et épineux, aux épines par trois et aux fleurs blanches en bouquets terminaux, rares en intérieur.",
+  "botanique": [
+   [
+    "Port",
+    "Arbre ou arbuste semi-succulent, tronc épais et épineux"
+   ],
+   [
+    "Épines",
+    "Par trois"
+   ],
+   [
+    "Fleur",
+    "Blanche à jaunâtre, en bouquets terminaux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre-sud et sud de Madagascar",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     45.0,
+     -22.5
+    ],
+    [
+     44.3,
+     -23.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Pachypodium ramosum",
+  "classement": "Avec P. geayi, il représente au moins 95 % des Pachypodium cultivés ; les deux se distinguent mal avant l’âge adulte.",
+  "sources": [
+   {
+    "t": "POWO – Pachypodium lamerei",
+    "u": "https://powo.science.kew.org/taxon/80705-1"
+   },
+   {
+    "t": "Royal College of Physicians – Pachypodium lamerei",
+    "u": "https://garden.rcplondon.ac.uk/Plant/DetailsNext/888"
+   },
+   {
+    "t": "Pichon (biostor) – Pachypodium de Madagascar",
+    "u": "https://archive.org/download/biostor-254708/biostor-254708.pdf"
+   },
+   {
+    "t": "Garden.org – Pachypodiums",
+    "u": "https://garden.org/learn/howto/grow/pachypodiums/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "geayi",
+  "auteur": "Costantin & Bois",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Arbre",
+   "Sud-ouest de Madagascar"
+  ],
+  "resume": "Pachypodium arborescent proche de lamerei, aux épines par trois, aux grandes cymes et aux anthères saillantes ; fleurs blanches.",
+  "botanique": [
+   [
+    "Port",
+    "Arbre"
+   ],
+   [
+    "Épines",
+    "Par trois"
+   ],
+   [
+    "Fleur",
+    "Blanche, en cymes amples, anthères saillantes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar : notamment près de Toliara (Tuléar)",
+   "altitude": "",
+   "milieu": "Sables plus ou moins profonds sur latérite",
+   "points": [
+    [
+     43.67,
+     -23.35
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Pichon notait que lamerei var. typicum mériterait d’être rapproché de geayi.",
+  "sources": [
+   {
+    "t": "Pichon (biostor) – Pachypodium de Madagascar",
+    "u": "https://archive.org/download/biostor-254708/biostor-254708.pdf"
+   },
+   {
+    "t": "Wikipédia (en) – Habitats des Pachypodium",
+    "u": "https://www.wikipedia.org/wiki/Habitats_of_Pachypodium_of_Southern_Continental_Africa_and_Madagascar"
+   },
+   {
+    "t": "Wikipédia (en) – Taxonomie de Pachypodium",
+    "u": "https://EN.wikipedia.com/wiki/Taxonomy_of_Pachypodium"
+   },
+   {
+    "t": "Garden.org – Pachypodiums",
+    "u": "https://garden.org/learn/howto/grow/pachypodiums/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "rosulatum",
+  "auteur": "Baker",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur jaune",
+   "Tronc renflé"
+  ],
+  "resume": "Pachypodium bas à tronc renflé et fleurs jaunes (sous-genre Chrysopodium), très polymorphe : Lüthy y reconnaît cinq sous-espèces géographiquement séparées.",
+  "botanique": [
+   [
+    "Port",
+    "Bas, à tronc renflé"
+   ],
+   [
+    "Fleur",
+    "Jaune"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     46.0,
+     -20.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Var. gracilius H.Perrier (= P. gracilius)",
+  "classement": "Sous-espèces selon Lüthy (2004), dont bicolor et makayense ; eburneum et inopinatum en ont été retirés.",
+  "sources": [
+   {
+    "t": "Pichon (biostor) – Pachypodium de Madagascar",
+    "u": "https://archive.org/download/biostor-254708/biostor-254708.pdf"
+   },
+   {
+    "t": "Lüthy (2004), Bradleya – pachypodiums de Madagascar",
+    "u": "https://bioone.org/journals/bradleya/volume-22/issue-22/brad.n22.2004.a9/Another-look-at-the-pachypodiums-of-Madagascar/10.25223/brad.n22.2004.a9.full"
+   },
+   {
+    "t": "Wikipédia (en) – Habitats des Pachypodium",
+    "u": "https://www.wikipedia.org/wiki/Habitats_of_Pachypodium_of_Southern_Continental_Africa_and_Madagascar"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "gracilius",
+  "auteur": "",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur jaune",
+   "Caudex renflé"
+  ],
+  "resume": "Ancienne variété de rosulatum à la morphologie très originale selon Pichon : un petit Pachypodium à tronc renflé et fleurs jaunes.",
+  "botanique": [
+   [
+    "Fleur",
+    "Jaune (sous-genre Chrysopodium)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "Pachypodium rosulatum var. gracilius H.Perrier",
+  "classement": "Souvent traité comme sous-espèce de rosulatum.",
+  "sources": [
+   {
+    "t": "Pichon (biostor) – Pachypodium de Madagascar",
+    "u": "https://archive.org/download/biostor-254708/biostor-254708.pdf"
+   },
+   {
+    "t": "Wikipédia (en) – Taxonomie de Pachypodium",
+    "u": "https://EN.wikipedia.com/wiki/Taxonomy_of_Pachypodium"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "densiflorum",
+  "auteur": "Baker",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur jaune",
+   "Inselbergs"
+  ],
+  "resume": "Pachypodium bas à tronc renflé et fleurs jaunes, des inselbergs et affleurements du centre de Madagascar ; Lüthy lui rattache eburneum et inopinatum.",
+  "botanique": [
+   [
+    "Port",
+    "Bas, à tronc renflé"
+   ],
+   [
+    "Fleur",
+    "Jaune"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar : de Kandreho à Zazafotsy, entre inselbergs et affleurements",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     46.1,
+     -17.5
+    ],
+    [
+     46.4,
+     -22.1
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Var. brevicalyx parfois traitée en espèce (P. brevicalyx).",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Habitats des Pachypodium",
+    "u": "https://www.wikipedia.org/wiki/Habitats_of_Pachypodium_of_Southern_Continental_Africa_and_Madagascar"
+   },
+   {
+    "t": "Pichon (biostor) – Pachypodium de Madagascar",
+    "u": "https://archive.org/download/biostor-254708/biostor-254708.pdf"
+   },
+   {
+    "t": "Lüthy (2004), Bradleya – pachypodiums de Madagascar",
+    "u": "https://bioone.org/journals/bradleya/volume-22/issue-22/brad.n22.2004.a9/Another-look-at-the-pachypodiums-of-Madagascar/10.25223/brad.n22.2004.a9.full"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "brevicaule",
+  "auteur": "Baker",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Sans branches",
+   "Quartzite"
+  ],
+  "resume": "Pachypodium très particulier, sans vraies branches : des nœuds portent feuilles, épines et fleurs jaunes ; il pousse en plein soleil dans les fentes de quartzite.",
+  "botanique": [
+   [
+    "Port",
+    "Sans branches nettes ; nœuds portant feuilles, épines et inflorescences"
+   ],
+   [
+    "Fleur",
+    "Jaune"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar : du sud d’Antananarivo aux monts Itremo",
+   "altitude": "",
+   "milieu": "Forêt ouverte caducifoliée de l’ouest, sur grès (rarement granite), fentes de quartzite, en plein soleil",
+   "points": [
+    [
+     47.3,
+     -19.6
+    ],
+    [
+     46.6,
+     -20.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Pousse avec P. densiflorum, P. eburneum, Aloe compressa et A. capitata.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Pachypodium brevicaule",
+    "u": "https://wikipedia.com/wiki/Pachypodium_brevicaule"
+   },
+   {
+    "t": "Wikipédia (en) – Pachypodium",
+    "u": "https://wikipedia.com/wiki/Belonites"
+   },
+   {
+    "t": "Pichon (biostor) – Pachypodium de Madagascar",
+    "u": "https://archive.org/download/biostor-254708/biostor-254708.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "horombense",
+  "auteur": "Poiss.",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Fleur jaune"
+  ],
+  "resume": "Pachypodium bas de Madagascar à tronc renflé et fleurs jaunes, du sous-genre Chrysopodium.",
+  "botanique": [
+   [
+    "Fleur",
+    "Jaune"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Pichon (biostor) – Pachypodium de Madagascar",
+    "u": "https://archive.org/download/biostor-254708/biostor-254708.pdf"
+   },
+   {
+    "t": "Wikipédia (en) – Taxonomie de Pachypodium",
+    "u": "https://EN.wikipedia.com/wiki/Taxonomy_of_Pachypodium"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "namaquanum",
+  "auteur": "(Wyley ex Harv.) Welw.",
+  "ex_genre": "",
+  "couleur": "#c0392b",
+  "badges": [
+   "Halfmens",
+   "Penché vers le nord",
+   "Pluies d’hiver"
+  ],
+  "resume": "Le « halfmens » (mi-homme) : un tronc unique, verruqueux et très épineux, de 1,5 à 2,5 m (parfois 4–5 m), qui se penche vers le nord ; fleurs tubulaires rouges dedans, jaune-vert dehors.",
+  "botanique": [
+   [
+    "Port",
+    "Tronc unique, verruqueux, épineux, épais à la base, 1,5 à 2,5 m, parfois 4 à 5 m"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, jusqu’à 50 mm, rouge à l’intérieur, jaune-vert à l’extérieur, juillet à septembre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Région du Gariep (Orange) : Cap-Nord (Richtersveld, Umdaus au nord de Steinkopf) et sud de la Namibie (Rosh Pinah)",
+   "altitude": "300 à 900 m",
+   "milieu": "Déserts rocheux, centre d’endémisme du Gariep ; pluies d’hiver",
+   "points": [
+    [
+     17.6,
+     -29.0
+    ],
+    [
+     16.75,
+     -27.95
+    ],
+    [
+     17.1,
+     -28.3
+    ]
+   ]
+  },
+  "culture": {
+   "plus": [
+    "Exception du genre : espèce de pluies d’hiver (garden.org)."
+   ]
+  },
+  "synonymes": "Adenium namaquanum Wyley",
+  "classement": "Quasi menacé : mines, surpâturage, plantes invasives, prélèvements illégaux. Il se penche vers le nord pour exposer ses pousses et ses fleurs au soleil d’hiver.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Pachypodium namaquanum",
+    "u": "https://pza.sanbi.org/node/10689"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – P. namaquanum (2)",
+    "u": "https://pza.sanbi.org/pachypodium-namaquanum"
+   },
+   {
+    "t": "Wikipédia (en) – Pachypodium namaquanum",
+    "u": "https://Www.Wikipedia.org/wiki/Halfmensboom"
+   },
+   {
+    "t": "Garden.org – Pachypodiums",
+    "u": "https://garden.org/learn/howto/grow/pachypodiums/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "lealii",
+  "auteur": "Welw.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Arbre-bouteille",
+   "Le plus grand d’Afrique"
+  ],
+  "resume": "L’« arbre-bouteille », le plus grand Pachypodium d’Afrique continentale, dépassant parfois 8 m ; fleurs blanches frisées en saison sèche, surtout en août-septembre.",
+  "botanique": [
+   [
+    "Port",
+    "Arbre, parfois plus de 8 m, très variable (parfois moins d’1 m)"
+   ],
+   [
+    "Fleur",
+    "Blanche, frisée, en hiver sec (pic en août-septembre)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest de l’Afrique (Namibie, dont Outjo)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     16.15,
+     -20.11
+    ],
+    [
+     14.5,
+     -19.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Préoccupation mineure en Namibie.",
+  "sources": [
+   {
+    "t": "Cactus & Succulent Journal – The many faces of Pachypodium lealii",
+    "u": "https://bioone.org/journals/cactus-and-succulent-journal/volume-83/issue-3/0007-9367-83.3.123/The-Many-Faces-of-Pachypodium-lealii/10.2985/0007-9367-83.3.123.full"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Pachypodium",
+    "u": "https://pza.sanbi.org/node/10690"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "saundersii",
+  "auteur": "N.E.Br.",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Lys du koudou",
+   "Arbustif"
+  ],
+  "resume": "Le « lys du koudou » : un Pachypodium arbustif, assez commun et facile, atteignant un mètre environ avec l’âge, aux fleurs blanches.",
+  "botanique": [
+   [
+    "Port",
+    "Arbustif, environ 1 m de haut et de large avec l’âge"
+   ],
+   [
+    "Fleur",
+    "Blanche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique australe : Eswatini, Afrique du Sud (KwaZulu-Natal), Zimbabwe",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     31.5,
+     -26.5
+    ],
+    [
+     31.9,
+     -21.0
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Vulnérable au Zimbabwe.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Pachypodium",
+    "u": "https://pza.sanbi.org/node/10690"
+   },
+   {
+    "t": "Garden.org – Pachypodiums",
+    "u": "https://garden.org/learn/howto/grow/pachypodiums/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "succulentum",
+  "auteur": "(L.f.) Sweet 1830",
+  "ex_genre": "",
+  "couleur": "#e8a0b8",
+  "badges": [
+   "Caudex",
+   "Afrique du Sud"
+  ],
+  "resume": "Pachypodium à gros caudex et rameaux épais comme un bonsaï, à feuilles moins poilues que bispinosum ; hors floraison, les deux sont presque impossibles à distinguer.",
+  "botanique": [
+   [
+    "Port",
+    "Caudex, rameaux épais"
+   ],
+   [
+    "Feuilles",
+    "Moins poilues que chez P. bispinosum"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "Echites succulentus L.f. ; Pachypodium griquense ; P. jasminiflorum",
+  "classement": "",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Pachypodium (espèces)",
+    "u": "https://pza.sanbi.org/plant-types/tree?page=28"
+   },
+   {
+    "t": "Wikispecies – Pachypodium succulentum",
+    "u": "https://species.wikimedia.org/wiki/Pachypodium_succulentum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "bispinosum",
+  "auteur": "(L.f.) A.DC.",
+  "ex_genre": "",
+  "couleur": "#e8a0b8",
+  "badges": [
+   "Caudex",
+   "Afrique du Sud"
+  ],
+  "resume": "Pachypodium à caudex d’Afrique du Sud, qui chevauche l’aire de succulentum et ne s’en distingue bien qu’en fleur.",
+  "botanique": [],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Pachypodium (espèces)",
+    "u": "https://pza.sanbi.org/plant-types/tree?page=28"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Pachypodium",
+    "u": "https://pza.sanbi.org/node/10690"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachypodium",
+  "nom": "baronii var. windsorii",
+  "auteur": "(Poiss.) Pichon",
+  "ex_genre": "",
+  "couleur": "#c0392b",
+  "badges": [
+   "Seul à fleurs rouges",
+   "CITES I"
+  ],
+  "resume": "Le seul Pachypodium à fleurs rouges, qui fleurit abondamment au printemps sur des pentes de gneiss.",
+  "botanique": [
+   [
+    "Fleur",
+    "Rouge, floraison abondante au printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar",
+   "altitude": "",
+   "milieu": "Pentes rocheuses de gneiss en plein soleil, ou forêt sèche ouverte à mi-ombre",
+   "points": []
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "P. baronii figure à l’annexe I de la CITES.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Pachypodium (espèces)",
+    "u": "https://pza.sanbi.org/plant-types/tree?page=28"
+   },
+   {
+    "t": "Pichon (biostor) – Pachypodium de Madagascar",
+    "u": "https://archive.org/download/biostor-254708/biostor-254708.pdf"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Pachypodium",
+    "u": "https://pza.sanbi.org/node/10690"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
