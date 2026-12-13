@@ -1,0 +1,89 @@
+[
+ {
+  "genre": "Tephrocactus",
+  "nom": "articulatus",
+  "auteur": "(Pfeiff.) Backeb. 1953",
+  "ex_genre": "",
+  "couleur": "#d9d4c8",
+  "badges": [
+   "Épines de papier",
+   "Segments"
+  ],
+  "resume": "Petit cactus buissonnant en chapelets de segments en pomme de pin, qui se détachent facilement ; ses épines, quand il en a, sont plates comme du parchemin. Fleurs blanches ouvertes la nuit.",
+  "botanique": [
+   [
+    "Port",
+    "Buissonnant, jusqu’à 30–40 cm"
+   ],
+   [
+    "Segments",
+    "Environ huit par branche, 3–15 cm × 3–4 cm, se détachant facilement"
+   ],
+   [
+    "Épines",
+    "Absentes ou plates, papyracées, en ruban (var. papyracanthus) ; anneau de glochides"
+   ],
+   [
+    "Fleur",
+    "Blanche, ouverte de la fin du crépuscule jusqu’après l’aube"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest et centre-nord de l’Argentine (ouest du pays) ; naturalisé aux Canaries",
+   "altitude": "",
+   "milieu": "Désert et broussailles sèches",
+   "points": [
+    [
+     -66.0,
+     -27.0
+    ],
+    [
+     -65.4,
+     -31.0
+    ],
+    [
+     -68.5,
+     -31.5
+    ],
+    [
+     -65.0,
+     -30.2
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −9 °C au sec selon World of Succulents.",
+   "plus": [
+    "Arrosage parcimonieux toute l’année (Arboretum de l’Université d’Arizona)."
+   ]
+  },
+  "synonymes": "Opuntia articulata ; Cereus articulatus Pfeiff. ; Tephrocactus papyracanthus ; T. diadematus",
+  "classement": "Espèce type du genre, longtemps incluse dans Opuntia au sens large. Très variable ; formes inermis et papyracanthus, sans valeur taxonomique pour POWO.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Tephrocactus articulatus",
+    "u": "https://en.wikipedia.org/wiki/Tephrocactus_articulatus"
+   },
+   {
+    "t": "POWO – Tephrocactus articulatus",
+    "u": "https://powo.science.kew.org/taxon/250154-2"
+   },
+   {
+    "t": "University of Arizona Arboretum – Tephrocactus articulatus",
+    "u": "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=1205"
+   },
+   {
+    "t": "World of Succulents – T. articulatus var. papyracanthus",
+    "u": "https://worldofsucculents.com/tephrocactus-articulatus-papyracanthus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

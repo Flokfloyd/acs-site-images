@@ -1,0 +1,82 @@
+[
+ {
+  "genre": "Cleistocactus",
+  "nom": "strausii",
+  "auteur": "(Heese) Backeb. 1934",
+  "ex_genre": "",
+  "couleur": "#f7f3ea",
+  "badges": [
+   "Torche d’argent",
+   "Fleurs fermées"
+  ],
+  "resume": "La « torche d’argent » : fines colonnes gris-vert jusqu’à 3 m, entièrement voilées d’épines blanches soyeuses ; les fleurs tubulaires rouges s’ouvrent à peine, comme dans tout le genre.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste ramifié à la base, colonnes de 3 m × 6–8 cm"
+   ],
+   [
+    "Côtes",
+    "25 à 30, aréoles serrées"
+   ],
+   [
+    "Épines",
+    "Environ 4 centrales jaune clair jusqu’à 2 cm ; 30–40 radiales blanches soyeuses"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, sur les sujets de plus de 45 cm, fin d’été ; presque fermée"
+   ],
+   [
+    "Fruit",
+    "Rouge, piriforme à sphérique, jusqu’à 2 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : montagnes du département de Tarija ; naturalisé aux Canaries",
+   "altitude": "1 500 à 3 000 m",
+   "milieu": "",
+   "points": [
+    [
+     -64.7,
+     -21.5
+    ],
+    [
+     -64.3,
+     -21.8
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Au sec en hiver pour éviter la pourriture des racines (World of Succulents)."
+  },
+  "synonymes": "Pilocereus strausii Heese ; Borzicactus strausii ; Echinopsis nothostrausii ; Cleistocactus nivosus",
+  "classement": "Dédié à L. Straus, marchand de Bruchsal et cofondateur de la Société allemande des cactus. Cleistocactus vient du grec kleistos, « fermé ».",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Cleistocactus strausii",
+    "u": "https://www.wikipedia.com/wiki/Cleistocactus_strausii"
+   },
+   {
+    "t": "POWO – Cleistocactus strausii",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60254-2"
+   },
+   {
+    "t": "Wikispecies – Cleistocactus strausii",
+    "u": "https://species.wikimedia.org/wiki/Cleistocactus_straussii"
+   },
+   {
+    "t": "Wikipédia (en) – Cleistocactus",
+    "u": "https://en.wikipedia.com/wiki/Cleistocactus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
