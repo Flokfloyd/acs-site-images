@@ -1,0 +1,110 @@
+[
+ {
+  "genre": "Matucana",
+  "nom": "madisoniorum",
+  "auteur": "(Hutchison) G.D.Rowley 1971",
+  "ex_genre": "",
+  "couleur": "#e0402e",
+  "badges": [
+   "Sans épines",
+   "En danger critique"
+  ],
+  "resume": "Petite Matucana gris-vert bleuté, souvent sans épines, aux côtes rappelant Lophophora, de la vallée du Marañón ; en danger critique.",
+  "botanique": [
+   [
+    "Tige",
+    "Généralement solitaire, aplatie à largement colonnaire, gris-vert, jusqu’à 15 cm × 10 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou, Amazonas : vallée du Río Marañón au nord-est de Bagua, aire de moins de 16 km²",
+   "altitude": "400 à 1 000 m",
+   "milieu": "Basse altitude en lisière de l’Amazonie",
+   "points": [
+    [
+     -78.4,
+     -5.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Borzicactus madisoniorum Hutchison 1963 ; Submatucana madisoniorum ; Eomatucana madisoniorum",
+  "classement": "Dédiée à Marshall P. Madison, à sa femme et au Madison Fund (jardin botanique de l’Université de Californie). Var. pujupatii (forêt sèche, 400–500 m), parfois traitée comme espèce.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Matucana madisoniorum",
+    "u": "https://en.wikipedia.org/wiki/Matucana_madisoniorum"
+   },
+   {
+    "t": "Llifle – Matucana madisoniorum",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2238/Matucana_madisoniorum"
+   },
+   {
+    "t": "World of Succulents – Matucana madisoniorum",
+    "u": "https://worldofsucculents.com/matucana-madisoniorum/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Matucana",
+  "nom": "aureiflora",
+  "auteur": "F.Ritter 1965",
+  "ex_genre": "",
+  "couleur": "#f2c81e",
+  "badges": [
+   "Fleurs jaunes",
+   "En danger critique"
+  ],
+  "resume": "Matucana solitaire à tête aplatie vert foncé brillant, jusqu’à 13 cm, à 11–27 côtes obtuses ; fleurs jaunes (aureiflora). En danger critique.",
+  "botanique": [
+   [
+    "Tige",
+    "Solitaire, globuleuse aplatie, vert foncé brillant, jusqu’à 13 cm"
+   ],
+   [
+    "Côtes",
+    "11–27, obtuses, en bosses plates"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou : région de Cajamarca",
+   "altitude": "2 800 à 2 900 m",
+   "milieu": "Biome tropical de montagne",
+   "points": [
+    [
+     -78.5,
+     -7.2
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Submatucana aureiflora ; Borzicactus aureiflorus",
+  "classement": "Décrite par Friedrich Ritter en 1965. En danger critique (UICN).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Matucana aureiflora",
+    "u": "https://en.wikipedia.org/wiki/Matucana_aureiflora"
+   },
+   {
+    "t": "POWO – Matucana aureiflora",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:154789-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
