@@ -357,5 +357,97 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "dasyacanthus",
+  "auteur": "Engelm. 1848",
+  "ex_genre": "",
+  "couleur": "#e8d23a",
+  "badges": [
+   "Fleurs jaunes",
+   "Désert de Chihuahua"
+  ],
+  "resume": "Petit échinocéreus cylindrique, dense en épines de teintes rosées à pâles, aux grandes fleurs jaunes qui virent au saumon en vieillissant. Typique des broussailles désertiques du Texas, du Nouveau-Mexique et du nord du Mexique ; assez rustique s’il est gardé au sec en hiver.",
+  "botanique": [
+   [
+    "Tige",
+    "Ovoïde chez le jeune, puis cylindrique ; environ 10–25 cm de haut (jusqu’à 40) pour 4–10 cm de large ; solitaire ou en touffe lâche"
+   ],
+   [
+    "Côtes",
+    "13 à 20, droites, à crêtes nettement ondulées"
+   ],
+   [
+    "Épines",
+    "Radiales 16–25, appliquées, 5–15 mm ; centrales 3–12, environ 1–1,5 cm ; roses à jaune pâle, blanches ou beiges, plus rarement brun foncé ou pourpres"
+   ],
+   [
+    "Fleur",
+    "Large de 7–12 cm, jaune (parfois jaune orangé), virant au saumon, rose ou magenta en vieillissant ; printemps (mars à mai)"
+   ],
+   [
+    "Fruit",
+    "2–3,5 cm, pourpre sombre à brun-rouge, parfois vert, épineux ; pulpe blanche à rose pourpré, comestible mais acide"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest des États-Unis (Texas, Nouveau-Mexique) et nord du Mexique (Chihuahua, Coahuila)",
+   "altitude": "Environ 500 à 1 900 m selon Llifle (600–1 500 m selon la Flora of North America)",
+   "milieu": "Broussailles et prairies du désert de Chihuahua, des vallées aux pentes rocheuses calcaires",
+   "points": [
+    [
+     -103.2,
+     29.3
+    ],
+    [
+     -104.5,
+     30.6
+    ],
+    [
+     -106.5,
+     32.4
+    ],
+    [
+     -105.5,
+     29.0
+    ],
+    [
+     -102.0,
+     27.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −10 °C brièvement s’il est resté sec avant et pendant le froid (Llifle) ; zone USDA 8b selon World of Succulents.",
+   "eau": "Arroser du printemps à l’automne, garder sec l’hiver (Llifle).",
+   "sol": "Substrat très drainant ; un terreau trop riche le fait s’étioler (Llifle).",
+   "expo": "Plein soleil ou ombre légère (Llifle).",
+   "engrais": "Engrais riche en potasse en été (Llifle)."
+  },
+  "synonymes": "Cereus dasyacanthus Engelm. ; Echinocereus pectinatus var. dasyacanthus",
+  "classement": "Lodé reconnaît la subsp. ctenoides (Engelm.) J.Lodé ; Llifle mentionne aussi une var. rectispinus (Chihuahua), peut-être non distincte de l’espèce.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Echinocereus dasyacanthus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5535/Cereus_dasyacanthus"
+   },
+   {
+    "t": "Flora of North America – Echinocereus dasyacanthus",
+    "u": "https://floranorthamerica.org/Echinocereus%20dasyacanthus"
+   },
+   {
+    "t": "World of Succulents – Echinocereus dasyacanthus",
+    "u": "https://worldofsucculents.com/echinocereus-dasyacanthus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

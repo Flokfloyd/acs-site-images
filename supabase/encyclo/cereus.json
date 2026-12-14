@@ -1,0 +1,98 @@
+[
+ {
+  "genre": "Cereus",
+  "nom": "jamacaru",
+  "auteur": "DC. 1828",
+  "ex_genre": "",
+  "couleur": "#f4f1ea",
+  "badges": [
+   "Mandacaru",
+   "Fleurs de 30 cm"
+  ],
+  "resume": "Grand cierge arborescent du nord-est du Brésil, très commun dans la caatinga. Ses branches bleutées portent d’énormes fleurs blanches nocturnes, de l’ordre de 30 cm, qui ne durent qu’une nuit, puis de gros fruits comestibles à pulpe blanche. Planté en haies vives dans sa région d’origine.",
+  "botanique": [
+   [
+    "Port",
+    "Arbre jusqu’à 10 m, à court tronc ligneux (jusqu’à 60 cm de diamètre) et branches dressées de jusqu’à 15 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "4 à 6 sur les branches ; jeunes tiges souvent bleutées"
+   ],
+   [
+    "Épines",
+    "En alène, jaunes ou brunes puis noires ; 5–7 radiales jusqu’à 1,5 cm et 2–4 centrales divergentes pouvant dépasser 20 cm sur les vieux sujets (Llifle)"
+   ],
+   [
+    "Fleur",
+    "Nocturne, blanche, jusqu’à 30 cm de long ; ouverte une seule nuit"
+   ],
+   [
+    "Fruit",
+    "Gros (environ 12 × 8 cm), rouge à rose, s’ouvrant sur une pulpe blanche comestible et des graines noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est et centre-est du Brésil (Alagoas, Sergipe, Bahia, Maranhão, Pernambuco, Ceará, Piauí, Goiás, Minas Gerais)",
+   "altitude": "50 à 1 200 m (Llifle)",
+   "milieu": "Du littoral à l’intérieur semi-aride, sur sols pierreux ou sableux et rochers (caatinga, agreste, restinga, cerrado)",
+   "points": [
+    [
+     -41.5,
+     -12.5
+    ],
+    [
+     -38.5,
+     -8.2
+    ],
+    [
+     -39.0,
+     -5.5
+    ],
+    [
+     -42.5,
+     -7.0
+    ],
+    [
+     -43.5,
+     -16.5
+    ],
+    [
+     -36.8,
+     -9.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Selon World of Succulents : zones USDA 9b à 11b (environ −4 °C).",
+   "expo": "Plein soleil de préférence, tolère la mi-ombre (World of Succulents).",
+   "sol": "Substrat bien drainé, ne supporte pas les racines mouillées (World of Succulents).",
+   "eau": "Arroser à fond du printemps à l’automne en laissant sécher entre deux arrosages (World of Succulents).",
+   "multi": "Bouturage facile ; semis lent (World of Succulents)."
+  },
+  "synonymes": "Cactus jamacaru (DC.) Kostel. ; Piptanthocereus jamacaru (DC.) Riccobono",
+  "classement": "Deux sous-espèces : jamacaru et calcirupicola (F.Ritter) N.P.Taylor & Zappi (calcaires du Minas Gerais). Noms vernaculaires cités par Llifle : mandacaru, cardeiro.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Cereus jamacaru",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6995/Cereus_jamacaru"
+   },
+   {
+    "t": "World of Succulents – Cereus jamacaru",
+    "u": "https://worldofsucculents.com/cereus-jamacaru-pleated-cereus/"
+   },
+   {
+    "t": "Wikipédia (en) – Cereus jamacaru",
+    "u": "https://en.wikipedia.org/wiki/Cereus_jamacaru"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

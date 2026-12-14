@@ -1,0 +1,97 @@
+[
+ {
+  "genre": "Espostoa",
+  "nom": "lanata",
+  "auteur": "(Kunth) Britton & Rose 1920",
+  "ex_genre": "",
+  "couleur": "#e9dde6",
+  "badges": [
+   "Vieillard du Pérou",
+   "Cierge laineux"
+  ],
+  "resume": "Cierge colonnaire des Andes occidentales, dont les tiges sont recouvertes d’un épais manteau de poils blancs. Il porte avec l’âge un pseudocéphalium latéral d’où sortent des fleurs nocturnes blanches à pourpres. Se cultive aisément en pot en été mais fleurit rarement en culture selon World of Succulents.",
+  "botanique": [
+   [
+    "Port",
+    "Colonne de 1,5 à 7 m, ramifiée avec l’âge, sur un court tronc (environ 1 m, jusqu’à 20 cm de diamètre) ; branches de 6–10 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "18 à 25, basses et arrondies, hautes de 5–8 mm"
+   ],
+   [
+    "Épines",
+    "Radiales 30–40, 3–8 mm, brun rougeâtre ou jaunâtre puis grises ; centrales absentes ou 1, de 1–2,5 cm ; aréoles cachées par des poils blancs à jaunâtres"
+   ],
+   [
+    "Pseudocéphalium",
+    "Latéral, jusqu’à 1 m de long, large de 4–5 côtes, garni de laine et d’épines brunes ou grises"
+   ],
+   [
+    "Fleur",
+    "Nocturne, en entonnoir, blanche à pourpre, jusqu’à 5,5 × 3,5 cm ; fin du printemps à début d’été"
+   ],
+   [
+    "Fruit",
+    "Presque sphérique, environ 2,5 cm, rouge pourpre, juteux et comestible"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud de l’Équateur et nord du Pérou, principalement sur le versant occidental des Andes",
+   "altitude": "",
+   "milieu": "Versants occidentaux des Andes",
+   "points": [
+    [
+     -79.5,
+     -3.9
+    ],
+    [
+     -79.3,
+     -5.0
+    ],
+    [
+     -79.0,
+     -6.0
+    ],
+    [
+     -78.8,
+     -6.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Llifle et Cactus Art indiquent environ −12 °C ; World of Succulents donne la zone USDA 9b–11b (environ −4 °C) : la prudence s’impose.",
+   "eau": "Arroser bien puis laisser sécher ; pourrit si maintenu humide, surtout au froid (Llifle).",
+   "hiver": "Repos au frais et au sec (Llifle) ; température hivernale d’au moins 12 °C conseillée par World of Succulents.",
+   "expo": "Plein soleil une fois acclimaté (Llifle, Cactus Art).",
+   "sol": "Mélange très poreux et bien drainé (Llifle).",
+   "plus": [
+    "Pousse peu bien en pot selon World of Succulents, où il fleurit rarement ; en pleine terre sous climat chaud, il forme des tiges qui finissent par fleurir."
+   ]
+  },
+  "synonymes": "Cactus lanatus Kunth ; Cereus lanatus ; Pilocereus lanatus ; Cleistocactus lanatus ; Oreocereus lanatus",
+  "classement": "Lodé reconnaît deux sous-espèces, lanianuligera (Cajamarca, céphalium orangé selon Llifle) et ruficeps. World of Succulents le nomme « Peruvian old man cactus ».",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Espostoa lanata",
+    "u": "https://www.llifle.net/Encyclopedia/CACTI_AND_SUCCULENTS/Family/Cactaceae/6774/Oreocereus_lanatus"
+   },
+   {
+    "t": "Cactus Art – Espostoa lanata",
+    "u": "https://www.cactus-art.biz/schede/ESPOSTOA/Espostoa_lanata/Espostoa_lanata/Espostoa_lanata.htm"
+   },
+   {
+    "t": "World of Succulents – Espostoa lanata",
+    "u": "https://worldofsucculents.com/espostoa-lanata-peruvian-old-man-cactus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

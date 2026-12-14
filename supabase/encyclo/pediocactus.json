@@ -1,0 +1,105 @@
+[
+ {
+  "genre": "Pediocactus",
+  "nom": "simpsonii",
+  "auteur": "(Engelm.) Britton & Rose 1913",
+  "ex_genre": "",
+  "couleur": "#e07aa8",
+  "badges": [
+   "Très rustique",
+   "Ouest américain"
+  ],
+  "resume": "Pediocactus globuleux, très variable, le plus répandu de son genre dans les montagnes de l’Ouest américain. Rustique, il supporte selon l’origine de −10 à −25 °C (Llifle) ; ses épines peuvent presque masquer la tige et ses fleurs, roses à jaunâtres, s’ouvrent au printemps.",
+  "botanique": [
+   [
+    "Tige",
+    "Déprimée-ovoïde à globuleuse, 2,5–15 cm de haut et de diamètre (jusqu’à 25) ; généralement solitaire, parfois en petits groupes"
+   ],
+   [
+    "Tubercules",
+    "En spirale, coniques, 5–15 mm (Llifle)"
+   ],
+   [
+    "Épines",
+    "Radiales 15–35, blanches, fines, 3–13 mm ; centrales 4–11, rigides, environ 0,5–2 cm, brun rougeâtre (rarement noires) à base crème ou jaune"
+   ],
+   [
+    "Fleur",
+    "Environ 2–3 cm, en cloche ; blanche, rose, magenta, jaune ou jaune-vert, avec des bandes médianes brun verdâtre sur les tépales externes ; avril à juin selon les sources"
+   ],
+   [
+    "Fruit",
+    "Presque cylindrique court, 6–11 × 5–10 mm, vert teinté de rouge puis brun rougeâtre à sec, s’ouvrant latéralement"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Ouest des États-Unis : Arizona, Colorado, Idaho, Nevada, Nouveau-Mexique, Dakota du Sud, Utah, Wyoming ; Montana signalé par la Flora of North America",
+   "altitude": "1 400 à 3 500 m",
+   "milieu": "Forêts de pins pignons et genévriers, armoise, prairies et steppes, forêts de conifères de montagne ; souvent dissimulé sous la végétation",
+   "points": [
+    [
+     -110.0,
+     39.0
+    ],
+    [
+     -106.0,
+     39.0
+    ],
+    [
+     -111.5,
+     44.0
+    ],
+    [
+     -116.0,
+     40.0
+    ],
+    [
+     -107.0,
+     43.0
+    ],
+    [
+     -103.5,
+     43.5
+    ],
+    [
+     -110.5,
+     36.0
+    ],
+    [
+     -106.5,
+     36.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −10 à −25 °C selon la provenance (Llifle).",
+   "eau": "Arroser en fin d’hiver et au printemps puis à l’automne à la formation des boutons ; rien en hiver ; l’excès d’eau est la cause de pourriture la plus courante (Llifle).",
+   "sol": "Substrat poreux et bien drainé (Llifle).",
+   "expo": "Ombre partielle aux heures les plus chaudes de l’été (Llifle)."
+  },
+  "synonymes": "Echinocactus simpsonii Engelm. ; Mammillaria simpsonii (Engelm.) M.E.Jones",
+  "classement": "Espèce très variable : Llifle et le Forest Service reconnaissent notamment les var. minor et robustior.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Pediocactus simpsonii",
+    "u": "https://www.llifle.net/Encyclopedia/CACTI/Family/Cactaceae/19699/Pediocactus_simpsonii"
+   },
+   {
+    "t": "Flora of North America via SEINet – Pediocactus simpsonii",
+    "u": "https://biokic4.rc.asu.edu/sandbox/dev/taxa/index.php?taxon=3382"
+   },
+   {
+    "t": "USDA Forest Service – Plant of the Week : Pediocactus simpsonii",
+    "u": "https://www.fs.usda.gov/wildflowers/plant-of-the-week/pediocactus_simpsonii.shtml"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
