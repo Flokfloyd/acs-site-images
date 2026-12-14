@@ -1,0 +1,60 @@
+[
+ {
+  "genre": "Pachyphytum",
+  "nom": "oviferum",
+  "auteur": "J.A.Purpus",
+  "ex_genre": "",
+  "couleur": "#d8442b",
+  "badges": [
+   "Crassulacée",
+   "Mexique"
+  ],
+  "resume": "Crassulacée aux feuilles ovoïdes bleu-vert pâle à violacé rappelant des dragées. Elle est originaire des falaises rocheuses de San Luis Potosí, au Mexique ; son nom signifie « plante épaisse portant des œufs ».",
+  "botanique": [
+   [
+    "Tiges",
+    "Environ 20 cm de long sur 1 cm d’épaisseur, d’abord dressées puis retombantes"
+   ],
+   [
+    "Feuilles",
+    "Succulentes, ovoïdes, environ 15 par tige ; 3–5 cm de long, 1,8–3 cm de large, 8–17 mm d’épaisseur"
+   ],
+   [
+    "Couleur",
+    "Bleu-vert pâle à bleu-violacé, comme une amande dragéifiée"
+   ],
+   [
+    "Fleur",
+    "Écarlate, en cloche, sur une hampe d’environ 30 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, falaises rocheuses de San Luis Potosí",
+   "altitude": "Environ 1 200 m",
+   "milieu": "Falaises rocheuses",
+   "points": [
+    [
+     -100.5,
+     22.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Noms usuels (Wikipédia en) : sugaralmond plant, moonstone.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Pachyphytum oviferum",
+    "u": "https://en.wikipedia.org/wiki/Pachyphytum_oviferum"
+   },
+   {
+    "t": "POWO – Pachyphytum oviferum",
+    "u": "https://powo.science.kew.org/taxon/179911-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

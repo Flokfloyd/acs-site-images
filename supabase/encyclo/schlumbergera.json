@@ -1,0 +1,68 @@
+[
+ {
+  "genre": "Schlumbergera",
+  "nom": "truncata",
+  "auteur": "(Haw.) Moran 1953",
+  "ex_genre": "",
+  "couleur": "#d9467a",
+  "badges": [
+   "Épiphyte",
+   "Floraison automnale"
+  ],
+  "resume": "Épiphyte ou épilithe sans feuilles, aux tiges aplaties en segments dentés à extrémité tronquée. Endémique d’une petite zone des montagnes côtières de l’État de Rio de Janeiro, il est l’un des parents des cactus de Noël et de Thanksgiving de culture.",
+  "botanique": [
+   [
+    "Port",
+    "Épiphyte ou épilithe ; tiges vertes sans feuilles assurant la photosynthèse"
+   ],
+   [
+    "Segments",
+    "Très aplatis, 2 ou 3 dents sur les bords et à l’apex tronqué ; segments adultes d’environ 4–6 × 1,5–3,5 cm"
+   ],
+   [
+    "Fleur",
+    "6,5–8 cm de long, 4–6 cm de large ; 6 à 8 tépales rouges, orangés, roses ou blancs ; zygomorphe ; nectar à la base du tube"
+   ],
+   [
+    "Floraison",
+    "Automne ; déclenchée par les jours courts et les nuits longues"
+   ],
+   [
+    "Fruit",
+    "Rouge, piriforme, environ 1,2 cm ; graines noires brillantes d’environ 1 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-est du Brésil, État de Rio de Janeiro : massif des Orgues (parc national de la Serra dos Órgãos) et Serra do Mar près de la ville de Rio",
+   "altitude": "700 à 1 000 m",
+   "milieu": "Forêts humides subtropicales ou tropicales",
+   "points": [
+    [
+     -43.0,
+     -22.45
+    ],
+    [
+     -43.3,
+     -22.95
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "UICN : Vulnérable (selon Wikipédia). Le statut d’indigénat est confus, des cultivars européens ayant été introduits, y compris dans le parc national.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipédia (en) – Schlumbergera truncata",
+    "u": "https://en.wikipedia.org/wiki/Schlumbergera_truncata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

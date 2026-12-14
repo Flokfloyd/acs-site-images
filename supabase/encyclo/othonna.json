@@ -1,0 +1,52 @@
+[
+ {
+  "genre": "Othonna",
+  "nom": "capensis",
+  "auteur": "L.H.Bailey",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Astéracée",
+   "Couvre-sol"
+  ],
+  "resume": "Petite succulente couvre-sol aux feuilles digitiformes bleu-gris, rougissant de brun-rouge à la sécheresse, portant des capitules jaunes type marguerite sur de longues tiges grêles. Endémique de la province du Cap-Oriental (Afrique du Sud).",
+  "botanique": [
+   [
+    "Port",
+    "Succulente basse, étalée, couvre-sol"
+   ],
+   [
+    "Feuilles",
+    "En doigt, bleu-gris, en spirale ; extrémité brun-rouge par temps sec"
+   ],
+   [
+    "Fleur",
+    "Capitules jaunes de type marguerite, sur de longues tiges grêles"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, province du Cap-Oriental",
+   "altitude": "",
+   "milieu": "Broussailles semi-arides du Karoo et replats rocheux secs, souvent partiellement abritée",
+   "points": [
+    [
+     26.0,
+     -32.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Crassothonna capensis ; Othonna crassifolia Harv. (nom. illeg.) ; Othonna filicaulis Eckl. ex Harv.",
+  "classement": "Noms usuels (Wikipédia en) : little pickles, ruby necklace, Cape aster, Cape Othonna.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Crassothonna capensis",
+    "u": "https://en.wikipedia.org/wiki/Crassothonna_capensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,60 @@
+[
+ {
+  "genre": "Graptopetalum",
+  "nom": "paraguayense",
+  "auteur": "(N.E.Br.) E.Walther",
+  "ex_genre": "",
+  "couleur": "#f4efe9",
+  "badges": [
+   "Crassulacée",
+   "Rosettes"
+  ],
+  "resume": "Crassulacée rampante à feuilles épaisses, vert à gris clair, se détachant très facilement, ce qui permet une multiplication aisée. Originaire de Tamaulipas (Mexique), elle porte des fleurs blanches étoilées ponctuées de rouge au printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Rampant puis retombant ; environ 20 cm de haut sur 60 cm de large ; tiges pendantes jusqu’à 2 m, 2 cm d’épaisseur"
+   ],
+   [
+    "Feuilles",
+    "Vert à gris clair, épaisses et charnues, en spirale, jusqu’à 7 × 3 cm, caduques au moindre contact"
+   ],
+   [
+    "Fleur",
+    "Blanche, étoilée, 5 pétales tachetés de rouge ; printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, Tamaulipas",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -99.0,
+     23.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Rustique jusqu’à −10 °C selon Wikipédia (en).",
+   "sol": "Facile en climat tempéré si abritée de la pluie et de l’excès d’humidité ; plein soleil ou mi-ombre ; éviter d’arroser en forte chaleur.",
+   "multi": "Bouturage de feuilles ou de tiges."
+  },
+  "synonymes": "Byrnesia weinbergii ; Cotyledon paraguayensis ; Echeveria weinbergii ; Sedum weinbergii",
+  "classement": "Noms usuels (Wikipédia en) : ghost plant, mother-of-pearl-plant.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Graptopetalum paraguayense",
+    "u": "https://en.wikipedia.org/wiki/Graptopetalum_paraguayense"
+   },
+   {
+    "t": "Llifle – Graptopetalum paraguayense",
+    "u": "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Crassulaceae/27645/Cotyledon_paraguayensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

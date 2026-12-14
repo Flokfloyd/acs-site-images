@@ -1,0 +1,60 @@
+[
+ {
+  "genre": "Sedum",
+  "nom": "morganianum",
+  "auteur": "E.Walther",
+  "ex_genre": "",
+  "couleur": "#e0587a",
+  "badges": [
+   "Retombant",
+   "Micro-endémique"
+  ],
+  "resume": "Crassulacée vivace à tiges retombantes garnies de feuilles charnues bleu-vert, fragiles et farineuses. Micro-endémique du sud du Mexique, signalée dans deux ravins du centre de Veracruz ; très cultivée en suspension.",
+  "botanique": [
+   [
+    "Port",
+    "Vivace succulente à tiges retombantes jusqu’à 60 cm"
+   ],
+   [
+    "Feuilles",
+    "Charnues, bleu-vert, se détachant facilement au toucher ; pruine cireuse sur feuilles et tiges"
+   ],
+   [
+    "Fleur",
+    "Terminale, rose à rouge ; été"
+   ],
+   [
+    "Multiplication",
+    "Tiges et feuilles s’enracinent au contact du sol"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Mexique ; deux ravins du comté de Tenampa, centre de Veracruz",
+   "altitude": "",
+   "milieu": "Falaises verticales de roche ignée, forêt tropicale caducifoliée",
+   "points": [
+    [
+     -96.9,
+     19.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Minimum de 5–7 °C en climat tempéré selon Wikipédia (en).",
+   "eau": "Arrosage modéré, très réduit en hiver ; drainage indispensable, la pourriture survient vite en cas d’excès.",
+   "expo": "Lumière vive, à l’abri du soleil de midi le plus fort."
+  },
+  "synonymes": "",
+  "classement": "Noms usuels (Wikipédia en) : donkey tail, burro’s tail. Statut de conservation non précisé dans les sources consultées.",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Sedum morganianum",
+    "u": "https://en.wikipedia.org/wiki/Sedum_morganianum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
