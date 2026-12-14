@@ -204,5 +204,122 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echinocactus",
+  "nom": "texensis",
+  "auteur": "Hopffer ex Regel",
+  "ex_genre": "",
+  "couleur": "#e59a8f",
+  "badges": [
+   "Texas et nord du Mexique",
+   "Fleur rose saumon"
+  ],
+  "resume": "Cactus en barillet trapu, le plus souvent solitaire à l’état jeune, aux côtes nombreuses. Ses fleurs rose saumon à centre rouge s’ouvrent au printemps, puis donnent des fruits écarlates. Il vit dans les plaines et les broussailles du sud des États-Unis et du nord-est du Mexique.",
+  "botanique": [
+   [
+    "Port",
+    "Barillet trapu, solitaire à l’état jeune, rarement ramifié ; diamètre d’environ 30 cm selon Llifle et americansouthwest.net ; hauteur de 7,6 à 20 cm (20 cm selon Llifle, 7,6 à 15 cm selon NPSOT)"
+   ],
+   [
+    "Côtes",
+    "Nombreuses, larges et proéminentes (Llifle et americansouthwest.net)"
+   ],
+   [
+    "Épines",
+    "Radiales de 5 à 7 par aréole selon Llifle et americansouthwest.net, pâles, roses, rougeâtres ou grises, annelées (Llifle) ; groupes de 7 à 8 épines par aréole selon NPSOT ; une centrale, dressée selon Llifle, dirigée vers le bas selon americansouthwest.net"
+   ],
+   [
+    "Fleur",
+    "Rose saumon à centre rouge selon americansouthwest.net et NPSOT (blanche à rose vif ou rose argenté pâle, gorge rouge selon Llifle) ; de 2,5 à 7 cm de large selon NPSOT, de 5 à 6 cm selon Llifle"
+   ],
+   [
+    "Floraison",
+    "De mars à août selon NPSOT ; fin du printemps selon Llifle"
+   ],
+   [
+    "Fruit",
+    "Écarlate ou cramoisi, sphérique à ovoïde, de 15 à 50 mm sur 15 à 40 mm, charnu (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis : Texas, sud-est du Nouveau-Mexique et Oklahoma ; Mexique (nord-est) : Chihuahua, Coahuila, sud du Nuevo León, Durango, Tamaulipas et Zacatecas (selon Llifle pour le Mexique)",
+   "altitude": "0 à 1 400 m selon Llifle",
+   "milieu": "Désert de Chihuahua, broussailles xérophiles et prairies, sols profonds ou sableux, plaines et collines calcaires (Llifle)",
+   "points": [
+    [
+     -99.0,
+     30.0
+    ],
+    [
+     -103.2,
+     29.3
+    ],
+    [
+     -104.2,
+     32.4
+    ],
+    [
+     -98.5,
+     34.5
+    ],
+    [
+     -106.1,
+     28.6
+    ],
+    [
+     -102.0,
+     27.5
+    ],
+    [
+     -100.3,
+     25.7
+    ],
+    [
+     -104.7,
+     24.0
+    ],
+    [
+     -98.8,
+     23.7
+    ],
+    [
+     -102.6,
+     23.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste jusqu’à −18 °C ou moins si les racines restent sèches, selon Llifle.",
+   "hiver": "Sec en hiver (Llifle).",
+   "eau": "Besoin faible selon NPSOT ; arrosage régulier du printemps à l’automne, sans excès, selon Llifle.",
+   "sol": "Substrat très poreux, de type cactus standard ; un compost trop riche fait allonger la plante (Llifle).",
+   "expo": "Plein soleil ; un manque de lumière affaiblit les épines (Llifle et NPSOT).",
+   "plus": "Croissance estivale, plus rustique que la plupart des cactus (Llifle)."
+  },
+  "synonymes": "Echinocactus lindheimeri Engelm. & A.Gray ; Homalocephala texensis (Hopffer ex Regel) Britton & Rose ; Echinocactus texensis var. gourgensii Cels ex Labour. ; Echinocactus texensis var. longispinus Schelle ; Echinocactus texensis f. longispinus Schelle ; Echinocactus texensis var. treculianus Förster",
+  "classement": "Homalocephala texensis est donné comme nom courant actuel par americansouthwest.net et NPSOT ; POWO n’a pas confirmé le nom accepté.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Echinocactus texensis",
+    "u": "https://llifle.info/Encyclopedia/CACTI/Family/Cactaceae/2231/Echinocactus_texensis"
+   },
+   {
+    "t": "americansouthwest.net – Echinocactus texensis",
+    "u": "https://americansouthwest.net/plants/cacti/echinocactus-texensis.html"
+   },
+   {
+    "t": "NPSOT – Echinocactus texensis",
+    "u": "https://www.npsot.org/posts/native-plant/echinocactus-texensis/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

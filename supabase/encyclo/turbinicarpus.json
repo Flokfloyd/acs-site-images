@@ -544,5 +544,82 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Turbinicarpus",
+  "nom": "horripilus",
+  "auteur": "(Lemaire) V. John & Říha, 1983",
+  "ex_genre": "",
+  "couleur": "#6b1d3d",
+  "badges": [
+   "Mexique (Hidalgo)",
+   "Fleur pourpre"
+  ],
+  "resume": "Petit cactus globuleux à presque colonnaire, à tige vert bleuté, qui forme des touffes lentes. Ses fleurs diurnes, pourpre profond, s’ouvrent au printemps et en été. Il est signalé dans l’État mexicain d’Hidalgo.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux à presque colonnaire, touffes lentes ; tige vert bleuté à vert olive, de 4 à 9 cm de diamètre et 10 à 18 cm de haut ; racine renflée (Cactus Art)"
+   ],
+   [
+    "Tubercules",
+    "Coniques, comprimés latéralement, de 5 à 7 mm de haut (Cactus Art)"
+   ],
+   [
+    "Épines",
+    "Radiales de 8 à 15, de 9 à 11 mm, blanches à pointe brune ; centrales de 1 à 2, jusqu’à 3 cm, brun foncé (Cactus Art)"
+   ],
+   [
+    "Fleur",
+    "Diurne, pourpre profond, gorge blanchâtre, jusqu’à 4 cm de diamètre (Cactus Art)"
+   ],
+   [
+    "Fruit",
+    "Vert-rouge puis brun jaunâtre, de 4 à 6 mm de long sur 3 à 5 mm de large (Cactus Art)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, État d’Hidalgo : localité de Metztitlán (graphie variable selon les sources) et de San Cristóbal (Llifle)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -98.73,
+     20.61
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résistance au gel d’environ −4 °C pendant une courte période, selon Cactus Art.",
+   "hiver": "Garder au sec en hiver, ou quand les températures nocturnes restent sous 10 °C (Cactus Art).",
+   "eau": "Arrosages plutôt rares ; arroser loin du corps pour préserver la laine des aréoles (Cactus Art).",
+   "sol": "Sol très drainant (Cactus Art).",
+   "expo": "Plein soleil à mi-ombre pour une bonne croissance des épines (Cactus Art).",
+   "multi": "Semis (plantules rares) ou greffe (Cactus Art)."
+  },
+  "synonymes": "Gymnocactus horripilus ; Echinocactus horripilus ; Thelocactus goldii ; Pediocactus horripilus ; Gymnocactus goldii ; Neolloydia horripila ; Mammillaria horripila ; Bravocactus horripilus ; Thelocactus horripilus",
+  "classement": "Auteur écrit différemment selon les sources ; nom accepté non confirmé par POWO.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Turbinicarpus horripilus",
+    "u": "https://www.cactus-art.biz/schede/TURBINICARPUS/Turbinicarpus_horripilus/Turbinicarpus_horripilus/Turbinicarpus_horripilus.htm"
+   },
+   {
+    "t": "Llifle – Turbinicarpus horripilus (album 6344)",
+    "u": "https://llifle.eu/plant_album/6344"
+   },
+   {
+    "t": "eFloraofIndia – Turbinicarpus horripilus",
+    "u": "https://efloraofindia.com/efi/turbinicarpus-horripilus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

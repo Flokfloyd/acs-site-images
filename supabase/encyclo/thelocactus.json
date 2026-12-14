@@ -409,5 +409,86 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Thelocactus",
+  "nom": "macdowellii",
+  "auteur": "(Rebut ex Quehl)",
+  "ex_genre": "",
+  "couleur": "#c03f78",
+  "badges": [
+   "Mexique (Coahuila)",
+   "Fleur rose à magenta"
+  ],
+  "resume": "Petit cactus globuleux, à aréoles blanches et épines blanches, dont la floraison de mi-hiver à fin d’hiver (février à mars selon Cactus-mall) donne de grandes fleurs rose à magenta. Espèce rare, d’aire très réduite au Mexique.",
+  "botanique": [
+   [
+    "Port",
+    "Tige globuleuse, jusqu’à 10 cm de haut et de large (Llifle et Desert Tropicals) ; côtes peu distinctes, divisées en tubercules coniques"
+   ],
+   [
+    "Aréoles",
+    "Blanches, sans glandes (Llifle et Cactus-mall)"
+   ],
+   [
+    "Épines",
+    "Radiales blanc verre, aciculaires, 15 à 25 ; centrales de 2 à 4, blanches à jaune clair selon Llifle, blanches à grisâtres selon Cactus-mall"
+   ],
+   [
+    "Fleur",
+    "Rose selon Llifle et Desert Tropicals, magenta selon Cactus-mall ; en entonnoir à centre jaune (Llifle) ; de 4 à 8 cm de large selon Cactus-mall, environ 6 cm selon Llifle"
+   ],
+   [
+    "Floraison",
+    "De mi-hiver à fin d’hiver, le plus souvent une seule fois, parfois une seconde ; non autofertile (Llifle) ; de février à mars selon Cactus-mall"
+   ],
+   [
+    "Fruit",
+    "Vert et brillant, sans poils ni épines (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, Coahuila et Nuevo León, désert de Chihuahua. Aire très réduite, moins de 100 km² ; localité type à 33 km au nord-est de Saltillo, sur la route vers Monterrey (Llifle)",
+   "altitude": "Environ 1 500 m selon Llifle ; 1 300 à 1 600 m selon Cactus-mall",
+   "milieu": "Matorral xérophile sur collines calcaires (Llifle et Cactus-mall)",
+   "points": [
+    [
+     -100.8,
+     25.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste jusqu’à −7 °C selon Llifle et Desert Tropicals ; zones USDA 9 à 11 selon Desert Tropicals.",
+   "hiver": "Repos frais avec peu ou pas d’eau (Llifle).",
+   "eau": "Arrosage régulier de printemps à automne, sans excès (Llifle) ; arrosage modéré (Desert Tropicals).",
+   "sol": "Drainage soigné, substrat très poreux ; un compost trop riche le fait s’allonger (Llifle).",
+   "expo": "Plein soleil ou ombre légère avec bonne circulation de l’air (Llifle) ; ombragé l’après-midi en été à Phoenix (Desert Tropicals).",
+   "multi": "Graines le plus souvent, ou boutures (Llifle) ; graines (Desert Tropicals)."
+  },
+  "synonymes": "Echinocactus macdowellii Rebut ex Quehl ; Echinomastus macdowellii (Rebut ex Quehl) Britton & Rose ; Neolloydia macdowellii (Quehl) H.E.Moore ; Thelocactus conothelos var. macdowellii (Rebut ex Quehl) Glass & R.A.Foster ; Thelocactus conothelos ssp. macdowellii var. sniceri Halda & Sladkovsky ; Thelomastus Mac Dowellii Frič (nom illégitime)",
+  "classement": "Auteur donné par Llifle comme W.T.Marshall et par Cactus-mall comme C. Glass. Llifle indexe la plante sous Neolloydia macdowellii. Nom accepté non confirmé (POWO introuvable).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Neolloydia macdowellii (Thelocactus macdowellii)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/14977/Neolloydia_macdowellii"
+   },
+   {
+    "t": "Desert Tropicals – Thelocactus macdowellii",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Thelocactus_macdowellii.html"
+   },
+   {
+    "t": "Cactus-mall (Thelocactus) – Species file macdowellii",
+    "u": "https://thelocactus.cactus-mall.com/Species_Files/macdowellii.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

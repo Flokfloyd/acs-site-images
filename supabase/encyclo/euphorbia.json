@@ -605,5 +605,93 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Euphorbia",
+  "nom": "canariensis",
+  "auteur": "L.",
+  "ex_genre": "",
+  "couleur": "#7a2b24",
+  "badges": [
+   "Îles Canaries",
+   "Port cactiforme"
+  ],
+  "resume": "Petit arbuste succulent endémique des îles Canaries, en touffes, à tiges cactiformes portant le plus souvent 4 angles. Ses fleurs rouge foncé à vert-rougeâtre sont groupées dans un involucre, et ses fruits sont des capsules rouge brun.",
+  "botanique": [
+   [
+    "Port",
+    "Petit arbuste succulent en touffes, d’aspect cactiforme ; 1 à 3(-4) m selon Llifle, 3 à 4 m selon Wikipédia, 2 à 4 m selon Díaz et al."
+   ],
+   [
+    "Tiges",
+    "4 côtes ou angles, rarement 5 ou 6 (Llifle et Díaz et al.) ; diamètre jusqu’à 8 cm, vert foncé à rougeâtre (Llifle)"
+   ],
+   [
+    "Feuilles",
+    "Absentes (Wikipédia et Díaz et al.)"
+   ],
+   [
+    "Épines",
+    "Par paires le long des angles, sombres et brillantes, assez courtes (Llifle) ; une paire par aréole (Díaz et al.)"
+   ],
+   [
+    "Fleur",
+    "Inflorescence monoïque avec involucre, rouge foncé à vert-rougeâtre (Llifle et Wikipédia)"
+   ],
+   [
+    "Fruit",
+    "Capsule rouge brun sur les plantes adultes, pendante hors de l’involucre, à une graine (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Îles Canaries (Espagne), endémique selon Llifle et Wikipédia",
+   "altitude": "Du niveau de la mer à 1 100 m selon Llifle et Wikipédia ; jusqu’à 600 m selon Díaz et al.",
+   "milieu": "Ceinture côtière aride ou humide, laves sèches, falaises côtières, versants sud des montagnes (Llifle)",
+   "points": [
+    [
+     -16.6,
+     28.3
+    ],
+    [
+     -15.6,
+     27.9
+    ],
+    [
+     -17.85,
+     28.65
+    ],
+    [
+     -17.25,
+     28.1
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Tolère environ −6 °C et un peu de neige selon Llifle ; rusticité de −2 °C selon Wikipédia, valeurs divergentes. Zones USDA 9 à 12 selon Llifle.",
+   "hiver": "Presque sec en hiver (Llifle).",
+   "eau": "Arrosage régulier en saison de croissance, sol jamais détrempé (Llifle).",
+   "sol": "Aéré et bien drainé, à base minérale (argile, pouzzolane, grains de lave), avec peu de tourbe (Llifle).",
+   "expo": "Plein soleil ; supporte une ombre modérée (Llifle)."
+  },
+  "synonymes": "Tithymalus canariensis (L.) H.Karst. ; Torfosidis canariensis (L.) Raf. ; Euphorbia canariensis f. cristata hort. ; Euphorbia canariensis var. spiralis Bolle ex Boiss. ; Euphorbia canariensis f. viridis G.Kunkel ; Euphorbia tribuloides Lamarck",
+  "classement": "Auteur « L. » donné par Llifle et Díaz et al. ; nom accepté non vérifié, POWO n’ayant pas été consulté.",
+  "sources": [
+   {
+    "t": "Llifle – Euphorbia canariensis",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/15754/Euphorbia_canariensis"
+   },
+   {
+    "t": "Wikipédia (en) – Euphorbia canariensis",
+    "u": "https://en.wikipedia.org/wiki/Euphorbia_canariensis"
+   },
+   {
+    "t": "Díaz Hernández et al. (1995) – Contribución al estudio taxonómico y descriptivo del cardón de Canarias (Euphorbia canariensis)",
+    "u": "https://mdc.ulpgc.es/files/original/87dfbb7b3f8884e6cb15f3f2649a5f21063b02e6.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
