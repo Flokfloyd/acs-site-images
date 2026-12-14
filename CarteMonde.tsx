@@ -1348,7 +1348,8 @@ function useInat(nom: string | null) {
                 const o = await (await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tx.id}&quality_grade=research&captive=false&geo=true&per_page=200&order_by=votes`)).json()
                 const pts = (o.results || []).map((r) => r.geojson?.coordinates).filter(Boolean)
                 const nomFr = tx.preferred_common_name && sansAccent(tx.preferred_common_name) !== sansAccent(nom) ? tx.preferred_common_name : undefined
-                cache.set(nom, { id: tx.id, photo: tx.default_photo?.medium_url?.replace("/medium.", "/large."), credit: tx.default_photo?.attribution, obs: tx.observations_count || 0, pts, nomFr })
+                const sauvage = (o.results || []).map((r: any) => r.photos?.[0]).find((p: any) => p?.url && p.license_code)
+                cache.set(nom, { id: tx.id, photo: sauvage ? sauvage.url.replace("/square.", "/large.") : undefined, credit: sauvage ? sauvage.attribution : undefined, obs: tx.observations_count || 0, pts, nomFr })
             } catch (e) {
                 cache.set(nom, "erreur")
             }

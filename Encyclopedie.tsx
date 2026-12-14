@@ -42,14 +42,20 @@ const DIFF = ["", "Facile", "Moyenne", "Délicate"]
 type Inat = { id: number; photo?: string; credit?: string; pts: [number, number][]; obs: number } | "absent" | "erreur" | undefined
 const cacheInat = new Map<string, Inat>()
 // photo iNaturalist : on privilégie une photo sous licence libre (CC0, CC BY…) plutôt que « tous droits réservés »
-async function photoLibre(tx: any, signal?: AbortSignal): Promise<any> {
-    if (tx?.default_photo?.license_code) return tx.default_photo
+const LICENCES_LIBRES = "cc0,cc-by,cc-by-sa,cc-by-nc,cc-by-nc-sa,cc-by-nd,cc-by-nc-nd"
+// photo prise dans la nature : observation de qualité « recherche », marquée non cultivée, sous licence libre, la plus appréciée d'abord
+async function photoSauvage(id: number, signal?: AbortSignal): Promise<any> {
     try {
-        const d = await (await fetch(`https://api.inaturalist.org/v1/taxa/${tx.id}`, { signal })).json()
-        const l = (d.results?.[0]?.taxon_photos || []).map((x: any) => x.photo).find((p: any) => p?.license_code)
-        if (l) return l
+        const d = await (await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${id}&quality_grade=research&captive=false&photo_license=${LICENCES_LIBRES}&order_by=votes&per_page=5`, { signal })).json()
+        const p = (d.results || []).map((x: any) => x.photos?.[0]).find((x: any) => x?.url && x.license_code)
+        if (p) return { medium_url: p.url.replace("/square.", "/medium."), attribution: p.attribution, license_code: p.license_code }
     } catch (e) {}
-    return tx?.default_photo || null
+    return null
+}
+async function photoLibre(tx: any, signal?: AbortSignal): Promise<any> {
+    const sauvage = await photoSauvage(tx.id, signal)
+    // pas de repli sur la photo « par défaut » du taxon : elle peut montrer une plante en pot. Mieux vaut aucune photo.
+    return sauvage
 }
 
 // photos iNaturalist déjà choisies (licences libres) : liste tenue à jour dans le dépôt, évite les appels à l'API
