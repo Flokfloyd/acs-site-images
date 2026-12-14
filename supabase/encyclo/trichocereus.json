@@ -1,0 +1,80 @@
+[
+ {
+  "genre": "Trichocereus",
+  "nom": "lamprochlorus",
+  "auteur": "(Lem.) Britton & Rose 1920",
+  "ex_genre": "",
+  "couleur": "#d9d9d9",
+  "badges": [
+   "Nord de l’Argentine, Bolivie",
+   "Port colonnaire"
+  ],
+  "resume": "Cactus colonnaire et dressé, ramifié à la base, des Andes du nord de l’Argentine et de Bolivie. Son nom accepté varie selon les bases de données : la fleur n’est pas décrite avec certitude pour cette espèce.",
+  "botanique": [
+   [
+    "Port",
+    "Tige dressée et colonnaire, ramifiée à la base, vert herbe brillant ; 0,5 à 1 m de haut (jusqu’à 3 m), diamètre de 6 à 8 cm"
+   ],
+   [
+    "Côtes",
+    "9 à 15, basses et arrondies, espacées de 1 à 1,2 cm (selon Llifle)"
+   ],
+   [
+    "Épines",
+    "4 centrales, la inférieure de 27 à 30 mm ; 10 à 15 radiales de 6 à 9 mm, parfois jusqu’à 20 ; jaunâtres à brun-rougeâtre avec l’âge"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (nord) et Bolivie ; Llifle indique le nord de l’Argentine et la Bolivie ; selon Trichocereusnet, le type colonnaire est photographié en Bolivie, près de Cochabamba",
+   "altitude": "200 à 2 800 m (selon Llifle)",
+   "milieu": "Collines herbeuses parsemées de rochers et pentes rocailleuses de la Cordillère des Andes (selon Llifle)",
+   "points": [
+    [
+     -66.2,
+     -17.4
+    ],
+    [
+     -65.3,
+     -19.0
+    ],
+    [
+     -65.4,
+     -24.2
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −7 °C, parfois à −12 °C selon les clones (selon Llifle).",
+   "hiver": "Sec en hiver, à au moins 0 °C (selon Llifle).",
+   "eau": "Modérée à abondante en été, sans excès.",
+   "sol": "Substrat pour cactus très drainant, à pH bas ; éviter le calcaire (selon Llifle).",
+   "engrais": "Riche en potassium en été (selon Llifle).",
+   "expo": "Supporte le plein soleil, mais peut brûler en plein midi d’été ; une ombre filtrée ou en fin de journée reste possible (selon Llifle).",
+   "plus": "Rempotage tous les deux ans (selon Llifle)."
+  },
+  "synonymes": "Cereus lamprochlorus Lem. ; Echinopsis lamprochlora (Lem.) F.A.C.Weber ex Friedrich & Glaetzle (nom accepté selon Llifle) ; Echinopsis purpureopilosa (Weing.) H.Friedrich & G.D.Rowley ; Trichocereus purpureopilosus ; Trichocereus candicans ; Cereus nitens Salm-Dyck",
+  "classement": "Nom accepté différent selon les sources : Llifle retient Echinopsis lamprochlora, le nom Trichocereus lamprochlorus est retenu ici d’après Lodé. Les fleurs de 20 à 25 cm, blanches, citées par certaines sources sont attribuées par Trichocereusnet à Trichocereus neolamprochlorus : elles ne sont pas retenues pour cette espèce.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Cereus lamprochlorus (accepté : Echinopsis lamprochlora)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8215/Cereus_lamprochlorus"
+   },
+   {
+    "t": "Desert Tropicals – Echinopsis lamprochlora",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Echinopsis_lamprochlora.html"
+   },
+   {
+    "t": "Trichocereusnet – Trichocereus lamprochlorus",
+    "u": "https://trichocereusnet.blogspot.com/2015/04/trichocereus-lamprochlorus.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

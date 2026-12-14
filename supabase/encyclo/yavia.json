@@ -1,0 +1,89 @@
+[
+ {
+  "genre": "Yavia",
+  "nom": "cryptocarpa",
+  "auteur": "R.Kiesling & Piltz 2001",
+  "ex_genre": "",
+  "couleur": "#e7a3bd",
+  "badges": [
+   "Jujuy (Argentine)",
+   "Fleur rose"
+  ],
+  "resume": "Petit cactus presque entièrement souterrain, originaire du département de Yavi, au nord-ouest de l’Argentine. Ses fleurs roses, d’environ 2 cm, naissent au centre de la plante ; les boutons apparaissent vers la fin du printemps. Son fruit se fend à la base et mûrit pendant plusieurs mois.",
+  "botanique": [
+   [
+    "Port",
+    "Racine tubéreuse et tige unique très petite, en éventail ; diamètre pouvant atteindre exceptionnellement 25 mm (selon Cactus-Art) ; selon Llifle et Cactus-Art, la plante est presque entièrement souterraine ; selon POWO, c’est un sous-arbrisseau succulent"
+   ],
+   [
+    "Côtes",
+    "Pas de véritables côtes, seulement de petites ondulations ; aréoles disposées en plusieurs lignes"
+   ],
+   [
+    "Épines",
+    "Très petites, de 0,3 à 0,7 mm, peu visibles"
+   ],
+   [
+    "Fleur",
+    "Boutons jaune à vert citron en fin de printemps ; fleur rose d’environ 20 mm de diamètre, une ou plusieurs à la fois, au centre de la plante"
+   ],
+   [
+    "Fruit",
+    "Se fend à la base, brun translucide, mûrit pendant plusieurs mois ; 1 à 7 graines, parfois jusqu’à 25"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine, province de Jujuy, département de Yavi, près de La Quiaca ; sud-ouest de la Bolivie (selon POWO)",
+   "altitude": "3 700 m (selon Cactus-Art)",
+   "milieu": "Désert ou semi-désert pauvre, fissures de sol rocheux, pluies surtout de décembre à mars (selon Cactus-Art) ; biome tropical montagnard (selon POWO)",
+   "points": [
+    [
+     -65.6,
+     -22.1
+    ],
+    [
+     -65.8,
+     -23.2
+    ],
+    [
+     -67.0,
+     -21.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte brièvement environ −7 °C selon Llifle, jusqu’à −10 °C selon Cactus-Art.",
+   "hiver": "Garder au sec entre 5 et 15 °C, peu ou pas d’eau (selon Llifle).",
+   "eau": "Arrosage parcimonieux de mars à octobre, environ une fois par semaine en été si le temps est ensoleillé.",
+   "engrais": "Un peu d’engrais avec l’arrosage (selon Llifle et Cactus-Art).",
+   "sol": "Substrat minéral, meuble et très drainant, peu de matière organique, en pots profonds (selon Llifle et Cactus-Art).",
+   "expo": "Mi-ombre à plein soleil ; la plante réclame beaucoup de lumière (selon Llifle et Cactus-Art).",
+   "multi": "Surtout par greffage, souvent sur Opuntia compressa ; le bouturage réussit mal et la plante peut émettre ses propres racines si elle est dégreffée (selon Llifle et Cactus-Art).",
+   "plus": "Inscrite à l’annexe 2 de la CITES (selon Cactus-Art)."
+  },
+  "synonymes": "Blossfeldia cryptocarpa (R.Kiesling & Piltz) Halda",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Yavia cryptocarpa f. cristata",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/18078/Yavia_cryptocarpa_f._cristata"
+   },
+   {
+    "t": "POWO – Yavia cryptocarpa R.Kiesling & Piltz",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:320895-2"
+   },
+   {
+    "t": "Cactus-Art – Yavia cryptocarpa",
+    "u": "https://www.cactus-art.biz/schede/YAVIA/Yavia_cryptocarpa/Yavia_cryptocarpa/Yavia_criyptocarpa.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

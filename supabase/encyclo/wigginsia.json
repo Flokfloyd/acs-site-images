@@ -1,0 +1,108 @@
+[
+ {
+  "genre": "Wigginsia",
+  "nom": "erinacea",
+  "auteur": "(Haw.) D.M.Porter 1964",
+  "ex_genre": "",
+  "couleur": "#f5d000",
+  "badges": [
+   "Argentine, Uruguay",
+   "Fleur jaune"
+  ],
+  "resume": "Cactus solitaire, globuleux aplati à cylindrique court, des pampas et régions voisines d’Argentine, du sud du Brésil et d’Uruguay. Ses fleurs jaunes, larges de 4 à 7 cm, s’ouvrent en fin de matinée et se referment tôt l’après-midi. Son fruit en massue, rose à maturité, contient de nombreuses graines.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux aplati à cylindrique court ; 15 (à 20) cm de haut pour 6 à 30 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "12 à 15 chez les jeunes plantes, 23 à 30 avec l’âge ; obtuses, souvent ondulées"
+   ],
+   [
+    "Épines",
+    "1 centrale (0 à 1) de 14 mm ; 2 à 12 radiales, souvent 8, en alêne de 10 à 20 mm, blanchâtres, jaunâtres, grises ou brunes"
+   ],
+   [
+    "Fleur",
+    "Jaune brillant, de 3 à 5 cm de long pour 4 à 7 cm de diamètre ; floraison en été, autofertile"
+   ],
+   [
+    "Fruit",
+    "En massue, rose ou rougeâtre à maturité, 2 à 3 (à 4) cm de long pour 5 à 7 mm d’épaisseur ; 70 à 150 graines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (Buenos Aires, Córdoba, Entre Ríos, La Pampa, Río Negro, San Luis, Santiago del Estero), Brésil (Rio Grande do Sul), Uruguay ; la Colombie est aussi citée par POWO",
+   "altitude": "Jusqu’à 30 m (selon Llifle)",
+   "milieu": "Affleurements rocheux, prairies et pampas (selon Llifle) ; plante sous-arbustive succulente du biome subtropical (selon POWO)",
+   "points": [
+    [
+     -64.2,
+     -31.4
+    ],
+    [
+     -66.3,
+     -33.3
+    ],
+    [
+     -64.5,
+     -37.0
+    ],
+    [
+     -60.0,
+     -36.5
+    ],
+    [
+     -59.2,
+     -32.0
+    ],
+    [
+     -53.0,
+     -30.5
+    ],
+    [
+     -56.0,
+     -32.8
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Ne pas laisser descendre sous 0 °C ; un substrat humide et froid fait pourrir la plante (selon Llifle).",
+   "hiver": "Garder au sec en hiver (selon Llifle).",
+   "eau": "Arrosage en été, de préférence à l’eau de pluie (selon Llifle).",
+   "engrais": "Fertilisation en été (selon Llifle).",
+   "sol": "Bien drainé, neutre à légèrement acide, très graveleux (selon Llifle).",
+   "expo": "Lumineuse et chaude ; supporte la mi-ombre, le plein soleil est à éviter (selon Llifle).",
+   "multi": "Par semis (selon Llifle)."
+  },
+  "synonymes": "Cactus erinaceus Haw. ; Echinocactus erinaceus (Haw.) Lem. ; Malacocarpus erinaceus (Haw.) Rümpler ; Notocactus erinaceus (Haw.) Krainz ; Parodia erinacea (Haw.) N.P.Taylor (selon Llifle et RHS) ; Parodia erinaceus (Haw.) N.P.Taylor (selon POWO)",
+  "classement": "Nom accepté différent selon les sources : Llifle et RHS retiennent Parodia erinacea, POWO écrit Parodia erinaceus. Le genre Wigginsia, retenu d’après Lodé, est conservé ici.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Parodia erinacea (fiche 20203)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20203/Parodia_erinacea"
+   },
+   {
+    "t": "Llifle – Cactus erinaceus / Parodia erinacea (fiche 20204)",
+    "u": "https://llifle.net/Encyclopedia/CACTI/Family/Cactaceae/20204/Cactus_erinaceus"
+   },
+   {
+    "t": "POWO – Parodia erinaceus (Haw.) N.P.Taylor",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:282132-2"
+   },
+   {
+    "t": "RHS – Parodia erinacea",
+    "u": "https://www.rhs.org.uk/plants/21753/parodia-erinacea/details"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
