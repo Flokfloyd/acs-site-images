@@ -88,5 +88,189 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Cylindropuntia",
+  "nom": "arbuscula",
+  "auteur": "(Engelm.) F.M.Knuth in Backeb. & F.M.Knuth",
+  "ex_genre": "",
+  "couleur": "#9a5b2e",
+  "badges": [
+   "Arizona, Sonora",
+   "Fleur bronze"
+  ],
+  "resume": "Cactus arbustif très ramifié des plaines désertiques de l’Arizona et du Sonora. Ses fleurs bronze à orangé s’ouvrent au printemps, puis les fruits fertiles, rares, sont sans épines.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste ou petit arbre très ramifié, jusqu’à 3 m de haut selon Llifle, de 0,5 à 3 m selon Flora of North America, de 1 à 2,5 m selon l’Arboretum de l’Arizona ; tronc plein de 10 à 12 cm de diamètre (selon Llifle)"
+   ],
+   [
+    "Articles",
+    "Cylindriques, de 6 à 11 cm de long pour 5 à 30 mm de diamètre selon Llifle (6 à 10,5 cm pour 0,5 à 1,3 cm selon Flora of North America) ; tubercules allongés de 1 à 2 cm (selon Flora of North America)"
+   ],
+   [
+    "Épines",
+    "Épine principale de 8 à 35 mm, parfois jusqu’à 50 mm, généralement recourbée vers le bas selon Llifle ; les plus longues de 0,8 à 3,5 cm, jusqu’à 5 cm, selon Flora of North America ; jaune pâle à brun-rouge puis noires (selon Flora of North America)"
+   ],
+   [
+    "Fleur",
+    "2,5 à 3 cm de diamètre ; bronze foncé à orangé ; tépales internes de 17 à 20 mm (jaunes selon Llifle, verts ou orange-bronze selon Flora of North America) ; floraison de mai à juin selon Llifle, d’avril à juin selon Flora of North America"
+   ],
+   [
+    "Fruit",
+    "Souvent stérile ; fertile, de 2,5 à 5 cm de long et 1,5 à 3,5 cm de diamètre, vert à jaune, sans épines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Arizona et Sonora (Mexique)",
+   "altitude": "300 à 1 000 m selon Llifle et Flora of North America ; 305 à 1 067 m selon l’Arboretum de l’Arizona",
+   "milieu": "Plaines désertiques, bajadas, bords de thalwegs et broussailles, notamment au Sonora",
+   "points": [
+    [
+     -112.0,
+     32.8
+    ],
+    [
+     -111.7,
+     33.2
+    ],
+    [
+     -111.0,
+     29.8
+    ],
+    [
+     -111.8,
+     30.5
+    ]
+   ]
+  },
+  "culture": {
+   "eau": "Boutures : arrosage 1 à 2 fois par semaine (selon l’Arboretum de l’Arizona).",
+   "sol": "Sol bien drainant (selon l’Arboretum de l’Arizona).",
+   "expo": "Mi-ombre (selon l’Arboretum de l’Arizona).",
+   "multi": "Bouturage, plus facile que le semis ; semis possible.",
+   "plus": "Planter les boutures enracinées à 2 à 6 cm de profondeur (selon l’Arboretum de l’Arizona). Parfois utilisée en aménagement paysager (selon Flora of North America)."
+  },
+  "synonymes": "Grusonia arbuscula ; Opuntia arbuscula",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle - Cylindropuntia arbuscula (page Opuntia_arbuscula)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10917/Opuntia_arbuscula"
+   },
+   {
+    "t": "Flora of North America - Cylindropuntia arbuscula",
+    "u": "https://floranorthamerica.org/Cylindropuntia%20arbuscula"
+   },
+   {
+    "t": "University of Arizona Arboretum - Cylindropuntia arbuscula",
+    "u": "https://arboretum.arizona.edu/cylindropuntia-arbuscula-arizona-pencil-cholla"
+   },
+   {
+    "t": "POWO - Opuntia arbuscula (synonyme de Cylindropuntia arbuscula)",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:281606-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Cylindropuntia",
+  "nom": "kleiniae",
+  "auteur": "(DC.) F.M.Knuth",
+  "ex_genre": "",
+  "couleur": "#c2548d",
+  "badges": [
+   "Nouveau-Mexique, Texas",
+   "Fleur rose"
+  ],
+  "resume": "Cactus arbustif très ramifié, à articles cylindriques, des plaines désertiques du Nouveau-Mexique et du Texas. Ses fleurs, rose, magenta ou lavande selon la plupart des sources, s’ouvrent en mai et en juin, et ses fruits sont sans épines.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste étalé, presque sans tronc, jusqu’à 1,8 m de haut et 60 à 90 cm de large selon Southwest Desert Flora (60 cm à 2,1 m de haut selon NPS) ; vieilles tiges ligneuses"
+   ],
+   [
+    "Articles",
+    "De 10 à 30 cm de long selon Southwest Desert Flora (jusqu’à 20 cm selon NPS), à tubercules proéminents"
+   ],
+   [
+    "Épines",
+    "1 à 4 par aréole selon Southwest Desert Flora et NPS, grises ou roses selon Southwest Desert Flora, de 10 à 28 mm et jaunes à grises selon NPS ; gaine détachable et glochides (selon NPS)"
+   ],
+   [
+    "Fleur",
+    "Rose, magenta ou lavande selon Southwest Desert Flora et NPS (brun-rougeâtre pâle selon American Southwest), environ 2,5 cm de diamètre selon NPS ; mai à juin"
+   ],
+   [
+    "Fruit",
+    "Allongé ou en forme d’œuf, sans épines, vert puis rougeâtre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis : Nouveau-Mexique, Texas et, selon les sources, Oklahoma ou nord-est du Mexique (Southwest Desert Flora) ; extrême ouest du Texas selon American Southwest",
+   "altitude": "760 à 1 680 m selon Southwest Desert Flora ; 790 à 1 830 m selon NPS et American Southwest",
+   "milieu": "Plaines à créosote et mésquite, pentes rocheuses calcaires du désert de Chihuahua",
+   "points": [
+    [
+     -104.5,
+     32.5
+    ],
+    [
+     -106.8,
+     32.3
+    ],
+    [
+     -105.3,
+     31.3
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Hivernage sec entre 5 et 15 °C (forme cristata, selon Llifle).",
+   "froid": "Rustique jusqu’à environ −5 °C (forme cristata, selon Llifle).",
+   "eau": "Arrosage modéré de mars à octobre ; sensible à la pourriture (forme cristata, selon Llifle).",
+   "sol": "Minéral, très drainant, peu de matière organique (forme cristata, selon Llifle).",
+   "expo": "Mi-ombre légère à plein soleil (forme cristata, selon Llifle)."
+  },
+  "synonymes": "Opuntia kleiniae DC. ; Grusonia kleiniae (DC.) G.D.Rowley ; Opuntia perrita Griffiths",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Southwest Desert Flora - Cylindropuntia kleiniae",
+    "u": "https://southwestdesertflora.com/WebsiteFolders/All_Species/Cactaceae/Cylindropuntia kleiniae, Klein's Pencil Cactus.html"
+   },
+   {
+    "t": "NPS Wildflowers of New Mexico - Cylindropuntia kleiniae",
+    "u": "https://npsnm.org/wildflowersnm/Cylindropuntia_kleiniae.html"
+   },
+   {
+    "t": "American Southwest - Cylindropuntia kleiniae",
+    "u": "https://americansouthwest.net/plants/cacti/cylindropuntia-kleiniae.html"
+   },
+   {
+    "t": "IPNI - Cylindropuntia kleiniae (n 73873-2)",
+    "u": "https://www.ipni.org/n/73873-2"
+   },
+   {
+    "t": "Llifle - Cylindropuntia kleiniae f. cristata (forme de l’espèce)",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/16293/Cylindropuntia_kleiniae_f._cristata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

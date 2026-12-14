@@ -379,5 +379,95 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "marginata",
+  "auteur": "(Salm-Dyck) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#e8c547",
+  "badges": [
+   "Chili (Atacama)",
+   "Fleurs parfumées"
+  ],
+  "resume": "Copiapoa à tiges columnaires courtes, groupées en petites touffes de 2 à 9 tiges sur les collines côtières du nord du Chili. Ses fleurs diurnes et parfumées, à pointes externes rouges et intérieur jaune, s’ouvrent au printemps et en été.",
+  "botanique": [
+   [
+    "Port",
+    "Columnaire court, 2 à 9 tiges de 20 à 60 cm de long pour 7 à 12 cm de diamètre, gris-vert"
+   ],
+   [
+    "Côtes",
+    "8 à 14, en général 10, basses et larges"
+   ],
+   [
+    "Épines",
+    "Radiales 5 à 10, rigides, de 1 à 1,5 cm, brun chocolat puis grisâtres ; centrales 1 à 3, la plus longue de 3 à 4 cm ; noircissant avec l’âge (selon Llifle)"
+   ],
+   [
+    "Fleur",
+    "2,5 à 3,5 cm, diurne et parfumée ; tépales externes à pointes rouges, internes jaunes"
+   ],
+   [
+    "Fruit",
+    "8 à 10 mm, vert ou teinté de rouge ; graines noires d’environ 1 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili, région d’Atacama : collines côtières autour de Caldera et du Morro Copiapó, nord du parc national Pan de Azúcar et nord de Chañaral",
+   "altitude": "Du niveau de la mer à 700 m",
+   "milieu": "Lomas côtières, désert et oasis de brouillard",
+   "points": [
+    [
+     -70.75,
+     -27.05
+    ],
+    [
+     -70.55,
+     -26.15
+    ],
+    [
+     -70.6,
+     -26.25
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à de brèves gelées, jusqu’à environ −2 °C si la plante est sèche (selon Llifle).",
+   "hiver": "Repos hivernal à sec, idéalement à au moins 5 à 10 °C.",
+   "eau": "Arrosages légers mais réguliers en été, en laissant le sol sécher entre deux.",
+   "sol": "Substrat très grossier et minéral, à drainage marqué.",
+   "expo": "Plein soleil ou légère ombre ; le bronzage apparaît en forte lumière.",
+   "engrais": "Engrais riche en potassium en été.",
+   "plus": "Croissance lente."
+  },
+  "synonymes": "Echinocactus marginatus Salm-Dyck ; Echinocactus columnaris Pfeiff. ; Echinocactus melanochnus Cels ex Labour. ; Echinocactus streptocaulon Hook. ; Copiapoa streptocaulon (Hook.) Oosten ; Copiapoa chaniaralensis F.Ritter",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle - Copiapoa marginata",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1412/Copiapoa_marginata"
+   },
+   {
+    "t": "Chilean Endemics (RBGE) - Copiapoa marginata",
+    "u": "https://chileanendemics.rbge.org.uk/taxa/copiapoa-marginata-salm-dyck-britton-rose-var-marginata"
+   },
+   {
+    "t": "Desert Tropicals - Copiapoa marginata",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Copiapoa_marginata.html"
+   },
+   {
+    "t": "World Flora Online - wfo-0000660663",
+    "u": "https://list.worldfloraonline.org/wfo-0000660663"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
