@@ -1,0 +1,93 @@
+[
+ {
+  "genre": "Aporocactus",
+  "nom": "martianus",
+  "auteur": "(Zucc.) Britton & Rose 1920",
+  "ex_genre": "",
+  "couleur": "#e8583a",
+  "badges": [
+   "Mexique (Veracruz, Oaxaca)",
+   "Fleur rouge orangé"
+  ],
+  "resume": "Sous-arbrisseau succulent mexicain aux tiges grêles et sinueuses, qui peut ramper. Ses fleurs tubulaires rouge orangé, produites tout le long des tiges, apparaissent en deux périodes, de mars à avril puis de mai à juin.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges grêles et cylindriques, sinueuses, rampantes ; sans dimension précisée"
+   ],
+   [
+    "Épines",
+    "Petites, jaune pâle, couvrant les tiges et difficiles à retirer ; nombre et taille non précisés"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, rouge à rouge orangé vif, à peine zygomorphe, grande et voyante, diurne ; taille non précisée"
+   ],
+   [
+    "Floraison",
+    "De mars à avril, puis de mai à juin"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, du centre-sud de Veracruz à l’État d’Oaxaca",
+   "altitude": "Environ 2 290 m (7 500 pieds) selon Huntington",
+   "milieu": "Forêt ouverte de chênes et de pins selon Huntington ; fissures et anfractuosités de falaises selon Chicago Botanic Garden ; biome tropical sec saisonnier selon POWO",
+   "points": [
+    [
+     -96.6,
+     18.6
+    ],
+    [
+     -95.3,
+     18.0
+    ],
+    [
+     -96.4,
+     17.4
+    ],
+    [
+     -96.9,
+     17.0
+    ],
+    [
+     -97.0,
+     17.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Rusticité des zones USDA 8 à 11 selon Chicago Botanic Garden.",
+   "expo": "Plein soleil et lumière vive selon Chicago Botanic Garden.",
+   "sol": "Sol sec et très bien drainé selon Chicago Botanic Garden.",
+   "plus": "Plus facile à cultiver que les Disocactus tropicaux, selon Huntington."
+  },
+  "synonymes": "Cereaster martianus ; Cereus martianus ; Disocactus martianus ; Eriocereus martianus ; Aporocactus conzattii ; Aporocactus martianus var. conzattii ; Cereus conzattii ; Cereus martini",
+  "classement": "Placé dans le genre Disocactus par Barthlott selon Huntington ; le nom Aporocactus est retenu, conforme à POWO.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO - Aporocactus martianus (Zucc. ex Pfeiff.) Britton & Rose",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:16735-2"
+   },
+   {
+    "t": "Huntington ISI 2005-1 - Aporocactus martianus (Zucc.) Br. & R.",
+    "u": "https://media.huntington.org/ISI/ISI2005/2005-01.html"
+   },
+   {
+    "t": "Chicago Botanic Garden - Aporocactus martianus, Red Rat-tail Cactus",
+    "u": "https://www.chicagobotanic.org/plant-information/plant-finder/aporocactus-martianus-red-rat-tail-cactus"
+   },
+   {
+    "t": "Tropicos - Aporocactus martianus (Zucc.) Britton & Rose",
+    "u": "https://tropicos.org/name/5102230"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

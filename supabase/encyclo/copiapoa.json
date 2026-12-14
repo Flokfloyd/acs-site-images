@@ -469,5 +469,102 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "echinoides",
+  "auteur": "(Salm-Dyck) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f2e89a",
+  "badges": [
+   "Chili (Atacama)",
+   "Fleur jaune pâle"
+  ],
+  "resume": "Copiapoa à corps déprimé-sphérique à sphérique, solitaire ou en touffes denses, vert et parfois brunâtre au sommet. Ses fleurs jaune pâle et parfumées apparaissent en été, suivies de petits fruits brun-rouge. Il vit sur la côte du nord du Chili, dans les lomas que le brouillard alimente.",
+  "botanique": [
+   [
+    "Port",
+    "Corps déprimé-sphérique à sphérique, solitaire ou en touffes denses ; diamètre de 7 à 18 cm, vert, parfois brunâtre et laineux au sommet"
+   ],
+   [
+    "Côtes",
+    "11 à 17, droites, arrondies ou tronquées"
+   ],
+   [
+    "Épines",
+    "Radiales 6 à 10, brun-rouge à noires ; centrales 0 à 3, de 1 à 3 cm, parfois jusqu’à 5 cm"
+   ],
+   [
+    "Aréoles",
+    "Jaunâtres, grisissant avec l’âge, espacées de 2 à 10 mm"
+   ],
+   [
+    "Fleur",
+    "Jaune pâle, parfumée, de 3,5 à 4 cm de long, apparaissant en été"
+   ],
+   [
+    "Fruit",
+    "Rond, environ 1,5 cm de diamètre, brun-rouge"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili, région d’Atacama : côte au nord de Huasco et jusqu’à 50 km à l’intérieur selon Llifle et Chilean Endemics ; POWO indique de l’Atacama au nord-ouest de Coquimbo ; aire d’environ 2 500 km² selon Llifle",
+   "altitude": "De 0 à 500 m selon Llifle et Chilean Endemics",
+   "milieu": "Collines côtières (lomas) à sols plutôt compacts et rocheux, où le brouillard côtier fournit l’essentiel de l’eau ; pluviométrie sous 100 mm par an, saison sèche de 8 à 12 mois ; désert ou matorral sec selon POWO",
+   "points": [
+    [
+     -70.9,
+     -28.3
+    ],
+    [
+     -70.85,
+     -28.0
+    ],
+    [
+     -70.75,
+     -27.7
+    ],
+    [
+     -70.7,
+     -27.4
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Plante totalement sèche en hiver.",
+   "eau": "Arrosage modéré au printemps et en fin d’été, avec un repos sec entre les deux.",
+   "sol": "Pot assez grand, substrat pour cactus très drainant.",
+   "expo": "Plein soleil, lieu chaud et lumineux, protégé de la chaleur excessive en été.",
+   "multi": "Semis (rarement rejets) ; greffage possible pour accélérer la croissance.",
+   "plus": "Menace principale : élargissement des routes (Llifle)."
+  },
+  "synonymes": "Echinocactus echinoides Lem. ex Salm-Dyck",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle - Copiapoa echinoides",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1109/Copiapoa_echinoides"
+   },
+   {
+    "t": "POWO - Copiapoa echinoides (Lem. ex Salm-Dyck) Britton & Rose",
+    "u": "https://powo.science.kew.org/taxon/65022-2"
+   },
+   {
+    "t": "Plantarium - Copiapoa echinoides (Lem. ex Salm-Dyck) Britton & Rose",
+    "u": "https://www.plantarium.ru/lang/en/page/view/item/101539.html"
+   },
+   {
+    "t": "Chilean Endemics (RBGE) - Copiapoa echinoides",
+    "u": "https://chileanendemics.rbge.org.uk/taxa/copiapoa-echinoides-lem-ex-salm-dyck-britton-rose"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

@@ -78,5 +78,99 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Cleistocactus",
+  "nom": "baumannii",
+  "auteur": "(Lem.) Lem. 1861",
+  "ex_genre": "",
+  "couleur": "#e8643a",
+  "badges": [
+   "Chaco, Argentine",
+   "Fleur tubulaire"
+  ],
+  "resume": "Cactus colonnaire aux tiges fines, côtelées et vert foncé, ramifiées à la base. Ses fleurs tubulaires jaune-orangé à écarlate naissent le long des tiges pendant plusieurs mois en été, suivies de petits fruits roses et comestibles.",
+  "botanique": [
+   [
+    "Port",
+    "Colonnaire, plusieurs tiges fines et côtelées, ramifiées à la base ; tiges vert foncé de 2,5 à 3,5 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "12 à 16, basses"
+   ],
+   [
+    "Épines",
+    "Une centrale jaunâtre ou brun foncé, 4 cm au plus ; 8 à 20 radiales aciculaires, blanches, jaunes ou brunes, jusqu’à 1,8 cm ; aréoles feutrées brun ou noir"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, jaune-orangé à écarlate, 5 à 7 cm de long pour environ 1 cm de diamètre selon Llifle (6 à 7,5 cm selon Earth.com) ; naît le long de la tige en été, pendant plusieurs mois selon Llifle"
+   ],
+   [
+    "Fruit",
+    "Sphérique, 1 à 1,5 cm de diamètre, rose à rouge, à pulpe blanche et comestible"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie (Chaco), Argentine (ouest selon la section origine de Llifle, nord-est selon la description de la sous-espèce type), Paraguay et Uruguay",
+   "altitude": "De 10 à 1 000 m",
+   "milieu": "Sols sableux et argileux ; lisières et forêts denses ou ouvertes, broussailles du Chaco sec, zones rocheuses et milieux ouverts ; localement abondant, présent dans plusieurs aires protégées",
+   "points": [
+    [
+     -63.2,
+     -20.3
+    ],
+    [
+     -57.8,
+     -28.0
+    ],
+    [
+     -57.4,
+     -23.4
+    ],
+    [
+     -56.0,
+     -32.8
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Tolère jusqu’à -7 °C selon Llifle ; il vaut mieux éviter moins de 0 °C, et le gel en air humide favorise la pourriture des racines.",
+   "hiver": "Sec en hiver.",
+   "eau": "Arrosage abondant en été.",
+   "sol": "Substrat riche et très drainant ; laisser sécher entre deux arrosages.",
+   "expo": "Plein soleil, avec bonne aération.",
+   "multi": "Graines et boutures.",
+   "plus": "Rempotage au printemps environ tous les deux ans, sans arrosage pendant une semaine ou plus après."
+  },
+  "synonymes": "Cereus baumannii Lem.",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle, Cereus baumannii (accepted: Cleistocactus baumannii)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4743/Cereus_baumannii"
+   },
+   {
+    "t": "Earth.com, Cleistocactus baumannii",
+    "u": "https://www.earth.com/plant-encyclopedia/angiosperms/cactaceae/cleistocactus-baumannii/en/"
+   },
+   {
+    "t": "Plantarium, Cleistocactus baumannii",
+    "u": "https://www.plantarium.ru/lang/en/page/view/item/120022.html"
+   },
+   {
+    "t": "CCDB, Cleistocactus baumannii (Lem.) Lem.",
+    "u": "https://ccdb.tau.ac.il/Angiosperms/Cactaceae/Cleistocactus/Cleistocactus baumannii (Lem.) Lem."
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

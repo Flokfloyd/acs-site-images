@@ -164,5 +164,87 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aylostera",
+  "nom": "kupperiana",
+  "auteur": "(Boed.) Backeb. 1936",
+  "ex_genre": "",
+  "couleur": "#e0452f",
+  "badges": [
+   "Bolivie (Tarija)",
+   "Fleur rouge orangé"
+  ],
+  "resume": "Cactus en touffes formant des colonies, de la région de Tarija, en Bolivie. Ses fleurs rouge orangé vif à écarlate, d’environ 4 cm, portent un pistil et des étamines blancs. La multiplication se fait par rejets et par graines.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes formant des colonies, jusqu’à 15 cm de diamètre ou plus ; tiges arrondies de 3 cm ou plus de diamètre, jusqu’à 10 cm de haut en culture ; vert foncé à reflets bronze"
+   ],
+   [
+    "Côtes",
+    "Environ 15"
+   ],
+   [
+    "Épines",
+    "Centrales 1 à 3 (parfois 4), droites et dirigées vers le haut, brun foncé, jusqu’à 12 mm ; radiales 10 à 15 en aiguilles, jusqu’à 5 mm, blanches à pointe brune"
+   ],
+   [
+    "Fleur",
+    "Environ 4 cm de long pour 3,5 cm de diamètre ; rouge orangé vif à écarlate ; pistil et étamines blancs"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie, département de Tarija (Arque selon Llifle ; près de Padcaya selon Cactus Art)",
+   "altitude": "De 1 000 à 2 700 m selon Llifle ; vers 2 500 m selon Cactus Art",
+   "milieu": "Pentes herbeuses ou rocheuses selon Llifle ; désert ou broussailles sèches selon POWO",
+   "points": [
+    [
+     -64.72,
+     -21.88
+    ],
+    [
+     -64.6,
+     -21.5
+    ],
+    [
+     -64.9,
+     -21.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Tolère brièvement environ -4 °C à condition de rester sec, selon Llifle et Cactus Art.",
+   "hiver": "Sec en hiver ; minimum de 0 °C selon Llifle.",
+   "eau": "Arrosages modérés à abondants en été, sans excès.",
+   "sol": "Substrat très poreux, neutre ou peu acide, sans calcaire.",
+   "expo": "Selon Llifle, lumière vive, idéalement tamisée ou ombre l’après-midi ; selon Cactus Art, de plein soleil à ombre légère.",
+   "multi": "Rejets et graines.",
+   "plus": "Rempotage annuel jusqu’à environ 100 mm de diamètre, puis tous les 2 à 3 ans."
+  },
+  "synonymes": "Rebutia kupperiana Boed. ; Rebutia deminuta subsp. kupperiana (Boed.) Hjertson ; Echinorebutia kupperiana (Boed.) Frič & Kreuz. ; Rebutia wahliana Rausch ; Rebutia sanguinea F.Ritter ; Rebutia minutissima F.Ritter ; Aylostera wahliana (Rausch) Mosti & Papini",
+  "classement": "Nom accepté selon POWO : Aylostera kupperiana ; Llifle donne Rebutia deminuta comme nom accepté et Cactus Art traite la plante sous Rebutia kupperiana.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Rebutia kupperiana (fiche 4979)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4979/Rebutia_kupperiana"
+   },
+   {
+    "t": "Cactus Art – Rebutia kupperiana",
+    "u": "https://www.cactus-art.biz/schede/REBUTIA/Rebutia_kupperiana/Rebutia_kupperiana/Rebutia_kupperiana.htm"
+   },
+   {
+    "t": "POWO – Aylostera kupperiana (Boed.) Backeb.",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:27587-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

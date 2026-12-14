@@ -1,0 +1,95 @@
+[
+ {
+  "genre": "Ancistrocactus",
+  "nom": "scheeri",
+  "auteur": "(Salm-Dyck) Britton & Rose 1923",
+  "ex_genre": "",
+  "couleur": "#c9d86b",
+  "badges": [
+   "Texas, Mexique",
+   "Fleur verdâtre"
+  ],
+  "resume": "Cactus solitaire à tige cylindrique, parfois en massue ou sphérique, qui ne ramifie qu’après une blessure ou très tard. Chaque aréole porte une épine crochue en plus des radiales translucides. Il pousse au Texas et dans le nord-est du Mexique, dans les broussailles épineuses de basse altitude.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire jusqu’à un âge avancé, puis peu de rameaux à partir de la base ; tige cylindrique, en massue ou sphérique, jusqu’à 17 × 8 cm ; diamètre de tige de 5 à 8 cm"
+   ],
+   [
+    "Racines",
+    "Longues et charnues, en tubercules pivotants souvent horizontaux"
+   ],
+   [
+    "Côtes",
+    "Plus droites et mieux marquées que chez Ancistrocactus brevihamatus ; nombre non précisé"
+   ],
+   [
+    "Épines",
+    "Radiales 13 à 28 par aréole, translucides, jaunâtres à pointe brun-rouge, de 6 à 28 mm ; 3 à 4 centrales ; 1 abaxiale crochue de 12 à 38 mm, blanchâtre ou brun clair ; 2 à 3 adaxiales droites de 19 à 50 mm, brun à brun rougeâtre"
+   ],
+   [
+    "Fleur",
+    "Tépales internes vert vif à jaunâtres, rarement rose pâle à rougeâtre, avec une ligne médiane brune"
+   ],
+   [
+    "Fruit",
+    "De 19 à 35 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis (Texas) et Mexique (Nuevo León, Tamaulipas)",
+   "altitude": "20 à 500 m",
+   "milieu": "Plaines et collines basses, sous la ligne d’égouttement des broussailles épineuses de Tamaulipas ; sols sableux, limoneux ou graveleux, rarement schisteux",
+   "points": [
+    [
+     -98.5,
+     28.0
+    ],
+    [
+     -98.0,
+     27.0
+    ],
+    [
+     -99.8,
+     26.2
+    ],
+    [
+     -98.6,
+     24.5
+    ]
+   ]
+  },
+  "culture": {
+   "expo": "Beaucoup de soleil ; un éclairage insuffisant donne une croissance médiocre et une forme anormale (Cactus Art).",
+   "multi": "Une tige séparée de ses racines tubéreuses émet de nouvelles tiges, même en pot."
+  },
+  "synonymes": "Sclerocactus scheeri (Salm-Dyck) N.P. Taylor, nom accepté selon POWO ; Ancistrocactus megarhizus (Rose) Britton & Rose ; Pediocactus scheeri (Salm-Dyck) Halda ; Ferocactus scheeri (Salm-Dyck) N.P. Taylor ; Echinocactus scheeri Salm-Dyck",
+  "classement": "Nom accepté selon POWO : Sclerocactus scheeri ; le genre Ancistrocactus est conservé ici, selon Lodé.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Cactus-Art - Ancistrocactus scheri (page écrit scherii)",
+    "u": "https://www.cactus-art.biz/schede/ANCISTROCACTUS/Ancistrocactus_scherii/Ancistrocactus_scherii/Ancistrocactus_scheri.htm"
+   },
+   {
+    "t": "Flora of North America - Ancistrocactus scheeri",
+    "u": "https://floranorthamerica.org/Ancistrocactus%20scheeri"
+   },
+   {
+    "t": "SEINet Ecoflora - Ancistrocactus scheeri (taxa tid=71953)",
+    "u": "https://biokic3.rc.asu.edu/seinet/ecoflora/portal/taxa/index.php?tid=71953"
+   },
+   {
+    "t": "POWO - Ancistrocactus scheeri (Salm-Dyck) Britton & Rose (synonyme)",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:12546-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
