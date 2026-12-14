@@ -321,5 +321,93 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Thelocactus",
+  "nom": "leucacanthus",
+  "auteur": "(Zucc. ex Pfeiff.) Britton & Rose 1923",
+  "ex_genre": "",
+  "couleur": "#e8d34a",
+  "badges": [
+   "Touffes en coussin",
+   "Hidalgo et Querétaro"
+  ],
+  "resume": "Petit Thelocactus qui forme des coussins ou de larges touffes, aux côtes tuberculeuses et aux épines blanc jaunâtre à presque noires. Ses fleurs diurnes en entonnoir, jaunes chez la forme type, apparaissent en fin de printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes pouvant atteindre 80 cm de large ; tiges globuleuses à allongées, vert jaunâtre, 9–15 cm de haut pour 3–7 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "7 à 14, droites ou spiralées, en tubercules coniques"
+   ],
+   [
+    "Épines",
+    "6 à 20 radiales étoilées (5 à 20 mm selon les sources), blanc jaunâtre devenant rougeâtres à grisâtres ; 0 à 3 centrales dressées, 9–50 mm, du blanc jaunâtre au presque noir"
+   ],
+   [
+    "Fleur",
+    "Diurne, en entonnoir, 2,5–5,2 cm de long ; jaune chez la forme type, du jaune pâle au rose ou carmin selon sous-espèces et clones ; fin de printemps ; chaque fleur dure plusieurs jours"
+   ],
+   [
+    "Fruit",
+    "Écailleux, vert à jaunâtre, 6–9 mm, sec à maturité ; graines noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Hidalgo (sous-espèce type) et Querétaro (sous-espèce schmollii)",
+   "altitude": "Environ 1 200 à 2 200 m selon les sources",
+   "milieu": "Matorral xérophile sur calcaire (Cactus Art, Wikipédia)",
+   "points": [
+    [
+     -99.2,
+     20.6
+    ],
+    [
+     -99.4,
+     20.7
+    ],
+    [
+     -99.9,
+     20.8
+    ],
+    [
+     -99.94,
+     20.74
+    ]
+   ]
+  },
+  "culture": {
+   "expo": "Plein soleil ou ombre légère (Cactus Art).",
+   "eau": "Arrosages réguliers du printemps à l’automne sans excès : un arrosage mesuré garde la plante compacte aux épines bien colorées, et un substrat trop riche favorise l’étiolement (Cactus Art).",
+   "hiver": "Au sec en hiver (Cactus Art).",
+   "sol": "Substrat très poreux et bien drainé (Cactus Art).",
+   "multi": "Semis ou boutures de rejets basaux (Cactus Art)."
+  },
+  "synonymes": "Echinocactus leucacanthus Zucc. ex Pfeiff. ; Ferocactus leucacanthus ; Thelocactus porrectus ; Thelocactus ehrenbergii ; Thelocactus sanchezmejoradae (Cactus Art)",
+  "classement": "Deux sous-espèces : leucacanthus (fleurs jaunes, Hidalgo) et schmollii (fleurs violettes à carmin, Querétaro) selon Cactus Art. Wikipédia, citant l’UICN 3.1, indique « préoccupation mineure ». Les sources donnent des fourchettes différentes pour la tige, les épines et l’altitude.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Thelocactus leucacanthus",
+    "u": "https://www.cactus-art.biz/schede/THELOCACTUS/Thelocactus_leucacanthus/Thelocactus_leucacanthus/Thelocactus_leucacanthus.htm"
+   },
+   {
+    "t": "Thelocactus – leucacanthus (cactus-mall)",
+    "u": "https://thelocactus.cactus-mall.com/Species_Files/leucacanthus.html"
+   },
+   {
+    "t": "Wikipédia (en) – Thelocactus leucacanthus",
+    "u": "https://en.wikipedia.org/wiki/Thelocactus_leucacanthus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

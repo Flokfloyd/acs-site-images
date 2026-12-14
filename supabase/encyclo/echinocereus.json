@@ -550,5 +550,109 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "enneacanthus",
+  "auteur": "Engelm. 1848",
+  "ex_genre": "",
+  "couleur": "#c0508a",
+  "badges": [
+   "Touffes à tiges couchées",
+   "Désert de Chihuahua"
+  ],
+  "resume": "Echinocereus formant de larges touffes de tiges molles, souvent couchées, hérissées de longues épines centrales. Les fleurs vont du rose au rouge pourpré, et les fruits arrondis sont comestibles une fois épluchés.",
+  "botanique": [
+   [
+    "Port",
+    "Cespiteux, 20 à 100 tiges (jusqu’à 500), dressées ou couchées, de 8 à 14 cm de diamètre et jusqu’à plus de 1 m de long ; ramification avant la floraison"
+   ],
+   [
+    "Côtes",
+    "7 à 12, saillantes et bosselées ; aréoles espacées de 18–52 mm"
+   ],
+   [
+    "Épines",
+    "5 à 9 radiales courbes de 25–45 mm ; 1 à 5 centrales divergentes de 55 à 95 mm"
+   ],
+   [
+    "Fleur",
+    "Rose à rouge pourpré, diurne, au printemps"
+   ],
+   [
+    "Fruit",
+    "Arrondi, vert-jaune pâle ou rougeâtre terne, 20–30 mm ; pulpe blanche à rose pâle, comestible une fois dépouillé de ses épines (Cactus Art)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest des États-Unis et nord du Mexique : Texas, Nouveau-Mexique, Chihuahua, Coahuila, Durango, Nuevo León, San Luis Potosí",
+   "altitude": "600 à 1 800 m",
+   "milieu": "Broussailles et plaines du désert de Chihuahua, rarement pentes rocheuses (Cactus Art, Flora of North America)",
+   "points": [
+    [
+     -103.2,
+     29.3
+    ],
+    [
+     -101.5,
+     30.5
+    ],
+    [
+     -106.8,
+     32.3
+    ],
+    [
+     -106.0,
+     28.6
+    ],
+    [
+     -101.0,
+     27.0
+    ],
+    [
+     -104.0,
+     25.5
+    ],
+    [
+     -100.6,
+     25.4
+    ],
+    [
+     -100.9,
+     23.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très rustique si gardé au sec : environ −12 °C brièvement selon Cactus Art ; World of Succulents indique les zones USDA 9a–11b.",
+   "hiver": "Plus sec et frais en hiver (Cactus Art).",
+   "expo": "Plein soleil, lumière intense (Cactus Art, World of Succulents).",
+   "eau": "Craint l’excès d’eau et la pourriture ; drainage excellent (Cactus Art).",
+   "multi": "Boutures laissées cicatriser avant plantation, ou semis (Cactus Art)."
+  },
+  "synonymes": "E. merkeri ; E. sarissophorus ; E. uspenskii ; E. dubius (Cactus Art)",
+  "classement": "Cactus Art cite les noms anglais « strawberry hedgehog » et « pitaya ». Floraison surtout en avril selon Flora of North America. Les sources donnent des fourchettes un peu différentes pour le diamètre des tiges et les épines : valeurs recoupées retenues.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Echinocereus enneacanthus",
+    "u": "https://cactus-art.biz/schede/ECHINOCEREUS/Echinocereus_enneacanthus/Echinocereus_enneacanthus/Echinocereus_enneacanthus.htm"
+   },
+   {
+    "t": "Flora of North America – Echinocereus enneacanthus var. enneacanthus",
+    "u": "https://floranorthamerica.org/Echinocereus_enneacanthus_var._enneacanthus"
+   },
+   {
+    "t": "World of Succulents – Echinocereus enneacanthus",
+    "u": "https://worldofsucculents.com/echinocereus-enneacanthus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

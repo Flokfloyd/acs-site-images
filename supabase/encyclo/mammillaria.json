@@ -1193,5 +1193,237 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "magnimamma",
+  "auteur": "Haw. 1824",
+  "ex_genre": "",
+  "couleur": "#e3bfc4",
+  "badges": [
+   "Grande aire centre-mexicaine",
+   "Latex dans les tubercules"
+  ],
+  "resume": "Mammillaria globuleuse, d’abord solitaire puis en touffe dense, aux tubercules pyramidaux laiteux et aux aisselles laineuses. Très répandue dans le centre du Mexique, elle supporte aussi bien les roches nues que les coulées de lave.",
+  "botanique": [
+   [
+    "Port",
+    "Tige aplatie à globuleuse, gris-vert à bleu-vert sombre, 10–13 cm de diamètre pour 30 cm de haut au plus ; solitaire au début, se ramifiant ensuite à la base en coussins pouvant atteindre 50 cm"
+   ],
+   [
+    "Tubercules",
+    "Coniques-pyramidaux, environ 10 mm, à latex ; aisselles garnies de laine blanche dense, surtout chez le jeune"
+   ],
+   [
+    "Épines",
+    "Pas de centrales en général ; 2 à 5 radiales (parfois 1 ou 6, voire plus), en alêne, blanchâtres à jaunâtres à pointe sombre, jusqu’à 45 mm ; l’inférieure, recourbée vers le bas, peut atteindre 5 cm"
+   ],
+   [
+    "Fleur",
+    "20–25 mm, du blanc sale ou crème au rose pourpre soutenu, parfois teintée de brun ; à la mi-printemps"
+   ],
+   [
+    "Fruit",
+    "En massue, rouge pourpre sombre, jusqu’à 20 mm ; petites graines brunes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre du Mexique : Hidalgo, Guanajuato, Querétaro, San Luis Potosí, Tamaulipas, Nuevo León, Zacatecas, Aguascalientes, Jalisco, Guerrero, Puebla, Tlaxcala, Veracruz, État de Mexico et Mexico (D.F.)",
+   "altitude": "100 à 2 700 m",
+   "milieu": "Lieux rocailleux secs, à découvert ou dans la végétation xérophile ; l’une des rares cactées à coloniser les coulées de lave nues (Llifle)",
+   "points": [
+    [
+     -98.9,
+     20.5
+    ],
+    [
+     -101.0,
+     21.0
+    ],
+    [
+     -100.4,
+     20.8
+    ],
+    [
+     -100.9,
+     22.2
+    ],
+    [
+     -99.5,
+     23.5
+    ],
+    [
+     -100.3,
+     25.4
+    ],
+    [
+     -102.6,
+     22.8
+    ],
+    [
+     -102.3,
+     21.9
+    ],
+    [
+     -103.3,
+     20.7
+    ],
+    [
+     -99.5,
+     17.5
+    ],
+    [
+     -97.9,
+     19.0
+    ],
+    [
+     -98.2,
+     19.3
+    ],
+    [
+     -96.9,
+     19.5
+    ],
+    [
+     -99.6,
+     19.3
+    ],
+    [
+     -99.15,
+     19.35
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −4 °C brièvement, à garder au-dessus de 5 °C selon Llifle ; World of Succulents donne les zones USDA 9a–11b.",
+   "hiver": "Presque au sec en hiver ; arrosages plus généreux l’été, réduits dès fin septembre (Llifle).",
+   "expo": "Plein soleil, en évitant les plus fortes chaleurs de l’été (Llifle).",
+   "sol": "Substrat minéral ouvert et très drainant, peu de matière organique : l’espèce pourrit facilement (Llifle).",
+   "multi": "Semis (germination en 7–14 jours à 21–27 °C) ou boutures (Llifle)."
+  },
+  "synonymes": "M. centricirrha ; M. macracantha ; M. zuccariniana ; M. saxicola ; M. priessnitzii ; M. vagaspina ; M. vallensis (Llifle recense environ 25 synonymes)",
+  "classement": "Espèce variable, dont la variété recurva est traitée à part par Llifle. Wikipédia, citant l’UICN, indique « préoccupation mineure ». Les sources ne donnent pas toutes le même nombre de synonymes ni les mêmes extrêmes de longueur d’épines.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria magnimamma",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4288/Mammillaria_magnimamma"
+   },
+   {
+    "t": "World of Succulents – Mammillaria magnimamma",
+    "u": "https://worldofsucculents.com/mammillaria-magnimamma/"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria magnimamma",
+    "u": "https://en.wikipedia.org/wiki/Mammillaria_magnimamma"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "candida",
+  "auteur": "Scheidw. 1838",
+  "ex_genre": "",
+  "couleur": "#f0cfd8",
+  "badges": [
+   "Épines blanches",
+   "Nord-est du Mexique"
+  ],
+  "resume": "Mammillaria sphérique à cylindrique, entièrement revêtue d’épines blanc neige très nombreuses qui masquent le corps bleuté. Elle est originaire du nord-est du Mexique.",
+  "botanique": [
+   [
+    "Port",
+    "Sphérique, puis court-cylindrique avec l’âge ; vert bleuâtre pâle, jusqu’à 30 cm de haut pour 3–12 cm de diamètre (parfois 20), sommet aplati ou déprimé ; solitaire ou rejetonnant"
+   ],
+   [
+    "Tubercules",
+    "Environ 5–6 mm ; 4 à 7 soies blanches à l’aisselle"
+   ],
+   [
+    "Épines",
+    "50 à 120 radiales blanches jusqu’à 15 mm ; 6 à 12 centrales de 5–10 mm, blanches à blanc rosé, pointe parfois rose ou brune"
+   ],
+   [
+    "Fleur",
+    "2–3 cm, vers le centre du sommet, au printemps ; rose ou blanche à marges blanches, nervure médiane plus foncée (selon les sources du jaune pâle au rose pâle)"
+   ],
+   [
+    "Fruit",
+    "Oblong à en massue, rouge ou rosé, 7–14 mm ; graines noires brillantes d’environ 1 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Mexique : Coahuila, Nuevo León, Tamaulipas, San Luis Potosí, Guanajuato",
+   "altitude": "Environ 500 à 2 500 m",
+   "milieu": "Buissons xérophytes sur sols calcaires ; fissures de calcaire, sommets, pentes rocheuses et parois de canyons (Llifle, World of Succulents)",
+   "points": [
+    [
+     -101.2,
+     25.4
+    ],
+    [
+     -100.3,
+     25.7
+    ],
+    [
+     -99.2,
+     23.7
+    ],
+    [
+     -100.9,
+     22.5
+    ],
+    [
+     -101.0,
+     21.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez résistante au froid si elle reste au sec : −5 °C selon Llifle (certains cas à −12 °C) ; World of Succulents indique environ −3,9 °C, zones USDA 9b–11b.",
+   "hiver": "Repos hivernal à 5–8 °C minimum (Llifle) ; arrosage suspendu l’hiver (World of Succulents).",
+   "expo": "Environ 4 h de soleil direct par jour en extérieur (World of Succulents) ; plein soleil à mi-ombre (Desert-tropicals).",
+   "eau": "Arroser à fond de printemps à automne en laissant sécher entre deux arrosages (World of Succulents).",
+   "multi": "Semis ou division des rejets (World of Succulents)."
+  },
+  "synonymes": "Mammilloydia candida (Scheidw.) Buxb. 1951, nom retenu par POWO et Llifle ; Chilita candida ; Neomammillaria candida",
+  "classement": "Lodé conserve l’espèce dans Mammillaria, alors que POWO et Llifle la placent dans le genre Mammilloydia. Cactus Art cite le nom anglais « snowball ». Les sources divergent sur la couleur des fleurs (rose, blanc ou jaune pâle) et sur le diamètre maximal de la tige (12 à 20 cm).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Chilita candida (Mammilloydia candida)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9013/Chilita_candida"
+   },
+   {
+    "t": "POWO – Mammilloydia candida",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:151899-2"
+   },
+   {
+    "t": "World of Succulents – Mammillaria candida",
+    "u": "https://worldofsucculents.com/mammillaria-candida/"
+   },
+   {
+    "t": "Cactus Art – Mammillaria candida (Mammilloydia candida)",
+    "u": "https://www.cactus-art.biz/catalog/en/Mammillaria-candida-Mammilloydia-candida"
+   },
+   {
+    "t": "Desert-tropicals – Mammillaria candida",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Mammillaria_candida.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

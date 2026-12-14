@@ -1,0 +1,94 @@
+[
+ {
+  "genre": "Bulbine",
+  "nom": "frutescens",
+  "auteur": "(L.) Willd. 1809",
+  "ex_genre": "",
+  "couleur": "#f2c200",
+  "badges": [
+   "Fleurs jaunes en grappe",
+   "Afrique australe"
+  ],
+  "resume": "Succulente vivace en touffes, aux feuilles charnues linéaires et aux longues grappes de petites fleurs jaunes à étamines frangées de jaune. Largement répandue en Afrique australe, elle supporte la sécheresse et pousse dans des milieux très variés.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes de 60 à 90 cm de large ; tiges de 6–8 mm de diamètre, grisâtres, très ramifiées"
+   ],
+   [
+    "Feuilles",
+    "8 à 12, linéaires, charnues, en général 15–25 cm de long pour environ 6 mm d’épaisseur ; longueur très variable selon les plantes"
+   ],
+   [
+    "Fleur",
+    "Six tépales étalés en étoile, jaunes (parfois orange), environ 8 mm, étamines à anthères frangées de jaune ; grappe de 15–30 cm sur un pédoncule de 30–90 cm ; printemps à été, parfois à d’autres saisons"
+   ],
+   [
+    "Fruit",
+    "Capsule globuleuse de la taille d’un pois ; graines noires dispersées par le vent"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique australe : Cap-Nord, Cap-Occidental, Cap-Oriental, État libre, KwaZulu-Natal, Lesotho, Eswatini et Namibie (Fish River Canyon et extrême sud du Namib)",
+   "altitude": "",
+   "milieu": "Lieux secs, sableux ou rocailleux aux sols souvent pauvres : Karoo succulent, Nama-Karoo, fynbos, prairies et bushveld (Llifle)",
+   "points": [
+    [
+     17.6,
+     -27.6
+    ],
+    [
+     19.0,
+     -33.5
+    ],
+    [
+     26.5,
+     -33.3
+    ],
+    [
+     26.2,
+     -29.1
+    ],
+    [
+     30.0,
+     -29.0
+    ],
+    [
+     28.2,
+     -29.5
+    ],
+    [
+     31.5,
+     -26.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste au gel (Llifle).",
+   "expo": "Plein soleil, ombre partielle tolérée une partie de la journée (Llifle, PlantZAfrica).",
+   "eau": "Résiste à la sécheresse et demande très peu d’eau, mais réagit bien à des arrosages assez réguliers (Llifle).",
+   "sol": "Sol bien drainé, de préférence enrichi de compost (PlantZAfrica).",
+   "multi": "Semis, boutures ou division des touffes, au printemps ; taille des parties défraîchies et des hampes fanées pour relancer la floraison (PlantZAfrica)."
+  },
+  "synonymes": "Anthericum fruticosum ; Phalangium frutescens ; Bulbine caulescens ; Bulbine incurva ; Bulbine rostrata (Llifle)",
+  "classement": "Llifle y rattache deux variétés, incurva et rostrata. PlantZAfrica indique une présence particulièrement forte dans les vallées sèches riches en succulentes du Cap-Oriental. POWO classe l’espèce comme géophyte bulbeuse du biome désertique ou de broussailles sèches.",
+  "sources": [
+   {
+    "t": "Llifle – Bulbine frutescens",
+    "u": "https://www.llifle.com/Encyclopedia/BULBS/Family/Asphodelaceae/11123/Bulbine_frutescens"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Bulbine frutescens",
+    "u": "https://pza.sanbi.org/node/9868"
+   },
+   {
+    "t": "POWO – Bulbine frutescens",
+    "u": "https://powo.science.kew.org/taxon/532169-1"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

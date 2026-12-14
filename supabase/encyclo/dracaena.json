@@ -1,0 +1,101 @@
+[
+ {
+  "genre": "Dracaena",
+  "nom": "trifasciata",
+  "auteur": "(Prain) Mabb. 2017",
+  "ex_genre": "",
+  "couleur": "#e6ecd0",
+  "badges": [
+   "Ex-Sansevieria",
+   "Afrique tropicale"
+  ],
+  "resume": "Plante en touffe aux feuilles rigides, dressées en rosette, vert sombre barrées de bandes vert gris plus clair ; ancienne Sansevieria trifasciata, rattachée à Dracaena en 2017. Elle fleurit difficilement hors de son aire naturelle.",
+  "botanique": [
+   [
+    "Port",
+    "Vivace sempervirente, rhizomateuse, formant des touffes denses"
+   ],
+   [
+    "Feuilles",
+    "Rigides, dressées, en rosette ; vert sombre à bandes transversales vert gris clair ; 40 à 120 cm de haut sur 2,5 à 7 cm de large (Llifle), 70–90 × 5–6 cm pour Wikipédia"
+   ],
+   [
+    "Fleur",
+    "Grappe de 40–75 cm ; fleurs vert pâle à blanc verdâtre, parfumées, collantes ; floraison rare en culture"
+   ],
+   [
+    "Fruit",
+    "Baie globuleuse orange vif de 8–9 mm de diamètre, à 1–2 (3) graines (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique tropicale : Nigeria, Cameroun, République centrafricaine, Gabon, Guinée équatoriale, Congo, RD Congo et Tanzanie (POWO) ; naturalisée ailleurs sous les tropiques (Llifle)",
+   "altitude": "",
+   "milieu": "Biome tropical saisonnièrement sec (POWO)",
+   "points": [
+    [
+     8.0,
+     9.0
+    ],
+    [
+     12.5,
+     5.5
+    ],
+    [
+     20.5,
+     6.5
+    ],
+    [
+     11.8,
+     -0.8
+    ],
+    [
+     10.3,
+     1.6
+    ],
+    [
+     15.2,
+     -2.5
+    ],
+    [
+     23.0,
+     -3.0
+    ],
+    [
+     35.0,
+     -6.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Éviter tout gel ; en repos hivernal vers 4 °C (Llifle) ; NC State indique les zones USDA 10a–12b.",
+   "expo": "Supporte une lumière très faible ; lumière vive filtrée idéale, ombre de l’après-midi l’été (Llifle, NC State).",
+   "eau": "En saison de croissance environ tous les 15 jours en laissant sécher ; en hiver environ une fois par mois (Llifle) ; craint l’excès d’eau, cause de pourriture (Wikipédia, NC State).",
+   "multi": "Division du rhizome ou boutures (Wikipédia, NC State)."
+  },
+  "synonymes": "Sansevieria trifasciata Prain 1903 ; Sansevieria jacquinii N.E.Br. ; Sansevieria craigii hort. (Llifle)",
+  "classement": "Wikipédia cite plusieurs cultivars (Laurentii, Hahnii, Bantel’s Sensation…). Les boutures de feuilles des cultivars panachés perdent leur panachure (Wikipédia). Les sources divergent sur la largeur des feuilles et sur la répartition précise (Afrique de l’Ouest pour Llifle et Wikipédia, liste plus large chez POWO).",
+  "sources": [
+   {
+    "t": "POWO – Dracaena trifasciata",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77164235-1"
+   },
+   {
+    "t": "Llifle – Sansevieria trifasciata",
+    "u": "https://llifle.net/Encyclopedia/SUCCULENTS/Family/Dracaenaceae/19026/Sansevieria_trifasciata"
+   },
+   {
+    "t": "Wikipédia (en) – Dracaena trifasciata",
+    "u": "https://EN.wikipedia.com/wiki/Dracaena_trifasciata"
+   },
+   {
+    "t": "NC State Extension – Dracaena trifasciata",
+    "u": "https://plants.ces.ncsu.edu/plants/all/dracaena-trifasciata/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

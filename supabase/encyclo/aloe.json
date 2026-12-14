@@ -404,5 +404,188 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aloe",
+  "nom": "brevifolia",
+  "auteur": "Mill.",
+  "ex_genre": "",
+  "couleur": "#d8372a",
+  "badges": [
+   "Rosettes en touffes",
+   "Cap sud-africain"
+  ],
+  "resume": "Petit aloès acaule à rosettes denses, aux feuilles gris-vert triangulaires bordées de dents blanches inoffensives, qui forme des touffes par rejets. Il est endémique de la province du Cap-Occidental, où ses populations sauvages sont menacées.",
+  "botanique": [
+   [
+    "Port",
+    "Vivace succulente sans tige, environ 10 cm de haut (Wikipédia), à rosettes denses formant des touffes par drageons"
+   ],
+   [
+    "Feuilles",
+    "Largement triangulaires, gris-vert à bleu-vert, bordées de dents blanches ; face inférieure parfois munie de quelques épines molles"
+   ],
+   [
+    "Inflorescence",
+    "Une ou deux grappes non ramifiées, coniques, à boutons serrés, avec de grandes bractées sur le pédoncule"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, légèrement courbée, rouge en diverses teintes (parfois jaune) ; étamines peu saillantes ; floraison vers novembre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, province du Cap-Occidental : districts de Caledon et Bredasdorp, jusqu’à Swellendam, Riversdale et Cape Agulhas",
+   "altitude": "Du niveau de la mer à environ 150 m",
+   "milieu": "Lieux rocailleux, en général sur sol argileux, surtout dans le renosterveld sur schistes du Rûens ; pluviométrie annuelle d’environ 400 mm (PlantZAfrica)",
+   "points": [
+    [
+     19.43,
+     -34.23
+    ],
+    [
+     20.04,
+     -34.53
+    ],
+    [
+     20.44,
+     -34.02
+    ],
+    [
+     21.26,
+     -34.09
+    ],
+    [
+     20.0,
+     -34.83
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Sensible au gel : ne supporte pas moins de −4 °C (PlantZAfrica) ; sous climat tempéré, il lui faut une protection hivernale, en serre ou en intérieur (Wikipédia).",
+   "expo": "Plein soleil à mi-ombre (PlantZAfrica).",
+   "eau": "Arrosage moyen en laissant le sol sécher bien entre deux ; préfère les pluies d’hiver (PlantZAfrica).",
+   "sol": "Sol bien drainé, très sableux surtout en surface ; sensible à la pourriture de la base (PlantZAfrica).",
+   "multi": "Rejets ou semis, en saison chaude (PlantZAfrica)."
+  },
+  "synonymes": "",
+  "classement": "Statut : PlantZAfrica le dit aujourd’hui vulnérable (perte d’habitat agricole, plantes invasives, prélèvements par les collectionneurs) ; Wikipédia le cite comme en danger sur la liste rouge SANBI. Wikipédia mentionne aussi l’Award of Garden Merit de la RHS.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Aloe brevifolia",
+    "u": "https://plantzafrica.com/plantab/aloebrevbrev.html"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Aloe brevifolia var. brevifolia",
+    "u": "https://pza.sanbi.org/node/9692"
+   },
+   {
+    "t": "Wikipédia (en) – Aloe brevifolia",
+    "u": "https://en.wikipedia.com/wiki/Aloe_brevifolia"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Aloe",
+  "nom": "marlothii",
+  "auteur": "A.Berger 1905",
+  "ex_genre": "",
+  "couleur": "#e8602a",
+  "badges": [
+   "Aloès arborescent",
+   "Inflorescences horizontales"
+  ],
+  "resume": "Grand aloès à tige unique, qui peut dépasser 4 m, couronné de grandes feuilles épineuses. Son inflorescence en candélabre, presque horizontale, se distingue de celle des autres aloès.",
+  "botanique": [
+   [
+    "Port",
+    "À tige unique, 2 à 4 m, parfois jusqu’à 6 m ; vieilles feuilles sèches persistant sur la tige"
+   ],
+   [
+    "Feuilles",
+    "Jusqu’à 1 500 × 250 mm, vert clair à gris ou bleu-vert, épineuses, dents marron à pointe orangée"
+   ],
+   [
+    "Inflorescence",
+    "Ramifiée en candélabre, jusqu’à 30 grappes, le plus souvent presque horizontales, parfois presque dressées chez certaines formes"
+   ],
+   [
+    "Fleur",
+    "Orange-rouge, jaune ou rouge vif ; floraison de mai à septembre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (Nord-Ouest, Gauteng, Limpopo, Mpumalanga, KwaZulu-Natal au nord de Durban), Eswatini, Zimbabwe, Botswana et Mozambique",
+   "altitude": "Du niveau de la mer à 1 600 m",
+   "milieu": "Bushveld surtout en zone montagneuse, terrains rocailleux et pentes, là où il fait plus chaud et où le gel est rare (PlantZAfrica) ; Drakensberg, Lebombo, Zoutpansberg, Waterberg",
+   "points": [
+    [
+     26.0,
+     -26.0
+    ],
+    [
+     28.0,
+     -26.0
+    ],
+    [
+     29.5,
+     -23.5
+    ],
+    [
+     30.5,
+     -25.5
+    ],
+    [
+     31.5,
+     -28.5
+    ],
+    [
+     31.5,
+     -26.5
+    ],
+    [
+     30.5,
+     -20.0
+    ],
+    [
+     27.0,
+     -22.0
+    ],
+    [
+     32.5,
+     -24.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Tolère le gel (PlantZAfrica), mais absent des zones très froides d’altitude.",
+   "expo": "Plein soleil, en situation chaude ; adapté aux rocailles (PlantZAfrica).",
+   "eau": "Espèce des pluies d’été : arrosage hebdomadaire le premier mois après plantation, puis réduit ; plantes établies sans eau pendant plusieurs mois (PlantZAfrica).",
+   "sol": "Éviter l’excès d’eau, surtout en sol argileux lourd (PlantZAfrica)."
+  },
+  "synonymes": "Aloe spectabilis Reynolds ; A. marlothii var. bicolor Reynolds (Llifle)",
+  "classement": "PlantZAfrica le juge non menacé ; Wikipédia, citant l’UICN 3.1, indique « préoccupation mineure ». Wikipédia le dit proche d’Aloe spectabilis, aux inflorescences plus hautes et moins horizontales. La période de floraison est donnée en hiver par Wikipédia et de mai à septembre par PlantZAfrica.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Aloe marlothii",
+    "u": "https://pza.sanbi.org/node/9718"
+   },
+   {
+    "t": "Wikipédia (en) – Aloe marlothii",
+    "u": "https://Www.Wikipedia.org/wiki/Aloe_marlothii"
+   },
+   {
+    "t": "Llifle – Aloe marlothii",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aloaceae/23355/Aloe_marlothii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

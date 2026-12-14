@@ -1,0 +1,94 @@
+[
+ {
+  "genre": "Cochemiea",
+  "nom": "poselgeri",
+  "auteur": "(Hildm.) Britton & Rose 1923",
+  "ex_genre": "",
+  "couleur": "#d8452b",
+  "badges": [
+   "Longues tiges retombantes",
+   "Basse-Californie"
+  ],
+  "resume": "Cochemiea aux tiges cylindriques très longues, d’abord dressées puis couchées ou pendantes, portant une épine centrale en crochet. Ses fleurs rouge écarlate, tubuleuses, s’ouvrent peu.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges cylindriques de 0,6 à 2 m de long pour environ 4 cm d’épaisseur, ramifiées dès la base, dressées puis prostrées ; vieilles tiges liégeuses et brunes"
+   ],
+   [
+    "Tubercules",
+    "Espacés, environ 1 cm, vert sombre, parfois rougeâtres en forte lumière"
+   ],
+   [
+    "Épines",
+    "7 à 9 radiales de 9–12 mm, brunâtres ou paille à pointe blanche ; 1 centrale en crochet de 15–20 mm (jusqu’à 25)"
+   ],
+   [
+    "Fleur",
+    "Rouge écarlate à rouge orangé, 3 cm ou plus, zygomorphe, naissant près du sommet des tiges, peu ouverte ; fin d’été ; étamines et style rouges, pollen jaune"
+   ],
+   [
+    "Fruit",
+    "Rouge, globuleux à obovoïde, 6–8 mm de diamètre ; graines noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Péninsule de Basse-Californie (Mexique) : Baja California Sur, de la région de San Ignacio au Cap, et îles voisines du golfe de Californie selon Wikipédia ; Llifle ajoute Baja California Norte",
+   "altitude": "0 à 120 m",
+   "milieu": "Sol sableux plat, rochers, parois de falaises et crêtes basses ; souvent avec Lophocereus, Pachycereus, Stenocereus et Opuntia (Llifle)",
+   "points": [
+    [
+     -112.9,
+     27.3
+    ],
+    [
+     -112.0,
+     25.2
+    ],
+    [
+     -111.3,
+     26.0
+    ],
+    [
+     -110.3,
+     24.1
+    ],
+    [
+     -109.9,
+     23.1
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Pieds établis : environ −4 °C brièvement, à garder au-dessus de 5 °C pour éviter les marques sur l’épiderme (Llifle).",
+   "hiver": "Presque au sec en hiver ; reprise des arrosages dès mars, végétation pleine fin mai, réduction dès fin septembre (Llifle).",
+   "expo": "Soleil filtré ; supporte le plein soleil par temps frais mais craint les ardeurs de l’été (Llifle).",
+   "sol": "Pot petit, substrat minéral très poreux et bien drainé ; rempotage tous les 2–3 ans (Llifle).",
+   "multi": "Semis (7–14 jours à 21–27 °C) ou boutures, avec au moins 20 °C (Llifle)."
+  },
+  "synonymes": "Mammillaria poselgeri Hildm. ; Mammillaria radliana Quehl (Llifle)",
+  "classement": "Llifle donne le nom espagnol « biznaguita ». Wikipédia, citant l’UICN 3.1, indique « préoccupation mineure ». Les sources divergent sur l’aire : Baja California Sur seulement (Wikipédia) ou aussi Norte (Llifle).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Cochemiea poselgeri",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9651/Cochemiea_poselgeri"
+   },
+   {
+    "t": "POWO – Mammillaria poselgeri (synonyme de Cochemiea poselgeri)",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:151471-2"
+   },
+   {
+    "t": "Wikipédia (en) – Cochemiea poselgeri",
+    "u": "https://en.wikipedia.org/wiki/Cochemiea_poselgeri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
