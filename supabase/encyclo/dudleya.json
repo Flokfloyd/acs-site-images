@@ -1,0 +1,70 @@
+[
+ {
+  "genre": "Dudleya",
+  "nom": "brittonii",
+  "auteur": "",
+  "ex_genre": "",
+  "couleur": "#f1ecd0",
+  "badges": [
+   "Craie géante",
+   "Baja California"
+  ],
+  "resume": "Une des plus grandes dudleyas : rosette robuste à caudex court, à feuilles couvertes d’une cire blanche farineuse dans la forme glauque. Endémique probable du nord de la Basse-Californie.",
+  "botanique": [
+   [
+    "Port",
+    "Grande succulente à caudex court et épais, rosettes souvent solitaires"
+   ],
+   [
+    "Feuilles",
+    "7–11 cm de long ; forme glauque à cire farineuse blanche, forme verte vert pomme à vert foncé ; vieilles feuilles virant au rougeâtre"
+   ],
+   [
+    "Fleur",
+    "Tige florale rouge pourpre ; pétales blanc pâle à carène jaune (forme glauque), crème, jaune foncé ou blancs (forme verte)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord de la Basse-Californie (Mexique), de La Misión jusqu’aux environs d’Eréndira et sur l’île Todos Santos",
+   "altitude": "",
+   "milieu": "Forme glauque sur falaises et fortes pentes ; forme verte sur terrains rocheux à l’écart des falaises et sur talus ou sol plat sous les falaises",
+   "points": [
+    [
+     -116.88,
+     32.1
+    ],
+    [
+     -116.35,
+     31.25
+    ],
+    [
+     -116.8,
+     31.8
+    ]
+   ]
+  },
+  "culture": {
+   "sol": "Terrain très drainant, en rocaille ou en pot.",
+   "plus": [
+    "En climat tempéré, généralement cultivée sous abri avec compost pour cactus, dehors en été en situation abritée et ensoleillée (Wikipedia).",
+    "Pour préserver la cire farineuse : éviter d’arroser par au-dessus, bon drainage, pots en terre cuite, engrais dilué (Wikipedia, page du genre)."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Noms anglais : Britton’s dudleya, giant chalk dudleya (Wikipedia). L’urbanisation du littoral de Basse-Californie menace l’espèce (Wikipedia). Distinguée par un RHS Award of Garden Merit.",
+  "sources": [
+   {
+    "t": "Wikipedia (en) – Dudleya brittonii",
+    "u": "https://en.wikipedia.org/wiki/Dudleya_brittonii"
+   },
+   {
+    "t": "Wikipedia (en) – Dudleya (genre)",
+    "u": "https://en.wikipedia.org/wiki/Dudleya"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

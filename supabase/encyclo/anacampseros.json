@@ -1,0 +1,71 @@
+[
+ {
+  "genre": "Anacampseros",
+  "nom": "rufescens",
+  "auteur": "(Haw.) Sweet",
+  "ex_genre": "",
+  "couleur": "#d9769a",
+  "badges": [
+   "Rose des sables",
+   "Poils blancs"
+  ],
+  "resume": "Petite succulente caudiciforme formant un tapis bas, à feuilles spiralées olive virant au brun rougeâtre ou pourpre en plein soleil. Elle fleurit en rose et se ressème facilement.",
+  "botanique": [
+   [
+    "Port",
+    "Jusqu’à 8 cm de haut, touffe basse sur base épaissie en caudex ; tiges dressées ou lentement rampantes"
+   ],
+   [
+    "Feuilles",
+    "Charnues, spiralées, ovales pointues, jusqu’à 2 × 1 cm ; vert olive, brun rougeâtre à pourpre au soleil ; envers rougeâtre à violet profond ; poils blancs entre les feuilles"
+   ],
+   [
+    "Fleur",
+    "Rose à rose-pourpre, environ 1 cm, sur longues hampes (jusqu’à 10 cm) ; fin du printemps et été ; ouverture brève l’après-midi par temps ensoleillé"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap oriental, État libre et KwaZulu-Natal",
+   "altitude": "",
+   "milieu": "Pentes rocheuses, affleurements, broussailles clairsemées et terrains caillouteux arides",
+   "points": [
+    [
+     27.0,
+     -32.0
+    ],
+    [
+     27.0,
+     -29.0
+    ],
+    [
+     29.8,
+     -29.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Zones USDA 9a à 11b (−6,7 °C) selon World of Succulents ; décrite comme résistante au gel par Random Harvest.",
+   "expo": "Mi-soleil ou plein soleil / ombre légère.",
+   "sol": "Substrat gritty drainant avec un peu de matière organique.",
+   "eau": "Arrosage faible à modéré, la plante caudiciforme pourrit facilement.",
+   "engrais": "En saison de croissance, engrais riche en potassium dilué au quart.",
+   "multi": "Se multiplie de semis et se ressème abondamment (Random Harvest)."
+  },
+  "synonymes": "Portulaca rufescens ; Ruelingia rufescens (selon World of Succulents)",
+  "classement": "« Sand Rose » (nom anglais) et « Boesmansuring » (nom afrikaans) selon World of Succulents et Random Harvest. Random Harvest la signale comme rare et menacée.",
+  "sources": [
+   {
+    "t": "World of Succulents – Anacampseros rufescens",
+    "u": "https://worldofsucculents.com/anacampseros-rufescens-sand-rose/"
+   },
+   {
+    "t": "Random Harvest – Anacampseros rufescens",
+    "u": "https://randomharvest.co.za/South-African-Indigenous-Plants/Show-Plant/PlantId/1668/Plant/Anacampseros-rufescens"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,67 @@
+[
+ {
+  "genre": "Adromischus",
+  "nom": "cristatus",
+  "auteur": "",
+  "ex_genre": "",
+  "couleur": "#e9c9c0",
+  "badges": [
+   "Feuilles ondulées",
+   "Cap oriental"
+  ],
+  "resume": "Petite crassulacée à rameaux courts hérissés de fines racines aériennes et à feuilles vert à vert grisâtre au bord ondulé. Endémique de la province du Cap oriental en Afrique du Sud.",
+  "botanique": [
+   [
+    "Port",
+    "Rameaux dressés courts, 20–50 mm, couverts de fines racines aériennes"
+   ],
+   [
+    "Feuilles",
+    "20–40 × 5–13 mm, vert à gris-vert, marge ondulée, couvertes de petits poils"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, blanche nuancée de rouge, sur de longues hampes au printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique de la province du Cap oriental (Afrique du Sud)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     25.5,
+     -33.5
+    ],
+    [
+     27.0,
+     -32.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Zone USDA 10 selon Wikipedia (zones 9b–10b selon World of Succulents) ; supporte 0 °C mais à protéger du gel.",
+   "sol": "Substrat à cactus et succulentes drainant, gritty.",
+   "expo": "Lumière vive et bonne circulation d’air.",
+   "eau": "Arroser quand le sol est sec, surtout du printemps à l’automne.",
+   "hiver": "Arrosages réduits en hiver, rester au sec et hors gel.",
+   "multi": "Bouturage de feuilles isolées posées contre le bord du pot (World of Succulents)."
+  },
+  "synonymes": "",
+  "classement": "Noms anglais cités par Wikipedia : « Key Lime Pie » et « Crinkle Leaf Plant ».",
+  "sources": [
+   {
+    "t": "Wikipedia (en) – Adromischus cristatus",
+    "u": "https://en.wikipedia.org/wiki/Adromischus_cristatus"
+   },
+   {
+    "t": "World of Succulents – Adromischus cristatus",
+    "u": "https://worldofsucculents.com/adromischus-cristatus-crinkle-leaf-plant/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

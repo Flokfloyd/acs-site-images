@@ -1,0 +1,102 @@
+[
+ {
+  "genre": "Blossfeldia",
+  "nom": "liliputana",
+  "auteur": "Werdermann 1937",
+  "ex_genre": "",
+  "couleur": "#f4f1e8",
+  "badges": [
+   "Le plus petit",
+   "Andes"
+  ],
+  "resume": "Le plus petit cactus connu : de minuscules corps globuleux, sans épines, d’environ 1 cm, souvent en colonies serrées dans les fissures rocheuses des Andes d’Argentine et de Bolivie. Les fleurs, blanches, peuvent s’autoféconder.",
+  "botanique": [
+   [
+    "Taille",
+    "Environ 1 cm de diamètre à maturité ; solitaire ou en colonies denses"
+   ],
+   [
+    "Corps",
+    "Vert foncé à brunâtre ou grisâtre, sans côtes ni tubercules ; globuleux ou aplati selon l’hydratation"
+   ],
+   [
+    "Épines",
+    "Aucune ; 13 à 30 aréoles en spirale, avec de nombreux trichomes"
+   ],
+   [
+    "Fleur",
+    "Blanche, parfois jaunâtre ou rosée, jusqu’à 1,5 cm de long ; fin du printemps à mi-été ; autopollinisation possible"
+   ],
+   [
+    "Fruit",
+    "Rouge et laineux, d’environ 5 mm, avec environ 150 graines de 0,2 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l’Argentine (Jujuy, Salta, Tucumán, Catamarca, Mendoza, aussi La Rioja et San Juan) et sud de la Bolivie (Potosí, Santa Cruz, Tarija, Chuquisaca, Cochabamba)",
+   "altitude": "750 à 3 500 m ; la plupart des populations entre 1 200 et 2 000 m",
+   "milieu": "Fissures et défilés rocheux, forêts, broussailles ou déserts tropicaux secs ; pentes ombragées, souvent exposées au sud",
+   "points": [
+    [
+     -65.5,
+     -23.8
+    ],
+    [
+     -65.4,
+     -25.2
+    ],
+    [
+     -65.7,
+     -26.8
+    ],
+    [
+     -66.5,
+     -28.0
+    ],
+    [
+     -68.8,
+     -33.5
+    ],
+    [
+     -65.7,
+     -20.0
+    ],
+    [
+     -63.5,
+     -18.5
+    ],
+    [
+     -64.7,
+     -21.6
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Tolère jusqu’à environ −10 °C selon Wikipédia fr, mais craint le sol humide.",
+   "plus": [
+    "Culture difficile, sujette à la perte de racines ; le greffage (par ex. sur Cereus) est souvent recommandé (Wikipédia fr).",
+    "Craint le plein soleil et la pourriture des racines ; substrat à renouveler tous les 2 à 4 ans (Wikipédia fr)."
+   ]
+  },
+  "synonymes": "Blossfeldia atroviridis ; B. cryptocarpa ; B. minima ; B. pedicellata ; Parodia liliputana (selon Wikipedia)",
+  "classement": "UICN : Préoccupation mineure (LC) depuis 2010 ; CITES : Annexe II ; principale menace, la collecte illégale locale (Wikipédia fr).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipedia (en) – Blossfeldia",
+    "u": "https://en.wikipedia.org/wiki/Blossfeldia"
+   },
+   {
+    "t": "Wikipédia (fr) – Blossfeldia liliputana",
+    "u": "https://fr.wikipedia.org/wiki/Blossfeldia_liliputana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

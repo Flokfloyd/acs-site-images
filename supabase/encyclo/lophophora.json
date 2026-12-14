@@ -1,0 +1,185 @@
+[
+ {
+  "genre": "Lophophora",
+  "nom": "williamsii",
+  "auteur": "(Lem. ex Salm-Dyck) J.M.Coult. 1894",
+  "ex_genre": "",
+  "couleur": "#e8b4c4",
+  "badges": [
+   "Peyote",
+   "Sans épines"
+  ],
+  "resume": "Petit cactus globuleux aplati, vert glauque, sans épines, dont les aréoles portent des touffes de poils laineux. Il vit dans les matorrals désertiques du nord du Mexique et du sud du Texas, souvent sur ou près des collines calcaires.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges en sphère aplatie de 2–7 cm de haut pour 4–12 cm de diamètre, souvent en groupes serrés"
+   ],
+   [
+    "Couleur",
+    "Vert bleuté, vert jaunâtre ou parfois vert rougeâtre"
+   ],
+   [
+    "Épines",
+    "Aucune ; chaque aréole porte une touffe de poils laineux jaunâtres ou blanchâtres"
+   ],
+   [
+    "Fleur",
+    "Rose ou blanche à légèrement jaunâtre, 1–2,4 cm de long, diurne ; de mars à mai, parfois jusqu’en septembre"
+   ],
+   [
+    "Fruit",
+    "Petit, allongé en massue, 1,5–2 cm, rose puis brun blanchâtre et sec, indéhiscent ; graines noires de 1–1,5 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Texas et nord du Mexique : Chihuahua, Coahuila, Nuevo León, Tamaulipas, San Luis Potosí, Zacatecas",
+   "altitude": "Surtout 100–1 500 m, exceptionnellement jusqu’à 1 900 m (désert de Chihuahua)",
+   "milieu": "Matorral désertique, notamment broussailles épineuses du Tamaulipas ; souvent sur ou près de collines calcaires",
+   "points": [
+    [
+     -99.5,
+     27.2
+    ],
+    [
+     -104.5,
+     28.5
+    ],
+    [
+     -102.5,
+     27.5
+    ],
+    [
+     -100.3,
+     25.9
+    ],
+    [
+     -98.5,
+     24.5
+    ],
+    [
+     -100.9,
+     22.8
+    ],
+    [
+     -102.5,
+     24.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Zones USDA 10a à 11b selon World of Succulents.",
+   "expo": "Plein soleil en été.",
+   "eau": "Arrosages abondants en été par forte chaleur, en laissant le substrat sécher complètement entre deux arrosages.",
+   "sol": "Substrat minéral à drainage rapide, environ deux tiers de sable.",
+   "engrais": "Deux apports par an ; un excès provoque fissures et éclatements.",
+   "hiver": "Tolère les basses températures mais n’a pas besoin de repos froid pour fleurir."
+  },
+  "synonymes": "Echinocactus williamsii ; Lophophora lewinii ; Lophophora echinata ; Lophophora jourdaniana ; L. fricii (selon Wikipedia)",
+  "classement": "UICN : Vulnérable (VU) selon Wikipedia ; espèce classée en danger au Texas en raison de la surexploitation. Croissance très lente dans la nature ; en culture, floraison possible en moins de trois ans depuis le semis, et le greffage accélère la croissance (Wikipedia).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipedia (en) – Peyote (Lophophora williamsii)",
+    "u": "https://en.wikipedia.org/wiki/Peyote"
+   },
+   {
+    "t": "World of Succulents – Lophophora williamsii",
+    "u": "https://worldofsucculents.com/lophophora-williamsii-peyote/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lophophora",
+  "nom": "diffusa",
+  "auteur": "(Croizat) Bravo 1967",
+  "ex_genre": "",
+  "couleur": "#f3eee0",
+  "badges": [
+   "Faux peyotl",
+   "Querétaro"
+  ],
+  "resume": "Lophophora jaune-vert, mou, quasi dépourvu de côtes, à large racine tubérisée. Endémique d’une toute petite zone du Querétaro, il est classé Vulnérable en raison de sa faible population et du prélèvement illégal.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges de 2–7 cm de haut et 5–12 cm de diamètre, solitaires ou en groupes"
+   ],
+   [
+    "Couleur",
+    "Vert jaunâtre à gris-vert, tiges molles et un peu aplaties"
+   ],
+   [
+    "Côtes",
+    "Pratiquement absentes ; aréoles de 2–3 mm sans épines, avec touffes de poils"
+   ],
+   [
+    "Racine",
+    "Pivot large et tubérisé"
+   ],
+   [
+    "Fleur",
+    "Blanche à légèrement rosée ou blanc jaunâtre, 1,3–2,2 cm de diamètre ; en été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique du Mexique : environs de Vizarrón, Bucareli et Tolimán (Querétaro), présence mineure dans l’Hidalgo ; aire d’environ 775 km²",
+   "altitude": "1 000 à 2 000 m",
+   "milieu": "Semi-déserts, pentes et lits de rivière sur sols calcaires, souvent à l’ombre d’arbustes nourriciers (Larrea tridentata, Senegalia sororia)",
+   "points": [
+    [
+     -99.8,
+     20.9
+    ],
+    [
+     -99.7,
+     21.0
+    ],
+    [
+     -99.9,
+     20.9
+    ],
+    [
+     -99.4,
+     20.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Zones USDA 9b à 11b (environ −3,9 °C) selon World of Succulents.",
+   "sol": "Substrat minéral à drainage rapide, environ deux tiers de sable.",
+   "eau": "Abondante en été par forte chaleur, en laissant sécher complètement entre les arrosages.",
+   "expo": "Plein soleil.",
+   "plus": [
+    "Floraison libre en culture, sans repos froid nécessaire (World of Succulents)."
+   ]
+  },
+  "synonymes": "Lophophora echinata var. diffusa Croizat ; Lophophora williamsii var. diffusa ; Lophophora viridescens ; Lophophora koehresii (selon Wikipedia ; Lodé conserve L. koehresii comme espèce distincte)",
+  "classement": "UICN : Vulnérable (VU) – aire très restreinte, moins de 3 000 individus, collecte illégale (Wikipedia). « False peyote » est le nom anglais donné par Wikipedia et World of Succulents.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipedia (en) – Lophophora diffusa",
+    "u": "https://en.wikipedia.org/wiki/Lophophora_diffusa"
+   },
+   {
+    "t": "World of Succulents – Lophophora diffusa",
+    "u": "https://worldofsucculents.com/lophophora-diffusa-false-peyote/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

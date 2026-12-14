@@ -1,0 +1,74 @@
+[
+ {
+  "genre": "Geohintonia",
+  "nom": "mexicana",
+  "auteur": "Glass & Fitz Maurice 1991",
+  "ex_genre": "",
+  "couleur": "#c0307a",
+  "badges": [
+   "Gypse",
+   "Nuevo León"
+  ],
+  "resume": "Seule espèce du genre, petit cactus globuleux à 18–20 côtes marquées, découvert en 1991 dans les collines gypseuses près de Galeana. Ses fleurs rose vif à magenta apparaissent au sommet.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux et solitaire, devenant lentement colonnaire ; jusqu’à 11 cm de haut et 10 cm de diamètre"
+   ],
+   [
+    "Corps",
+    "Vert bleuté grisâtre, 18 à 20 côtes marquées, apex laineux"
+   ],
+   [
+    "Épines",
+    "3 par aréole, courbes, jaunâtres, d’environ 3 à 15 mm"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, rose vif à magenta, 2–4 cm de large, apicale"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, environ 9 × 4–5 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique du Mexique, Nuevo León, près de Galeana",
+   "altitude": "1 200 à 1 350 m",
+   "milieu": "Collines gypseuses, avec notamment Aztekium hintonii et Selaginella gypsophila",
+   "points": [
+    [
+     -100.07,
+     24.83
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Zones USDA 9b à 11b (environ −3,9 °C) selon World of Succulents.",
+   "eau": "Éviter l’humidité prolongée, cause de pourriture.",
+   "plus": [
+    "Rempotage en début de saison de croissance ou en été, substrat sec, racines pourries retirées et plaies traitées (World of Succulents)."
+   ]
+  },
+  "synonymes": "Aztekium mexicanum ; Echinocactus mexicanus (selon Wikipedia)",
+  "classement": "UICN : Quasi menacé (NT) selon Wikipedia. Trouvé par George S. Hinton en 1991 ; genre et espèce décrits en 1992 par Glass et Fitz Maurice (Wikipedia). Lodé considère Geohintonia comme un genre valide.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipedia (en) – Geohintonia",
+    "u": "https://en.wikipedia.org/wiki/Geohintonia"
+   },
+   {
+    "t": "World of Succulents – Geohintonia mexicana",
+    "u": "https://worldofsucculents.com/geohintonia-mexicana/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,84 @@
+[
+ {
+  "genre": "Stetsonia",
+  "nom": "coryne",
+  "auteur": "(Salm-Dyck) Britton & Rose 1920",
+  "ex_genre": "",
+  "couleur": "#f2efe6",
+  "badges": [
+   "Cure-dent",
+   "Gran Chaco"
+  ],
+  "resume": "Cactus arborescent à tronc court et épais portant de nombreuses branches dressées, armées de longues épines rigides. Les grandes fleurs blanches en entonnoir s’ouvrent la nuit et restent souvent ouvertes jusqu’au lendemain.",
+  "botanique": [
+   [
+    "Port",
+    "Arborescent, 5–8 m (jusqu’à 12 m) ; tronc court et épais d’environ 40 cm de diamètre"
+   ],
+   [
+    "Tiges",
+    "Branches de 9–10 cm de diamètre, vert bleuté virant au vert grisâtre"
+   ],
+   [
+    "Côtes",
+    "8 à 9, obtuses, de 1 à 1,5 cm de haut"
+   ],
+   [
+    "Épines",
+    "Une centrale de 2–8 cm, épaissie à la base ; 7 à 9 radiales étalées jusqu’à 3 cm ; noires ou brun jaunâtre, puis blanches à pointe sombre"
+   ],
+   [
+    "Fleur",
+    "Blanche, en entonnoir, jusqu’à 15 cm ; octobre à avril, nocturne"
+   ],
+   [
+    "Fruit",
+    "Baie ovoïde charnue et écailleuse d’environ 4 cm, verte à rougeâtre, comestible"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l’Argentine, Bolivie, Paraguay et Mato Grosso do Sul (Brésil)",
+   "altitude": "",
+   "milieu": "Déserts arides et forêt sèche du Gran Chaco",
+   "points": [
+    [
+     -65.0,
+     -25.0
+    ],
+    [
+     -63.5,
+     -19.5
+    ],
+    [
+     -59.5,
+     -22.5
+    ],
+    [
+     -57.5,
+     -20.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Cereus coryne Salm-Dyck 1850",
+  "classement": "Seule espèce du genre Stetsonia (DELTA). UICN : Préoccupation mineure (LC), évaluation 2017 (Wikipedia). « Toothpick cactus » est le nom anglais cité par Wikipedia.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Wikipedia (en) – Stetsonia coryne",
+    "u": "https://en.wikipedia.org/wiki/Stetsonia_coryne"
+   },
+   {
+    "t": "DELTA – Stetsonia (Cactaceae)",
+    "u": "https://www.delta-intkey.com/cactus/www/stetsoni.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

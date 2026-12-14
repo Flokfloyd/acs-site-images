@@ -1,0 +1,78 @@
+[
+ {
+  "genre": "Avonia",
+  "nom": "papyracea",
+  "auteur": "(E.Mey. ex Fenzl) G.D.Rowley",
+  "ex_genre": "",
+  "couleur": "#f4efdc",
+  "badges": [
+   "Écailles papyracées",
+   "Karoo"
+  ],
+  "resume": "Petite succulente naine dont les minuscules feuilles sont cachées par des écailles blanches, papyracées et imbriquées. Endémique d’Afrique du Sud (Petit et Grand Karoo) pour la sous-espèce type ; elle est classée Préoccupation mineure par la SANBI.",
+  "botanique": [
+   [
+    "Port",
+    "Naine, jusqu’à 8 cm, plusieurs rameaux robustes étalés issus d’une racine tubérisée"
+   ],
+   [
+    "Feuilles",
+    "Minuscules, charnues, vertes, jusqu’à 8 × 3 mm, masquées par des écailles blanches papyracées imbriquées"
+   ],
+   [
+    "Fleur",
+    "Parfumée, blanc crème, cinq pétales arrondis autour d’anthères jaunes, en été au bout des rameaux ; ouverte seulement 2 à 4 heures en général"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Petit Karoo et Grand Karoo ; la sous-espèce papyracea est endémique du Cap oriental, la sous-espèce namaensis de Namibie et du Cap du Nord, la sous-espèce perplexa du Cap occidental",
+   "altitude": "",
+   "milieu": "Régions semi-arides sèches du Petit et du Grand Karoo",
+   "points": [
+    [
+     21.5,
+     -33.6
+    ],
+    [
+     22.5,
+     -32.0
+    ],
+    [
+     26.0,
+     -32.5
+    ],
+    [
+     17.5,
+     -26.0
+    ],
+    [
+     19.5,
+     -29.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Zones USDA 9b à 11b (−3,9 à 10 °C) selon World of Succulents.",
+   "expo": "Mi-soleil en températures modérées à fraîches ; une lumière vive garde la plante compacte.",
+   "sol": "Substrat gritty et drainant avec un peu de matière organique.",
+   "eau": "Arrosages faibles à modérés.",
+   "multi": "Semis : germination rapide entre 15 et 21 °C ; trop ou trop peu d’eau tue les semis (World of Succulents)."
+  },
+  "synonymes": "Anacampseros papyracea E.Mey. ex Fenzl 1840 (nom accepté selon Wikipedia en et World of Succulents)",
+  "classement": "Sous-espèces : papyracea, namaensis (Gerbaulet) G.D.Rowley et perplexa (G.Will.) Dreher ; Préoccupation mineure SANBI pour les deux premières (Wikipedia en).",
+  "sources": [
+   {
+    "t": "Wikipedia (en) – Anacampseros papyracea",
+    "u": "https://en.wikipedia.org/wiki/Anacampseros_papyracea"
+   },
+   {
+    "t": "World of Succulents – Avonia papyracea",
+    "u": "https://worldofsucculents.com/avonia-papyracea/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
