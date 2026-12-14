@@ -112,13 +112,17 @@ function useBandeau(actif: boolean) {
     return v
 }
 
+// chaque fiche affichée s'abonne : une photo arrivée après un changement de fiche ou de page s'affiche quand même
+const ecoutesInat = new Set<() => void>()
 function useInatEspece(nom: string | null) {
     const [, maj] = React.useState(0)
+    React.useEffect(() => { const f = () => maj((x) => x + 1); ecoutesInat.add(f); return () => { ecoutesInat.delete(f) } }, [])
     React.useEffect(() => {
-        if (!nom || cacheInat.has(nom)) return
+        if (!nom) return
+        if (cacheInat.get(nom) === "erreur") cacheInat.delete(nom) // nouvel essai après un échec réseau
+        if (cacheInat.has(nom)) return
         cacheInat.set(nom, undefined)
-        let fini = false
-        const rafraichir = () => { if (!fini) maj((x) => x + 1) }
+        const rafraichir = () => ecoutesInat.forEach((f) => f())
         // délai séparé pour chaque appel : sur mobile, les observations (lourdes) ne doivent pas faire perdre la photo
         const appel = async (url: string, ms: number) => {
             const ctl = typeof AbortController !== "undefined" ? new AbortController() : null
@@ -148,7 +152,6 @@ function useInatEspece(nom: string | null) {
                 if (cur && typeof cur === "object") { cacheInat.set(nom, { ...cur, pts, obs: cur.obs || o.total_results || 0 }); rafraichir() }
             } catch (e) {}
         })()
-        return () => { fini = true }
     }, [nom])
     return nom ? cacheInat.get(nom) : undefined
 }
@@ -342,11 +345,9 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
         </figure>) : inat === undefined && nomComplet ? <div style={{ aspectRatio: "4 / 3", background: voile, marginBottom: 12 }} /> : null
 
     const blocCollection = (mien: boolean) => (
-        <div style={{ border: `1px dashed ${trait2}`, padding: "12px 14px", fontSize: 13.5, lineHeight: 1.55, marginTop: 14 }}>
-            {mien ? <><b style={{ color: vert }}>{ajout?.nom === nomComplet && ajout.etat === "ok" ? "Ajoutée à votre collection." : "Dans votre collection."}</b> {ajout?.nom === nomComplet && ajout.etat === "ok"
-                    ? <>Complétez l’origine, le nombre d’exemplaires et vos notes dans <a href="/espace-membre#collection" style={{ color: vert }}>Ma collection</a>.</>
-                    : "Vos notes de culture et vos photos pourront bientôt être partagées ici, après validation."}</>
-                : <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px" }}>
+        <div style={{ border: `1px dashed ${trait2}`, padding: "12px 14px", fontSize: 13.5, lineHeight: 1.55, marginTop: 14, textAlign: "center" }}>
+            {mien ? <b style={{ color: vert }}>Dans votre collection</b>
+                : <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "8px 14px" }}>
                     <button onClick={ajouter} disabled={ajout?.nom === nomComplet && ajout.etat === "envoi"}
                         style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", fontFamily: sans, fontSize: 13.5, fontWeight: 600, padding: "8px 14px", background: encre, color: fondFiche }}>
                         {ajout?.nom === nomComplet && ajout.etat === "envoi" ? "Ajout…" : "Ajouter à ma collection"}</button>
