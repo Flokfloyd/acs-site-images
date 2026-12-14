@@ -1,0 +1,96 @@
+[
+ {
+  "genre": "Carnegiea",
+  "nom": "gigantea",
+  "auteur": "(Engelm.) Britton & Rose 1908",
+  "ex_genre": "",
+  "couleur": "#f2efe4",
+  "badges": [
+   "Saguaro",
+   "Géant du désert"
+  ],
+  "resume": "Le saguaro, seule espèce du genre : cactus arborescent pouvant dépasser 12 m, emblème du désert de Sonora. Croissance très lente ; premières fleurs vers 35 ans, premières branches entre 60 et 100 ans selon les pluies.",
+  "botanique": [
+   [
+    "Port",
+    "Colonne arborescente, plus de 12 m ; record mesuré 23,8 m"
+   ],
+   [
+    "Croissance",
+    "Très lente, uniquement par l’apex ; côtes qui se dédoublent en grandissant"
+   ],
+   [
+    "Épines",
+    "Centrales robustes, 3–5 par aréole, 1–3 cm, l’inférieure jusqu’à 5 (8) cm ; 12–15 radiales plus fines"
+   ],
+   [
+    "Fleur",
+    "Blanche, terminale, 6,5–8,5 cm, ouverte la nuit jusqu’à l’après-midi suivant ; pollinisée notamment par les chauves-souris ; mai–juin"
+   ],
+   [
+    "Fruit",
+    "Rouge à pulpe pourpre, éclatant à maturité ; nombreuses graines noires d’environ 2 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Désert de Sonora : sud et centre de l’Arizona, Sonora (Mexique), extrême sud-est de la Californie",
+   "altitude": "180 à 1 400 m",
+   "milieu": "Broussailles du désert de Sonora, sols rocheux ; jeunes plants à l’abri d’arbres nourriciers",
+   "points": [
+    [
+     -111.0,
+     32.2
+    ],
+    [
+     -112.8,
+     31.95
+    ],
+    [
+     -111.8,
+     33.4
+    ],
+    [
+     -110.9,
+     29.1
+    ],
+    [
+     -114.4,
+     34.3
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Genre monotypique. Espèce commune dans son aire, mais limitée par le gel ; la fleur est la fleur emblème de l’Arizona.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Flora of North America via SEINet – Carnegiea gigantea",
+    "u": "https://biokic4.rc.asu.edu/sandbox/dev/taxa/index.php?taxon=7434"
+   },
+   {
+    "t": "NPS, Saguaro National Park – The Saguaro Cactus",
+    "u": "https://www.nps.gov/sagu/learn/nature/saguaro.htm"
+   },
+   {
+    "t": "NPS, Organ Pipe Cactus – Saguaro Cactus",
+    "u": "https://www.nps.gov/orpi/learn/nature/saguaro-cactus.htm"
+   },
+   {
+    "t": "USDA Forest Service – Plant of the Week : Carnegiea gigantea",
+    "u": "https://www.fs.usda.gov/wildflowers/plant-of-the-week/carnegiea_gigantea.shtml"
+   },
+   {
+    "t": "Wikipédia (en) – Saguaro",
+    "u": "https://en.wikipedia.com/wiki/Saguaro"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
