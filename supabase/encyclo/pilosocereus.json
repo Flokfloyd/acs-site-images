@@ -40,7 +40,7 @@
   "repartition": {
    "texte": "Nord-est du Brésil jusqu’au nord du Minas Gerais (Piauí, Ceará, Rio Grande do Norte, Paraíba, Pernambuco, Alagoas, Sergipe, Bahia)",
    "altitude": "",
-   "milieu": "Forêt tropicale saisonnièrement sèche (caatinga)",
+   "milieu": "Biome tropical saisonnièrement sec (POWO)",
    "points": [
     [
      -42.0,
@@ -83,8 +83,8 @@
   "culture": {
    "froid": "Environ −4 °C au mieux selon World of Succulents ; RHS H1B (serre chauffée)."
   },
-  "synonymes": "Pseudopilocereus pachycladus ; P. azureus (en culture)",
-  "classement": "Plusieurs sous-espèces dont pernambucoensis ; la forme cultivée sous le nom d’« azureus » s’y rattache.",
+  "synonymes": "Pseudopilocereus pachycladus ; P. azureus et P. glaucescens (rapprochements douteux selon Lodé)",
+  "classement": "Plusieurs sous-espèces, dont pernambucoensis (Bahia). Llifle la décrit comme l’un des cierges colonnaires les plus bleus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
