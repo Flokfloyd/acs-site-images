@@ -420,5 +420,93 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Euphorbia",
+  "nom": "susannae",
+  "auteur": "Marloth 1929",
+  "ex_genre": "",
+  "couleur": "#b9b86a",
+  "badges": [
+   "Coussin tuberculé",
+   "Petit Karoo"
+  ],
+  "resume": "Petite euphorbe en coussin hémisphérique, aux tiges verdâtres à 12–16 angles garnis de tubercules coniques. Dans la nature, la plupart des plantes sont presque entièrement enterrées dans le sable quartzeux ; en culture elle forme volontiers des formes crêtées.",
+  "botanique": [
+   [
+    "Port",
+    "Touffe hémisphérique, rarement solitaire, jusqu’à 10 cm de haut et 30 cm de large ; rameaux partant d’un caudex central arrondi"
+   ],
+   [
+    "Tiges",
+    "12 à 16 angles, tubercules coniques à pointe filiforme ; vert à brun-vert, brunissant en forte lumière"
+   ],
+   [
+    "Feuilles",
+    "Réduites à de petites soies sur les jeunes tiges"
+   ],
+   [
+    "Cyathia",
+    "Verts ou brunâtres, entre les tubercules, à l’automne ou au printemps"
+   ],
+   [
+    "Fruit",
+    "Petite capsule ronde rouge-pourpre (World of Succulents)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Petit Karoo (Cap-Occidental) : district de Laingsburg selon Llifle ; de l’est de Barrydale à Muiskraal selon World of Succulents",
+   "altitude": "",
+   "milieu": "Petites populations sur sol très sableux et caillouteux, souvent avec du quartz blanc en surface, en terrain ouvert ou sous de petits buissons ; karroo ouvert sur pentes douces (World of Succulents)",
+   "points": [
+    [
+     20.86,
+     -33.19
+    ],
+    [
+     20.72,
+     -33.9
+    ],
+    [
+     21.0,
+     -33.55
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Jusqu’à environ −4 °C, ou −10 °C si les racines sont au sec (Llifle, Cactus-Art) ; zones USDA 9b à 11b selon World of Succulents.",
+   "hiver": "Plante dormante en hiver ; ne pas arroser pendant les mois les plus froids, car elle pourrit facilement (Llifle).",
+   "expo": "Redoute la chaleur intense ; le plein soleil provoque jaunissement et brûlures (Llifle).",
+   "eau": "Modérée toute l’année sauf en hiver froid (Llifle).",
+   "sol": "Substrat bien drainant et bonne ventilation (Llifle).",
+   "multi": "Semis (plantes plus belles ; germination vers 3 semaines) ou boutures séchées environ une semaine ; les formes crêtées ne se multiplient que par boutures (Llifle, Cactus-Art).",
+   "plus": [
+    "Latex blanc toxique : manipuler avec précaution (Llifle)."
+   ]
+  },
+  "synonymes": "Orthographe alternative : Euphorbia suzannae",
+  "classement": "Inscrite à la CITES annexe II (Cactus-Art). Formes de culture citées par Llifle : f. variegata, cv. Lutea (albinos jaune) et formes crêtées. Latex toxique, irritant pour la peau, les yeux et les muqueuses.",
+  "sources": [
+   {
+    "t": "Llifle – Euphorbia susannae",
+    "u": "https://llifle.eu/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/15988/Euphorbia_susannae"
+   },
+   {
+    "t": "Cactus-Art – Euphorbia susannae",
+    "u": "https://cactus-art.biz/schede/EUPHORBIA/Euphorbia_susannae/Euphorbia_susannae/Euphorbia_susannae.htm"
+   },
+   {
+    "t": "POWO – Euphorbia susannae",
+    "u": "https://powo.science.kew.org/taxon/348410-1"
+   },
+   {
+    "t": "World of Succulents – Euphorbia susannae",
+    "u": "https://worldofsucculents.com/euphorbia-susannae-suzannes-spurge"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

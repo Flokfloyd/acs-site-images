@@ -74,5 +74,97 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Uebelmannia",
+  "nom": "gummifera",
+  "auteur": "(Backeb. & Voll) Backeb. 1967",
+  "ex_genre": "",
+  "couleur": "#f0d640",
+  "badges": [
+   "Mucilage",
+   "Brésil"
+  ],
+  "resume": "Petit cactus globuleux gris-vert, d’aspect sculpté, aux côtes nombreuses et aux épines minuscules. Des canaux à mucilage parcourent la base des côtes, d’où son nom ; il pousse sur sable quartzeux très acide dans le Minas Gerais et reste exigeant en culture.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à légèrement allongée, généralement solitaire ; 6–8 cm de large, 10 cm ou plus de haut ; gris-vert, brunâtre à pourpre en plein soleil"
+   ],
+   [
+    "Côtes",
+    "32 à 40 environ à maturité, fortement tuberculées, bien moins nombreuses chez les jeunes"
+   ],
+   [
+    "Épines",
+    "Une centrale droite grise, jusqu’à 1 cm ; 3 radiales (rarement plus) jusqu’à 5 mm ; aréoles rapprochées"
+   ],
+   [
+    "Mucilage",
+    "Larges canaux à mucilage à la base des côtes (Cactus Art)"
+   ],
+   [
+    "Fleur",
+    "Jaune, diurne, environ 2 cm de long et 1,5 cm de diamètre ; de façon sporadique du début à la fin de l’été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil, Minas Gerais : Serra Negra et Serra do Ambrósio (Llifle)",
+   "altitude": "900 à 1 600 m (Llifle)",
+   "milieu": "Sable quartzeux du campo rupestre, substrat très acide (pH 3,5 selon Cactus Art), air très humide ; souvent parmi des lichens",
+   "points": [
+    [
+     -43.2,
+     -18.3
+    ],
+    [
+     -43.4,
+     -18.1
+    ],
+    [
+     -43.0,
+     -18.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Éviter le gel ; Llifle recommande un minimum de 10 °C en hiver.",
+   "hiver": "Cesser les arrosages à l’entrée de l’hiver ; la plante pourrit si elle est trop froide (Llifle).",
+   "expo": "Plein soleil, éventuellement avec ombre l’après-midi en été (Llifle).",
+   "eau": "Régulière en saison de croissance, à l’eau de pluie ; bruiner en été (Llifle).",
+   "sol": "Substrat minéral très drainant et acide, de préférence sans calcaire ; collerette de pierre ponce ou de gravier de lave (Llifle).",
+   "multi": "Semis ; souvent greffé sur un porte-greffe plus robuste (Llifle).",
+   "plus": [
+    "Très difficile sur ses propres racines et rarement cultivé hors des collections spécialisées (Cactus-Art, Llifle)."
+   ]
+  },
+  "synonymes": "Parodia gummifera Backeb. & Voll ; Uebelmannia meninensis Buining",
+  "classement": "En danger à l’UICN (évaluation 2013, d’après Llifle et Wikipédia) ; inscrite à la CITES annexe I selon Cactus-Art. Llifle cite la sous-espèce meninensis et la forme rouge rubra (dépourvue de chlorophylle).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Uebelmannia gummifera",
+    "u": "https://llifle.net/Encyclopedia/CACTI/Family/Cactaceae/14302/Uebelmannia_gummifera"
+   },
+   {
+    "t": "Cactus-Art – Uebelmannia gummifera",
+    "u": "https://cactus-art.biz/schede/UEBELMANNIA/Uebelmannia_gummifera/Uebelmannia_gummifera/Uebelmannia_gummifera.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Uebelmannia gummifera",
+    "u": "https://en.wikipedia.org/wiki/Uebelmannia_gummifera"
+   },
+   {
+    "t": "POWO – Parodia gummifera (synonyme)",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:183401-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

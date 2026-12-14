@@ -254,5 +254,104 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Gasteria",
+  "nom": "nitida",
+  "auteur": "(Salm-Dyck) Haw. 1827",
+  "ex_genre": "",
+  "couleur": "#d9507a",
+  "badges": [
+   "Feuilles tachetées",
+   "Cap-Oriental"
+  ],
+  "resume": "Gasteria acaule à feuilles triangulaires brillantes, vert foncé, semées de taches blanches en bandes transversales irrégulières. Les jeunes plantes sont distiques, les adultes forment une rosette spiralée ; les fleurs rose rougeâtre, pendantes, sont pollinisées par les souimangas.",
+  "botanique": [
+   [
+    "Port",
+    "Acaule, couché à dressé, 6–20 cm de haut pour 5–28 cm de diamètre ; solitaire ou en petits groupes (SANBI)"
+   ],
+   [
+    "Feuilles",
+    "Jeunes distiques puis spiralées ; adultes triangulaires-lancéolées, 16–180 mm de long et 25–80 mm de large à la base, lisses, brillantes, vert foncé à taches blanches ; extrémité aiguë à tubercule blanc"
+   ],
+   [
+    "Inflorescence",
+    "Panicule ascendante lâche de 20 à 120 cm"
+   ],
+   [
+    "Fleur",
+    "20–25 mm de long, rose rougeâtre vif à base renflée, pédicelles pendants ; étamines incluses"
+   ],
+   [
+    "Fruit",
+    "Capsule de 24–30 mm à graines noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Oriental : du sud-est d’Uniondale à l’embouchure de la Great Fish River, et vers l’intérieur jusqu’à Grahamstown ; districts de Port Elizabeth, Bathurst et Grahamstown",
+   "altitude": "Jusqu’à environ 1 000 m (SANBI)",
+   "milieu": "Prairies et fynbos souvent rocheux, sols sableux pauvres et légèrement acides issus de grès quartzitique, en plein soleil ou mi-ombre ; pluies annuelles de 600 à 800 mm (SANBI)",
+   "points": [
+    [
+     23.2,
+     -33.7
+    ],
+    [
+     24.9,
+     -33.83
+    ],
+    [
+     25.6,
+     -33.96
+    ],
+    [
+     26.8,
+     -33.5
+    ],
+    [
+     26.5,
+     -33.3
+    ],
+    [
+     27.1,
+     -33.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Convient aux régions sans gel sévère (SANBI) ; zones USDA 9b à 11b selon World of Succulents.",
+   "expo": "Plein soleil ou ombre ; l’ombre donne des feuilles plus longues et plus vertes (SANBI).",
+   "eau": "Réduire les arrosages en hiver (SANBI) ; éviter l’eau sur les feuilles, source de taches fongiques (World of Succulents).",
+   "sol": "Pauvre et légèrement acide (SANBI).",
+   "multi": "Division, rejets, boutures de feuilles ou semis (graines germant en 3 semaines environ à l’ombre) (SANBI).",
+   "plus": [
+    "Croissance assez lente ; floraison vers 3 ans (SANBI)."
+   ]
+  },
+  "synonymes": "Aloe nitida Salm-Dyck ; Haworthia nigricans Haw. (Llifle)",
+  "classement": "Assez commune, non inscrite à la Liste rouge sud-africaine (SANBI). Gasteria armstrongii, plus petit et traité à part dans l’encyclopédie, est rattaché à G. nitida comme variété par Llifle et comme sous-espèce possible par Wikipédia.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Gasteria nitida",
+    "u": "https://pza.sanbi.org/node/11468"
+   },
+   {
+    "t": "Wikipédia (en) – Gasteria nitida",
+    "u": "https://en.wikipedia.org/wiki/Gasteria_nitida"
+   },
+   {
+    "t": "World of Succulents – Gasteria nitida",
+    "u": "https://worldofsucculents.com/gasteria-nitida/"
+   },
+   {
+    "t": "Llifle – Aloe nitida (synonymie)",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aloaceae/1477/Aloe_nitida"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

@@ -84,5 +84,85 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aylostera",
+  "nom": "heliosa",
+  "auteur": "(Rausch) Mosti & Papini 2011",
+  "ex_genre": "",
+  "couleur": "#e8582b",
+  "badges": [
+   "Miniature",
+   "Épines en peigne"
+  ],
+  "resume": "Minuscule cactus bolivien dont les petites têtes sont presque entièrement couvertes de courtes épines blanc argenté, couchées en peigne. Ses grandes fleurs orange-rouge à long tube, disproportionnées par rapport à la plante, apparaissent en abondance au printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Têtes aplaties-sphériques à brièvement cylindriques, environ 2,5 cm de large et rarement plus de 3 cm de haut, formant de petits coussins ; racine pivotante charnue"
+   ],
+   [
+    "Épines",
+    "24 à 26, toutes radiales, d’environ 1 mm, blanc argenté, denses, en peigne, étalées latéralement ; aréoles brunes et allongées"
+   ],
+   [
+    "Fleur",
+    "En entonnoir à long tube, environ 4 cm de diamètre et 4,5–5,5 cm de long, orange-rouge, tépales orange à bande médiane lilas ; très abondante au printemps"
+   ],
+   [
+    "Fruit",
+    "Environ 4 mm, cramoisi à pourpre (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie, près de Tarija (Jucanas, sur la route de Narváez) ; les variétés et sous-espèces sont citées du Desfiladero de Cajas, du col de Condor et du col de Cajas près de Nogales, au nord-ouest de Tarija",
+   "altitude": "Environ 2 500 à 3 000 m",
+   "milieu": "Zones montagneuses (Llifle, Cactus-Art)",
+   "points": [
+    [
+     -64.73,
+     -21.53
+    ],
+    [
+     -64.8,
+     -21.45
+    ],
+    [
+     -64.9,
+     -21.35
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très résistante au froid, jusqu’à environ −10 °C pour de courtes périodes (Llifle, Cactus-Art).",
+   "hiver": "Hiver frais et sec (0 à 10 °C), faute de quoi les boutons sont rares (Llifle).",
+   "expo": "Soleil ou lumière vive, mi-ombre tolérée, emplacement aéré (Llifle).",
+   "eau": "Très sensible à l’excès d’eau, qui provoque la pourriture des racines (Llifle).",
+   "sol": "Terreau très poreux, en pot profond pour la racine pivotante (Llifle).",
+   "multi": "Boutures de rejets (elle rejette librement à la base), semis au printemps ou en été, ou greffe (Llifle).",
+   "plus": [
+    "Difficile à mener en gros coussin sur ses propres racines : souvent greffée (Llifle)."
+   ]
+  },
+  "synonymes": "Rebutia heliosa Rausch 1970",
+  "classement": "Llifle cite les variétés ou sous-espèces cajasensis, condorensis et teresae. Inscrite à la CITES annexe II selon Cactus-Art. Deux sources seulement ont été retenues pour la description.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Rebutia heliosa",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5204/Rebutia_heliosa"
+   },
+   {
+    "t": "Cactus-Art – Rebutia heliosa",
+    "u": "https://cactus-art.biz/schede/REBUTIA/Rebutia_heliosa/Rebutia_heliosa/Rebutia_heliosa.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

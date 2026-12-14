@@ -228,5 +228,98 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Thelocactus",
+  "nom": "conothelos",
+  "auteur": "(Regel & Klein) Backeb. & F.M.Knuth 1935",
+  "ex_genre": "",
+  "couleur": "#c2338a",
+  "badges": [
+   "Tubercules spiralés",
+   "Fleurs magenta"
+  ],
+  "resume": "Thelocactus du nord-est du Mexique, globuleux à cylindrique, sans côtes marquées mais couvert de tubercules coniques en spirale. Ses grandes fleurs sont le plus souvent magenta, parfois blanches, jaunes ou rouges selon les populations.",
+  "botanique": [
+   [
+    "Port",
+    "Sphérique à cylindrique, généralement solitaire, 7–17 cm de diamètre pour 6 à 25 cm de haut (Llifle) ; jaunâtre, grisâtre ou vert pâle"
+   ],
+   [
+    "Tubercules",
+    "Pas de côtes nettes ; tubercules coniques à triangulaires, en spirale, de 12–20 mm de long"
+   ],
+   [
+    "Épines",
+    "1 à 4 centrales plus fortes (jusqu’à 5 cm ; ocre, rouges ou brun-noir, grisonnant avec l’âge) ; 14–16 radiales aciculaires blanches ou brun-gris de 8 à 12 mm"
+   ],
+   [
+    "Fleur",
+    "3–5 cm de long, 4–5 cm de diamètre, le plus souvent magenta ; blanc, jaune à orange et rouge existent aussi ; près de Matehuala, plantes blanches et magenta se côtoient"
+   ],
+   [
+    "Fruit",
+    "Sec à maturité, sphérique-oblong, 10–14 mm, écailleux, s’ouvrant par des pores basaux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Mexique : Nuevo León, San Luis Potosí et Tamaulipas",
+   "altitude": "1 200 à 2 200 m",
+   "milieu": "Matorral xérophile sur collines calcaires, en compagnie notamment de Mammillaria candida, Astrophytum myriostigma et Thelocactus bicolor (Llifle)",
+   "points": [
+    [
+     -100.65,
+     23.65
+    ],
+    [
+     -99.82,
+     24.1
+    ],
+    [
+     -100.2,
+     25.5
+    ],
+    [
+     -99.6,
+     23.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "À sec, supporte un gel modéré jusqu’à environ −7 °C (Llifle).",
+   "hiver": "Minimum recommandé de 5 °C, complètement au sec (Llifle).",
+   "expo": "Plein soleil, mi-ombre tolérée ; un manque de lumière déforme la plante (Llifle).",
+   "eau": "Parcimonieuse ; les sujets adultes pourrissent facilement, surtout après un rempotage ; ventilation importante (Llifle).",
+   "sol": "Mélange minéral sablo-graveleux très drainant (Llifle).",
+   "engrais": "Une fois en saison de croissance, engrais riche en potasse et pauvre en azote à demi-dose (Llifle).",
+   "multi": "Semis principalement ; greffe parfois utilisée pour éviter la pourriture des racines (Llifle).",
+   "plus": [
+    "Croissance lente, assez facile (Llifle)."
+   ]
+  },
+  "synonymes": "Echinocactus conothelos ; Gymnocactus conothelos ; Thelocactus saussieri ; Thelocactus smithii (Llifle)",
+  "classement": "Llifle distingue notamment les sous-espèces argenteus (Nuevo León) et aurantiacus (fleurs jaune orangé) ; Wikipédia en accepte quatre, dont garciae.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Thelocactus conothelos",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15121/Thelocactus_conothelos"
+   },
+   {
+    "t": "Wikipédia (en) – Thelocactus conothelos",
+    "u": "https://en.wikipedia.org/wiki/Thelocactus_conothelos"
+   },
+   {
+    "t": "World of Succulents – Thelocactus conothelos",
+    "u": "https://worldofsucculents.com/thelocactus-conothelos/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

@@ -396,5 +396,89 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Haworthia",
+  "nom": "reinwardtii",
+  "auteur": "(Salm-Dyck) Haw.",
+  "ex_genre": "",
+  "couleur": "#efe3dc",
+  "badges": [
+   "Verrues blanches",
+   "Rosette colonnaire"
+  ],
+  "resume": "Petite haworthie cespiteuse à tige dressée, couverte de feuilles sombres en spirale portant des tubercules blancs bien visibles. Très variable, elle est facile à cultiver et rejette volontiers.",
+  "botanique": [
+   [
+    "Port",
+    "Plante en touffes ou tapis, à tige dressée garnie de feuilles en spirale ; 5–15 cm de haut (jusqu’à 20 cm) selon SANBI, rosettes de 4 à 10 cm de large selon Llifle"
+   ],
+   [
+    "Feuilles",
+    "Nombreuses, rigides, jusqu’à 7 cm de long et 2 cm de large à la base ; vert terne à brunâtre, bronze en pleine lumière ; tubercules blancs plus gros et plus plats, feuilles plus étroites que chez H. coarctata"
+   ],
+   [
+    "Inflorescence",
+    "Hampe grêle jusqu’à 30 cm portant 15 à 20 petites fleurs blanc verdâtre à rosé"
+   ],
+   [
+    "Floraison",
+    "Au printemps et début d’été (SANBI)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Oriental : entre Peddie, East London et Port Alfred (SANBI) ; au sud-est de Grahamstown entre les rivières Kowie et Fish jusque près d’East London (Llifle)",
+   "altitude": "",
+   "milieu": "Collines et falaises rocheuses sèches, en situation exposée ou à l’ombre de rochers, souvent sous des arbustes (SANBI, Llifle)",
+   "points": [
+    [
+     27.12,
+     -33.2
+    ],
+    [
+     27.9,
+     -33.0
+    ],
+    [
+     26.9,
+     -33.6
+    ],
+    [
+     26.5,
+     -33.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte un gel léger s’il est au sec, vers −5 °C selon Llifle ; SANBI le recommande en zones sans gel.",
+   "expo": "Ombre légère à ombre, plein soleil possible une partie de la journée ; le soleil rougit et compacte la plante (Llifle).",
+   "eau": "Prudente ; éviter l’eau stagnante et ne pas mouiller la rosette (SANBI, Llifle).",
+   "sol": "Mélange très poreux (Llifle), sableux (SANBI).",
+   "engrais": "Une fois en saison de croissance, engrais équilibré à demi-dose (Llifle).",
+   "multi": "Rejets, boutures de feuilles ou semis (SANBI, Llifle).",
+   "plus": [
+    "Facile et peu exigeante (Llifle, SANBI)."
+   ]
+  },
+  "synonymes": "Aloe reinwardtii Salm-Dyck ; Haworthiopsis reinwardtii (Salm-Dyck) G.D.Rowley (nom utilisé par SANBI et Wikipédia)",
+  "classement": "Préoccupation mineure sur la Liste rouge sud-africaine ; menaces : prélèvements pour le commerce ornemental et médicinal (SANBI). Espèce très variable, avec 9 à 20 taxons subordonnés selon Llifle.",
+  "sources": [
+   {
+    "t": "PlantZAfrica (SANBI) – Haworthiopsis reinwardtii",
+    "u": "https://pza.sanbi.org/haworthiopsis-reinwardtii"
+   },
+   {
+    "t": "Llifle – Haworthia reinwardtii",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aloaceae/17098/Aloe_reinwardtii"
+   },
+   {
+    "t": "Wikipédia (en) – Haworthiopsis reinwardtii",
+    "u": "https://en.wikipedia.org/wiki/Haworthiopsis_reinwardtii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

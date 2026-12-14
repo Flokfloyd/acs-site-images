@@ -908,5 +908,126 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "prolifera",
+  "auteur": "(Mill.) Haw. 1812",
+  "ex_genre": "",
+  "couleur": "#e9d98a",
+  "badges": [
+   "Touffes denses",
+   "Fruits écarlates"
+  ],
+  "resume": "Petite mammillaire formant des coussins serrés de nombreuses tiges couvertes de fines épines soyeuses blanches à jaunes. Elle fleurit et fructifie en même temps, avec des baies écarlates en massue très décoratives ; la sous-espèce texana est la plus cultivée.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges globuleuses à cylindriques, de 1 à 7 cm de diamètre et jusqu’à environ 9 cm de haut selon les sources, qui drageonnent en coussins ou tapis parfois larges de plus de 30 cm"
+   ],
+   [
+    "Tubercules",
+    "Cylindriques à coniques, environ 8–12 mm de long, sans latex ; poils soyeux dans les aisselles"
+   ],
+   [
+    "Épines",
+    "Radiales très nombreuses (environ 25 à 60, parfois plus selon la sous-espèce), fines comme des poils, blanches à jaunes, 3–12 mm ; 4 à 12 centrales aciculaires blanches, jaunes ou rougeâtres à pointe plus sombre, de 4 à 10 mm"
+   ],
+   [
+    "Fleur",
+    "Petite, 1 à 2,5 cm, jaune pâle à crème ou jaune-brunâtre avec nervure médiane brune ; au printemps (mars à mai au Texas selon le Wildflower Center)"
+   ],
+   [
+    "Fruit",
+    "Baie écarlate à rouge orangé, en massue, d’environ 1 à 2 cm, à graines noires ; fructification simultanée de la floraison"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Texas (vallée du Rio Grande et plaine côtière jusqu’près de Rockport), nord-est du Mexique (Coahuila, Nuevo León, Tamaulipas, San Luis Potosí, Querétaro, Hidalgo selon les sous-espèces), Cuba et Hispaniola",
+   "altitude": "Subsp. texana : 0 à 600 m au Texas, 400 à 2 250 m au Mexique (Wikipédia)",
+   "milieu": "Fourrés bas et secs, matorral tamaulipèque, prairies côtières et fissures calcaires selon Wikipédia et Llifle ; sols bien drainés, alcalins au Texas",
+   "points": [
+    [
+     -98.5,
+     26.3
+    ],
+    [
+     -97.05,
+     28.0
+    ],
+    [
+     -100.5,
+     28.7
+    ],
+    [
+     -101.0,
+     27.5
+    ],
+    [
+     -100.0,
+     26.0
+    ],
+    [
+     -99.0,
+     24.5
+    ],
+    [
+     -100.5,
+     22.2
+    ],
+    [
+     -99.8,
+     20.9
+    ],
+    [
+     -75.1,
+     19.9
+    ],
+    [
+     -72.34,
+     18.54
+    ],
+    [
+     -71.4,
+     19.67
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte brièvement environ −5 °C si maintenu au sec (Llifle, sous-espèce multiceps) ; zones USDA 9b à 11b, soit −3,9 °C au minimum (World of Succulents).",
+   "hiver": "Au sec et bien aéré ; minimum de repos de 5 à 8 °C conseillé par Llifle.",
+   "expo": "Soleil vif, soleil filtré ou ombre l’après-midi (Llifle).",
+   "eau": "Arrosages réguliers en été mais sans excès, car les racines pourrissent facilement (Llifle).",
+   "sol": "Substrat très poreux pauvre en matière organique, en pot profond pour la racine pivotante (Llifle).",
+   "multi": "Semis, ou séparation de rejets détachés quand ils atteignent environ le tiers de la taille de la plante-mère (Llifle)."
+  },
+  "synonymes": "Cactus proliferus Mill. ; Mammillaria multiceps Salm-Dyck (rapportée à la sous-espèce texana)",
+  "classement": "Espèce polymorphe : quatre sous-espèces selon World of Succulents (arachnoidea, haitiensis, prolifera, texana) ; Wikipédia rattache haitiensis à la sous-espèce prolifera. Noms anglais : Texas nipple cactus, grape cactus (Wikipédia, Llifle). Les dimensions et nombres d’épines varient selon les sources et les sous-espèces.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria prolifera subsp. multiceps",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9313/Cactus_multiceps"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria prolifera",
+    "u": "https://en.wikipedia.org/wiki/Mammillaria_prolifera"
+   },
+   {
+    "t": "World of Succulents – Mammillaria prolifera",
+    "u": "https://worldofsucculents.com/mammillaria-prolifera-texas-nipple-cactus-little-candles/"
+   },
+   {
+    "t": "Lady Bird Johnson Wildflower Center – Mammillaria prolifera var. texana",
+    "u": "https://www.wildflower.org/plants/result.php?id_plant=maprt"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

@@ -630,5 +630,102 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "quehlianum",
+  "auteur": "(F.Haage ex Quehl) Vaupel ex Hosseus 1926",
+  "ex_genre": "",
+  "couleur": "#f1dfe0",
+  "badges": [
+   "Gorge rouge",
+   "Très florifère"
+  ],
+  "resume": "Petit gymnocalycium aplati, vert rougeâtre à bleu-vert sombre, aux épines presque couchées contre le corps. Il fleurit jeune et abondamment : fleurs blanc rosé à gorge rougeâtre, qui s’ouvrent successivement.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux très aplati, à peine au-dessus du sol, le plus souvent solitaire ; couleur rougeâtre à bleu-vert sombre ; environ 7 cm de large selon Llifle et Cactus Art (10 à 15 cm selon Wikipédia)"
+   ],
+   [
+    "Côtes",
+    "Environ 11 à 14 côtes basses, découpées en bosses arrondies par des sillons transversaux (Wikipédia)"
+   ],
+   [
+    "Épines",
+    "Courtes et plaquées contre le corps, presque inexistantes (Llifle) ; Wikipédia en compte 5 à 7, fines, courbées vers le bas, de 1 cm au plus"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 6 cm de long ; boutons bruns, fleur blanche à rose pâle avec gorge rougeâtre ; floraison précoce, souvent pendant la saison de végétation ; chaque fleur dure environ une semaine"
+   ],
+   [
+    "Fruit",
+    "Gris-brun, mince, en massue (Wikipédia, World of Succulents)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine, province de Córdoba (Sierras de Córdoba selon World of Succulents)",
+   "altitude": "Environ 600 à 1 200 m (World of Succulents) ; 500 à 1 500 m selon Wikipédia",
+   "milieu": "Affleurements rocheux (World of Succulents)",
+   "points": [
+    [
+     -64.2,
+     -31.4
+    ],
+    [
+     -64.5,
+     -31.0
+    ],
+    [
+     -64.6,
+     -31.8
+    ],
+    [
+     -64.4,
+     -30.8
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez résistant au gel s’il est tenu au sec en hiver, jusqu’à −4 °C selon Llifle et Cactus Art ; World of Succulents le dit peu rustique (zones 9b à 11b).",
+   "hiver": "Au sec (Llifle).",
+   "expo": "Plein soleil à mi-ombre ; ombre partielle aux mois les plus chauds selon World of Succulents.",
+   "eau": "Modérée à copieuse en été, nulle en hiver (Llifle).",
+   "sol": "Substrat très drainant (World of Succulents).",
+   "engrais": "Engrais riche en potasse en été (Llifle).",
+   "multi": "Semis ; la forme panachée doit être greffée sur un porte-greffe vert (Cactus Art).",
+   "plus": [
+    "Facile et florifère, adapté aux rebords de fenêtre (Llifle)."
+   ]
+  },
+  "synonymes": "Echinocactus quehlianus F.Haage ex Quehl 1899 ; Echinocactus platensis var. quehliana ; souvent écrit à tort « quelianum »",
+  "classement": "Variétés citées par Llifle : albispinum, flavispinum, rolfianum et terweemeanum ; la forme panachée f. variegatum se cultive greffée. Nom anglais : Rose plaid cactus (Llifle, Cactus Art).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Gymnocalycium quehlianum",
+    "u": "https://www.llifle.eu/Encyclopedia/CACTI/Family/Cactaceae/16383/Gymnocalycium_quehlianum"
+   },
+   {
+    "t": "Cactus-Art – Gymnocalycium quehlianum",
+    "u": "https://mail.cactus-art.biz/schede/GYMNOCALYCIUM/Gymnocalycium_quelianum/Gymnocalycium_quelianum_variegata/Gymnocalycium%20quehlianum.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Gymnocalycium quehlianum",
+    "u": "https://en.wikipedia.org/wiki/Gymnocalycium_quehlianum"
+   },
+   {
+    "t": "World of Succulents – Gymnocalycium quehlianum",
+    "u": "https://worldofsucculents.com/gymnocalycium-quehlianum/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
