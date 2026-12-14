@@ -500,5 +500,83 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Coryphantha",
+  "nom": "recurvata",
+  "auteur": "(Engelm.) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#e8e05a",
+  "badges": [
+   "Mexique, États-Unis",
+   "Fleur jaune"
+  ],
+  "resume": "Plante succulente formant des coussins de tiges courtes, présente au Mexique et aux États-Unis, notamment en Arizona et en Sonora. Ses fleurs jaune citron, de 25 à 40 mm, forment un anneau autour de la partie supérieure de la tige en été. Ses fruits se forment de novembre à janvier.",
+  "botanique": [
+   [
+    "Port",
+    "Plante succulente, sous-arbrisseau (POWO) ; peu ramifiée sauf en vieillissant, coussins rarement jusqu’à 1 m de diamètre, jusqu’à 50 tiges (SEINet)"
+   ],
+   [
+    "Tiges",
+    "Courtes, sphériques à cylindriques, de 10 à 25 (-30) × (7,5-)10 à 15 cm (SEINet)"
+   ],
+   [
+    "Épines",
+    "12 à 20 par aréole, beiges ou jaunes, les plus grandes grisissant avec des pointes rouges ; radiales de 12 à 15 mm ; une centrale (1, parfois 2 par aréole), décurvée, de 15 à 20 mm (SEINet)"
+   ],
+   [
+    "Fleur",
+    "Fleurs de 25 à 40 mm, en anneau autour de la partie supérieure de la tige ; 20 à 30 tépales internes, jaune verdâtre à jaune citron, de 18 × 3 à 4,5 mm ; anthères jaune pâle ; floraison en été (SEINet)"
+   ],
+   [
+    "Fruit",
+    "9 à 12 (-13) × (4-)5 à 7 mm, vert blanchâtre (jaune-vert en séchant) à teinté de brun rougeâtre terne ; graines brun vif, sphériques ; fructification de novembre à janvier (SEINet)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique et États-Unis, notamment Arizona et Sonora (POWO et SEINet).",
+   "altitude": "1 200 à 1 800 m selon SEINet",
+   "milieu": "Désert ou milieu de broussailles sèches (POWO) ; vallées, mesas, piémonts, prairies, zones de chênes, zones herbeuses ou rocheuses (SEINet)",
+   "points": [
+    [
+     -110.9,
+     31.8
+    ],
+    [
+     -110.9,
+     29.1
+    ],
+    [
+     -109.8,
+     30.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Cactus engelmannii Kuntze ; Cactus recurvatus (Engelm.) Kuntze ; Mammillaria nogalensis C.Runge ex K.Schum. ; Mammillaria recurvata Engelm. ; Mammillaria recurvispina Engelm. non de Vriese ; Coryphantha hookeri Lem.",
+  "classement": "La sous-espèce Coryphantha recurvata subsp. canatlanensis Dicht & A.Lüthy est citée comme nom accepté selon Llifle ; elle ne figure pas sur la page POWO consultée.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle, Cactus recurvatus (synonyme, renvoi vers Coryphantha recurvata)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10233/Cactus_recurvatus"
+   },
+   {
+    "t": "POWO, Coryphantha recurvata (Engelm.) Britton & Rose",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:66615-2"
+   },
+   {
+    "t": "SEINet Ecoflora, Coryphantha recurvata (taxon 3427)",
+    "u": "https://biokic3.rc.asu.edu/seinet/ecoflora/portal/taxa/index.php?taxon=3427"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

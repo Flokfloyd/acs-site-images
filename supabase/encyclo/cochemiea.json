@@ -90,5 +90,93 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Cochemiea",
+  "nom": "halei",
+  "auteur": "(Brandegee) Walton",
+  "ex_genre": "",
+  "couleur": "#d7263d",
+  "badges": [
+   "Basse-Californie du Sud",
+   "Fleur écarlate"
+  ],
+  "resume": "Cactus à tiges cylindriques en touffes, des dunes sableuses du littoral des îles Magdalena et Santa Margarita, en Basse-Californie du Sud, selon Llifle, et rarement du continent voisin. Ses fleurs écarlates, longues de 2,5 à 5 cm, sont portées presque au centre de la plante. Ses fruits en forme de massue, rouge à écarlate, mesurent environ 12 mm.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges cylindriques de 30 à 50 cm de haut et de 5 à 7,5 cm de diamètre selon Llifle ; touffes pouvant atteindre 2 m de large selon Llifle, de 60 à 90 cm de diamètre selon hscactus"
+   ],
+   [
+    "Tubercules",
+    "Très courts, au lieu de côtes ; aisselles laineuses sans soies (Llifle)"
+   ],
+   [
+    "Épines",
+    "Centrales droites et raides. Radiales de 10 à 12 mm, brun rougeâtre puis grises, au nombre de 10 à 21 selon Llifle et de 15 à 22 selon Dialnet. Centrales : 3 ou 4, de 25 à 35 mm selon Llifle ; 6 à 9, de 20 à 25 mm selon Dialnet"
+   ],
+   [
+    "Fleur",
+    "Longueur de 2,5 à 5 cm, ou 35 à 50 mm selon les sources (Llifle, Dialnet), portée presque au centre de la plante, verticale ; écarlate, avec des filets jaunes et des lobes du stigmate écarlates (Llifle) ; rouge foncé selon hscactus, qui traite l’ensemble du genre"
+   ],
+   [
+    "Fruit",
+    "En forme de massue, rouge à écarlate, d’environ 12 mm de long (Llifle et Dialnet)"
+   ],
+   [
+    "Graines",
+    "Réticulées (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Îles Magdalena et Santa Margarita, en Basse-Californie du Sud (Mexique) ; rarement signalée sur le continent voisin. Localité type sur l’île Magdalena.",
+   "altitude": "10 à 100 m selon Llifle ; 0 à 25 m selon Dialnet",
+   "milieu": "Dunes sableuses du littoral, avec d’autres cactus",
+   "points": [
+    [
+     -112.1,
+     24.6
+    ],
+    [
+     -111.9,
+     24.45
+    ],
+    [
+     -111.67,
+     25.03
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte brièvement environ -4 °C selon Llifle ; rester au-dessus de 5 °C pour éviter les taches sur l’épiderme ; supporte plus de 30 °C en été (Llifle).",
+   "eau": "Presque sec en hiver ; arrosage régulier en été, sans stagnation, à réduire à partir de fin septembre (Llifle).",
+   "sol": "Substrat minéral très drainant, peu de matière organique (Llifle), avec davantage de pierre ou de gravier (hscactus).",
+   "expo": "Plein soleil, en évitant le soleil le plus dur de l’été ; à l’ombre, la plante devient trop verte (Llifle). Plein soleil direct supporté (hscactus).",
+   "plus": "Rempotage tous les 2 à 3 ans (Llifle)."
+  },
+  "synonymes": "Cactus halei (Brandegee) J.M.Coult. ; Mammillaria halei Brandegee ; Mammillaria halei J.M.Coult. ex K.Schum.",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Cactus halei (Llifle, Encyclopedia of Cacti)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9637/Cactus_halei"
+   },
+   {
+    "t": "Cochemiea halei, Plant of the Month (Henry Shaw Cactus and Succulent Society)",
+    "u": "https://hscactus.org/resources/plants-of-the-month/cochemiea-halei/"
+   },
+   {
+    "t": "Article scientifique sur Cochemiea halei et C. thomasii (Dialnet)",
+    "u": "https://dialnet.unirioja.es/descarga/articulo/7602707.pdf"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

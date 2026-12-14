@@ -272,5 +272,279 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Cylindropuntia",
+  "nom": "imbricata",
+  "auteur": "(Haw.) F.M.Knuth",
+  "ex_genre": "",
+  "couleur": "#c2185b",
+  "badges": [
+   "USA et Mexique",
+   "Fleur magenta"
+  ],
+  "resume": "Cylindropuntia arbustif ou petit arbre des régions arides du centre-sud des États-Unis et du centre et nord du Mexique, à articles cylindriques couverts d’épines gainées. Ses fleurs en coupe, pourpre ou magenta, s’ouvrent de la fin du printemps à l’été. Naturalisée dans plusieurs régions du monde, elle est aussi signalée dans le Victoria, en Australie.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste ou petit arbre ; environ 1 m de haut selon Llifle (exceptionnellement 4,6 m), 3 m (jusqu’à 5) selon FNA, jusqu’à environ 3 m selon VicFlora ; tronc de 25 cm de diamètre selon Llifle, jusqu’à environ 23 cm selon VicFlora"
+   ],
+   [
+    "Articles",
+    "Articles cylindriques de 8 à 40 cm de long et 2 à 3,5 cm de diamètre selon Llifle ; segments de 12 à 40 cm selon FNA ; feuilles cylindriques de 8 à 24 mm, caduques (Llifle)"
+   ],
+   [
+    "Épines",
+    "8 à 30 par aréole selon Llifle, 2 à 30 selon VicFlora, longues de 2 à 3 cm selon Llifle, argentées, jaunes, brunes ou roses, à gaine papyracée ; FNA les dit beige à blanc sale, parfois jaunâtres, parfois absentes, avec des nombres incertains"
+   ],
+   [
+    "Fleur",
+    "En coupe, pourpre ou magenta (rarement rose) selon Llifle, rose à magenta selon FNA ; 4 à 6 cm de long et parfois 8 à 9 cm de large (Llifle) ; floraison de fin du printemps à l’été selon Llifle, de mai à août selon FNA"
+   ],
+   [
+    "Fruit",
+    "Obovoïde, nu, de 2,5 à 4,4 cm de long, vert à jaune selon Llifle ; tuberculé selon FNA"
+   ],
+   [
+    "Graines",
+    "De 2,5 à 3,5 (-4) mm de diamètre (Llifle) ; 2n = 22 chromosomes (FNA)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Texas, Nouveau-Mexique et Arizona (Llifle et FNA), Nevada (Llifle seul), Colorado, Kansas et Oklahoma (FNA seul) ; Mexique : Durango, Zacatecas et San Luis Potosí (Llifle et FNA), Chihuahua, Coahuila, Nuevo León et Tamaulipas (FNA seul). Naturalisée en Amérique du Sud, en Afrique du Sud, dans le bassin méditerranéen et en Australie selon Llifle ; en Australie, introduite et naturalisée en Australie-Occidentale, Australie-Méridionale, Queensland et Nouvelle-Galles du Sud selon VicFlora, et dans le Victoria, signalée dans les districts de Mildura et de Manangatang (VicFlora).",
+   "altitude": "1 200 à 2 400 m selon Llifle ; 1 100 à 1 800 m selon FNA (800 à 2 200 m aux extrêmes)",
+   "milieu": "Régions arides sur sols sableux ou graveleux, désert de Chihuahua et scrub xérophile (Llifle) ; déserts, prairies, bois de pins pignons et de genévriers, collines et plaines (FNA) ; bords de routes et anciens sites de décharge en Victoria, où elle est introduite (VicFlora)",
+   "points": [
+    [
+     -106.5,
+     34.5
+    ],
+    [
+     -101.8,
+     32.0
+    ],
+    [
+     -111.7,
+     34.3
+    ],
+    [
+     -104.7,
+     24.1
+    ],
+    [
+     -102.6,
+     22.9
+    ],
+    [
+     -100.9,
+     22.15
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Zone USDA 5A selon Llifle.",
+   "eau": "Selon Llifle, arrosage en été une fois le substrat complètement sec ; sec en hiver.",
+   "sol": "Très drainant selon Llifle.",
+   "expo": "Plein soleil ou ombre l’après-midi (Llifle).",
+   "plus": "Croissance estivale ; rempotage tous les deux ans au printemps (Llifle)."
+  },
+  "synonymes": "Cactus imbricatus (Haw.) Lem. ; Cereus imbricatus Haw. ; Grusonia imbricata (Haw.) G.D.Rowley ; Opuntia imbricata (Haw.) DC. ; Opuntia arborescens Engelm. ; Cactus cylindricus James",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle, fiche Opuntia imbricata (accepté : Cylindropuntia imbricata)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8157/Opuntia_imbricata"
+   },
+   {
+    "t": "Flora of North America, Cylindropuntia imbricata var. imbricata",
+    "u": "https://floranorthamerica.org/Cylindropuntia%20imbricata%20var.%20imbricata"
+   },
+   {
+    "t": "VicFlora (RBG Victoria), Cylindropuntia imbricata",
+    "u": "https://vicflora.rbg.vic.gov.au/flora/taxon/5065bba5-17cd-4a85-9f4f-790a2cdbead6"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Cylindropuntia",
+  "nom": "thurberi",
+  "auteur": "(Engelm.) F.M.Knuth",
+  "ex_genre": "",
+  "couleur": "#e8a33d",
+  "badges": [
+   "Mexique et Arizona",
+   "Fleur jaune à rouge"
+  ],
+  "resume": "Cylindropuntia de taille moyenne à grande, présent dans le sud-est de l’Arizona et dans le nord du Mexique. Ses articles segmentés prennent souvent une teinte rougeâtre ou violacée sous un fort ensoleillement, et ses fleurs d’environ 5 cm s’ouvrent à la fin du printemps. Une fois établi, il demande très peu d’eau.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste succulent selon POWO ; cactus moyen à grand, jusqu’à plus de 2,4 m, à petit tronc ligneux distinct selon l’Arboretum"
+   ],
+   [
+    "Articles",
+    "Segments vert à vert-bleuté, souvent rougissants ou violacés sous fort ensoleillement (Arboretum)"
+   ],
+   [
+    "Épines",
+    "Plante épineuse ; nombre et longueur non précisés (Arboretum)"
+   ],
+   [
+    "Fleur",
+    "Environ 5 cm de diamètre, jaune, orange ou rouge selon l’individu, à la fin du printemps (Arboretum)"
+   ],
+   [
+    "Fruit",
+    "Peu distinct, sans épines, difficile à distinguer des tiges à distance (Arboretum)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Sonora, nord-ouest de Sinaloa et Chihuahua selon POWO ; sud-est de l’Arizona et nord du Mexique selon l’Arboretum.",
+   "altitude": "",
+   "milieu": "Biome désertique ou de broussailles sèches (POWO) ; collines rocheuses et bajadas, en peuplements denses où les oiseaux nichent (Arboretum)",
+   "points": [
+    [
+     -110.5,
+     29.5
+    ],
+    [
+     -108.9,
+     25.9
+    ],
+    [
+     -106.1,
+     28.6
+    ],
+    [
+     -110.0,
+     31.9
+    ]
+   ]
+  },
+  "culture": {
+   "eau": "Très peu d’eau une fois établi (Arboretum).",
+   "sol": "Bien drainé (Arboretum).",
+   "expo": "Plein soleil (Arboretum).",
+   "multi": "Boutures de tiges, à laisser cicatriser à l’air libre avant plantation (Arboretum)."
+  },
+  "synonymes": "Opuntia thurberi Engelm. (1856) ; Grusonia thurberi (Engelm.) G.D.Rowley",
+  "classement": "Trois sous-espèces acceptées selon POWO : subsp. alamosensis, subsp. thurberi et subsp. versicolor.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO, Cylindropuntia thurberi (Engelm.) F.M.Knuth",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:73904-2"
+   },
+   {
+    "t": "Llifle, fiche Opuntia thurberi (accepté : Cylindropuntia thurberi)",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10801/Opuntia_thurberi"
+   },
+   {
+    "t": "Snyder Preserve, Arboretum de l’Université d’Arizona, Cylindropuntia thurberi",
+    "u": "https://www.arboretum.arizona.edu/snyder-preserve-cylindropuntia-thurberi%C2%A0"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Cylindropuntia",
+  "nom": "molesta",
+  "auteur": "(Brandegee) F.M.Knuth",
+  "ex_genre": "",
+  "couleur": "#7b3f5e",
+  "badges": [
+   "Basse-Californie",
+   "Fleur pourpre bronze"
+  ],
+  "resume": "Cylindropuntia arbustif à tronc distinct, présent en Basse-Californie et Basse-Californie du Sud ainsi que sur l’île Tortuga selon Llifle. Ses fleurs pourpre bronze s’ouvrent d’avril à juin, et ses fruits sont verts puis jaunes à maturité. Selon Llifle, il résiste à environ -2 °C.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste ouvert à tronc distinct, de 1 à 2 m (parfois plus de 2,4 m ; 60 cm en culture) selon Llifle ; var. molesta jusqu’à 2,5 m"
+   ],
+   [
+    "Articles",
+    "Articles de 7 à 12 (-40) cm de long, 1 à 3 cm de large, jusqu’à 4 cm de diamètre au sommet ; vert pâle à vert-gris ; feuilles linéaires de 10 mm au plus (Llifle)"
+   ],
+   [
+    "Épines",
+    "(4 à) 6 à 10 (-11) épines inégales, à gaines papyracées ; 1 à 5 les plus longues de 2,5 à 5 cm ; 2 à 7 secondaires de 0,5 à 1,2 cm (Llifle)"
+   ],
+   [
+    "Fleur",
+    "Pourpre bronze, parfois jaune, vert-bronze ou marron foncé ; 19 à 26 mm de long et 3 à 5 cm de diamètre ; d’avril à juin (Llifle)"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, vert, jaune à maturité, de 2 à 4 cm de long, avec ou sans épines (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Basse-Californie, Basse-Californie du Sud et île Tortuga (Llifle).",
+   "altitude": "",
+   "milieu": "Matorral désertique et côtier, sols volcaniques, alluvions sableuses ou graveleuses, vallées et pentes (Llifle)",
+   "points": [
+    [
+     -115.5,
+     30.5
+    ],
+    [
+     -114.9,
+     29.7
+    ],
+    [
+     -111.8,
+     25.8
+    ],
+    [
+     -110.3,
+     23.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Rustique jusqu’à -2 °C selon Llifle, moins si le sol est très sec ; en culture, éviter moins de 0 °C.",
+   "eau": "Régulière en été, substrat complètement sec entre deux arrosages ; sec en hiver (Llifle).",
+   "sol": "Très drainant (Llifle).",
+   "expo": "Plein soleil, ou ombre l’après-midi en extérieur ; en intérieur, lumière vive avec un peu de soleil direct (Llifle)."
+  },
+  "synonymes": "Opuntia molesta Brandegee ; Grusonia molesta (Brandegee) G.D.Rowley",
+  "classement": "eFloraMex nomme le taxon Cylindropuntia molesta subsp. molesta. Les données botaniques de cette fiche proviennent de la seule encyclopédie Llifle ; eFloraMex et SEINet ne servent qu’à l’identification du nom.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle - Accepted Scientific Name: Cylindropuntia molesta (Opuntia molesta)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/16363/Opuntia_molesta"
+   },
+   {
+    "t": "eFloraMex (Flora Mexicana) - synonymie Cylindropuntia molesta",
+    "u": "https://efloramex.ib.unam.mx/cdm_dataportal/taxon/2d8263d0-6a8d-41bf-84dd-e94e4ee4ce88/synonymy"
+   },
+   {
+    "t": "SEINet Ecoflora (ASU) - Cylindropuntia molesta",
+    "u": "https://biokic3.rc.asu.edu/seinet/ecoflora/portal/taxa/index.php?tid=209598"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

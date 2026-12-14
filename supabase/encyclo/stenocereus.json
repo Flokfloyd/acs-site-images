@@ -88,5 +88,86 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Stenocereus",
+  "nom": "eruca",
+  "auteur": "(Brandegee) A.C.Gibson & K.E.Horak",
+  "ex_genre": "",
+  "couleur": "#d9d9d9",
+  "badges": [
+   "Basse-Californie du Sud",
+   "Port rampant"
+  ],
+  "resume": "Plante succulente qui rampe et s’enracine en progressant, endémique selon Llifle de l’île Magdalena et du Llano de la Magdalena, en Basse-Californie. Ses tiges à 12 côtes portent une épine centrale plate, nettement plus large que les autres. Elle pousse surtout sur sols sableux, dans les plaines et sur les dunes côtières.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges couchées et rampantes, à extrémité légèrement redressée, jusqu’à 3 m de long et 4 à 8 cm de diamètre selon Llifle ; sous-arbrisseau succulent selon POWO ; succulente rampante à croissance lente, de 0 à 1,5 m de haut et de large selon l’Arboretum"
+   ],
+   [
+    "Côtes",
+    "12 côtes (Llifle)"
+   ],
+   [
+    "Épines",
+    "Aréoles espacées de 2 cm ; une épine centrale plate de 3 cm, nettement plus large que les autres ; une vingtaine de radiales gris clair ou blanchâtres, de longueurs inégales (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Île Magdalena et Llano de la Magdalena, en Basse-Californie (Mexique), selon Llifle ; Basse-Californie du Sud et nord-ouest du pays selon POWO ; côte centrale du Pacifique de Basse-Californie du Sud selon l’Arboretum.",
+   "altitude": "",
+   "milieu": "Plaines sableuses et dunes côtières selon Llifle ; désert ou broussailles sèches selon POWO ; sols sableux uniquement selon l’Arboretum",
+   "points": [
+    [
+     -112.1,
+     24.6
+    ],
+    [
+     -111.9,
+     25.2
+    ],
+    [
+     -111.7,
+     25.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Peu résistante au froid, classée « Tender » selon l’Arboretum.",
+   "eau": "Tolérante à la sécheresse, besoins en eau faibles (Arboretum).",
+   "sol": "Très sableux (Llifle).",
+   "expo": "Plein soleil requis (Arboretum).",
+   "multi": "Boutures ou graines (Llifle et Arboretum) ; boutures de tige aoûtée et herbacée à cicatriser avant plantation, semis possible à partir de fruits très mûrs (Arboretum).",
+   "plus": "Plante rarement cultivée ; à placer en position semi-couchée pour qu’elle rampe (Llifle)."
+  },
+  "synonymes": "Cereus eruca Brandegee ; Lemaireocereus eruca (Brandegee) Britton & Rose ; Machaerocereus eruca (Brandegee) Britton & Rose ; Rathbunia eruca (Brandegee) P.V.Heath",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Stenocereus eruca (Llifle, Encyclopedia of Cacti)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/7988/Stenocereus_eruca"
+   },
+   {
+    "t": "Stenocereus eruca (POWO, Plants of the World Online)",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:244632-2"
+   },
+   {
+    "t": "Stenocereus eruca (World Flora Online, snapshot décembre 2023)",
+    "u": "https://list.worldfloraonline.org/wfo-0001256510"
+   },
+   {
+    "t": "Stenocereus eruca (Arizona Arboretum, fiche taxon)",
+    "u": "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=30"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
