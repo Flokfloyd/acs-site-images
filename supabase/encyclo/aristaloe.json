@@ -1,0 +1,86 @@
+[
+ {
+  "genre": "Aristaloe",
+  "nom": "aristata",
+  "auteur": "(Haw.) Boatwr. & J.C.Manning 2014",
+  "ex_genre": "",
+  "couleur": "#e8582b",
+  "badges": [
+   "Rosettes denses",
+   "Sans tige"
+  ],
+  "resume": "Petite plante succulente acaule, en rosettes denses et touffes de rejets, aux feuilles molles garnies de soies sur les bords et terminées par une longue pointe filiforme. Ses fleurs tubulaires orange attirent oiseaux, abeilles et guêpes.",
+  "botanique": [
+   [
+    "Port",
+    "Acaule, en rosettes serrées jusqu’à environ 20 cm de haut et de large, formant des touffes par rejets"
+   ],
+   [
+    "Feuilles",
+    "Lancéolées à triangulaires, vert foncé, tendres, parsemées de petites verrues blanches ; marges bordées de soies, pointe terminale blanche filiforme"
+   ],
+   [
+    "Fleur",
+    "Tubulaire orange-rouge, jusqu’à 4 cm, sur des panicules atteignant environ 50 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud et Lesotho : du Karoo (Cap-Nord et Cap-Oriental) vers l’est par l’État-Libre et le Lesotho jusqu’à la frontière du KwaZulu-Natal",
+   "altitude": "",
+   "milieu": "Karoo namaquois sableux et sec, prairies d’altitude, pentes froides du Lesotho, vallées boisées ombragées du KwaZulu-Natal (Wikipédia)",
+   "points": [
+    [
+     22.0,
+     -30.0
+    ],
+    [
+     26.5,
+     -32.0
+    ],
+    [
+     27.0,
+     -29.0
+    ],
+    [
+     28.3,
+     -29.5
+    ],
+    [
+     29.5,
+     -29.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −7 °C selon Wikipédia ; −12 °C (zones USDA 8a–10b) selon World of Succulents ; RHS : H2, hors gel.",
+   "eau": "Arrosages profonds seulement lorsque le substrat est sec, réduits en hiver ; ne pas mouiller les rosettes (World of Succulents).",
+   "expo": "Plein soleil (RHS) ; ombre légère aux heures chaudes (World of Succulents).",
+   "sol": "Substrat drainant (World of Succulents, Wikipédia).",
+   "multi": "Par rejets, boutures ou semis (World of Succulents)."
+  },
+  "synonymes": "Aloe aristata Haw. ; Tulista aristata ; Aloe longiaristata ; Aloe ellenbergeri",
+  "classement": "Genre monotypique. Les études phylogénétiques ont montré qu’elle n’appartient pas au genre Aloe ; elle est plus proche d’Astroloba et de certaines Haworthia (Wikipédia). Noms anglais « lace aloe », « guinea-fowl aloe » (Wikipédia). Hors floraison, on la confond avec Haworthiopsis fasciata (Wikipédia).",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Aristaloe",
+    "u": "https://en.wikipedia.org/wiki/Aristaloe"
+   },
+   {
+    "t": "World of Succulents – Aristaloe aristata (lace aloe)",
+    "u": "https://worldofsucculents.com/grow-care-lace-aloe/"
+   },
+   {
+    "t": "RHS – Aristaloe aristata",
+    "u": "https://www.rhs.org.uk/plants/389089/aristaloe-aristata/details"
+   },
+   {
+    "t": "Llifle – Aristaloe aristata (nomenclature)",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aloaceae/31561/Aristaloe_aristata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

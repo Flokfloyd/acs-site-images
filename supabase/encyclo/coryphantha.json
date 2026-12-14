@@ -80,5 +80,93 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Coryphantha",
+  "nom": "pallida subsp. calipensis",
+  "auteur": "(Bravo) Dicht & Lüthy 2001",
+  "ex_genre": "",
+  "couleur": "#f0e27a",
+  "badges": [
+   "Puebla",
+   "Fleurs jaunes"
+  ],
+  "resume": "Coryphanthe globuleuse bleu-vert, à gros tubercules coniques et à épine centrale crochue, originaire de la région de Tehuacán. Les jeunes plants, à seules épines radiales, se transforment avec l’âge en plantes à épines centrales, puis donnent de grandes fleurs jaune citron.",
+  "botanique": [
+   [
+    "Tige",
+    "Presque globuleuse à un peu allongée, 7–9 cm de haut pour 5–9 cm de diamètre, bleu-vert à gris ou vert olive, sommet laineux"
+   ],
+   [
+    "Tubercules",
+    "Proéminents, coniques, en spirales de 5 et 8, appliqués contre la tige ; sillon laineux marqué"
+   ],
+   [
+    "Épines",
+    "10–16 radiales blanches, 1–1,2 cm ; 1 à 3 centrales dont une dominante, crochue, jaunâtre à pointe brune ou noirâtre"
+   ],
+   [
+    "Fleur",
+    "6–7 cm de large, blanc jaunâtre à jaune citron, étamines rouges ; été"
+   ],
+   [
+    "Fruit",
+    "Brun verdâtre, jusqu’à 20 mm ; graines brunes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Puebla (région de Tehuacán, localité type près de Calipan) et Oaxaca (Cuicatlán, Teotitlán)",
+   "altitude": "Environ 2 000 m",
+   "milieu": "Piémonts et crêtes sur graviers alluviaux, souvent calcaires",
+   "points": [
+    [
+     -97.4,
+     18.46
+    ],
+    [
+     -97.15,
+     18.25
+    ],
+    [
+     -96.96,
+     17.8
+    ],
+    [
+     -97.07,
+     18.13
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Minimum conseillé de 5 °C ; peut supporter environ −5 °C si elle est tenue parfaitement sèche (Llifle).",
+   "eau": "Arrosages parcimonieux, sec en hiver ; sensible à la pourriture (Llifle).",
+   "expo": "Plein soleil, bonne ventilation (Llifle).",
+   "sol": "Compost minéral, sablo-graveleux (Llifle).",
+   "multi": "Par semis au printemps (Llifle) ; floraison 4–5 ans après le semis."
+  },
+  "synonymes": "Coryphantha calipensis ; Coryphantha pycnacantha var. calipensis",
+  "classement": "Le nom vient de Calipan, où la plante a été récoltée pour la première fois (Desert-Tropicals). Rapportée à C. pallida : tubercules plus gros, radiales moins nombreuses et plus courtes, forte tendance à former des touffes ; aire à l’est de la sous-espèce type (Llifle).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Coryphantha calipensis",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10082/Coryphantha_calipensis"
+   },
+   {
+    "t": "Llifle – Coryphantha pallida",
+    "u": "https://llifle.info/Encyclopedia/CACTI/Family/Cactaceae/10262/Coryphantha_pallida"
+   },
+   {
+    "t": "Desert-Tropicals – Coryphantha pallida ssp. calipensis",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Coryphantha_calipensis.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

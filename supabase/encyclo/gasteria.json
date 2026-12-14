@@ -170,5 +170,89 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Gasteria",
+  "nom": "bicolor",
+  "auteur": "Haw. 1826",
+  "ex_genre": "",
+  "couleur": "#d9677a",
+  "badges": [
+   "Cap-Oriental",
+   "Feuilles tachetées"
+  ],
+  "resume": "Gasteria très variable, aux feuilles luisantes vert foncé tachées de crème, disposées en rosette ou en deux rangs, et aux fleurs pendantes rose et vert, en forme de petit ventre. Endémique du Cap-Oriental, elle supporte bien l’ombre.",
+  "botanique": [
+   [
+    "Port",
+    "Rosettes ou feuilles distiques, rejets nombreux ; hauteur très variable (7–25 cm, jusqu’à 40–60 cm à Alicedale)"
+   ],
+   [
+    "Feuilles",
+    "Lisses, luisantes, vert foncé tachées de crème, 7–25 cm de long pour environ 2,5 cm de large, parfois carénées, terminées par une pointe ; rougissent sous contrainte"
+   ],
+   [
+    "Inflorescence",
+    "Simple ou ramifiée, jusqu’à 150 cm"
+   ],
+   [
+    "Fleur",
+    "Environ 2 cm, pendante, tubulaire à globuleuse, rose rougeâtre et verte ; toute l’année, maximum de la mi-hiver au printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Oriental (région de Port Elizabeth, Alicedale, Grahamstown)",
+   "altitude": "",
+   "milieu": "Sols peu profonds, à l’ombre d’autres plantes (Cactus Art) ; pentes rocheuses des fourrés du Cap-Oriental (Wikipédia)",
+   "points": [
+    [
+     25.6,
+     -33.96
+    ],
+    [
+     26.07,
+     -33.31
+    ],
+    [
+     26.52,
+     -33.31
+    ],
+    [
+     25.8,
+     -33.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −1 °C (Cactus Art) ; zones USDA 9b–11b, soit −3,9 °C (World of Succulents) ; Wikipédia indique 5 °C.",
+   "expo": "Ombre légère à complète ; un peu de soleil rougit les feuilles (Cactus Art).",
+   "eau": "Sol humide sans excès en été, arrosage seulement à sec en hiver (Cactus Art) ; taches fongiques si trop d’humidité (World of Succulents).",
+   "sol": "Substrat très poreux (Cactus Art).",
+   "engrais": "Une fois par saison de croissance, à demi-dose (Cactus Art)."
+  },
+  "synonymes": "Gasteria obliqua ; Gasteria maculata ; Aloe obliqua ; Gasteria spiralis",
+  "classement": "Variétés bicolor, fallax (feuilles étroites et allongées) et liliputana (miniature, en touffes) ; les formes intermédiaires sont courantes (Cactus Art). Nom anglais « lawyer’s tongue » (World of Succulents).",
+  "sources": [
+   {
+    "t": "Cactus Art – Gasteria bicolor",
+    "u": "https://cactus-art.biz/schede/GASTERIA/Gasteria_bicolor/Gasteria_bicolor_bicolor/Gasteria_bicolor.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Gasteria bicolor",
+    "u": "https://en.wikipedia.org/wiki/Gasteria_bicolor"
+   },
+   {
+    "t": "World of Succulents – Gasteria bicolor",
+    "u": "https://worldofsucculents.com/gasteria-bicolor-lawyers-tongue/"
+   },
+   {
+    "t": "Llifle – Gasteria bicolor var. fallax (autorité du nom)",
+    "u": "https://www.llifle.net/Encyclopedia/SUCCULENTS/Family/Aloaceae/951/Gasteria_bicolor_var._fallax"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

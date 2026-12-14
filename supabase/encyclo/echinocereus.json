@@ -232,5 +232,130 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "pectinatus",
+  "auteur": "(Scheidw.) Engelm. 1848",
+  "ex_genre": "",
+  "couleur": "#d6458f",
+  "badges": [
+   "Épines pectinées",
+   "Fleurs roses"
+  ],
+  "resume": "Petit échinocéreus cylindrique, le plus souvent solitaire, dont les côtes disparaissent sous des épines courtes, en peigne, qui s’entrecroisent et dessinent des bandes roses et grises. Il fleurit de jour, en rose vif, sur les flancs de la tige.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux à cylindrique, généralement solitaire, 8–20 (35) cm de haut pour 3–6 (13) cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "12–23, obtuses, formant de bas tubercules"
+   ],
+   [
+    "Épines",
+    "12–30 radiales de 5–10 mm, blanches ou rosées, en peigne, s’entrecroisant d’une aréole à l’autre ; centrales absentes ou 1–5(6), très courtes"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, sur les côtés de la tige, diurne ; le plus souvent rose intense (parfois magenta, lavande, jaune à presque blanc) ; printemps–été"
+   ],
+   [
+    "Fruit",
+    "Épineux puis nu, charnu, vert-pourpre, de 2–3 cm, décrit comme comestible et sucré (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord du Mexique (Aguascalientes, Chihuahua, Coahuila, Durango, Guanajuato, Nuevo León, San Luis Potosí, Sonora, Tamaulipas, Zacatecas) et sud-ouest des États-Unis (Arizona, Nouveau-Mexique, Texas)",
+   "altitude": "400 à 1 900 m",
+   "milieu": "Broussailles xérophiles, collines calcaires et prairies ; fréquent dans le désert de Chihuahua (Llifle) ; pentes rocheuses et replats, souvent sur calcaire (Wildflower Center)",
+   "points": [
+    [
+     -106.0,
+     28.6
+    ],
+    [
+     -102.5,
+     27.0
+    ],
+    [
+     -104.0,
+     25.0
+    ],
+    [
+     -100.3,
+     25.9
+    ],
+    [
+     -100.9,
+     22.8
+    ],
+    [
+     -102.6,
+     23.0
+    ],
+    [
+     -98.8,
+     24.0
+    ],
+    [
+     -110.5,
+     29.5
+    ],
+    [
+     -102.3,
+     21.9
+    ],
+    [
+     -101.3,
+     21.0
+    ],
+    [
+     -103.5,
+     30.2
+    ],
+    [
+     -106.5,
+     32.3
+    ],
+    [
+     -111.0,
+     32.2
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte environ −10 °C de façon brève (Llifle).",
+   "hiver": "Floraison régulière si on lui offre un repos hivernal sec et frais (Llifle).",
+   "expo": "Plein soleil (Llifle).",
+   "eau": "Sensible à la pourriture en cas d’excès d’eau (Llifle).",
+   "sol": "Substrat bien drainant (Llifle).",
+   "multi": "Par semis ou boutures (Llifle)."
+  },
+  "synonymes": "Echinocactus pectinatus ; Cereus pectinatus ; Echinopsis pectinata",
+  "classement": "Lodé reconnaît la subsp. wenigeri (Texas, d’après Llifle à l’est de la région de Big Bend). Nom anglais « rainbow cactus » (Wildflower Center, Llifle). Préoccupation mineure (LC) à l’UICN selon Wikipédia.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Cereus pectinatus (Echinocereus pectinatus)",
+    "u": "https://llifle.net/Encyclopedia/CACTI/Family/Cactaceae/8502/Cereus_pectinatus"
+   },
+   {
+    "t": "Wikipédia (en) – Echinocereus pectinatus",
+    "u": "https://en.wikipedia.org/wiki/Echinocereus_pectinatus"
+   },
+   {
+    "t": "Lady Bird Johnson Wildflower Center – Echinocereus pectinatus",
+    "u": "https://www.wildflower.org/plants/result.php?id_plant=ECPE"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

@@ -638,5 +638,197 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "vetula subsp. gracilis",
+  "auteur": "(Pfeiff.) D.R.Hunt 1997",
+  "ex_genre": "",
+  "couleur": "#efe6a8",
+  "badges": [
+   "Dé à coudre",
+   "Rejets fragiles"
+  ],
+  "resume": "Petite mammillaire cylindrique, en touffes denses, couverte d’épines blanches fines. Ses rejets, nombreux, se détachent très facilement et reprennent aisément racine, ce qui la rend prolifique en culture.",
+  "botanique": [
+   [
+    "Tiges",
+    "Cylindriques, jusqu’à 13 cm de long pour 1–3 cm de diamètre, vert vif, en touffes denses"
+   ],
+   [
+    "Rejets",
+    "Nombreux, peu fermement attachés à la tige : ils se détachent et s’enracinent facilement"
+   ],
+   [
+    "Épines",
+    "11–16 radiales blanches, fines, de 3–8 mm ; centrales absentes ou jusqu’à 5, plus fortes, blanches ou brun foncé"
+   ],
+   [
+    "Fleur",
+    "Petite (environ 12 mm), jaune pâle avec une bande médiane rosée ou brunâtre sur les pétales"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Hidalgo et Querétaro",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -99.2,
+     20.5
+    ],
+    [
+     -98.8,
+     20.6
+    ],
+    [
+     -99.0,
+     20.65
+    ],
+    [
+     -99.7,
+     21.1
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −4 °C (gelées légères) selon Llifle ; zones USDA 9a–11b selon World of Succulents.",
+   "eau": "Arrosages modérés en été, sec en hiver (Llifle) ; éviter l’humidité prolongée (World of Succulents).",
+   "sol": "Substrat minéral bien drainé (Llifle).",
+   "hiver": "Un repos frais et sec en hiver favorise la floraison (World of Succulents).",
+   "multi": "Par boutures de rejets (Llifle, World of Succulents)."
+  },
+  "synonymes": "Mammillaria gracilis ; M. gracilis var. fragilis ; Cactus gracilis ; Escobariopsis gracilis ; Krainzia gracilis",
+  "classement": "Nom courant anglais « thimble cactus » (Llifle, World of Succulents). Traitée par Lodé comme sous-espèce de M. vetula ; la forme « fragilis » est rattachée à ce taxon par Llifle.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Cactus vetulus (Mammillaria vetula, subsp. gracilis)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9162/Cactus_vetulus"
+   },
+   {
+    "t": "World of Succulents – Mammillaria vetula subsp. gracilis",
+    "u": "https://worldofsucculents.com/mammillaria-vetula-subsp-gracilis/"
+   },
+   {
+    "t": "NParks Singapour – Mammillaria vetula subsp. gracilis",
+    "u": "https://nparks.gov.sg/florafaunaweb/flora/6/2/6225"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria vetula",
+    "u": "https://en.wikipedia.org/wiki/Mammillaria_vetula"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "rhodantha",
+  "auteur": "Link & Otto 1829",
+  "ex_genre": "",
+  "couleur": "#c0307a",
+  "badges": [
+   "Fleurs pourpres",
+   "Épines en bandes"
+  ],
+  "resume": "Mammillaire en court cylindre de 15–30 cm, couverte d’épines blanches et d’épines centrales brun-rouge. Facile à cultiver, elle fleurit longuement, du printemps à l’automne, en rose pourpre.",
+  "botanique": [
+   [
+    "Port",
+    "Cylindre court à massue, vert foncé, 15–30 cm de haut pour environ 8–10 cm de diamètre ; solitaire ou formant lentement des touffes"
+   ],
+   [
+    "Tubercules",
+    "Coniques à cylindriques, sans latex ; aisselles à soies fines"
+   ],
+   [
+    "Épines",
+    "16–24 radiales blanches à jaunâtres, 3–10 mm ; 4–7 centrales brun-rouge à rouges (parfois paille ou jaune d’or), jusqu’à 1,5 cm"
+   ],
+   [
+    "Fleur",
+    "Rose vif à pourpre, 20–23 mm de long ; floraison du printemps à l’été, parfois relancée en automne"
+   ],
+   [
+    "Fruit",
+    "Cylindrique à en massue, 15–25 mm, rose pourpré ; graines brunes à brun orangé"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Querétaro, Michoacán, Zacatecas, Jalisco, Hidalgo, Guanajuato, État de Mexico",
+   "altitude": "",
+   "milieu": "Hauts plateaux à sols fertiles (Llifle)",
+   "points": [
+    [
+     -100.4,
+     20.6
+    ],
+    [
+     -101.2,
+     19.7
+    ],
+    [
+     -102.6,
+     22.8
+    ],
+    [
+     -103.3,
+     20.7
+    ],
+    [
+     -98.9,
+     20.4
+    ],
+    [
+     -101.3,
+     21.0
+    ],
+    [
+     -99.6,
+     19.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −4 °C (Cactus Art), −5 °C (Llifle) si le substrat est sec.",
+   "eau": "Arrosages réguliers en été sans excès, risque de pourriture (Llifle) ; sec en hiver (Cactus Art, Llifle).",
+   "expo": "Beaucoup de lumière, sans brûlure : elle renforce l’épinescence (Cactus Art) ; plein soleil ou ombre l’après-midi (Llifle).",
+   "sol": "Mélange très drainant (Llifle).",
+   "multi": "Par semis ou par division des rejets (Cactus Art, Llifle)."
+  },
+  "synonymes": "Cactus rhodanthus ; Neomammillaria rhodantha ; M. bonavitii ; M. calacantha ; M. droegeana ; M. fuscata",
+  "classement": "Lodé reconnaît les sous-espèces fera-rubra, mccartenii et mollendorffiana (la subsp. mollendorffiana du nord-ouest de l’Hidalgo selon Llifle) ; Llifle cite aussi aureiceps.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Neomammillaria rhodantha (Mammillaria rhodantha)",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/14515/Neomammillaria_rhodantha"
+   },
+   {
+    "t": "Cactus Art – Mammillaria rhodantha",
+    "u": "https://cactus-art.biz/schede/MAMMILLARIA/Mammillaria_rhodantha/Mammillaria_rhodantha/mammillaria_rhodantha.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria rhodantha",
+    "u": "https://en.wikipedia.org/wiki/Mammillaria_rhodantha"
+   },
+   {
+    "t": "Desert-Tropicals – Mammillaria rhodantha",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Mammillaria_rhodantha.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
