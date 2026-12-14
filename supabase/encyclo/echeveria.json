@@ -117,5 +117,94 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echeveria",
+  "nom": "agavoides",
+  "auteur": "Lem. 1863",
+  "ex_genre": "",
+  "couleur": "#e0604a",
+  "badges": [
+   "Rosette étoilée",
+   "Plateau mexicain"
+  ],
+  "resume": "Rosette étoilée, sans tige apparente, de feuilles charnues vert pomme, satinées et translucides, qui rougissent en été. Une longue inflorescence, jusqu’à 50 cm, porte des fleurs rose-rouge aux pétales jaune foncé. Espèce variable, très utilisée en hybridation.",
+  "botanique": [
+   [
+    "Rosette",
+    "Sans tige apparente, étoilée, jusqu’à 20 cm de diamètre selon Llifle et Cactus Art (7–15 cm selon Wikipédia) ; souvent solitaire, rejetant lentement ou pas ; tige de 3–5 cm"
+   ],
+   [
+    "Feuilles",
+    "Une vingtaine, ovales-deltoïdes, acuminées, modérément carénées, de 4–8 cm de long, environ 3 cm de large à la base et 5 mm d’épaisseur ; vert pomme clair, satinées, translucides ; tendance au rouge en été, couleur la plus vive de l’automne au printemps"
+   ],
+   [
+    "Variabilité",
+    "Certaines formes ont l’extrémité ou les marges des feuilles rouges"
+   ],
+   [
+    "Fleur",
+    "En urne conique, rose-rouge, pétales à pointe jaune foncé ; pédoncule de 8–25 mm ; inflorescence jusqu’à 50 cm ; floraison estivale"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Plateau du centre du Mexique, San Luis Potosí cité par Llifle et Cactus Art ; Wikipédia ajoute Aguascalientes, Durango, Guanajuato, Hidalgo, Jalisco, Querétaro et Zacatecas",
+   "altitude": "",
+   "milieu": "Affleurements rocheux en altitude ; canyons rocheux et collines arides du plateau",
+   "points": [
+    [
+     -100.9,
+     22.2
+    ],
+    [
+     -101.3,
+     21.0
+    ],
+    [
+     -102.5,
+     22.8
+    ],
+    [
+     -100.4,
+     20.8
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Tolère de légères gelées (Llifle, Cactus Art).",
+   "hiver": "Pour fleurir, un repos hivernal au frais et au sec, sans descendre sous 5 °C (Wikipédia).",
+   "expo": "Plein soleil idéal ; une lumière insuffisante la fait s’étioler ; habituer progressivement au soleil pour éviter les brûlures (Llifle, Cactus Art).",
+   "eau": "Résiste à la sécheresse et pousse mieux avec de l’humidité en saison de croissance ; éviter l’eau stagnante et l’arrosage par le dessus en atmosphère humide, surtout en hiver (Llifle, Cactus Art).",
+   "sol": "Substrat très poreux et drainant, avec un peu de matière organique ; racines superficielles (Llifle).",
+   "engrais": "Engrais à libération lente, pauvre à modéré en azote (Llifle, Cactus Art).",
+   "multi": "Facile par bouture de feuille ou division des touffes ; certaines feuilles se dessèchent sans produire de plantule (Llifle, Cactus Art).",
+   "plus": [
+    "Les pucerons sont attirés par cette espèce (Llifle, Cactus Art)."
+   ]
+  },
+  "synonymes": "Urbinia agavoides (Lem.) Rose ; Cotyledon agavoides (Lem.) Baker ; Echeveria yuccoides hort. ex E.Morren ; Echeveria obscura (Rose) A.Berger",
+  "classement": "Cultivars : « Lipstick » (marges rouges), « Ebony » (bords brun-bordeaux), « Aquamarine » (feuilles vert émeraude pâle), « Red Edge » ; forme cristata et variétés corderoyi, multifida, prolifera. Annexe II de la CITES selon Cactus Art ; Award of Garden Merit de la RHS selon Wikipédia. Nom anglais : Molded Wax Agave (Llifle).",
+  "sources": [
+   {
+    "t": "Llifle – Echeveria agavoides (Urbinia agavoides)",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Crassulaceae/14326/Urbinia_agavoides"
+   },
+   {
+    "t": "Cactus Art – Echeveria agavoides",
+    "u": "https://cactus-art.biz/schede/ECHEVERIA/Echeveria_agavoides/Echeveria_agavoides/Echeveria_agavoides.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Echeveria agavoides",
+    "u": "https://en.wikipedia.org/wiki/Echeveria_agavoides"
+   },
+   {
+    "t": "POWO – Echeveria agavoides",
+    "u": "https://powo.science.kew.org/taxon/273738-1"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

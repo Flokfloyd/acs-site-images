@@ -322,5 +322,79 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Haworthia",
+  "nom": "fasciata",
+  "auteur": "(Willd.) Haw. 1821",
+  "ex_genre": "",
+  "couleur": "#6f8f5a",
+  "badges": [
+   "Bandes blanches",
+   "Cap-Oriental"
+  ],
+  "resume": "Petite succulente à rosettes serrées de feuilles dressées, fibreuses, dont la face inférieure porte des tubercules blancs alignés en une vingtaine de bandes transversales, d’où son aspect zébré. Souvent confondue avec H. attenuata.",
+  "botanique": [
+   [
+    "Rosettes",
+    "40–80 feuilles, 5–15 cm de diamètre ; rejette à la base en touffes serrées ; tige courte, presque invisible"
+   ],
+   [
+    "Feuilles",
+    "Dressées, lancéolées-deltoïdes, de 3–6 cm de long, jusqu’à 1,5 cm de large à la base et 3–5 mm d’épaisseur, incurvées, fibreuses ; vert glauque, gris, brunâtre ou jaunâtre ; extrémité en courte épine non aiguë"
+   ],
+   [
+    "Tubercules",
+    "Blancs, uniquement sur la face inférieure, formant environ 20 bandes transversales ; face supérieure lisse, plane à concave"
+   ],
+   [
+    "Inflorescence",
+    "Grappe lâche, simple ou parfois fourchue, pauciflore, jusqu’à 30 cm ; tube du périanthe courbe de 16–20 mm ; floraison en été (Llifle), en octobre–novembre selon Wikipédia"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Oriental : de Port Elizabeth à Brandekraal selon Llifle ; Wikipédia cite les environs de Port Elizabeth et d’Uitenhage",
+   "altitude": "",
+   "milieu": "Parmi les pierres, en sol caillouteux et dans les trouées de végétation herbacée (Llifle) ; sables acides du fynbos (Wikipédia)",
+   "points": [
+    [
+     25.6,
+     -33.96
+    ],
+    [
+     25.4,
+     -33.76
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Survit à un gel léger si elle est au sec, jusqu’à environ −5 °C (Llifle).",
+   "hiver": "Arroser seulement quand le substrat est entièrement sec (Llifle).",
+   "expo": "Ombre légère à ombre, supporte un peu de plein soleil, qui rougit la plante et la garde compacte (Llifle).",
+   "eau": "En été, garder humide sans excès ; ne jamais laisser l’eau stagner autour des racines (Llifle).",
+   "sol": "Substrat très poreux, non acide, en pot peu profond (Llifle).",
+   "engrais": "Une fois par saison de croissance, engrais équilibré à demi-dose (Llifle).",
+   "multi": "Par rejets, boutures de feuilles ou semis (Llifle)."
+  },
+  "synonymes": "Haworthiopsis fasciata (Willd.) G.D.Rowley 2013 (nom retenu par POWO) ; Aloe fasciata (Willd.) Salm-Dyck ex Schult. & Schult.f. ; Apicra fasciata Willd.",
+  "classement": "Classée aujourd’hui dans Haworthiopsis ; laissée ici sous Haworthia, nom le plus courant en collection. À distinguer de H. attenuata, dont les tubercules couvrent les deux faces des feuilles et dont les feuilles ne sont pas fibreuses ; selon Wikipédia, beaucoup de plantes vendues comme H. fasciata sont en réalité H. attenuata.",
+  "sources": [
+   {
+    "t": "Llifle – Haworthia fasciata",
+    "u": "https://mail.llifle.com/Encyclopedia/Plant/Family/Aloaceae/25213/Haworthia_fasciata"
+   },
+   {
+    "t": "POWO – Haworthiopsis fasciata",
+    "u": "https://powo.science.kew.org/taxon/77138009-1"
+   },
+   {
+    "t": "Wikipédia (en) – Haworthiopsis fasciata",
+    "u": "https://en.wikipedia.org/wiki/Haworthiopsis_fasciata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

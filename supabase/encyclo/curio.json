@@ -1,0 +1,87 @@
+[
+ {
+  "genre": "Curio",
+  "nom": "rowleyanus",
+  "auteur": "(H.Jacobsen) P.V.Heath 1999",
+  "ex_genre": "",
+  "couleur": "#f1ecdf",
+  "badges": [
+   "Feuilles en perles",
+   "Retombant"
+  ],
+  "resume": "Plante rampante ou retombante aux tiges grêles de 60 à 90 cm, garnies de feuilles sphériques de 5 à 8 mm marquées d’une fine « fenêtre » translucide. Les petits capitules en pinceau, blanc terne, sentent la cannelle.",
+  "botanique": [
+   [
+    "Tiges",
+    "Très minces, souples, vertes, de 60 à 90 cm ; rampent sur le sol et s’enracinent à son contact"
+   ],
+   [
+    "Feuilles",
+    "Globuleuses ou un peu aplaties, de 5–8 mm de diamètre, avec un petit mucron ; vert clair brillant, avec une étroite bande translucide (« fenêtre »)"
+   ],
+   [
+    "Capitule",
+    "3–5 cm de large, en pinceau, sans fleurs ligulées ; fleurons tubulaires blanc terne, anthères mauves, style violet ; odeur de cannelle"
+   ],
+   [
+    "Floraison",
+    "Du printemps à l’automne selon Llifle ; en été selon Wikipédia"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (Cap-Oriental et Cap-Occidental) et sud de la Namibie",
+   "altitude": "",
+   "milieu": "Rampe au sol sous des buissons ; pousse souvent à l’ombre d’autres plantes et de rochers",
+   "points": [
+    [
+     26.0,
+     -33.0
+    ],
+    [
+     20.5,
+     -33.5
+    ],
+    [
+     17.5,
+     -27.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C brièvement selon Llifle ; la RHS la classe H2 (environ 1 à 5 °C, pas de gel).",
+   "hiver": "Minimum de 5–8 °C au repos ; arroser moins et garder l’air sec (Llifle).",
+   "expo": "Légère ombre tamisée avec 2 à 3 heures de soleil direct par jour (Llifle).",
+   "eau": "Régulière en saison de croissance, en arrosant à fond puis en laissant égoutter (Llifle).",
+   "sol": "Terreau pour cactées bien drainant (Llifle).",
+   "engrais": "Engrais liquide pour succulentes, riche en potassium et phosphore, pauvre en azote (Llifle).",
+   "multi": "Par boutures de tiges, enracinées en 2 à 6 semaines (Llifle).",
+   "plus": [
+    "Sensible aux pucerons et aux cochenilles farineuses (Llifle)."
+   ]
+  },
+  "synonymes": "Senecio rowleyanus H.Jacobsen 1968 ; Kleinia rowleyana (H.Jacobsen) G.Kunkel",
+  "classement": "Forme marmoratus décrite par Heath. Feuilles toxiques : ne pas les ingérer (Llifle, Wikipédia). Noms anglais : String of Pearls, String of Beads (Wikipédia, RHS).",
+  "sources": [
+   {
+    "t": "Llifle – Curio rowleyanus (Senecio rowleyanus)",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Asteraceae/11715/Curio_rowleyanus"
+   },
+   {
+    "t": "POWO – Curio rowleyanus",
+    "u": "https://powo.science.kew.org/taxon/1011412-1"
+   },
+   {
+    "t": "Wikipédia (en) – Curio rowleyanus",
+    "u": "https://en.wikipedia.org/wiki/Curio_rowleyanus"
+   },
+   {
+    "t": "RHS – Curio rowleyanus",
+    "u": "https://www.rhs.org.uk/plants/353584/curio-rowleyanus-string-of-beads-string-of-pearls/details"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

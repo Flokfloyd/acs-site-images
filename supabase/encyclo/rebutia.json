@@ -1,0 +1,95 @@
+[
+ {
+  "genre": "Rebutia",
+  "nom": "minuscula",
+  "auteur": "K.Schum. 1895",
+  "ex_genre": "",
+  "couleur": "#d8452e",
+  "badges": [
+   "Fleurs rouge vif",
+   "Nord-ouest argentin"
+  ],
+  "resume": "Petit cactus globuleux de 4 à 6 cm, très florifère, aux fleurs en entonnoir rouge vif à violettes. Espèce type du genre Rebutia, très variable : de nombreux taxons autrefois séparés (senilis, violaciflora, kariusiana, chrysacantha) y sont aujourd’hui rattachés.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux à globuleux aplati, vert vif à terne, sommet déprimé ; 4–6 cm de diamètre selon Llifle (jusqu’à 5 cm selon Wikipédia) ; solitaire, formant des touffes avec l’âge"
+   ],
+   [
+    "Côtes",
+    "16 à 21, basses, divisées en tubercules aplatis"
+   ],
+   [
+    "Épines",
+    "25 à 30 par aréole, fines et sétacées, blanchâtres à jaunâtres, de quelques millimètres"
+   ],
+   [
+    "Fleur",
+    "En entonnoir étroit, jusqu’à environ 4 cm de long ; rouge vif à violette, plus rarement jaune, orange ou blanche ; autofertile"
+   ],
+   [
+    "Fruit",
+    "Globuleux, rouge, de 3–4 mm, qui se fend irrégulièrement en séchant"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l’Argentine : provinces de Catamarca, Jujuy, Salta et Tucumán ; distribution morcelée mais localement abondante",
+   "altitude": "1 000 à 2 800 m",
+   "milieu": "Affleurements rocheux de la forêt de yungas, en terrain accidenté",
+   "points": [
+    [
+     -66.3,
+     -28.0
+    ],
+    [
+     -65.5,
+     -27.0
+    ],
+    [
+     -65.4,
+     -24.8
+    ],
+    [
+     -65.6,
+     -23.8
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −7 °C brièvement si la plante est tenue au sec avant et pendant le froid ; minimum hivernal conseillé 0 °C (Llifle).",
+   "hiver": "Un repos hivernal est nécessaire (Llifle) ; une dormance estivale en milieu d’été est fréquente (Llifle).",
+   "expo": "Plein soleil ou ombre légère ; préfère le soleil filtré ou l’ombre l’après-midi, et peut roussir en plein soleil d’été (Llifle).",
+   "eau": "Arrosages prudents, en laissant le pot sécher entre deux ; pourrit si le substrat reste humide (Llifle).",
+   "sol": "Mélange minéral très ouvert, avec au moins 50 % de sable ou de pouzzolane, légèrement acide (Llifle).",
+   "engrais": "Engrais riche en potassium en été (Llifle).",
+   "multi": "Par rejets ou par semis (Llifle).",
+   "plus": [
+    "Les jeunes plants sont sensibles aux acariens rouges (Llifle)."
+   ]
+  },
+  "synonymes": "Echinopsis minuscula (K.Schum.) F.A.C.Weber ; Lobivia minuscula (K.Schum.) H.P.Kelsey & Dayton ; Rebutia senilis (rapprochée par Lodé)",
+  "classement": "Llifle y réunit R. senilis, R. violaciflora, R. kariusiana, R. chrysacantha et d’autres ; Lodé maintient une subsp. wessneriana. Llifle cite comme menaces la récolte illégale et les changements d’usage des terres. Noms anglais cités par Llifle : Violet Crown Cactus, Red Crown Cactus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Rebutia minuscula",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15391/Rebutia_minuscula"
+   },
+   {
+    "t": "POWO – Rebutia minuscula var. minuscula",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77224581-1"
+   },
+   {
+    "t": "Wikipédia (en) – Rebutia minuscula",
+    "u": "https://en.wikipedia.org/wiki/Rebutia_minuscula"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

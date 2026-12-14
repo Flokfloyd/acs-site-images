@@ -106,5 +106,99 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Notocactus",
+  "nom": "ottonis",
+  "auteur": "(Lehm.) A.Berger 1929",
+  "ex_genre": "",
+  "couleur": "#f2d23c",
+  "badges": [
+   "Fleurs jaunes",
+   "Rejets sur stolons"
+  ],
+  "resume": "Petit cactus globuleux puis cylindrique, souvent en groupes, qui fleurit jeune de grandes fleurs jaune satiné de 3,5 à 6 cm. Les rejets naissent sur des stolons pouvant s’éloigner de la plante mère de 20 cm. Llifle et Wikipédia le placent aujourd’hui dans Parodia.",
+  "botanique": [
+   [
+    "Corps",
+    "D’abord sphérique, puis cylindrique à sommet aplati ; 2–15 cm de diamètre, le plus souvent moins de 10 cm ; vert foncé ou bleuté, devenant pourpre à marron en repos hivernal"
+   ],
+   [
+    "Côtes",
+    "6 à 12, rarement 15, bien marquées, arrondies ou aiguës"
+   ],
+   [
+    "Épines",
+    "Centrales 1–6, de 8 à 40 mm, jaunâtres à brun foncé, rosées ou noires ; radiales 4–15, de 5 à 30 mm, étalées en étoile ; fines, peu denses, elles ne cachent pas l’épiderme"
+   ],
+   [
+    "Fleur",
+    "3,5–6 cm de diamètre, jaune satiné vif (variante rare orange-rouge) ; tube et ovaire couverts de laine et de soies blanches à brunâtres ; stigmates rouges ou pourpres"
+   ],
+   [
+    "Fruit",
+    "Ovoïde à oblong court, 9–12 mm de diamètre, vert, s’ouvrant par une fente longitudinale ; graines noires luisantes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Brésil (Rio Grande do Sul), Uruguay, nord-est de l’Argentine et sud du Paraguay",
+   "altitude": "",
+   "milieu": "Prairies subtropicales",
+   "points": [
+    [
+     -53.6,
+     -30.1
+    ],
+    [
+     -55.5,
+     -30.9
+    ],
+    [
+     -56.5,
+     -30.4
+    ],
+    [
+     -55.9,
+     -31.4
+    ],
+    [
+     -57.0,
+     -28.5
+    ],
+    [
+     -57.1,
+     -25.4
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C brièvement si elle est tenue au sec avant et pendant le froid ; pourrit en hiver si elle est mouillée (Llifle).",
+   "hiver": "Parfaitement au sec, à 5–15 °C, à partir d’octobre (Llifle).",
+   "expo": "Plein soleil en hiver, légère protection en été ; une ombre légère renforce la couleur (Llifle).",
+   "eau": "Parcimonieuse de mars à octobre, seulement quand le substrat est sec (Llifle).",
+   "sol": "Substrat minéral très perméable, pauvre en matière organique ; un compost trop riche la fait s’allonger (Llifle).",
+   "engrais": "Engrais pauvre en azote au printemps et en été (Llifle).",
+   "multi": "Surtout par semis ; boutures de rejets également possibles (Llifle)."
+  },
+  "synonymes": "Parodia ottonis (Lehm.) N.P.Taylor 1987 (nom retenu par Llifle et Wikipédia) ; Cactus ottonis Lehm. 1827 ; Echinocactus ottonis ; Malacocarpus ottonis",
+  "classement": "Espèce très variable, à longue liste de synonymes. Deux sous-espèces sont reconnues : ottonis et horstii (Rio Grande do Sul, fleurs jaune-orangé, roses ou violettes). Vulnérable (UICN 3.1) selon Wikipédia. Nom commun anglais : Indian Head Cactus (Wikipédia).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Parodia ottonis (Cactus ottonis)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/749/Cactus_ottonis"
+   },
+   {
+    "t": "Wikipédia (en) – Parodia ottonis",
+    "u": "https://en.wikipedia.org/wiki/Parodia_ottonis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

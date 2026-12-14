@@ -68,5 +68,95 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echinopsis",
+  "nom": "eyriesii",
+  "auteur": "(Turpin) Pfeiff. & Otto 1839",
+  "ex_genre": "",
+  "couleur": "#f7f5ee",
+  "badges": [
+   "Fleur géante",
+   "Floraison nocturne"
+  ],
+  "resume": "Cactus globuleux puis cylindrique, de 15 à 30 cm, qui forme de larges touffes. Sa fleur blanc pur, très parfumée et longue de 17 à 25 cm, s’ouvre la nuit sur le flanc de la plante et fane le lendemain.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux jeune, puis allongé presque cylindrique, vert foncé ; 15–30 cm de haut pour 12–15 cm de diamètre ; solitaire ou le plus souvent rejetant à la base en touffes, jusqu’à 1,5 m de haut et 2–3 m de large avec l’âge"
+   ],
+   [
+    "Côtes",
+    "9 à 18 selon Llifle (11–18 selon Desert-Tropicals), saillantes, sans tubercules"
+   ],
+   [
+    "Épines",
+    "12 à 18 par aréole, courtes (moins de 1 cm), les centrales noirâtres ; radiales souvent absentes chez l’adulte"
+   ],
+   [
+    "Fleur",
+    "Blanc pur, nocturne, naissant sur le flanc au-dessus du milieu de la plante ; 17–25 cm de long pour 5–10 cm de large ; très parfumée ; printemps–été"
+   ],
+   [
+    "Fruit",
+    "Jusqu’à 5 cm, vert, poilu, avec de nombreuses graines noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Brésil, Uruguay et province d’Entre Ríos (Argentine) ; localité type : Buenos Aires",
+   "altitude": "Basses terres, jusqu’à 1 000 m",
+   "milieu": "Plaines herbeuses ou basses collines, hivers secs et pluies d’été abondantes, parmi graminées et arbustes",
+   "points": [
+    [
+     -53.0,
+     -30.0
+    ],
+    [
+     -56.0,
+     -32.5
+    ],
+    [
+     -59.0,
+     -32.0
+    ],
+    [
+     -58.4,
+     -34.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −7 °C, voire moins (Llifle).",
+   "hiver": "Au frais et en pleine lumière, sans eau ni engrais, faute de quoi elle s’étiole (Llifle).",
+   "expo": "Plein soleil en extérieur ; en intérieur, lumière vive et un peu de soleil direct (Llifle).",
+   "eau": "Arroser à fond puis laisser sécher ; tolère plus d’eau que la plupart des cactus, mais pourrit si l’arrosage est excessif (Llifle).",
+   "sol": "Mélange fertile et bien drainé (Llifle).",
+   "engrais": "Engrais équilibré chaque mois en saison de croissance (Llifle).",
+   "multi": "Par rejets ou par semis ; la couleur des fleurs des semis n’est pas toujours conforme à celle du parent (Llifle)."
+  },
+  "synonymes": "Echinocactus eyriesii Turpin ; Cereus eyriesii (Turpin) Pfeiff. ; Echinonyctanthus eyriesii (Turpin) Lem.",
+  "classement": "POWO traite Echinonyctanthus eyriesii comme synonyme d’Echinopsis oxygona ; Lodé et Llifle gardent E. eyriesii comme espèce distincte. Formes aurata (jaune pâle, pauvre en chlorophylle), cristata et variegata. Nombreux hybrides colorés obtenus au XIXe siècle avec d’autres Echinopsis et Lobivia (Llifle). Noms anglais : Easter Lily Cactus, Sea Urchin Cactus (Llifle).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Echinopsis eyriesii (Cereus eyriesii)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8006/Cereus_eyriesii"
+   },
+   {
+    "t": "Desert-Tropicals – Echinopsis eyriesii",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Echinopsis_eyriesii.html"
+   },
+   {
+    "t": "POWO – Echinonyctanthus eyriesii",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:132575-1"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

@@ -830,5 +830,83 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "zeilmanniana",
+  "auteur": "Boed. 1931",
+  "ex_genre": "",
+  "couleur": "#b05a9a",
+  "badges": [
+   "Fleurs rose-violet",
+   "Une seule localité"
+  ],
+  "resume": "Petite mammillaire globuleuse à cylindrique, vert luisant, aux fines épines blanches pubescentes et aux quatre épines centrales brun-rouge dont la plus basse est crochue. Elle fleurit en rose-violet à n’importe quel moment de l’année en culture et y rejette facilement. Dans la nature, elle n’est connue que d’un canyon du Guanajuato.",
+  "botanique": [
+   [
+    "Tiges",
+    "Sphériques à ovales ou courtement cylindriques, vert luisant, 6–12 cm de haut pour 4,5–8 cm de diamètre ; simples et rarement ramifiées dans la nature, nettement cespiteuses en culture"
+   ],
+   [
+    "Tubercules",
+    "Ovales, disposés en 13 à 21 spirales ; aréoles laineuses quand elles sont jeunes, aisselles nues"
+   ],
+   [
+    "Épines",
+    "15–18 radiales blanches, fines, sétacées et pubescentes ; 4 centrales brun-rouge, un peu plus longues, les trois supérieures droites et la plus basse crochue"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 2 cm, rose violacé pâle à pourpre (carmin-violet à rose-pourpre), rarement blanche ; stigmates jaunâtres ; floraison possible toute l’année"
+   ],
+   [
+    "Fruit",
+    "Blanc verdâtre à rose pâle ; graines noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre du Mexique, État de Guanajuato : canyon de la Cañada Virgen, à l’ouest de San Miguel de Allende, seule localité connue",
+   "altitude": "1 700 à 1 950 m",
+   "milieu": "Passage étroit dans une paroi de roche volcanique, ombragé par de grands arbres, avec de l’eau courante ; racines dans une mince couche de mousse et de fougères",
+   "points": [
+    [
+     -100.8,
+     20.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C (Llifle) à −6 °C (Cactus Art) brièvement, si elle est tenue au sec ; Llifle mentionne quelques observations à −12 °C au sec.",
+   "hiver": "Au sec, en lieu aéré ; au moins 5–8 °C durant le repos (Llifle).",
+   "expo": "Lumière vive avec un peu de soleil direct ; peut brûler en cas d’exposition prolongée, et bronze sous une lumière forte, ce qui favorise la floraison (Llifle).",
+   "eau": "Régulière en été, sans excès car elle pourrit facilement ; au sec en hiver (Llifle, Cactus Art).",
+   "sol": "Mélange très poreux, en pot profond pour la racine pivotante (Llifle).",
+   "engrais": "Pendant la croissance, engrais riche en potassium et phosphore, pauvre en azote (Llifle, Cactus Art).",
+   "multi": "Par semis ou par rejets, qui se forment facilement (Llifle, Cactus Art)."
+  },
+  "synonymes": "Mammillaria crinita f. zeilmanniana (Boed.) Glass ; Chilita zeilmanniana (Boed.) Buxb. ; Ebnerella zeilmanniana (Boed.) Buxb.",
+  "classement": "Découverte à la fin des années 1920 par Erich Georgi, puis non revue dans la nature avant 1988. Son statut est discuté : Lodé, Hunt et Pilbeam la maintiennent comme espèce, tandis que Llifle (suivant Anderson 2001) la considère comme une simple forme de M. crinita. Forme cultivée à fleurs blanches : f. albiflora. Llifle la classe En danger critique (UICN), avec moins de 250 individus matures et la récolte illégale pour menace ; Cactus Art la cite à l’annexe II de la CITES. Nom anglais : Rose Pincushion Cactus (Llifle, Cactus Art).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria zeilmanniana (Chilita zeilmanniana)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8916/Chilita_zeilmanniana"
+   },
+   {
+    "t": "Cactus Art – Mammillaria zeilmanniana",
+    "u": "https://www.cactus-art.biz/schede/MAMMILLARIA/Mammillaria_zeilmanniana/Mammillaria_zeilmannina/mammillaria_zeilmanniana.htm"
+   },
+   {
+    "t": "World of Succulents – Mammillaria zeilmanniana",
+    "u": "https://worldofsucculents.com/mammillaria-zeilmanniana-rose-pincushion-cactus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

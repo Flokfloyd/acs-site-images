@@ -70,5 +70,90 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Crassula",
+  "nom": "perforata",
+  "auteur": "Thunb. 1778",
+  "ex_genre": "",
+  "couleur": "#f0e6c8",
+  "badges": [
+   "Feuilles soudées",
+   "Cap sud-africain"
+  ],
+  "resume": "Petit arbrisseau grêle, d’abord dressé puis retombant, dont les feuilles, en paires opposées soudées à la base, sont disposées à angle droit de la tige. Feuilles gris-vert glauques à marge rouge ou jaune ; longue panicule de nombreuses petites fleurs crème.",
+  "botanique": [
+   [
+    "Port",
+    "Petit arbrisseau compact, buissonnant et s’appuyant sur la végétation voisine, jusqu’à 45 cm ou plus ; tiges de 10–60 cm, grêles et dressées, puis couchées et ligneuses"
+   ],
+   [
+    "Feuilles",
+    "Opposées, soudées à la base, largement ovales, de 8–20 mm de long et 9–13 mm de large, perpendiculaires à la tige ; gris-vert, souvent glauques, à marge cartilagineuse rouge ou jaune"
+   ],
+   [
+    "Inflorescence",
+    "Cyme ou panicule allongée de 15–30 cm"
+   ],
+   [
+    "Fleur",
+    "Très petite, blanc crème, parfumée, pétales jusqu’à 2,5 mm ; de novembre à avril dans la nature, toute l’année en culture"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : provinces du Cap, de Worcester à l’ouest jusqu’au centre du KwaZulu-Natal ; fréquente dans la vallée de la Fish River (Cap-Oriental)",
+   "altitude": "",
+   "milieu": "Fourrés et pentes rocheuses ; s’appuie sur d’autres buissons",
+   "points": [
+    [
+     19.45,
+     -33.65
+    ],
+    [
+     26.0,
+     -32.9
+    ],
+    [
+     23.7,
+     -33.7
+    ],
+    [
+     30.5,
+     -29.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C brièvement ; meilleure vers 7–10 °C (Llifle).",
+   "hiver": "Arrosages légers en hiver (Llifle).",
+   "expo": "Plein soleil à ombre légère, avec une protection à midi en région chaude ; une lumière vive garde le port compact, rougit les feuilles et favorise la floraison (Llifle).",
+   "eau": "Suffisante en croissance ; assez résistante à la sécheresse (Llifle).",
+   "sol": "Compost riche, bien drainant (Llifle).",
+   "multi": "Facile par courtes boutures de tiges dans un substrat poreux riche (Llifle).",
+   "plus": [
+    "Les tiges deviennent désordonnées et pendantes avec l’âge : recéper ou rebouturer (Llifle).",
+    "Sensible aux cochenilles farineuses (Llifle)."
+   ]
+  },
+  "synonymes": "Crassula perfossa Lam. (difficile à distinguer selon Llifle) ; C. coronata Heynh. ; C. conjuncta N.E.Br.",
+  "classement": "La subsp. kougaensis, naine, pousse sur les falaises de grès des monts Kouga et Outeniqua (Préoccupation mineure selon SANBI). Forme à feuillage panaché (f. variegata). Proche de C. rupestris, dont l’inflorescence est ronde et dense et qui fleurit de juin à octobre. Noms anglais : String of Buttons, Necklace Vine (Llifle).",
+  "sources": [
+   {
+    "t": "Llifle – Crassula perforata",
+    "u": "https://llifle.eu/Encyclopedia/SUCCULENTS/Family/Crassulaceae/21901/Crassula_perforata"
+   },
+   {
+    "t": "Wikipédia (en) – Crassula perforata",
+    "u": "https://en.wikipedia.org/wiki/Crassula_perforata"
+   },
+   {
+    "t": "SANBI PlantZAfrica – Crassula perforata subsp. kougaensis",
+    "u": "https://pza.sanbi.org/node/12923"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
