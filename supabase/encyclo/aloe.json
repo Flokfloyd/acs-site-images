@@ -587,5 +587,86 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aloe",
+  "nom": "vera",
+  "auteur": "(L.) Burm.f. 1768",
+  "ex_genre": "",
+  "couleur": "#e9c547",
+  "badges": [
+   "Fleurs jaunes",
+   "Arabie"
+  ],
+  "resume": "Aloès cespiteux à rosettes de 60–100 cm, dont l’origine sauvage exacte reste discutée. Cultivé et naturalisé dans de nombreuses régions chaudes, il porte des grappes de fleurs tubulaires jaunes pendantes.",
+  "botanique": [
+   [
+    "Port",
+    "Acaule ou à tige courte (jusqu’à 50 cm), drageonnant ; rosettes de 60–100 cm de haut"
+   ],
+   [
+    "Feuilles",
+    "Épaisses et charnues, vert à gris-vert (parfois tachées de blanc), 10–50 cm de long pour 1–7 cm de large, à petites dents marginales"
+   ],
+   [
+    "Inflorescence",
+    "Grappe terminale dense, de 0,9 à 1,5 m selon les sources"
+   ],
+   [
+    "Fleur",
+    "Tubulaires, pendantes, 2–3 cm de long, jaunes (orange chez certains clones)"
+   ],
+   [
+    "Floraison",
+    "Surtout au printemps et début d’été ; les fleurs donnent généralement peu ou pas de graines (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Origine discutée : nord d’Oman (monts Hajar) selon POWO, Arabie (Oman, Yémen, Arabie saoudite) ; naturalisé en Afrique du Nord, aux Canaries, au Cap-Vert, à Madère et en Espagne",
+   "altitude": "50–800 m (relevé d’Oman, POWO)",
+   "milieu": "Zones sèches, souvent rocheuses et exposées (POWO)",
+   "points": [
+    [
+     57.0,
+     23.0
+    ],
+    [
+     56.2,
+     24.2
+    ],
+    [
+     44.0,
+     15.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Pointes des feuilles abîmées sous environ −3 °C selon Llifle ; zones 8–11 selon Wikipédia.",
+   "hiver": "Entre en repos et demande peu d’eau ; une période fraîche de 5–10 °C favorise la floraison (Llifle).",
+   "eau": "Tolère la sécheresse ; laisser le pot sécher entre deux arrosages.",
+   "sol": "Léger, sableux, très bien drainé, pH 5–6 (Llifle).",
+   "expo": "Soleil vif, un peu d’ombre en été ; acclimater progressivement.",
+   "multi": "Rejets divisés au printemps ; boutures de tige séchées quelques jours."
+  },
+  "synonymes": "Aloe barbadensis Mill. ; Aloe vulgaris Lam. ; Aloe chinensis Loudon (POWO)",
+  "classement": "Aucune population sauvage claire : certains auteurs évoquent une origine hybride (Wikipédia). Llifle la croit plutôt nord-africaine, POWO arabique. Distinguée par l’Award of Garden Merit de la RHS.",
+  "sources": [
+   {
+    "t": "POWO – Aloe vera",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:530017-1/general-information"
+   },
+   {
+    "t": "Llifle – Aloe vera",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aloaceae/691/Aloe_vera"
+   },
+   {
+    "t": "Wikipédia (en) – Aloe vera",
+    "u": "https://en.wikipedia.org/wiki/Aloe_vera"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

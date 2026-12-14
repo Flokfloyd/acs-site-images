@@ -244,5 +244,83 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Kalanchoe",
+  "nom": "blossfeldiana",
+  "auteur": "Poelln. 1934",
+  "ex_genre": "",
+  "couleur": "#d63a2e",
+  "badges": [
+   "Madagascar",
+   "Plante de jours courts"
+  ],
+  "resume": "Kalanchoe succulent d’intérieur courant, à feuilles luisantes et à denses corymbes de petites fleurs, rouge écarlate à l’état sauvage. Originaire de Madagascar, il fleurit sous jours courts.",
+  "botanique": [
+   [
+    "Port",
+    "Herbacée succulente glabre, tiges dressées de 20–50 cm"
+   ],
+   [
+    "Feuilles",
+    "Épaisses, vert foncé luisant, elliptiques à ovales, 3–10 cm, marges crénelées souvent rouges"
+   ],
+   [
+    "Inflorescence",
+    "Cymes terminales denses de 20–50 fleurs, au-dessus du feuillage"
+   ],
+   [
+    "Fleur",
+    "Petites, dressées, généralement écarlates ; corolle à tube de 8–15 mm et 4 lobes ; cultivars rouges, roses, orange, jaunes ou blancs (Wikipédia)"
+   ],
+   [
+    "Fruit",
+    "Groupe de 4 follicules"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Madagascar : plateaux frais du massif du Tsaratanana ; échappé de culture en Floride et dans les îles de l’océan Indien",
+   "altitude": "",
+   "milieu": "Terre humifère sur les plateaux frais du massif du Tsaratanana",
+   "points": [
+    [
+     48.9,
+     -14.0
+    ],
+    [
+     49.0,
+     -14.2
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Éviter moins de 5 °C selon Llifle ; au moins 10 °C selon Wikipédia.",
+   "hiver": "En hiver, arroser seulement quand la plante commence à se flétrir (Llifle).",
+   "eau": "Modéré ; l’excès d’eau est la cause d’échec la plus fréquente (Llifle).",
+   "sol": "Terreau avec sable grossier, pierre ponce ou grain de lave pour le drainage.",
+   "engrais": "Mensuel, de la fin du printemps au début de l’automne (Llifle).",
+   "expo": "Ombre lumineuse ; soleil du matin possible, éviter le plein soleil fort.",
+   "multi": "Boutures de tête au printemps (Llifle)."
+  },
+  "synonymes": "Kalanchoe globulifera var. coccinea H.Perrier ; Kalanchoe coccinea var. blossfeldiana (Poelln.) Boiteau (POWO : synonyme)",
+  "classement": "Plante de jours courts : la floraison est déclenchée après 6–8 semaines à environ 10 h de jour (Wikipédia). Nom anglais « flaming Katy » (Llifle). Toxique en cas d’ingestion (Wikipédia).",
+  "sources": [
+   {
+    "t": "Llifle – Kalanchoe blossfeldiana",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Crassulaceae/29086/Kalanchoe_blossfeldiana"
+   },
+   {
+    "t": "Wikipédia (en) – Kalanchoe blossfeldiana",
+    "u": "https://en.wikipedia.org/wiki/Kalanchoe_blossfeldiana"
+   },
+   {
+    "t": "POWO – Kalanchoe coccinea var. blossfeldiana",
+    "u": "https://powo.science.kew.org/taxon/986620-1"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

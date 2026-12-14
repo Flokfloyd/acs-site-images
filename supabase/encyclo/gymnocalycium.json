@@ -913,5 +913,91 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "mostii",
+  "auteur": "(Gürke) Britton & Rose 1918",
+  "ex_genre": "",
+  "couleur": "#e9a7bd",
+  "badges": [
+   "Argentine",
+   "Fleur rose"
+  ],
+  "resume": "Gymnocalycium solitaire, globuleux aplati, des sierras de Córdoba (Argentine). Ses grandes fleurs roses de 6 à 8 cm et sa culture facile en font un classique des collections. Plusieurs formes ont été décrites, dont une sous-espèce à fleurs blanches.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux aplati, vert foncé à bleuté ; environ 6–7 cm de haut pour 13 cm de diamètre (jusqu’à 20 cm exceptionnellement selon Wikipédia)"
+   ],
+   [
+    "Côtes",
+    "11–14, larges, profondément entaillées en tubercules saillants"
+   ],
+   [
+    "Épines",
+    "Robustes, jaune-brun à cornées, grisonnantes avec l’âge ; 1 centrale (parfois 2) d’environ 2 cm ; 7–9 radiales (jusqu’à 11), de 6 à 22 mm, recourbées vers le corps"
+   ],
+   [
+    "Fleur",
+    "En cloche, rose, 6–8 cm de large ; tube court, vert bleuté luisant, garni d’écailles à bord pâle"
+   ],
+   [
+    "Fruit",
+    "Ovoïde à presque sphérique, vert ardoise bleuté, jusqu’à 2 cm de long pour 1,5 cm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : province de Córdoba (sierras de Córdoba)",
+   "altitude": "500 à 1 500 m",
+   "milieu": "Affleurements rocheux de la forêt du Chaco et prairies",
+   "points": [
+    [
+     -64.5,
+     -31.5
+    ],
+    [
+     -64.8,
+     -31.0
+    ],
+    [
+     -64.3,
+     -30.8
+    ],
+    [
+     -64.6,
+     -32.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −12 °C en sol sec selon Llifle, qui conseille un minimum hivernal de 0 °C.",
+   "hiver": "Presque au sec en hiver.",
+   "eau": "Arrosages réguliers en été.",
+   "sol": "Terreau assez riche, au pH bas, de préférence sans calcaire.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Ombre légère ; le soleil vif est toléré mais le plein soleil de midi en été peut brûler.",
+   "multi": "Semis ; forme rarement des rejets."
+  },
+  "synonymes": "Echinocactus mostii Gürke ; Gymnocalycium grandiflorum Backeb. ; Gymnocalycium kurtzianum (Gürke) Britton & Rose (selon Llifle)",
+  "classement": "Plusieurs infrataxons sont rapportés ; la sous-espèce valnicekianum (fleurs blanches à gorge rougeâtre, Sierra Ischilín) figure à part chez Lodé. Classée en préoccupation mineure (UICN 3.1) selon Wikipédia (en).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Gymnocalycium mostii (Echinocactus mostii)",
+    "u": "https://llifle.eu/Encyclopedia/CACTI/Family/Cactaceae/11466/Echinocactus_mostii"
+   },
+   {
+    "t": "Wikipédia (en) – Gymnocalycium mostii",
+    "u": "https://en.wikipedia.org/wiki/Gymnocalycium_mostii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

@@ -1425,5 +1425,91 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "polythele",
+  "auteur": "Mart. 1832",
+  "ex_genre": "",
+  "couleur": "#c2678f",
+  "badges": [
+   "Colonnaire",
+   "Mexique central"
+  ],
+  "resume": "Mammillaria cylindrique à tubercules coniques en forme de tétine, solitaire et dressé, qui peut atteindre 30 à 60 cm. Les aisselles sont laineuses et les petites fleurs rose pourpré forment une couronne près du sommet en été.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, cylindrique, dressé, vert terne à vert bleuté foncé ; 30–60 cm de haut (rarement 80), 5–15 cm de diamètre"
+   ],
+   [
+    "Tubercules",
+    "Coniques à pyramidaux, 9–14 mm de long, en spirales ; aisselles densément laineuses, nues avec l’âge"
+   ],
+   [
+    "Épines",
+    "2–4 centrales brun pâle à foncé, 8–17 mm (rarement 25) ; radiales absentes ou rudimentaires"
+   ],
+   [
+    "Fleur",
+    "Rose à pourpre rosé, 8–19 mm de long, près du sommet ; été"
+   ],
+   [
+    "Fruit",
+    "En massue, rouge terne ou pourpre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Hidalgo, Querétaro et Guanajuato",
+   "altitude": "1 700 à 2 400 m",
+   "milieu": "Matorral xérophile et chênaies, en demi-ombre",
+   "points": [
+    [
+     -98.8,
+     20.6
+    ],
+    [
+     -99.8,
+     20.9
+    ],
+    [
+     -100.9,
+     21.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C si elle est au sec selon Llifle ; zones USDA 10a–11b selon World of Succulents.",
+   "hiver": "Repos sec en hiver, pendant lequel la plante peut perdre jusqu’à 25 % de sa hauteur (Llifle).",
+   "eau": "Seulement quand le sol est sec ; éviter d’arroser par-dessus.",
+   "sol": "Mélange très perméable avec au moins 50 % de matériau minéral.",
+   "engrais": "Engrais riche en potasse et phosphore, pauvre en azote.",
+   "expo": "Plein soleil ou ombre l’après-midi (Llifle).",
+   "multi": "Semis (germination en 7–14 jours à 21–27 °C)."
+  },
+  "synonymes": "Cactus polythele (Mart.) Kuntze ; Mammillaria kewensis Salm-Dyck ; Mammillaria tetracantha Salm-Dyck (selon Llifle)",
+  "classement": "Deux sous-espèces en plus de la sous-espèce type : durispina et obconella (Lodé, Llifle). Nom anglais « Pin-cushion » (Llifle). Préoccupation mineure (UICN 3.1) selon Wikipédia (en).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria polythele (Cactus polythele)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20668/Cactus_polythele"
+   },
+   {
+    "t": "World of Succulents – Mammillaria polythele",
+    "u": "https://worldofsucculents.com/mammillaria-polythele/"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria polythele",
+    "u": "https://en.wikipedia.org/wiki/Mammillaria_polythele"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

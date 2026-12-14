@@ -213,5 +213,97 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Opuntia",
+  "nom": "ficus-indica",
+  "auteur": "(L.) Mill. 1768",
+  "ex_genre": "",
+  "couleur": "#f2c13a",
+  "badges": [
+   "Fruit comestible",
+   "Origine mexicaine probable"
+  ],
+  "resume": "Opuntia buissonnant à arborescent, à grandes raquettes souvent peu épineuses, cultivé pour ses fruits (tunas) et ses jeunes raquettes (nopalitos). Probablement originaire du Mexique, il s’est répandu dans toutes les régions chaudes.",
+  "botanique": [
+   [
+    "Port",
+    "Buissonnant ou arborescent, 1–6 m ; tronc ligneux de 60–150 cm de haut"
+   ],
+   [
+    "Raquettes",
+    "Généralement 30–50 cm de long (20–80), 10–25 cm de large, 2–2,5 cm d’épaisseur"
+   ],
+   [
+    "Épines",
+    "Souvent absentes ou peu nombreuses ; quand elles existent, 1–6 par aréole, 1,2–2,5 cm, blanches à brun clair"
+   ],
+   [
+    "Fleur",
+    "Jaune vif à jaune orangé, 5–7 cm (jusqu’à 10), à l’extrémité des raquettes, à la mi-printemps (université d’État d’Arizona)"
+   ],
+   [
+    "Fruit",
+    "5–10 cm de long, généralement rouge à pourpre (vert à orange selon les cultivars)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Origine probable : Mexique central ; cultivé et naturalisé dans les régions chaudes et arides du monde (Méditerranée, Afrique du Nord, Afrique australe, Australie)",
+   "altitude": "Cultivé du niveau de la mer à environ 1 500 m",
+   "milieu": "Très adaptable : tolère la sécheresse et les sols pauvres, mais ni le sel ni l’eau stagnante ; sensible au gel",
+   "points": [
+    [
+     -99.0,
+     19.8
+    ],
+    [
+     -101.0,
+     21.0
+    ],
+    [
+     9.5,
+     35.8
+    ],
+    [
+     3.0,
+     36.5
+    ],
+    [
+     17.0,
+     -22.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C brièvement selon Llifle ; zones USDA 9–11 selon l’université d’État d’Arizona.",
+   "hiver": "Repos à 5–8 °C ; éviter le gel humide (Llifle).",
+   "eau": "Pas d’arrosage nécessaire une fois établi (université d’État d’Arizona).",
+   "sol": "Sableux ou graveleux, bien drainé, pH d’environ 6–7,5.",
+   "expo": "Plein soleil ; la mi-ombre réduit la floraison."
+  },
+  "synonymes": "Opuntia vulgaris Mill. ; Platyopuntia vulgaris (Mill.) F.Ritter (selon Llifle)",
+  "classement": "Taxon très complexe selon Lodé. Noms anglais « Indian fig », « Barbary fig » (Wikipédia). Envahissant en Afrique du Nord et en Australie selon Wikipédia (en) ; données insuffisantes pour l’UICN (3.1).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Opuntia ficus-indica",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11631/Opuntia_ficus-indica"
+   },
+   {
+    "t": "Wikipédia (en) – Opuntia ficus-indica",
+    "u": "https://en.wikipedia.org/wiki/Opuntia_ficus-indica"
+   },
+   {
+    "t": "Arizona State University – Opuntia ficus-indica",
+    "u": "https://www.asu.edu/lib/camartin/plants/Plant%20html%20files/opuntiaficusindica.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

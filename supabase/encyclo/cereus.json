@@ -94,5 +94,111 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Cereus",
+  "nom": "hildmannianus",
+  "auteur": "K.Schum. 1890",
+  "ex_genre": "",
+  "couleur": "#f4f1e4",
+  "badges": [
+   "Cierge arborescent",
+   "Presque sans épines"
+  ],
+  "resume": "Grand cierge arborescent à tronc distinct, aux rameaux bleu-vert à 4–6 côtes, le plus souvent dépourvu d’épines. Les grandes fleurs blanches s’ouvrent la nuit. Répandu du sud du Brésil au nord de l’Argentine.",
+  "botanique": [
+   [
+    "Port",
+    "Arborescent, tronc net et rameaux nombreux ; jusqu’à 10 m selon Wikipédia (15 m selon World of Succulents)"
+   ],
+   [
+    "Rameaux",
+    "Bleu-vert puis vert plus terne, jusqu’à 15 cm de diamètre, à 4–6 côtes"
+   ],
+   [
+    "Épines",
+    "Le plus souvent absentes (quelques épines courtes dorées à brunes chez certains sujets) ; la sous-espèce uruguayanus est souvent épineuse"
+   ],
+   [
+    "Fleur",
+    "Blanche, nocturne, jusqu’à 25–30 cm de long ; floraison surtout d’octobre à février d’après Wikipédia (en)"
+   ],
+   [
+    "Fruit",
+    "Sphérique à ovoïde, vert puis rouge-rosé à jaune, à pulpe blanche ; comestible"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est de l’Argentine, Bolivie, Brésil (sud, sud-est, centre-ouest), Paraguay et Uruguay",
+   "altitude": "",
+   "milieu": "Sols sableux ou rocheux, affleurements et falaises, parfois épiphyte ; biome tropical saisonnièrement sec (POWO)",
+   "points": [
+    [
+     -51.5,
+     -29.5
+    ],
+    [
+     -47.0,
+     -22.5
+    ],
+    [
+     -54.6,
+     -20.5
+    ],
+    [
+     -57.5,
+     -25.3
+    ],
+    [
+     -56.0,
+     -33.0
+    ],
+    [
+     -58.5,
+     -27.5
+    ],
+    [
+     -63.0,
+     -18.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C brièvement si le sol est sec (Llifle) ; zones USDA 9b–11b selon World of Succulents.",
+   "hiver": "Repos à 5–8 °C, sans arrosage (Llifle).",
+   "eau": "Régulière en été.",
+   "sol": "Bien drainé.",
+   "engrais": "Engrais riche en potasse et phosphore, pauvre en azote (Llifle).",
+   "expo": "Ombre légère quand elle est jeune, plein soleil ensuite.",
+   "multi": "Boutures au printemps ; semis."
+  },
+  "synonymes": "Cereus peruvianus ; Cereus alacriportanus (selon Llifle ; Lodé met ce dernier en doute)",
+  "classement": "Sous-espèce uruguayanus (R.Kiesling) N.P.Taylor, propre à l’Uruguay et épineuse. World of Succulents signale une confusion fréquente avec Cereus repandus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Cereus hildmannianus",
+    "u": "https://powo.science.kew.org/taxon/53030-2"
+   },
+   {
+    "t": "Llifle – Cereus hildmannianus",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/28484/Cereus_hildmannianus_f._cristata_monstruosa"
+   },
+   {
+    "t": "Wikipédia (en) – Cereus hildmannianus",
+    "u": "https://en.wikipedia.org/wiki/Cereus_hildmannianus"
+   },
+   {
+    "t": "World of Succulents – Cereus hildmannianus",
+    "u": "https://worldofsucculents.com/cereus-hildmannianus-hedge-cactus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

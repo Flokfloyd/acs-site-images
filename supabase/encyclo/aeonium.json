@@ -122,5 +122,78 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aeonium",
+  "nom": "haworthii",
+  "auteur": "Webb & Berthel.",
+  "ex_genre": "",
+  "couleur": "#f1e6b6",
+  "badges": [
+   "Canaries",
+   "Rosettes plates"
+  ],
+  "resume": "Aeonium arbustif densément ramifié, aux rameaux terminés par de petites rosettes plates de feuilles bleutées à bord rougeâtre. Originaire du nord de Tenerife (Canaries) ; floraison crème à jaune pâle au printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste densément ramifié, jusqu’à environ 60 cm de haut et autant de large"
+   ],
+   [
+    "Rameaux",
+    "Ligneux, sinueux, de 3–6 mm d’épaisseur (Wikipédia)"
+   ],
+   [
+    "Rosettes",
+    "6–11 cm de large, aplaties ; feuilles obovées de 3–5,5 cm, vert à jaunâtre souvent bleuté, bord rougeâtre garni de fins poils courbes"
+   ],
+   [
+    "Fleur",
+    "Crème à jaune pâle, lavée de rose, en panicules lâches hémisphériques au printemps ; pétales de 7–9 mm (Wikipédia)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Îles Canaries : massifs d’Anaga et de Teno, nord de Tenerife",
+   "altitude": "Moins de 1 000 m (World of Succulents)",
+   "milieu": "",
+   "points": [
+    [
+     -16.2,
+     28.55
+    ],
+    [
+     -16.87,
+     28.35
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Zones USDA 10a–11b selon World of Succulents ; 9–11 selon Wikipédia.",
+   "hiver": "Croissance principale de l’hiver au printemps, en conditions fraîches et humides (World of Succulents).",
+   "eau": "Arroser quand le sol est sec sur quelques centimètres ; sol détrempé = pourriture ; en repos estival, peu ou pas d’eau.",
+   "sol": "Terreau sableux ou terreau ordinaire plutôt que mélange pour cactus (World of Succulents).",
+   "engrais": "Mensuel en croissance, à demi-dose ; aucun en repos.",
+   "expo": "Plein soleil (Wikipédia)."
+  },
+  "synonymes": "Sempervivum haworthii (selon Wikipédia)",
+  "classement": "Le cultivar « Variegatum » a reçu l’Award of Garden Merit de la RHS (Wikipédia). Naturalisé en Nouvelle-Zélande depuis 1959 (NZPCN).",
+  "sources": [
+   {
+    "t": "Wikipédia (en) – Aeonium haworthii",
+    "u": "https://en.wikipedia.org/wiki/Aeonium_haworthii"
+   },
+   {
+    "t": "World of Succulents – Aeonium haworthii",
+    "u": "https://worldofsucculents.com/aeonium-haworthii/"
+   },
+   {
+    "t": "NZPCN – Aeonium haworthii",
+    "u": "https://nzpcn.org.nz/flora/species/aeonium-haworthii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

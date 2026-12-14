@@ -1,0 +1,92 @@
+[
+ {
+  "genre": "Cylindropuntia",
+  "nom": "fulgida",
+  "auteur": "(Engelm.) F.M.Knuth 1935",
+  "ex_genre": "",
+  "couleur": "#d86fa6",
+  "badges": [
+   "Désert de Sonora",
+   "Fruits en chaîne"
+  ],
+  "resume": "Cylindropuntia arborescent du désert de Sonora, aux articles cylindriques qui se détachent facilement. Ses fruits, le plus souvent stériles, restent attachés en longues chaînes pendantes.",
+  "botanique": [
+   [
+    "Port",
+    "Arborescent, 1–3 m (jusqu’à 4 m selon Wikipédia) ; tronc bas, couronne étalée et très ramifiée"
+   ],
+   [
+    "Articles",
+    "Cylindriques, gris-vert, 6–16 cm de long (jusqu’à 23), 2–3,5 cm de diamètre, très facilement détachables"
+   ],
+   [
+    "Épines",
+    "0–12 (jusqu’à 18) par aréole, jaunâtres puis brunes ; var. fulgida à épines longues et emmêlées (2,5–3 cm), var. mamillata à épines plus courtes"
+   ],
+   [
+    "Fleur",
+    "Tépales internes rose à magenta, 12–16 mm ; floraison d’avril à septembre"
+   ],
+   [
+    "Fruit",
+    "Gris-vert, obconique, charnu, sans épines, formant des chaînes pendantes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Désert de Sonora : centre de l’Arizona, Sonora et Sinaloa (Mexique)",
+   "altitude": "200 à 1 100 m",
+   "milieu": "Plaines désertiques sableuses jusqu’aux pentes rocheuses",
+   "points": [
+    [
+     -111.5,
+     33.0
+    ],
+    [
+     -111.0,
+     32.3
+    ],
+    [
+     -111.0,
+     29.0
+    ],
+    [
+     -110.5,
+     28.0
+    ],
+    [
+     -108.5,
+     25.8
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Deux variétés : fulgida et mamillata (Flora of North America). Hybride avec C. spinosior (C. ×kelvinensis, répandu) et avec C. leptocaulis selon Opuntiads. Nom anglais « chain fruit cholla » (Opuntiads).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Flora of North America via SEINet – Cylindropuntia fulgida",
+    "u": "https://biokic4.rc.asu.edu/sandbox/dev/taxa/index.php?taxon=85"
+   },
+   {
+    "t": "Opuntiads – Cylindropuntia fulgida",
+    "u": "https://www.opuntiads.com/cyl/?p=6092"
+   },
+   {
+    "t": "Wikipédia (en) – Cylindropuntia fulgida",
+    "u": "https://en.wikipedia.org/wiki/Cylindropuntia_fulgida"
+   },
+   {
+    "t": "Llifle – Cylindropuntia fulgida f. cristata",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11026/Cylindropuntia_fulgida_f._cristata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
