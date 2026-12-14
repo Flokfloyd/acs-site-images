@@ -80,5 +80,102 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Frailea",
+  "nom": "schilinzkyana",
+  "auteur": "(F.Haage) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e7d24a",
+  "badges": [
+   "Miniature",
+   "Fleurs cléistogames"
+  ],
+  "resume": "Minuscule cactus globuleux aplati brun verdâtre, d’environ 3 cm, aux petites fleurs jaunes souvent cléistogames : elles se fécondent sans s’ouvrir et donnent des graines malgré tout. Il se rétracte sous terre pendant la saison sèche.",
+  "botanique": [
+   [
+    "Port",
+    "Aplati-globuleux, plus large que haut, ombiliqué, environ 3 cm de diamètre ; solitaire, parfois en petits groupes ; vert brunâtre moyen à foncé"
+   ],
+   [
+    "Côtes",
+    "10 à 13, très indistinctes, spiralées, fortement tuberculées"
+   ],
+   [
+    "Épines",
+    "Environ 12–14 radiales de 2–3 mm, jaunes à brun sombre ou noirâtres, plaquées et recourbées ; une centrale plus robuste"
+   ],
+   [
+    "Fleur",
+    "Petite, jaune, en entonnoir ; souvent cléistogame ; ne s’ouvre que quelques heures, sous un soleil intense d’après-midi"
+   ],
+   [
+    "Fruit",
+    "Sec, indéhiscent, jaunâtre, à paroi mince et fragile qui libère les graines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (Rio Grande do Sul), Argentine (Entre Ríos, Corrientes, Misiones), Paraguay (Paraguarí, Concepción) et Uruguay",
+   "altitude": "150 à 500 m (Llifle)",
+   "milieu": "Prairies au Brésil ; affleurements rocheux et champs pierreux ailleurs ; menacée localement par le piétinement, l’agriculture, l’eucalyptus et le feu (Llifle)",
+   "points": [
+    [
+     -57.55,
+     -30.2
+    ],
+    [
+     -59.0,
+     -31.8
+    ],
+    [
+     -58.0,
+     -28.5
+    ],
+    [
+     -55.5,
+     -27.4
+    ],
+    [
+     -57.1,
+     -25.6
+    ],
+    [
+     -57.4,
+     -23.4
+    ],
+    [
+     -56.0,
+     -32.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte un gel léger (Cactus Art, Llifle).",
+   "hiver": "Frais et sec, environ 5–10 °C minimum ; se rétracte sous terre en saison sèche.",
+   "expo": "Plein soleil ; l’ombre donne des plantes plus vertes et moins aplaties (Cactus Art).",
+   "eau": "Généreuse en été, de préférence eau de pluie, en laissant sécher entre deux apports (Llifle, Cactus Art).",
+   "sol": "Terreau riche, poreux et drainant ; petits pots de 6–7 cm.",
+   "multi": "Semis de graines fraîches, qui germent facilement (Llifle, Cactus Art)."
+  },
+  "synonymes": "Echinocactus schilinzkyanus F.Haage ex K.Schum. ; Cactus schilinzkyanus (F.Haage) Kuntze ; Astrophytum schilinzkyanum (Llifle)",
+  "classement": "Llifle rattache plusieurs noms à l’espèce (Frailea grahliana, F. concepcionensis…).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Frailea schilinzkyana",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3634/Frailea_schilinzkyana"
+   },
+   {
+    "t": "Cactus Art – Frailea schilinzkyana",
+    "u": "https://www.cactus-art.biz/schede/FRAILEA/Frailea_schilinzkyana/Frailea_schilinzkyana/Frailea_schilinzkyana.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

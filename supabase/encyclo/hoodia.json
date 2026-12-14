@@ -1,0 +1,91 @@
+[
+ {
+  "genre": "Hoodia",
+  "nom": "gordonii",
+  "auteur": "(Masson) Sweet ex Decne. 1844",
+  "ex_genre": "",
+  "couleur": "#8c4f55",
+  "badges": [
+   "Stapéliée géante",
+   "Kalahari"
+  ],
+  "resume": "Succulente aphylle épineuse formant des touffes de tiges côtelées gris-vert d’environ 1 m, aux fleurs en coupe de paille pâle à marron foncé, à odeur de viande avariée et pollinisées par les mouches. Espèce du Kalahari, inscrite avec tout le genre à l’annexe II de la CITES.",
+  "botanique": [
+   [
+    "Port",
+    "Touffe pouvant compter jusqu’à 50 tiges cylindriques, 0,5–1 m de haut, gris-vert à brun pâle"
+   ],
+   [
+    "Côtes",
+    "11 à 17, à tubercules saillants obtus, chacun terminé par une épine de 6–12 mm (Llifle)"
+   ],
+   [
+    "Fleur",
+    "En coupe à 5 lobes, jusqu’à 7,5 cm de large ; de jaune paille pâle à rose ou pourpre, jusqu’à marron foncé, avec nervures plus sombres ; par 1 à 4 près du sommet ; août–septembre (Llifle)"
+   ],
+   [
+    "Odeur",
+    "Viande avariée ; pollinisation surtout par les mouches"
+   ],
+   [
+    "Fruit",
+    "Capsule à deux cornes s’ouvrant à maturité ; graines à aigrette plumeuse emportées par le vent"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique australe : Afrique du Sud (surtout Cap-du-Nord) et Namibie ; Botswana cité par Wikipédia et Llifle",
+   "altitude": "",
+   "milieu": "Sables profonds du Kalahari ou pentes et plaines pierreuses sèches, souvent sous des buissons xérophiles ; jeunes plants abrités par une plante nourricière (Llifle)",
+   "points": [
+    [
+     21.0,
+     -28.5
+    ],
+    [
+     20.0,
+     -29.5
+    ],
+    [
+     17.5,
+     -26.0
+    ],
+    [
+     18.5,
+     -24.5
+    ],
+    [
+     22.0,
+     -24.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Tolère environ −3 °C (Llifle).",
+   "hiver": "Hivernage vers 10 °C conseillé ; quelques températures proches de 0 °C supportées au sec (Llifle).",
+   "expo": "Position la plus lumineuse ; plein soleil ou mi-ombre en été.",
+   "eau": "En saison de croissance, très peu en hiver ; craint l’excès d’eau et le manque d’air (Llifle).",
+   "sol": "Mélange gritteux très drainant avec perlite ou pierre ponce, pots en terre cuite (Llifle).",
+   "multi": "Surtout par semis ; les boutures reprennent rarement (Llifle)."
+  },
+  "synonymes": "Stapelia gordonii Masson ; Monothylaceum gordonii (Masson) Don ; Scytanthus gordonii (Masson) Hook. (Llifle)",
+  "classement": "Wikipédia l’appelle « Bushman’s hat ». Genre entier à l’annexe II de la CITES (Wikipédia). Culture jugée relativement difficile par SANBI, plus facile par Llifle ; la pourriture par excès d’eau est le risque principal.",
+  "sources": [
+   {
+    "t": "Llifle – Hoodia gordonii",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Asclepiadaceae/10582/Hoodia_gordonii"
+   },
+   {
+    "t": "SANBI (PlantZAfrica) – Hoodia",
+    "u": "https://pza.sanbi.org/node/11754"
+   },
+   {
+    "t": "Wikipédia (en) – Hoodia gordonii",
+    "u": "https://en.wikipedia.org/wiki/Hoodia_gordonii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,86 @@
+[
+ {
+  "genre": "Oroya",
+  "nom": "borchersii",
+  "auteur": "(Boed.) Backeb. 1959",
+  "ex_genre": "",
+  "couleur": "#c9c560",
+  "badges": [
+   "Puna d’Áncash",
+   "Haute altitude"
+  ],
+  "resume": "Cactus globuleux de la puna péruvienne, dont les côtes disparaissent sous un peigne d’épines fines jaunâtres à brun rougeâtre. Il vit à près de 4 000 m dans les cordillères d’Áncash et fleurit rarement en culture.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux à courtement cylindrique, 12–32 cm de haut sur 15–22 cm de diamètre ; solitaire ou en touffe ; base souvent liégeuse chez les vieux sujets"
+   ],
+   [
+    "Côtes",
+    "12 à 30, entièrement cachées par les épines"
+   ],
+   [
+    "Épines",
+    "25–30 radiales fines, 2–2,5 cm, disposées en peigne, jaunâtres à brun rougeâtre ; 1–3 centrales peu distinctes ; les plus vieilles grises à noires"
+   ],
+   [
+    "Fleur",
+    "Au centre du sommet, jaune verdâtre à jaune, jusqu’à 2 cm, en entonnoir à cloche, à peine ouverte"
+   ],
+   [
+    "Fruit",
+    "Claviforme, jaune verdâtre, jusqu’à 2,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou : région d’Áncash (Cordillera Blanca et Cordillera Negra), bassin du río Santa",
+   "altitude": "3 900 à 4 300 m",
+   "milieu": "Puna aride, sol rocailleux dur et pentes exposées avec graminées et mousses (Llifle) ; floraison en saison sèche d’hiver, mais rare et estivale en culture",
+   "points": [
+    [
+     -77.8,
+     -9.05
+    ],
+    [
+     -77.53,
+     -9.53
+    ],
+    [
+     -77.45,
+     -9.72
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très résistant au froid sec, environ −15 °C (Llifle).",
+   "hiver": "Au sec en hiver.",
+   "expo": "Soleil vif ; la forte lumière bronze la plante et favorise floraison et épines (Llifle).",
+   "eau": "Modérée à copieuse en été sans excès, rien en hiver.",
+   "sol": "Substrat très minéral, pH bas, sans calcaire (Llifle).",
+   "engrais": "Engrais potassique en été (Llifle).",
+   "plus": [
+    "Floraison difficile à obtenir (Llifle)."
+   ]
+  },
+  "synonymes": "Echinocactus borchersii Boed. ; Matucana borchersii (Boed.) G.J.Charles (Wikipédia)",
+  "classement": "Llifle le rapproche d’Oroya peruviana, dont il pourrait être une variante septentrionale. Wikipédia, citant l’UICN, indique « préoccupation mineure ».",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Oroya borchersii",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1500/Oroya_borchersii"
+   },
+   {
+    "t": "Wikipédia (en) – Matucana borchersii (Oroya borchersii)",
+    "u": "https://en.wikipedia.org/wiki/Matucana_borchersii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

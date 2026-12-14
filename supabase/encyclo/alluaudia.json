@@ -1,0 +1,80 @@
+[
+ {
+  "genre": "Alluaudia",
+  "nom": "procera",
+  "auteur": "Drake 1901",
+  "ex_genre": "",
+  "couleur": "#e6e2a6",
+  "badges": [
+   "Didiéréacée",
+   "Forêt épineuse"
+  ],
+  "resume": "Arbre épineux de la forêt sèche du sud-ouest de Madagascar, à tronc blanc osseux presque non ramifié, aux petites feuilles ovales caduques en saison sèche. Cultivé sous serre ou en pot, il croît bien plus lentement et moins haut que dans la nature.",
+  "botanique": [
+   [
+    "Port",
+    "Colonne mince et cannelée, peu ramifiée, blanc osseux et lignifiée avec l’âge ; base jusqu’à 15 cm de diamètre ; 1,5–3 m en intérieur, rarement plus de 8 m en culture, jusqu’à 15–18 m en nature"
+   ],
+   [
+    "Feuilles",
+    "Petites, ovales ou arrondies, vertes, 1–5 cm ; tombent en saison sèche ou en hiver en culture"
+   ],
+   [
+    "Épines",
+    "Régulièrement espacées, coniques, acérées"
+   ],
+   [
+    "Fleur",
+    "Jaune blanchâtre, en grappes serrées au sommet des rameaux ; sexes séparés sur des pieds différents ; seulement sur sujets de plus de 3 m (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud et sud-ouest de Madagascar (région de Toliara)",
+   "altitude": "",
+   "milieu": "Forêts épineuses du sud-ouest semi-aride, sur socle cristallin à sol sableux ; peut passer plus d’un an sans pluie (Cactus Art, Llifle)",
+   "points": [
+    [
+     43.7,
+     -23.4
+    ],
+    [
+     44.5,
+     -24.8
+    ],
+    [
+     45.5,
+     -25.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Craint le gel ; un sujet établi supporterait environ 0 °C, mais il vaut mieux l’éviter (Llifle).",
+   "hiver": "Environ 10 °C en hiver, sans arrosage tant qu’il est sans feuilles (Llifle).",
+   "expo": "Plein soleil ou très forte lumière, bonne circulation d’air.",
+   "eau": "Arroser seulement quand le substrat a bien séché.",
+   "sol": "Substrat très drainant.",
+   "engrais": "Un quart de la dose indiquée (Llifle).",
+   "multi": "Boutures de printemps ou semis ; recépage à 7–10 cm pour ramifier (Llifle)."
+  },
+  "synonymes": "Didierea procera Drake",
+  "classement": "Famille des Didiereaceae. Llifle et Cactus Art le nomment « Madagascan Ocotillo » ; Wikipédia, citant l’UICN (2019), indique « préoccupation mineure ».",
+  "sources": [
+   {
+    "t": "Llifle – Alluaudia procera (page Didierea procera)",
+    "u": "https://llifle.com/Encyclopedia/TREES/Family/Didiereaceae/488/Didierea_procera"
+   },
+   {
+    "t": "Cactus Art – Alluaudia procera",
+    "u": "https://www.cactus-art.biz/schede/ALLUAUDIA/Alluaudia_procera/Alluaudia_procera/Alluaudia_procera.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Alluaudia procera",
+    "u": "https://en.wikipedia.org/wiki/Alluaudia_procera"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

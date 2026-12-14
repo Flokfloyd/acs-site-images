@@ -106,5 +106,97 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Matucana",
+  "nom": "haynei",
+  "auteur": "(Otto ex Salm-Dyck) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#c4304f",
+  "badges": [
+   "Andes du Pérou",
+   "Fleur rouge"
+  ],
+  "resume": "Cactus globuleux à cylindrique des Andes péruviennes, aux fleurs zygomorphes rouge vif à cramoisi, souvent arquées, qui évoquent une pollinisation par les oiseaux. Espèce très variable, répandue sur le versant occidental du La Libertad à Arequipa.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ou cespiteux, sphérique à largement cylindrique, jusqu’à 30 cm de haut et 20 cm de large (Wikipédia)"
+   ],
+   [
+    "Épines",
+    "Blanches à brun clair, grisonnant avec l’âge ; couvrent presque tout le corps et protègent les boutons"
+   ],
+   [
+    "Fleur",
+    "Zygomorphe, rouge vif à cramoisi, parfois rose saumon, 4–9 cm de long, souvent coudée"
+   ],
+   [
+    "Fruit",
+    "Petit, sphérique à claviforme, vert rougeâtre, environ 1 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou : versant occidental des Andes, de La Libertad à Arequipa (dont la Cordillera Negra)",
+   "altitude": "1 500 à 4 100 m (Wikipédia) ; spécimen de Recuay vers 3 800 m (Cactus Art)",
+   "milieu": "Biome tropical de montagne (POWO)",
+   "points": [
+    [
+     -78.5,
+     -8.0
+    ],
+    [
+     -77.45,
+     -9.72
+    ],
+    [
+     -77.2,
+     -10.5
+    ],
+    [
+     -74.9,
+     -14.8
+    ],
+    [
+     -71.5,
+     -16.4
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Minimum conseillé 5 °C ; un gel léger est toléré au sec (Llifle, Cactus Art).",
+   "expo": "Plein soleil, qui améliore la couleur des épines (Cactus Art).",
+   "eau": "Arroser peu, laisser sécher entre les arrosages ; sec en hiver (Llifle).",
+   "sol": "Terreau riche, sableux, très drainant ; pot profond pour la racine pivotante (Cactus Art, Llifle).",
+   "multi": "Surtout par semis ; émet rarement des rejets (Llifle)."
+  },
+  "synonymes": "Echinocactus haynii ; Cereus haynii ; Borzicactus haynii ; Arequipa haynii (graphie « haynii » chez POWO)",
+  "classement": "Sous-espèces citées : herzogiana, hystrix, myriacantha. Wikipédia, citant l’UICN, indique « préoccupation mineure ». Les chiffres de côtes et d’épines, trop discordants, ne sont pas donnés.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "POWO – Matucana haynii",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:154802-2"
+   },
+   {
+    "t": "Cactus Art – Matucana haynei var. perplexa",
+    "u": "https://www.cactus-art.biz/schede/MATUCANA/Matucana_haynei/Matucana_hayneyi_perplexa/Matucana_haynei_v_perplexa.htm"
+   },
+   {
+    "t": "Llifle – Matucana haynei (page de la var. perplexa)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6015/Matucana_haynei_var._perplexa"
+   },
+   {
+    "t": "Wikipédia (en) – Matucana haynii",
+    "u": "https://en.wikipedia.org/wiki/Matucana_haynii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

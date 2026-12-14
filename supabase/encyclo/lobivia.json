@@ -200,5 +200,106 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Lobivia",
+  "nom": "pentlandii",
+  "auteur": "(Hook.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e0678c",
+  "badges": [
+   "Altiplano",
+   "Fleurs variables"
+  ],
+  "resume": "Petit cactus cespiteux de l’altiplano, aux tiges épaisses plus hautes que larges et aux épines parfois très longues sur les vieux clones. Ses fleurs diurnes, de rose pourpré à orange, rouge ou jaune, varient beaucoup d’un clone à l’autre ; espèce complexe, très rustique au sec.",
+  "botanique": [
+   [
+    "Port",
+    "Nain, cespiteux ; tiges basses, épaisses, ovoïdes à cylindriques, plus hautes que larges, vert vif à vert foncé, souvent glauque ; taille variable selon les clones"
+   ],
+   [
+    "Épines",
+    "0–1 centrale robuste, un peu recourbée, 3–9 cm (jusqu’à 20–25 cm chez certains clones âgés) ; 5–15 radiales courbées vers l’arrière, jusqu’à 3 cm"
+   ],
+   [
+    "Fleur",
+    "Diurne, en entonnoir court, 4–6 cm de long pour environ 5 cm de large ; rose pourpré, rose pâle, brun rougeâtre, orange, rouge, jaune ou bicolore, gorge souvent plus claire ; printemps, ouverte environ trois jours"
+   ],
+   [
+    "Fruit",
+    "Subglobuleux, 10–12 mm"
+   ],
+   [
+    "Racine",
+    "Pivot nécessitant un pot profond (Cactus Art)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Andes du sud du Pérou (Cusco, Puno) et de Bolivie (La Paz, Oruro, Cochabamba, Potosí)",
+   "altitude": "3 500 à 4 200 m (Llifle)",
+   "milieu": "Localement commun parmi les graminées et les gros blocs, sur replats, pentes et crêtes ; sols variés issus de granite, conglomérat ou grès (Llifle)",
+   "points": [
+    [
+     -71.97,
+     -13.5
+    ],
+    [
+     -70.0,
+     -15.8
+    ],
+    [
+     -68.1,
+     -16.5
+    ],
+    [
+     -67.1,
+     -17.97
+    ],
+    [
+     -66.02,
+     -17.6
+    ],
+    [
+     -66.5,
+     -19.2
+    ],
+    [
+     -66.8,
+     -18.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C, jusqu’à −10 °C si très sec (Llifle) ; éviter le gel en atmosphère humide.",
+   "hiver": "Sec en hiver ; garder au-dessus de 0 °C pour ne pas marquer l’épiderme (Llifle).",
+   "expo": "Plein soleil ou ombre de l’après-midi ; supporte mal les fortes chaleurs d’été (Llifle).",
+   "eau": "Régulier en été sans excès, laisser sécher entre deux arrosages.",
+   "sol": "Substrat très drainant : pourrit facilement avec l’humidité et le froid (Llifle).",
+   "multi": "Semis ou boutures (Llifle) ; rempotage au printemps."
+  },
+  "synonymes": "Echinopsis pentlandii (Hook.) Salm-Dyck ex A.Dietr. ; Echinocactus pentlandii Hook. ; Echinopsis scheeri ; nombreux synonymes de Lobivia (Llifle en cite une cinquantaine)",
+  "classement": "Complexe de variétés et de formes. Lodé maintient le genre Lobivia ; Llifle, Wikipédia et POWO (selon Wikipédia) classent l’espèce dans Echinopsis. Le nombre de côtes diffère entre Llifle (12–15) et Cactus Art (25–30) : non donné.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Lobivia pentlandii (Echinopsis pentlandii)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10598/Lobivia_pentlandii"
+   },
+   {
+    "t": "Cactus Art – Lobivia pentlandii",
+    "u": "https://cactus-art.biz/schede/LOBIVIA/Lobivia_pentlandii/Lobivia_pentlandii/Lobivia_pentlandii.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Echinopsis pentlandii",
+    "u": "https://en.wikipedia.org/wiki/Echinopsis_pentlandii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

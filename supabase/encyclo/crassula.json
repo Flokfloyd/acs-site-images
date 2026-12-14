@@ -155,5 +155,94 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Crassula",
+  "nom": "arborescens",
+  "auteur": "(Mill.) Willd. 1797",
+  "ex_genre": "",
+  "couleur": "#f3d4dc",
+  "badges": [
+   "Arbre à argent",
+   "Feuilles bleu-gris"
+  ],
+  "resume": "Arbuste ou petit arbre trapu à tronc charnu et à feuilles épaisses, rondes, bleu-gris cireuses, souvent bordées de rouge. Ses fleurs étoilées blanches à roses en têtes presque sphériques recouvrent parfois la plante au printemps et en été ; très facile en plein soleil.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste à tronc unique très ramifié, écorce lisse vert-gris ; jusqu’à environ 3 m selon SANBI (0,6–1,2 m selon Wikipédia)"
+   ],
+   [
+    "Feuilles",
+    "Épaisses, charnues, bleu-gris à pruine cireuse, 3–7 cm, extrémité arrondie, marge entière souvent rougeâtre ; pétiole très court ou absent"
+   ],
+   [
+    "Fleur",
+    "Étoilée, blanche à rose, en têtes presque sphériques au-dessus du feuillage ; printemps à été"
+   ],
+   [
+    "Fruit",
+    "Petits follicules (3–5) d’environ 6 mm, mûrs de novembre à janvier ; graines minuscules dispersées par le vent"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : de la vallée de la Hex River au Petit Karoo, vers le nord jusqu’au KwaZulu-Natal et à l’Eswatini, avec une population isolée au nord de Vanrhynsdorp ; subsp. undulatifolia dans l’est du Cap",
+   "altitude": "",
+   "milieu": "Collines à broussailles de type karoo ; sites ensoleillés et exposés sur collines, pentes et falaises (SANBI)",
+   "points": [
+    [
+     19.6,
+     -33.5
+    ],
+    [
+     21.5,
+     -33.6
+    ],
+    [
+     30.0,
+     -28.5
+    ],
+    [
+     31.4,
+     -26.5
+    ],
+    [
+     18.7,
+     -31.4
+    ],
+    [
+     26.3,
+     -33.4
+    ]
+   ]
+  },
+  "culture": {
+   "expo": "Plein soleil (SANBI).",
+   "sol": "Sol sableux, pH acide à neutre (SANBI).",
+   "multi": "Boutures de tige, à reprise facile toute l’année en milieu drainant ; semis en substrat sableux humide et ombré (SANBI).",
+   "plus": [
+    "Culture facile, adaptée aux rocailles, talus et conteneurs (SANBI). Les sources consultées ne donnent pas de rusticité."
+   ]
+  },
+  "synonymes": "Cotyledon arborescens Mill. ; Crassula arborea Medik. ; Toelkenia arborescens (Mill.) P.V.Heath (Llifle)",
+  "classement": "Deux sous-espèces selon SANBI : arborescens et undulatifolia Toelken (feuilles elliptiques ondulées dressées ; sud des monts Klein Winterhoek, Cap-Oriental). Non menacée, souvent abondante dans son milieu (SANBI).",
+  "sources": [
+   {
+    "t": "SANBI (PlantZAfrica) – Crassula arborescens",
+    "u": "https://pza.sanbi.org/node/9964"
+   },
+   {
+    "t": "Wikipédia (en) – Crassula arborescens",
+    "u": "https://en.wikipedia.org/wiki/Crassula_arborescens"
+   },
+   {
+    "t": "Llifle – Crassula arborescens",
+    "u": "https://llifle.eu/Encyclopedia/SUCCULENTS/Family/Crassulaceae/26592/Crassula_arborescens"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
