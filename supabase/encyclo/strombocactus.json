@@ -60,5 +60,78 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Strombocactus",
+  "nom": "corregidorae",
+  "auteur": "Arias & Sánchez 2010",
+  "ex_genre": "",
+  "couleur": "#f2d54e",
+  "badges": [
+   "Mexique",
+   "Fleur jaune"
+  ],
+  "resume": "Cactus à tige unique et massive, du Mexique, connu des falaises rocheuses du Querétaro. Ses fleurs sont jaunes, et sa tige est couverte d’épines épaisses et persistantes. Il pousse très lentement, mais se cultive assez facilement.",
+  "botanique": [
+   [
+    "Port",
+    "Tige unique et massive ; jusqu’à 25 cm de haut selon Llifle, 18 à 23 cm selon Wikipédia ; diamètre de 8 à 12 cm selon Wikipédia, jusqu’à 25 à 28 cm selon Cactus Art"
+   ],
+   [
+    "Épines",
+    "Persistantes, épaisses, gris-noir à gris foncé ; elles couvrent au moins les deux tiers de la plante (Llifle, Cactus Art)"
+   ],
+   [
+    "Fleur",
+    "Jaune (Llifle, Wikipédia, Cactus Art)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Querétaro, canyon de l’Infiernillo et Cadereyta de Montes (selon Llifle) ; Hidalgo également cité par Wikipédia",
+   "altitude": "environ 1 500 m (selon Llifle et Wikipédia)",
+   "milieu": "Falaises rocheuses (selon Cactus Art) ; station connue de trois localités proches (selon Llifle)",
+   "points": [
+    [
+     -99.7,
+     20.8
+    ],
+    [
+     -98.9,
+     20.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Rusticité d’environ −4 °C pendant une courte période, selon Llifle.",
+   "eau": "Arrosage modéré de mars à octobre ; sec en hiver ou par nuits sous 10 °C (selon Llifle).",
+   "sol": "Substrat minéral très drainant, peu de matière organique (selon Llifle).",
+   "expo": "Plein soleil à mi-ombre (selon Llifle).",
+   "multi": "Surtout par semis (selon Llifle).",
+   "plus": "Floraison après 8 à 10 ans ; culture assez facile mais très lente (selon Llifle)."
+  },
+  "synonymes": "Chichimecactus corregidorae",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Strombocactus corregidorae",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/22600/Strombocactus_corregidorae"
+   },
+   {
+    "t": "Wikipédia (en) – Strombocactus corregidorae",
+    "u": "https://en.wikipedia.org/wiki/Strombocactus_corregidorae"
+   },
+   {
+    "t": "Cactus Art – Strombocactus corregidorae VM974",
+    "u": "https://www.cactus-art.biz/catalog/en/Strombocactus-corregidorae-VM974-Maconi,-Queretaro,-Mexico"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

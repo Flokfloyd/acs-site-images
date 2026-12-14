@@ -80,5 +80,168 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Discocactus",
+  "nom": "bahiensis",
+  "auteur": "Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f6f1d3",
+  "badges": [
+   "Brésil",
+   "Fleur blanche"
+  ],
+  "resume": "Petit cactus globuleux et aplati, le plus souvent solitaire mais capable de produire des rejets. Endémique du Brésil, il porte des fleurs en entonnoir, blanc teinté de jaune et parfumées.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux et aplati, 6 à 8 cm de diamètre, vert foncé à bleuté"
+   ],
+   [
+    "Côtes",
+    "Selon Llifle, 10 à 15 côtes ; selon Desert Tropicals, jusqu’à 10. Presque masquées par les épines"
+   ],
+   [
+    "Épines",
+    "7 à 9, robustes, de 1,5 à 3 cm, recourbées vers l’arrière ; teinte ambre, rose à corne (selon Llifle)"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, de 4 à 5 cm de long, à tube mince ; blanc teinté de jaune, parfumée"
+   ],
+   [
+    "Fruit",
+    "Petite baie nue, blanche à rose rougeâtre (selon Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique du Brésil : Bahia, Pernambuco, Ceará, Piauí (selon Llifle)",
+   "altitude": "380 à 650 m (selon Llifle)",
+   "milieu": "Terrasses fluviales graveleuses et exposées, sur calcaire ou quartzite ferrugineux ; plaines inondées saisonnièrement de la caatinga (selon Llifle)",
+   "points": [
+    [
+     -41.7,
+     -12.5
+    ],
+    [
+     -37.1,
+     -8.3
+    ],
+    [
+     -39.4,
+     -5.2
+    ],
+    [
+     -42.7,
+     -7.7
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Craint le gel ; racines propres à garder au-dessus de 15 °C, 8 °C si greffé (selon Llifle).",
+   "eau": "Craint l’excès d’eau, qui pourrit les racines ; arrosage prudent, et ne supporte pas une sécheresse totale prolongée (selon Llifle).",
+   "expo": "Plein soleil ou ombre l’après-midi (selon Llifle).",
+   "multi": "Jeunes semis, souvent greffés (selon Llifle).",
+   "plus": "N’aime pas être rempoté (selon Llifle)."
+  },
+  "synonymes": "Echinocactus bahiensis (Britton & Rose) Luetzelb. ; Discocactus bahiensis subsp. gracilis P.J.Braun & Esteves ; Discocactus bahiensis subsp. petr-halfari (M.Zachar) P.J.Braun & Esteves (incl. Discocactus petr-halfari M.Zachar) ; Discocactus bahiensis subsp. subviridigriseus (Buining & Bredero) P.J.Braun & Esteves (incl. Discocactus subviridigriseus)",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Discocactus bahiensis",
+    "u": "https://www.llifle.eu/Encyclopedia/CACTI/Family/Cactaceae/31323/Discocactus_bahiensis"
+   },
+   {
+    "t": "Desert Tropicals – Discocactus bahiensis",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Discocactus_bahiensis.html"
+   },
+   {
+    "t": "POWO – Discocactus bahiensis",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:87200-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Discocactus",
+  "nom": "placentiformis",
+  "auteur": "(Lehm.) K.Schum. 1894",
+  "ex_genre": "",
+  "couleur": "#f4f2ea",
+  "badges": [
+   "Brésil",
+   "Fleur nocturne"
+  ],
+  "resume": "Petit cactus solitaire, globuleux et aplati, sans feuilles, qui croît au Brésil dans les milieux rocailleux. Ses fleurs blanches, nocturnes et parfumées apparaissent souvent après sept ans environ de culture (selon Llifle). Il craint le froid et l’excès d’eau.",
+  "botanique": [
+   [
+    "Port",
+    "Petit cactus globuleux et aplati, solitaire ; 3,5 à 13,4 cm de haut et 6 à 29 cm de diamètre selon Wikipédia, moins de 10 cm de haut et 6 à 22 cm de diamètre selon Llifle"
+   ],
+   [
+    "Côtes",
+    "10 à 16 selon Llifle, 9 à 26 selon Wikipédia ; pas de feuilles"
+   ],
+   [
+    "Épines",
+    "Radiales de 3 à 5, jusqu’à 9, de 1 à 3 cm selon Llifle, de 3 à 10 selon Wikipédia (0,5 à 4,5 cm) ; centrale parfois absente, de 1,5 à 2 cm selon Llifle et de 0,9 à 2 cm selon Wikipédia"
+   ],
+   [
+    "Fleur",
+    "Nocturne, blanche, parfumée, en entonnoir étroit ; jusqu’à 7,5 cm de long selon Llifle, 8,5 cm selon Wikipédia ; floraison en été (selon Llifle)"
+   ],
+   [
+    "Fruit",
+    "En massue, blanc à crème, pointe parfois rosée, graines noires ; 3 cm au plus selon Llifle, 3 à 5 cm selon Wikipédia"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Minas Gerais (selon Llifle) ; Bahia et Mato Grosso également cités par Wikipédia",
+   "altitude": "500 à 1 000 m, parfois jusqu’à 1 350 m, selon Llifle ; 550 à 1 275 m selon Wikipédia",
+   "milieu": "Sol rocailleux, parmi les rochers et les herbes, souvent avec des broméliacées ou sous de petits arbustes (selon Llifle)",
+   "points": [
+    [
+     -44.0,
+     -18.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Ne supporte pas le froid : au moins 15 °C sur racines propres, 8 °C si greffé (selon Llifle).",
+   "eau": "Craint la pourriture sur racines propres ; ne supporte ni sécheresse totale prolongée ni excès d’eau par temps frais (selon Llifle).",
+   "sol": "Substrat cactus très drainant, à pH bas, sans calcaire ; rempotage mal supporté (selon Llifle).",
+   "expo": "Lumière vive, soleil filtré ou ombre l’après-midi, avec un peu de soleil direct (selon Llifle)."
+  },
+  "synonymes": "Cactus placentiformis Lehm. ; Echinocactus placentiformis (Lehm.) K.Schum. ; Melocactus placentiformis ; Discocactus lehmannii ; Discocactus alteolens ; Discocactus besleri ; Discocactus crystallophilus ; Discocactus insignis ; Discocactus latispinus ; Discocactus linkii ; Discocactus multicolorispinus ; Discocactus pseudolatispinus ; Discocactus pugionacanthus ; Discocactus pulvinicapitatus ; Discocactus tricornis",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Discocactus placentiformis",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1430/Discocactus_placentiformis"
+   },
+   {
+    "t": "Wikipédia (en) – Discocactus placentiformis",
+    "u": "https://en.wikipedia.org/wiki/Discocactus_placentiformis"
+   },
+   {
+    "t": "POWO – Discocactus placentiformis",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:129575-1"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
