@@ -138,5 +138,113 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "zehntneri",
+  "auteur": "(Britton & Rose) Luetzelburg 1923",
+  "ex_genre": "",
+  "couleur": "#9a4fa0",
+  "badges": [
+   "Céphalium rose",
+   "Caatinga"
+  ],
+  "resume": "Melocactus du nord-est du Brésil, globuleux à cylindrique, vert pâle souvent glauque, coiffé d’un long céphalium de laine blanche et de soies rose rougeâtre. Les petites fleurs pourpres, autofertiles, et les fruits en massue émergent du sommet du céphalium.",
+  "botanique": [
+   [
+    "Corps",
+    "Déprimé-globuleux à cylindrique, vert pâle à terne souvent glauque ; 10–50 cm de haut pour 9–25 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "10 à 16 (parfois 19), très aiguës"
+   ],
+   [
+    "Épines",
+    "1–4 centrales (parfois absentes) de 15–25 mm, relevées ; 7–11 radiales de 19–30 mm, recourbées vers l’arrière"
+   ],
+   [
+    "Céphalium",
+    "6–11 cm ou plus de long pour 6–10 cm de diamètre, formé de soies rose rougeâtre pâle et de laine blanche à crème"
+   ],
+   [
+    "Fleur",
+    "15–25 mm de long, pourpre, autofertile"
+   ],
+   [
+    "Fruit",
+    "En massue, blanc à lilas rosé, 12–20 mm de long"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-est du Brésil, dans la caatinga : Ceará, Rio Grande do Norte, Paraíba, Pernambuco, Alagoas, Sergipe, Bahia (Llifle ajoute le Maranhão et le Tocantins)",
+   "altitude": "200 à 1 000 m (Llifle)",
+   "milieu": "Caatinga, sur sol, sable ou roches variées (calcaire, gneiss-granite des inselbergs, grès, quartzite) ; souvent dans d’étroites fentes de rochers (Llifle, Cactus Art)",
+   "points": [
+    [
+     -39.5,
+     -5.5
+    ],
+    [
+     -36.5,
+     -5.8
+    ],
+    [
+     -36.8,
+     -7.1
+    ],
+    [
+     -37.5,
+     -8.5
+    ],
+    [
+     -36.7,
+     -9.5
+    ],
+    [
+     -37.5,
+     -10.7
+    ],
+    [
+     -41.0,
+     -11.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Garder au-dessus de 8–12 °C en permanence ; le froid cause de gros dégâts (Llifle, Cactus Art).",
+   "hiver": "Repos d’octobre à avril ; pas d’engrais en hiver (Llifle).",
+   "expo": "Lumière très vive, un peu moins que pour les cactus les plus désertiques (Llifle).",
+   "eau": "Arroser peu et laisser sécher ; environ une fois par mois en hiver (Llifle, Cactus Art) ; l’excès d’eau fait pourrir.",
+   "sol": "Substrat très drainant (Llifle, Cactus Art).",
+   "multi": "Semis uniquement, en février-mars, germination à 18–22 °C (Llifle, Cactus Art).",
+   "plus": [
+    "Croissance d’avril à octobre ; racines faibles, supporte mal le rempotage (Llifle)."
+   ]
+  },
+  "synonymes": "Cactus zehntneri Britton & Rose ; Melocactus giganteus Buining & Bredero ; M. macrodiscus Werderm. (selon Llifle)",
+  "classement": "Espèce répandue et abondante (Llifle). Cactus Art la mentionne à l’annexe II de la CITES. Llifle distingue notamment les sous-espèces canescens et arcuatispinus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Melocactus zehntneri",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20576/Cactus_zehntneri"
+   },
+   {
+    "t": "Cactus Art – Melocactus zehntneri",
+    "u": "https://www.cactus-art.biz/schede/MELOCACTUS/Melocactus_zehentneri/Melocactus_zehentneri/Melocactus_zehentneri.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Melocactus zehntneri",
+    "u": "https://en.wikipedia.org/wiki/Melocactus_zehntneri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

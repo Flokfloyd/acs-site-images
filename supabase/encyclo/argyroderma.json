@@ -98,5 +98,84 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Argyroderma",
+  "nom": "fissum",
+  "auteur": "(Haw.) L.Bolus 1929",
+  "ex_genre": "",
+  "couleur": "#c7377d",
+  "badges": [
+   "Doigts de pierre",
+   "Fleur magenta"
+  ],
+  "resume": "Mésembryanthème nain en touffes denses de paires de feuilles digitiformes bleu-vert à blanc-gris, parfois rougies au sommet. De grandes fleurs solitaires jaunes à magenta, à centre blanc, sortent de la fente entre les feuilles.",
+  "botanique": [
+   [
+    "Port",
+    "Vivace nain en touffe de moins de 20 cm de haut ; avec l’âge, jusqu’à 30 cm de diamètre, le centre se dégarnissant"
+   ],
+   [
+    "Feuilles",
+    "Une paire, digitiforme et demi-cylindrique, de 5–10 cm de long (jusqu’à 6 cm selon World of Succulents) pour 8–12 mm de large ; vert, bleu-vert à blanc-gris, souvent rougies à l’extrémité"
+   ],
+   [
+    "Fleur",
+    "Solitaire, de 3 à 4,5 cm de diamètre, jaune, rose, pourpre ou magenta à centre blanc, parfois rouge vif"
+   ],
+   [
+    "Fruit",
+    "Capsule à 12–18 loges"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Knersvlakte (Cap-Occidental), autour de Vanrhynsdorp (Llifle) ; de Vredendal à Vanrhynsdorp selon World of Succulents",
+   "altitude": "",
+   "milieu": "Plages de gravier de quartz blanc et sols plus profonds en bordure ; zone désertique à pluies d’hiver (Llifle, Wikipédia)",
+   "points": [
+    [
+     18.74,
+     -31.61
+    ],
+    [
+     18.5,
+     -31.67
+    ],
+    [
+     18.6,
+     -31.4
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C, davantage si le sol est sec, selon le clone (Llifle) ; World of Succulents : zones USDA 9b à 11b.",
+   "expo": "Plein soleil, mais frais et ombragé en été (Llifle).",
+   "eau": "Très peu en été, seulement si la plante se ride ; la pourriture est le risque principal (Llifle). Plus tolérant à l’excès d’eau que Lithops (Llifle).",
+   "sol": "Substrat minéral très drainant, plutôt acide (Llifle).",
+   "multi": "Semis (germination en 7 à 14 jours vers 21 °C) ou division ; les boutures s’enracinent difficilement (Llifle).",
+   "plus": [
+    "Culture jugée facile (Llifle)."
+   ]
+  },
+  "synonymes": "Mesembryanthemum fissum Haw. ; Llifle y rattache de nombreux noms (Argyroderma braunsii, A. brevipes, A. litorale, A. orientale, etc.)",
+  "classement": "Population stable (Llifle). Les sources divergent sur la saison de floraison (Llifle contradictoire ; World of Succulents : hiver) : non tranchée ici. Le genre est confiné au Knersvlakte (Wikipédia).",
+  "sources": [
+   {
+    "t": "Llifle – Argyroderma fissum",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/825/Argyroderma_fissum"
+   },
+   {
+    "t": "World of Succulents – Argyroderma fissum",
+    "u": "https://worldofsucculents.com/argyroderma-fissum/"
+   },
+   {
+    "t": "Wikipédia (en) – Argyroderma",
+    "u": "https://en.wikipedia.org/wiki/Argyroderma"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

@@ -841,5 +841,85 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Conophytum",
+  "nom": "ectypum",
+  "auteur": "N.E.Br. 1925",
+  "ex_genre": "",
+  "couleur": "#d8478a",
+  "badges": [
+   "Corps en cylindre",
+   "Fleur rose"
+  ],
+  "resume": "Petit conophytum formant des touffes de corps presque entièrement soudés, cylindriques ou en cône inversé, vert grisâtre à pourpre, souvent marqués de lignes sombres. Les fleurs, roses à pourpres (rarement jaunes ou blanches), s’ouvrent en automne.",
+  "botanique": [
+   [
+    "Corps",
+    "Presque totalement soudés, avec une très petite fente ; en cylindre ou cône inversé ; environ 8–10 mm de haut (jusqu’à 25 mm) pour 4–6 mm (jusqu’à 10 mm) de diamètre"
+   ],
+   [
+    "Surface",
+    "Vert grisâtre à pourpre, vert à brun-rouge selon les sources, avec des stries ou sillons vert foncé ; souvent recouverts de vieille peau blanche (World of Succulents)"
+   ],
+   [
+    "Fleur",
+    "8–10 mm de diamètre, rose pâle à pourpre, rarement jaune ou blanche ; étamines saillantes (Llifle) ; floraison d’automne (World of Succulents)"
+   ],
+   [
+    "Fruit",
+    "Capsule hygrochastique à 4–6 loges"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Namaqualand (Cap-Nord)",
+   "altitude": "",
+   "milieu": "Affleurements ou crevasses ombragées de quartz ou de granite, dans les champs de quartz blanc ; pluies surtout hivernales, étés longs et secs (Llifle)",
+   "points": [
+    [
+     17.9,
+     -29.6
+    ],
+    [
+     17.5,
+     -29.2
+    ],
+    [
+     18.1,
+     -30.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −2 °C selon Llifle ; World of Succulents indique plutôt 1,7 °C minimum (zones USDA 10b à 11b). Bonne ventilation.",
+   "hiver": "Plante hivernale : croissance de la fin de l’hiver à la fin du printemps (Llifle) ; World of Succulents : arrosage profond à l’automne.",
+   "expo": "Plein soleil ou ombre légère ; frais et ombragé en été (Llifle).",
+   "eau": "Très peu en été, régulier en saison de croissance (Llifle) ; protéger de l’humidité hivernale.",
+   "sol": "Substrat très drainant (Llifle, World of Succulents).",
+   "multi": "Semis ou boutures (Llifle).",
+   "plus": [
+    "Sensible aux cochenilles farineuses (Llifle)."
+   ]
+  },
+  "synonymes": "Conophytum chloratum Tischer ; C. limbatum N.E.Br. ; C. tischleri Schwantes ex H.Jacobsen (selon Llifle)",
+  "classement": "Espèce variable : Llifle retient les sous-espèces cruciatum, sulcatum, brownii et ignavum. La forme limbatum, à corps cunéiformes nettement carénés, est photographiée au sud d’Umdaus (Smale).",
+  "sources": [
+   {
+    "t": "Llifle – Conophytum ectypum",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/25993/Conophytum_ectypum"
+   },
+   {
+    "t": "World of Succulents – Conophytum ectypum",
+    "u": "https://worldofsucculents.com/conophytum-ectypum/"
+   },
+   {
+    "t": "Smale – Conophytum ectypum (forme limbatum)",
+    "u": "https://smale-conophytum.co.uk/G4_Conophytum/G4_Cono_ectypum.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

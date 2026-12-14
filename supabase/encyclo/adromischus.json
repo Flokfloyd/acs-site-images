@@ -63,5 +63,81 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Adromischus",
+  "nom": "cooperi",
+  "auteur": "(Baker) A.Berger 1930",
+  "ex_genre": "",
+  "couleur": "#d98fa8",
+  "badges": [
+   "Œufs de pluvier",
+   "Feuilles tachetées"
+  ],
+  "resume": "Petit crassulacée buissonnant aux feuilles dodues, gris-vert à bleutées, ornées de grandes taches pourpres sur la face supérieure et à marge blanche cornée, souvent ondulée. Des tiges florales fines portent en été des fleurs tubulaires vert et rouge à lobes roses.",
+  "botanique": [
+   [
+    "Port",
+    "Vivace nain très ramifié, de 2 à 10 cm de haut selon les sources, environ 15 cm d’étalement ; tiges courtes, brun-gris, parfois à racines aériennes"
+   ],
+   [
+    "Feuilles",
+    "Charnues, brillantes, de 2,5–5 cm, rétrécies vers la base, à extrémité ondulée ; gris-vert à bleutées, grandes taches pourpres, marge blanche et cornée"
+   ],
+   [
+    "Inflorescence",
+    "Tige de 35 cm ou plus"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, verte et rouge, à lobes roses ou pourpres bordés de blanc ; floraison estivale"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, Cap-Oriental (localités citées par Llifle : Soutvlei au nord de Grahamstown, monts Zuurberg)",
+   "altitude": "",
+   "milieu": "Fourrés succulents du Cap-Oriental (Llifle)",
+   "points": [
+    [
+     26.5,
+     -33.3
+    ],
+    [
+     25.8,
+     -33.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Sources divergentes : Llifle donne un minimum de 5 °C avec de brèves tolérances jusqu’à −7 °C ; Wikipédia, des baisses brèves à −2 °C ; World of Succulents, les zones USDA 9b à 11b.",
+   "hiver": "Garder au sec en hiver pour mieux supporter le froid (Llifle).",
+   "expo": "Mi-ombre selon Llifle, plein soleil selon World of Succulents ; atmosphère très sèche (Llifle).",
+   "eau": "Laisser sécher entre deux arrosages ; arroser surtout au printemps et à l’automne (Llifle, World of Succulents).",
+   "sol": "Substrat drainant et grossier (Llifle, World of Succulents).",
+   "multi": "Boutures de feuilles ou de tiges ; le semis est rare (Llifle).",
+   "plus": [
+    "Sensible à la pourriture de la base ou des hampes sèches, et aux cochenilles farineuses (Llifle)."
+   ]
+  },
+  "synonymes": "Cotyledon cooperi Baker ; Echeveria cooperi (Baker) Otto ; Adromischus festivus C.A.Sm. ; A. halesowensis Uitewaal ; A. pachylophus C.A.Sm. (selon Llifle)",
+  "classement": "Préoccupation mineure (UICN 3.1, selon Wikipédia). Llifle rappelle qu’on le confond souvent avec A. festivus, à petites feuilles demi-cylindriques mouchetées de rouge.",
+  "sources": [
+   {
+    "t": "Llifle – Adromischus cooperi",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Crassulaceae/27469/Cotyledon_cooperi"
+   },
+   {
+    "t": "Wikipédia (en) – Adromischus cooperi",
+    "u": "https://en.wikipedia.org/wiki/Adromischus_cooperi"
+   },
+   {
+    "t": "World of Succulents – Adromischus cooperi",
+    "u": "https://worldofsucculents.com/adromischus-cooperi-plover-eggs-plant/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

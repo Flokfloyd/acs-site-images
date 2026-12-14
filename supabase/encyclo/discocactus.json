@@ -1,0 +1,84 @@
+[
+ {
+  "genre": "Discocactus",
+  "nom": "horstii",
+  "auteur": "Buining & Brederoo ex Buining 1973",
+  "ex_genre": "",
+  "couleur": "#f2efe4",
+  "badges": [
+   "Nocturne parfumé",
+   "Cité en CITES I"
+  ],
+  "resume": "Petit cactus globuleux brun foncé à épines peignées, qui forme un céphalium blanchâtre à brun clair d’où sortent en été de grandes fleurs nocturnes très parfumées. Endémique d’une petite zone du nord du Minas Gerais, il est difficile à cultiver et souvent greffé.",
+  "botanique": [
+   [
+    "Corps",
+    "Globuleux, solitaire, de 5–6 cm de diamètre (jusqu’à 8 cm en culture) ; épiderme vert chez le jeune, puis brun-rouge foncé à presque noir"
+   ],
+   [
+    "Côtes",
+    "12 à 20 (22), étroites, régulières, non tuberculées ; 12–14 aréoles par côte sur les plantes à céphalium"
+   ],
+   [
+    "Épines",
+    "8–10 radiales claires, de 2–4 mm, recourbées en peigne"
+   ],
+   [
+    "Fleur",
+    "Nocturne, très parfumée, d’environ 7,5 cm de long sur 6 cm de diamètre, issue du céphalium garni de laine blanchâtre à brun clair et de soies ; floraison estivale abondante ; couleur des pétales non précisée par les sources lues"
+   ],
+   [
+    "Fruit",
+    "Blanc"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil, nord du Minas Gerais : serra do Barão, au nord-ouest de Grão Mogol",
+   "altitude": "800 à 1 200 m (Llifle) ; environ 1 000 m (Cactus Art)",
+   "milieu": "Campo rupestre, dans le gravier et le sable quartzitiques sous les arbustes (Llifle)",
+   "points": [
+    [
+     -42.95,
+     -16.55
+    ],
+    [
+     -43.0,
+     -16.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Sensible au gel : plus de 15 °C sur ses propres racines, 8 °C si greffé (Llifle, Cactus Art) ; BCSS parle d’un minimum de 17 °C.",
+   "expo": "Plein soleil ou ombre de l’après-midi (Llifle).",
+   "eau": "Ne supporte pas une sécheresse prolongée, mais l’excès d’eau le fait pourrir (Llifle).",
+   "multi": "Semis ou greffage ; les jeunes semis sont généralement greffés car ils poussent lentement et pourrissent facilement (Llifle).",
+   "plus": [
+    "Culture difficile ; supporte mal le rempotage et met longtemps à s’établir (Llifle)."
+   ]
+  },
+  "synonymes": "Discocactus woutersianus Bredero & M.van de Broek (hybride naturel avec D. insignis, selon Llifle) ; formes horticoles cristata et variegata",
+  "classement": "Llifle : aire d’occurrence de moins de 100 km², connu de trois localités, populations aujourd’hui stables et protégées dans le parc national de Grão Mogol ; elles ont été réduites par la récolte commerciale et l’extraction du quartz. Cactus Art le mentionne à l’annexe I de la CITES.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Discocactus horstii",
+    "u": "https://llifle.net/Encyclopedia/CACTI/Family/Cactaceae/21884/Discocactus_horstii"
+   },
+   {
+    "t": "Cactus Art – Discocactus horstii",
+    "u": "https://www.cactus-art.biz/schede/DISCOCACTUS/Discocactus_horstii/Discocactus_horstii/Discocactus_horstii.htm"
+   },
+   {
+    "t": "BCSS – Discocactus horstii",
+    "u": "https://bcss.org.uk/discocactus-horstii/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

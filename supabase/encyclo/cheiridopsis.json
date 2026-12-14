@@ -103,5 +103,85 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Cheiridopsis",
+  "nom": "denticulata",
+  "auteur": "(Haw.) N.E.Br. 1926",
+  "ex_genre": "",
+  "couleur": "#f3e6a8",
+  "badges": [
+   "Griffes de homard",
+   "Fleur jaune pâle"
+  ],
+  "resume": "Mésembryanthème en coussin compact, à feuilles gris-blanc réunies en paires dressées, dont certaines ont la carène dentée. De grandes fleurs jaune pâle à crème, souvent teintées de violet, s’ouvrent l’après-midi à la fin de l’hiver.",
+  "botanique": [
+   [
+    "Port",
+    "Coussin vivace jusqu’à 10 cm de haut et environ 30 cm de large"
+   ],
+   [
+    "Feuilles",
+    "Opposées, en 1 à 2 (parfois 3) paires dressées sur de courtes branches à ras du sol ; jusqu’à 6,5 cm de long sur 1 cm de large, gris-blanc ; carène dentée sur une partie au moins des feuilles"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 8 cm de diamètre, crème à jaune pâle (jaune, orange ou blanche selon PlantZAfrica), souvent violette à rouge à l’extérieur et au bout des pétales ; s’ouvre l’après-midi ; pollinisée par des abeilles"
+   ],
+   [
+    "Cycle",
+    "Floraison à la fin de l’hiver ; repos estival sans dessèchement jusqu’à la souche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (Namaqualand et Richtersveld, Cap-Nord, jusqu’au nord du Cap-Occidental) et sud de la Namibie jusqu’à Lüderitz ; plus forte concentration près de Stinkpot et Platbakkies",
+   "altitude": "Environ 300 m (Llifle)",
+   "milieu": "Petits peuplements presque purs sur plaines sableuses, souvent dans des lits de rivières asséchés, sur gneiss et granite ; régions à pluies d’hiver (100–200 mm par an, Llifle)",
+   "points": [
+    [
+     18.0,
+     -30.0
+    ],
+    [
+     17.0,
+     -28.3
+    ],
+    [
+     15.15,
+     -26.65
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Gel léger toléré jusqu’à environ −5 °C si le sol est sec ; zones USDA 9A à 11 (Llifle).",
+   "hiver": "Plante hivernale, en repos l’été (Llifle, PlantZAfrica).",
+   "expo": "Plein soleil ou ombre légère en hiver ; frais et ombragé en été (Llifle).",
+   "eau": "Très peu en été, davantage à l’automne et au printemps ; un manque d’eau en saison de croissance est aussi nuisible (Llifle).",
+   "sol": "Sol sableux, minéral, très bien drainé ; sensible à l’excès de potassium (Llifle).",
+   "multi": "Semis à l’automne (graines trempées 24 h, recouvertes d’environ 1 mm de sable, germination en 7 à 14 jours) (PlantZAfrica, Llifle).",
+   "plus": [
+    "Culture jugée facile (PlantZAfrica) ; sujette à la pourriture des racines (Llifle)."
+   ]
+  },
+  "synonymes": "Mesembryanthemum denticulatum Haw. ; Cheiridopsis candidissima (Haw.) N.E.Br. ; C. inconspicua N.E.Br. ; C. littlewoodii L.Bolus ; C. macrophylla L.Bolus ; C. vanheerdei L.Bolus (selon Llifle)",
+  "classement": "Préoccupation mineure (PlantZAfrica).",
+  "sources": [
+   {
+    "t": "Llifle – Cheiridopsis denticulata",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/26280/Cheiridopsis_denticulata"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Cheiridopsis denticulata",
+    "u": "https://pza.sanbi.org/node/9911"
+   },
+   {
+    "t": "Wikipédia (en) – Cheiridopsis denticulata",
+    "u": "https://en.wikipedia.org/wiki/Cheiridopsis_denticulata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

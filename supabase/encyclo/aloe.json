@@ -216,5 +216,97 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aloe",
+  "nom": "striata",
+  "auteur": "Haw. 1804",
+  "ex_genre": "",
+  "couleur": "#e8583c",
+  "badges": [
+   "Aloès corail",
+   "Sans épines"
+  ],
+  "resume": "Aloès sans tige, à grande rosette de feuilles charnues bleu-vert finement rayées, dont la marge lisse est rosée et sans dents. Les inflorescences aplaties portent des fleurs rouge corail en hiver, très visitées par les oiseaux nectarivores.",
+  "botanique": [
+   [
+    "Port",
+    "Rosette le plus souvent solitaire, sans tige, d’environ 25 cm de haut pour 45 cm de diamètre ; peut atteindre 1 m de diamètre, et les vieux sujets forment parfois un court tronc"
+   ],
+   [
+    "Feuilles",
+    "5–20 × 20–50 cm, très charnues, étalées, lisses, bleu-vert argenté, à fines lignes gris-vert longitudinales ; marge rose-orangé, incurvée, sans épines ; elles rougissent par forte chaleur et rosissent par temps froid"
+   ],
+   [
+    "Inflorescence",
+    "Haute, aplatie au sommet et très ramifiée, d’environ 60 × 60 cm"
+   ],
+   [
+    "Fleur",
+    "Rouge corail ; floraison de l’hiver à la mi-printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : largement répandu dans les provinces du Cap-Oriental et du Cap-Occidental (PlantZAfrica y ajoute le Cap-Nord), en bord de mer comme dans le Karoo plus sec de l’intérieur",
+   "altitude": "",
+   "milieu": "Sols pierreux de pentes rocailleuses, en zones arides proches de la côte et dans le Karoo intérieur, en grandes colonies",
+   "points": [
+    [
+     26.0,
+     -33.0
+    ],
+    [
+     25.0,
+     -33.4
+    ],
+    [
+     22.5,
+     -32.9
+    ],
+    [
+     20.5,
+     -33.6
+    ],
+    [
+     19.0,
+     -33.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −5 °C selon Llifle ; PlantZAfrica indique qu’elle supporte gel intense et sécheresse prolongée. RHS : H1C, abri hivernal nécessaire sous climat britannique (minimum 5–10 °C).",
+   "hiver": "Plutôt hivernale ; un repos frais (environ 5–10 °C) en hiver aide la floraison (Llifle).",
+   "expo": "Plein soleil, en évitant le soleil d’été de l’après-midi et la chaleur réfléchie (Llifle).",
+   "eau": "Arrosages suffisants mais sans excès (Llifle, PlantZAfrica).",
+   "sol": "Sol bien drainé, sableux ou limoneux, pH neutre (PlantZAfrica).",
+   "multi": "Semis de graines fraîches, qui germent facilement (environ 18 °C) ; floraison en 3 à 4 ans (Llifle).",
+   "plus": [
+    "Sensible à la cochenille blanche, au charançon et à la rouille de l’aloès (Llifle, PlantZAfrica)."
+   ]
+  },
+  "synonymes": "Aloe albocincta Haw. ; A. hanburiana Naudin ; A. paniculata Jacq. ; A. striata var. oligospila Baker (selon Llifle)",
+  "classement": "Préoccupation mineure (UICN 3.1, évaluation 2016, selon Wikipédia). Deux sous-espèces rares en culture : karasbergensis (plus grande, à feuilles plus longues) et komaggasensis. Llifle signale que les plantes de jardin hybrident souvent avec d’autres aloès ; ces hybrides ressemblent à l’espèce mais ont en général des feuilles épineuses sur les bords.",
+  "sources": [
+   {
+    "t": "Llifle – Aloe striata",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aloaceae/685/Aloe_striata"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Aloe striata",
+    "u": "https://pza.sanbi.org/node/9733"
+   },
+   {
+    "t": "Wikipédia (en) – Aloe striata",
+    "u": "https://en.wikipedia.org/wiki/Aloe_striata"
+   },
+   {
+    "t": "RHS – Aloe striata",
+    "u": "https://www.rhs.org.uk/plants/975/wd/details"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

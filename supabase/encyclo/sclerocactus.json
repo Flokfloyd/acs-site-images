@@ -1,0 +1,84 @@
+[
+ {
+  "genre": "Sclerocactus",
+  "nom": "polyancistrus",
+  "auteur": "(Engelm. & Bigelow) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#c0357f",
+  "badges": [
+   "Hameçons rouges",
+   "Mojave"
+  ],
+  "resume": "Cactus cylindrique du désert de Mojave, dont les aréoles très épineuses portent des épines centrales rouges à pointe en crochet et d’autres blanches, plates et très longues. De grandes fleurs rose-pourpre à magenta, parfumées, s’ouvrent au printemps.",
+  "botanique": [
+   [
+    "Tige",
+    "Cylindrique, simple ou en groupe, de 10–40 cm de haut pour 5–9 cm de large ; 13 à 17 côtes"
+   ],
+   [
+    "Épines",
+    "Si denses qu’elles masquent la tige ; 10–18 radiales blanches et plates de 20–50 mm ; 6–8 centrales latérales et inférieures rouges à brun rougeâtre, de 30–100 mm, certaines à crochet ; en général 3 centrales supérieures blanches, plates, de 37–130 mm"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, de 5–10 cm de long, rose-pourpre à magenta (rarement blanche), à odeur épicée ; floraison d’avril à juin"
+   ],
+   [
+    "Fruit",
+    "En tonnelet, de 22–50 mm, vert, brun clair ou rouge, sec à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Désert de Mojave en Californie et sud du Great Basin au Nevada (États-Unis)",
+   "altitude": "500 à 2 500 m",
+   "milieu": "Sols alluviaux rocailleux, souvent alcalins, matorral désertique du Mojave ; forêts claires de yuccas arborescents (Joshua tree)",
+   "points": [
+    [
+     -116.9,
+     36.5
+    ],
+    [
+     -117.02,
+     34.9
+    ],
+    [
+     -115.5,
+     36.2
+    ],
+    [
+     -116.0,
+     35.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Echinocactus polyancistrus Engelm. & J.M.Bigelow ; Pediocactus polyancistrus (Engelm. & J.M.Bigelow) Arp ; Ferocactus polyancistrus (Engelm. & J.M.Bigelow) N.P.Taylor (selon POWO)",
+  "classement": "Noms anglais cités par Wikipédia : Mohave fishhook cactus, redspined fishhook cactus. Wikipédia : préoccupation mineure (UICN, 2010) ; NatureServe : vulnérable (G3).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Flora of North America via SEINet – Sclerocactus polyancistrus",
+    "u": "https://biokic3.rc.asu.edu/seinet/ecoflora/portal/taxa/index.php?tid=100585"
+   },
+   {
+    "t": "Wikipédia (en) – Sclerocactus polyancistrus",
+    "u": "https://en.wikipedia.org/wiki/Sclerocactus_polyancistrus"
+   },
+   {
+    "t": "American Southwest – Sclerocactus polyancistrus",
+    "u": "https://americansouthwest.net/plants/cacti/sclerocactus-polyancistrus.html"
+   },
+   {
+    "t": "POWO – Sclerocactus polyancistrus",
+    "u": "https://powo.science.kew.org/taxon/230770-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

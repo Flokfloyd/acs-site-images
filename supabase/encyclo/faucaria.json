@@ -103,5 +103,85 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Faucaria",
+  "nom": "bosscheana",
+  "auteur": "(A.Berger) Schwantes 1926",
+  "ex_genre": "",
+  "couleur": "#f0c419",
+  "badges": [
+   "Mâchoires de tigre",
+   "Fleur jaune"
+  ],
+  "resume": "Faucaria à feuilles vert luisant en forme de pirogue, bordées d’une marge cornée blanche portant zéro à trois dents. Les grandes fleurs jaunes s’ouvrent en milieu de journée à la fin de l’automne et en hiver.",
+  "botanique": [
+   [
+    "Port",
+    "Petite plante en rosettes, d’environ 5 cm de haut (World of Succulents)"
+   ],
+   [
+    "Feuilles",
+    "Triangulaires à lancéolées, de 3 à 4 cm de long, vert pâle à gris-vert ; marge blanche cornée avec 0 à 3 dents assez grandes ; plus petites, plus étroites et sans marques que chez les autres Faucaria (Llifle)"
+   ],
+   [
+    "Fleur",
+    "Jaune vif, de 3 à 5 cm de diamètre ; s’ouvre en plein soleil vers midi et se referme en fin d’après-midi ; floraison de la fin de l’automne à l’hiver"
+   ],
+   [
+    "Précocité",
+    "Floraison souvent dès l’âge de deux ans (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Oriental (World of Succulents, Desert-Tropicals) ; Wikipédia ajoute le Cap-Occidental",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     26.0,
+     -33.0
+    ],
+    [
+     25.5,
+     -32.7
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte un court épisode de gel léger (Llifle) ; World of Succulents : zones USDA 9b à 11b.",
+   "hiver": "Très sec en hiver, arroser juste assez pour éviter le flétrissement (Llifle).",
+   "expo": "Plein soleil à ombre légère (Llifle) ; ombre partielle en cas de forte chaleur (World of Succulents).",
+   "eau": "Arroser en saison de croissance et laisser bien sécher entre deux arrosages ; tolère un peu d’excès (Llifle).",
+   "sol": "Sol bien drainé (Llifle).",
+   "multi": "Semis facile (7 à 14 jours vers 21 °C) ; boutures difficiles à enraciner (Llifle).",
+   "plus": [
+    "Croissance surtout au printemps et à l’automne (World of Succulents)."
+   ]
+  },
+  "synonymes": "Mesembryanthemum bosscheanum A.Berger ; Faucaria albidens N.E.Br. ; F. haagei Tischer ; F. kendrewensis L.Bolus ; F. paucidens N.E.Br. ; F. peersii L.Bolus (selon Llifle)",
+  "classement": "Llifle précise que plusieurs variétés ont été décrites mais que leur statut reste incertain. Bonne plante pour débutant.",
+  "sources": [
+   {
+    "t": "Llifle – Faucaria bosscheana",
+    "u": "https://www.llifle.net/Encyclopedia/SUCCULENTS/Family/Aizoaceae/17876/Faucaria_bosscheana"
+   },
+   {
+    "t": "World of Succulents – Faucaria bosscheana",
+    "u": "https://worldofsucculents.com/faucaria-bosscheana/"
+   },
+   {
+    "t": "Desert-Tropicals – Faucaria bosscheana",
+    "u": "https://desert-tropicals.com/Plants/Aizoaceae/Faucaria_bosscheana.html"
+   },
+   {
+    "t": "Wikipédia (en) – Faucaria bosscheana",
+    "u": "https://en.wikipedia.org/wiki/Faucaria_bosscheana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

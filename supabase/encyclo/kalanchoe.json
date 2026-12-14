@@ -152,5 +152,97 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Kalanchoe",
+  "nom": "luciae",
+  "auteur": "Raym.-Hamet 1908",
+  "ex_genre": "",
+  "couleur": "#e6e4b8",
+  "badges": [
+   "Rosette en palettes",
+   "Rougit au froid"
+  ],
+  "resume": "Rosette de grandes feuilles arrondies, épaisses, gris-vert à pruine grise et bordées de rouge au froid. Une haute hampe porte au début du printemps des fleurs tubulaires blanchâtres à jaune pâle, parfumées.",
+  "botanique": [
+   [
+    "Port",
+    "Rosette solitaire ou en touffe d’environ 60 cm de large, issue d’une souche un peu renflée ; hampe florale de 0,5 à 2,5 m (le plus souvent 1 à 1,5 m)"
+   ],
+   [
+    "Feuilles",
+    "Arrondies à obovales, charnues, de 6–18 cm de long sur 5,5–15 cm de large à la base, gris-vert à vert jaunâtre avec une pruine grise ; marge teintée de rouge, davantage par nuits fraîches"
+   ],
+   [
+    "Inflorescence",
+    "Thyrse étroit, en panicule, de 30–60 cm de long, couvert d’une poudre blanche"
+   ],
+   [
+    "Fleur",
+    "Tube de corolle de 6–10 mm, blanc à jaune verdâtre pâle ; floraison de la fin de l’hiver au début de l’été selon les sources (PlantZAfrica : février à juin)"
+   ],
+   [
+    "Après la floraison",
+    "La rosette meurt souvent après avoir fleuri mais laisse de nombreux rejets à la base (RHS)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (escarpement du Limpopo et du Mpumalanga, nord-est du KwaZulu-Natal), Eswatini (Swaziland) ; Llifle l’indique aussi vers le nord jusqu’au Zimbabwe et au Mozambique",
+   "altitude": "",
+   "milieu": "Prairie et bushveld, sites rocheux, pentes exposées et sommets ; pentes granitiques en bois ou savane (Llifle)",
+   "points": [
+    [
+     30.0,
+     -25.3
+    ],
+    [
+     30.3,
+     -24.6
+    ],
+    [
+     29.5,
+     -24.0
+    ],
+    [
+     31.2,
+     -26.5
+    ],
+    [
+     31.9,
+     -27.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte brièvement environ −2 °C (Llifle) ; gel léger à moyen toléré, gel sévère brûle les feuilles (PlantZAfrica). RHS : H1B, protection hivernale en climat britannique.",
+   "hiver": "Plutôt au sec en hiver (Llifle) ; les feuilles rougissent complètement avec des nuits fraîches.",
+   "expo": "Plein soleil à mi-ombre, endroit chaud et aéré (Llifle) ; RHS conseille de protéger du soleil brûlant d’été.",
+   "eau": "Arrosages modérés à l’automne et au printemps, copieux en été puis laisser sécher ; l’excès d’eau est la première cause d’échec (Llifle).",
+   "sol": "Substrat très drainant et pauvre, avec sable, pierre ponce ou lave (Llifle).",
+   "multi": "Rejets de la base ou boutures de feuilles ; les feuilles tombées s’enracinent facilement (Llifle).",
+   "plus": [
+    "Pucerons et cochenilles farineuses possibles (Llifle) ; plante toxique pour les moutons (PlantZAfrica)."
+   ]
+  },
+  "synonymes": "Kalanchoe albiflora H.M.L.Forbes ; K. aleurodes Stearn (selon Llifle)",
+  "classement": "Préoccupation mineure (PlantZAfrica). Souvent confondu avec Kalanchoe thyrsiflora (Llifle). Sous-espèce montana, plus petite (moins de 1 m, tige glanduleuse-poilue).",
+  "sources": [
+   {
+    "t": "Llifle – Kalanchoe luciae",
+    "u": "https://llifle.net/Encyclopedia/SUCCULENTS/Family/Crassulaceae/11604/Kalanchoe_luciae"
+   },
+   {
+    "t": "PlantZAfrica (SANBI) – Kalanchoe luciae",
+    "u": "https://pza.sanbi.org/node/10454"
+   },
+   {
+    "t": "RHS – Kalanchoe luciae",
+    "u": "https://www.rhs.org.uk/Plants/327526/Kalanchoe-luciae/Details"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
