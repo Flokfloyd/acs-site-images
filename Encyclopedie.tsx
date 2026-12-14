@@ -408,7 +408,6 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                         {bloc("Culture", <>
                         {(c.plus || []).map((x) => <p key={x} style={{ margin: "0 0 8px", fontWeight: 500, fontSize: 15 }}>{x}</p>)}
                         {rub([["Exposition", c.expo || CG.expo, !!c.expo], ["Arrosage", c.eau || CG.eau, !!c.eau], ["Hiver", c.hiver || CG.hiver, !!c.hiver], ["Substrat", c.sol || CG.sol, !!c.sol], ["Engrais", c.engrais || CG.engrais, !!c.engrais], ["Multiplication", c.multi || CG.multi, !!c.multi], ["Froid", c.froid]])}
-                        <div style={{ marginTop: 12, padding: "10px 12px", border: `1px solid ${vert}`, fontSize: 13.5, lineHeight: 1.55 }}><b style={{ color: vert }}>En Bretagne</b> · {BZH}</div>
                     </>)}
                         {!uneCol && sources(f.sources)}
                     </div>
