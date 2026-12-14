@@ -261,6 +261,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
         const l = [...vus.values()]
         return l.sort((a, b) => (b.f ? 1 : 0) - (a.f ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"))
     }, [genre, fiches])
+    const especesTriees = React.useMemo(() => (qEsp.trim() ? [...especes].sort((a, b) => sansAccent(a.nom).localeCompare(sansAccent(b.nom), "fr")) : especes), [especes, qEsp])
     const choisie = esp ? especes.find((x) => sansAccent(x.nom) === sansAccent(epithete(esp))) : null
     const nomComplet = choisie ? `${genre} ${choisie.nom}` : null
     const inat = useInatEspece(nomComplet)
@@ -277,7 +278,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     }
 
     const qq = sansAccent(q.trim())
-    const sugg = qq ? GENRES.filter((x) => sansAccent(x.n).startsWith(qq) || sansAccent(x.n).includes(qq)).slice(0, 8) : []
+    const sugg = qq ? GENRES.filter((x) => sansAccent(x.n).includes(qq)).sort((a, b) => sansAccent(a.n).localeCompare(sansAccent(b.n), "fr")).slice(0, 8) : []
     const allerGenre = (n: string | null) => { setGenre(n); setEsp(null); setQ(""); setSuggOuv(false); setQEsp(""); haut.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }) }
     const ouvrirEsp = (n: string) => { setEsp(n); if (etroit) setTimeout(() => ficheRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 30) }
 
@@ -320,7 +321,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
             <p style={{ margin: 0, padding: "10px 14px", fontSize: 12, lineHeight: 1.5, opacity: 0.75, borderBottom: `1px solid ${trait}` }}>{fiches === null ? "Chargement des fiches…" : `${especes.filter((x) => x.f).length} fiche${especes.filter((x) => x.f).length > 1 ? "s" : ""} détaillée${especes.filter((x) => x.f).length > 1 ? "s" : ""} sur ${especes.length}.`} Le carré donne la couleur de la fleur, la coche les espèces de votre collection.</p>
             {especes.length > 14 && <div style={{ padding: "8px 10px", borderBottom: `1px solid ${trait}` }}><input value={qEsp} onChange={(e) => setQEsp(e.target.value)} placeholder="Chercher une espèce" aria-label="Chercher une espèce" style={{ width: "100%", boxSizing: "border-box", fontFamily: sans, fontSize: 16, padding: "7px 10px", border: `1px solid ${trait2}`, background: champFond, color: encre, borderRadius: 0 }} /></div>}
             <div style={{ maxHeight: etroit ? 320 : 620, overflowY: "auto" }}>
-                {especes.filter((x) => !qe || sansAccent(x.nom).includes(qe)).map((x) => {
+                {especesTriees.filter((x) => !qe || sansAccent(x.nom).includes(qe)).map((x) => {
                     const actif = choisie?.nom === x.nom, mien = possede(mes, genre, x.nom)
                     return (
                         <button key={x.nom} onClick={() => ouvrirEsp(x.nom)} aria-current={actif}

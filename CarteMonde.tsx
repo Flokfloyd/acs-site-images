@@ -1343,7 +1343,7 @@ function useInat(nom: string | null) {
         ;(async () => {
             try {
                 const t = await (await fetch(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(nom)}&rank=genus&per_page=10&locale=fr`)).json()
-                const tx = (t.results || []).find((r) => r.name === nom && r.iconic_taxon_name === "Plantae") || (t.results || []).find((r) => r.name === nom)
+                const tx = (t.results || []).find((r) => r.name === nom && r.iconic_taxon_name === "Plantae") 
                 if (!tx) { cache.set(nom, "absent"); if (!fini) maj((x) => x + 1); return }
                 const o = await (await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tx.id}&quality_grade=research&captive=false&geo=true&per_page=200&order_by=votes`)).json()
                 const pts = (o.results || []).map((r) => r.geojson?.coordinates).filter(Boolean)
@@ -1673,7 +1673,7 @@ export default function CarteMonde(props) {
             {suggOuv && qq && (
                 <div className="acs-defil" style={{ position: "absolute", left: 0, right: 0, top: "100%", zIndex: 5, background: carteFond, border: `1px solid var(--cl-rgba-29-22-18-0p3, rgba(29,22,18,0.3))`, borderTop: "none", maxHeight: 280, overflowY: "auto", boxShadow: "0 10px 24px rgba(29,22,18,0.12)" }}>
                     {visibles.length === 0 && <div style={{ fontFamily: sans, fontSize: 14, padding: "10px 14px", opacity: 0.65 }}>Aucun genre trouvé.</div>}
-                    {visibles.slice(0, 12).map((x) => (
+                    {[...visibles].sort((a, b) => sansAccent(a.n).localeCompare(sansAccent(b.n), "fr")).slice(0, 12).map((x) => (
                         <button key={x.n} onMouseDown={(e) => e.preventDefault()} onClick={() => { choisir(x.n); ficheRef.current?.scrollIntoView?.({ behavior: "smooth", block: "nearest" }) }}
                             style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", justifyContent: "space-between", gap: 12, width: "100%", padding: "9px 14px", borderBottom: `1px solid ${trait}` }}>
                             <span style={{ fontFamily: serif, fontStyle: "italic", fontSize: 16, color: encre }}>{x.n}{(() => { const e = !sansAccent(x.n).includes(qq) && espTrouvee(x); return e ? " " + e : "" })()}</span>
