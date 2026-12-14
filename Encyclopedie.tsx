@@ -206,6 +206,7 @@ function CarteEspece({ pts, obs, encre, vert, o }: { pts: [number, number][]; ob
 
 // nombre de fiches détaillées publiées par genre (page d'entrée)
 let cacheNb: Record<string, number> | null = null
+const nomsFiches: Record<string, string[]> = {} // noms des espèces ayant une fiche, par genre (pour compter les espèces comme dans la page du genre)
 function useNbFiches() {
     const [nb, setNb] = React.useState<Record<string, number> | null>(cacheNb)
     React.useEffect(() => {
@@ -214,9 +215,9 @@ function useNbFiches() {
         ;(async () => {
             const t: Record<string, number> = {}
             for (let i = 0; ; i += 1000) {
-                const { data, error } = await c.from("fiches_especes").select("genre").eq("publie", true).range(i, i + 999)
+                const { data, error } = await c.from("fiches_especes").select("genre,nom").eq("publie", true).range(i, i + 999)
                 if (error || !data) break
-                for (const r of data as any[]) t[r.genre] = (t[r.genre] || 0) + 1
+                for (const r of data as any[]) { t[r.genre] = (t[r.genre] || 0) + 1; (nomsFiches[r.genre] ||= []).push(r.nom) }
                 if (data.length < 1000) break
             }
             cacheNb = t; setNb(t)
@@ -457,7 +458,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                             <div key={x.n} style={{ border: `1px solid ${trait}`, background: fondFiche, padding: "12px 14px", display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
                                 <button onClick={() => allerGenre(x.n)} style={{ all: "unset", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
                                     <span style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: 20, lineHeight: 1.15 }}>{x.n}</span>
-                                    <span style={{ fontSize: 11.5, fontWeight: 600, whiteSpace: "nowrap" }}>{(() => { const ne = LODE[x.n]?.[3] ? LODE[x.n][3].split("|").length : AUTRES[x.n] ? AUTRES[x.n][1].split("|").length : 0; return <><span style={{ opacity: 0.5 }}>{ne ? `${ne} espèce${ne > 1 ? "s" : ""}` : x.c === "Succulentes" ? famille(x.n) || "Succulente" : x.c}</span>{n ? <span style={{ color: vert }}>{` · ${n} fiche${n > 1 ? "s" : ""}`}</span> : null}</> })()}</span>
+                                    <span style={{ fontSize: 11.5, fontWeight: 600, whiteSpace: "nowrap" }}>{(() => { const l = LODE[x.n]?.[3] ? LODE[x.n][3].split("|") : AUTRES[x.n] ? AUTRES[x.n][1].split("|") : []; const ne = new Set([...l.map((v) => sansAccent(epithete(v))), ...(nomsFiches[x.n] || []).map((v) => sansAccent(v))]).size; return <><span style={{ opacity: 0.5 }}>{ne ? `${ne} espèce${ne > 1 ? "s" : ""}` : x.c === "Succulentes" ? famille(x.n) || "Succulente" : x.c}</span>{n ? <span style={{ color: vert }}>{` · ${n} fiche${n > 1 ? "s" : ""}`}</span> : null}</> })()}</span>
                                 </button>
                                 {textes[x.n]?.court || x.note ? <button onClick={() => allerGenre(x.n)} style={{ all: "unset", cursor: "pointer", fontSize: 13.5, lineHeight: 1.5, opacity: 0.85, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" } as any}>{textes[x.n]?.court || x.note}</button> : null}
                                 <div style={{ display: "flex", gap: 16, marginTop: "auto", paddingTop: 4, fontSize: 12.5, fontWeight: 500 }}>
