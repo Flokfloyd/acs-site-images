@@ -308,5 +308,101 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aloe",
+  "nom": "humilis",
+  "auteur": "(L.) Mill. 1771",
+  "ex_genre": "",
+  "couleur": "#e8532b",
+  "badges": [
+   "Aloès nain",
+   "Cap, Afrique du Sud"
+  ],
+  "resume": "Petit aloès sud-africain à rosettes serrées qui drageonne en touffes denses. Ses feuilles bleu-vert, bosselées et bordées de petites dents blanches molles précèdent des inflorescences orange-écarlate de fin d’hiver.",
+  "botanique": [
+   [
+    "Port",
+    "Presque sans tige, rosettes jusqu’à 20 cm de diamètre, en touffes denses par drageonnage"
+   ],
+   [
+    "Feuilles",
+    "20 à 30 par rosette, ascendantes et incurvées, ovales à triangulaires, 7 à 12 cm de long sur 1 à 1,8 cm de large, bleu-vert pâle à gris-vert, à surface cireuse couverte de tubercules"
+   ],
+   [
+    "Dents",
+    "Marginales blanches, fines et molles, environ 3 mm"
+   ],
+   [
+    "Inflorescence",
+    "Épi de 20 à 35 cm"
+   ],
+   [
+    "Fleur",
+    "Environ 20, pendantes, tubulaires, orange-écarlate vif, 4 à 5 cm ; fin d’hiver au printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, province du Cap : de Mossel Bay à travers la Petite Karoo jusqu’à Grahamstown, et vers le nord jusqu’à Somerset East et Graaff-Reinet",
+   "altitude": "",
+   "milieu": "Terrain pierreux et aride, plat ou en pente ; zone de transition entre pluies d’été et d’hiver (Llifle, Kumbula)",
+   "points": [
+    [
+     22.14,
+     -34.18
+    ],
+    [
+     22.2,
+     -33.6
+    ],
+    [
+     26.5,
+     -33.3
+    ],
+    [
+     25.6,
+     -32.7
+    ],
+    [
+     24.5,
+     -32.25
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte quelques degrés de gel (Llifle) ; très variable selon la provenance.",
+   "eau": "Très résistante à la sécheresse ; un arrosage occasionnel améliore la floraison (Kumbula).",
+   "expo": "Plein soleil, tolère une ombre légère.",
+   "sol": "Sablonneux et bien drainé.",
+   "multi": "Division des touffes, rejets enracinés dans du sable grossier (Kumbula)."
+  },
+  "synonymes": "Aloe perfoliata var. humilis L. ; A. echinata Willd. ; A. incurva Haw. (Llifle)",
+  "classement": "Espèce variable, car elle pousse en zones à pluies d’hiver comme d’été ; selon Kumbula, les plantes de Graaff-Reinet résistent au gel et celles de la côte ne le tolèrent pas.",
+  "sources": [
+   {
+    "t": "Llifle – Aloe humilis",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Aloaceae/626/Aloe_humilis"
+   },
+   {
+    "t": "POWO – Aloe humilis",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:529528-1"
+   },
+   {
+    "t": "Kumbula Indigenous Nursery – Aloe humilis",
+    "u": "https://kumbulanursery.co.za/node/362"
+   },
+   {
+    "t": "World of Succulents – Aloe humilis",
+    "u": "https://worldofsucculents.com/aloe-humilis-spider-aloe"
+   },
+   {
+    "t": "Wikipédia (en) – Aloe humilis",
+    "u": "https://en.wikipedia.org/wiki/Aloe_humilis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

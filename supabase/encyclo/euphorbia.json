@@ -508,5 +508,102 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Euphorbia",
+  "nom": "trigona",
+  "auteur": "Mill. 1768",
+  "ex_genre": "",
+  "couleur": "#4f7a3a",
+  "badges": [
+   "Tiges ailées",
+   "Jamais fleurie"
+  ],
+  "resume": "Euphorbe arbustive à tiges dressées triangulaires, ailées et dentées, marbrées de vert clair en V, et à petites feuilles caduques. Très courante en plante d’intérieur ; elle n’a jamais été vue en fleur et son origine exacte reste discutée.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste ou petit arbre dense et dressé, 2 m ou plus (jusqu’à environ 3 m selon World of Succulents)"
+   ],
+   [
+    "Tiges",
+    "Strictement dressées, à 3–4 angles, 4 à 6 cm de diamètre, segments de 10 à 25 cm ; vert foncé à marques en V vert clair ; angles ailés à dents d’environ 1 cm d’intervalle"
+   ],
+   [
+    "Épines",
+    "Par paires, brun rougeâtre puis foncées, environ 5 mm"
+   ],
+   [
+    "Feuilles",
+    "Lancéolées à en forme de goutte, caduques, souvent perdues en hiver ; nouvelles feuilles au printemps"
+   ],
+   [
+    "Floraison",
+    "Jamais observée : l’espèce n’est connue qu’en culture et pourrait être d’origine hybride (Llifle)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique centrale : Gabon à Malawi (Angola, Congo, RD Congo, Gabon, Malawi selon POWO) ; connue surtout en culture, comme plante d’intérieur et haie",
+   "altitude": "",
+   "milieu": "Biome tropical à saison sèche (POWO)",
+   "points": [
+    [
+     11.6,
+     -0.8
+    ],
+    [
+     15.2,
+     -1.0
+    ],
+    [
+     23.0,
+     -4.0
+    ],
+    [
+     15.0,
+     -11.5
+    ],
+    [
+     34.0,
+     -13.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Craint le gel ; minimum conseillé de 10 °C (Llifle) à 12 °C (Euphorbia.de) en hiver.",
+   "eau": "Arrosages réguliers de mars à septembre, jamais d’eau stagnante.",
+   "hiver": "Presque au sec en hiver.",
+   "expo": "Plein soleil, ou ombre légère avec acclimatation progressive.",
+   "sol": "Aéré et surtout minéral (argile, pierre ponce, lave), peu de tourbe.",
+   "multi": "Boutures de tige, à laisser sécher 3 à 7 jours avant la mise en terre (Wikipédia)."
+  },
+  "synonymes": "Euphorbia hermentiana Lem. (Llifle)",
+  "classement": "Le type a été décrit comme venant d’Inde, mais Llifle juge l’Angola plus probable. Le latex blanc est irritant : se laver les mains après manipulation.",
+  "sources": [
+   {
+    "t": "Llifle – Euphorbia trigona",
+    "u": "https://llifle.info/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/27172/Euphorbia_trigona"
+   },
+   {
+    "t": "POWO – Euphorbia trigona",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:348565-1"
+   },
+   {
+    "t": "World of Succulents – Euphorbia trigona",
+    "u": "https://worldofsucculents.com/euphorbia-trigona/"
+   },
+   {
+    "t": "Euphorbia.de – Euphorbia trigona",
+    "u": "https://www.euphorbia.de/e_trigona.html"
+   },
+   {
+    "t": "Wikipédia (en) – Euphorbia trigona",
+    "u": "https://en.wikipedia.org/wiki/Euphorbia_trigona"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

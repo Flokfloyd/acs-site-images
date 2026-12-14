@@ -1029,5 +1029,169 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "bombycina",
+  "auteur": "Quehl 1910",
+  "ex_genre": "",
+  "couleur": "#d9578a",
+  "badges": [
+   "Épines soyeuses",
+   "Jalisco"
+  ],
+  "resume": "Petite mammillaire aux tiges en massue serrées dans un manteau d’épines radiales blanches, relevé par des épines centrales jaunes à brunes dont la plus basse est en crochet. Elle forme parfois de larges touffes et fleurit en couronne au printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges déprimées-globuleuses à en massue, vert vif à vert-gris, 7 à 14 cm de haut sur 5 à 6 cm de diamètre ; solitaires ou en touffes, certains clones formant des coussins de 50 à 90 cm"
+   ],
+   [
+    "Tubercules",
+    "Coniques à cylindriques, fermes ; latex parfois présent ; aisselles garnies de laine dense et de soies"
+   ],
+   [
+    "Épines",
+    "Radiales 30 à 65, vitreuses blanches à blanc jaunâtre, aciculaires, jusqu’à 8 mm, cachant presque l’épiderme ; centrales 3 à 8 (souvent 4), jaunes à pointe sombre ou brun orangé, la plus basse en crochet vers le bas (jusqu’à 20 mm), les autres droites (jusqu’à 11 mm)"
+   ],
+   [
+    "Fleur",
+    "Infundibuliforme, carmin clair, rose ou blanche, jusqu’à 15 mm de long et de large ; en couronne, au printemps, sur sujets adultes"
+   ],
+   [
+    "Fruit",
+    "Vert rosé pâle"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : décrite de l’est du Jalisco ; autres populations plus au nord, dans l’Aguascalientes",
+   "altitude": "2 340 à 2 500 m (jusqu’à 2 600 m selon Llifle)",
+   "milieu": "Montagnes, forêt de chênes (Quercus) sur pentes raides, dans la litière et parfois sur des falaises (Llifle)",
+   "points": [
+    [
+     -102.5,
+     21.3
+    ],
+    [
+     -102.4,
+     21.9
+    ]
+   ]
+  },
+  "culture": {
+   "eau": "Arrosages réguliers en été.",
+   "hiver": "Garder au sec en hiver.",
+   "expo": "Plein soleil, qui favorise une épination dense et propre.",
+   "multi": "Semis ou rejets ; l’une des espèces les plus faciles, floraison aisée (Cactus Art)."
+  },
+  "synonymes": "Chilita bombycina (Quehl) Orcutt ; Ebnerella bombycina (Quehl) Buxb. ; Neomammillaria bombycina (Quehl) Britton & Rose",
+  "classement": "Aire très réduite (environ 16 × 10 km selon Llifle). Le prélèvement illégal fut une menace importante ; la multiplication en culture est aujourd’hui répandue (Llifle).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Cactus Art – Mammillaria bombycina",
+    "u": "https://www.cactus-art.biz/schede/MAMMILLARIA/Mammillaria_bombycina/Mammillaria_bombycina/Mammillaria_bombycina.htm"
+   },
+   {
+    "t": "Llifle – Mammillaria bombycina (Chilita bombycina)",
+    "u": "https://llifle.net/Encyclopedia/CACTI/Family/Cactaceae/9010/Chilita_bombycina"
+   },
+   {
+    "t": "World of Succulents – Mammillaria bombycina",
+    "u": "https://worldofsucculents.com/mammillaria-bombycina-silken-pincushion-cactus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "parkinsonii",
+  "auteur": "Ehrenb. 1840",
+  "ex_genre": "",
+  "couleur": "#f1e3a0",
+  "badges": [
+   "Touffes dichotomes",
+   "Mexique central"
+  ],
+  "resume": "Mammillaire glauque qui se divise en touffes régulières pouvant dépasser 60 cm de large. Ses aréoles jeunes sont feutrées de blanc et ses petites fleurs jaune pâle s’ouvrent en couronne près du sommet.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges glauques globuleuses à brièvement cylindriques, jusqu’à environ 15 cm de haut sur 8 à 15 cm de large, légèrement déprimées au sommet ; se divisent par dichotomie en touffes de 60 cm ou plus"
+   ],
+   [
+    "Tubercules",
+    "Pyramidaux, en spirale, 8 à 10 mm de long sur 4 à 6 mm, avec latex ; aisselles laineuses et soyeuses"
+   ],
+   [
+    "Épines",
+    "2 centrales (parfois 3 à 4), rigides, souvent courbées vers le bas, blanchâtres à pointe brun foncé ; la supérieure de 4 à 8 mm, l’inférieure jusqu’à 35 mm ; 20 à 30 radiales blanches fines de 4 à 6 mm"
+   ],
+   [
+    "Fleur",
+    "Diurne, en entonnoir, jaune pâle avec nervure centrale brunâtre ou rosée, 12 à 15 mm de long et de diamètre ; en couronne près du sommet"
+   ],
+   [
+    "Fruit",
+    "En massue, d’environ 10 mm, orange-rouge à écarlate ; graines brunes d’environ 1,5 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre du Mexique : Querétaro, jusque dans l’Hidalgo le long de la limite avec Querétaro (Llifle) ; POWO donne une aire plus large, de Guanajuato à Veracruz",
+   "altitude": "1 200 à 2 400 m",
+   "milieu": "Sols calcaires, semi-désert à climat tempéré chaud et sec ; fourrés xérophiles et matorral submontagnard (Llifle)",
+   "points": [
+    [
+     -99.8,
+     20.7
+    ],
+    [
+     -99.6,
+     21.0
+    ],
+    [
+     -99.4,
+     20.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste au gel jusqu’à environ −5 °C si elle est gardée au sec (Llifle).",
+   "hiver": "Repos frais et sec indispensable à la floraison.",
+   "expo": "Plein soleil ou lumière maximale ; tolère une légère ombre.",
+   "sol": "Substrat léger et très drainant.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Semis."
+  },
+  "synonymes": "Cactus parkinsonii (Ehrenb.) Kuntze ; Neomammillaria parkinsonii (Ehrenb.) Britton & Rose ; M. cadereytensis R.T.Craig (Llifle)",
+  "classement": "Populations très fragmentées, menacées par le prélèvement illégal et les changements d’usage des terres ; classée « en danger » selon Wikipédia (en). Llifle la nomme « Owl’s-eye pincushion » en anglais.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria parkinsonii (Cactus parkinsonii)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20727/Cactus_parkinsonii"
+   },
+   {
+    "t": "POWO – Mammillaria parkinsonii",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:134939-1"
+   },
+   {
+    "t": "Wikipédia (en) – Mammillaria parkinsonii",
+    "u": "https://en.wikipedia.org/wiki/Mammillaria_parkinsonii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

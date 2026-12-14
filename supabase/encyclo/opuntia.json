@@ -110,5 +110,108 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Opuntia",
+  "nom": "basilaris",
+  "auteur": "Engelm. & Bigelow 1856",
+  "ex_genre": "",
+  "couleur": "#b5367d",
+  "badges": [
+   "Raquettes bleutées",
+   "Déserts américains"
+  ],
+  "resume": "Petit oponce quasiment sans épines, aux raquettes bleu-gris teintées de pourpre, qui forme des touffes basses. Ses grandes fleurs rose pourpre éclosent du printemps au début de l’été, mais ses glochides pénètrent facilement la peau.",
+  "botanique": [
+   [
+    "Port",
+    "Environ 30 cm de haut (jusqu’à 60 cm selon Llifle et Cactus Art), en touffes ramifiées de 90 cm de diamètre au plus"
+   ],
+   [
+    "Raquettes",
+    "Ovales à arrondies, bleu-gris-vert à reflet pourpre variable selon la température, lisses à ridées par temps sec ; Wikipédia (en) donne 5 à 21 cm de long pour 1 à 1,5 cm d’épaisseur"
+   ],
+   [
+    "Aréoles et épines",
+    "Aréoles nombreuses d’environ 3 mm, à laine blanche ou brune et glochides brun rougeâtre de 3 mm ; épines en général absentes, parfois sur le bord supérieur de la raquette"
+   ],
+   [
+    "Fleur",
+    "Environ 5 cm de diamètre et 6 cm de long, rose pourpre intense à filets magenta ; printemps à début d’été ; des formes jaunes sont aussi signalées"
+   ],
+   [
+    "Fruit",
+    "Sans épines, globuleux à obové, environ 4 cm, sec et brun-gris à maturité ; graines crème de 0,5 à 1 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest des États-Unis (Arizona, sud de l’Utah, sud du Nevada, sud de la Californie ; déserts de Mojave et du Colorado) et nord-ouest du Mexique (nord de la Basse-Californie et nord du Sonora)",
+   "altitude": "Du niveau de la mer à 1 300 m",
+   "milieu": "Plaines et vallées très arides, sols sableux ou rocheux de pH 6 à 8 ; précipitations d’environ 200 à 500 mm, surtout hivernales (Llifle)",
+   "points": [
+    [
+     -115.5,
+     35.0
+    ],
+    [
+     -113.5,
+     35.5
+    ],
+    [
+     -113.5,
+     37.1
+    ],
+    [
+     -115.0,
+     36.2
+    ],
+    [
+     -115.8,
+     33.0
+    ],
+    [
+     -115.5,
+     31.5
+    ],
+    [
+     -112.0,
+     31.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −5 °C ou moins (Llifle, Cactus Art).",
+   "eau": "Peu d’eau une fois installée ; très sensible à la pourriture.",
+   "hiver": "Sec en hiver.",
+   "expo": "Plein soleil, exposition maximale.",
+   "sol": "Minéral et très drainant ; éviter les sols acides, riches en humus ou argileux.",
+   "plus": [
+    "Les glochides pénètrent facilement dans la peau : manipuler avec protection (Llifle)."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Espèce à plusieurs variétés (brachyclada, longiareolata, treleasii…). Wikipédia (en) la classe en préoccupation mineure à l’UICN, la var. treleasii étant protégée comme espèce en danger aux États-Unis et en Californie.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Opuntia basilaris",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/19065/Opuntia_basilaris"
+   },
+   {
+    "t": "Cactus Art – Opuntia basilaris",
+    "u": "https://www.cactus-art.biz/schede/OPUNTIA/Opuntia_basilaris/Opuntia_basilaris/Opuntia_basilaris.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Opuntia basilaris",
+    "u": "https://en.wikipedia.org/wiki/Opuntia_basilaris"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

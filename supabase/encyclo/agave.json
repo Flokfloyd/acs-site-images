@@ -442,5 +442,98 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Agave",
+  "nom": "attenuata",
+  "auteur": "Salm-Dyck 1834",
+  "ex_genre": "",
+  "couleur": "#c9d17a",
+  "badges": [
+   "Agave sans épines",
+   "Mexique central"
+  ],
+  "resume": "Agave aux rosettes de feuilles souples et inermes, portées sur une tige courbe qui forme avec l’âge de grands massifs. Sa hampe florale recourbée en col de cygne, longue de plusieurs mètres, porte des fleurs vert jaunâtre.",
+  "botanique": [
+   [
+    "Port",
+    "Tige épaisse, courbe, souvent ramifiée, grise et lisse, jusqu’à 100 cm ; plantée en pleine terre, forme des touffes de 90 à 120 cm de haut ou plus, de nombreuses rosettes"
+   ],
+   [
+    "Feuilles",
+    "Souples, un peu translucides, 50 à 70 cm de long sur 12 à 16 cm de large, vert poudré, jaune verdâtre ou gris-bleu ; ni dents ni épine terminale, extrémité qui s’effiloche avec l’âge"
+   ],
+   [
+    "Inflorescence",
+    "Racème dense sur une hampe arquée puis recourbée vers le sol, de 2,5 à 3 m selon Wikipédia (en) ; bulbilles le long de la hampe"
+   ],
+   [
+    "Fleur",
+    "Vert jaunâtre pâle, s’ouvrant de la base vers le haut ; printemps ; la plante peut mettre jusqu’à 10 ans pour fleurir"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Plateau du centre du Mexique, du Jalisco vers l’est jusqu’à l’État de México ; l’UICN la cite aussi du Colima, du Durango, du Guerrero, du Michoacán et du Nayarit (selon Wikipédia en)",
+   "altitude": "Jusqu’à environ 2 500 m",
+   "milieu": "Petites colonies sur pentes pierreuses, corniches et falaises rocheuses (Llifle)",
+   "points": [
+    [
+     -103.4,
+     20.5
+    ],
+    [
+     -101.5,
+     19.5
+    ],
+    [
+     -99.8,
+     19.3
+    ],
+    [
+     -103.7,
+     19.1
+    ],
+    [
+     -104.9,
+     21.8
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Craint le gel : sérieusement endommagée en dessous de −2 °C environ (Llifle, Cactus Art).",
+   "eau": "Très résistante à la sécheresse ; croissance plus rapide avec un arrosage généreux.",
+   "hiver": "Arroser juste assez pour que les feuilles ne se rident pas.",
+   "expo": "Mi-ombre, mais supporte plein soleil côtier et ombre complète.",
+   "sol": "Bien drainé ; supporte les sols pauvres.",
+   "engrais": "Engrais à libération lente une ou deux fois par an.",
+   "multi": "Semis, rejets basaux, bulbilles de la hampe.",
+   "plus": [
+    "Protéger des escargots (Llifle)."
+   ]
+  },
+  "synonymes": "Agave cernua ; A. glaucescens ; A. pruinosa (Cactus Art)",
+  "classement": "Rare à l’état sauvage selon Llifle et Cactus Art.",
+  "sources": [
+   {
+    "t": "Llifle – Agave attenuata",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Agavaceae/277/Agave_attenuata"
+   },
+   {
+    "t": "Cactus Art – Agave attenuata",
+    "u": "https://www.cactus-art.biz/schede/AGAVE/Agave_attenuata/Agave_attenuata/Agave_attenuata.htm"
+   },
+   {
+    "t": "Wikipédia (en) – Agave attenuata",
+    "u": "https://en.wikipedia.org/wiki/Agave_attenuata"
+   },
+   {
+    "t": "World of Succulents – Agave attenuata",
+    "u": "https://worldofsucculents.com/agave-attenuata/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

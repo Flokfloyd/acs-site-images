@@ -727,5 +727,90 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "andreae",
+  "auteur": "(Boed.) Backeb. 1935",
+  "ex_genre": "",
+  "couleur": "#f3e04a",
+  "badges": [
+   "Petit Gymnocalycium",
+   "Fleur jaune soufre"
+  ],
+  "resume": "Petit Gymnocalycium d’Argentine, au corps vert sombre bronzé, qui fleurit très facilement en jaune soufre dès l’été. Peu épineux, il reste compact et se cultive aisément.",
+  "botanique": [
+   [
+    "Port",
+    "Corps sphérique à hémisphérique, souvent aplati au sommet, jusqu’à environ 5–6 cm de diamètre ; vert bleuté sombre à vert noirâtre, teinté de bronze en plein soleil ; forme parfois de petits groupes"
+   ],
+   [
+    "Côtes",
+    "8 à 13, plates, divisées en tubercules arrondis par des sillons transversaux nets ; sans menton"
+   ],
+   [
+    "Épines",
+    "Faibles, 9 à 13 au total, 1 à 1,5 cm ou moins ; radiales fines blanchâtres à base brun-châtain, 1 à 3 centrales brun foncé"
+   ],
+   [
+    "Fleur",
+    "En cloche à entonnoir, jaune soufre satiné, 2,5 à 4 cm de long, jusqu’à 5,5 cm de large ; sans tube ou à tube très court ; début d’été"
+   ],
+   [
+    "Fruit",
+    "Vert bleuté, globuleux à cylindrique, environ 1,2 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : provinces de Córdoba (Sierras Grandes) et de San Luis",
+   "altitude": "À partir de 1 500 m ; jusqu’à 2 000 m selon Llifle, 2 700 m selon Wikipédia (en)",
+   "milieu": "Fissures rocheuses et humus entre les graminées, dans les parties hautes des montagnes ; climat humide avec pluies ou brumes fréquentes (Llifle)",
+   "points": [
+    [
+     -64.8,
+     -31.6
+    ],
+    [
+     -64.9,
+     -32.4
+    ],
+    [
+     -66.0,
+     -33.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −15 °C et moins pour de courtes périodes, surtout au sec (Llifle).",
+   "eau": "Modérée à généreuse en été, risque de pourriture si l’arrosage est excessif.",
+   "hiver": "Sec en hiver.",
+   "expo": "Très lumineux ; le plein soleil bronze le corps et favorise la floraison, mais lumière filtrée ou ombre l’après-midi en intérieur.",
+   "sol": "Très poreux, peu calcaire ; le calcaire stoppe la croissance (Llifle).",
+   "engrais": "Engrais riche en potasse en été."
+  },
+  "synonymes": "Echinocactus andreae Boed.",
+  "classement": "Complexe de plusieurs sous-espèces et variétés, dont carolinense, fedjukinii, ludwigii et pabloi (Llifle).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Gymnocalycium andreae (Echinocactus andreae)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10580/Echinocactus_andreae"
+   },
+   {
+    "t": "POWO – Gymnocalycium andreae",
+    "u": "https://powo.science.kew.org/taxon/133294-1"
+   },
+   {
+    "t": "Wikipédia (en) – Gymnocalycium andreae",
+    "u": "https://en.wikipedia.org/wiki/Gymnocalycium_andreae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

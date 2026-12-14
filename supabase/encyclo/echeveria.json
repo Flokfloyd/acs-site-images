@@ -206,5 +206,81 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echeveria",
+  "nom": "setosa",
+  "auteur": "Rose & Purpus 1910",
+  "ex_genre": "",
+  "couleur": "#e0502a",
+  "badges": [
+   "Rosette velue",
+   "Puebla, Oaxaca"
+  ],
+  "resume": "Petite échévérie formant des rosettes globuleuses presque sans tige, dont les nombreuses feuilles étroites sont couvertes de poils blancs. Ses fleurs rouges à pointe jaune apparaissent au printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Rosettes globuleuses de 5 à 15 cm selon les clones, presque sans tige, qui se multiplient lentement par rejets basaux en coussins denses"
+   ],
+   [
+    "Feuilles",
+    "Jusqu’à 100 par rosette, étroites, serrées, spatulées, convexes sur les deux faces, glabres ou velues selon la variété, glauques ou vertes ; virant au vert rougeâtre en hiver"
+   ],
+   [
+    "Inflorescence",
+    "Cymes hélicoïdes arquées, simples ou à 2 branches, de 15 à 20 cm selon Llifle (jusqu’à environ 30 cm selon World of Succulents et Wikipédia en), avec 6 à 9 fleurs"
+   ],
+   [
+    "Fleur",
+    "Rouge et jaune, corolle campanulée à ovoïde-urcéolée, nettement pentagonale ; fin avril à début juillet en Europe"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, états de Puebla et d’Oaxaca",
+   "altitude": "",
+   "milieu": "Zones semi-désertiques du Mexique, courante dans le Puebla (Wikipédia en)",
+   "points": [
+    [
+     -97.8,
+     18.5
+    ],
+    [
+     -97.0,
+     17.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Craint le gel ; minimum de 7 °C selon Wikipédia (en).",
+   "eau": "Arroser copieusement quand le sol est sec au toucher ; éviter l’humidité constante.",
+   "expo": "Lumière vive, sans quoi les rosettes s’étiolent (Llifle).",
+   "sol": "Très poreux et bien drainé.",
+   "multi": "Semis, boutures de feuilles ou rosettes-rejets."
+  },
+  "synonymes": "",
+  "classement": "Cinq variétés citées : setosa, ciliata, deminuta, minor et oteroi (Llifle ; Wikipédia en) ; Llifle signale aussi une forme crêtée horticole, f. cristata. Les poils peuvent irriter la peau selon Wikipédia (en).",
+  "sources": [
+   {
+    "t": "Llifle – Echeveria setosa",
+    "u": "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Crassulaceae/12352/Echeveria_setosa"
+   },
+   {
+    "t": "POWO – Echeveria setosa",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:87096-2/general-information"
+   },
+   {
+    "t": "World of Succulents – Echeveria setosa",
+    "u": "https://worldofsucculents.com/echeveria-setosa-mexican-firecracker/"
+   },
+   {
+    "t": "Wikipédia (en) – Echeveria setosa",
+    "u": "https://en.wikipedia.org/wiki/Echeveria_setosa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
