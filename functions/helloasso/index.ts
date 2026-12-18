@@ -1,0 +1,180 @@
+// Fonction Supabase « helloasso » : paiement des adhésions par HelloAsso, avec activation immédiate de l'accès.
+//
+//  - { action: "payer", email, prenom, nom, don? }  → crée un paiement HelloAsso (Checkout) au tarif de la campagne
+//                                                    en cours et renvoie l'adresse de la page de paiement sécurisée.
+//  - { action: "verifier", checkoutIntentId }       → au retour sur le site : relit le paiement chez HelloAsso et,
+//                                                    s'il est validé, active l'adhésion tout de suite.
+//  - notification HelloAsso (eventType « Order »)   → même activation ; la commande est TOUJOURS relue chez HelloAsso
+//                                                    avant d'être crue (une notification seule ne suffit pas).
+//
+// Activation : fiche adhérent créée ou mise à jour (cotisation_annee), ligne dans « adhesions » (sans doublon),
+// et, pour un nouveau compte, code de connexion envoyé par e-mail (comme la fonction « codes »).
+//
+// Secrets (Edge Functions → Secrets) : HELLOASSO_CLIENT_ID, HELLOASSO_CLIENT_SECRET, BREVO_API_KEY, EXPEDITEUR_EMAIL,
+// SITE_URL (facultatif). À déployer SANS vérification JWT (HelloAsso appelle la fonction sans jeton Supabase).
+import { createClient } from "npm:@supabase/supabase-js@2"
+
+const ORGA = "armorique-cactus-succulentes"
+const API = "https://api.helloasso.com"
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+}
+const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } })
+const emailOk = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
+const propre = (t: unknown, n = 60) => String(t ?? "").replace(/[<>]/g, "").trim().slice(0, n)
+
+// ---------- jeton HelloAsso (valable ~30 min) ----------
+let jeton: { v: string; fin: number } | null = null
+async function ha(chemin: string, init: RequestInit = {}) {
+  if (!jeton || Date.now() > jeton.fin) {
+    const r = await fetch(`${API}/oauth2/token`, {
+      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ grant_type: "client_credentials", client_id: Deno.env.get("HELLOASSO_CLIENT_ID") ?? "", client_secret: Deno.env.get("HELLOASSO_CLIENT_SECRET") ?? "" }),
+    })
+    if (!r.ok) throw new Error(`HelloAsso (connexion) ${r.status}`)
+    const d = await r.json()
+    jeton = { v: d.access_token, fin: Date.now() + (Math.max(60, (d.expires_in ?? 1800) - 120)) * 1000 }
+  }
+  const r = await fetch(`${API}/v5${chemin}`, { ...init, headers: { ...(init.headers || {}), Authorization: `Bearer ${jeton.v}`, "Content-Type": "application/json", accept: "application/json" } })
+  if (!r.ok) throw new Error(`HelloAsso ${r.status} : ${(await r.text()).slice(0, 300)}`)
+  return r.json()
+}
+
+const svc = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } })
+const site = () => (Deno.env.get("SITE_URL") || "https://acs-armorique-cactus-succulentes.framer.website").replace(/\/$/, "")
+
+// campagne en cours : la plus récente déjà ouverte, sinon la prochaine
+async function campagne() {
+  const { data } = await svc().from("campagnes_adhesion").select("annee, ouverture, tarif").order("annee")
+  const auj = new Date().toISOString().slice(0, 10)
+  const l = data ?? []
+  return [...l].filter((c) => c.ouverture <= auj).pop() ?? l[0] ?? { annee: new Date().getFullYear(), tarif: 20 }
+}
+
+// ---------- e-mails (Brevo) ----------
+async function courriel(to: string, sujet: string, corps: string) {
+  const cle = Deno.env.get("BREVO_API_KEY"), expediteur = Deno.env.get("EXPEDITEUR_EMAIL")
+  if (!cle || !expediteur) return
+  const html = `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#2b2420;line-height:1.55">
+<p style="margin:0 0 18px;font-family:Georgia,serif;font-size:18px;font-weight:bold">A.C.S. · Armorique Cactus Succulentes</p>${corps}</div>`
+  await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST", headers: { "api-key": cle, "Content-Type": "application/json", accept: "application/json" },
+    body: JSON.stringify({ sender: { name: "ACS Armorique Cactus Succulentes", email: expediteur }, to: [{ email: to }], subject: sujet, htmlContent: html }),
+  })
+}
+function nouveauCode() {
+  const alpha = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+  const c = Array.from(crypto.getRandomValues(new Uint8Array(8)), (x) => alpha[x % alpha.length]).join("")
+  return c.slice(0, 4) + "-" + c.slice(4)
+}
+
+// ---------- activation d'une adhésion payée ----------
+type Paye = { email: string; prenom: string; nom: string; annee: number; montant: number; ref: string; formule: string }
+async function activer(p: Paye) {
+  const db = svc()
+  const email = p.email.toLowerCase()
+  const source = `HelloAsso ${p.ref}`
+  const { data: deja } = await db.from("adhesions").select("id").eq("source", source).maybeSingle()
+  if (deja) return { email, deja: true }
+
+  const { data: a } = await db.from("adherents").select("id, prenom, cotisation_annee, actif").eq("email", email).maybeSingle()
+  if (a) await db.from("adherents").update({ cotisation_annee: Math.max(a.cotisation_annee ?? 0, p.annee), actif: true }).eq("id", a.id)
+  else { const { error } = await db.from("adherents").insert({ email, prenom: p.prenom || null, nom: p.nom || null, cotisation_annee: p.annee }); if (error) throw error }
+  await db.from("adhesions").insert({ email, annee: p.annee, montant: p.montant, formule: p.formule, debut: `${p.annee}-01-01`, fin: `${p.annee}-12-31`, source })
+
+  // compte de connexion : créé avec un code personnel s'il n'existe pas encore
+  let compte = false
+  for (let page = 1; ; page++) {
+    const { data, error } = await db.auth.admin.listUsers({ page, perPage: 1000 })
+    if (error) break
+    if (data.users.some((u) => u.email?.toLowerCase() === email)) { compte = true; break }
+    if (data.users.length < 1000) break
+  }
+  const bonjour = `<p>Bonjour${p.prenom || a?.prenom ? " " + (p.prenom || a?.prenom) : ""},</p><p>Merci ! Votre adhésion ${p.annee} à l’association est enregistrée (${p.montant.toFixed(2).replace(".", ",")} €).</p>`
+  const lien = `<a href="${site()}/espace-membre" style="color:#4f7a3c">${site().replace(/^https?:\/\//, "")}/espace-membre</a>`
+  if (!compte) {
+    const code = nouveauCode()
+    const r = await db.auth.admin.createUser({ email, password: code, email_confirm: true })
+    if (!r.error) {
+      await courriel(email, "Bienvenue à l’ACS : votre code de connexion", `${bonjour}<p>Voici votre code personnel pour vous connecter à l’espace membre :</p>
+<p style="font-size:28px;letter-spacing:4px;font-weight:bold;margin:18px 0">${code}</p>
+<p>Rendez-vous sur ${lien}, saisissez votre adresse e-mail (${email}) et ce code. Vous pourrez ensuite le remplacer par un code de votre choix dans votre profil.</p>
+<p style="color:#888;font-size:12px;margin-top:26px">Ne transmettez ce code à personne. En cas d’oubli, utilisez « Code oublié » sur la page de connexion.</p>`)
+      await db.from("adherents").update({ code_envoye_le: new Date().toISOString() }).eq("email", email)
+    }
+  } else {
+    await courriel(email, `Votre adhésion ACS ${p.annee} est enregistrée`, `${bonjour}<p>Votre accès à l’espace membre est à jour : ${lien}.</p>`)
+  }
+  return { email, deja: false, nouveauCompte: !compte }
+}
+
+// commande HelloAsso → paiement d'adhésion (ou null si ce n'en est pas un, ou s'il n'est pas validé)
+function lireCommande(o: any, meta: any, annee: number): Paye | null {
+  if (!o?.id) return null
+  const payes = (o.payments ?? []).filter((x: any) => ["Authorized", "Registered"].includes(x.state))
+  if ((o.payments ?? []).length && !payes.length) return null
+  const type = String(o.formType ?? "")
+  const adhesion = type === "Membership" || (type === "Checkout" && meta?.type === "adhesion")
+  if (!adhesion) return null
+  const an = Number(meta?.annee) || Number(String(o.formSlug ?? "").match(/20\d\d/)?.[0]) || annee
+  const total = (o.amount?.total ?? payes.reduce((s: number, x: any) => s + (x.amount ?? 0), 0)) / 100
+  return {
+    email: String(o.payer?.email || meta?.email || "").toLowerCase(), prenom: propre(o.payer?.firstName || meta?.prenom), nom: propre(o.payer?.lastName || meta?.nom),
+    annee: an, montant: total, ref: `n°${o.id}`, formule: Number(meta?.don) > 0 ? "Adhésion avec don" : "Année complète",
+  }
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors })
+  if (req.method !== "POST") return json({ erreur: "Méthode non permise." }, 405)
+  try {
+    const b = await req.json().catch(() => ({})) as any
+    const c = await campagne()
+
+    // 1. créer un paiement
+    if (b.action === "payer") {
+      const email = String(b.email ?? "").trim().toLowerCase()
+      if (!emailOk(email)) return json({ erreur: "Adresse e-mail invalide." }, 400)
+      const prenom = propre(b.prenom), nom = propre(b.nom)
+      if (!prenom || !nom) return json({ erreur: "Prénom et nom sont nécessaires." }, 400)
+      const don = Math.max(0, Math.min(5000, Math.round(Number(b.don) || 0)))
+      const cot = Math.round(c.tarif * 100), total = cot + don * 100
+      const retour = `${site()}/adhesion`
+      const r = await ha(`/organizations/${ORGA}/checkout-intents`, {
+        method: "POST",
+        body: JSON.stringify({
+          totalAmount: total, initialAmount: total, itemName: `Adhésion ACS ${c.annee}${don ? " avec don" : ""}`,
+          backUrl: `${retour}?paiement=retour`, errorUrl: `${retour}?paiement=erreur`, returnUrl: `${retour}?paiement=fini`,
+          containsDonation: don > 0, payer: { firstName: prenom, lastName: nom, email },
+          metadata: { type: "adhesion", annee: c.annee, email, prenom, nom, don },
+        }),
+      })
+      return json({ ok: true, url: r.redirectUrl, id: r.id })
+    }
+
+    // 2. retour sur le site après paiement
+    if (b.action === "verifier") {
+      const id = Number(b.checkoutIntentId)
+      if (!id) return json({ erreur: "Paiement inconnu." }, 400)
+      const ci = await ha(`/organizations/${ORGA}/checkout-intents/${id}`)
+      const p = lireCommande(ci.order ? { ...ci.order, formType: "Checkout" } : null, ci.metadata, c.annee)
+      if (!p) return json({ ok: true, paye: false })
+      const r = await activer(p)
+      return json({ ok: true, paye: true, ...r })
+    }
+
+    // 3. notification HelloAsso : relue chez HelloAsso avant activation
+    if (b.eventType === "Order" && b.data?.id) {
+      const o = await ha(`/orders/${Number(b.data.id)}`)
+      const p = lireCommande({ ...o, formType: o.formType ?? b.data.formType, formSlug: o.formSlug ?? b.data.formSlug }, b.metadata, c.annee)
+      if (p && emailOk(p.email)) await activer(p)
+      return json({ ok: true })
+    }
+    return json({ ok: true, ignore: true })
+  } catch (err) {
+    console.error(err)
+    return json({ erreur: String((err as Error).message || err) }, 500)
+  }
+})
