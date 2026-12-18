@@ -197,6 +197,12 @@ Deno.serve(async (req) => {
     return json({ ok: true, ignore: true })
   } catch (err) {
     console.error(err)
-    return json({ erreur: String((err as Error).message || err) }, 500)
+    const m = String((err as Error).message || err)
+    // refus de HelloAsso sur les données saisies (ex. prénom ou nom jugé invalide) : message lisible pour la personne
+    if (/^HelloAsso 400/.test(m)) {
+      const l = [...m.matchAll(/"message"\s*:\s*"([^"]+)"/g)].map((x) => x[1])
+      return json({ erreur: "HelloAsso refuse certaines informations : " + (l.join(" ; ") || "vérifiez votre saisie") + "." }, 400)
+    }
+    return json({ erreur: m }, 500)
   }
 })

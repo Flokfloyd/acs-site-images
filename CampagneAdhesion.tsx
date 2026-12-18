@@ -137,6 +137,9 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
         setEtat({ t: "envoi" })
         const infos = { conjoint: f.conjoint.trim(), telephone: f.telephone.trim(), adresse: f.adresse.trim(), code_postal: f.code_postal.trim(), ville: f.ville.trim(), annuaire: f.annuaire === "oui" }
         const { data, error } = (await sb()?.functions.invoke("helloasso", { body: { action: "payer", formule: f.formule, montant, prenom: f.prenom.trim(), nom: f.nom.trim(), email: f.email.trim(), infos } })) || ({} as any)
+        let msg = data?.erreur as string | undefined
+        if (error && !msg) try { msg = (await (error as any).context?.json?.())?.erreur } catch (e) {}
+        if (msg && /^HelloAsso refuse|nécessaires|au moins/.test(msg)) return setEtat({ t: "erreur", m: msg })
         if (error || !data?.url) return setEtat({ t: "erreur", m: "Le paiement en ligne est momentanément indisponible." + (c.lien ? " Vous pouvez utiliser le formulaire HelloAsso ci-dessous." : "") })
         location.href = data.url
     }
