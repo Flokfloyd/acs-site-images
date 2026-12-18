@@ -141,7 +141,7 @@
   },
   "culture": {},
   "synonymes": "Ferocactus cylindraceus subsp. eastwoodiae ; F. acanthodes var. eastwoodiae ; F. eastwoodiae",
-  "classement": "Sous-espèce d’acanthodes pour Lodé (2013) ; rattachée à cylindraceus par N.P. Taylor.",
+  "classement": "Considérée comme sous-espèce d’acanthodes ; rattachée à cylindraceus par certains auteurs.",
   "sources": [
    {
     "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
@@ -207,7 +207,7 @@
   },
   "culture": {},
   "synonymes": "Ferocactus cylindraceus subsp. lecontei ; Echinocactus lecontei ; F. acanthodes var. lecontei",
-  "classement": "Sous-espèce d’acanthodes pour Lodé ; de cylindraceus pour N.P. Taylor.",
+  "classement": "Considérée comme sous-espèce d’acanthodes ; rattachée à cylindraceus par certains auteurs.",
   "sources": [
    {
     "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
@@ -249,7 +249,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Indiquée de Californie par Llifle",
+   "texte": "Indiquée de Californie",
    "altitude": "",
    "milieu": "",
    "points": [
@@ -261,7 +261,7 @@
   },
   "culture": {},
   "synonymes": "Ferocactus rostii ; F. acanthodes var. rostii ; Echinocactus rostii",
-  "classement": "Sous-espèce pour Lodé ; Llifle la range parmi les synonymes de cylindraceus.",
+  "classement": "Considérée comme sous-espèce d’acanthodes ; rangée parmi les synonymes de cylindraceus par certains auteurs.",
   "sources": [
    {
     "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
@@ -952,7 +952,7 @@
    ],
    [
     "Épines",
-    "Centrales plus dressées et très longues, jusqu’à 25 cm voire davantage selon Wikipédia"
+    "Centrales plus dressées et très longues, jusqu’à 25 cm voire davantage"
    ]
   ],
   "formes": "",
@@ -973,7 +973,7 @@
   },
   "culture": {},
   "synonymes": "Echinocactus emoryi var. rectispinus ; Ferocactus rectispinus",
-  "classement": "Sous-espèce acceptée par POWO.",
+  "classement": "Sous-espèce acceptée.",
   "sources": [
    {
     "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
@@ -1051,7 +1051,7 @@
   },
   "culture": {
    "hiver": "Totalement au sec, vers 10 °C",
-   "froid": "Gel léger jusqu’à environ -6 °C selon Llifle.",
+   "froid": "Gel léger jusqu’à environ -6 °C.",
    "multi": "Semis et rejets"
   },
   "synonymes": "Echinocactus flavovirens ; Bisnaga flavovirens ; Parrycactus flavovirens",
@@ -1134,11 +1134,11 @@
   },
   "culture": {
    "hiver": "Totalement au sec, vers 10 °C",
-   "froid": "Supporte un gel léger occasionnel (Llifle).",
+   "froid": "Supporte un gel léger occasionnel.",
    "multi": "Semis uniquement"
   },
   "synonymes": "Echinocactus fordii",
-  "classement": "Selon Llifle, les plantes cultivées sous ce nom appartiennent le plus souvent à la sous-espèce borealis ; la forme « brevispinus » des catalogues n’est pas décrite.",
+  "classement": "Les plantes cultivées sous ce nom appartiennent le plus souvent à la sous-espèce borealis ; la forme « brevispinus » des catalogues n’est pas décrite.",
   "sources": [
    {
     "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
@@ -1357,11 +1357,11 @@
   },
   "culture": {
    "hiver": "Au-dessus de 5 °C en repos",
-   "froid": "Vers -2 °C en repos selon Llifle.",
+   "froid": "Vers -2 °C en repos.",
    "multi": "Semis uniquement"
   },
   "synonymes": "Ferocactus peninsulae var. gracilis",
-  "classement": "Lodé y reconnaît trois sous-espèces : coloratus, gatesii et tortulispinus.",
+  "classement": "Trois sous-espèces reconnues : coloratus, gatesii et tortulispinus.",
   "sources": [
    {
     "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
@@ -1863,10 +1863,10 @@
    ]
   },
   "culture": {
-   "froid": "Environ -4 °C selon Wikipédia."
+   "froid": "Environ -4 °C."
   },
   "synonymes": "Cactus latispinus ; Echinocactus latispinus ; Ferocactus recurvus ; Bisnaga latispina",
-  "classement": "Décrit par Haworth en 1824. Lodé y reconnaît les sous-espèces greenwoodii et spiralis.",
+  "classement": "Décrit par Haworth en 1824. Deux sous-espèces reconnues : greenwoodii et spiralis.",
   "sources": [
    {
     "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
@@ -2274,14 +2274,14 @@
   },
   "culture": {
    "hiver": "Au-dessus de 5 °C en repos",
-   "froid": "Vers -2 °C en repos selon Llifle.",
+   "froid": "Vers -2 °C en repos.",
    "multi": "Semis uniquement",
    "plus": [
     "Fleurit à partir de 20 à 25 cm de diamètre."
    ]
   },
   "synonymes": "Echinocactus peninsulae ; Ferocactus horridus",
-  "classement": "Lodé y reconnaît les sous-espèces santamaria et townsendianus, que certains auteurs traitent comme espèces.",
+  "classement": "Les sous-espèces santamaria et townsendianus sont reconnues ; certains auteurs les traitent comme espèces.",
   "sources": [
    {
     "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
@@ -2343,7 +2343,7 @@
   },
   "culture": {},
   "synonymes": "Ferocactus santa-maria ; F. peninsulae var. santa-maria ; F. townsendianus var. santa-maria",
-  "classement": "Sous-espèce pour Pilbeam & Bowdery et pour Lodé ; espèce pour Britton & Rose.",
+  "classement": "Considérée comme sous-espèce de peninsulae ; traitée comme espèce par certains auteurs.",
   "sources": [
    {
     "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",
@@ -2643,7 +2643,7 @@
   "formes": "",
   "repartition": {
    "texte": "Mexique : Puebla, région de Tehuacán",
-   "altitude": "700 à 1 000 m selon Cactus Art",
+   "altitude": "700 à 1 000 m",
    "milieu": "",
    "points": [
     [
@@ -2658,7 +2658,7 @@
   },
   "culture": {
    "hiver": "Totalement au sec, vers 10 °C",
-   "froid": "Jusqu’à environ -6 °C selon Cactus Art.",
+   "froid": "Jusqu’à environ -6 °C.",
    "multi": "Semis ou séparation des têtes"
   },
   "synonymes": "Echinocactus robustus ; Ferocactus agglomeratus",
@@ -2717,7 +2717,7 @@
   "formes": "",
   "repartition": {
    "texte": "Mexique : centre et nord du Sinaloa",
-   "altitude": "30 à 300 m (300 à 900 m selon le Cactus Lexicon)",
+   "altitude": "30 à 300 m",
    "milieu": "Quelques stations rocheuses",
    "points": [
     [
@@ -2732,7 +2732,7 @@
   },
   "culture": {
    "hiver": "Au sec, vers 10 °C",
-   "froid": "Supporte un gel léger sporadique (Cactus Art).",
+   "froid": "Supporte un gel léger sporadique.",
    "multi": "Semis uniquement",
    "plus": [
     "Croissance lente."
@@ -2976,10 +2976,10 @@
   },
   "culture": {
    "sol": "Très drainant",
-   "froid": "Environ -15 °C en nature au sec selon Llifle ; au sec indispensable sous notre climat."
+   "froid": "Environ -15 °C en nature au sec ; le sec est indispensable sous notre climat."
   },
   "synonymes": "Echinocactus wislizeni",
-  "classement": "Lodé y reconnaît les sous-espèces ajoensis, herrerae et tiburonensis ; POWO place ajoensis en synonymie.",
+  "classement": "Sous-espèces ajoensis, herrerae et tiburonensis reconnues ; certains auteurs placent ajoensis en synonymie.",
   "sources": [
    {
     "t": "Taxonomie des Cactaceae (Lodé), vol. 4 – référence de l’ACS",

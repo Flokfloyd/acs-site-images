@@ -265,11 +265,11 @@
    "Feuilles tachetées",
    "Cap-Oriental"
   ],
-  "resume": "Gasteria acaule à feuilles triangulaires brillantes, vert foncé, semées de taches blanches en bandes transversales irrégulières. Les jeunes plantes sont distiques, les adultes forment une rosette spiralée ; les fleurs rose rougeâtre, pendantes, sont pollinisées par les souimangas.",
+  "resume": "Gasteria acaule à feuilles triangulaires brillantes, vert foncé, tachetées de blanc en bandes transversales irrégulières. Les fleurs rose rougeâtre, pendantes, sont pollinisées par les souimangas.",
   "botanique": [
    [
     "Port",
-    "Acaule, couché à dressé, 6–20 cm de haut pour 5–28 cm de diamètre ; solitaire ou en petits groupes (SANBI)"
+    "Acaule, couché à dressé, 6–20 cm de haut pour 5–28 cm de diamètre ; solitaire ou en petits groupes"
    ],
    [
     "Feuilles",
@@ -291,8 +291,8 @@
   "formes": "",
   "repartition": {
    "texte": "Afrique du Sud, Cap-Oriental : du sud-est d’Uniondale à l’embouchure de la Great Fish River, et vers l’intérieur jusqu’à Grahamstown ; districts de Port Elizabeth, Bathurst et Grahamstown",
-   "altitude": "Jusqu’à environ 1 000 m (SANBI)",
-   "milieu": "Prairies et fynbos souvent rocheux, sols sableux pauvres et légèrement acides issus de grès quartzitique, en plein soleil ou mi-ombre ; pluies annuelles de 600 à 800 mm (SANBI)",
+   "altitude": "Jusqu’à environ 1 000 m",
+   "milieu": "Prairies et fynbos souvent rocheux, sols sableux pauvres et légèrement acides issus de grès quartzitique, en plein soleil ou mi-ombre ; pluies annuelles de 600 à 800 mm",
    "points": [
     [
      23.2,
@@ -321,17 +321,17 @@
    ]
   },
   "culture": {
-   "froid": "Convient aux régions sans gel sévère (SANBI) ; zones USDA 9b à 11b selon World of Succulents.",
-   "expo": "Plein soleil ou ombre ; l’ombre donne des feuilles plus longues et plus vertes (SANBI).",
-   "eau": "Réduire les arrosages en hiver (SANBI) ; éviter l’eau sur les feuilles, source de taches fongiques (World of Succulents).",
-   "sol": "Pauvre et légèrement acide (SANBI).",
-   "multi": "Division, rejets, boutures de feuilles ou semis (graines germant en 3 semaines environ à l’ombre) (SANBI).",
+   "froid": "Convient aux régions sans gel sévère (zones USDA 9b à 11b).",
+   "expo": "Plein soleil ou ombre ; l’ombre donne des feuilles plus longues et plus vertes.",
+   "eau": "Réduire les arrosages en hiver ; éviter l’eau sur les feuilles, source de taches fongiques.",
+   "sol": "Pauvre et légèrement acide.",
+   "multi": "Division, rejets, boutures de feuilles ou semis (graines germant en 3 semaines environ à l’ombre).",
    "plus": [
-    "Croissance assez lente ; floraison vers 3 ans (SANBI)."
+    "Croissance assez lente ; floraison vers 3 ans."
    ]
   },
-  "synonymes": "Aloe nitida Salm-Dyck ; Haworthia nigricans Haw. (Llifle)",
-  "classement": "Assez commune, non inscrite à la Liste rouge sud-africaine (SANBI). Gasteria armstrongii, plus petit et traité à part dans l’encyclopédie, est rattaché à G. nitida comme variété par Llifle et comme sous-espèce possible par Wikipédia.",
+  "synonymes": "Aloe nitida Salm-Dyck ; Haworthia nigricans Haw.",
+  "classement": "Assez commune, non inscrite à la Liste rouge sud-africaine. Gasteria armstrongii, plus petit et traité à part dans l’encyclopédie, est parfois rattaché à G. nitida comme variété.",
   "sources": [
    {
     "t": "PlantZAfrica (SANBI) – Gasteria nitida",

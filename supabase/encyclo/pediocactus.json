@@ -9,7 +9,7 @@
    "Très rustique",
    "Ouest américain"
   ],
-  "resume": "Pediocactus globuleux, très variable, le plus répandu de son genre dans les montagnes de l’Ouest américain. Rustique, il supporte selon l’origine de −10 à −25 °C (Llifle) ; ses épines peuvent presque masquer la tige et ses fleurs, roses à jaunâtres, s’ouvrent au printemps.",
+  "resume": "Pediocactus globuleux, très variable, le plus répandu de son genre dans les montagnes de l’Ouest américain. Très rustique ; ses épines peuvent presque masquer la tige et ses fleurs, roses à jaunâtres, s’ouvrent au printemps.",
   "botanique": [
    [
     "Tige",
@@ -17,7 +17,7 @@
    ],
    [
     "Tubercules",
-    "En spirale, coniques, 5–15 mm (Llifle)"
+    "En spirale, coniques, 5–15 mm"
    ],
    [
     "Épines",
@@ -25,7 +25,7 @@
    ],
    [
     "Fleur",
-    "Environ 2–3 cm, en cloche ; blanche, rose, magenta, jaune ou jaune-vert, avec des bandes médianes brun verdâtre sur les tépales externes ; avril à juin selon les sources"
+    "Environ 2–3 cm, en cloche ; blanche, rose, magenta, jaune ou jaune-vert, avec des bandes médianes brun verdâtre sur les tépales externes ; avril à juin"
    ],
    [
     "Fruit",
@@ -34,7 +34,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Ouest des États-Unis : Arizona, Colorado, Idaho, Nevada, Nouveau-Mexique, Dakota du Sud, Utah, Wyoming ; Montana signalé par la Flora of North America",
+   "texte": "Ouest des États-Unis : Arizona, Colorado, Idaho, Nevada, Nouveau-Mexique, Dakota du Sud, Utah, Wyoming ; Montana également signalé",
    "altitude": "1 400 à 3 500 m",
    "milieu": "Forêts de pins pignons et genévriers, armoise, prairies et steppes, forêts de conifères de montagne ; souvent dissimulé sous la végétation",
    "points": [
@@ -73,13 +73,13 @@
    ]
   },
   "culture": {
-   "froid": "Environ −10 à −25 °C selon la provenance (Llifle).",
-   "eau": "Arroser en fin d’hiver et au printemps puis à l’automne à la formation des boutons ; rien en hiver ; l’excès d’eau est la cause de pourriture la plus courante (Llifle).",
-   "sol": "Substrat poreux et bien drainé (Llifle).",
-   "expo": "Ombre partielle aux heures les plus chaudes de l’été (Llifle)."
+   "froid": "Environ −10 à −25 °C selon la provenance.",
+   "eau": "Arroser en fin d’hiver et au printemps puis à l’automne à la formation des boutons ; rien en hiver ; l’excès d’eau est la cause de pourriture la plus courante.",
+   "sol": "Substrat poreux et bien drainé.",
+   "expo": "Ombre partielle aux heures les plus chaudes de l’été."
   },
   "synonymes": "Echinocactus simpsonii Engelm. ; Mammillaria simpsonii (Engelm.) M.E.Jones",
-  "classement": "Espèce très variable : Llifle et le Forest Service reconnaissent notamment les var. minor et robustior.",
+  "classement": "Espèce très variable, avec notamment les var. minor et robustior.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

@@ -451,14 +451,14 @@
    ],
    [
     "Fruit",
-    "Petite capsule ronde rouge-pourpre (World of Succulents)"
+    "Petite capsule ronde rouge-pourpre"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique du Sud, Petit Karoo (Cap-Occidental) : district de Laingsburg selon Llifle ; de l’est de Barrydale à Muiskraal selon World of Succulents",
+   "texte": "Afrique du Sud, Petit Karoo (Cap-Occidental) : district de Laingsburg",
    "altitude": "",
-   "milieu": "Petites populations sur sol très sableux et caillouteux, souvent avec du quartz blanc en surface, en terrain ouvert ou sous de petits buissons ; karroo ouvert sur pentes douces (World of Succulents)",
+   "milieu": "Petites populations sur sol très sableux et caillouteux, souvent avec du quartz blanc en surface, en terrain ouvert ou sous de petits buissons ; karroo ouvert sur pentes douces",
    "points": [
     [
      20.86,
@@ -475,18 +475,18 @@
    ]
   },
   "culture": {
-   "froid": "Jusqu’à environ −4 °C, ou −10 °C si les racines sont au sec (Llifle, Cactus-Art) ; zones USDA 9b à 11b selon World of Succulents.",
-   "hiver": "Plante dormante en hiver ; ne pas arroser pendant les mois les plus froids, car elle pourrit facilement (Llifle).",
-   "expo": "Redoute la chaleur intense ; le plein soleil provoque jaunissement et brûlures (Llifle).",
-   "eau": "Modérée toute l’année sauf en hiver froid (Llifle).",
-   "sol": "Substrat bien drainant et bonne ventilation (Llifle).",
-   "multi": "Semis (plantes plus belles ; germination vers 3 semaines) ou boutures séchées environ une semaine ; les formes crêtées ne se multiplient que par boutures (Llifle, Cactus-Art).",
+   "froid": "Jusqu’à environ −4 °C, ou −10 °C si les racines sont au sec.",
+   "hiver": "Plante dormante en hiver ; ne pas arroser pendant les mois les plus froids, car elle pourrit facilement.",
+   "expo": "Redoute la chaleur intense ; le plein soleil provoque jaunissement et brûlures.",
+   "eau": "Modérée toute l’année sauf en hiver froid.",
+   "sol": "Substrat bien drainant et bonne ventilation.",
+   "multi": "Semis (plantes plus belles ; germination vers 3 semaines) ou boutures séchées environ une semaine ; les formes crêtées ne se multiplient que par boutures.",
    "plus": [
-    "Latex blanc toxique : manipuler avec précaution (Llifle)."
+    "Latex blanc toxique, irritant pour la peau, les yeux et les muqueuses : manipuler avec précaution."
    ]
   },
   "synonymes": "Orthographe alternative : Euphorbia suzannae",
-  "classement": "Inscrite à la CITES annexe II (Cactus-Art). Formes de culture citées par Llifle : f. variegata, cv. Lutea (albinos jaune) et formes crêtées. Latex toxique, irritant pour la peau, les yeux et les muqueuses.",
+  "classement": "Inscrite à la CITES annexe II. Formes de culture : f. variegata, cv. Lutea (albinos jaune) et formes crêtées.",
   "sources": [
    {
     "t": "Llifle – Euphorbia susannae",
@@ -523,7 +523,7 @@
   "botanique": [
    [
     "Port",
-    "Arbuste ou petit arbre dense et dressé, 2 m ou plus (jusqu’à environ 3 m selon World of Succulents)"
+    "Arbuste ou petit arbre dense et dressé, 2 m ou plus (jusqu’à environ 3 m)"
    ],
    [
     "Tiges",
@@ -539,14 +539,14 @@
    ],
    [
     "Floraison",
-    "Jamais observée : l’espèce n’est connue qu’en culture et pourrait être d’origine hybride (Llifle)"
+    "Jamais observée : l’espèce n’est connue qu’en culture et pourrait être d’origine hybride"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique centrale : Gabon à Malawi (Angola, Congo, RD Congo, Gabon, Malawi selon POWO) ; connue surtout en culture, comme plante d’intérieur et haie",
+   "texte": "Afrique centrale : Angola, Congo, RD Congo, Gabon et Malawi ; connue surtout en culture, comme plante d’intérieur et haie",
    "altitude": "",
-   "milieu": "Biome tropical à saison sèche (POWO)",
+   "milieu": "Biome tropical à saison sèche",
    "points": [
     [
      11.6,
@@ -571,15 +571,15 @@
    ]
   },
   "culture": {
-   "froid": "Craint le gel ; minimum conseillé de 10 °C (Llifle) à 12 °C (Euphorbia.de) en hiver.",
+   "froid": "Craint le gel ; minimum conseillé de 10 °C en hiver.",
    "eau": "Arrosages réguliers de mars à septembre, jamais d’eau stagnante.",
    "hiver": "Presque au sec en hiver.",
    "expo": "Plein soleil, ou ombre légère avec acclimatation progressive.",
    "sol": "Aéré et surtout minéral (argile, pierre ponce, lave), peu de tourbe.",
-   "multi": "Boutures de tige, à laisser sécher 3 à 7 jours avant la mise en terre (Wikipédia)."
+   "multi": "Boutures de tige, à laisser sécher 3 à 7 jours avant la mise en terre."
   },
-  "synonymes": "Euphorbia hermentiana Lem. (Llifle)",
-  "classement": "Le type a été décrit comme venant d’Inde, mais Llifle juge l’Angola plus probable. Le latex blanc est irritant : se laver les mains après manipulation.",
+  "synonymes": "Euphorbia hermentiana Lem.",
+  "classement": "Le type a été décrit comme venant d’Inde, mais l’Angola est jugé plus probable. Le latex blanc est irritant : se laver les mains après manipulation.",
   "sources": [
    {
     "t": "Llifle – Euphorbia trigona",
@@ -620,34 +620,34 @@
   "botanique": [
    [
     "Port",
-    "Petit arbuste succulent en touffes, d’aspect cactiforme ; 1 à 3(-4) m selon Llifle, 3 à 4 m selon Wikipédia, 2 à 4 m selon Díaz et al."
+    "Petit arbuste succulent en touffes, d’aspect cactiforme ; 2 à 4 m"
    ],
    [
     "Tiges",
-    "4 côtes ou angles, rarement 5 ou 6 (Llifle et Díaz et al.) ; diamètre jusqu’à 8 cm, vert foncé à rougeâtre (Llifle)"
+    "4 côtes ou angles, rarement 5 ou 6 ; diamètre jusqu’à 8 cm, vert foncé à rougeâtre"
    ],
    [
     "Feuilles",
-    "Absentes (Wikipédia et Díaz et al.)"
+    "Absentes"
    ],
    [
     "Épines",
-    "Par paires le long des angles, sombres et brillantes, assez courtes (Llifle) ; une paire par aréole (Díaz et al.)"
+    "Par paires le long des angles, une paire par aréole, sombres et brillantes, assez courtes"
    ],
    [
     "Fleur",
-    "Inflorescence monoïque avec involucre, rouge foncé à vert-rougeâtre (Llifle et Wikipédia)"
+    "Inflorescence monoïque avec involucre, rouge foncé à vert-rougeâtre"
    ],
    [
     "Fruit",
-    "Capsule rouge brun sur les plantes adultes, pendante hors de l’involucre, à une graine (Llifle)"
+    "Capsule rouge brun sur les plantes adultes, pendante hors de l’involucre, à une graine"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Îles Canaries (Espagne), endémique selon Llifle et Wikipédia",
-   "altitude": "Du niveau de la mer à 1 100 m selon Llifle et Wikipédia ; jusqu’à 600 m selon Díaz et al.",
-   "milieu": "Ceinture côtière aride ou humide, laves sèches, falaises côtières, versants sud des montagnes (Llifle)",
+   "texte": "Îles Canaries (Espagne), endémique",
+   "altitude": "Jusqu’à 600 m",
+   "milieu": "Ceinture côtière aride ou humide, laves sèches, falaises côtières, versants sud des montagnes",
    "points": [
     [
      -16.6,
@@ -668,14 +668,14 @@
    ]
   },
   "culture": {
-   "froid": "Tolère environ −6 °C et un peu de neige selon Llifle ; rusticité de −2 °C selon Wikipédia, valeurs divergentes. Zones USDA 9 à 12 selon Llifle.",
-   "hiver": "Presque sec en hiver (Llifle).",
-   "eau": "Arrosage régulier en saison de croissance, sol jamais détrempé (Llifle).",
-   "sol": "Aéré et bien drainé, à base minérale (argile, pouzzolane, grains de lave), avec peu de tourbe (Llifle).",
-   "expo": "Plein soleil ; supporte une ombre modérée (Llifle)."
+   "froid": "Tolère environ −6 °C et un peu de neige. Zones USDA 9 à 12.",
+   "hiver": "Presque sec en hiver.",
+   "eau": "Arrosage régulier en saison de croissance, sol jamais détrempé.",
+   "sol": "Aéré et bien drainé, à base minérale (argile, pouzzolane, grains de lave), avec peu de tourbe.",
+   "expo": "Plein soleil ; supporte une ombre modérée."
   },
   "synonymes": "Tithymalus canariensis (L.) H.Karst. ; Torfosidis canariensis (L.) Raf. ; Euphorbia canariensis f. cristata hort. ; Euphorbia canariensis var. spiralis Bolle ex Boiss. ; Euphorbia canariensis f. viridis G.Kunkel ; Euphorbia tribuloides Lamarck",
-  "classement": "Auteur « L. » donné par Llifle et Díaz et al. ; nom accepté non vérifié, POWO n’ayant pas été consulté.",
+  "classement": "",
   "sources": [
    {
     "t": "Llifle – Euphorbia canariensis",

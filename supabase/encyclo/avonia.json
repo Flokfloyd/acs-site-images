@@ -9,7 +9,7 @@
    "Écailles papyracées",
    "Karoo"
   ],
-  "resume": "Petite succulente naine dont les minuscules feuilles sont cachées par des écailles blanches, papyracées et imbriquées. Endémique d’Afrique du Sud (Petit et Grand Karoo) pour la sous-espèce type ; elle est classée Préoccupation mineure par la SANBI.",
+  "resume": "Petite succulente naine dont les minuscules feuilles sont cachées par des écailles blanches, papyracées et imbriquées. Endémique d’Afrique du Sud (Petit et Grand Karoo) pour la sous-espèce type.",
   "botanique": [
    [
     "Port",
@@ -53,14 +53,14 @@
    ]
   },
   "culture": {
-   "froid": "Zones USDA 9b à 11b (−3,9 à 10 °C) selon World of Succulents.",
+   "froid": "Zones USDA 9b à 11b (−3,9 à 10 °C).",
    "expo": "Mi-soleil en températures modérées à fraîches ; une lumière vive garde la plante compacte.",
    "sol": "Substrat gritty et drainant avec un peu de matière organique.",
    "eau": "Arrosages faibles à modérés.",
-   "multi": "Semis : germination rapide entre 15 et 21 °C ; trop ou trop peu d’eau tue les semis (World of Succulents)."
+   "multi": "Semis : germination rapide entre 15 et 21 °C ; trop ou trop peu d’eau tue les semis."
   },
-  "synonymes": "Anacampseros papyracea E.Mey. ex Fenzl 1840 (nom accepté selon Wikipedia en et World of Succulents)",
-  "classement": "Sous-espèces : papyracea, namaensis (Gerbaulet) G.D.Rowley et perplexa (G.Will.) Dreher ; Préoccupation mineure SANBI pour les deux premières (Wikipedia en).",
+  "synonymes": "Anacampseros papyracea E.Mey. ex Fenzl 1840, nom accepté par certains auteurs",
+  "classement": "Sous-espèces : papyracea, namaensis (Gerbaulet) G.D.Rowley et perplexa (G.Will.) Dreher. Préoccupation mineure pour les deux premières.",
   "sources": [
    {
     "t": "Wikipedia (en) – Anacampseros papyracea",

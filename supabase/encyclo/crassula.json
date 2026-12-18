@@ -125,19 +125,19 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C brièvement ; meilleure vers 7–10 °C (Llifle).",
-   "hiver": "Arrosages légers en hiver (Llifle).",
-   "expo": "Plein soleil à ombre légère, avec une protection à midi en région chaude ; une lumière vive garde le port compact, rougit les feuilles et favorise la floraison (Llifle).",
-   "eau": "Suffisante en croissance ; assez résistante à la sécheresse (Llifle).",
-   "sol": "Compost riche, bien drainant (Llifle).",
-   "multi": "Facile par courtes boutures de tiges dans un substrat poreux riche (Llifle).",
+   "froid": "Environ −5 °C brièvement ; meilleure vers 7–10 °C.",
+   "hiver": "Arrosages légers en hiver.",
+   "expo": "Plein soleil à ombre légère, avec une protection à midi en région chaude ; une lumière vive garde le port compact, rougit les feuilles et favorise la floraison.",
+   "eau": "Suffisante en croissance ; assez résistante à la sécheresse.",
+   "sol": "Compost riche, bien drainant.",
+   "multi": "Facile par courtes boutures de tiges dans un substrat poreux riche.",
    "plus": [
-    "Les tiges deviennent désordonnées et pendantes avec l’âge : recéper ou rebouturer (Llifle).",
-    "Sensible aux cochenilles farineuses (Llifle)."
+    "Les tiges deviennent désordonnées et pendantes avec l’âge : recéper ou rebouturer.",
+    "Sensible aux cochenilles farineuses."
    ]
   },
-  "synonymes": "Crassula perfossa Lam. (difficile à distinguer selon Llifle) ; C. coronata Heynh. ; C. conjuncta N.E.Br.",
-  "classement": "La subsp. kougaensis, naine, pousse sur les falaises de grès des monts Kouga et Outeniqua (Préoccupation mineure selon SANBI). Forme à feuillage panaché (f. variegata). Proche de C. rupestris, dont l’inflorescence est ronde et dense et qui fleurit de juin à octobre. Noms anglais : String of Buttons, Necklace Vine (Llifle).",
+  "synonymes": "Crassula perfossa Lam. (difficile à distinguer) ; C. coronata Heynh. ; C. conjuncta N.E.Br.",
+  "classement": "La subsp. kougaensis, naine, pousse sur les falaises de grès des monts Kouga et Outeniqua (Préoccupation mineure). Forme à feuillage panaché (f. variegata). Proche de C. rupestris, dont l’inflorescence est ronde et dense et qui fleurit de juin à octobre. Noms anglais : String of Buttons, Necklace Vine.",
   "sources": [
    {
     "t": "Llifle – Crassula perforata",
@@ -170,7 +170,7 @@
   "botanique": [
    [
     "Port",
-    "Arbuste à tronc unique très ramifié, écorce lisse vert-gris ; jusqu’à environ 3 m selon SANBI (0,6–1,2 m selon Wikipédia)"
+    "Arbuste à tronc unique très ramifié, écorce lisse vert-gris ; jusqu’à environ 3 m"
    ],
    [
     "Feuilles",
@@ -189,7 +189,7 @@
   "repartition": {
    "texte": "Afrique du Sud : de la vallée de la Hex River au Petit Karoo, vers le nord jusqu’au KwaZulu-Natal et à l’Eswatini, avec une population isolée au nord de Vanrhynsdorp ; subsp. undulatifolia dans l’est du Cap",
    "altitude": "",
-   "milieu": "Collines à broussailles de type karoo ; sites ensoleillés et exposés sur collines, pentes et falaises (SANBI)",
+   "milieu": "Collines à broussailles de type karoo ; sites ensoleillés et exposés sur collines, pentes et falaises",
    "points": [
     [
      19.6,
@@ -218,15 +218,15 @@
    ]
   },
   "culture": {
-   "expo": "Plein soleil (SANBI).",
-   "sol": "Sol sableux, pH acide à neutre (SANBI).",
-   "multi": "Boutures de tige, à reprise facile toute l’année en milieu drainant ; semis en substrat sableux humide et ombré (SANBI).",
+   "expo": "Plein soleil.",
+   "sol": "Sol sableux, pH acide à neutre.",
+   "multi": "Boutures de tige, à reprise facile toute l’année en milieu drainant ; semis en substrat sableux humide et ombré.",
    "plus": [
-    "Culture facile, adaptée aux rocailles, talus et conteneurs (SANBI). Les sources consultées ne donnent pas de rusticité."
+    "Culture facile, adaptée aux rocailles, talus et conteneurs."
    ]
   },
-  "synonymes": "Cotyledon arborescens Mill. ; Crassula arborea Medik. ; Toelkenia arborescens (Mill.) P.V.Heath (Llifle)",
-  "classement": "Deux sous-espèces selon SANBI : arborescens et undulatifolia Toelken (feuilles elliptiques ondulées dressées ; sud des monts Klein Winterhoek, Cap-Oriental). Non menacée, souvent abondante dans son milieu (SANBI).",
+  "synonymes": "Cotyledon arborescens Mill. ; Crassula arborea Medik. ; Toelkenia arborescens (Mill.) P.V.Heath",
+  "classement": "Deux sous-espèces : arborescens et undulatifolia Toelken (feuilles elliptiques ondulées dressées ; sud des monts Klein Winterhoek, Cap-Oriental). Non menacée, souvent abondante dans son milieu.",
   "sources": [
    {
     "t": "SANBI (PlantZAfrica) – Crassula arborescens",

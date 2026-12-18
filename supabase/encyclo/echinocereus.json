@@ -263,14 +263,14 @@
    ],
    [
     "Fruit",
-    "Épineux puis nu, charnu, vert-pourpre, de 2–3 cm, décrit comme comestible et sucré (Llifle)"
+    "Épineux puis nu, charnu, vert-pourpre, de 2–3 cm, décrit comme comestible et sucré"
    ]
   ],
   "formes": "",
   "repartition": {
    "texte": "Nord du Mexique (Aguascalientes, Chihuahua, Coahuila, Durango, Guanajuato, Nuevo León, San Luis Potosí, Sonora, Tamaulipas, Zacatecas) et sud-ouest des États-Unis (Arizona, Nouveau-Mexique, Texas)",
    "altitude": "400 à 1 900 m",
-   "milieu": "Broussailles xérophiles, collines calcaires et prairies ; fréquent dans le désert de Chihuahua (Llifle) ; pentes rocheuses et replats, souvent sur calcaire (Wildflower Center)",
+   "milieu": "Broussailles xérophiles, collines calcaires et prairies ; fréquent dans le désert de Chihuahua ; pentes rocheuses et replats, souvent sur calcaire",
    "points": [
     [
      -106.0,
@@ -327,15 +327,15 @@
    ]
   },
   "culture": {
-   "froid": "Supporte environ −10 °C de façon brève (Llifle).",
-   "hiver": "Floraison régulière si on lui offre un repos hivernal sec et frais (Llifle).",
-   "expo": "Plein soleil (Llifle).",
-   "eau": "Sensible à la pourriture en cas d’excès d’eau (Llifle).",
-   "sol": "Substrat bien drainant (Llifle).",
-   "multi": "Par semis ou boutures (Llifle)."
+   "froid": "Supporte environ −10 °C de façon brève.",
+   "hiver": "Floraison régulière si on lui offre un repos hivernal sec et frais.",
+   "expo": "Plein soleil.",
+   "eau": "Sensible à la pourriture en cas d’excès d’eau.",
+   "sol": "Substrat bien drainant.",
+   "multi": "Par semis ou boutures."
   },
   "synonymes": "Echinocactus pectinatus ; Cereus pectinatus ; Echinopsis pectinata",
-  "classement": "Lodé reconnaît la subsp. wenigeri (Texas, d’après Llifle à l’est de la région de Big Bend). Nom anglais « rainbow cactus » (Wildflower Center, Llifle). Préoccupation mineure (LC) à l’UICN selon Wikipédia.",
+  "classement": "La subsp. wenigeri est reconnue (Texas, à l’est de la région de Big Bend). Nom anglais « rainbow cactus ». Préoccupation mineure (LC) à l’UICN.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -394,7 +394,7 @@
   "formes": "",
   "repartition": {
    "texte": "Sud-ouest des États-Unis (Texas, Nouveau-Mexique) et nord du Mexique (Chihuahua, Coahuila)",
-   "altitude": "Environ 500 à 1 900 m selon Llifle (600–1 500 m selon la Flora of North America)",
+   "altitude": "600 à 1 500 m",
    "milieu": "Broussailles et prairies du désert de Chihuahua, des vallées aux pentes rocheuses calcaires",
    "points": [
     [
@@ -420,14 +420,14 @@
    ]
   },
   "culture": {
-   "froid": "Environ −10 °C brièvement s’il est resté sec avant et pendant le froid (Llifle) ; zone USDA 8b selon World of Succulents.",
-   "eau": "Arroser du printemps à l’automne, garder sec l’hiver (Llifle).",
-   "sol": "Substrat très drainant ; un terreau trop riche le fait s’étioler (Llifle).",
-   "expo": "Plein soleil ou ombre légère (Llifle).",
-   "engrais": "Engrais riche en potasse en été (Llifle)."
+   "froid": "Environ −10 °C brièvement s’il est resté sec avant et pendant le froid.",
+   "eau": "Arroser du printemps à l’automne, garder sec l’hiver.",
+   "sol": "Substrat très drainant ; un terreau trop riche le fait s’étioler.",
+   "expo": "Plein soleil ou ombre légère.",
+   "engrais": "Engrais riche en potasse en été."
   },
   "synonymes": "Cereus dasyacanthus Engelm. ; Echinocereus pectinatus var. dasyacanthus",
-  "classement": "Lodé reconnaît la subsp. ctenoides (Engelm.) J.Lodé ; Llifle mentionne aussi une var. rectispinus (Chihuahua), peut-être non distincte de l’espèce.",
+  "classement": "La subsp. ctenoides (Engelm.) J.Lodé est reconnue. Une var. rectispinus (Chihuahua) est aussi mentionnée, peut-être non distincte de l’espèce.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -581,14 +581,14 @@
    ],
    [
     "Fruit",
-    "Arrondi, vert-jaune pâle ou rougeâtre terne, 20–30 mm ; pulpe blanche à rose pâle, comestible une fois dépouillé de ses épines (Cactus Art)"
+    "Arrondi, vert-jaune pâle ou rougeâtre terne, 20–30 mm ; pulpe blanche à rose pâle, comestible une fois dépouillé de ses épines"
    ]
   ],
   "formes": "",
   "repartition": {
    "texte": "Sud-ouest des États-Unis et nord du Mexique : Texas, Nouveau-Mexique, Chihuahua, Coahuila, Durango, Nuevo León, San Luis Potosí",
    "altitude": "600 à 1 800 m",
-   "milieu": "Broussailles et plaines du désert de Chihuahua, rarement pentes rocheuses (Cactus Art, Flora of North America)",
+   "milieu": "Broussailles et plaines du désert de Chihuahua, rarement pentes rocheuses",
    "points": [
     [
      -103.2,
@@ -625,14 +625,14 @@
    ]
   },
   "culture": {
-   "froid": "Très rustique si gardé au sec : environ −12 °C brièvement selon Cactus Art ; World of Succulents indique les zones USDA 9a–11b.",
-   "hiver": "Plus sec et frais en hiver (Cactus Art).",
-   "expo": "Plein soleil, lumière intense (Cactus Art, World of Succulents).",
-   "eau": "Craint l’excès d’eau et la pourriture ; drainage excellent (Cactus Art).",
-   "multi": "Boutures laissées cicatriser avant plantation, ou semis (Cactus Art)."
+   "froid": "Très rustique si gardé au sec : environ −12 °C brièvement.",
+   "hiver": "Plus sec et frais en hiver.",
+   "expo": "Plein soleil, lumière intense.",
+   "eau": "Craint l’excès d’eau et la pourriture ; drainage excellent.",
+   "multi": "Boutures laissées cicatriser avant plantation, ou semis."
   },
-  "synonymes": "E. merkeri ; E. sarissophorus ; E. uspenskii ; E. dubius (Cactus Art)",
-  "classement": "Cactus Art cite les noms anglais « strawberry hedgehog » et « pitaya ». Floraison surtout en avril selon Flora of North America. Les sources donnent des fourchettes un peu différentes pour le diamètre des tiges et les épines : valeurs recoupées retenues.",
+  "synonymes": "E. merkeri ; E. sarissophorus ; E. uspenskii ; E. dubius",
+  "classement": "Noms anglais : « strawberry hedgehog » et « pitaya ». Floraison surtout en avril.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

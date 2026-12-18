@@ -123,8 +123,8 @@
   "formes": "",
   "repartition": {
    "texte": "Sud de la Bolivie (Chuquisaca, Tarija, Potosí) et nord-ouest de l’Argentine (Jujuy, Salta)",
-   "altitude": "Environ 2 900 à 4 300 m selon Llifle (3 000–4 000 m selon Wikipédia)",
-   "milieu": "Zones montagneuses très arides (puna) ; biome montagnard tropical selon POWO",
+   "altitude": "Environ 2 900 à 4 300 m",
+   "milieu": "Zones montagneuses très arides (puna) ; biome montagnard tropical",
    "points": [
     [
      -64.8,
@@ -149,13 +149,13 @@
    ]
   },
   "culture": {
-   "froid": "Llifle déconseille de descendre sous environ −5 °C, et seulement au sec ; RHS : H2 (minimum 1 à 5 °C).",
-   "eau": "Arroser régulièrement en été en laissant sécher entre deux arrosages ; sec en hiver ; très sensible à la pourriture par temps froid et humide (Llifle).",
-   "expo": "Plein soleil et bonne aération (Llifle, RHS).",
-   "sol": "Substrat très drainant ; la RHS conseille 4 parts de terreau pour cactus pour 1 part de gravillons calcaires."
+   "froid": "Ne supporte le froid qu’au sec.",
+   "eau": "Arroser régulièrement en été en laissant sécher entre deux arrosages ; sec en hiver ; très sensible à la pourriture par temps froid et humide.",
+   "expo": "Plein soleil et bonne aération.",
+   "sol": "Substrat très drainant : 4 parts de terreau pour cactus pour 1 part de gravillons calcaires."
   },
   "synonymes": "Cereus trollii Kupper ; Pilocereus trollii ; Borzicactus trollii (Kupper) Kimnach",
-  "classement": "Llifle cite les var. crassiniveus et tenuior. La RHS le nomme « old man of the mountain » et lui a décerné l’Award of Garden Merit.",
+  "classement": "Variétés crassiniveus et tenuior. Nom anglais « old man of the mountain ». Award of Garden Merit de la RHS.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

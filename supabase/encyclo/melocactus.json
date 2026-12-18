@@ -149,7 +149,7 @@
    "Céphalium rose",
    "Caatinga"
   ],
-  "resume": "Melocactus du nord-est du Brésil, globuleux à cylindrique, vert pâle souvent glauque, coiffé d’un long céphalium de laine blanche et de soies rose rougeâtre. Les petites fleurs pourpres, autofertiles, et les fruits en massue émergent du sommet du céphalium.",
+  "resume": "Melocactus du nord-est du Brésil, globuleux à cylindrique, vert pâle souvent glauque, coiffé d’un long céphalium de laine blanche et de soies rose rougeâtre.",
   "botanique": [
    [
     "Corps",
@@ -178,9 +178,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Nord-est du Brésil, dans la caatinga : Ceará, Rio Grande do Norte, Paraíba, Pernambuco, Alagoas, Sergipe, Bahia (Llifle ajoute le Maranhão et le Tocantins)",
-   "altitude": "200 à 1 000 m (Llifle)",
-   "milieu": "Caatinga, sur sol, sable ou roches variées (calcaire, gneiss-granite des inselbergs, grès, quartzite) ; souvent dans d’étroites fentes de rochers (Llifle, Cactus Art)",
+   "texte": "Nord-est du Brésil, dans la caatinga : Ceará, Rio Grande do Norte, Paraíba, Pernambuco, Alagoas, Sergipe, Bahia",
+   "altitude": "200 à 1 000 m",
+   "milieu": "Caatinga, sur sol, sable ou roches variées (calcaire, gneiss-granite des inselbergs, grès, quartzite) ; souvent dans d’étroites fentes de rochers",
    "points": [
     [
      -39.5,
@@ -213,18 +213,18 @@
    ]
   },
   "culture": {
-   "froid": "Garder au-dessus de 8–12 °C en permanence ; le froid cause de gros dégâts (Llifle, Cactus Art).",
-   "hiver": "Repos d’octobre à avril ; pas d’engrais en hiver (Llifle).",
-   "expo": "Lumière très vive, un peu moins que pour les cactus les plus désertiques (Llifle).",
-   "eau": "Arroser peu et laisser sécher ; environ une fois par mois en hiver (Llifle, Cactus Art) ; l’excès d’eau fait pourrir.",
-   "sol": "Substrat très drainant (Llifle, Cactus Art).",
-   "multi": "Semis uniquement, en février-mars, germination à 18–22 °C (Llifle, Cactus Art).",
+   "froid": "Garder au-dessus de 8–12 °C en permanence ; le froid cause de gros dégâts.",
+   "hiver": "Repos d’octobre à avril ; pas d’engrais en hiver.",
+   "expo": "Lumière très vive, un peu moins que pour les cactus les plus désertiques.",
+   "eau": "Arroser peu et laisser sécher ; environ une fois par mois en hiver ; l’excès d’eau fait pourrir.",
+   "sol": "Substrat très drainant.",
+   "multi": "Semis uniquement, en février-mars, germination à 18–22 °C.",
    "plus": [
-    "Croissance d’avril à octobre ; racines faibles, supporte mal le rempotage (Llifle)."
+    "Croissance d’avril à octobre ; racines faibles, supporte mal le rempotage."
    ]
   },
-  "synonymes": "Cactus zehntneri Britton & Rose ; Melocactus giganteus Buining & Bredero ; M. macrodiscus Werderm. (selon Llifle)",
-  "classement": "Espèce répandue et abondante (Llifle). Cactus Art la mentionne à l’annexe II de la CITES. Llifle distingue notamment les sous-espèces canescens et arcuatispinus.",
+  "synonymes": "Cactus zehntneri Britton & Rose ; Melocactus giganteus Buining & Bredero ; M. macrodiscus Werderm.",
+  "classement": "Espèce répandue et abondante. Mentionnée à l’annexe II de la CITES. Sous-espèces notamment distinguées : canescens et arcuatispinus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

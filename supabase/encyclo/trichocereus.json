@@ -9,7 +9,7 @@
    "Nord de l’Argentine, Bolivie",
    "Port colonnaire"
   ],
-  "resume": "Cactus colonnaire et dressé, ramifié à la base, des Andes du nord de l’Argentine et de Bolivie. Son nom accepté varie selon les bases de données : la fleur n’est pas décrite avec certitude pour cette espèce.",
+  "resume": "Cactus colonnaire et dressé, ramifié à la base, des Andes du nord de l’Argentine et de Bolivie. La fleur n’est pas décrite avec certitude pour cette espèce.",
   "botanique": [
    [
     "Port",
@@ -17,7 +17,7 @@
    ],
    [
     "Côtes",
-    "9 à 15, basses et arrondies, espacées de 1 à 1,2 cm (selon Llifle)"
+    "9 à 15, basses et arrondies, espacées de 1 à 1,2 cm"
    ],
    [
     "Épines",
@@ -26,9 +26,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Argentine (nord) et Bolivie ; Llifle indique le nord de l’Argentine et la Bolivie ; selon Trichocereusnet, le type colonnaire est photographié en Bolivie, près de Cochabamba",
-   "altitude": "200 à 2 800 m (selon Llifle)",
-   "milieu": "Collines herbeuses parsemées de rochers et pentes rocailleuses de la Cordillère des Andes (selon Llifle)",
+   "texte": "Nord de l’Argentine et Bolivie ; le type colonnaire est photographié en Bolivie, près de Cochabamba",
+   "altitude": "200 à 2 800 m",
+   "milieu": "Collines herbeuses parsemées de rochers et pentes rocailleuses de la Cordillère des Andes",
    "points": [
     [
      -66.2,
@@ -45,16 +45,16 @@
    ]
   },
   "culture": {
-   "froid": "Résiste à environ −7 °C, parfois à −12 °C selon les clones (selon Llifle).",
-   "hiver": "Sec en hiver, à au moins 0 °C (selon Llifle).",
+   "froid": "Résiste à environ −7 °C, parfois à −12 °C selon les clones.",
+   "hiver": "Sec en hiver, à au moins 0 °C.",
    "eau": "Modérée à abondante en été, sans excès.",
-   "sol": "Substrat pour cactus très drainant, à pH bas ; éviter le calcaire (selon Llifle).",
-   "engrais": "Riche en potassium en été (selon Llifle).",
-   "expo": "Supporte le plein soleil, mais peut brûler en plein midi d’été ; une ombre filtrée ou en fin de journée reste possible (selon Llifle).",
-   "plus": "Rempotage tous les deux ans (selon Llifle)."
+   "sol": "Substrat pour cactus très drainant, à pH bas ; éviter le calcaire.",
+   "engrais": "Riche en potassium en été.",
+   "expo": "Supporte le plein soleil, mais peut brûler en plein midi d’été ; une ombre filtrée ou en fin de journée reste possible.",
+   "plus": "Rempotage tous les deux ans."
   },
-  "synonymes": "Cereus lamprochlorus Lem. ; Echinopsis lamprochlora (Lem.) F.A.C.Weber ex Friedrich & Glaetzle (nom accepté selon Llifle) ; Echinopsis purpureopilosa (Weing.) H.Friedrich & G.D.Rowley ; Trichocereus purpureopilosus ; Trichocereus candicans ; Cereus nitens Salm-Dyck",
-  "classement": "Nom accepté différent selon les sources : Llifle retient Echinopsis lamprochlora, le nom Trichocereus lamprochlorus est retenu ici d’après Lodé. Les fleurs de 20 à 25 cm, blanches, citées par certaines sources sont attribuées par Trichocereusnet à Trichocereus neolamprochlorus : elles ne sont pas retenues pour cette espèce.",
+  "synonymes": "Cereus lamprochlorus Lem. ; Echinopsis lamprochlora (Lem.) F.A.C.Weber ex Friedrich & Glaetzle ; Echinopsis purpureopilosa (Weing.) H.Friedrich & G.D.Rowley ; Trichocereus purpureopilosus ; Trichocereus candicans ; Cereus nitens Salm-Dyck",
+  "classement": "Le nom Trichocereus lamprochlorus est retenu ici ; certains auteurs lui préfèrent Echinopsis lamprochlora. Les fleurs blanches de 20 à 25 cm parfois citées sont attribuées à Trichocereus neolamprochlorus et ne sont pas retenues pour cette espèce.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

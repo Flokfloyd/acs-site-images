@@ -9,7 +9,7 @@
    "Cactus plume",
    "Quasi menacé"
   ],
-  "resume": "Le « cactus plume » : coussins bas entièrement couverts d’épines blanches plumeuses, sans centrale ; petites fleurs blanc crème en fin d’été et fruits rose pourpre.",
+  "resume": "Le « cactus plume » : coussins bas entièrement couverts d’épines blanches plumeuses, sans centrale.",
   "botanique": [
    [
     "Port",
@@ -34,7 +34,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Nord-est du Mexique : Coahuila, Nuevo León (et Tamaulipas selon POWO), moins de 7 500 km²",
+   "texte": "Nord-est du Mexique : Coahuila, Nuevo León et Tamaulipas, moins de 7 500 km²",
    "altitude": "780 à 1 350 m",
    "milieu": "Fissures de roches calcaires dans le matorral xérophile",
    "points": [
@@ -54,12 +54,12 @@
   },
   "culture": {
    "plus": [
-    "Arroser sans mouiller les épines pour garder son aspect (Llifle).",
-    "Repos frais et sec en hiver pour mieux fleurir (World of Succulents)."
+    "Arroser sans mouiller les épines pour garder son aspect.",
+    "Repos frais et sec en hiver pour mieux fleurir."
    ]
   },
   "synonymes": "Neomammillaria plumosa ; Chilita plumosa ; Ebnerella plumosa",
-  "classement": "Série Lasiacanthae. Quasi menacée (UICN). Malgré son aspect doux, les épines piquent : prudence en manipulation (Arboretum de l’Université d’Arizona).",
+  "classement": "Série Lasiacanthae. Quasi menacée (UICN). Malgré son aspect doux, les épines piquent : prudence en manipulation.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -649,7 +649,7 @@
    "Dé à coudre",
    "Rejets fragiles"
   ],
-  "resume": "Petite mammillaire cylindrique, en touffes denses, couverte d’épines blanches fines. Ses rejets, nombreux, se détachent très facilement et reprennent aisément racine, ce qui la rend prolifique en culture.",
+  "resume": "Petite mammillaire cylindrique, en touffes denses, couverte d’épines blanches fines, très prolifique en culture.",
   "botanique": [
    [
     "Tiges",
@@ -693,14 +693,14 @@
    ]
   },
   "culture": {
-   "froid": "Environ −4 °C (gelées légères) selon Llifle ; zones USDA 9a–11b selon World of Succulents.",
-   "eau": "Arrosages modérés en été, sec en hiver (Llifle) ; éviter l’humidité prolongée (World of Succulents).",
-   "sol": "Substrat minéral bien drainé (Llifle).",
-   "hiver": "Un repos frais et sec en hiver favorise la floraison (World of Succulents).",
-   "multi": "Par boutures de rejets (Llifle, World of Succulents)."
+   "froid": "Environ −4 °C (gelées légères).",
+   "eau": "Arrosages modérés en été ; éviter l’humidité prolongée.",
+   "sol": "Substrat minéral bien drainé.",
+   "hiver": "Repos frais et sec en hiver, qui favorise la floraison.",
+   "multi": "Par boutures de rejets."
   },
   "synonymes": "Mammillaria gracilis ; M. gracilis var. fragilis ; Cactus gracilis ; Escobariopsis gracilis ; Krainzia gracilis",
-  "classement": "Nom courant anglais « thimble cactus » (Llifle, World of Succulents). Traitée par Lodé comme sous-espèce de M. vetula ; la forme « fragilis » est rattachée à ce taxon par Llifle.",
+  "classement": "Nom courant anglais « thimble cactus ». Traitée comme sous-espèce de M. vetula ; la forme « fragilis » est rattachée à ce taxon.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -764,7 +764,7 @@
   "repartition": {
    "texte": "Mexique : Querétaro, Michoacán, Zacatecas, Jalisco, Hidalgo, Guanajuato, État de Mexico",
    "altitude": "",
-   "milieu": "Hauts plateaux à sols fertiles (Llifle)",
+   "milieu": "Hauts plateaux à sols fertiles",
    "points": [
     [
      -100.4,
@@ -797,14 +797,14 @@
    ]
   },
   "culture": {
-   "froid": "Environ −4 °C (Cactus Art), −5 °C (Llifle) si le substrat est sec.",
-   "eau": "Arrosages réguliers en été sans excès, risque de pourriture (Llifle) ; sec en hiver (Cactus Art, Llifle).",
-   "expo": "Beaucoup de lumière, sans brûlure : elle renforce l’épinescence (Cactus Art) ; plein soleil ou ombre l’après-midi (Llifle).",
-   "sol": "Mélange très drainant (Llifle).",
-   "multi": "Par semis ou par division des rejets (Cactus Art, Llifle)."
+   "froid": "Environ −4 °C si le substrat est sec.",
+   "eau": "Arrosages réguliers en été sans excès, risque de pourriture ; sec en hiver.",
+   "expo": "Beaucoup de lumière, sans brûlure : elle renforce l’épinescence ; plein soleil ou ombre l’après-midi.",
+   "sol": "Mélange très drainant.",
+   "multi": "Par semis ou par division des rejets."
   },
   "synonymes": "Cactus rhodanthus ; Neomammillaria rhodantha ; M. bonavitii ; M. calacantha ; M. droegeana ; M. fuscata",
-  "classement": "Lodé reconnaît les sous-espèces fera-rubra, mccartenii et mollendorffiana (la subsp. mollendorffiana du nord-ouest de l’Hidalgo selon Llifle) ; Llifle cite aussi aureiceps.",
+  "classement": "Sous-espèces reconnues : fera-rubra, mccartenii et mollendorffiana (cette dernière du nord-ouest de l’Hidalgo) ; aureiceps est aussi citée.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -923,7 +923,7 @@
   "botanique": [
    [
     "Port",
-    "Tiges globuleuses à cylindriques, de 1 à 7 cm de diamètre et jusqu’à environ 9 cm de haut selon les sources, qui drageonnent en coussins ou tapis parfois larges de plus de 30 cm"
+    "Tiges globuleuses à cylindriques, de 1 à 7 cm de diamètre et jusqu’à environ 9 cm de haut, qui drageonnent en coussins ou tapis parfois larges de plus de 30 cm"
    ],
    [
     "Tubercules",
@@ -935,7 +935,7 @@
    ],
    [
     "Fleur",
-    "Petite, 1 à 2,5 cm, jaune pâle à crème ou jaune-brunâtre avec nervure médiane brune ; au printemps (mars à mai au Texas selon le Wildflower Center)"
+    "Petite, 1 à 2,5 cm, jaune pâle à crème ou jaune-brunâtre avec nervure médiane brune ; au printemps (mars à mai au Texas)"
    ],
    [
     "Fruit",
@@ -945,8 +945,8 @@
   "formes": "",
   "repartition": {
    "texte": "Sud du Texas (vallée du Rio Grande et plaine côtière jusqu’près de Rockport), nord-est du Mexique (Coahuila, Nuevo León, Tamaulipas, San Luis Potosí, Querétaro, Hidalgo selon les sous-espèces), Cuba et Hispaniola",
-   "altitude": "Subsp. texana : 0 à 600 m au Texas, 400 à 2 250 m au Mexique (Wikipédia)",
-   "milieu": "Fourrés bas et secs, matorral tamaulipèque, prairies côtières et fissures calcaires selon Wikipédia et Llifle ; sols bien drainés, alcalins au Texas",
+   "altitude": "Subsp. texana : 0 à 600 m au Texas, 400 à 2 250 m au Mexique",
+   "milieu": "Fourrés bas et secs, matorral tamaulipèque, prairies côtières et fissures calcaires ; sols bien drainés, alcalins au Texas",
    "points": [
     [
      -98.5,
@@ -995,15 +995,15 @@
    ]
   },
   "culture": {
-   "froid": "Supporte brièvement environ −5 °C si maintenu au sec (Llifle, sous-espèce multiceps) ; zones USDA 9b à 11b, soit −3,9 °C au minimum (World of Succulents).",
-   "hiver": "Au sec et bien aéré ; minimum de repos de 5 à 8 °C conseillé par Llifle.",
-   "expo": "Soleil vif, soleil filtré ou ombre l’après-midi (Llifle).",
-   "eau": "Arrosages réguliers en été mais sans excès, car les racines pourrissent facilement (Llifle).",
-   "sol": "Substrat très poreux pauvre en matière organique, en pot profond pour la racine pivotante (Llifle).",
-   "multi": "Semis, ou séparation de rejets détachés quand ils atteignent environ le tiers de la taille de la plante-mère (Llifle)."
+   "froid": "Supporte brièvement environ −5 °C si maintenu au sec.",
+   "hiver": "Au sec et bien aéré ; minimum de repos de 5 à 8 °C conseillé.",
+   "expo": "Soleil vif, soleil filtré ou ombre l’après-midi.",
+   "eau": "Arrosages réguliers en été mais sans excès, car les racines pourrissent facilement.",
+   "sol": "Substrat très poreux pauvre en matière organique, en pot profond pour la racine pivotante.",
+   "multi": "Semis, ou séparation de rejets détachés quand ils atteignent environ le tiers de la taille de la plante-mère."
   },
   "synonymes": "Cactus proliferus Mill. ; Mammillaria multiceps Salm-Dyck (rapportée à la sous-espèce texana)",
-  "classement": "Espèce polymorphe : quatre sous-espèces selon World of Succulents (arachnoidea, haitiensis, prolifera, texana) ; Wikipédia rattache haitiensis à la sous-espèce prolifera. Noms anglais : Texas nipple cactus, grape cactus (Wikipédia, Llifle). Les dimensions et nombres d’épines varient selon les sources et les sous-espèces.",
+  "classement": "Espèce polymorphe : sous-espèces arachnoidea, prolifera (incluant haitiensis) et texana. Noms anglais : Texas nipple cactus, grape cactus. Les dimensions et nombres d’épines varient selon les sous-espèces.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -1066,8 +1066,8 @@
   "formes": "",
   "repartition": {
    "texte": "Mexique : décrite de l’est du Jalisco ; autres populations plus au nord, dans l’Aguascalientes",
-   "altitude": "2 340 à 2 500 m (jusqu’à 2 600 m selon Llifle)",
-   "milieu": "Montagnes, forêt de chênes (Quercus) sur pentes raides, dans la litière et parfois sur des falaises (Llifle)",
+   "altitude": "2 340 à 2 500 m",
+   "milieu": "Montagnes, forêt de chênes (Quercus) sur pentes raides, dans la litière et parfois sur des falaises",
    "points": [
     [
      -102.5,
@@ -1083,10 +1083,10 @@
    "eau": "Arrosages réguliers en été.",
    "hiver": "Garder au sec en hiver.",
    "expo": "Plein soleil, qui favorise une épination dense et propre.",
-   "multi": "Semis ou rejets ; l’une des espèces les plus faciles, floraison aisée (Cactus Art)."
+   "multi": "Semis ou rejets ; l’une des espèces les plus faciles, floraison aisée."
   },
   "synonymes": "Chilita bombycina (Quehl) Orcutt ; Ebnerella bombycina (Quehl) Buxb. ; Neomammillaria bombycina (Quehl) Britton & Rose",
-  "classement": "Aire très réduite (environ 16 × 10 km selon Llifle). Le prélèvement illégal fut une menace importante ; la multiplication en culture est aujourd’hui répandue (Llifle).",
+  "classement": "Aire très réduite (environ 16 × 10 km). Le prélèvement illégal fut une menace importante ; la multiplication en culture est aujourd’hui répandue.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -1144,9 +1144,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Centre du Mexique : Querétaro, jusque dans l’Hidalgo le long de la limite avec Querétaro (Llifle) ; POWO donne une aire plus large, de Guanajuato à Veracruz",
+   "texte": "Centre du Mexique, de Guanajuato à Veracruz",
    "altitude": "1 200 à 2 400 m",
-   "milieu": "Sols calcaires, semi-désert à climat tempéré chaud et sec ; fourrés xérophiles et matorral submontagnard (Llifle)",
+   "milieu": "Sols calcaires, semi-désert à climat tempéré chaud et sec ; fourrés xérophiles et matorral submontagnard",
    "points": [
     [
      -99.8,
@@ -1163,15 +1163,15 @@
    ]
   },
   "culture": {
-   "froid": "Résiste au gel jusqu’à environ −5 °C si elle est gardée au sec (Llifle).",
+   "froid": "Résiste au gel jusqu’à environ −5 °C si elle est gardée au sec.",
    "hiver": "Repos frais et sec indispensable à la floraison.",
    "expo": "Plein soleil ou lumière maximale ; tolère une légère ombre.",
    "sol": "Substrat léger et très drainant.",
    "engrais": "Engrais riche en potasse en été.",
    "multi": "Semis."
   },
-  "synonymes": "Cactus parkinsonii (Ehrenb.) Kuntze ; Neomammillaria parkinsonii (Ehrenb.) Britton & Rose ; M. cadereytensis R.T.Craig (Llifle)",
-  "classement": "Populations très fragmentées, menacées par le prélèvement illégal et les changements d’usage des terres ; classée « en danger » selon Wikipédia (en). Llifle la nomme « Owl’s-eye pincushion » en anglais.",
+  "synonymes": "Cactus parkinsonii (Ehrenb.) Kuntze ; Neomammillaria parkinsonii (Ehrenb.) Britton & Rose ; M. cadereytensis R.T.Craig",
+  "classement": "Populations très fragmentées, menacées par le prélèvement illégal et les changements d’usage des terres ; classée « en danger ». Nom anglais : « Owl’s-eye pincushion ».",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -1231,7 +1231,7 @@
   "repartition": {
    "texte": "Centre du Mexique : Hidalgo, Guanajuato, Querétaro, San Luis Potosí, Tamaulipas, Nuevo León, Zacatecas, Aguascalientes, Jalisco, Guerrero, Puebla, Tlaxcala, Veracruz, État de Mexico et Mexico (D.F.)",
    "altitude": "100 à 2 700 m",
-   "milieu": "Lieux rocailleux secs, à découvert ou dans la végétation xérophile ; l’une des rares cactées à coloniser les coulées de lave nues (Llifle)",
+   "milieu": "Lieux rocailleux secs, à découvert ou dans la végétation xérophile ; l’une des rares cactées à coloniser les coulées de lave nues",
    "points": [
     [
      -98.9,
@@ -1296,14 +1296,14 @@
    ]
   },
   "culture": {
-   "froid": "Environ −4 °C brièvement, à garder au-dessus de 5 °C selon Llifle ; World of Succulents donne les zones USDA 9a–11b.",
-   "hiver": "Presque au sec en hiver ; arrosages plus généreux l’été, réduits dès fin septembre (Llifle).",
-   "expo": "Plein soleil, en évitant les plus fortes chaleurs de l’été (Llifle).",
-   "sol": "Substrat minéral ouvert et très drainant, peu de matière organique : l’espèce pourrit facilement (Llifle).",
-   "multi": "Semis (germination en 7–14 jours à 21–27 °C) ou boutures (Llifle)."
+   "froid": "Environ −4 °C brièvement, à garder au-dessus de 5 °C.",
+   "hiver": "Presque au sec en hiver ; arrosages plus généreux l’été, réduits dès fin septembre.",
+   "expo": "Plein soleil, en évitant les plus fortes chaleurs de l’été.",
+   "sol": "Substrat minéral ouvert et très drainant, peu de matière organique : l’espèce pourrit facilement.",
+   "multi": "Semis (germination en 7–14 jours à 21–27 °C) ou boutures."
   },
-  "synonymes": "M. centricirrha ; M. macracantha ; M. zuccariniana ; M. saxicola ; M. priessnitzii ; M. vagaspina ; M. vallensis (Llifle recense environ 25 synonymes)",
-  "classement": "Espèce variable, dont la variété recurva est traitée à part par Llifle. Wikipédia, citant l’UICN, indique « préoccupation mineure ». Les sources ne donnent pas toutes le même nombre de synonymes ni les mêmes extrêmes de longueur d’épines.",
+  "synonymes": "M. centricirrha ; M. macracantha ; M. zuccariniana ; M. saxicola ; M. priessnitzii ; M. vagaspina ; M. vallensis (environ 25 synonymes recensés)",
+  "classement": "Espèce variable, dont la variété recurva est traitée à part. Préoccupation mineure (UICN).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -1336,11 +1336,11 @@
    "Épines blanches",
    "Nord-est du Mexique"
   ],
-  "resume": "Mammillaria sphérique à cylindrique, entièrement revêtue d’épines blanc neige très nombreuses qui masquent le corps bleuté. Elle est originaire du nord-est du Mexique.",
+  "resume": "Mammillaria sphérique à cylindrique, entièrement revêtue d’épines blanc neige très nombreuses qui masquent le corps bleuté.",
   "botanique": [
    [
     "Port",
-    "Sphérique, puis court-cylindrique avec l’âge ; vert bleuâtre pâle, jusqu’à 30 cm de haut pour 3–12 cm de diamètre (parfois 20), sommet aplati ou déprimé ; solitaire ou rejetonnant"
+    "Sphérique, puis court-cylindrique avec l’âge ; vert bleuâtre pâle, jusqu’à 30 cm de haut pour 3–12 cm de diamètre, sommet aplati ou déprimé ; solitaire ou rejetonnant"
    ],
    [
     "Tubercules",
@@ -1352,7 +1352,7 @@
    ],
    [
     "Fleur",
-    "2–3 cm, vers le centre du sommet, au printemps ; rose ou blanche à marges blanches, nervure médiane plus foncée (selon les sources du jaune pâle au rose pâle)"
+    "2–3 cm, vers le centre du sommet, au printemps ; rose ou blanche à marges blanches, nervure médiane plus foncée"
    ],
    [
     "Fruit",
@@ -1363,7 +1363,7 @@
   "repartition": {
    "texte": "Nord-est du Mexique : Coahuila, Nuevo León, Tamaulipas, San Luis Potosí, Guanajuato",
    "altitude": "Environ 500 à 2 500 m",
-   "milieu": "Buissons xérophytes sur sols calcaires ; fissures de calcaire, sommets, pentes rocheuses et parois de canyons (Llifle, World of Succulents)",
+   "milieu": "Buissons xérophytes sur sols calcaires ; fissures de calcaire, sommets, pentes rocheuses et parois de canyons",
    "points": [
     [
      -101.2,
@@ -1388,14 +1388,14 @@
    ]
   },
   "culture": {
-   "froid": "Assez résistante au froid si elle reste au sec : −5 °C selon Llifle (certains cas à −12 °C) ; World of Succulents indique environ −3,9 °C, zones USDA 9b–11b.",
-   "hiver": "Repos hivernal à 5–8 °C minimum (Llifle) ; arrosage suspendu l’hiver (World of Succulents).",
-   "expo": "Environ 4 h de soleil direct par jour en extérieur (World of Succulents) ; plein soleil à mi-ombre (Desert-tropicals).",
-   "eau": "Arroser à fond de printemps à automne en laissant sécher entre deux arrosages (World of Succulents).",
-   "multi": "Semis ou division des rejets (World of Succulents)."
+   "froid": "Assez résistante au froid si elle reste au sec : environ −5 °C.",
+   "hiver": "Repos hivernal à 5–8 °C minimum, arrosage suspendu.",
+   "expo": "Plein soleil à mi-ombre, avec environ 4 h de soleil direct par jour en extérieur.",
+   "eau": "Arroser à fond de printemps à automne en laissant sécher entre deux arrosages.",
+   "multi": "Semis ou division des rejets."
   },
-  "synonymes": "Mammilloydia candida (Scheidw.) Buxb. 1951, nom retenu par POWO et Llifle ; Chilita candida ; Neomammillaria candida",
-  "classement": "Lodé conserve l’espèce dans Mammillaria, alors que POWO et Llifle la placent dans le genre Mammilloydia. Cactus Art cite le nom anglais « snowball ». Les sources divergent sur la couleur des fleurs (rose, blanc ou jaune pâle) et sur le diamètre maximal de la tige (12 à 20 cm).",
+  "synonymes": "Mammilloydia candida (Scheidw.) Buxb. 1951 ; Chilita candida ; Neomammillaria candida",
+  "classement": "Conservée dans le genre Mammillaria ; certains auteurs la placent dans Mammilloydia. Nom anglais « snowball ».",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -1480,16 +1480,16 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C si elle est au sec selon Llifle ; zones USDA 10a–11b selon World of Succulents.",
-   "hiver": "Repos sec en hiver, pendant lequel la plante peut perdre jusqu’à 25 % de sa hauteur (Llifle).",
+   "froid": "Environ −5 °C si elle est au sec.",
+   "hiver": "Repos sec en hiver, pendant lequel la plante peut perdre jusqu’à 25 % de sa hauteur.",
    "eau": "Seulement quand le sol est sec ; éviter d’arroser par-dessus.",
    "sol": "Mélange très perméable avec au moins 50 % de matériau minéral.",
    "engrais": "Engrais riche en potasse et phosphore, pauvre en azote.",
-   "expo": "Plein soleil ou ombre l’après-midi (Llifle).",
+   "expo": "Plein soleil ou ombre l’après-midi.",
    "multi": "Semis (germination en 7–14 jours à 21–27 °C)."
   },
-  "synonymes": "Cactus polythele (Mart.) Kuntze ; Mammillaria kewensis Salm-Dyck ; Mammillaria tetracantha Salm-Dyck (selon Llifle)",
-  "classement": "Deux sous-espèces en plus de la sous-espèce type : durispina et obconella (Lodé, Llifle). Nom anglais « Pin-cushion » (Llifle). Préoccupation mineure (UICN 3.1) selon Wikipédia (en).",
+  "synonymes": "Cactus polythele (Mart.) Kuntze ; Mammillaria kewensis Salm-Dyck ; Mammillaria tetracantha Salm-Dyck",
+  "classement": "Deux sous-espèces en plus de la sous-espèce type : durispina et obconella. Nom anglais « Pin-cushion ». Préoccupation mineure (UICN 3.1).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

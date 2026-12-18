@@ -9,7 +9,7 @@
    "Vieillard du Pérou",
    "Cierge laineux"
   ],
-  "resume": "Cierge colonnaire des Andes occidentales, dont les tiges sont recouvertes d’un épais manteau de poils blancs. Il porte avec l’âge un pseudocéphalium latéral d’où sortent des fleurs nocturnes blanches à pourpres. Se cultive aisément en pot en été mais fleurit rarement en culture selon World of Succulents.",
+  "resume": "Cierge colonnaire des Andes occidentales, dont les tiges sont recouvertes d’un épais manteau de poils blancs. Il porte avec l’âge un pseudocéphalium latéral d’où sortent des fleurs nocturnes blanches à pourpres. Il fleurit rarement en culture.",
   "botanique": [
    [
     "Port",
@@ -61,17 +61,17 @@
    ]
   },
   "culture": {
-   "froid": "Llifle et Cactus Art indiquent environ −12 °C ; World of Succulents donne la zone USDA 9b–11b (environ −4 °C) : la prudence s’impose.",
-   "eau": "Arroser bien puis laisser sécher ; pourrit si maintenu humide, surtout au froid (Llifle).",
-   "hiver": "Repos au frais et au sec (Llifle) ; température hivernale d’au moins 12 °C conseillée par World of Succulents.",
-   "expo": "Plein soleil une fois acclimaté (Llifle, Cactus Art).",
-   "sol": "Mélange très poreux et bien drainé (Llifle).",
+   "froid": "Craint le froid : la prudence s’impose en hiver.",
+   "eau": "Arroser bien puis laisser sécher ; pourrit si maintenu humide, surtout au froid.",
+   "hiver": "Repos au frais et au sec ; température hivernale d’au moins 12 °C conseillée.",
+   "expo": "Plein soleil une fois acclimaté.",
+   "sol": "Mélange très poreux et bien drainé.",
    "plus": [
-    "Pousse peu bien en pot selon World of Succulents, où il fleurit rarement ; en pleine terre sous climat chaud, il forme des tiges qui finissent par fleurir."
+    "Pousse peu bien en pot, où il fleurit rarement ; en pleine terre sous climat chaud, il forme des tiges qui finissent par fleurir."
    ]
   },
   "synonymes": "Cactus lanatus Kunth ; Cereus lanatus ; Pilocereus lanatus ; Cleistocactus lanatus ; Oreocereus lanatus",
-  "classement": "Lodé reconnaît deux sous-espèces, lanianuligera (Cajamarca, céphalium orangé selon Llifle) et ruficeps. World of Succulents le nomme « Peruvian old man cactus ».",
+  "classement": "Deux sous-espèces reconnues : lanianuligera (Cajamarca, céphalium orangé) et ruficeps. Nom anglais : « Peruvian old man cactus ».",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

@@ -305,7 +305,7 @@
    ],
    [
     "Fleur",
-    "Diurne, parfumée, en cloche, 2,5–5 cm, jaune à fine bande médiane rougeâtre ; fleurs sortant du centre de la laine apicale ; en été (Wikipédia)"
+    "Diurne, parfumée, en cloche, 2,5–5 cm, jaune à fine bande médiane rougeâtre ; fleurs sortant du centre de la laine apicale ; en été"
    ],
    [
     "Fruit",
@@ -315,8 +315,8 @@
   "formes": "",
   "repartition": {
    "texte": "Chili, régions d’Atacama et de Coquimbo, surtout autour de Coquimbo et de La Serena",
-   "altitude": "Du niveau de la mer à environ 1 300 m (Chilean Endemics)",
-   "milieu": "Sols sableux ou graveleux de matorral désertique et de lomas côtières, avec Puya chilensis, Oxalis gigantea et Eulychnia breviflora (Llifle, Chilean Endemics)",
+   "altitude": "Du niveau de la mer à environ 1 300 m",
+   "milieu": "Sols sableux ou graveleux de matorral désertique et de lomas côtières, avec Puya chilensis, Oxalis gigantea et Eulychnia breviflora",
    "points": [
     [
      -71.34,
@@ -345,19 +345,19 @@
    ]
   },
   "culture": {
-   "froid": "Supporte seulement un gel bref, vers −2 °C, s’il est au sec (Llifle).",
-   "hiver": "Repos totalement sec, au frais ; minimum de 5 à 10 °C conseillé (Llifle).",
-   "expo": "Plein soleil ou mi-ombre ; une forte lumière bronze les tiges, favorise la floraison et les épines (Llifle).",
-   "eau": "Arrosages légers et réguliers en été, en laissant sécher entre deux ; très sensible à l’humidité (Llifle).",
-   "sol": "Mélange minéral très grossier ; trop de terreau provoque l’étiolement (Llifle).",
-   "engrais": "Engrais riche en potasse en été (Llifle).",
-   "multi": "Semis ou rejets ; la greffe accélère la croissance (Llifle).",
+   "froid": "Supporte seulement un gel bref, vers −2 °C, s’il est au sec.",
+   "hiver": "Repos totalement sec, au frais ; minimum de 5 à 10 °C conseillé.",
+   "expo": "Plein soleil ou mi-ombre ; une forte lumière bronze les tiges, favorise la floraison et les épines.",
+   "eau": "Arrosages légers et réguliers en été, en laissant sécher entre deux ; très sensible à l’humidité.",
+   "sol": "Mélange minéral très grossier ; trop de terreau provoque l’étiolement.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Semis ou rejets ; la greffe accélère la croissance.",
    "plus": [
-    "Croissance lente (Llifle)."
+    "Croissance lente."
    ]
   },
   "synonymes": "Echinocactus coquimbanus Karw. ex Rümpler (basionyme)",
-  "classement": "Taxon très variable, avec de nombreuses variétés ou sous-espèces selon les auteurs (alticostata, vallenarensis, wagenknechtii, andina…). Préoccupation mineure à l’UICN (Guerrero et al. 2024, d’après Chilean Endemics). Llifle signale des menaces locales : urbanisation, retenues d’eau, travaux agricoles.",
+  "classement": "Taxon très variable, avec de nombreuses variétés ou sous-espèces (alticostata, vallenarensis, wagenknechtii, andina…). Préoccupation mineure à l’UICN (Guerrero et al. 2024). Menaces locales : urbanisation, retenues d’eau, travaux agricoles.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -402,7 +402,7 @@
    ],
    [
     "Épines",
-    "Radiales 5 à 10, rigides, de 1 à 1,5 cm, brun chocolat puis grisâtres ; centrales 1 à 3, la plus longue de 3 à 4 cm ; noircissant avec l’âge (selon Llifle)"
+    "Radiales 5 à 10, rigides, de 1 à 1,5 cm, brun chocolat puis grisâtres ; centrales 1 à 3, la plus longue de 3 à 4 cm ; noircissant avec l’âge"
    ],
    [
     "Fleur",
@@ -434,7 +434,7 @@
    ]
   },
   "culture": {
-   "froid": "Résiste à de brèves gelées, jusqu’à environ −2 °C si la plante est sèche (selon Llifle).",
+   "froid": "Résiste à de brèves gelées, jusqu’à environ −2 °C si la plante est sèche.",
    "hiver": "Repos hivernal à sec, idéalement à au moins 5 à 10 °C.",
    "eau": "Arrosages légers mais réguliers en été, en laissant le sol sécher entre deux.",
    "sol": "Substrat très grossier et minéral, à drainage marqué.",
@@ -509,9 +509,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Chili, région d’Atacama : côte au nord de Huasco et jusqu’à 50 km à l’intérieur selon Llifle et Chilean Endemics ; POWO indique de l’Atacama au nord-ouest de Coquimbo ; aire d’environ 2 500 km² selon Llifle",
-   "altitude": "De 0 à 500 m selon Llifle et Chilean Endemics",
-   "milieu": "Collines côtières (lomas) à sols plutôt compacts et rocheux, où le brouillard côtier fournit l’essentiel de l’eau ; pluviométrie sous 100 mm par an, saison sèche de 8 à 12 mois ; désert ou matorral sec selon POWO",
+   "texte": "Chili, de la région d’Atacama au nord-ouest de Coquimbo, jusqu’à 50 km à l’intérieur ; aire d’environ 2 500 km²",
+   "altitude": "De 0 à 500 m",
+   "milieu": "Collines côtières (lomas) à sols plutôt compacts et rocheux, où le brouillard côtier fournit l’essentiel de l’eau ; pluviométrie sous 100 mm par an, saison sèche de 8 à 12 mois ; désert ou matorral sec",
    "points": [
     [
      -70.9,
@@ -537,7 +537,7 @@
    "sol": "Pot assez grand, substrat pour cactus très drainant.",
    "expo": "Plein soleil, lieu chaud et lumineux, protégé de la chaleur excessive en été.",
    "multi": "Semis (rarement rejets) ; greffage possible pour accélérer la croissance.",
-   "plus": "Menace principale : élargissement des routes (Llifle)."
+   "plus": "Menace principale : élargissement des routes."
   },
   "synonymes": "Echinocactus echinoides Lem. ex Salm-Dyck",
   "classement": "",

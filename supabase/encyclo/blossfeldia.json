@@ -73,14 +73,14 @@
    ]
   },
   "culture": {
-   "hiver": "Tolère jusqu’à environ −10 °C selon Wikipédia fr, mais craint le sol humide.",
+   "hiver": "Tolère jusqu’à environ −10 °C, mais craint le sol humide.",
    "plus": [
-    "Culture difficile, sujette à la perte de racines ; le greffage (par ex. sur Cereus) est souvent recommandé (Wikipédia fr).",
-    "Craint le plein soleil et la pourriture des racines ; substrat à renouveler tous les 2 à 4 ans (Wikipédia fr)."
+    "Culture difficile, sujette à la perte de racines ; le greffage (par ex. sur Cereus) est souvent recommandé.",
+    "Craint le plein soleil et la pourriture des racines ; substrat à renouveler tous les 2 à 4 ans."
    ]
   },
-  "synonymes": "Blossfeldia atroviridis ; B. cryptocarpa ; B. minima ; B. pedicellata ; Parodia liliputana (selon Wikipedia)",
-  "classement": "UICN : Préoccupation mineure (LC) depuis 2010 ; CITES : Annexe II ; principale menace, la collecte illégale locale (Wikipédia fr).",
+  "synonymes": "Blossfeldia atroviridis ; B. cryptocarpa ; B. minima ; B. pedicellata ; Parodia liliputana",
+  "classement": "Préoccupation mineure (UICN, depuis 2010) ; CITES annexe II. Principale menace : la collecte illégale locale.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

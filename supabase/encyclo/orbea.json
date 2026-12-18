@@ -30,9 +30,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique du Sud : provinces du Cap (sud-ouest et sud, bande côtière du Cap-Occidental ; Cap-Oriental selon Llifle)",
-   "altitude": "Du niveau de la mer à environ 1 000 m (Wikipédia)",
-   "milieu": "Sols rocailleux en pente douce, parfois sous les buissons, parfois en plein soleil (Wikipédia) ; biome subtropical (POWO)",
+   "texte": "Afrique du Sud : provinces du Cap (sud-ouest et sud, bande côtière du Cap-Occidental et Cap-Oriental)",
+   "altitude": "Du niveau de la mer à environ 1 000 m",
+   "milieu": "Sols rocailleux en pente douce, parfois sous les buissons, parfois en plein soleil ; biome subtropical",
    "points": [
     [
      18.5,
@@ -57,15 +57,15 @@
    ]
   },
   "culture": {
-   "froid": "Sources divergentes : gel léger toléré si la plante est en bonne forme (Llifle) ; ne supporte pas le gel (Wikipédia) : prudence.",
+   "froid": "Gel léger toléré si la plante est en bonne forme.",
    "hiver": "Au sec en hiver.",
-   "expo": "Mi-ombre légère à plein soleil ; floraison plus généreuse au soleil direct (Llifle).",
+   "expo": "Mi-ombre légère à plein soleil ; floraison plus généreuse au soleil direct.",
    "eau": "Régulière en saison de croissance.",
-   "sol": "Mélange minéral bien drainé, plutôt alcalin (Llifle).",
-   "multi": "Boutures au printemps ou en été, ou semis de graines fraîches (Llifle) ; contenir les capsules à maturité car les graines s’envolent."
+   "sol": "Mélange minéral bien drainé, plutôt alcalin.",
+   "multi": "Boutures au printemps ou en été, ou semis de graines fraîches ; contenir les capsules à maturité car les graines s’envolent."
   },
-  "synonymes": "Stapelia variegata L. ; Stisseria variegata (L.) Kuntze ; Orbea lepida ; Orbea marmorata (très nombreux autres noms chez POWO et Llifle)",
-  "classement": "Très variable : le BCSS note près de cinquante variétés décrites, aucune reconnue actuellement. Llifle l’appelle « Starfish Plant » ou « Toad Plant ». Naturalisée en Australie méridionale.",
+  "synonymes": "Stapelia variegata L. ; Stisseria variegata (L.) Kuntze ; Orbea lepida ; Orbea marmorata (très nombreux autres noms)",
+  "classement": "Très variable : près de cinquante variétés décrites, aucune reconnue actuellement. Noms anglais : « Starfish Plant », « Toad Plant ». Naturalisée en Australie méridionale.",
   "sources": [
    {
     "t": "Llifle – Orbea variegata",

@@ -75,22 +75,22 @@
   "botanique": [
    [
     "Port",
-    "Tige unique et massive ; jusqu’à 25 cm de haut selon Llifle, 18 à 23 cm selon Wikipédia ; diamètre de 8 à 12 cm selon Wikipédia, jusqu’à 25 à 28 cm selon Cactus Art"
+    "Tige unique et massive ; jusqu’à 25 cm de haut ; diamètre jusqu’à 25 à 28 cm"
    ],
    [
     "Épines",
-    "Persistantes, épaisses, gris-noir à gris foncé ; elles couvrent au moins les deux tiers de la plante (Llifle, Cactus Art)"
+    "Persistantes, épaisses, gris-noir à gris foncé ; elles couvrent au moins les deux tiers de la plante"
    ],
    [
     "Fleur",
-    "Jaune (Llifle, Wikipédia, Cactus Art)"
+    "Jaune"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Mexique : Querétaro, canyon de l’Infiernillo et Cadereyta de Montes (selon Llifle) ; Hidalgo également cité par Wikipédia",
-   "altitude": "environ 1 500 m (selon Llifle et Wikipédia)",
-   "milieu": "Falaises rocheuses (selon Cactus Art) ; station connue de trois localités proches (selon Llifle)",
+   "texte": "Mexique : Querétaro, canyon de l’Infiernillo et Cadereyta de Montes ; Hidalgo également cité",
+   "altitude": "environ 1 500 m",
+   "milieu": "Falaises rocheuses ; station connue de trois localités proches",
    "points": [
     [
      -99.7,
@@ -103,12 +103,12 @@
    ]
   },
   "culture": {
-   "froid": "Rusticité d’environ −4 °C pendant une courte période, selon Llifle.",
-   "eau": "Arrosage modéré de mars à octobre ; sec en hiver ou par nuits sous 10 °C (selon Llifle).",
-   "sol": "Substrat minéral très drainant, peu de matière organique (selon Llifle).",
-   "expo": "Plein soleil à mi-ombre (selon Llifle).",
-   "multi": "Surtout par semis (selon Llifle).",
-   "plus": "Floraison après 8 à 10 ans ; culture assez facile mais très lente (selon Llifle)."
+   "froid": "Rusticité d’environ −4 °C pendant une courte période.",
+   "eau": "Arrosage modéré de mars à octobre ; sec en hiver ou par nuits sous 10 °C.",
+   "sol": "Substrat minéral très drainant, peu de matière organique.",
+   "expo": "Plein soleil à mi-ombre.",
+   "multi": "Surtout par semis.",
+   "plus": "Floraison après 8 à 10 ans."
   },
   "synonymes": "Chichimecactus corregidorae",
   "classement": "",

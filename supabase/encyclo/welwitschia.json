@@ -9,38 +9,38 @@
    "Namibie et Angola",
    "Plante dioïque"
   ],
-  "resume": "Plante du désert du Namib dont la tige ligneuse, surtout enterrée, ne porte que deux feuilles persistantes qui se déchirent avec l’âge. Les sexes sont séparés sur deux individus distincts, et elle absorberait l’eau du brouillard par ses stomates selon Llifle.",
+  "resume": "Plante du désert du Namib dont la tige ligneuse, surtout enterrée, ne porte que deux feuilles persistantes qui se déchirent avec l’âge. Les sexes sont séparés sur deux individus distincts, et elle absorberait l’eau du brouillard par ses stomates.",
   "botanique": [
    [
     "Port",
-    "Tige ligneuse en forme de tonneau, surtout enterrée, qui dépasse du sol de 20 à 30 cm selon Llifle (rarement plus), avec 30 à 90 cm de diamètre au sommet (parfois 120 cm). Selon PlantZAfrica, tige basse, creusée et obconique, haute jusqu’à environ 50 cm ; le plus grand spécimen signalé mesure 1,8 m (monts Messum)."
+    "Tige ligneuse, surtout enterrée, basse, creusée et obconique, haute jusqu’à environ 50 cm, avec 30 à 90 cm de diamètre au sommet (parfois 120 cm). Le plus grand spécimen signalé mesure 1,8 m (monts Messum)."
    ],
    [
     "Feuilles",
-    "Deux feuilles persistantes, larges, à croissance basale, jamais perdues ; elles atteignent 2 m ou plus, certaines mesurent 1,8 m de large et 7 à 9 m de long, avec une croissance de 8 à 15 cm par an (Llifle)."
+    "Deux feuilles persistantes, larges, à croissance basale, jamais perdues ; elles atteignent 2 m ou plus, certaines mesurent 1,8 m de large et 7 à 9 m de long, avec une croissance de 8 à 15 cm par an."
    ],
    [
     "Fleur",
-    "Plantes dioïques, sans pétales. Cônes mâles saumon-rouge, oblongs, de 1 à 4 cm de long et 5 à 7 mm de large (Llifle) ; saumonés et petits selon PlantZAfrica. Cônes femelles rouges, à bractées de 3,5 à 8 cm de long et 2 à 3 cm de large selon Llifle, mais bleu-vert, plus grands et plus effilés selon PlantZAfrica. Floraison de la mi-été à l’automne à Kirstenbosch selon PlantZAfrica ; Llifle ne précise pas la saison. Pollinisation entomophile selon PlantZAfrica, probablement par une guêpe (un coléoptère est aussi évoqué) ; non décrite par Llifle ni par Cornell."
+    "Plantes dioïques, sans pétales. Cônes mâles saumonés et petits. Cônes femelles bleu-vert, plus grands et plus effilés. Floraison de la mi-été à l’automne. Pollinisation entomophile, probablement par une guêpe (un coléoptère est aussi évoqué)."
    ],
    [
     "Fruit",
-    "Une graine par cône femelle, de 36 × 25 mm, à aile membraneuse, dispersée par le vent au printemps (Llifle et PlantZAfrica) ; le cône femelle mûrit environ 9 mois après la fécondation (PlantZAfrica). Graines viables plusieurs années ; germination après plusieurs jours de pluie assez forte (Llifle)."
+    "Une graine par cône femelle, de 36 × 25 mm, à aile membraneuse, dispersée par le vent au printemps ; le cône femelle mûrit environ 9 mois après la fécondation. Graines viables plusieurs années ; germination après plusieurs jours de pluie assez forte."
    ],
    [
     "Racine",
-    "Pivot très long, pouvant atteindre 30 m de profondeur, ramifié près de son extrémité, avec un réseau de fines racines spongieuses (Llifle) ; pivot long selon PlantZAfrica."
+    "Pivot très long, pouvant atteindre 30 m de profondeur, ramifié près de son extrémité, avec un réseau de fines racines spongieuses."
    ],
    [
     "Longévité",
-    "Certains spécimens âgés de 1000 ans ou plus selon Llifle ; selon PlantZAfrica, âge moyen de 500 à 600 ans par datation au carbone, les plus grands spécimens atteignant environ 2000 ans, avec une durée de vie estimée de 400 à 1500 ans ; selon Cornell, les grands spécimens peuvent vivre plus de 1500 ans."
+    "Âge moyen de 500 à 600 ans par datation au carbone, les plus grands spécimens atteignant environ 2000 ans, avec une durée de vie estimée de 400 à 1500 ans."
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Namibie et Angola : selon Llifle, une bande côtière d’environ 1000 km (parfois 1200 km), du fleuve Nicolau (Namibe, Angola) à la rivière Kuiseb (Swakopmund, Namibie), rarement au-delà de 100 à 150 km de la côte ; selon POWO, du sud-ouest de l’Angola au nord-ouest et à l’ouest du centre de la Namibie ; selon Cornell, uniquement dans le désert du Namib, au sud-ouest de l’Afrique.",
+   "texte": "Namibie et Angola : du sud-ouest de l’Angola au nord-ouest et à l’ouest du centre de la Namibie, en une bande côtière rarement au-delà de 100 à 150 km de la côte, dans le désert du Namib.",
    "altitude": "",
-   "milieu": "Désert du Namib : plaines et collines sablonneuses ou caillouteuses, en zone de brouillard selon Llifle ; lits de cours d’eau secs et affleurements rocheux selon PlantZAfrica. Pluviométrie inférieure à 25 mm par an selon Llifle, brouillard équivalant à environ 50 mm de pluie par an selon PlantZAfrica (pluies estivales de 10 à 100 mm), moins d’un demi-pouce (environ 12 mm) par an dans certaines zones selon Cornell. Jusqu’à 45 °C le jour selon Llifle.",
+   "milieu": "Désert du Namib : plaines et collines sablonneuses ou caillouteuses, en zone de brouillard ; lits de cours d’eau secs et affleurements rocheux. Brouillard équivalant à environ 50 mm de pluie par an (pluies estivales de 10 à 100 mm). Jusqu’à 45 °C le jour.",
    "points": [
     [
      14.9,
@@ -61,14 +61,14 @@
    ]
   },
   "culture": {
-   "froid": "Gelées nocturnes en hiver dans son aire selon Llifle, qui ne donne aucun seuil de résistance au froid.",
-   "eau": "Le substrat ne doit jamais sécher complètement. Arrosage abondant en été, en laissant légèrement sécher entre deux arrosages ; réduit en hiver et repris fin de printemps (Llifle).",
-   "expo": "Plein soleil ou lumière vive selon Llifle ; lumière filtrée et sensible aux changements brusques selon PlantZAfrica.",
-   "sol": "Sableux et bien drainé ; pot d’au moins 300 mm de profondeur (PlantZAfrica).",
-   "multi": "Semis sur substrat drainant, au-dessus de 20 à 25 °C, avec humidité constante les premières semaines (Llifle) ; semis aux mois chauds avec un fongicide (captan) la première année (PlantZAfrica)."
+   "froid": "Gelées nocturnes en hiver dans son aire ; aucun seuil de résistance au froid n’est précisé.",
+   "eau": "Le substrat ne doit jamais sécher complètement. Arrosage abondant en été, en laissant légèrement sécher entre deux arrosages ; réduit en hiver et repris fin de printemps.",
+   "expo": "Lumière filtrée ; sensible aux changements brusques.",
+   "sol": "Sableux et bien drainé ; pot d’au moins 300 mm de profondeur.",
+   "multi": "Semis sur substrat drainant aux mois chauds, au-dessus de 20 à 25 °C, avec humidité constante les premières semaines et un fongicide (captan) la première année."
   },
-  "synonymes": "Tumboa bainesii Hook.f. ; Welwitschia bainesii (Hook.f.) Carrière ; Welwitschia mirabilis subsp. namibiana Leuenb. ; Welwitschia namibiana (Leuenb.) Christenh. & Byng (selon POWO)",
-  "classement": "Famille des Welwitschiaceae (Llifle).",
+  "synonymes": "Tumboa bainesii Hook.f. ; Welwitschia bainesii (Hook.f.) Carrière ; Welwitschia mirabilis subsp. namibiana Leuenb. ; Welwitschia namibiana (Leuenb.) Christenh. & Byng",
+  "classement": "Famille des Welwitschiaceae.",
   "sources": [
    {
     "t": "Welwitschia mirabilis - Llifle (Encyclopedia, Succulents, Welwitschiaceae)",

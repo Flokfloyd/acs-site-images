@@ -117,7 +117,7 @@
    "Fleurs jaunes",
    "Rejets sur stolons"
   ],
-  "resume": "Petit cactus globuleux puis cylindrique, souvent en groupes, qui fleurit jeune de grandes fleurs jaune satiné de 3,5 à 6 cm. Les rejets naissent sur des stolons pouvant s’éloigner de la plante mère de 20 cm. Llifle et Wikipédia le placent aujourd’hui dans Parodia.",
+  "resume": "Petit cactus globuleux puis cylindrique, souvent en groupes, qui fleurit jeune de grandes fleurs jaune satiné de 3,5 à 6 cm. Les rejets naissent sur des stolons pouvant s’éloigner de la plante mère de 20 cm. Il est aujourd’hui placé dans Parodia par certains auteurs.",
   "botanique": [
    [
     "Corps",
@@ -173,16 +173,16 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C brièvement si elle est tenue au sec avant et pendant le froid ; pourrit en hiver si elle est mouillée (Llifle).",
-   "hiver": "Parfaitement au sec, à 5–15 °C, à partir d’octobre (Llifle).",
-   "expo": "Plein soleil en hiver, légère protection en été ; une ombre légère renforce la couleur (Llifle).",
-   "eau": "Parcimonieuse de mars à octobre, seulement quand le substrat est sec (Llifle).",
-   "sol": "Substrat minéral très perméable, pauvre en matière organique ; un compost trop riche la fait s’allonger (Llifle).",
-   "engrais": "Engrais pauvre en azote au printemps et en été (Llifle).",
-   "multi": "Surtout par semis ; boutures de rejets également possibles (Llifle)."
+   "froid": "Environ −5 °C brièvement si elle est tenue au sec avant et pendant le froid ; pourrit en hiver si elle est mouillée.",
+   "hiver": "Parfaitement au sec, à 5–15 °C, à partir d’octobre.",
+   "expo": "Plein soleil en hiver, légère protection en été ; une ombre légère renforce la couleur.",
+   "eau": "Parcimonieuse de mars à octobre, seulement quand le substrat est sec.",
+   "sol": "Substrat minéral très perméable, pauvre en matière organique ; un compost trop riche la fait s’allonger.",
+   "engrais": "Engrais pauvre en azote au printemps et en été.",
+   "multi": "Surtout par semis ; boutures de rejets également possibles."
   },
-  "synonymes": "Parodia ottonis (Lehm.) N.P.Taylor 1987 (nom retenu par Llifle et Wikipédia) ; Cactus ottonis Lehm. 1827 ; Echinocactus ottonis ; Malacocarpus ottonis",
-  "classement": "Espèce très variable, à longue liste de synonymes. Deux sous-espèces sont reconnues : ottonis et horstii (Rio Grande do Sul, fleurs jaune-orangé, roses ou violettes). Vulnérable (UICN 3.1) selon Wikipédia. Nom commun anglais : Indian Head Cactus (Wikipédia).",
+  "synonymes": "Parodia ottonis (Lehm.) N.P.Taylor 1987 (nom retenu par certains auteurs) ; Cactus ottonis Lehm. 1827 ; Echinocactus ottonis ; Malacocarpus ottonis",
+  "classement": "Espèce très variable, à longue liste de synonymes. Deux sous-espèces sont reconnues : ottonis et horstii (Rio Grande do Sul, fleurs jaune-orangé, roses ou violettes). Vulnérable (UICN 3.1). Nom commun anglais : Indian Head Cactus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -211,11 +211,11 @@
    "Épines argentées",
    "Couronne jaune"
   ],
-  "resume": "Cactus colonnaire court, couvert de fines épines argentées mêlées de centrales rouge-brun, d’où un aspect de sapin givré. Une couronne de fleurs jaune citron s’ouvre près du sommet ; espèce facile et très répandue en culture, actuellement classée par Llifle et WFO dans Parodia.",
+  "resume": "Cactus colonnaire court, couvert de fines épines argentées mêlées de centrales rouge-brun, d’où un aspect de sapin givré. Une couronne de fleurs jaune citron s’ouvre près du sommet ; très répandu en culture, il est aujourd’hui classé dans Parodia par certains auteurs.",
   "botanique": [
    [
     "Port",
-    "Vert foncé, globuleux jeune puis légèrement colonnaire à claviforme ; jusqu’à 45 cm de haut pour 6–10 cm de diamètre (Llifle) ; sommet déprimé"
+    "Vert foncé, globuleux jeune puis légèrement colonnaire à claviforme ; jusqu’à 45 cm de haut pour 6–10 cm de diamètre ; sommet déprimé"
    ],
    [
     "Côtes",
@@ -223,11 +223,11 @@
    ],
    [
     "Épines",
-    "Environ 4 centrales (2 à 12), 6–12 mm, aciculaires, pourpres, brun-rouge, orangées ou blanches ; radiales fines comme des soies, 5–7 mm, blanc vitreux ou jaunâtres, au moins 40 selon Llifle"
+    "Environ 4 centrales (2 à 12), 6–12 mm, aciculaires, pourpres, brun-rouge, orangées ou blanches ; radiales fines comme des soies, 5–7 mm, blanc vitreux ou jaunâtres, au moins 40"
    ],
    [
     "Fleur",
-    "En anneau près du sommet, jaune vif satiné, 2–4 cm de long et 3,5–4,5 cm de diamètre, à stigmate cramoisi ; diurne ; juin–juillet selon Llifle"
+    "En anneau près du sommet, jaune vif satiné, 2–4 cm de long et 3,5–4,5 cm de diamètre, à stigmate cramoisi ; diurne ; juin–juillet"
    ],
    [
     "Fruit",
@@ -236,9 +236,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Sud du Brésil (Rio Grande do Sul) et Uruguay ; Llifle ajoute le Paraguay et le nord de l’Argentine",
+   "texte": "Sud du Brésil (Rio Grande do Sul) et Uruguay",
    "altitude": "",
-   "milieu": "Prairies (Llifle)",
+   "milieu": "Prairies",
    "points": [
     [
      -54.32,
@@ -263,19 +263,19 @@
    ]
   },
   "culture": {
-   "froid": "A supporté environ −5 °C brièvement (Llifle).",
-   "hiver": "Au sec, en serre claire hors gel ; Llifle conseille un minimum de 8–10 °C ; pourrit en sol froid et humide.",
-   "expo": "Endroit chaud et lumineux ; mi-ombre tolérée, redoute le plein soleil caniculaire (Llifle).",
-   "eau": "Assez généreuse en saison de croissance, nulle en hiver (Llifle).",
-   "sol": "Mélange minéral bien drainé, neutre à légèrement acide (Llifle).",
-   "engrais": "Léger, en été seulement (Llifle).",
-   "multi": "Semis, boutures ou rejets (Llifle).",
+   "froid": "A supporté environ −5 °C brièvement.",
+   "hiver": "Au sec, en serre claire hors gel ; minimum de 8–10 °C ; pourrit en sol froid et humide.",
+   "expo": "Endroit chaud et lumineux ; mi-ombre tolérée, redoute le plein soleil caniculaire.",
+   "eau": "Assez généreuse en saison de croissance, nulle en hiver.",
+   "sol": "Mélange minéral bien drainé, neutre à légèrement acide.",
+   "engrais": "Léger, en été seulement.",
+   "multi": "Semis, boutures ou rejets.",
    "plus": [
-    "Facile à cultiver (Llifle)."
+    "Facile à cultiver."
    ]
   },
-  "synonymes": "Cactus scopa Spreng. 1825 ; Echinocactus scopa ; Parodia scopa (Spreng.) N.P.Taylor, nom accepté par Llifle et WFO",
-  "classement": "Llifle rattache au complexe les sous-espèces marchesii (Uruguay), neobuenekeri et succinea (Rio Grande do Sul). Nom anglais : silver ball cactus (Wikipédia).",
+  "synonymes": "Cactus scopa Spreng. 1825 ; Echinocactus scopa ; Parodia scopa (Spreng.) N.P.Taylor, nom accepté par certains auteurs",
+  "classement": "Sous-espèces rattachées au complexe : marchesii (Uruguay), neobuenekeri et succinea (Rio Grande do Sul). Nom anglais : silver ball cactus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

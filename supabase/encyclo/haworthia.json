@@ -333,7 +333,7 @@
    "Bandes blanches",
    "Cap-Oriental"
   ],
-  "resume": "Petite succulente à rosettes serrées de feuilles dressées, fibreuses, dont la face inférieure porte des tubercules blancs alignés en une vingtaine de bandes transversales, d’où son aspect zébré. Souvent confondue avec H. attenuata.",
+  "resume": "Petite succulente à rosettes serrées de feuilles dressées, fibreuses, dont la face inférieure porte des tubercules blancs alignés en une vingtaine de bandes transversales, d’où son aspect zébré.",
   "botanique": [
    [
     "Rosettes",
@@ -349,14 +349,14 @@
    ],
    [
     "Inflorescence",
-    "Grappe lâche, simple ou parfois fourchue, pauciflore, jusqu’à 30 cm ; tube du périanthe courbe de 16–20 mm ; floraison en été (Llifle), en octobre–novembre selon Wikipédia"
+    "Grappe lâche, simple ou parfois fourchue, pauciflore, jusqu’à 30 cm ; tube du périanthe courbe de 16–20 mm ; floraison en été"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique du Sud, Cap-Oriental : de Port Elizabeth à Brandekraal selon Llifle ; Wikipédia cite les environs de Port Elizabeth et d’Uitenhage",
+   "texte": "Afrique du Sud, Cap-Oriental : de Port Elizabeth à Brandekraal",
    "altitude": "",
-   "milieu": "Parmi les pierres, en sol caillouteux et dans les trouées de végétation herbacée (Llifle) ; sables acides du fynbos (Wikipédia)",
+   "milieu": "Parmi les pierres, en sol caillouteux et dans les trouées de végétation herbacée",
    "points": [
     [
      25.6,
@@ -369,16 +369,16 @@
    ]
   },
   "culture": {
-   "froid": "Survit à un gel léger si elle est au sec, jusqu’à environ −5 °C (Llifle).",
-   "hiver": "Arroser seulement quand le substrat est entièrement sec (Llifle).",
-   "expo": "Ombre légère à ombre, supporte un peu de plein soleil, qui rougit la plante et la garde compacte (Llifle).",
-   "eau": "En été, garder humide sans excès ; ne jamais laisser l’eau stagner autour des racines (Llifle).",
-   "sol": "Substrat très poreux, non acide, en pot peu profond (Llifle).",
-   "engrais": "Une fois par saison de croissance, engrais équilibré à demi-dose (Llifle).",
-   "multi": "Par rejets, boutures de feuilles ou semis (Llifle)."
+   "froid": "Survit à un gel léger si elle est au sec, jusqu’à environ −5 °C.",
+   "hiver": "Arroser seulement quand le substrat est entièrement sec.",
+   "expo": "Ombre légère à ombre, supporte un peu de plein soleil, qui rougit la plante et la garde compacte.",
+   "eau": "En été, garder humide sans excès ; ne jamais laisser l’eau stagner autour des racines.",
+   "sol": "Substrat très poreux, non acide, en pot peu profond.",
+   "engrais": "Une fois par saison de croissance, engrais équilibré à demi-dose.",
+   "multi": "Par rejets, boutures de feuilles ou semis."
   },
-  "synonymes": "Haworthiopsis fasciata (Willd.) G.D.Rowley 2013 (nom retenu par POWO) ; Aloe fasciata (Willd.) Salm-Dyck ex Schult. & Schult.f. ; Apicra fasciata Willd.",
-  "classement": "Classée aujourd’hui dans Haworthiopsis ; laissée ici sous Haworthia, nom le plus courant en collection. À distinguer de H. attenuata, dont les tubercules couvrent les deux faces des feuilles et dont les feuilles ne sont pas fibreuses ; selon Wikipédia, beaucoup de plantes vendues comme H. fasciata sont en réalité H. attenuata.",
+  "synonymes": "Haworthiopsis fasciata (Willd.) G.D.Rowley 2013 (nom retenu) ; Aloe fasciata (Willd.) Salm-Dyck ex Schult. & Schult.f. ; Apicra fasciata Willd.",
+  "classement": "Classée aujourd’hui dans Haworthiopsis ; laissée ici sous Haworthia, nom le plus courant en collection. Souvent confondue avec H. attenuata, dont les tubercules couvrent les deux faces des feuilles et dont les feuilles ne sont pas fibreuses : beaucoup de plantes vendues comme H. fasciata sont en réalité H. attenuata.",
   "sources": [
    {
     "t": "Llifle – Haworthia fasciata",
@@ -411,7 +411,7 @@
   "botanique": [
    [
     "Port",
-    "Plante en touffes ou tapis, à tige dressée garnie de feuilles en spirale ; 5–15 cm de haut (jusqu’à 20 cm) selon SANBI, rosettes de 4 à 10 cm de large selon Llifle"
+    "Plante en touffes ou tapis, à tige dressée garnie de feuilles en spirale ; 5–15 cm de haut (jusqu’à 20 cm), rosettes de 4 à 10 cm de large"
    ],
    [
     "Feuilles",
@@ -423,14 +423,14 @@
    ],
    [
     "Floraison",
-    "Au printemps et début d’été (SANBI)"
+    "Au printemps et début d’été"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique du Sud, Cap-Oriental : entre Peddie, East London et Port Alfred (SANBI) ; au sud-est de Grahamstown entre les rivières Kowie et Fish jusque près d’East London (Llifle)",
+   "texte": "Afrique du Sud, Cap-Oriental : entre Peddie, East London et Port Alfred",
    "altitude": "",
-   "milieu": "Collines et falaises rocheuses sèches, en situation exposée ou à l’ombre de rochers, souvent sous des arbustes (SANBI, Llifle)",
+   "milieu": "Collines et falaises rocheuses sèches, en situation exposée ou à l’ombre de rochers, souvent sous des arbustes",
    "points": [
     [
      27.12,
@@ -451,18 +451,18 @@
    ]
   },
   "culture": {
-   "froid": "Supporte un gel léger s’il est au sec, vers −5 °C selon Llifle ; SANBI le recommande en zones sans gel.",
-   "expo": "Ombre légère à ombre, plein soleil possible une partie de la journée ; le soleil rougit et compacte la plante (Llifle).",
-   "eau": "Prudente ; éviter l’eau stagnante et ne pas mouiller la rosette (SANBI, Llifle).",
-   "sol": "Mélange très poreux (Llifle), sableux (SANBI).",
-   "engrais": "Une fois en saison de croissance, engrais équilibré à demi-dose (Llifle).",
-   "multi": "Rejets, boutures de feuilles ou semis (SANBI, Llifle).",
+   "froid": "À cultiver en zones sans gel.",
+   "expo": "Ombre légère à ombre, plein soleil possible une partie de la journée ; le soleil rougit et compacte la plante.",
+   "eau": "Prudente ; éviter l’eau stagnante et ne pas mouiller la rosette.",
+   "sol": "Mélange très poreux et sableux.",
+   "engrais": "Une fois en saison de croissance, engrais équilibré à demi-dose.",
+   "multi": "Rejets, boutures de feuilles ou semis.",
    "plus": [
-    "Facile et peu exigeante (Llifle, SANBI)."
+    "Facile et peu exigeante."
    ]
   },
-  "synonymes": "Aloe reinwardtii Salm-Dyck ; Haworthiopsis reinwardtii (Salm-Dyck) G.D.Rowley (nom utilisé par SANBI et Wikipédia)",
-  "classement": "Préoccupation mineure sur la Liste rouge sud-africaine ; menaces : prélèvements pour le commerce ornemental et médicinal (SANBI). Espèce très variable, avec 9 à 20 taxons subordonnés selon Llifle.",
+  "synonymes": "Aloe reinwardtii Salm-Dyck ; Haworthiopsis reinwardtii (Salm-Dyck) G.D.Rowley (nom actuellement utilisé)",
+  "classement": "Préoccupation mineure sur la Liste rouge sud-africaine ; menaces : prélèvements pour le commerce ornemental et médicinal. Espèce très variable, avec de nombreux taxons subordonnés.",
   "sources": [
    {
     "t": "PlantZAfrica (SANBI) – Haworthiopsis reinwardtii",

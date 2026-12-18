@@ -45,10 +45,10 @@
    ]
   },
   "culture": {
-   "froid": "Environ −1 °C au mieux selon World of Succulents : à garder hors gel."
+   "froid": "Environ −1 °C au mieux : à garder hors gel."
   },
   "synonymes": "",
-  "classement": "En danger ; plus fréquente en collection que dans la nature. Sous-espèces flavispina, horrida, eriocactoides (Lodé). Sœur d’U. nuda décrite en 2024. Genre dédié au pépiniériste suisse Werner Uebelmann.",
+  "classement": "En danger ; plus fréquente en collection que dans la nature. Sous-espèces flavispina, horrida, eriocactoides. Sœur d’U. nuda décrite en 2024. Genre dédié au pépiniériste suisse Werner Uebelmann.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -101,7 +101,7 @@
    ],
    [
     "Mucilage",
-    "Larges canaux à mucilage à la base des côtes (Cactus Art)"
+    "Larges canaux à mucilage à la base des côtes"
    ],
    [
     "Fleur",
@@ -110,9 +110,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Brésil, Minas Gerais : Serra Negra et Serra do Ambrósio (Llifle)",
-   "altitude": "900 à 1 600 m (Llifle)",
-   "milieu": "Sable quartzeux du campo rupestre, substrat très acide (pH 3,5 selon Cactus Art), air très humide ; souvent parmi des lichens",
+   "texte": "Brésil, Minas Gerais : Serra Negra et Serra do Ambrósio",
+   "altitude": "900 à 1 600 m",
+   "milieu": "Sable quartzeux du campo rupestre, substrat très acide (pH 3,5), air très humide ; souvent parmi des lichens",
    "points": [
     [
      -43.2,
@@ -129,18 +129,18 @@
    ]
   },
   "culture": {
-   "froid": "Éviter le gel ; Llifle recommande un minimum de 10 °C en hiver.",
-   "hiver": "Cesser les arrosages à l’entrée de l’hiver ; la plante pourrit si elle est trop froide (Llifle).",
-   "expo": "Plein soleil, éventuellement avec ombre l’après-midi en été (Llifle).",
-   "eau": "Régulière en saison de croissance, à l’eau de pluie ; bruiner en été (Llifle).",
-   "sol": "Substrat minéral très drainant et acide, de préférence sans calcaire ; collerette de pierre ponce ou de gravier de lave (Llifle).",
-   "multi": "Semis ; souvent greffé sur un porte-greffe plus robuste (Llifle).",
+   "froid": "Éviter le gel ; minimum de 10 °C en hiver.",
+   "hiver": "Cesser les arrosages à l’entrée de l’hiver ; la plante pourrit si elle est trop froide.",
+   "expo": "Plein soleil, éventuellement avec ombre l’après-midi en été.",
+   "eau": "Régulière en saison de croissance, à l’eau de pluie ; bruiner en été.",
+   "sol": "Substrat minéral très drainant et acide, de préférence sans calcaire ; collerette de pierre ponce ou de gravier de lave.",
+   "multi": "Semis ; souvent greffé sur un porte-greffe plus robuste.",
    "plus": [
-    "Très difficile sur ses propres racines et rarement cultivé hors des collections spécialisées (Cactus-Art, Llifle)."
+    "Très difficile sur ses propres racines et rarement cultivé hors des collections spécialisées."
    ]
   },
   "synonymes": "Parodia gummifera Backeb. & Voll ; Uebelmannia meninensis Buining",
-  "classement": "En danger à l’UICN (évaluation 2013, d’après Llifle et Wikipédia) ; inscrite à la CITES annexe I selon Cactus-Art. Llifle cite la sous-espèce meninensis et la forme rouge rubra (dépourvue de chlorophylle).",
+  "classement": "En danger à l’UICN (évaluation 2013) ; inscrite à la CITES annexe I. Sous-espèce meninensis et forme rouge rubra (dépourvue de chlorophylle).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

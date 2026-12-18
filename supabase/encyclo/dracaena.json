@@ -17,7 +17,7 @@
    ],
    [
     "Feuilles",
-    "Rigides, dressées, en rosette ; vert sombre à bandes transversales vert gris clair ; 40 à 120 cm de haut sur 2,5 à 7 cm de large (Llifle), 70–90 × 5–6 cm pour Wikipédia"
+    "Rigides, dressées, en rosette ; vert sombre à bandes transversales vert gris clair ; 40 à 120 cm de haut sur 2,5 à 7 cm de large"
    ],
    [
     "Fleur",
@@ -25,14 +25,14 @@
    ],
    [
     "Fruit",
-    "Baie globuleuse orange vif de 8–9 mm de diamètre, à 1–2 (3) graines (Llifle)"
+    "Baie globuleuse orange vif de 8–9 mm de diamètre, à 1–2 (3) graines"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique tropicale : Nigeria, Cameroun, République centrafricaine, Gabon, Guinée équatoriale, Congo, RD Congo et Tanzanie (POWO) ; naturalisée ailleurs sous les tropiques (Llifle)",
+   "texte": "Afrique tropicale : Nigeria, Cameroun, République centrafricaine, Gabon, Guinée équatoriale, Congo, RD Congo et Tanzanie ; naturalisée ailleurs sous les tropiques",
    "altitude": "",
-   "milieu": "Biome tropical saisonnièrement sec (POWO)",
+   "milieu": "Biome tropical saisonnièrement sec",
    "points": [
     [
      8.0,
@@ -69,13 +69,13 @@
    ]
   },
   "culture": {
-   "froid": "Éviter tout gel ; en repos hivernal vers 4 °C (Llifle) ; NC State indique les zones USDA 10a–12b.",
-   "expo": "Supporte une lumière très faible ; lumière vive filtrée idéale, ombre de l’après-midi l’été (Llifle, NC State).",
-   "eau": "En saison de croissance environ tous les 15 jours en laissant sécher ; en hiver environ une fois par mois (Llifle) ; craint l’excès d’eau, cause de pourriture (Wikipédia, NC State).",
-   "multi": "Division du rhizome ou boutures (Wikipédia, NC State)."
+   "froid": "Éviter tout gel ; en repos hivernal vers 4 °C ; zones USDA 10a–12b.",
+   "expo": "Supporte une lumière très faible ; lumière vive filtrée idéale, ombre de l’après-midi l’été.",
+   "eau": "En saison de croissance environ tous les 15 jours en laissant sécher ; en hiver environ une fois par mois ; craint l’excès d’eau, cause de pourriture.",
+   "multi": "Division du rhizome ou boutures."
   },
-  "synonymes": "Sansevieria trifasciata Prain 1903 ; Sansevieria jacquinii N.E.Br. ; Sansevieria craigii hort. (Llifle)",
-  "classement": "Wikipédia cite plusieurs cultivars (Laurentii, Hahnii, Bantel’s Sensation…). Les boutures de feuilles des cultivars panachés perdent leur panachure (Wikipédia). Les sources divergent sur la largeur des feuilles et sur la répartition précise (Afrique de l’Ouest pour Llifle et Wikipédia, liste plus large chez POWO).",
+  "synonymes": "Sansevieria trifasciata Prain 1903 ; Sansevieria jacquinii N.E.Br. ; Sansevieria craigii hort.",
+  "classement": "Cultivars : Laurentii, Hahnii, Bantel’s Sensation… Les boutures de feuilles des cultivars panachés perdent leur panachure.",
   "sources": [
    {
     "t": "POWO – Dracaena trifasciata",

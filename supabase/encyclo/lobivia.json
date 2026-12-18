@@ -83,7 +83,7 @@
    "Fleur dorée",
    "Quebrada del Toro"
   ],
-  "resume": "« Peut-être la doyenne des Lobivia » selon la BCSS : fleurs presque toujours dorées (chrysantha) et grosse racine pivotante ; elle vit dans l’une des vallées les plus sèches du nord de l’Argentine.",
+  "resume": "Peut-être la doyenne des Lobivia, elle vit dans l’une des vallées les plus sèches du nord de l’Argentine.",
   "botanique": [
    [
     "Racine",
@@ -231,14 +231,14 @@
    ],
    [
     "Racine",
-    "Pivot nécessitant un pot profond (Cactus Art)"
+    "Pivot nécessitant un pot profond"
    ]
   ],
   "formes": "",
   "repartition": {
    "texte": "Andes du sud du Pérou (Cusco, Puno) et de Bolivie (La Paz, Oruro, Cochabamba, Potosí)",
-   "altitude": "3 500 à 4 200 m (Llifle)",
-   "milieu": "Localement commun parmi les graminées et les gros blocs, sur replats, pentes et crêtes ; sols variés issus de granite, conglomérat ou grès (Llifle)",
+   "altitude": "3 500 à 4 200 m",
+   "milieu": "Localement commun parmi les graminées et les gros blocs, sur replats, pentes et crêtes ; sols variés issus de granite, conglomérat ou grès",
    "points": [
     [
      -71.97,
@@ -271,15 +271,15 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C, jusqu’à −10 °C si très sec (Llifle) ; éviter le gel en atmosphère humide.",
-   "hiver": "Sec en hiver ; garder au-dessus de 0 °C pour ne pas marquer l’épiderme (Llifle).",
-   "expo": "Plein soleil ou ombre de l’après-midi ; supporte mal les fortes chaleurs d’été (Llifle).",
+   "froid": "Environ −5 °C, jusqu’à −10 °C si très sec ; éviter le gel en atmosphère humide.",
+   "hiver": "Sec en hiver ; garder au-dessus de 0 °C pour ne pas marquer l’épiderme.",
+   "expo": "Plein soleil ou ombre de l’après-midi ; supporte mal les fortes chaleurs d’été.",
    "eau": "Régulier en été sans excès, laisser sécher entre deux arrosages.",
-   "sol": "Substrat très drainant : pourrit facilement avec l’humidité et le froid (Llifle).",
-   "multi": "Semis ou boutures (Llifle) ; rempotage au printemps."
+   "sol": "Substrat très drainant : pourrit facilement avec l’humidité et le froid.",
+   "multi": "Semis ou boutures ; rempotage au printemps."
   },
-  "synonymes": "Echinopsis pentlandii (Hook.) Salm-Dyck ex A.Dietr. ; Echinocactus pentlandii Hook. ; Echinopsis scheeri ; nombreux synonymes de Lobivia (Llifle en cite une cinquantaine)",
-  "classement": "Complexe de variétés et de formes. Lodé maintient le genre Lobivia ; Llifle, Wikipédia et POWO (selon Wikipédia) classent l’espèce dans Echinopsis. Le nombre de côtes diffère entre Llifle (12–15) et Cactus Art (25–30) : non donné.",
+  "synonymes": "Echinopsis pentlandii (Hook.) Salm-Dyck ex A.Dietr. ; Echinocactus pentlandii Hook. ; Echinopsis scheeri ; nombreux synonymes de Lobivia (une cinquantaine)",
+  "classement": "Complexe de variétés et de formes. Le genre Lobivia est maintenu ; certains auteurs classent l’espèce dans Echinopsis.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

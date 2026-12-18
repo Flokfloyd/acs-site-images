@@ -61,11 +61,11 @@
    ]
   },
   "culture": {
-   "expo": "Beaucoup de soleil ; un éclairage insuffisant donne une croissance médiocre et une forme anormale (Cactus Art).",
+   "expo": "Beaucoup de soleil ; un éclairage insuffisant donne une croissance médiocre et une forme anormale.",
    "multi": "Une tige séparée de ses racines tubéreuses émet de nouvelles tiges, même en pot."
   },
-  "synonymes": "Sclerocactus scheeri (Salm-Dyck) N.P. Taylor, nom accepté selon POWO ; Ancistrocactus megarhizus (Rose) Britton & Rose ; Pediocactus scheeri (Salm-Dyck) Halda ; Ferocactus scheeri (Salm-Dyck) N.P. Taylor ; Echinocactus scheeri Salm-Dyck",
-  "classement": "Nom accepté selon POWO : Sclerocactus scheeri ; le genre Ancistrocactus est conservé ici, selon Lodé.",
+  "synonymes": "Sclerocactus scheeri (Salm-Dyck) N.P. Taylor ; Ancistrocactus megarhizus (Rose) Britton & Rose ; Pediocactus scheeri (Salm-Dyck) Halda ; Ferocactus scheeri (Salm-Dyck) N.P. Taylor ; Echinocactus scheeri Salm-Dyck",
+  "classement": "Le genre Ancistrocactus est conservé ici ; certains auteurs placent l’espèce dans le genre Sclerocactus (Sclerocactus scheeri).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

@@ -36,7 +36,7 @@
   "repartition": {
    "texte": "Ouest du Texas le long du Rio Grande (de Del Rio à Boquillas) et nord du Mexique vers le sud : Coahuila, Nuevo León, Tamaulipas, San Luis Potosí, Durango, Zacatecas, jusqu’au Querétaro",
    "altitude": "550 à 2 400 m",
-   "milieu": "Calcaires, collines rocheuses souvent à découvert ; matorral du désert de Chihuahua et fourrés épineux du Tamaulipas (Llifle, Wikipédia)",
+   "milieu": "Calcaires, collines rocheuses souvent à découvert ; matorral du désert de Chihuahua et fourrés épineux du Tamaulipas",
    "points": [
     [
      -100.9,
@@ -77,15 +77,15 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C brièvement si très au sec ; à garder au-dessus de 5 °C (Llifle).",
-   "hiver": "Au sec en hiver (Llifle).",
-   "expo": "Plein soleil, 4 à 6 h de lumière directe (Llifle).",
-   "sol": "Mélange minéral très poreux, légèrement acide, peu de matière organique, avec un apport de calcium ; rempotage tous les 2 ans (Llifle).",
-   "eau": "Arrosages réguliers l’été en laissant sécher entre deux (Llifle) ; tolère mieux l’humidité que la plupart de ses parents.",
-   "multi": "Semis ou boutures (Llifle)."
+   "froid": "Environ −5 °C brièvement si très au sec ; à garder au-dessus de 5 °C.",
+   "hiver": "Au sec en hiver.",
+   "expo": "Plein soleil, 4 à 6 h de lumière directe.",
+   "sol": "Mélange minéral très poreux, légèrement acide, peu de matière organique, avec un apport de calcium ; rempotage tous les 2 ans.",
+   "eau": "Arrosages réguliers l’été en laissant sécher entre deux ; tolère mieux l’humidité que la plupart de ses parents.",
+   "multi": "Semis ou boutures."
   },
-  "synonymes": "Mammillaria conoidea DC. 1828 (basionyme) ; Cactus conodeus ; Echinocactus conoideus ; Coryphantha conoidea (Llifle)",
-  "classement": "Wikipédia cite les noms anglais « Texas cone cactus » et « Chihuahuan beehive » et indique « préoccupation mineure » (UICN 3.1). Selon Wikipédia, l’espèce a été transférée dans Cochemiea en 2021 ; nous suivons Lodé, qui conserve Neolloydia. Les sources divergent sur la taille de la tige (diamètre 6 ou 8 cm) et la couleur du fruit.",
+  "synonymes": "Mammillaria conoidea DC. 1828 (basionyme) ; Cactus conodeus ; Echinocactus conoideus ; Coryphantha conoidea",
+  "classement": "Noms anglais : « Texas cone cactus » et « Chihuahuan beehive ». Préoccupation mineure (UICN 3.1). Conservée dans Neolloydia ; certains auteurs la placent dans Cochemiea depuis 2021.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

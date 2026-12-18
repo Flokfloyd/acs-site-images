@@ -248,7 +248,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique du Sud : largement répandu dans les provinces du Cap-Oriental et du Cap-Occidental (PlantZAfrica y ajoute le Cap-Nord), en bord de mer comme dans le Karoo plus sec de l’intérieur",
+   "texte": "Afrique du Sud : largement répandu dans les provinces du Cap-Oriental, du Cap-Occidental et du Cap-Nord, en bord de mer comme dans le Karoo plus sec de l’intérieur",
    "altitude": "",
    "milieu": "Sols pierreux de pentes rocailleuses, en zones arides proches de la côte et dans le Karoo intérieur, en grandes colonies",
    "points": [
@@ -275,18 +275,18 @@
    ]
   },
   "culture": {
-   "froid": "Résiste à environ −5 °C selon Llifle ; PlantZAfrica indique qu’elle supporte gel intense et sécheresse prolongée. RHS : H1C, abri hivernal nécessaire sous climat britannique (minimum 5–10 °C).",
-   "hiver": "Plutôt hivernale ; un repos frais (environ 5–10 °C) en hiver aide la floraison (Llifle).",
-   "expo": "Plein soleil, en évitant le soleil d’été de l’après-midi et la chaleur réfléchie (Llifle).",
-   "eau": "Arrosages suffisants mais sans excès (Llifle, PlantZAfrica).",
-   "sol": "Sol bien drainé, sableux ou limoneux, pH neutre (PlantZAfrica).",
-   "multi": "Semis de graines fraîches, qui germent facilement (environ 18 °C) ; floraison en 3 à 4 ans (Llifle).",
+   "froid": "Plante résistante au gel, mais à abriter l’hiver sous climat frais.",
+   "hiver": "Plutôt hivernale ; un repos frais (environ 5–10 °C) en hiver aide la floraison.",
+   "expo": "Plein soleil, en évitant le soleil d’été de l’après-midi et la chaleur réfléchie.",
+   "eau": "Arrosages suffisants mais sans excès.",
+   "sol": "Sol bien drainé, sableux ou limoneux, pH neutre.",
+   "multi": "Semis de graines fraîches, qui germent facilement (environ 18 °C) ; floraison en 3 à 4 ans.",
    "plus": [
-    "Sensible à la cochenille blanche, au charançon et à la rouille de l’aloès (Llifle, PlantZAfrica)."
+    "Sensible à la cochenille blanche, au charançon et à la rouille de l’aloès."
    ]
   },
-  "synonymes": "Aloe albocincta Haw. ; A. hanburiana Naudin ; A. paniculata Jacq. ; A. striata var. oligospila Baker (selon Llifle)",
-  "classement": "Préoccupation mineure (UICN 3.1, évaluation 2016, selon Wikipédia). Deux sous-espèces rares en culture : karasbergensis (plus grande, à feuilles plus longues) et komaggasensis. Llifle signale que les plantes de jardin hybrident souvent avec d’autres aloès ; ces hybrides ressemblent à l’espèce mais ont en général des feuilles épineuses sur les bords.",
+  "synonymes": "Aloe albocincta Haw. ; A. hanburiana Naudin ; A. paniculata Jacq. ; A. striata var. oligospila Baker",
+  "classement": "Préoccupation mineure (UICN 3.1, évaluation 2016). Deux sous-espèces rares en culture : karasbergensis (plus grande, à feuilles plus longues) et komaggasensis. Les plantes de jardin hybrident souvent avec d’autres aloès ; ces hybrides ressemblent à l’espèce mais ont en général des feuilles épineuses sur les bords.",
   "sources": [
    {
     "t": "Llifle – Aloe striata",
@@ -346,7 +346,7 @@
   "repartition": {
    "texte": "Afrique du Sud, province du Cap : de Mossel Bay à travers la Petite Karoo jusqu’à Grahamstown, et vers le nord jusqu’à Somerset East et Graaff-Reinet",
    "altitude": "",
-   "milieu": "Terrain pierreux et aride, plat ou en pente ; zone de transition entre pluies d’été et d’hiver (Llifle, Kumbula)",
+   "milieu": "Terrain pierreux et aride, plat ou en pente ; zone de transition entre pluies d’été et d’hiver",
    "points": [
     [
      22.14,
@@ -371,14 +371,14 @@
    ]
   },
   "culture": {
-   "froid": "Supporte quelques degrés de gel (Llifle) ; très variable selon la provenance.",
-   "eau": "Très résistante à la sécheresse ; un arrosage occasionnel améliore la floraison (Kumbula).",
+   "froid": "Supporte quelques degrés de gel ; très variable selon la provenance.",
+   "eau": "Très résistante à la sécheresse ; un arrosage occasionnel améliore la floraison.",
    "expo": "Plein soleil, tolère une ombre légère.",
    "sol": "Sablonneux et bien drainé.",
-   "multi": "Division des touffes, rejets enracinés dans du sable grossier (Kumbula)."
+   "multi": "Division des touffes, rejets enracinés dans du sable grossier."
   },
-  "synonymes": "Aloe perfoliata var. humilis L. ; A. echinata Willd. ; A. incurva Haw. (Llifle)",
-  "classement": "Espèce variable, car elle pousse en zones à pluies d’hiver comme d’été ; selon Kumbula, les plantes de Graaff-Reinet résistent au gel et celles de la côte ne le tolèrent pas.",
+  "synonymes": "Aloe perfoliata var. humilis L. ; A. echinata Willd. ; A. incurva Haw.",
+  "classement": "Espèce variable, car elle pousse en zones à pluies d’hiver comme d’été ; les plantes de Graaff-Reinet résistent au gel et celles de la côte ne le tolèrent pas.",
   "sources": [
    {
     "t": "Llifle – Aloe humilis",
@@ -610,7 +610,7 @@
    ],
    [
     "Inflorescence",
-    "Grappe terminale dense, de 0,9 à 1,5 m selon les sources"
+    "Grappe terminale dense, de 0,9 à 1,5 m"
    ],
    [
     "Fleur",
@@ -618,14 +618,14 @@
    ],
    [
     "Floraison",
-    "Surtout au printemps et début d’été ; les fleurs donnent généralement peu ou pas de graines (Llifle)"
+    "Surtout au printemps et début d’été ; les fleurs donnent généralement peu ou pas de graines"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Origine discutée : nord d’Oman (monts Hajar) selon POWO, Arabie (Oman, Yémen, Arabie saoudite) ; naturalisé en Afrique du Nord, aux Canaries, au Cap-Vert, à Madère et en Espagne",
-   "altitude": "50–800 m (relevé d’Oman, POWO)",
-   "milieu": "Zones sèches, souvent rocheuses et exposées (POWO)",
+   "texte": "Arabie : nord d’Oman (monts Hajar) ; naturalisé en Afrique du Nord, aux Canaries, au Cap-Vert, à Madère et en Espagne",
+   "altitude": "50–800 m (relevé d’Oman)",
+   "milieu": "Zones sèches, souvent rocheuses et exposées",
    "points": [
     [
      57.0,
@@ -642,15 +642,15 @@
    ]
   },
   "culture": {
-   "froid": "Pointes des feuilles abîmées sous environ −3 °C selon Llifle ; zones 8–11 selon Wikipédia.",
-   "hiver": "Entre en repos et demande peu d’eau ; une période fraîche de 5–10 °C favorise la floraison (Llifle).",
+   "froid": "Pointes des feuilles abîmées sous environ −3 °C.",
+   "hiver": "Entre en repos et demande peu d’eau ; une période fraîche de 5–10 °C favorise la floraison.",
    "eau": "Tolère la sécheresse ; laisser le pot sécher entre deux arrosages.",
-   "sol": "Léger, sableux, très bien drainé, pH 5–6 (Llifle).",
+   "sol": "Léger, sableux, très bien drainé, pH 5–6.",
    "expo": "Soleil vif, un peu d’ombre en été ; acclimater progressivement.",
    "multi": "Rejets divisés au printemps ; boutures de tige séchées quelques jours."
   },
-  "synonymes": "Aloe barbadensis Mill. ; Aloe vulgaris Lam. ; Aloe chinensis Loudon (POWO)",
-  "classement": "Aucune population sauvage claire : certains auteurs évoquent une origine hybride (Wikipédia). Llifle la croit plutôt nord-africaine, POWO arabique. Distinguée par l’Award of Garden Merit de la RHS.",
+  "synonymes": "Aloe barbadensis Mill. ; Aloe vulgaris Lam. ; Aloe chinensis Loudon",
+  "classement": "Aucune population sauvage claire : certains auteurs évoquent une origine hybride. Distinguée par l’Award of Garden Merit de la RHS.",
   "sources": [
    {
     "t": "POWO – Aloe vera",

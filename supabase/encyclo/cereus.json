@@ -21,7 +21,7 @@
    ],
    [
     "Épines",
-    "En alène, jaunes ou brunes puis noires ; 5–7 radiales jusqu’à 1,5 cm et 2–4 centrales divergentes pouvant dépasser 20 cm sur les vieux sujets (Llifle)"
+    "En alène, jaunes ou brunes puis noires ; 5–7 radiales jusqu’à 1,5 cm et 2–4 centrales divergentes pouvant dépasser 20 cm sur les vieux sujets"
    ],
    [
     "Fleur",
@@ -35,7 +35,7 @@
   "formes": "",
   "repartition": {
    "texte": "Nord-est et centre-est du Brésil (Alagoas, Sergipe, Bahia, Maranhão, Pernambuco, Ceará, Piauí, Goiás, Minas Gerais)",
-   "altitude": "50 à 1 200 m (Llifle)",
+   "altitude": "50 à 1 200 m",
    "milieu": "Du littoral à l’intérieur semi-aride, sur sols pierreux ou sableux et rochers (caatinga, agreste, restinga, cerrado)",
    "points": [
     [
@@ -65,14 +65,14 @@
    ]
   },
   "culture": {
-   "froid": "Selon World of Succulents : zones USDA 9b à 11b (environ −4 °C).",
-   "expo": "Plein soleil de préférence, tolère la mi-ombre (World of Succulents).",
-   "sol": "Substrat bien drainé, ne supporte pas les racines mouillées (World of Succulents).",
-   "eau": "Arroser à fond du printemps à l’automne en laissant sécher entre deux arrosages (World of Succulents).",
-   "multi": "Bouturage facile ; semis lent (World of Succulents)."
+   "froid": "Zones USDA 9b à 11b (environ −4 °C).",
+   "expo": "Plein soleil de préférence, tolère la mi-ombre.",
+   "sol": "Substrat bien drainé, ne supporte pas les racines mouillées.",
+   "eau": "Arroser à fond du printemps à l’automne en laissant sécher entre deux arrosages.",
+   "multi": "Bouturage facile ; semis lent."
   },
   "synonymes": "Cactus jamacaru (DC.) Kostel. ; Piptanthocereus jamacaru (DC.) Riccobono",
-  "classement": "Deux sous-espèces : jamacaru et calcirupicola (F.Ritter) N.P.Taylor & Zappi (calcaires du Minas Gerais). Noms vernaculaires cités par Llifle : mandacaru, cardeiro.",
+  "classement": "Deux sous-espèces : jamacaru et calcirupicola (F.Ritter) N.P.Taylor & Zappi (calcaires du Minas Gerais). Noms vernaculaires : mandacaru, cardeiro.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -109,7 +109,7 @@
   "botanique": [
    [
     "Port",
-    "Arborescent, tronc net et rameaux nombreux ; jusqu’à 10 m selon Wikipédia (15 m selon World of Succulents)"
+    "Arborescent, tronc net et rameaux nombreux ; jusqu’à 10 m"
    ],
    [
     "Rameaux",
@@ -121,7 +121,7 @@
    ],
    [
     "Fleur",
-    "Blanche, nocturne, jusqu’à 25–30 cm de long ; floraison surtout d’octobre à février d’après Wikipédia (en)"
+    "Blanche, nocturne, jusqu’à 25–30 cm de long ; floraison surtout d’octobre à février"
    ],
    [
     "Fruit",
@@ -132,7 +132,7 @@
   "repartition": {
    "texte": "Nord-est de l’Argentine, Bolivie, Brésil (sud, sud-est, centre-ouest), Paraguay et Uruguay",
    "altitude": "",
-   "milieu": "Sols sableux ou rocheux, affleurements et falaises, parfois épiphyte ; biome tropical saisonnièrement sec (POWO)",
+   "milieu": "Sols sableux ou rocheux, affleurements et falaises, parfois épiphyte ; biome tropical saisonnièrement sec",
    "points": [
     [
      -51.5,
@@ -165,16 +165,16 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C brièvement si le sol est sec (Llifle) ; zones USDA 9b–11b selon World of Succulents.",
-   "hiver": "Repos à 5–8 °C, sans arrosage (Llifle).",
+   "froid": "Environ −5 °C brièvement si le sol est sec.",
+   "hiver": "Repos à 5–8 °C, sans arrosage.",
    "eau": "Régulière en été.",
    "sol": "Bien drainé.",
-   "engrais": "Engrais riche en potasse et phosphore, pauvre en azote (Llifle).",
+   "engrais": "Engrais riche en potasse et phosphore, pauvre en azote.",
    "expo": "Ombre légère quand elle est jeune, plein soleil ensuite.",
    "multi": "Boutures au printemps ; semis."
   },
-  "synonymes": "Cereus peruvianus ; Cereus alacriportanus (selon Llifle ; Lodé met ce dernier en doute)",
-  "classement": "Sous-espèce uruguayanus (R.Kiesling) N.P.Taylor, propre à l’Uruguay et épineuse. World of Succulents signale une confusion fréquente avec Cereus repandus.",
+  "synonymes": "Cereus peruvianus",
+  "classement": "Sous-espèce uruguayanus (R.Kiesling) N.P.Taylor, propre à l’Uruguay. Souvent confondue avec Cereus repandus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

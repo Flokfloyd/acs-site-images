@@ -9,7 +9,7 @@
    "Crassulacée",
    "Rosettes"
   ],
-  "resume": "Crassulacée rampante à feuilles épaisses, vert à gris clair, se détachant très facilement, ce qui permet une multiplication aisée. Originaire de Tamaulipas (Mexique), elle porte des fleurs blanches étoilées ponctuées de rouge au printemps.",
+  "resume": "Crassulacée rampante à feuilles épaisses, se détachant très facilement, ce qui permet une multiplication aisée. Originaire de Tamaulipas (Mexique), elle porte des fleurs blanches étoilées ponctuées de rouge au printemps.",
   "botanique": [
    [
     "Port",
@@ -37,12 +37,12 @@
    ]
   },
   "culture": {
-   "froid": "Rustique jusqu’à −10 °C selon Wikipédia (en).",
+   "froid": "Rustique jusqu’à −10 °C.",
    "sol": "Facile en climat tempéré si abritée de la pluie et de l’excès d’humidité ; plein soleil ou mi-ombre ; éviter d’arroser en forte chaleur.",
    "multi": "Bouturage de feuilles ou de tiges."
   },
   "synonymes": "Byrnesia weinbergii ; Cotyledon paraguayensis ; Echeveria weinbergii ; Sedum weinbergii",
-  "classement": "Noms usuels (Wikipédia en) : ghost plant, mother-of-pearl-plant.",
+  "classement": "Noms usuels : ghost plant, mother-of-pearl-plant.",
   "sources": [
    {
     "t": "Wikipédia (en) – Graptopetalum paraguayense",

@@ -9,7 +9,7 @@
    "Gypse",
    "Nuevo León"
   ],
-  "resume": "Seule espèce du genre, petit cactus globuleux à 18–20 côtes marquées, découvert en 1991 dans les collines gypseuses près de Galeana. Ses fleurs rose vif à magenta apparaissent au sommet.",
+  "resume": "Seule espèce du genre, petit cactus globuleux découvert en 1991 dans les collines gypseuses près de Galeana.",
   "botanique": [
    [
     "Port",
@@ -45,14 +45,14 @@
    ]
   },
   "culture": {
-   "froid": "Zones USDA 9b à 11b (environ −3,9 °C) selon World of Succulents.",
+   "froid": "Zones USDA 9b à 11b (environ −3,9 °C).",
    "eau": "Éviter l’humidité prolongée, cause de pourriture.",
    "plus": [
-    "Rempotage en début de saison de croissance ou en été, substrat sec, racines pourries retirées et plaies traitées (World of Succulents)."
+    "Rempotage en début de saison de croissance ou en été, substrat sec, racines pourries retirées et plaies traitées."
    ]
   },
-  "synonymes": "Aztekium mexicanum ; Echinocactus mexicanus (selon Wikipedia)",
-  "classement": "UICN : Quasi menacé (NT) selon Wikipedia. Trouvé par George S. Hinton en 1991 ; genre et espèce décrits en 1992 par Glass et Fitz Maurice (Wikipedia). Lodé considère Geohintonia comme un genre valide.",
+  "synonymes": "Aztekium mexicanum ; Echinocactus mexicanus",
+  "classement": "UICN : Quasi menacé (NT). Trouvé par George S. Hinton en 1991 ; genre et espèce décrits en 1992 par Glass et Fitz Maurice. Geohintonia est considéré comme un genre valide.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

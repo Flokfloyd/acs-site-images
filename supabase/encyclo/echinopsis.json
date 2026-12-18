@@ -87,7 +87,7 @@
    ],
    [
     "Côtes",
-    "9 à 18 selon Llifle (11–18 selon Desert-Tropicals), saillantes, sans tubercules"
+    "9 à 18, saillantes, sans tubercules"
    ],
    [
     "Épines",
@@ -127,16 +127,16 @@
    ]
   },
   "culture": {
-   "froid": "Environ −7 °C, voire moins (Llifle).",
-   "hiver": "Au frais et en pleine lumière, sans eau ni engrais, faute de quoi elle s’étiole (Llifle).",
-   "expo": "Plein soleil en extérieur ; en intérieur, lumière vive et un peu de soleil direct (Llifle).",
-   "eau": "Arroser à fond puis laisser sécher ; tolère plus d’eau que la plupart des cactus, mais pourrit si l’arrosage est excessif (Llifle).",
-   "sol": "Mélange fertile et bien drainé (Llifle).",
-   "engrais": "Engrais équilibré chaque mois en saison de croissance (Llifle).",
-   "multi": "Par rejets ou par semis ; la couleur des fleurs des semis n’est pas toujours conforme à celle du parent (Llifle)."
+   "froid": "Environ −7 °C, voire moins.",
+   "hiver": "Au frais et en pleine lumière, sans eau ni engrais, faute de quoi elle s’étiole.",
+   "expo": "Plein soleil en extérieur ; en intérieur, lumière vive et un peu de soleil direct.",
+   "eau": "Arroser à fond puis laisser sécher ; tolère plus d’eau que la plupart des cactus, mais pourrit si l’arrosage est excessif.",
+   "sol": "Mélange fertile et bien drainé.",
+   "engrais": "Engrais équilibré chaque mois en saison de croissance.",
+   "multi": "Par rejets ou par semis ; la couleur des fleurs des semis n’est pas toujours conforme à celle du parent."
   },
   "synonymes": "Echinocactus eyriesii Turpin ; Cereus eyriesii (Turpin) Pfeiff. ; Echinonyctanthus eyriesii (Turpin) Lem.",
-  "classement": "POWO traite Echinonyctanthus eyriesii comme synonyme d’Echinopsis oxygona ; Lodé et Llifle gardent E. eyriesii comme espèce distincte. Formes aurata (jaune pâle, pauvre en chlorophylle), cristata et variegata. Nombreux hybrides colorés obtenus au XIXe siècle avec d’autres Echinopsis et Lobivia (Llifle). Noms anglais : Easter Lily Cactus, Sea Urchin Cactus (Llifle).",
+  "classement": "Traitée comme espèce distincte d’Echinopsis oxygona ; considérée comme synonyme de celle-ci par certains auteurs. Formes aurata (jaune pâle, pauvre en chlorophylle), cristata et variegata. Nombreux hybrides colorés obtenus au XIXe siècle avec d’autres Echinopsis et Lobivia. Noms anglais : Easter Lily Cactus, Sea Urchin Cactus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -177,7 +177,7 @@
    ],
    [
     "Côtes",
-    "11–18 selon Llifle (12 ou 15 selon Cactus Art), droites, arrondies sur le dos"
+    "11–18, droites, arrondies sur le dos"
    ],
    [
     "Épines",
@@ -241,16 +241,16 @@
    ]
   },
   "culture": {
-   "froid": "Supporte une gelée légère (environ −2 °C) si elle est au sec selon Llifle ; « −7 °C » selon Cactus Art. Minimum hivernal de 0 °C (Llifle).",
-   "hiver": "Au sec ; repos à 5–8 °C conseillé par Llifle.",
+   "froid": "Supporte une gelée légère (environ −2 °C) si elle est au sec. Minimum hivernal de 0 °C.",
+   "hiver": "Au sec ; repos à 5–8 °C conseillé.",
    "eau": "Modérée à abondante en été, plus que pour la plupart des cactus.",
    "sol": "Très poreux et drainant, pH bas, sans calcaire.",
    "engrais": "Engrais riche en potasse en été.",
    "expo": "Lumineux ; ombre l’après-midi ou soleil filtré, le soleil dur de midi peut brûler.",
    "multi": "Division des touffes, rejets, boutures ; semis (germination en 7–14 jours à 21–27 °C)."
   },
-  "synonymes": "Cereus oxygonus (Link) Otto ; Echinocactus oxygonus Link ; Echinopsis multiplex (Pfeiff.) Zucc. ex Pfeiff. & Otto (selon Llifle)",
-  "classement": "Nom anglais « Easter Lily Cactus » (Llifle). Lodé la distingue d’Echinopsis eyriesii, que Wikipédia (en) considère comme synonyme d’E. oxygona.",
+  "synonymes": "Cereus oxygonus (Link) Otto ; Echinocactus oxygonus Link ; Echinopsis multiplex (Pfeiff.) Zucc. ex Pfeiff. & Otto",
+  "classement": "Nom anglais « Easter Lily Cactus ». Echinopsis eyriesii est distinguée de cette espèce ; certains auteurs la considèrent comme synonyme.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

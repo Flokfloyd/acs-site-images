@@ -117,7 +117,7 @@
    ],
    [
     "Feuilles",
-    "Une paire, digitiforme et demi-cylindrique, de 5–10 cm de long (jusqu’à 6 cm selon World of Succulents) pour 8–12 mm de large ; vert, bleu-vert à blanc-gris, souvent rougies à l’extrémité"
+    "Une paire, digitiforme et demi-cylindrique, de 5–10 cm de long pour 8–12 mm de large ; vert, bleu-vert à blanc-gris, souvent rougies à l’extrémité"
    ],
    [
     "Fleur",
@@ -130,9 +130,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique du Sud : Knersvlakte (Cap-Occidental), autour de Vanrhynsdorp (Llifle) ; de Vredendal à Vanrhynsdorp selon World of Succulents",
+   "texte": "Afrique du Sud : Knersvlakte (Cap-Occidental), autour de Vanrhynsdorp",
    "altitude": "",
-   "milieu": "Plages de gravier de quartz blanc et sols plus profonds en bordure ; zone désertique à pluies d’hiver (Llifle, Wikipédia)",
+   "milieu": "Plages de gravier de quartz blanc et sols plus profonds en bordure ; zone désertique à pluies d’hiver",
    "points": [
     [
      18.74,
@@ -149,17 +149,17 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C, davantage si le sol est sec, selon le clone (Llifle) ; World of Succulents : zones USDA 9b à 11b.",
-   "expo": "Plein soleil, mais frais et ombragé en été (Llifle).",
-   "eau": "Très peu en été, seulement si la plante se ride ; la pourriture est le risque principal (Llifle). Plus tolérant à l’excès d’eau que Lithops (Llifle).",
-   "sol": "Substrat minéral très drainant, plutôt acide (Llifle).",
-   "multi": "Semis (germination en 7 à 14 jours vers 21 °C) ou division ; les boutures s’enracinent difficilement (Llifle).",
+   "froid": "Environ −5 °C, davantage si le sol est sec, selon le clone.",
+   "expo": "Plein soleil, mais frais et ombragé en été.",
+   "eau": "Très peu en été, seulement si la plante se ride ; la pourriture est le risque principal. Plus tolérant à l’excès d’eau que Lithops.",
+   "sol": "Substrat minéral très drainant, plutôt acide.",
+   "multi": "Semis (germination en 7 à 14 jours vers 21 °C) ou division ; les boutures s’enracinent difficilement.",
    "plus": [
-    "Culture jugée facile (Llifle)."
+    "Culture jugée facile."
    ]
   },
-  "synonymes": "Mesembryanthemum fissum Haw. ; Llifle y rattache de nombreux noms (Argyroderma braunsii, A. brevipes, A. litorale, A. orientale, etc.)",
-  "classement": "Population stable (Llifle). Les sources divergent sur la saison de floraison (Llifle contradictoire ; World of Succulents : hiver) : non tranchée ici. Le genre est confiné au Knersvlakte (Wikipédia).",
+  "synonymes": "Mesembryanthemum fissum Haw. ; nombreux autres noms rattachés (Argyroderma braunsii, A. brevipes, A. litorale, A. orientale, etc.)",
+  "classement": "Population stable. Le genre est confiné au Knersvlakte.",
   "sources": [
    {
     "t": "Llifle – Argyroderma fissum",
