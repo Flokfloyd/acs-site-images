@@ -7,7 +7,7 @@ import { sb, input } from "./EspaceMembre.tsx"
 import { box, label, btn, small, muted } from "./GalerieMembres.tsx"
 import { useEmailContact, useTarif } from "./EditionTextes.tsx"
 
-type Foyer = { id: string; prenom: string; nom: string; conjoint: string; adresse: string; code_postal: string; ville: string; email: string; telephone: string; cotisation_annee: number | null }
+type Foyer = { id: string; prenom: string; nom: string; conjoint: string; adresse: string; code_postal: string; ville: string; email: string; telephone: string; cotisation_annee: number | null; date_naissance?: string | null; telephone_fixe?: string | null; conjoint_naissance?: string | null; conjoint_email?: string | null; conjoint_telephone?: string | null }
 type Doc = "etiquettes" | "bulletin" | "lettre"
 type Etiq = { l: number; h: number; cols: number; rows: number; haut: number; gauche: number; ecartH: number; ecartV: number; police: number; debut: number }
 type Modele = {
@@ -112,6 +112,7 @@ function htmlEtiquettes(foyers: Foyer[], e: Etiq, test = false) {
 <script>(function(){function ajuster(){document.querySelectorAll(".et:not(.test)").forEach(function(e){var i=e.querySelector(".in"),t=${e.police};e.style.fontSize=t+"pt";while(t>6&&(i.offsetHeight>e.clientHeight-2||i.scrollWidth>i.clientWidth+1)){t-=0.25;e.style.fontSize=t+"pt"}})}ajuster();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajuster)})()<\/script>`
 }
 
+const jma = (d?: string | null) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4) : "")
 function htmlBulletin(f: Foyer, c: Ctx) {
     const { m, tarif } = c
     const [cp, cn] = String(f.conjoint || "").trim().split(/\s+(.+)/)
@@ -122,10 +123,10 @@ function htmlBulletin(f: Foyer, c: Ctx) {
 <div style="text-align:center"><div class="sur">Armorique Cactus Succulentes</div><div class="serif" style="font-size:21pt;font-weight:600;line-height:1.1;margin-top:3pt">Bulletin d’adhésion ${esc(m.annee)}</div></div>
 <div style="border:1.5px solid ${VERT};background:${TEINTE};text-align:center;padding:5pt 4pt"><div class="sur" style="font-size:6.3pt">Cotisation</div><div class="serif" style="font-size:20pt;font-weight:600;line-height:1.05;color:${VERT}">${esc(tarif)}</div><div style="font-size:6.8pt;color:#5b524b">seul ou en couple</div></div></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;margin-top:5mm">
-<div><h3 style="margin-top:0">Adhérent</h3>${ch("Nom", String(f.nom || "").toUpperCase())}${ch("Prénom", f.prenom)}${ch("Date de naissance")}${ch("E-mail", f.email)}${ch("Portable", f.telephone)}</div>
-<div><h3 style="margin-top:0">Conjoint</h3>${ch("Nom", (cn || "").toUpperCase())}${ch("Prénom", cp || "")}${ch("Date de naissance")}${ch("E-mail")}${ch("Portable")}</div></div>
+<div><h3 style="margin-top:0">Adhérent</h3>${ch("Nom", String(f.nom || "").toUpperCase())}${ch("Prénom", f.prenom)}${ch("Date de naissance", jma(f.date_naissance))}${ch("E-mail", f.email)}${ch("Portable", f.telephone)}</div>
+<div><h3 style="margin-top:0">Conjoint</h3>${ch("Nom", (cn || "").toUpperCase())}${ch("Prénom", cp || "")}${ch("Date de naissance", jma(f.conjoint_naissance))}${ch("E-mail", f.conjoint_email || "")}${ch("Portable", f.conjoint_telephone || "")}</div></div>
 <div style="margin-top:2mm"><h3>Adresse</h3><div style="display:grid;grid-template-columns:1fr;gap:0">${ch("Rue", rueLignes(f).join(", "))}</div>
-<div style="display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:0 6mm">${ch("Code postal", f.code_postal)}${ch("Ville", f.ville)}<div class="ch" style="grid-template-columns:11mm 1fr"><span class="l">Fixe</span><span class="v">&nbsp;</span></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:0 6mm">${ch("Code postal", f.code_postal)}${ch("Ville", f.ville)}<div class="ch" style="grid-template-columns:11mm 1fr"><span class="l">Fixe</span><span class="v">${esc(f.telephone_fixe || "") || "&nbsp;"}</span></div></div></div>
 <div style="display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:4mm;margin-top:3mm">
 <div class="bloc"><div class="sur" style="margin-bottom:5pt">Règlement</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 6pt"><span class="case">Espèces</span><span class="case">Chèque</span><span class="case">Carte bancaire</span><span class="case">Virement</span><span class="case" style="grid-column:1/-1">Paiement en ligne (site internet)</span></div></div>
 <div class="bloc"><div class="sur" style="margin-bottom:5pt">Formule</div><span class="case">${esc(tarif)} · année complète</span><span class="case">${esc(m.demiTarif)} · à partir de juillet</span></div>
@@ -176,7 +177,7 @@ export default function Courriers() {
     const [, setLogoPret] = React.useState(false)
     React.useEffect(() => { chargerLogo().then(() => setLogoPret(true)) }, [])
     React.useEffect(() => {
-        client.from("adherents").select("id,prenom,nom,conjoint,adresse,code_postal,ville,email,telephone,cotisation_annee").order("nom").then(({ data }: any) => {
+        client.from("adherents").select("id,prenom,nom,conjoint,adresse,code_postal,ville,email,telephone,cotisation_annee,date_naissance,telephone_fixe,conjoint_naissance,conjoint_email,conjoint_telephone").order("nom").then(({ data }: any) => {
             const l = (data || []) as Foyer[]; setFoyers(l)
             const max = Math.max(...l.map((x) => x.cotisation_annee || 0)); if (max > 2000) setAnnee(max)
         })

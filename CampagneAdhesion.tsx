@@ -2,11 +2,12 @@
 // La campagne affichée est la plus récente dont la date d’ouverture est passée (table campagnes_adhesion,
 // réglée dans l’administration › Adhésions et paiements). Sans la base, les valeurs de secours ci-dessous servent.
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { addPropertyControls, ControlType } from "framer"
 import { useEmailContact } from "./EditionTextes.tsx"
 import { sb } from "./AcsBase.tsx"
 
-type Campagne = { annee: number; ouverture: string; tarif: number; lien: string | null; message: string | null; rib?: string | null }
+type Campagne = { annee: number; ouverture: string; tarif: number; lien: string | null; message: string | null; rib?: string | null; demi_tarif?: number | null }
 const SECOURS: Campagne[] = [
     { annee: 2026, ouverture: "2025-12-01", tarif: 20, lien: "https://www.armorique-cactus-succulentes.com/collect/choice/649064-n-campagne-d-adhesion-2026", message: null },
     { annee: 2027, ouverture: "2027-01-01", tarif: 20, lien: null, message: null },
@@ -76,6 +77,12 @@ addPropertyControls(CampagneAdhesion, {
 })
 
 
+// fenêtre posée directement dans la page (et non dans l'en-tête, dont la mise en forme la décentrerait)
+const AuCorps = ({ children }: { children: React.ReactNode }) => (typeof document !== "undefined" ? createPortal(children, document.body) : null)
+
+// même texte que le bulletin d'adhésion papier (Communication › Courriers)
+const DECLARATION = "Je sollicite mon adhésion à l’association Armorique Cactus Succulentes. Je déclare avoir reçu un exemplaire des statuts (et éventuellement du règlement intérieur) de l’association, dont j’ai pu prendre connaissance, et je m’engage à respecter les obligations des membres qui y figurent. Je déclare avoir été informé(e) des dispositions de la loi du 6 janvier 1978 relatives au droit d’accès et de rectification des données personnelles me concernant dans le fichier des membres de l’association."
+
 // ---------- Adhésion en ligne : fenêtre au style du site, puis paiement sécurisé HelloAsso, puis activation immédiate ----------
 // La fonction Supabase « helloasso » crée le paiement au tarif de la campagne et, au retour, vérifie le paiement chez
 // HelloAsso et active l'adhésion (compte créé et code de connexion envoyé par e-mail aux nouveaux adhérents).
@@ -92,7 +99,7 @@ const etiq: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize:
 
 function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
     const [ouvert, setOuvert] = React.useState(false)
-    const [f, setF] = React.useState({ formule: "couple", montant: "", prenom: "", nom: "", conjoint: "", email: "", telephone: "", adresse: "", code_postal: "", ville: "", annuaire: "" })
+    const [f, setF] = React.useState({ formule: "couple", montant: "", prenom: "", nom: "", naissance: "", cj_prenom: "", cj_nom: "", cj_naissance: "", cj_email: "", cj_tel: "", email: "", telephone: "", fixe: "", adresse: "", code_postal: "", ville: "", annuaire: "", declaration: false })
     const [etat, setEtat] = React.useState<{ t: "saisie" | "envoi" | "verif" | "ok" | "attente" | "erreur"; m?: string; nouveau?: boolean }>({ t: "saisie" })
     const [renouv, setRenouv] = React.useState(false)
     // retour de HelloAsso : ?paiement=fini&checkoutIntentId=… ; lien « Renouveler » : ?renouveler
@@ -119,9 +126,11 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
         if (!ouvert) return
         sb()?.auth.getUser().then(async ({ data }: any) => {
             const em = data?.user?.email; if (!em) return
-            const { data: a } = await sb()!.from("adherents").select("prenom,nom,conjoint,telephone,adresse,code_postal,ville,annuaire").eq("email", em.toLowerCase()).maybeSingle()
+            const { data: a } = await sb()!.from("adherents").select("*").eq("email", em.toLowerCase()).maybeSingle()
             if (a) setRenouv(true)
-            setF((o) => ({ ...o, email: o.email || em, prenom: o.prenom || a?.prenom || "", nom: o.nom || a?.nom || "", conjoint: o.conjoint || a?.conjoint || "", telephone: o.telephone || a?.telephone || "", adresse: o.adresse || a?.adresse || "", code_postal: o.code_postal || a?.code_postal || "", ville: o.ville || a?.ville || "", annuaire: o.annuaire || (a ? (a.annuaire === false ? "non" : "oui") : "") }))
+            const [cp, cn] = String(a?.conjoint || "").trim().split(/\s+(.+)/)
+            const v = (x: any) => (x == null ? "" : String(x))
+            setF((o) => ({ ...o, email: o.email || em, prenom: o.prenom || v(a?.prenom), nom: o.nom || v(a?.nom), naissance: o.naissance || v(a?.date_naissance), cj_prenom: o.cj_prenom || v(cp), cj_nom: o.cj_nom || v(cn), cj_naissance: o.cj_naissance || v(a?.conjoint_naissance), cj_email: o.cj_email || v(a?.conjoint_email), cj_tel: o.cj_tel || v(a?.conjoint_telephone), telephone: o.telephone || v(a?.telephone), fixe: o.fixe || v(a?.telephone_fixe), adresse: o.adresse || v(a?.adresse), code_postal: o.code_postal || v(a?.code_postal), ville: o.ville || v(a?.ville), annuaire: o.annuaire || (a ? (a.annuaire === false ? "non" : "oui") : "") }))
         })
     }, [ouvert])
     React.useEffect(() => {
@@ -131,18 +140,22 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
         return () => { document.removeEventListener("keydown", k); document.body.style.overflow = o }
     }, [ouvert, etat.t])
 
-    const montant = f.formule === "don" ? Math.round(Number(f.montant.replace(",", ".")) || 0) : c.tarif
+    const demiOuvert = new Date().toISOString().slice(0, 10) >= `${c.annee}-07-01`
+    const demiTarif = c.demi_tarif ?? 10
+    const montant = f.formule === "don" ? Math.round(Number(f.montant.replace(",", ".")) || 0) : f.formule === "demi" ? demiTarif : c.tarif
     const payer = async (e: React.FormEvent) => {
         e.preventDefault()
         const manque = !f.prenom.trim() || !f.nom.trim() || !f.telephone.trim() || !f.adresse.trim() || !f.code_postal.trim() || !f.ville.trim() || !f.annuaire
         if (manque || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return setEtat({ t: "erreur", m: "Merci de remplir tous les champs marqués d’un astérisque, avec une adresse e-mail valide." })
         if (f.formule === "don" && montant < c.tarif) return setEtat({ t: "erreur", m: `L’adhésion avec don est d’au moins ${c.tarif} €.` })
+        if (!f.declaration) return setEtat({ t: "erreur", m: "Merci de cocher la déclaration d’adhésion." })
         setEtat({ t: "envoi" })
-        const infos = { conjoint: f.conjoint.trim(), telephone: f.telephone.trim(), adresse: f.adresse.trim(), code_postal: f.code_postal.trim(), ville: f.ville.trim(), annuaire: f.annuaire === "oui" }
-        const { data, error } = (await sb()?.functions.invoke("helloasso", { body: { action: "payer", formule: f.formule, montant, prenom: f.prenom.trim(), nom: f.nom.trim(), email: f.email.trim(), infos } })) || ({} as any)
+        const infos = { conjoint: [f.cj_prenom.trim(), f.cj_nom.trim()].filter(Boolean).join(" "), telephone: f.telephone.trim(), telephone_fixe: f.fixe.trim(), adresse: f.adresse.trim(), code_postal: f.code_postal.trim(), ville: f.ville.trim(), annuaire: f.annuaire === "oui",
+            date_naissance: f.naissance || undefined, conjoint_naissance: f.cj_naissance || undefined, conjoint_email: f.cj_email.trim(), conjoint_telephone: f.cj_tel.trim() }
+        const { data, error } = (await sb()?.functions.invoke("helloasso", { body: { action: "payer", formule: f.formule, montant, declaration: f.declaration, prenom: f.prenom.trim(), nom: f.nom.trim(), email: f.email.trim(), infos } })) || ({} as any)
         let msg = data?.erreur as string | undefined
         if (error && !msg) try { msg = (await (error as any).context?.json?.())?.erreur } catch (e) {}
-        if (msg && /^HelloAsso refuse|nécessaires|au moins/.test(msg)) return setEtat({ t: "erreur", m: msg })
+        if (msg && /^HelloAsso refuse|nécessaires|au moins|déclaration/.test(msg)) return setEtat({ t: "erreur", m: msg })
         if (error || !data?.url) return setEtat({ t: "erreur", m: "Le paiement en ligne est momentanément indisponible." + (c.lien ? " Vous pouvez utiliser le formulaire HelloAsso ci-dessous." : "") })
         location.href = data.url
     }
@@ -154,8 +167,8 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
     const p: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 15, lineHeight: 1.6, color: coul.txt2, margin: 0 }
     return <>
         <button style={plein} onClick={() => setOuvert(true)}>J’adhère en ligne pour {c.annee}</button>
-        {ouvert && <div onClick={(e) => { if (e.target === e.currentTarget) fermer() }} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(10,8,6,.8)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "5vh 14px", overflowY: "auto" }}>
-            <div role="dialog" aria-modal="true" aria-label={`Adhésion ${c.annee}`} style={{ width: "100%", maxWidth: 560, background: coul.fond2, border: `1px solid ${coul.trait}`, color: coul.txt, fontFamily: "Poppins, sans-serif" }}>
+        {ouvert && <AuCorps><div onClick={(e) => { if (e.target === e.currentTarget) fermer() }} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(10,8,6,.8)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "24px 14px", overflowY: "auto", boxSizing: "border-box" }}>
+            <div role="dialog" aria-modal="true" aria-label={`Adhésion ${c.annee}`} style={{ margin: "auto", width: "100%", maxWidth: 560, background: coul.fond2, border: `1px solid ${coul.trait}`, color: coul.txt, fontFamily: "Poppins, sans-serif" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, padding: "22px 24px 18px", borderBottom: `1px solid ${coul.trait}` }}>
                     <div><div style={etiq}>Adhésion {c.annee}</div><div style={{ fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 28, lineHeight: 1.15, marginTop: 4 }}>{renouv ? "Renouveler mon adhésion" : "Rejoindre l’association"}</div></div>
                     <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", border: `1px solid ${coul.trait}`, padding: "7px 12px", fontSize: 14, color: coul.txt, whiteSpace: "nowrap" }}>Fermer ✕</button>
@@ -172,23 +185,38 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
                         {renouv && <p style={{ ...p, borderLeft: `2px solid ${coul.vert}`, paddingLeft: 12 }}>Vos coordonnées sont reprises de votre fiche : vérifiez-les avant de payer, elles seront mises à jour.</p>}
                         <div style={{ display: "grid", gap: 8 }}>
                             <span style={etiq}>Formule *</span>
-                            {([["couple", `Année complète pour un couple · ${c.tarif} €`, `Une seule cotisation pour le foyer, du 1er janvier au 31 décembre ${c.annee}.`], ["don", `Adhésion avec don · à partir de ${c.tarif} €`, "Montant libre : la part au-delà de la cotisation ouvre droit à un reçu fiscal (66 % déductibles de vos impôts)."]] as const).map(([v, t, d]) => (
+                            {([["couple", `Année complète, seul ou en couple · ${c.tarif} €`, `Une seule cotisation pour le foyer, du 1er janvier au 31 décembre ${c.annee}.`], ...(demiOuvert ? [["demi", `Demi-année, à partir de juillet · ${demiTarif} €`, `Seul ou en couple, du 1er juillet au 31 décembre ${c.annee}.`]] : []), ["don", `Adhésion avec don · à partir de ${c.tarif} €`, "Montant libre : la part au-delà de la cotisation ouvre droit à un reçu fiscal (66 % déductibles de vos impôts)."]] as [string, string, string][]).map(([v, t, d]) => (
                                 <label key={v} style={{ display: "grid", gridTemplateColumns: "20px 1fr", gap: 10, alignItems: "start", padding: "12px 14px", border: `1px solid ${f.formule === v ? coul.vert : coul.trait}`, cursor: "pointer", background: f.formule === v ? "rgba(155,189,138,.08)" : "transparent" }}>
                                     <input type="radio" name="formule" checked={f.formule === v} onChange={() => setF((o) => ({ ...o, formule: v }))} style={{ margin: "3px 0 0", accentColor: "#9bbd8a" }} />
                                     <span><span style={{ display: "block", color: coul.txt, fontWeight: 600, fontSize: 15 }}>{t}</span><span style={{ ...p, fontSize: 13 }}>{d}</span></span>
                                 </label>))}
                             {f.formule === "don" && <label style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 4 }}><span style={etiq}>Montant *</span><input inputMode="decimal" value={f.montant} onChange={ch("montant")} placeholder={String(c.tarif + 10)} style={{ ...champ, width: 120 }} /><span style={{ color: coul.txt2 }}>€ (minimum {c.tarif} €)</span></label>}
                         </div>
+                        <div style={{ ...etiq, color: coul.txt, borderTop: `1px solid ${coul.trait}`, paddingTop: 12 }}>Adhérent</div>
                         <div style={grille}>
                             <label style={col}><span style={etiq}>Prénom *</span><input value={f.prenom} onChange={ch("prenom")} autoComplete="given-name" style={champ} /></label>
                             <label style={col}><span style={etiq}>Nom *</span><input value={f.nom} onChange={ch("nom")} autoComplete="family-name" style={champ} /></label>
                         </div>
-                        <label style={col}><span style={etiq}>Prénom et nom du conjoint</span><input value={f.conjoint} onChange={ch("conjoint")} style={champ} /><span style={aide}>Facultatif : l’adhésion vaut pour le couple.</span></label>
+                        <div style={grille}>
+                            <label style={col}><span style={etiq}>Date de naissance</span><input type="date" value={f.naissance} onChange={ch("naissance")} autoComplete="bday" style={champ} /></label>
+                            <label style={col}><span style={etiq}>Portable *</span><input type="tel" value={f.telephone} onChange={ch("telephone")} autoComplete="tel" style={champ} /></label>
+                        </div>
                         <div style={grille}>
                             <label style={col}><span style={etiq}>Adresse e-mail *</span><input type="email" value={f.email} onChange={ch("email")} autoComplete="email" style={champ} /></label>
-                            <label style={col}><span style={etiq}>Téléphone *</span><input type="tel" value={f.telephone} onChange={ch("telephone")} autoComplete="tel" style={champ} /></label>
+                            <label style={col}><span style={etiq}>Téléphone fixe</span><input type="tel" value={f.fixe} onChange={ch("fixe")} style={champ} /></label>
                         </div>
                         <span style={{ ...aide, marginTop: -8 }}>L’adresse e-mail servira à vous connecter à l’espace membre.</span>
+                        <div style={{ ...etiq, color: coul.txt, borderTop: `1px solid ${coul.trait}`, paddingTop: 12 }}>Conjoint <span style={{ ...aide, textTransform: "none", letterSpacing: 0, fontWeight: 400 }}>· facultatif, l’adhésion vaut pour le couple</span></div>
+                        <div style={grille}>
+                            <label style={col}><span style={etiq}>Prénom</span><input value={f.cj_prenom} onChange={ch("cj_prenom")} style={champ} /></label>
+                            <label style={col}><span style={etiq}>Nom</span><input value={f.cj_nom} onChange={ch("cj_nom")} style={champ} /></label>
+                        </div>
+                        <div style={grille}>
+                            <label style={col}><span style={etiq}>Date de naissance</span><input type="date" value={f.cj_naissance} onChange={ch("cj_naissance")} style={champ} /></label>
+                            <label style={col}><span style={etiq}>Portable</span><input type="tel" value={f.cj_tel} onChange={ch("cj_tel")} style={champ} /></label>
+                        </div>
+                        <label style={col}><span style={etiq}>E-mail du conjoint</span><input type="email" value={f.cj_email} onChange={ch("cj_email")} style={champ} /></label>
+                        <div style={{ ...etiq, color: coul.txt, borderTop: `1px solid ${coul.trait}`, paddingTop: 12 }}>Adresse</div>
                         <label style={col}><span style={etiq}>Adresse postale *</span><input value={f.adresse} onChange={ch("adresse")} autoComplete="street-address" style={champ} /></label>
                         <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,2fr)", gap: 12 }}>
                             <label style={col}><span style={etiq}>Code postal *</span><input inputMode="numeric" value={f.code_postal} onChange={ch("code_postal")} autoComplete="postal-code" style={champ} /></label>
@@ -197,6 +225,10 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
                         <div style={col}><span style={etiq}>Apparaître dans l’annuaire des adhérents *</span>
                             <div style={{ display: "flex", gap: 20 }}>{["oui", "non"].map((v) => <label key={v} style={{ ...p, display: "flex", gap: 8, alignItems: "center", cursor: "pointer", color: coul.txt }}><input type="radio" name="annuaire" checked={f.annuaire === v} onChange={() => setF((o) => ({ ...o, annuaire: v }))} style={{ accentColor: "#9bbd8a" }} />{v === "oui" ? "Oui" : "Non"}</label>)}</div>
                             <span style={aide}>Visible seulement des adhérents connectés.</span></div>
+                        <label style={{ display: "grid", gridTemplateColumns: "20px 1fr", gap: 10, alignItems: "start", cursor: "pointer", borderTop: `1px solid ${coul.trait}`, paddingTop: 14 }}>
+                            <input type="checkbox" checked={f.declaration} onChange={(e) => setF((o) => ({ ...o, declaration: e.target.checked }))} style={{ margin: "3px 0 0", accentColor: "#9bbd8a" }} />
+                            <span style={{ ...p, fontSize: 13.5, color: coul.txt }}>{DECLARATION} *</span>
+                        </label>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderTop: `1px solid ${coul.trait}`, paddingTop: 14 }}><span style={p}>Total</span><span style={{ fontFamily: "Fraunces, Georgia, serif", fontSize: 26, fontWeight: 600 }}>{montant} €</span></div>
                         {etat.t === "erreur" && <p style={{ ...p, color: "#e8a08f" }}>{etat.m}</p>}
                         <button type="submit" disabled={etat.t === "envoi"} style={{ ...plein, width: "100%", opacity: etat.t === "envoi" ? 0.7 : 1 }}>{etat.t === "envoi" ? "Ouverture du paiement sécurisé…" : `Payer ${montant} €`}</button>
@@ -205,7 +237,7 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
                     </form>}
                 </div>
             </div>
-        </div>}
+        </div></AuCorps>}
     </>
 }
 
@@ -251,8 +283,8 @@ export function RappelCampagne({ email, moi }: { email: string | null; moi: { pr
     const nom = [moi?.nom?.toUpperCase(), moi?.prenom].filter(Boolean).join(" ")
     const aJour = aJourAdh(moi?.cotisation_annee, moi?.role)
     const p: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 15, lineHeight: 1.6, color: coul.txt2, margin: 0 }
-    return <div onClick={(e) => { if (e.target === e.currentTarget && etape === "virement") setEtape("ferme") }} style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(10,8,6,.8)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "8vh 14px", overflowY: "auto" }}>
-        <div role="dialog" aria-modal="true" aria-label={`Adhésion ${c.annee}`} style={{ width: "100%", maxWidth: 520, background: coul.fond2, border: `1px solid ${coul.trait}`, color: coul.txt, fontFamily: "Poppins, sans-serif" }}>
+    return <AuCorps><div onClick={(e) => { if (e.target === e.currentTarget && etape === "virement") setEtape("ferme") }} style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(10,8,6,.8)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "24px 14px", overflowY: "auto", boxSizing: "border-box" }}>
+        <div role="dialog" aria-modal="true" aria-label={`Adhésion ${c.annee}`} style={{ margin: "auto", width: "100%", maxWidth: 520, background: coul.fond2, border: `1px solid ${coul.trait}`, color: coul.txt, fontFamily: "Poppins, sans-serif" }}>
             <div style={{ padding: "22px 24px 18px", borderBottom: `1px solid ${coul.trait}` }}>
                 <div style={etiq}>Adhésion {c.annee}</div>
                 <div style={{ fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 27, lineHeight: 1.15, marginTop: 4 }}>{moi?.prenom ? `${moi.prenom}, l’adhésion ${c.annee} est ouverte` : `L’adhésion ${c.annee} est ouverte`}</div>
@@ -270,7 +302,7 @@ export function RappelCampagne({ email, moi }: { email: string | null; moi: { pr
                 </>}
             </div>
         </div>
-    </div>
+    </div></AuCorps>
 }
 
 // ---------- Écran d'un adhérent dont l'adhésion n'est plus à jour (après le 31 mars) ----------

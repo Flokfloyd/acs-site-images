@@ -249,6 +249,7 @@ const CHAMPS_CAMPAGNE_ADH: Champ[] = [
     { k: "tarif", t: "Cotisation (€)", type: "number", requis: true },
     { k: "lien", t: "Lien du formulaire HelloAsso de cette campagne (secours)", type: "text", place: "https://www.helloasso.com/associations/armorique-cactus-succulentes/adhesions/…" },
     { k: "message", t: "Message en tête des formules (facultatif)", type: "textarea" },
+    { k: "demi_tarif", t: "Demi-tarif à partir de juillet (€)", type: "number", aide: "Proposé en ligne à partir du 1er juillet de l’année de la campagne, comme sur le bulletin papier." },
     { k: "rib", t: "Coordonnées bancaires pour le virement", type: "textarea", place: "Titulaire : A.C.S. Armorique Cactus Succulentes\nIBAN : FR76 …\nBIC : …", aide: "Affichées aux adhérents qui choisissent « Je paierai par virement »." },
 ]
 const CHAMPS_PROD: Champ[] = [
