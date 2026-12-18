@@ -4,7 +4,7 @@
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 import { useEmailContact } from "./EditionTextes.tsx"
-import { sb, adherentLeger } from "./AcsBase.tsx"
+import { sb } from "./AcsBase.tsx"
 
 type Campagne = { annee: number; ouverture: string; tarif: number; lien: string | null; message: string | null }
 const SECOURS: Campagne[] = [
@@ -86,11 +86,13 @@ const coul = {
 const plein: React.CSSProperties = { all: "unset", boxSizing: "border-box", cursor: "pointer", display: "inline-block", background: coul.vert, color: "#16120f", padding: "14px 26px", fontFamily: "Poppins, sans-serif", fontSize: 15, fontWeight: 600, textAlign: "center" }
 const vide: React.CSSProperties = { ...plein, background: "transparent", color: coul.txt, border: `1px solid ${coul.trait}`, padding: "13px 22px" }
 const champ: React.CSSProperties = { width: "100%", boxSizing: "border-box", fontFamily: "Poppins, sans-serif", fontSize: 16, padding: "11px 12px", border: `1px solid ${coul.trait}`, background: "rgba(246,240,230,.06)", color: coul.txt, borderRadius: 0, outline: "none" }
+const col: React.CSSProperties = { display: "grid", gap: 6, minWidth: 0 }
+const aide: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 12.5, color: "var(--ct-tok-L1a5QpvCb, var(--token-L1a5QpvCb, #d8cdbb))" }
 const etiq: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: coul.vert2 }
 
 function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
     const [ouvert, setOuvert] = React.useState(false)
-    const [f, setF] = React.useState({ prenom: "", nom: "", email: "", don: "" })
+    const [f, setF] = React.useState({ formule: "couple", montant: "", prenom: "", nom: "", conjoint: "", email: "", telephone: "", adresse: "", code_postal: "", ville: "", annuaire: "" })
     const [etat, setEtat] = React.useState<{ t: "saisie" | "envoi" | "verif" | "ok" | "attente" | "erreur"; m?: string; nouveau?: boolean }>({ t: "saisie" })
     // retour de HelloAsso : ?paiement=fini&checkoutIntentId=…
     React.useEffect(() => {
@@ -115,8 +117,8 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
         if (!ouvert) return
         sb()?.auth.getUser().then(async ({ data }: any) => {
             const em = data?.user?.email; if (!em) return
-            const a = await adherentLeger(em)
-            setF((o) => ({ ...o, email: o.email || em, prenom: o.prenom || a?.prenom || "", nom: o.nom || a?.nom || "" }))
+            const { data: a } = await sb()!.from("adherents").select("prenom,nom,conjoint,telephone,adresse,code_postal,ville,annuaire").eq("email", em.toLowerCase()).maybeSingle()
+            setF((o) => ({ ...o, email: o.email || em, prenom: o.prenom || a?.prenom || "", nom: o.nom || a?.nom || "", conjoint: o.conjoint || a?.conjoint || "", telephone: o.telephone || a?.telephone || "", adresse: o.adresse || a?.adresse || "", code_postal: o.code_postal || a?.code_postal || "", ville: o.ville || a?.ville || "", annuaire: o.annuaire || (a ? (a.annuaire === false ? "non" : "oui") : "") }))
         })
     }, [ouvert])
     React.useEffect(() => {
@@ -126,12 +128,15 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
         return () => { document.removeEventListener("keydown", k); document.body.style.overflow = o }
     }, [ouvert, etat.t])
 
-    const don = Math.max(0, Math.round(Number(f.don.replace(",", ".")) || 0))
+    const montant = f.formule === "don" ? Math.round(Number(f.montant.replace(",", ".")) || 0) : c.tarif
     const payer = async (e: React.FormEvent) => {
         e.preventDefault()
-        if (!f.prenom.trim() || !f.nom.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return setEtat({ t: "erreur", m: "Merci d’indiquer votre prénom, votre nom et une adresse e-mail valide." })
+        const manque = !f.prenom.trim() || !f.nom.trim() || !f.telephone.trim() || !f.adresse.trim() || !f.code_postal.trim() || !f.ville.trim() || !f.annuaire
+        if (manque || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return setEtat({ t: "erreur", m: "Merci de remplir tous les champs marqués d’un astérisque, avec une adresse e-mail valide." })
+        if (f.formule === "don" && montant < c.tarif) return setEtat({ t: "erreur", m: `L’adhésion avec don est d’au moins ${c.tarif} €.` })
         setEtat({ t: "envoi" })
-        const { data, error } = (await sb()?.functions.invoke("helloasso", { body: { action: "payer", ...f, email: f.email.trim(), don } })) || ({} as any)
+        const infos = { conjoint: f.conjoint.trim(), telephone: f.telephone.trim(), adresse: f.adresse.trim(), code_postal: f.code_postal.trim(), ville: f.ville.trim(), annuaire: f.annuaire === "oui" }
+        const { data, error } = (await sb()?.functions.invoke("helloasso", { body: { action: "payer", formule: f.formule, montant, prenom: f.prenom.trim(), nom: f.nom.trim(), email: f.email.trim(), infos } })) || ({} as any)
         if (error || !data?.url) return setEtat({ t: "erreur", m: "Le paiement en ligne est momentanément indisponible." + (c.lien ? " Vous pouvez utiliser le formulaire HelloAsso ci-dessous." : "") })
         location.href = data.url
     }
@@ -139,6 +144,7 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
     const fermer = () => { if (etat.t !== "envoi") { setOuvert(false); if (["ok", "attente", "erreur"].includes(etat.t)) setEtat({ t: "saisie" }) } }
 
     if (!direct) return c.lien ? <a href={c.lien} target="_blank" rel="noopener" style={{ ...plein, textDecoration: "none" }}>J’adhère en ligne pour {c.annee}</a> : null
+    const grille: React.CSSProperties = { display: "grid", gridTemplateColumns: typeof window !== "undefined" && window.innerWidth < 520 ? "1fr" : "1fr 1fr", gap: 12 }
     const p: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 15, lineHeight: 1.6, color: coul.txt2, margin: 0 }
     return <>
         <button style={plein} onClick={() => setOuvert(true)}>J’adhère en ligne pour {c.annee}</button>
@@ -157,16 +163,36 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
                     </>}
                     {etat.t === "attente" && <p style={p}>HelloAsso n’a pas encore confirmé votre paiement. Pas d’inquiétude : votre adhésion sera activée automatiquement dès sa confirmation, et vous recevrez un e-mail.</p>}
                     {["saisie", "envoi", "erreur"].includes(etat.t) && <form onSubmit={payer} style={{ display: "grid", gap: 14 }}>
-                        <p style={p}>Une seule cotisation pour le foyer, valable du 1er janvier au 31 décembre {c.annee} : <b style={{ color: coul.txt }}>{c.tarif} €</b>. Votre accès à l’espace membre est ouvert dès le paiement validé.</p>
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                            <label style={{ display: "grid", gap: 6 }}><span style={etiq}>Prénom</span><input value={f.prenom} onChange={ch("prenom")} autoComplete="given-name" style={champ} /></label>
-                            <label style={{ display: "grid", gap: 6 }}><span style={etiq}>Nom</span><input value={f.nom} onChange={ch("nom")} autoComplete="family-name" style={champ} /></label>
+                        <div style={{ display: "grid", gap: 8 }}>
+                            <span style={etiq}>Formule *</span>
+                            {([["couple", `Année complète pour un couple · ${c.tarif} €`, `Une seule cotisation pour le foyer, du 1er janvier au 31 décembre ${c.annee}.`], ["don", `Adhésion avec don · à partir de ${c.tarif} €`, "Montant libre : la part au-delà de la cotisation ouvre droit à un reçu fiscal (66 % déductibles de vos impôts)."]] as const).map(([v, t, d]) => (
+                                <label key={v} style={{ display: "grid", gridTemplateColumns: "20px 1fr", gap: 10, alignItems: "start", padding: "12px 14px", border: `1px solid ${f.formule === v ? coul.vert : coul.trait}`, cursor: "pointer", background: f.formule === v ? "rgba(155,189,138,.08)" : "transparent" }}>
+                                    <input type="radio" name="formule" checked={f.formule === v} onChange={() => setF((o) => ({ ...o, formule: v }))} style={{ margin: "3px 0 0", accentColor: "#9bbd8a" }} />
+                                    <span><span style={{ display: "block", color: coul.txt, fontWeight: 600, fontSize: 15 }}>{t}</span><span style={{ ...p, fontSize: 13 }}>{d}</span></span>
+                                </label>))}
+                            {f.formule === "don" && <label style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 4 }}><span style={etiq}>Montant *</span><input inputMode="decimal" value={f.montant} onChange={ch("montant")} placeholder={String(c.tarif + 10)} style={{ ...champ, width: 120 }} /><span style={{ color: coul.txt2 }}>€ (minimum {c.tarif} €)</span></label>}
                         </div>
-                        <label style={{ display: "grid", gap: 6 }}><span style={etiq}>Adresse e-mail</span><input type="email" value={f.email} onChange={ch("email")} autoComplete="email" style={champ} /><span style={{ fontSize: 12.5, color: coul.txt2 }}>Elle servira à vous connecter à l’espace membre.</span></label>
-                        <label style={{ display: "grid", gap: 6 }}><span style={etiq}>Don en plus (facultatif)</span><div style={{ display: "flex", alignItems: "center", gap: 8 }}><input inputMode="decimal" value={f.don} onChange={ch("don")} placeholder="0" style={{ ...champ, width: 120 }} /><span style={{ color: coul.txt2 }}>€</span></div><span style={{ fontSize: 12.5, color: coul.txt2 }}>Ouvre droit à un reçu fiscal (66 % déductibles de vos impôts).</span></label>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderTop: `1px solid ${coul.trait}`, paddingTop: 14 }}><span style={p}>Total</span><span style={{ fontFamily: "Fraunces, Georgia, serif", fontSize: 26, fontWeight: 600 }}>{c.tarif + don} €</span></div>
+                        <div style={grille}>
+                            <label style={col}><span style={etiq}>Prénom *</span><input value={f.prenom} onChange={ch("prenom")} autoComplete="given-name" style={champ} /></label>
+                            <label style={col}><span style={etiq}>Nom *</span><input value={f.nom} onChange={ch("nom")} autoComplete="family-name" style={champ} /></label>
+                        </div>
+                        <label style={col}><span style={etiq}>Prénom et nom du conjoint</span><input value={f.conjoint} onChange={ch("conjoint")} style={champ} /><span style={aide}>Facultatif : l’adhésion vaut pour le couple.</span></label>
+                        <div style={grille}>
+                            <label style={col}><span style={etiq}>Adresse e-mail *</span><input type="email" value={f.email} onChange={ch("email")} autoComplete="email" style={champ} /></label>
+                            <label style={col}><span style={etiq}>Téléphone *</span><input type="tel" value={f.telephone} onChange={ch("telephone")} autoComplete="tel" style={champ} /></label>
+                        </div>
+                        <span style={{ ...aide, marginTop: -8 }}>L’adresse e-mail servira à vous connecter à l’espace membre.</span>
+                        <label style={col}><span style={etiq}>Adresse postale *</span><input value={f.adresse} onChange={ch("adresse")} autoComplete="street-address" style={champ} /></label>
+                        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,2fr)", gap: 12 }}>
+                            <label style={col}><span style={etiq}>Code postal *</span><input inputMode="numeric" value={f.code_postal} onChange={ch("code_postal")} autoComplete="postal-code" style={champ} /></label>
+                            <label style={col}><span style={etiq}>Commune *</span><input value={f.ville} onChange={ch("ville")} autoComplete="address-level2" style={champ} /></label>
+                        </div>
+                        <div style={col}><span style={etiq}>Apparaître dans l’annuaire des adhérents *</span>
+                            <div style={{ display: "flex", gap: 20 }}>{["oui", "non"].map((v) => <label key={v} style={{ ...p, display: "flex", gap: 8, alignItems: "center", cursor: "pointer", color: coul.txt }}><input type="radio" name="annuaire" checked={f.annuaire === v} onChange={() => setF((o) => ({ ...o, annuaire: v }))} style={{ accentColor: "#9bbd8a" }} />{v === "oui" ? "Oui" : "Non"}</label>)}</div>
+                            <span style={aide}>Visible seulement des adhérents connectés.</span></div>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderTop: `1px solid ${coul.trait}`, paddingTop: 14 }}><span style={p}>Total</span><span style={{ fontFamily: "Fraunces, Georgia, serif", fontSize: 26, fontWeight: 600 }}>{montant} €</span></div>
                         {etat.t === "erreur" && <p style={{ ...p, color: "#e8a08f" }}>{etat.m}</p>}
-                        <button type="submit" disabled={etat.t === "envoi"} style={{ ...plein, width: "100%", opacity: etat.t === "envoi" ? 0.7 : 1 }}>{etat.t === "envoi" ? "Ouverture du paiement sécurisé…" : `Payer ${c.tarif + don} €`}</button>
+                        <button type="submit" disabled={etat.t === "envoi"} style={{ ...plein, width: "100%", opacity: etat.t === "envoi" ? 0.7 : 1 }}>{etat.t === "envoi" ? "Ouverture du paiement sécurisé…" : `Payer ${montant} €`}</button>
                         <p style={{ ...p, fontSize: 12.5 }}>Vous serez dirigé vers la page de paiement sécurisée de HelloAsso, puis ramené sur le site. HelloAsso peut vous proposer une contribution volontaire à son fonctionnement : elle est facultative.</p>
                         {c.lien && etat.t === "erreur" && <a href={c.lien} target="_blank" rel="noopener" style={{ ...vide, textDecoration: "none" }}>Formulaire HelloAsso</a>}
                     </form>}

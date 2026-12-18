@@ -1,6 +1,6 @@
 // Fonction Supabase « helloasso » : paiement des adhésions par HelloAsso, avec activation immédiate de l'accès.
 //
-//  - { action: "payer", email, prenom, nom, don? }  → crée un paiement HelloAsso (Checkout) au tarif de la campagne
+//  - { action: "payer", email, prenom, nom, formule: "couple"|"don", montant?, infos }  → crée un paiement HelloAsso (Checkout) au tarif de la campagne
 //                                                    en cours et renvoie l'adresse de la page de paiement sécurisée.
 //  - { action: "verifier", checkoutIntentId }       → au retour sur le site : relit le paiement chez HelloAsso et,
 //                                                    s'il est validé, active l'adhésion tout de suite.
@@ -71,7 +71,8 @@ function nouveauCode() {
 }
 
 // ---------- activation d'une adhésion payée ----------
-type Paye = { email: string; prenom: string; nom: string; annee: number; montant: number; ref: string; formule: string }
+type Infos = { conjoint?: string; telephone?: string; adresse?: string; code_postal?: string; ville?: string; annuaire?: boolean }
+type Paye = { email: string; prenom: string; nom: string; annee: number; montant: number; ref: string; formule: string; infos: Infos }
 async function activer(p: Paye) {
   const db = svc()
   const email = p.email.toLowerCase()
@@ -80,8 +81,11 @@ async function activer(p: Paye) {
   if (deja) return { email, deja: true }
 
   const { data: a } = await db.from("adherents").select("id, prenom, cotisation_annee, actif").eq("email", email).maybeSingle()
-  if (a) await db.from("adherents").update({ cotisation_annee: Math.max(a.cotisation_annee ?? 0, p.annee), actif: true }).eq("id", a.id)
-  else { const { error } = await db.from("adherents").insert({ email, prenom: p.prenom || null, nom: p.nom || null, cotisation_annee: p.annee }); if (error) throw error }
+  // coordonnées saisies au paiement : on ne remplace que par des valeurs renseignées
+  const coord: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(p.infos || {})) if (v !== undefined && v !== "") coord[k] = v
+  if (a) await db.from("adherents").update({ ...coord, cotisation_annee: Math.max(a.cotisation_annee ?? 0, p.annee), actif: true }).eq("id", a.id)
+  else { const { error } = await db.from("adherents").insert({ email, prenom: p.prenom || null, nom: p.nom || null, ...coord, cotisation_annee: p.annee }); if (error) throw error }
   await db.from("adhesions").insert({ email, annee: p.annee, montant: p.montant, formule: p.formule, debut: `${p.annee}-01-01`, fin: `${p.annee}-12-31`, source })
 
   // compte de connexion : créé avec un code personnel s'il n'existe pas encore
@@ -120,9 +124,22 @@ function lireCommande(o: any, meta: any, annee: number): Paye | null {
   if (!adhesion) return null
   const an = Number(meta?.annee) || Number(String(o.formSlug ?? "").match(/20\d\d/)?.[0]) || annee
   const total = (o.amount?.total ?? payes.reduce((s: number, x: any) => s + (x.amount ?? 0), 0)) / 100
+  const champs: Record<string, string> = {}
+  for (const it of o.items ?? []) for (const cf of it.customFields ?? []) champs[String(cf.name ?? "").toLowerCase()] = String(cf.answer ?? "")
+  const ch = (re: RegExp) => Object.entries(champs).find(([k]) => re.test(k))?.[1]
+  const m = meta?.infos ?? {}
+  const infos: Infos = {
+    conjoint: propre(m.conjoint, 120) || undefined,
+    telephone: propre(m.telephone || ch(/t[ée]l[ée]phone/) || o.payer?.phone, 30) || undefined,
+    adresse: propre(m.adresse || ch(/adresse/) || o.payer?.address, 200) || undefined,
+    code_postal: propre(m.code_postal || ch(/code postal/) || o.payer?.zipCode, 10) || undefined,
+    ville: propre(m.ville || ch(/commune|ville/) || o.payer?.city, 80) || undefined,
+    annuaire: typeof m.annuaire === "boolean" ? m.annuaire : ch(/annuaire/) ? /^oui/i.test(ch(/annuaire/)!) : undefined,
+  }
   return {
+    infos,
     email: String(o.payer?.email || meta?.email || "").toLowerCase(), prenom: propre(o.payer?.firstName || meta?.prenom), nom: propre(o.payer?.lastName || meta?.nom),
-    annee: an, montant: total, ref: `n°${o.id}`, formule: Number(meta?.don) > 0 ? "Adhésion avec don" : "Année complète",
+    annee: an, montant: total, ref: `n°${o.id}`, formule: meta?.formule === "don" || /don/i.test(String(o.items?.[0]?.name ?? "")) ? "Adhésion avec don" : "Année complète pour un couple",
   }
 }
 
@@ -139,16 +156,21 @@ Deno.serve(async (req) => {
       if (!emailOk(email)) return json({ erreur: "Adresse e-mail invalide." }, 400)
       const prenom = propre(b.prenom), nom = propre(b.nom)
       if (!prenom || !nom) return json({ erreur: "Prénom et nom sont nécessaires." }, 400)
-      const don = Math.max(0, Math.min(5000, Math.round(Number(b.don) || 0)))
-      const cot = Math.round(c.tarif * 100), total = cot + don * 100
+      const formule = b.formule === "don" ? "don" : "couple"
+      const montant = formule === "don" ? Math.round(Number(b.montant) || 0) : c.tarif
+      if (formule === "don" && (montant < c.tarif || montant > 5000)) return json({ erreur: `Le montant de l’adhésion avec don est d’au moins ${c.tarif} €.` }, 400)
+      const i = b.infos ?? {}
+      const infos = { conjoint: propre(i.conjoint, 120), telephone: propre(i.telephone, 30), adresse: propre(i.adresse, 200), code_postal: propre(i.code_postal, 10), ville: propre(i.ville, 80), annuaire: i.annuaire !== false }
+      if (!infos.adresse || !infos.code_postal || !infos.ville || !infos.telephone) return json({ erreur: "Adresse, code postal, ville et téléphone sont nécessaires." }, 400)
+      const total = montant * 100
       const retour = `${site()}/adhesion`
       const r = await ha(`/organizations/${ORGA}/checkout-intents`, {
         method: "POST",
         body: JSON.stringify({
-          totalAmount: total, initialAmount: total, itemName: `Adhésion ACS ${c.annee}${don ? " avec don" : ""}`,
+          totalAmount: total, initialAmount: total, itemName: formule === "don" ? `Adhésion ACS ${c.annee} avec don` : `Adhésion ACS ${c.annee} (couple)`,
           backUrl: `${retour}?paiement=retour`, errorUrl: `${retour}?paiement=erreur`, returnUrl: `${retour}?paiement=fini`,
-          containsDonation: don > 0, payer: { firstName: prenom, lastName: nom, email },
-          metadata: { type: "adhesion", annee: c.annee, email, prenom, nom, don },
+          containsDonation: montant > c.tarif, payer: { firstName: prenom, lastName: nom, email },
+          metadata: { type: "adhesion", annee: c.annee, email, prenom, nom, formule, infos },
         }),
       })
       return json({ ok: true, url: r.redirectUrl, id: r.id })
