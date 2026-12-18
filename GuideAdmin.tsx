@@ -175,10 +175,23 @@ export default function GuideAdmin() {
                 <p style={p}>Si une modification tourne mal, Framer garde l’historique des versions : menu du site › Versions, puis on revient à la précédente.</p>
             </Partie>
 
+            <Partie titre="Adhésions : mode d’emploi">
+                <p style={p}><b>Une année = une campagne.</b> Administration › Adhésions et paiements › Campagnes d’adhésion : une ligne par année (année, date d’ouverture, cotisation, lien du formulaire HelloAsso de secours, coordonnées bancaires pour les virements). À partir de la date d’ouverture, le site propose l’adhésion de cette année et chaque paiement compte pour elle.</p>
+                <ul style={{ paddingLeft: 20, margin: "0 0 10px" }}>
+                    <li style={li}><b>Lancer une année</b> (vers le 1er décembre) : créer sur HelloAsso le formulaire d’adhésion de l’année (secours, et pour ceux qui passent par HelloAsso directement), puis ajouter la campagne ici avec la date d’ouverture. Les adhérents connectés voient alors une fenêtre « L’adhésion est ouverte » : payer en ligne, payer par virement, ou plus tard.</li>
+                    <li style={li}><b>Qui a accès</b> : un adhérent à jour de l’année en cours, ou de l’année précédente jusqu’au 31 mars. Après le 31 mars, un adhérent non renouvelé ne voit plus que « Mon adhésion » (renouveler en ligne ou par virement). Les administrateurs ne sont jamais bloqués.</li>
+                    <li style={li}><b>Paiement en ligne</b> : rien à faire. Le paiement HelloAsso est vérifié, l’adhésion enregistrée, la fiche mise à jour (coordonnées, année), un code de connexion envoyé aux nouveaux adhérents. Une adhésion avec don est enregistrée en deux lignes : la cotisation (Adhésions) et le don (Dons).</li>
+                    <li style={li}><b>Virement, chèque, espèces</b> : dès réception, ajouter l’adhésion dans Adhésions et paiements › Adhésions (e-mail, année, formule, montant, moyen de paiement « Virement »). L’année de cotisation de l’adhérent se met à jour et son accès revient aussitôt. Les adhérents qui ont annoncé un virement sont signalés dans leur fiche (« virement annoncé le… »).</li>
+                    <li style={li}><b>Comptabilité</b> : chaque adhésion et chaque don apparaissent dans Comptabilité › « Paiements notés ailleurs », datés du jour du paiement. Cocher puis « Reporter au journal » : libellé « Adhésion 2027 · formule », nom de l’adhérent, compte de cotisations ou de dons, banque (ou caisse, ou chèques).</li>
+                    <li style={li}><b>« J’ai payé mais je n’ai pas accès »</b> : chercher l’e-mail dans Adhésions. S’il n’y a rien, vérifier sur HelloAsso (Mes paiements) avec quelle adresse la personne a payé : si elle diffère, corriger l’e-mail de l’adhésion ou de la fiche adhérent.</li>
+                    <li style={li}><b>Contribution HelloAsso</b> : HelloAsso ajoute par défaut une contribution volontaire à son fonctionnement ; l’association ne peut pas la désactiver. Le payeur peut la mettre à 0 € (« Modifier ») ; elle n’est jamais reversée à l’association ni comptée dans ses recettes.</li>
+                </ul>
+            </Partie>
+
             <Partie titre="Le calendrier de l’année">
                 <ul style={{ paddingLeft: 20, margin: "0 0 10px" }}>
                     <li style={li}><b>Chaque mois</b> : import AssoConnect, sauvegarde (le zip contient aussi les photos de la galerie rangées chez Cloudflare).</li>
-                    <li style={li}><b>Automne</b> : créer la campagne d’adhésion de l’année suivante sur AssoConnect, puis l’ajouter ici avec son lien. Elle s’affiche à partir de sa date d’ouverture (le 1er janvier par défaut, modifiable).</li>
+                    <li style={li}><b>Fin novembre</b> : créer la campagne d’adhésion de l’année suivante sur HelloAsso, puis l’ajouter ici avec son lien (voir « Adhésions : mode d’emploi »). Elle s’affiche à partir de sa date d’ouverture (le 1er janvier par défaut, modifiable).</li>
                     <li style={li}><b>Février</b> : assemblée générale. Mettre à jour la composition du bureau sur la page L’association (Framer) si elle change.</li>
                     <li style={li}><b>Hiver – printemps</b> : ouvrir les demandes d’exposants (Salon des plantes › Exposants et réglages), traiter les demandes au fil de l’eau, fixer les dates dans l’agenda. Quand le dépliant est prêt : charger le PDF et publier la liste des exposants.</li>
                     <li style={li}><b>Après le salon</b> : fermer les demandes, mettre à jour les chiffres de l’accueil (exposants, visiteurs) dans Framer.</li>

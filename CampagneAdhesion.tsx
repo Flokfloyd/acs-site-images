@@ -6,7 +6,7 @@ import { addPropertyControls, ControlType } from "framer"
 import { useEmailContact } from "./EditionTextes.tsx"
 import { sb } from "./AcsBase.tsx"
 
-type Campagne = { annee: number; ouverture: string; tarif: number; lien: string | null; message: string | null }
+type Campagne = { annee: number; ouverture: string; tarif: number; lien: string | null; message: string | null; rib?: string | null }
 const SECOURS: Campagne[] = [
     { annee: 2026, ouverture: "2025-12-01", tarif: 20, lien: "https://www.armorique-cactus-succulentes.com/collect/choice/649064-n-campagne-d-adhesion-2026", message: null },
     { annee: 2027, ouverture: "2027-01-01", tarif: 20, lien: null, message: null },
@@ -21,7 +21,7 @@ export function useCampagne(): Campagne {
         const client = sb()
         if (!client) return
         cache ??= Promise.race([
-            client.from("campagnes_adhesion").select("annee, ouverture, tarif, lien, message").then(({ data, error }: any) => (error || !data?.length ? SECOURS : data)),
+            client.from("campagnes_adhesion").select("*").then(({ data, error }: any) => (error || !data?.length ? SECOURS : data)),
             new Promise<Campagne[]>((r) => setTimeout(() => r(SECOURS), 4000)),
         ])
         cache.then((l) => setC(choisir(l)))
@@ -200,11 +200,92 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderTop: `1px solid ${coul.trait}`, paddingTop: 14 }}><span style={p}>Total</span><span style={{ fontFamily: "Fraunces, Georgia, serif", fontSize: 26, fontWeight: 600 }}>{montant} €</span></div>
                         {etat.t === "erreur" && <p style={{ ...p, color: "#e8a08f" }}>{etat.m}</p>}
                         <button type="submit" disabled={etat.t === "envoi"} style={{ ...plein, width: "100%", opacity: etat.t === "envoi" ? 0.7 : 1 }}>{etat.t === "envoi" ? "Ouverture du paiement sécurisé…" : `Payer ${montant} €`}</button>
-                        <p style={{ ...p, fontSize: 12.5 }}>Vous serez dirigé vers la page de paiement sécurisée de HelloAsso, puis ramené sur le site. HelloAsso peut vous proposer une contribution volontaire à son fonctionnement : elle est facultative.</p>
+                        <p style={{ ...p, fontSize: 12.5 }}>Vous serez dirigé vers la page de paiement sécurisée de HelloAsso, puis ramené sur le site. HelloAsso vous proposera une contribution à son fonctionnement (environ 3 €), ajoutée par défaut : elle est facultative, cliquez sur « Modifier » pour la mettre à 0 €.</p>
                         {c.lien && etat.t === "erreur" && <a href={c.lien} target="_blank" rel="noopener" style={{ ...vide, textDecoration: "none" }}>Formulaire HelloAsso</a>}
                     </form>}
                 </div>
             </div>
         </div>}
     </>
+}
+
+
+// ---------- Règle d'accès (identique à la fonction a_jour de la base, section 68) ----------
+// à jour de l'année en cours, ou de l'année précédente jusqu'au 31 mars ; les administrateurs toujours.
+export function aJourAdh(cotisation?: number | null, role?: string | null, d = new Date()) {
+    const an = d.getFullYear(), c = cotisation ?? 0
+    return role === "admin" || c >= an || (c >= an - 1 && d.getMonth() < 3)
+}
+
+// ---------- Paiement par virement : coordonnées et référence ----------
+export function BlocVirement({ c, nom, ok }: { c: Campagne; nom?: string; ok?: boolean }) {
+    const p: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 14.5, lineHeight: 1.6, color: coul.txt2, margin: 0 }
+    return <div style={{ display: "grid", gap: 10, border: `1px solid ${coul.trait}`, padding: "14px 16px" }}>
+        <div style={etiq}>Paiement par virement</div>
+        {c.rib ? <p style={{ ...p, color: coul.txt, whiteSpace: "pre-line", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13.5 }}>{c.rib}</p> : <p style={p}>Les coordonnées bancaires de l’association vous seront communiquées par le trésorier : écrivez-nous.</p>}
+        <p style={p}>Montant : <b style={{ color: coul.txt }}>{c.tarif} €</b> (ou plus avec un don) · Référence : <b style={{ color: coul.txt }}>Adhésion {c.annee}{nom ? " " + nom : ""}</b></p>
+        <p style={p}>{ok ? "C’est noté : " : ""}votre accès sera mis à jour dès que le trésorier aura enregistré votre virement.</p>
+    </div>
+}
+
+// ---------- Fenêtre de lancement de campagne : « L'adhésion 2027 est ouverte » ----------
+// Montrée aux adhérents connectés qui n'ont pas encore payé l'année de la campagne ouverte. « Plus tard » : de nouveau dans 14 jours.
+export function RappelCampagne({ email, moi }: { email: string | null; moi: { prenom?: string; nom?: string; cotisation_annee?: number; role?: string } | null }) {
+    const c = useCampagne()
+    // un seul exemplaire par page (l'encart membre peut être présent deux fois : ordinateur et téléphone)
+    const [seul] = React.useState(() => { if (typeof window === "undefined" || (window as any).__acsRappel) return false; (window as any).__acsRappel = true; return true })
+    const [vir, setVir] = React.useState<string | null | undefined>(undefined)
+    const [etape, setEtape] = React.useState<"choix" | "virement" | "ferme">("choix")
+    const cle = `acs-rappel-${c.annee}`
+    React.useEffect(() => {
+        if (!email || !moi) return
+        sb()?.from("adherents").select("virement_annonce").eq("email", email.toLowerCase()).maybeSingle().then(({ data, error }: any) => setVir(error ? null : data?.virement_annonce ?? null), () => setVir(null))
+    }, [email, moi])
+    let tard = 0; try { tard = Number(localStorage.getItem(cle)) || 0 } catch (e) {}
+    const montrer = seul && !!email && !!moi && vir === null && etape !== "ferme" && (moi.cotisation_annee ?? 0) < c.annee && c.ouverture <= new Date().toISOString().slice(0, 10)
+        && Date.now() > tard && typeof location !== "undefined" && !/^\/adhesion/.test(location.pathname)
+    if (!montrer) return null
+    const plusTard = () => { try { localStorage.setItem(cle, String(Date.now() + 14 * 864e5)) } catch (e) {} ; setEtape("ferme") }
+    const virement = async () => { setEtape("virement"); try { await sb()?.rpc("annoncer_virement") } catch (e) {} ; try { localStorage.setItem(cle, String(Date.now() + 60 * 864e5)) } catch (e) {} }
+    const nom = [moi?.nom?.toUpperCase(), moi?.prenom].filter(Boolean).join(" ")
+    const aJour = aJourAdh(moi?.cotisation_annee, moi?.role)
+    const p: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 15, lineHeight: 1.6, color: coul.txt2, margin: 0 }
+    return <div onClick={(e) => { if (e.target === e.currentTarget && etape === "virement") setEtape("ferme") }} style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(10,8,6,.8)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "8vh 14px", overflowY: "auto" }}>
+        <div role="dialog" aria-modal="true" aria-label={`Adhésion ${c.annee}`} style={{ width: "100%", maxWidth: 520, background: coul.fond2, border: `1px solid ${coul.trait}`, color: coul.txt, fontFamily: "Poppins, sans-serif" }}>
+            <div style={{ padding: "22px 24px 18px", borderBottom: `1px solid ${coul.trait}` }}>
+                <div style={etiq}>Adhésion {c.annee}</div>
+                <div style={{ fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 27, lineHeight: 1.15, marginTop: 4 }}>{moi?.prenom ? `${moi.prenom}, l’adhésion ${c.annee} est ouverte` : `L’adhésion ${c.annee} est ouverte`}</div>
+            </div>
+            <div style={{ padding: "20px 24px 24px", display: "grid", gap: 14 }}>
+                {etape === "choix" ? <>
+                    <p style={p}>{aJour ? `Votre accès reste ouvert ${(moi?.cotisation_annee ?? 0) >= new Date().getFullYear() ? `jusqu’à la fin de ${new Date().getFullYear()}` : "jusqu’au 31 mars"}. Vous pouvez renouveler dès maintenant pour ${c.annee} : ${c.tarif} € pour le foyer.` : `Votre adhésion n’est plus à jour. Renouvelez pour ${c.annee} (${c.tarif} € pour le foyer) pour retrouver l’accès aux contenus réservés.`}</p>
+                    <a href="/adhesion?renouveler" style={{ ...plein, textDecoration: "none" }}>Payer en ligne maintenant</a>
+                    <button onClick={virement} style={vide}>Je paierai par virement</button>
+                    <button onClick={plusTard} style={{ all: "unset", cursor: "pointer", fontFamily: "Poppins, sans-serif", fontSize: 14, color: coul.txt2, textAlign: "center", padding: 6, textDecoration: "underline" }}>Plus tard</button>
+                </> : <>
+                    <BlocVirement c={c} nom={nom} ok />
+                    <button onClick={() => setEtape("ferme")} style={plein}>Compris</button>
+                </>}
+            </div>
+        </div>
+    </div>
+}
+
+// ---------- Écran d'un adhérent dont l'adhésion n'est plus à jour (après le 31 mars) ----------
+export function AdhesionExpiree({ moi, deconnecter }: { moi: { prenom?: string; nom?: string; cotisation_annee?: number }; deconnecter?: () => void }) {
+    const c = useCampagne()
+    const [vir, setVir] = React.useState(false)
+    const nom = [moi?.nom?.toUpperCase(), moi?.prenom].filter(Boolean).join(" ")
+    const p: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 15.5, lineHeight: 1.6, color: coul.txt2, margin: 0 }
+    return <div style={{ display: "grid", gap: 16, maxWidth: 640, background: coul.fond2, border: `1px solid ${coul.trait}`, padding: "clamp(18px, 4vw, 28px)", color: coul.txt, fontFamily: "Poppins, sans-serif" }}>
+        <div style={etiq}>Mon adhésion</div>
+        <div style={{ fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 28, lineHeight: 1.15 }}>{moi?.prenom ? `${moi.prenom}, votre adhésion n’est pas renouvelée` : "Votre adhésion n’est pas renouvelée"}</div>
+        <p style={p}>Dernière cotisation : <b style={{ color: coul.txt }}>{moi?.cotisation_annee ?? "aucune"}</b>. Les semestriels, l’annuaire, l’encyclopédie et les autres contenus réservés sont de nouveau accessibles dès votre adhésion {c.annee} enregistrée.</p>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <a href="/adhesion?renouveler" style={{ ...plein, textDecoration: "none" }}>Renouveler en ligne · {c.tarif} €</a>
+            <button onClick={async () => { setVir(true); try { await sb()?.rpc("annoncer_virement") } catch (e) {} }} style={vide}>Je paierai par virement</button>
+        </div>
+        {vir && <BlocVirement c={c} nom={nom} ok />}
+        <p style={{ ...p, fontSize: 13 }}>Vous avez déjà payé (chèque, espèces, virement) ? Le trésorier l’enregistre dès réception : votre accès revient aussitôt.{deconnecter && <> · <button onClick={deconnecter} style={{ all: "unset", cursor: "pointer", textDecoration: "underline" }}>Se déconnecter</button></>}</p>
+    </div>
 }

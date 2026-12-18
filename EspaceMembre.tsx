@@ -5,7 +5,7 @@ import { addPropertyControls, ControlType } from "framer"
 import { sb as sbReel, C, font, serif, partage, memoLire, memoEcrire, Squelette, CH } from "./AcsBase.tsx"
 import { demoClient } from "./AcsDemo.tsx"
 import { GALERIE, type Photo } from "./GalerieAccueil.tsx"
-import { useCampagne } from "./CampagneAdhesion.tsx"
+import { useCampagne, aJourAdh, AdhesionExpiree } from "./CampagneAdhesion.tsx"
 // la collection (et sa carte du monde) n'est chargée qu'à l'ouverture de « Ma collection »
 const Collection = React.lazy(() => import("./Collection.tsx"))
 class ErreurChargement extends React.Component<{ children: any }, { err: boolean }> {
@@ -86,6 +86,8 @@ export default function EspaceMembre(props: { lienSemestriels: string; demo: "no
     if (!sessionEmail) return wrap(<Connexion email={email} setEmail={setEmail} />)
     if (moi === undefined) return attente
     if (!moi) return wrap(<div style={box}><h2 style={h2}>Adresse non reconnue</h2><p style={muted}>{sessionEmail} ne figure pas (ou plus) dans la liste des adhérents. Contactez le bureau de l’association.</p>{erreur && <p style={{ ...muted, fontSize: 12, marginTop: 12, opacity: 0.7 }}>Détail technique : {erreur}</p>}<div style={{ marginTop: 20 }}><button style={btn(false)} onClick={() => client.auth.signOut()}>Se déconnecter</button></div></div>)
+    // adhésion non renouvelée après le 31 mars : seulement « Mon adhésion » (même règle que la base, section 68)
+    if (!aJourAdh(moi.cotisation_annee, moi.role) && !(props.demo && props.demo !== "non")) return wrap(<AdhesionExpiree moi={moi as any} deconnecter={() => client.auth.signOut()} />)
     return wrap(<Tableau moi={moi} lienSemestriels={props.lienSemestriels} />)
 }
 
@@ -1048,6 +1050,7 @@ export const CHAMPS_ADH: Champ[] = [
     { k: "ordre_bureau", t: "Ordre d’affichage dans le bureau", type: "number" },
     { k: "email_bureau", t: "E-mail de contact du bureau (si différent)", type: "text" },
     { k: "cotisation_annee", t: "Cotisation payée pour l’année", type: "number", aide: "Mise à jour automatiquement quand une adhésion est enregistrée." },
+    { k: "virement_annonce", t: "Virement annoncé le", type: "date", aide: "Rempli quand l’adhérent choisit « Je paierai par virement » ; s’efface quand son adhésion est enregistrée." },
     { k: "actif", t: "Peut se connecter", type: "bool" },
 ]
 

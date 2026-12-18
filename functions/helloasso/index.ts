@@ -73,7 +73,7 @@ function nouveauCode() {
 // ---------- activation d'une adhésion payée ----------
 type Infos = { conjoint?: string; telephone?: string; adresse?: string; code_postal?: string; ville?: string; annuaire?: boolean }
 type Paye = { email: string; prenom: string; nom: string; annee: number; montant: number; ref: string; formule: string; infos: Infos }
-async function activer(p: Paye) {
+async function activer(p: Paye, tarif: number) {
   const db = svc()
   const email = p.email.toLowerCase()
   const source = `HelloAsso ${p.ref}`
@@ -86,7 +86,10 @@ async function activer(p: Paye) {
   for (const [k, v] of Object.entries(p.infos || {})) if (v !== undefined && v !== "") coord[k] = v
   if (a) await db.from("adherents").update({ ...coord, cotisation_annee: Math.max(a.cotisation_annee ?? 0, p.annee), actif: true }).eq("id", a.id)
   else { const { error } = await db.from("adherents").insert({ email, prenom: p.prenom || null, nom: p.nom || null, ...coord, cotisation_annee: p.annee }); if (error) throw error }
-  await db.from("adhesions").insert({ email, annee: p.annee, montant: p.montant, formule: p.formule, debut: `${p.annee}-01-01`, fin: `${p.annee}-12-31`, source })
+  // la cotisation et le don sont deux recettes distinctes (comptes différents, reçu fiscal sur le don seul)
+  const cot = Math.min(p.montant, tarif), don = Math.round((p.montant - cot) * 100) / 100
+  await db.from("adhesions").insert({ email, annee: p.annee, montant: cot, formule: p.formule, debut: `${p.annee}-01-01`, fin: `${p.annee}-12-31`, source })
+  if (don > 0) await db.from("dons").insert({ email, montant: don })
 
   // compte de connexion : créé avec un code personnel s'il n'existe pas encore
   let compte = false
@@ -96,7 +99,7 @@ async function activer(p: Paye) {
     if (data.users.some((u) => u.email?.toLowerCase() === email)) { compte = true; break }
     if (data.users.length < 1000) break
   }
-  const bonjour = `<p>Bonjour${p.prenom || a?.prenom ? " " + (p.prenom || a?.prenom) : ""},</p><p>Merci ! Votre adhésion ${p.annee} à l’association est enregistrée (${p.montant.toFixed(2).replace(".", ",")} €).</p>`
+  const bonjour = `<p>Bonjour${p.prenom || a?.prenom ? " " + (p.prenom || a?.prenom) : ""},</p><p>Merci ! Votre adhésion ${p.annee} à l’association est enregistrée (${p.montant.toFixed(2).replace(".", ",")} €${p.montant > tarif ? `, dont ${(p.montant - tarif).toFixed(2).replace(".", ",")} € de don` : ""}).</p>`
   const lien = `<a href="${site()}/espace-membre" style="color:#4f7a3c">${site().replace(/^https?:\/\//, "")}/espace-membre</a>`
   if (!compte) {
     const code = nouveauCode()
@@ -183,7 +186,7 @@ Deno.serve(async (req) => {
       const ci = await ha(`/organizations/${ORGA}/checkout-intents/${id}`)
       const p = lireCommande(ci.order ? { ...ci.order, formType: "Checkout" } : null, ci.metadata, c.annee)
       if (!p) return json({ ok: true, paye: false })
-      const r = await activer(p)
+      const r = await activer(p, c.tarif)
       return json({ ok: true, paye: true, ...r })
     }
 
@@ -191,7 +194,7 @@ Deno.serve(async (req) => {
     if (b.eventType === "Order" && b.data?.id) {
       const o = await ha(`/orders/${Number(b.data.id)}`)
       const p = lireCommande({ ...o, formType: o.formType ?? b.data.formType, formSlug: o.formSlug ?? b.data.formSlug }, b.metadata, c.annee)
-      if (p && emailOk(p.email)) await activer(p)
+      if (p && emailOk(p.email)) await activer(p, c.tarif)
       return json({ ok: true })
     }
     return json({ ok: true, ignore: true })

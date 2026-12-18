@@ -247,8 +247,9 @@ const CHAMPS_CAMPAGNE_ADH: Champ[] = [
     { k: "annee", t: "Année d’adhésion", type: "number", requis: true },
     { k: "ouverture", t: "Affichée sur le site à partir du", type: "date", requis: true },
     { k: "tarif", t: "Cotisation (€)", type: "number", requis: true },
-    { k: "lien", t: "Lien de paiement AssoConnect de cette campagne", type: "text", place: "https://www.armorique-cactus-succulentes.com/collect/…" },
+    { k: "lien", t: "Lien du formulaire HelloAsso de cette campagne (secours)", type: "text", place: "https://www.helloasso.com/associations/armorique-cactus-succulentes/adhesions/…" },
     { k: "message", t: "Message en tête des formules (facultatif)", type: "textarea" },
+    { k: "rib", t: "Coordonnées bancaires pour le virement", type: "textarea", place: "Titulaire : A.C.S. Armorique Cactus Succulentes\nIBAN : FR76 …\nBIC : …", aide: "Affichées aux adhérents qui choisissent « Je paierai par virement »." },
 ]
 const CHAMPS_PROD: Champ[] = [
     { k: "nom", t: "Nom de l’article", type: "text", requis: true, place: "Tee-shirt ACS" },
@@ -777,12 +778,13 @@ function AdherentsAdmin({ moi, sous }: { moi: string; sous: "fichier" | "acces" 
     if (sous === "acces") return <>
         <Aide>Les administrateurs ont accès à toute cette administration. Chaque adhérent se connecte à l’espace membre avec un code personnel reçu par e-mail.</Aide>
         <Administrateurs moi={moi} changer={() => setCle((x) => x + 1)} />
+        <Redacteurs />
         <CodesConnexion moi={moi} />
     </>
     return <>
         <Aide>Seules les adresses de cette liste peuvent se connecter. Pour le bureau, remplissez « Fonction au bureau » : la personne apparaît alors dans les contacts du bureau.</Aide>
         <ImportAdherents />
-        <Editeur key={cle} table="adherents" ordre="nom" trier={parNom} titre="Adhérents" champs={CHAMPS_ADH} avant={localiserAdherent} resume={(r) => `${nomPrenom(r) || "—"} · ${r.email}${r.fonction_bureau ? " · " + r.fonction_bureau : ""}${r.role === "admin" ? " · admin" : ""}${r.cotisation_annee && r.cotisation_annee < annee ? " · cotisation " + r.cotisation_annee : ""}${r.actif ? "" : " (désactivé)"}`} />
+        <Editeur key={cle} table="adherents" ordre="nom" trier={parNom} titre="Adhérents" champs={CHAMPS_ADH} avant={localiserAdherent} resume={(r) => `${nomPrenom(r) || "—"} · ${r.email}${r.fonction_bureau ? " · " + r.fonction_bureau : ""}${r.role === "admin" ? " · admin" : ""}${r.cotisation_annee && r.cotisation_annee < annee ? " · cotisation " + r.cotisation_annee : ""}${r.virement_annonce ? " · virement annoncé le " + dateFr(r.virement_annonce) : ""}${r.actif ? "" : " (désactivé)"}`} />
     </>
 }
 
@@ -826,6 +828,51 @@ function Administrateurs({ moi, changer }: { moi: string; changer: () => void })
                 </select>
                 <button style={btn()} disabled={!choix} onClick={() => { const a = tous.find((x) => x.id === choix); if (a) definir(a, "admin") }}>Ajouter</button>
             </div>
+            <Msg text={msg.t} err={msg.err} />
+        </div>
+    )
+}
+
+// ---------- Rédacteurs de l'encyclopédie : peuvent écrire et modifier les fiches d'espèces sur la page (section 67) ----------
+function Redacteurs() {
+    const client = sb()
+    const [tous, setTous] = React.useState<any[]>([])
+    const [choix, setChoix] = React.useState("")
+    const [msg, setMsg] = React.useState({ t: "", err: false })
+    const [absent, setAbsent] = React.useState(false)
+    const charger = React.useCallback(async () => {
+        const { data, error } = await client.from("adherents").select("id,email,prenom,nom,role,actif,redacteur").order("nom")
+        if (error) { setAbsent(true); return }
+        setTous((data ?? []).sort(parNom))
+    }, [])
+    React.useEffect(() => { charger() }, [charger])
+    const reds = tous.filter((a) => a.redacteur)
+    const nom = (a: any) => nomPrenom(a) || a.email
+    const definir = async (a: any, oui: boolean) => {
+        const { error } = await client.from("adherents").update({ redacteur: oui }).eq("id", a.id)
+        if (error) return setMsg({ t: error.message, err: true })
+        setMsg({ t: oui ? `${nom(a)} peut maintenant rédiger des fiches.` : `${nom(a)} n’est plus rédacteur.`, err: false })
+        setChoix(""); await charger()
+    }
+    return (
+        <div style={box}>
+            <h3 style={{ ...h2, fontSize: 20 }}>Rédacteurs de l’encyclopédie <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontWeight: 400 }}>({reds.length})</span></h3>
+            <p style={{ ...muted, fontSize: 14, marginBottom: 12 }}>Ils peuvent écrire et modifier les fiches d’espèces directement sur la page de l’encyclopédie (bouton « Modifier la fiche »), sans accès au reste de l’administration. Les administrateurs le peuvent aussi. Chaque modification est archivée.</p>
+            {absent ? <p style={{ ...muted, fontSize: 14 }}>À activer d’abord dans la base (script section 67).</p> : <>
+                {reds.map((a) => (
+                    <div key={a.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "10px 0", borderTop: `1px solid var(--cl-C-line, ${C.line})`, flexWrap: "wrap" }}>
+                        <span style={{ minWidth: 0 }}>{nom(a)} <span style={{ color: `var(--ct-C-mute, ${C.mute})`, fontSize: 13, wordBreak: "break-all" }}>· {a.email}</span></span>
+                        <button style={small(true)} onClick={() => definir(a, false)}>Retirer</button>
+                    </div>
+                ))}
+                <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
+                    <select style={{ ...input, flex: "1 1 240px", width: "auto" }} value={choix} onChange={(e) => setChoix(e.target.value)}>
+                        <option value="">Ajouter un rédacteur…</option>
+                        {tous.filter((a) => !a.redacteur && a.actif).map((a) => <option key={a.id} value={a.id}>{nom(a)}{a.prenom || a.nom ? ` (${a.email})` : ""}</option>)}
+                    </select>
+                    <button style={btn()} disabled={!choix} onClick={() => { const a = tous.find((x) => x.id === choix); if (a) definir(a, true) }}>Ajouter</button>
+                </div>
+            </>}
             <Msg text={msg.t} err={msg.err} />
         </div>
     )

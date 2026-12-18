@@ -4,6 +4,7 @@ import { addPropertyControls, ControlType } from "framer"
 import { sb, LIENS_MEMBRE, adherentLeger, pagesAcces, memoLire, oublierMemoires } from "./AcsBase.tsx"
 import { lancerStatistiques } from "./StatsSite.tsx"
 import { PanneauEdition, useTarif } from "./EditionTextes.tsx"
+import { RappelCampagne } from "./CampagneAdhesion.tsx"
 
 const POLICE = "Poppins, sans-serif"
 
@@ -159,6 +160,7 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
                 : <Deroulant titre="Membres" href={page} liens={LIENS_MEMBRE} compact={props.compact} style={style} deconnexion admin={moi?.role === "admin" ? pageAdmin : undefined} sousLesBoutons={!!adh} />}
             {adh}
             <PanneauEdition />
+            {connecte && <RappelCampagne email={email} moi={moi} />}
         </div>
     )
 }

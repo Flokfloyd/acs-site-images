@@ -2,14 +2,14 @@
 // le reste de la page est masqué et remplacé par une invitation à se connecter (retour automatique ensuite).
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import { sb, C, font, serif, pagesAcces, estMembre, memoLire, memoEcrire, Squelette } from "./AcsBase.tsx"
+import { sb, C, font, serif, pagesAcces, estMembre, adherentLeger, memoLire, memoEcrire, Squelette } from "./AcsBase.tsx"
 
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed
  * @framerSupportedLayoutHeight auto
  */
 export default function PorteAdherents(props: { page: string; titre: string; texte: string; pageConnexion: string }) {
-    const [etat, setEtat] = React.useState<"chargement" | "deconnecte" | "refuse" | "ok">("chargement")
+    const [etat, setEtat] = React.useState<"chargement" | "deconnecte" | "refuse" | "expire" | "ok">("chargement")
     React.useEffect(() => {
         const c = sb()
         if (!c) return
@@ -26,6 +26,7 @@ export default function PorteAdherents(props: { page: string; titre: string; tex
             if (!s) { memoEcrire(cle, null); return setEtat("deconnecte") }
             const ok = await estMembre(String(s.user?.email || ""))
             memoEcrire(cle, ok ? "membre" : null)
+            if (!ok) { const a = await adherentLeger(String(s.user?.email || "")); if (a) return setEtat("expire") }
             setEtat(ok ? "ok" : "refuse")
         }
         c.auth.getSession().then(({ data }: any) => verifier(data.session))
@@ -43,7 +44,10 @@ export default function PorteAdherents(props: { page: string; titre: string; tex
                 <div style={{ fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: `var(--ct-C-accent, ${C.accent})`, fontWeight: 600 }}>Réservé aux adhérents</div>
                 <h1 style={{ fontFamily: serif, fontSize: "clamp(34px, 5vw, 52px)", lineHeight: 1.1, fontWeight: 600, margin: "14px 0 28px" }}>{props.titre}</h1>
                 <div style={{ background: `var(--cb-C-panel, ${C.panel})`, border: `1px solid var(--cl-C-line, ${C.line})`, padding: "clamp(18px, 4vw, 28px)", maxWidth: 720 }}>
-                    {etat === "chargement" ? <Squelette lignes={3} /> : etat === "refuse" ? (
+                    {etat === "chargement" ? <Squelette lignes={3} /> : etat === "expire" ? <>
+                        <p style={{ margin: "0 0 18px", color: `var(--ct-C-mute, ${C.mute})` }}>Votre adhésion n’est pas renouvelée : cette page sera de nouveau accessible dès votre cotisation de l’année enregistrée.</p>
+                        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}><a href="/adhesion?renouveler" style={bouton(true)}>Renouveler mon adhésion</a></div>
+                    </> : etat === "refuse" ? (
                         <p style={{ margin: 0, color: `var(--ct-C-mute, ${C.mute})` }}>Votre adresse ne figure pas dans la liste des adhérents. Contactez le bureau de l’association.</p>
                     ) : <>
                         <p style={{ margin: "0 0 18px", color: `var(--ct-C-mute, ${C.mute})` }}>{props.texte}</p>
