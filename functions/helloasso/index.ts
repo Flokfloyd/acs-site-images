@@ -48,21 +48,46 @@ const site = () => (Deno.env.get("SITE_URL") || "https://acs-armorique-cactus-su
 
 // campagne en cours : la plus récente déjà ouverte, sinon la prochaine
 async function campagne() {
-  const { data } = await svc().from("campagnes_adhesion").select("*").order("annee")
+  const { data, error } = await svc().from("campagnes_adhesion").select("*").order("annee")
+  if (error) throw new Error("Lecture des campagnes impossible : " + error.message)
   const auj = new Date().toISOString().slice(0, 10)
   const l = data ?? []
   return [...l].filter((c) => c.ouverture <= auj).pop() ?? l[0] ?? { annee: new Date().getFullYear(), tarif: 20, demi_tarif: 10 }
 }
 
-// ---------- e-mails (Brevo) ----------
-async function courriel(to: string, sujet: string, corps: string) {
+// ---------- e-mails (Brevo), au même style que les autres e-mails de l'association (fonction « envoyer ») ----------
+const LOGO = "https://cdn.jsdelivr.net/gh/Flokfloyd/acs-site-images@main/3-logos/acs-noir.png"
+const NOIR = "#16120f", CARTE = "#1e1915", FILET = "#3a322c", CLAIR = "#f6f0e6", TEXTE = "#e4dccf", DOUX = "#cfc6b8", GRIS = "#8a8078", VERT = "#9bbd8a"
+const SANS = "Arial,Helvetica,sans-serif", SERIF = "Georgia,'Times New Roman',serif"
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+const P = (t: string) => `<p style="margin:0 0 16px;font-family:${SANS};font-size:15px;line-height:1.65;color:${TEXTE}">${t}</p>`
+const BOUTON = (t: string, h: string) => `<a href="${h}" style="display:inline-block;padding:11px 22px;background:${VERT};border:1px solid ${VERT};font-family:${SANS};font-size:14px;font-weight:bold;line-height:18px;color:${NOIR};text-decoration:none">${t}</a>`
+const ENCADRE = (t: string) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border:1px solid ${FILET};background:${CARTE};margin:4px 0 20px"><tr><td style="padding:16px 20px;font-family:${SANS};font-size:14.5px;line-height:1.7;color:${TEXTE}">${t}</td></tr></table>`
+export function gabarit(titre: string, corps: string) {
+  const s = site(), now = new Date()
+  const lien = (t: string, h: string) => `<a href="${h}" style="color:${VERT};text-decoration:none">${t}</a>`
+  const point = `<span style="color:#5a5048">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"></head>
+<body style="margin:0;padding:0;background:${NOIR}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${NOIR}" style="background:${NOIR}"><tr><td align="center" style="padding:36px 16px 28px">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px">
+<tr><td align="center" style="padding:0 0 26px"><a href="${s}"><img src="${LOGO}" width="230" alt="A.C.S. · Armorique Cactus Succulentes" style="display:block;border:0;width:230px;max-width:70%;height:auto"></a></td></tr>
+<tr><td style="border-top:1px solid ${FILET};font-size:0;line-height:0">&nbsp;</td></tr>
+<tr><td style="padding:30px 0 0;font-family:${SANS};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${VERT}">Adhésion · ${MOIS[now.getMonth()]} ${now.getFullYear()}</td></tr>
+<tr><td style="padding:10px 0 18px;font-family:${SERIF};font-size:28px;line-height:1.25;color:${CLAIR}">${titre}</td></tr>
+<tr><td style="font-family:${SANS};font-size:15px;line-height:1.65;color:${TEXTE}">${corps}</td></tr>
+<tr><td style="padding:18px 0 0"><div style="border-top:1px solid ${FILET};font-size:0;line-height:0">&nbsp;</div></td></tr>
+<tr><td align="center" style="padding:20px 0 0;font-family:${SERIF};font-size:14px;color:${DOUX}">Armorique Cactus Succulentes · Bédée (35)</td></tr>
+<tr><td align="center" style="padding:8px 0 0;font-family:${SANS};font-size:13px">${lien("Le site", s)}${point}${lien("Espace membre", `${s}/espace-membre`)}${point}${lien("Le salon", `${s}/salon`)}</td></tr>
+<tr><td align="center" style="padding:16px 0 0;font-family:${SANS};font-size:11.5px;line-height:1.5;color:${GRIS}">Vous recevez cet e-mail à la suite de votre adhésion en ligne à l’association.</td></tr>
+</table></td></tr></table></body></html>`
+}
+async function courriel(to: string, sujet: string, titre: string, corps: string) {
   const cle = Deno.env.get("BREVO_API_KEY"), expediteur = Deno.env.get("EXPEDITEUR_EMAIL")
   if (!cle || !expediteur) return
-  const html = `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#2b2420;line-height:1.55">
-<p style="margin:0 0 18px;font-family:Georgia,serif;font-size:18px;font-weight:bold">A.C.S. · Armorique Cactus Succulentes</p>${corps}</div>`
   await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST", headers: { "api-key": cle, "Content-Type": "application/json", accept: "application/json" },
-    body: JSON.stringify({ sender: { name: "ACS Armorique Cactus Succulentes", email: expediteur }, to: [{ email: to }], subject: sujet, htmlContent: html }),
+    body: JSON.stringify({ sender: { name: "ACS Armorique Cactus Succulentes", email: expediteur }, to: [{ email: to }], subject: sujet, htmlContent: gabarit(titre, corps), tags: ["adhesion"] }),
   })
 }
 function nouveauCode() {
@@ -104,20 +129,26 @@ async function activer(p: Paye, tarif: number) {
     if (data.users.some((u) => u.email?.toLowerCase() === email)) { compte = true; break }
     if (data.users.length < 1000) break
   }
-  const bonjour = `<p>Bonjour${p.prenom || a?.prenom ? " " + (p.prenom || a?.prenom) : ""},</p><p>Merci ! Votre adhésion ${p.annee} à l’association est enregistrée (${p.montant.toFixed(2).replace(".", ",")} €${p.montant > tarif && p.formule === "Adhésion avec don" ? `, dont ${(p.montant - tarif).toFixed(2).replace(".", ",")} € de don` : ""}).</p>`
-  const lien = `<a href="${site()}/espace-membre" style="color:#4f7a3c">${site().replace(/^https?:\/\//, "")}/espace-membre</a>`
+  const prenom = p.prenom || a?.prenom || ""
+  const eur = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ",")) + " €"
+  const recap = ENCADRE(`<b style="color:${CLAIR}">Adhésion ${p.annee}</b> · ${p.formule}<br>Montant : ${eur(p.montant)}${don > 0 ? ` (cotisation ${eur(cot)} + don ${eur(don)})` : ""}<br>Paiement : HelloAsso ${p.ref}`)
+  const merci = P(`Bonjour${prenom ? " " + prenom : ""},`) + P(`Merci ! Votre adhésion ${p.annee} à l’association est enregistrée.`) + recap
   if (!compte) {
     const code = nouveauCode()
     const r = await db.auth.admin.createUser({ email, password: code, email_confirm: true })
     if (!r.error) {
-      await courriel(email, "Bienvenue à l’ACS : votre code de connexion", `${bonjour}<p>Voici votre code personnel pour vous connecter à l’espace membre :</p>
-<p style="font-size:28px;letter-spacing:4px;font-weight:bold;margin:18px 0">${code}</p>
-<p>Rendez-vous sur ${lien}, saisissez votre adresse e-mail (${email}) et ce code. Vous pourrez ensuite le remplacer par un code de votre choix dans votre profil.</p>
-<p style="color:#888;font-size:12px;margin-top:26px">Ne transmettez ce code à personne. En cas d’oubli, utilisez « Code oublié » sur la page de connexion.</p>`)
+      await courriel(email, "Bienvenue à l’ACS : votre code de connexion", "Bienvenue à l’association", merci
+        + P("Voici votre code personnel pour vous connecter à l’espace membre :")
+        + `<div style="margin:0 0 20px;padding:14px 0;text-align:center;border:1px solid ${FILET};background:${CARTE};font-family:${SANS};font-size:28px;letter-spacing:4px;font-weight:bold;color:${CLAIR}">${code}</div>`
+        + P(`Sur la page de l’espace membre, saisissez votre adresse e-mail (${email}) et ce code. Vous pourrez ensuite le remplacer par un code de votre choix dans votre profil.`)
+        + `<div style="margin:4px 0 22px">${BOUTON("Aller à l’espace membre", `${site()}/espace-membre`)}</div>`
+        + `<p style="margin:0 0 8px;font-family:${SANS};font-size:12.5px;line-height:1.6;color:${GRIS}">Ne transmettez ce code à personne. En cas d’oubli, utilisez « Code oublié » sur la page de connexion.</p>`)
       await db.from("adherents").update({ code_envoye_le: new Date().toISOString() }).eq("email", email)
     }
   } else {
-    await courriel(email, `Votre adhésion ACS ${p.annee} est enregistrée`, `${bonjour}<p>Votre accès à l’espace membre est à jour : ${lien}.</p>`)
+    await courriel(email, `Votre adhésion ACS ${p.annee} est enregistrée`, "Merci pour votre adhésion", merci
+      + P("Votre accès à l’espace membre est à jour : semestriels, annuaire, encyclopédie, sorties et discussions.")
+      + `<div style="margin:4px 0 22px">${BOUTON("Aller à l’espace membre", `${site()}/espace-membre`)}</div>`)
   }
   return { email, deja: false, nouveauCompte: !compte }
 }
@@ -149,7 +180,7 @@ function lireCommande(o: any, meta: any, annee: number): Paye | null {
   return {
     infos,
     email: String(o.payer?.email || meta?.email || "").toLowerCase(), prenom: propre(o.payer?.firstName || meta?.prenom), nom: propre(o.payer?.lastName || meta?.nom),
-    annee: an, montant: total, ref: `n°${o.id}`, formule: meta?.formule === "don" || /don/i.test(String(o.items?.[0]?.name ?? "")) ? "Adhésion avec don" : meta?.formule === "demi" || /demi|juillet/i.test(String(o.items?.[0]?.name ?? "")) ? "Demi-année" : "Année complète",
+    annee: an, montant: total, ref: `n°${o.id}`, formule: meta?.formule === "don" || /don/i.test(String(o.items?.[0]?.name ?? "")) ? "Adhésion avec don" : meta?.formule === "demi" || /demi|juillet/i.test(String(o.items?.[0]?.name ?? "")) ? "Demi-année" : "Année complète pour un couple",
   }
 }
 
