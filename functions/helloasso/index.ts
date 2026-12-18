@@ -78,19 +78,22 @@ async function activer(p: Paye, tarif: number) {
   const db = svc()
   const email = p.email.toLowerCase()
   const source = `HelloAsso ${p.ref}`
-  const { data: deja } = await db.from("adhesions").select("id").eq("source", source).maybeSingle()
+  const { data: deja, error: e0 } = await db.from("adhesions").select("id").eq("source", source).maybeSingle()
+  if (e0) throw e0
   if (deja) return { email, deja: true }
 
-  const { data: a } = await db.from("adherents").select("id, prenom, cotisation_annee, actif").eq("email", email).maybeSingle()
+  const { data: a, error: e1 } = await db.from("adherents").select("id, prenom, cotisation_annee, actif").eq("email", email).maybeSingle()
+  if (e1) throw e1
   // coordonnées saisies au paiement : on ne remplace que par des valeurs renseignées
   const coord: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(p.infos || {})) if (v !== undefined && v !== "") coord[k] = v
-  if (a) await db.from("adherents").update({ ...coord, cotisation_annee: Math.max(a.cotisation_annee ?? 0, p.annee), actif: true }).eq("id", a.id)
+  if (a) { const { error } = await db.from("adherents").update({ ...coord, cotisation_annee: Math.max(a.cotisation_annee ?? 0, p.annee), actif: true }).eq("id", a.id); if (error) throw error }
   else { const { error } = await db.from("adherents").insert({ email, prenom: p.prenom || null, nom: p.nom || null, ...coord, cotisation_annee: p.annee }); if (error) throw error }
   // la cotisation et le don sont deux recettes distinctes (comptes différents, reçu fiscal sur le don seul)
   const demi = p.formule === "Demi-année"
   const cot = demi ? p.montant : Math.min(p.montant, tarif), don = Math.round((p.montant - cot) * 100) / 100
-  await db.from("adhesions").insert({ email, annee: p.annee, montant: cot, formule: p.formule, debut: demi ? `${p.annee}-07-01` : `${p.annee}-01-01`, fin: `${p.annee}-12-31`, source })
+  const { error: e2 } = await db.from("adhesions").insert({ email, annee: p.annee, montant: cot, formule: p.formule, debut: demi ? `${p.annee}-07-01` : `${p.annee}-01-01`, fin: `${p.annee}-12-31`, source })
+  if (e2) throw e2
   if (don > 0) await db.from("dons").insert({ email, montant: don })
 
   // compte de connexion : créé avec un code personnel s'il n'existe pas encore
@@ -197,6 +200,22 @@ Deno.serve(async (req) => {
       if (!p) return json({ ok: true, paye: false })
       const r = await activer(p, c.tarif)
       return json({ ok: true, paye: true, ...r })
+    }
+
+    // 2 bis. rattrapage : relit les dernières commandes chez HelloAsso et active celles qui ne l'ont pas été
+    // (sans danger : seules les commandes réellement payées sont prises en compte, et jamais deux fois)
+    if (b.action === "rattraper") {
+      const l = await ha(`/organizations/${ORGA}/orders?pageSize=30&sortOrder=Desc&withDetails=true`)
+      const faits: string[] = []
+      for (const o of l.data ?? []) {
+        let meta: any = null
+        if (o.checkoutIntentId) { try { meta = (await ha(`/organizations/${ORGA}/checkout-intents/${o.checkoutIntentId}`)).metadata } catch (e) {} }
+        const nomArticle = String(o.items?.[0]?.name ?? "")
+        if (!meta && o.formType === "Checkout" && /^Adhésion ACS/.test(nomArticle)) meta = { type: "adhesion", annee: Number(nomArticle.match(/20\d\d/)?.[0]) || c.annee, formule: /don/.test(nomArticle) ? "don" : /demi/.test(nomArticle) ? "demi" : "couple" }
+        const p = lireCommande(o, meta, c.annee)
+        if (p && emailOk(p.email)) { const r = await activer(p, c.tarif); if (!r.deja) faits.push(`${p.email} ${p.annee}`) }
+      }
+      return json({ ok: true, actives: faits })
     }
 
     // 3. notification HelloAsso : relue chez HelloAsso avant activation

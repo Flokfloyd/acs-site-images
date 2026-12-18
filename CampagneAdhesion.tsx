@@ -109,6 +109,8 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
         if (!pa) return
         setOuvert(true)
         try { history.replaceState(null, "", location.pathname) } catch (e) {}
+        // paiement en cours ou fait : la fenêtre « L'adhésion est ouverte » ne revient pas pendant 7 jours
+        if (pa === "fini") try { localStorage.setItem("acs-rappel-pause", String(Date.now() + 7 * 864e5)) } catch (e) {}
         if (pa === "erreur") return setEtat({ t: "erreur", m: "Le paiement n’a pas abouti. Aucun montant n’a été prélevé. Vous pouvez réessayer." })
         if (pa === "retour" || !id) return setEtat({ t: "saisie" })
         setEtat({ t: "verif" })
@@ -150,6 +152,7 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
         if (f.formule === "don" && montant < c.tarif) return setEtat({ t: "erreur", m: `L’adhésion avec don est d’au moins ${c.tarif} €.` })
         if (!f.declaration) return setEtat({ t: "erreur", m: "Merci de cocher la déclaration d’adhésion." })
         setEtat({ t: "envoi" })
+        try { localStorage.setItem("acs-rappel-pause", String(Date.now() + 864e5)) } catch (e) {}
         const infos = { conjoint: [f.cj_prenom.trim(), f.cj_nom.trim()].filter(Boolean).join(" "), telephone: f.telephone.trim(), telephone_fixe: f.fixe.trim(), adresse: f.adresse.trim(), code_postal: f.code_postal.trim(), ville: f.ville.trim(), annuaire: f.annuaire === "oui",
             date_naissance: f.naissance || undefined, conjoint_naissance: f.cj_naissance || undefined, conjoint_email: f.cj_email.trim(), conjoint_telephone: f.cj_tel.trim() }
         const { data, error } = (await sb()?.functions.invoke("helloasso", { body: { action: "payer", formule: f.formule, montant, declaration: f.declaration, prenom: f.prenom.trim(), nom: f.nom.trim(), email: f.email.trim(), infos } })) || ({} as any)
@@ -274,7 +277,7 @@ export function RappelCampagne({ email, moi }: { email: string | null; moi: { pr
         if (!email || !moi) return
         sb()?.from("adherents").select("virement_annonce").eq("email", email.toLowerCase()).maybeSingle().then(({ data, error }: any) => setVir(error ? null : data?.virement_annonce ?? null), () => setVir(null))
     }, [email, moi])
-    let tard = 0; try { tard = Number(localStorage.getItem(cle)) || 0 } catch (e) {}
+    let tard = 0; try { tard = Math.max(Number(localStorage.getItem(cle)) || 0, Number(localStorage.getItem("acs-rappel-pause")) || 0) } catch (e) {}
     const montrer = seul && !!email && !!moi && vir === null && etape !== "ferme" && (moi.cotisation_annee ?? 0) < c.annee && c.ouverture <= new Date().toISOString().slice(0, 10)
         && Date.now() > tard && typeof location !== "undefined" && !/^\/adhesion/.test(location.pathname)
     if (!montrer) return null
