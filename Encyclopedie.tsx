@@ -34,6 +34,8 @@ function useClair(): boolean {
     return c
 }
 const sansAccent = (t: string) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+const rangQ = (nom: string, q: string) => { const n = sansAccent(nom); return n.startsWith(q) ? 0 : n.split(/[\s-]+/).some((m) => m.startsWith(q)) ? 1 : 2 }
+const triQ = (q: string) => (a: string, b: string) => rangQ(a, q) - rangQ(b, q) || sansAccent(a).localeCompare(sansAccent(b), "fr")
 export const epithete = (s: string) => String(s || "").replace(/\s*\(.*\)\s*$/, "").trim()
 const BZH = "Les sources annoncent parfois des froids de −10 °C ou plus, valables pour une plante bien sèche et un froid bref et sec. Sous notre climat humide, mieux vaut hiverner à l’abri, au sec et hors gel. À confirmer par les membres qui la cultivent."
 const DIFF = ["", "Facile", "Moyenne", "Délicate"]
@@ -261,7 +263,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
         const l = [...vus.values()]
         return l.sort((a, b) => (b.f ? 1 : 0) - (a.f ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"))
     }, [genre, fiches])
-    const especesTriees = React.useMemo(() => (qEsp.trim() ? [...especes].sort((a, b) => sansAccent(a.nom).localeCompare(sansAccent(b.nom), "fr")) : especes), [especes, qEsp])
+    const especesTriees = React.useMemo(() => (qEsp.trim() ? [...especes].sort((a, b) => triQ(sansAccent(qEsp.trim()))(a.nom, b.nom)) : especes), [especes, qEsp])
     const choisie = esp ? especes.find((x) => sansAccent(x.nom) === sansAccent(epithete(esp))) : null
     const nomComplet = choisie ? `${genre} ${choisie.nom}` : null
     const inat = useInatEspece(nomComplet)
@@ -278,7 +280,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     }
 
     const qq = sansAccent(q.trim())
-    const sugg = qq ? GENRES.filter((x) => sansAccent(x.n).includes(qq)).sort((a, b) => sansAccent(a.n).localeCompare(sansAccent(b.n), "fr")).slice(0, 8) : []
+    const sugg = qq ? GENRES.filter((x) => sansAccent(x.n).includes(qq)).sort((a, b) => triQ(qq)(a.n, b.n)).slice(0, 8) : []
     const allerGenre = (n: string | null) => { setGenre(n); setEsp(null); setQ(""); setSuggOuv(false); setQEsp(""); haut.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }) }
     const ouvrirEsp = (n: string) => { setEsp(n); if (etroit) setTimeout(() => ficheRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 30) }
 

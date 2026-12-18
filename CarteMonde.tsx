@@ -1330,6 +1330,7 @@ const sans = "'Poppins', system-ui, sans-serif"
 const CATS: ["Tous" | Cat, string][] = [["Tous", "Tous"], ["Cactées", "Cactées"], ["Mésembs", "Mésembs"], ["Caudex", "Caudex"], ["Bulbes", "Bulbes"], ["Succulentes", "Autres succulentes"]]
 const NOM_CAT: Record<Cat, string> = { Cactées: "Cactées", Mésembs: "Mésembs (Aizoacées)", Caudex: "Caudiciformes", Succulentes: "Succulentes", Bulbes: "Bulbes et géophytes" }
 const sansAccent = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+const rangQ = (nom: string, q: string) => { const n = sansAccent(nom); return n.startsWith(q) ? 0 : n.split(/[\s-]+/).some((m) => m.startsWith(q)) ? 1 : 2 }
 
 type Infos = { id: number; photo?: string; credit?: string; obs: number; pts: [number, number][]; nomFr?: string } | "erreur" | "absent" | undefined
 const cache = new Map<string, Infos>()
@@ -1673,7 +1674,7 @@ export default function CarteMonde(props) {
             {suggOuv && qq && (
                 <div className="acs-defil" style={{ position: "absolute", left: 0, right: 0, top: "100%", zIndex: 5, background: carteFond, border: `1px solid var(--cl-rgba-29-22-18-0p3, rgba(29,22,18,0.3))`, borderTop: "none", maxHeight: 280, overflowY: "auto", boxShadow: "0 10px 24px rgba(29,22,18,0.12)" }}>
                     {visibles.length === 0 && <div style={{ fontFamily: sans, fontSize: 14, padding: "10px 14px", opacity: 0.65 }}>Aucun genre trouvé.</div>}
-                    {[...visibles].sort((a, b) => sansAccent(a.n).localeCompare(sansAccent(b.n), "fr")).slice(0, 12).map((x) => (
+                    {[...visibles].sort((a, b) => rangQ(a.n, qq) - rangQ(b.n, qq) || sansAccent(a.n).localeCompare(sansAccent(b.n), "fr")).slice(0, 12).map((x) => (
                         <button key={x.n} onMouseDown={(e) => e.preventDefault()} onClick={() => { choisir(x.n); ficheRef.current?.scrollIntoView?.({ behavior: "smooth", block: "nearest" }) }}
                             style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "flex", justifyContent: "space-between", gap: 12, width: "100%", padding: "9px 14px", borderBottom: `1px solid ${trait}` }}>
                             <span style={{ fontFamily: serif, fontStyle: "italic", fontSize: 16, color: encre }}>{x.n}{(() => { const e = !sansAccent(x.n).includes(qq) && espTrouvee(x); return e ? " " + e : "" })()}</span>
