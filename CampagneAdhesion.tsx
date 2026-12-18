@@ -225,6 +225,7 @@ export function BlocVirement({ c, nom, ok }: { c: Campagne; nom?: string; ok?: b
         {c.rib ? <p style={{ ...p, color: coul.txt, whiteSpace: "pre-line", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13.5 }}>{c.rib}</p> : <p style={p}>Les coordonnées bancaires de l’association vous seront communiquées par le trésorier : écrivez-nous.</p>}
         <p style={p}>Montant : <b style={{ color: coul.txt }}>{c.tarif} €</b> (ou plus avec un don) · Référence : <b style={{ color: coul.txt }}>Adhésion {c.annee}{nom ? " " + nom : ""}</b></p>
         <p style={p}>{ok ? "C’est noté : " : ""}votre accès sera mis à jour dès que le trésorier aura enregistré votre virement.</p>
+        <p style={{ ...p, fontSize: 13 }}>Vous pouvez aussi régler par chèque à l’ordre de l’ACS ou en espèces, par exemple lors de l’assemblée générale.</p>
     </div>
 }
 
@@ -261,6 +262,7 @@ export function RappelCampagne({ email, moi }: { email: string | null; moi: { pr
                     <p style={p}>{aJour ? `Votre accès reste ouvert ${(moi?.cotisation_annee ?? 0) >= new Date().getFullYear() ? `jusqu’à la fin de ${new Date().getFullYear()}` : "jusqu’au 31 mars"}. Vous pouvez renouveler dès maintenant pour ${c.annee} : ${c.tarif} € pour le foyer.` : `Votre adhésion n’est plus à jour. Renouvelez pour ${c.annee} (${c.tarif} € pour le foyer) pour retrouver l’accès aux contenus réservés.`}</p>
                     <a href="/adhesion?renouveler" style={{ ...plein, textDecoration: "none" }}>Payer en ligne maintenant</a>
                     <button onClick={virement} style={vide}>Je paierai par virement</button>
+                    <p style={{ ...p, fontSize: 13, textAlign: "center" }}>Chèque ou espèces aussi possibles, par exemple lors de l’assemblée générale.</p>
                     <button onClick={plusTard} style={{ all: "unset", cursor: "pointer", fontFamily: "Poppins, sans-serif", fontSize: 14, color: coul.txt2, textAlign: "center", padding: 6, textDecoration: "underline" }}>Plus tard</button>
                 </> : <>
                     <BlocVirement c={c} nom={nom} ok />
