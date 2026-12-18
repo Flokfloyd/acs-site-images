@@ -5,6 +5,7 @@ import { addPropertyControls, ControlType } from "framer"
 import { sb as sbReel, C, font, serif, partage, memoLire, memoEcrire, Squelette, CH } from "./AcsBase.tsx"
 import { demoClient } from "./AcsDemo.tsx"
 import { GALERIE, type Photo } from "./GalerieAccueil.tsx"
+import { useCampagne } from "./CampagneAdhesion.tsx"
 // la collection (et sa carte du monde) n'est chargée qu'à l'ouverture de « Ma collection »
 const Collection = React.lazy(() => import("./Collection.tsx"))
 class ErreurChargement extends React.Component<{ children: any }, { err: boolean }> {
@@ -794,6 +795,8 @@ function VueEnsemble({ moi, aller }: { moi: Adherent; aller: (o: any) => void })
     const bureau = useRpc("bureau")
     const annee = new Date().getFullYear()
     const aJour = (moi.cotisation_annee ?? 0) >= annee
+    const camp = useCampagne() // campagne d'adhésion ouverte (ex. 2027 dès décembre)
+    const anticipe = aJour && camp.annee > annee && (moi.cotisation_annee ?? 0) < camp.annee
     const derniere = adhesions?.[0]
     const prochaines = (inscr ?? []).filter((r) => r.evenement_id && r.statut !== "abandonne").slice(0, 3)
     return (
@@ -802,9 +805,11 @@ function VueEnsemble({ moi, aller }: { moi: Adherent; aller: (o: any) => void })
                 <div style={box}>
                     <span style={label}>Mon adhésion</span>
                     <p style={{ margin: "0 0 6px", fontSize: 20, fontWeight: 600, color: aJour ? `var(--ct-C-txt, ${C.txt})` : `var(--ct-C-danger, ${C.danger})` }}>{aJour ? `À jour pour ${annee}` : "À renouveler"}</p>
+                    {anticipe && <p style={{ ...muted, margin: "0 0 6px" }}>L’adhésion {camp.annee} est ouverte : vous pouvez déjà renouveler en ligne.</p>}
                     <p style={muted}>{derniere ? [derniere.formule, derniere.debut && derniere.fin ? `du ${dateFr(derniere.debut)} au ${dateFr(derniere.fin)}` : derniere.fin ? `jusqu’au ${dateFr(derniere.fin)}` : ""].filter(Boolean).join(" · ") : `Dernière cotisation : ${moi.cotisation_annee ?? "—"}.`}</p>
                     <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
-                        {!aJour && <a href="/adhesion" style={{ ...btn(), textDecoration: "none" }}>Renouveler · {tarif}</a>}
+                        {!aJour && <a href="/adhesion?renouveler" style={{ ...btn(), textDecoration: "none" }}>Renouveler · {tarif}</a>}
+                        {anticipe && <a href="/adhesion?renouveler" style={{ ...btn(), textDecoration: "none" }}>Renouveler pour {camp.annee}</a>}
                         {derniere?.recu_url && <a href={derniere.recu_url} target="_blank" rel="noreferrer" style={{ ...btn(false), textDecoration: "none" }}>Reçu {derniere.annee}</a>}
                         <button className="acs-em-action" style={btn(false)} onClick={() => aller("profil")}>Mon profil</button>
                     </div>

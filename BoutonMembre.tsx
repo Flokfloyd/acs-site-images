@@ -137,7 +137,7 @@ export default function BoutonMembre(props: { page: string; pageAdmin: string; c
     const plein: React.CSSProperties = { ...style, background: `var(--cb-C-accent, ${accent})`, border: `1px solid var(--cb-C-accent, ${accent})`, color: "var(--ct-tok-jJEdZAe14, var(--token-jJEdZAe14, #16120f))" }
     const adh = !props.adhesion ? null
         : connecte && aJour ? <a href={page + "#profil"} title={`Adhésion ${annee} à jour`} style={plein}>{nomMembre || "Adhérent"}</a>
-        : connecte && moi ? <a href="/adhesion" style={plein}>Renouveler · {tarif}</a>
+        : connecte && moi ? <a href="/adhesion?renouveler" style={plein}>Renouveler · {tarif}</a>
         : <a href="/adhesion" style={plein}>Adhérer · {tarif}</a>
 
     // Avant que le JavaScript du site soit chargé (page dessinée par le serveur), on affiche déjà les deux versions de l'encart :

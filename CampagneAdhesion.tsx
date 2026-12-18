@@ -15,7 +15,7 @@ const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${St
 const choisir = (l: Campagne[]) => [...l].filter((c) => c.ouverture <= aujourdhui()).sort((a, b) => b.annee - a.annee)[0] ?? [...l].sort((a, b) => a.annee - b.annee)[0]
 
 let cache: Promise<Campagne[]> | null = null
-function useCampagne(): Campagne {
+export function useCampagne(): Campagne {
     const [c, setC] = React.useState<Campagne>(() => choisir(SECOURS))
     React.useEffect(() => {
         const client = sb()
@@ -94,9 +94,11 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
     const [ouvert, setOuvert] = React.useState(false)
     const [f, setF] = React.useState({ formule: "couple", montant: "", prenom: "", nom: "", conjoint: "", email: "", telephone: "", adresse: "", code_postal: "", ville: "", annuaire: "" })
     const [etat, setEtat] = React.useState<{ t: "saisie" | "envoi" | "verif" | "ok" | "attente" | "erreur"; m?: string; nouveau?: boolean }>({ t: "saisie" })
-    // retour de HelloAsso : ?paiement=fini&checkoutIntentId=…
+    const [renouv, setRenouv] = React.useState(false)
+    // retour de HelloAsso : ?paiement=fini&checkoutIntentId=… ; lien « Renouveler » : ?renouveler
     React.useEffect(() => {
         const q = new URLSearchParams(location.search), id = q.get("checkoutIntentId"), pa = q.get("paiement")
+        if (q.has("renouveler")) { setOuvert(true); try { history.replaceState(null, "", location.pathname) } catch (e) {} }
         if (!pa) return
         setOuvert(true)
         try { history.replaceState(null, "", location.pathname) } catch (e) {}
@@ -118,6 +120,7 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
         sb()?.auth.getUser().then(async ({ data }: any) => {
             const em = data?.user?.email; if (!em) return
             const { data: a } = await sb()!.from("adherents").select("prenom,nom,conjoint,telephone,adresse,code_postal,ville,annuaire").eq("email", em.toLowerCase()).maybeSingle()
+            if (a) setRenouv(true)
             setF((o) => ({ ...o, email: o.email || em, prenom: o.prenom || a?.prenom || "", nom: o.nom || a?.nom || "", conjoint: o.conjoint || a?.conjoint || "", telephone: o.telephone || a?.telephone || "", adresse: o.adresse || a?.adresse || "", code_postal: o.code_postal || a?.code_postal || "", ville: o.ville || a?.ville || "", annuaire: o.annuaire || (a ? (a.annuaire === false ? "non" : "oui") : "") }))
         })
     }, [ouvert])
@@ -154,7 +157,7 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
         {ouvert && <div onClick={(e) => { if (e.target === e.currentTarget) fermer() }} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(10,8,6,.8)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "5vh 14px", overflowY: "auto" }}>
             <div role="dialog" aria-modal="true" aria-label={`Adhésion ${c.annee}`} style={{ width: "100%", maxWidth: 560, background: coul.fond2, border: `1px solid ${coul.trait}`, color: coul.txt, fontFamily: "Poppins, sans-serif" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, padding: "22px 24px 18px", borderBottom: `1px solid ${coul.trait}` }}>
-                    <div><div style={etiq}>Adhésion {c.annee}</div><div style={{ fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 28, lineHeight: 1.15, marginTop: 4 }}>Rejoindre l’association</div></div>
+                    <div><div style={etiq}>Adhésion {c.annee}</div><div style={{ fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 28, lineHeight: 1.15, marginTop: 4 }}>{renouv ? "Renouveler mon adhésion" : "Rejoindre l’association"}</div></div>
                     <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", border: `1px solid ${coul.trait}`, padding: "7px 12px", fontSize: 14, color: coul.txt, whiteSpace: "nowrap" }}>Fermer ✕</button>
                 </div>
                 <div style={{ padding: "22px 24px 24px", display: "grid", gap: 16 }}>
@@ -166,6 +169,7 @@ function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
                     </>}
                     {etat.t === "attente" && <p style={p}>HelloAsso n’a pas encore confirmé votre paiement. Pas d’inquiétude : votre adhésion sera activée automatiquement dès sa confirmation, et vous recevrez un e-mail.</p>}
                     {["saisie", "envoi", "erreur"].includes(etat.t) && <form onSubmit={payer} style={{ display: "grid", gap: 14 }}>
+                        {renouv && <p style={{ ...p, borderLeft: `2px solid ${coul.vert}`, paddingLeft: 12 }}>Vos coordonnées sont reprises de votre fiche : vérifiez-les avant de payer, elles seront mises à jour.</p>}
                         <div style={{ display: "grid", gap: 8 }}>
                             <span style={etiq}>Formule *</span>
                             {([["couple", `Année complète pour un couple · ${c.tarif} €`, `Une seule cotisation pour le foyer, du 1er janvier au 31 décembre ${c.annee}.`], ["don", `Adhésion avec don · à partir de ${c.tarif} €`, "Montant libre : la part au-delà de la cotisation ouvre droit à un reçu fiscal (66 % déductibles de vos impôts)."]] as const).map(([v, t, d]) => (
