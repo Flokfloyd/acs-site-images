@@ -353,16 +353,15 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
             {credit && <figcaption style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "5px 8px", fontSize: 10.5, lineHeight: 1.35, color: "#f6f0e6", background: "rgba(29,22,18,0.62)" }}>{credit}{!choisie?.f?.photo?.url && " — via iNaturalist"}</figcaption>}
         </figure>) : inat === undefined && nomComplet ? <div style={{ aspectRatio: "4 / 3", background: voile, marginBottom: 12 }} /> : null
 
-    const blocCollection = (mien: boolean) => (
-        <div style={{ border: `1px dashed ${trait2}`, padding: "12px 14px", fontSize: 13.5, lineHeight: 1.55, marginTop: 14, textAlign: "center" }}>
-            {mien ? <b style={{ color: vert }}>Dans votre collection</b>
-                : <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "8px 14px" }}>
-                    <button onClick={ajouter} disabled={ajout?.nom === nomComplet && ajout.etat === "envoi"}
-                        style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", fontFamily: sans, fontSize: 13.5, fontWeight: 600, padding: "8px 14px", background: encre, color: fondFiche }}>
-                        {ajout?.nom === nomComplet && ajout.etat === "envoi" ? "Ajout…" : "Ajouter à ma collection"}</button>
-                    {ajout?.nom === nomComplet && ajout.etat === "erreur" && <span style={{ fontSize: 13 }}>L’ajout n’a pas abouti, réessayez.</span>}
-                </div>}
-        </div>)
+    // « Ajouter à ma collection » : le bouton occupe tout le rectangle ; une fois ajoutée, le rectangle en pointillé l'indique
+    const blocCollection = (mien: boolean) => mien
+        ? <div style={{ border: `1px dashed ${trait2}`, padding: "12px 14px", fontSize: 13.5, lineHeight: 1.55, marginTop: 14, textAlign: "center" }}><b style={{ color: vert }}>Dans votre collection</b></div>
+        : <div style={{ marginTop: 14 }}>
+            <button onClick={ajouter} disabled={ajout?.nom === nomComplet && ajout.etat === "envoi"}
+                style={{ all: "unset", boxSizing: "border-box", cursor: "pointer", display: "block", width: "100%", textAlign: "center", fontFamily: sans, fontSize: 14, fontWeight: 600, lineHeight: 1.55, padding: "12px 14px", border: `1px solid ${encre}`, background: encre, color: fondFiche }}>
+                {ajout?.nom === nomComplet && ajout.etat === "envoi" ? "Ajout…" : "Ajouter à ma collection"}</button>
+            {ajout?.nom === nomComplet && ajout.etat === "erreur" && <div style={{ fontSize: 13, marginTop: 6, textAlign: "center" }}>L’ajout n’a pas abouti, réessayez.</div>}
+        </div>
 
     // ----- fiche de l'espèce -----
     let ficheVue: React.ReactNode = null
