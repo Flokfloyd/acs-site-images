@@ -4,7 +4,7 @@
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 import { useEmailContact } from "./EditionTextes.tsx"
-import { sb } from "./AcsBase.tsx"
+import { sb, adherentLeger } from "./AcsBase.tsx"
 
 type Campagne = { annee: number; ouverture: string; tarif: number; lien: string | null; message: string | null }
 const SECOURS: Campagne[] = [
@@ -36,7 +36,7 @@ const titre3: React.CSSProperties = { fontFamily: "Fraunces, Georgia, serif", fo
  * @framerSupportedLayoutWidth any-prefer-fixed
  * @framerSupportedLayoutHeight auto
  */
-export default function CampagneAdhesion(props: { partie: "titre" | "formules" | "bouton" }) {
+export default function CampagneAdhesion(props: { partie: "titre" | "formules" | "bouton"; paiementDirect?: boolean }) {
     const MAIL = useEmailContact()
     const c = useCampagne()
     const partie = props.partie || "formules"
@@ -45,6 +45,7 @@ export default function CampagneAdhesion(props: { partie: "titre" | "formules" |
         return <p style={{ fontFamily: "Poppins, sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", lineHeight: 1.2, textTransform: "uppercase", color: "var(--ct-tok-Go0XBLfCt, var(--token-Go0XBLfCt, rgb(185, 212, 168)))", margin: 0 }}>Campagne d’adhésion {c.annee}</p>
 
     if (partie === "bouton") {
+        if (c.lien || props.paiementDirect !== false) return <AdhesionEnLigne c={c} direct={props.paiementDirect !== false} />
         if (c.lien)
             return <a href={c.lien} target="_blank" rel="noopener" style={{ display: "inline-block", background: "var(--cb-tok-MiHhg4nfF, var(--token-MiHhg4nfF, #9bbd8a))", color: "var(--ct-tok-jJEdZAe14, var(--token-jJEdZAe14, rgb(22, 18, 15)))", padding: "14px 26px", fontFamily: "Poppins, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>J’adhère en ligne pour {c.annee}</a>
         return (
@@ -70,5 +71,107 @@ export default function CampagneAdhesion(props: { partie: "titre" | "formules" |
 }
 
 addPropertyControls(CampagneAdhesion, {
+    paiementDirect: { type: ControlType.Boolean, title: "Paiement au style du site", defaultValue: true, hidden: (p: any) => p.partie !== "bouton" },
     partie: { type: ControlType.Enum, title: "Partie", options: ["titre", "formules", "bouton"], optionTitles: ["Titre (année)", "Formules", "Bouton d’adhésion"], defaultValue: "formules" },
 })
+
+
+// ---------- Adhésion en ligne : fenêtre au style du site, puis paiement sécurisé HelloAsso, puis activation immédiate ----------
+// La fonction Supabase « helloasso » crée le paiement au tarif de la campagne et, au retour, vérifie le paiement chez
+// HelloAsso et active l'adhésion (compte créé et code de connexion envoyé par e-mail aux nouveaux adhérents).
+const coul = {
+    fond: "var(--ct-tok-jJEdZAe14, var(--token-jJEdZAe14, #16120f))", fond2: "#211b16", txt: "var(--ct-tok-E8mvkF4lo, var(--token-E8mvkF4lo, #f6f0e6))",
+    txt2: "var(--ct-tok-L1a5QpvCb, var(--token-L1a5QpvCb, #d8cdbb))", vert: "var(--cb-tok-MiHhg4nfF, var(--token-MiHhg4nfF, #9bbd8a))", vert2: "var(--ct-tok-Go0XBLfCt, var(--token-Go0XBLfCt, rgb(185, 212, 168)))", trait: "rgba(246,240,230,.16)",
+}
+const plein: React.CSSProperties = { all: "unset", boxSizing: "border-box", cursor: "pointer", display: "inline-block", background: coul.vert, color: "#16120f", padding: "14px 26px", fontFamily: "Poppins, sans-serif", fontSize: 15, fontWeight: 600, textAlign: "center" }
+const vide: React.CSSProperties = { ...plein, background: "transparent", color: coul.txt, border: `1px solid ${coul.trait}`, padding: "13px 22px" }
+const champ: React.CSSProperties = { width: "100%", boxSizing: "border-box", fontFamily: "Poppins, sans-serif", fontSize: 16, padding: "11px 12px", border: `1px solid ${coul.trait}`, background: "rgba(246,240,230,.06)", color: coul.txt, borderRadius: 0, outline: "none" }
+const etiq: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: coul.vert2 }
+
+function AdhesionEnLigne({ c, direct }: { c: Campagne; direct: boolean }) {
+    const [ouvert, setOuvert] = React.useState(false)
+    const [f, setF] = React.useState({ prenom: "", nom: "", email: "", don: "" })
+    const [etat, setEtat] = React.useState<{ t: "saisie" | "envoi" | "verif" | "ok" | "attente" | "erreur"; m?: string; nouveau?: boolean }>({ t: "saisie" })
+    // retour de HelloAsso : ?paiement=fini&checkoutIntentId=…
+    React.useEffect(() => {
+        const q = new URLSearchParams(location.search), id = q.get("checkoutIntentId"), pa = q.get("paiement")
+        if (!pa) return
+        setOuvert(true)
+        try { history.replaceState(null, "", location.pathname) } catch (e) {}
+        if (pa === "erreur") return setEtat({ t: "erreur", m: "Le paiement n’a pas abouti. Aucun montant n’a été prélevé. Vous pouvez réessayer." })
+        if (pa === "retour" || !id) return setEtat({ t: "saisie" })
+        setEtat({ t: "verif" })
+        let n = 0
+        const verifier = async () => {
+            const { data, error } = (await sb()?.functions.invoke("helloasso", { body: { action: "verifier", checkoutIntentId: id } })) || ({} as any)
+            if (!error && data?.paye) return setEtat({ t: "ok", nouveau: !!data.nouveauCompte, m: data.email })
+            if (++n < 6) return setTimeout(verifier, 2500) // HelloAsso peut mettre quelques secondes à confirmer
+            setEtat({ t: "attente" })
+        }
+        verifier()
+    }, [])
+    // personne connectée : préremplir
+    React.useEffect(() => {
+        if (!ouvert) return
+        sb()?.auth.getUser().then(async ({ data }: any) => {
+            const em = data?.user?.email; if (!em) return
+            const a = await adherentLeger(em)
+            setF((o) => ({ ...o, email: o.email || em, prenom: o.prenom || a?.prenom || "", nom: o.nom || a?.nom || "" }))
+        })
+    }, [ouvert])
+    React.useEffect(() => {
+        if (!ouvert) return
+        const k = (e: KeyboardEvent) => { if (e.key === "Escape" && etat.t !== "envoi") setOuvert(false) }
+        document.addEventListener("keydown", k); const o = document.body.style.overflow; document.body.style.overflow = "hidden"
+        return () => { document.removeEventListener("keydown", k); document.body.style.overflow = o }
+    }, [ouvert, etat.t])
+
+    const don = Math.max(0, Math.round(Number(f.don.replace(",", ".")) || 0))
+    const payer = async (e: React.FormEvent) => {
+        e.preventDefault()
+        if (!f.prenom.trim() || !f.nom.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return setEtat({ t: "erreur", m: "Merci d’indiquer votre prénom, votre nom et une adresse e-mail valide." })
+        setEtat({ t: "envoi" })
+        const { data, error } = (await sb()?.functions.invoke("helloasso", { body: { action: "payer", ...f, email: f.email.trim(), don } })) || ({} as any)
+        if (error || !data?.url) return setEtat({ t: "erreur", m: "Le paiement en ligne est momentanément indisponible." + (c.lien ? " Vous pouvez utiliser le formulaire HelloAsso ci-dessous." : "") })
+        location.href = data.url
+    }
+    const ch = (k: keyof typeof f) => (e: any) => setF((o) => ({ ...o, [k]: e.target.value }))
+    const fermer = () => { if (etat.t !== "envoi") { setOuvert(false); if (["ok", "attente", "erreur"].includes(etat.t)) setEtat({ t: "saisie" }) } }
+
+    if (!direct) return c.lien ? <a href={c.lien} target="_blank" rel="noopener" style={{ ...plein, textDecoration: "none" }}>J’adhère en ligne pour {c.annee}</a> : null
+    const p: React.CSSProperties = { fontFamily: "Poppins, sans-serif", fontSize: 15, lineHeight: 1.6, color: coul.txt2, margin: 0 }
+    return <>
+        <button style={plein} onClick={() => setOuvert(true)}>J’adhère en ligne pour {c.annee}</button>
+        {ouvert && <div onClick={(e) => { if (e.target === e.currentTarget) fermer() }} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(10,8,6,.8)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "5vh 14px", overflowY: "auto" }}>
+            <div role="dialog" aria-modal="true" aria-label={`Adhésion ${c.annee}`} style={{ width: "100%", maxWidth: 560, background: coul.fond2, border: `1px solid ${coul.trait}`, color: coul.txt, fontFamily: "Poppins, sans-serif" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, padding: "22px 24px 18px", borderBottom: `1px solid ${coul.trait}` }}>
+                    <div><div style={etiq}>Adhésion {c.annee}</div><div style={{ fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 28, lineHeight: 1.15, marginTop: 4 }}>Rejoindre l’association</div></div>
+                    <button onClick={fermer} aria-label="Fermer" style={{ all: "unset", cursor: "pointer", border: `1px solid ${coul.trait}`, padding: "7px 12px", fontSize: 14, color: coul.txt, whiteSpace: "nowrap" }}>Fermer ✕</button>
+                </div>
+                <div style={{ padding: "22px 24px 24px", display: "grid", gap: 16 }}>
+                    {etat.t === "verif" && <p style={p}>Vérification de votre paiement auprès de HelloAsso…</p>}
+                    {etat.t === "ok" && <>
+                        <div style={{ fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 24, color: coul.vert2 }}>Merci, votre adhésion {c.annee} est enregistrée.</div>
+                        <p style={p}>{etat.nouveau ? <>Votre compte est créé. Votre code de connexion vient d’être envoyé à <b style={{ color: coul.txt }}>{etat.m}</b> : saisissez-le avec cette adresse sur la page de l’espace membre.</> : <>Votre accès à l’espace membre est à jour. Une confirmation a été envoyée à <b style={{ color: coul.txt }}>{etat.m}</b>.</>}</p>
+                        <a href="/espace-membre" style={{ ...plein, textDecoration: "none", justifySelf: "start" }}>Aller à l’espace membre</a>
+                    </>}
+                    {etat.t === "attente" && <p style={p}>HelloAsso n’a pas encore confirmé votre paiement. Pas d’inquiétude : votre adhésion sera activée automatiquement dès sa confirmation, et vous recevrez un e-mail.</p>}
+                    {["saisie", "envoi", "erreur"].includes(etat.t) && <form onSubmit={payer} style={{ display: "grid", gap: 14 }}>
+                        <p style={p}>Une seule cotisation pour le foyer, valable du 1er janvier au 31 décembre {c.annee} : <b style={{ color: coul.txt }}>{c.tarif} €</b>. Votre accès à l’espace membre est ouvert dès le paiement validé.</p>
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                            <label style={{ display: "grid", gap: 6 }}><span style={etiq}>Prénom</span><input value={f.prenom} onChange={ch("prenom")} autoComplete="given-name" style={champ} /></label>
+                            <label style={{ display: "grid", gap: 6 }}><span style={etiq}>Nom</span><input value={f.nom} onChange={ch("nom")} autoComplete="family-name" style={champ} /></label>
+                        </div>
+                        <label style={{ display: "grid", gap: 6 }}><span style={etiq}>Adresse e-mail</span><input type="email" value={f.email} onChange={ch("email")} autoComplete="email" style={champ} /><span style={{ fontSize: 12.5, color: coul.txt2 }}>Elle servira à vous connecter à l’espace membre.</span></label>
+                        <label style={{ display: "grid", gap: 6 }}><span style={etiq}>Don en plus (facultatif)</span><div style={{ display: "flex", alignItems: "center", gap: 8 }}><input inputMode="decimal" value={f.don} onChange={ch("don")} placeholder="0" style={{ ...champ, width: 120 }} /><span style={{ color: coul.txt2 }}>€</span></div><span style={{ fontSize: 12.5, color: coul.txt2 }}>Ouvre droit à un reçu fiscal (66 % déductibles de vos impôts).</span></label>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderTop: `1px solid ${coul.trait}`, paddingTop: 14 }}><span style={p}>Total</span><span style={{ fontFamily: "Fraunces, Georgia, serif", fontSize: 26, fontWeight: 600 }}>{c.tarif + don} €</span></div>
+                        {etat.t === "erreur" && <p style={{ ...p, color: "#e8a08f" }}>{etat.m}</p>}
+                        <button type="submit" disabled={etat.t === "envoi"} style={{ ...plein, width: "100%", opacity: etat.t === "envoi" ? 0.7 : 1 }}>{etat.t === "envoi" ? "Ouverture du paiement sécurisé…" : `Payer ${c.tarif + don} €`}</button>
+                        <p style={{ ...p, fontSize: 12.5 }}>Vous serez dirigé vers la page de paiement sécurisée de HelloAsso, puis ramené sur le site. HelloAsso peut vous proposer une contribution volontaire à son fonctionnement : elle est facultative.</p>
+                        {c.lien && etat.t === "erreur" && <a href={c.lien} target="_blank" rel="noopener" style={{ ...vide, textDecoration: "none" }}>Formulaire HelloAsso</a>}
+                    </form>}
+                </div>
+            </div>
+        </div>}
+    </>
+}
