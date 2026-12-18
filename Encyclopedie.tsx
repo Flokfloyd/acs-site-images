@@ -166,8 +166,26 @@ function useInatEspece(nom: string | null) {
 
 // ---------- fiches espèces d'un genre (base) ----------
 const cacheFiches = new Map<string, FicheEspece[]>()
+const ecoutesFiches = new Set<(genre: string) => void>()
+// après un enregistrement depuis la page : remplace la fiche dans le cache et rafraîchit l'affichage
+function majFiche(f: FicheEspece) {
+    const l = (cacheFiches.get(f.genre) || []).filter((x) => sansAccent(x.nom) !== sansAccent(f.nom))
+    cacheFiches.set(f.genre, [...l, f]); ecoutesFiches.forEach((e) => e(f.genre))
+}
+// rédacteur = administrateur ou adhérent marqué « rédacteur » (fonction est_redacteur, section 67) ; sans la fonction : non
+let cacheRedacteur: Promise<boolean> | null = null
+function useRedacteur(email: string) {
+    const [ok, setOk] = React.useState(false)
+    React.useEffect(() => {
+        const c = sb(); if (!c || !email) return
+        cacheRedacteur ??= Promise.resolve(c.rpc("est_redacteur")).then(({ data, error }: any) => !error && data === true, () => false)
+        cacheRedacteur.then(setOk)
+    }, [email])
+    return ok
+}
 function useFiches(genre: string | null) {
     const [l, setL] = React.useState<FicheEspece[] | null>(genre ? cacheFiches.get(genre) ?? null : null)
+    React.useEffect(() => { const e = (g: string) => { if (g === genre) setL(cacheFiches.get(g) || []) }; ecoutesFiches.add(e); return () => { ecoutesFiches.delete(e) } }, [genre])
     React.useEffect(() => {
         if (!genre) return
         if (cacheFiches.has(genre)) { setL(cacheFiches.get(genre)!); return }
@@ -258,6 +276,9 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     React.useEffect(() => { if (email) chargerMaCollection(email).then(setMes) }, [email])
     React.useEffect(() => { try { history.replaceState(null, "", !genre ? "#encyclopedie" : `#encyclopedie-${genre}${esp ? "-" + epithete(esp).replace(/\s+/g, "_") : ""}`) } catch (e) {} }, [genre, esp])
     const fiches = useFiches(genre)
+    const redacteur = useRedacteur(email)
+    const [edition, setEdition] = React.useState(false)
+    React.useEffect(() => setEdition(false), [genre, esp])
     const g = GENRES.find((x) => x.n === genre)!
     const ref = !genre ? "" : CULTURE[genre] || BOTA[genre] ? genre : FICHE_COMME[genre] || genre
     const cul = CULTURE[ref], bot = BOTA[ref]
@@ -386,6 +407,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                     <h3 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? 28 : 38, lineHeight: 1.1, margin: 0 }}>{genre} {choisie.nom}</h3>
                     <div style={{ fontSize: 13.5, opacity: 0.65, marginTop: 4 }}>{[f?.auteur, choisie.ex].filter(Boolean).join(" · ")}</div>
                 </div>
+                {redacteur && <button onClick={() => setEdition(true)} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 13, fontWeight: 600, padding: "7px 12px", border: `1px solid ${vert}`, color: vert }}>{f ? "Modifier la fiche" : "Rédiger la fiche"}</button>}
                 {f?.badges?.length ? <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{f.badges.map((b, i) => <span key={b} style={{ fontSize: 12, padding: "3px 8px", border: `1px solid ${i === 0 ? vert : trait2}`, color: i === 0 ? vert : encre }}>{b}</span>)}</div> : null}
             </div>)
         const resume = (txt: string) => <p style={{ margin: "18px 0", fontSize: 16.5, lineHeight: 1.6, padding: etroit ? "14px 18px" : "18px 24px", background: vertFond, borderLeft: `3px solid ${vert}` }}>{txt}</p>
@@ -432,6 +454,8 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
             </>
         }
     }
+
+    if (edition && choisie && genre) ficheVue = <EditeurFiche genre={genre} nom={choisie.nom} ex={choisie.ex} f={choisie.f} encre={encre} vert={vert} etroit={etroit} onFin={() => setEdition(false)} />
 
     // ----- page d'entrée : tous les genres, de A à Z -----
     const CATS = ["Tous", ...Array.from(new Set(GENRES.map((x) => x.c)))]
@@ -511,4 +535,82 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
             <p style={{ margin: 0, fontSize: 12, lineHeight: 1.55, opacity: 0.6 }}>Fiches rédigées par l’ACS à partir des sources citées : les faits (tailles, altitudes, températures) en sont repris, les textes sont les nôtres. Photos et observations : iNaturalist, sous les licences indiquées par leurs auteurs.</p>
         </div>
     )
+}
+
+
+// ---------- édition d'une fiche directement sur la page (administrateurs et rédacteurs) ----------
+const lignes = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean)
+function EditeurFiche({ genre, nom, ex, f, encre, vert, etroit, onFin }: { genre: string; nom: string; ex: string; f?: FicheEspece; encre: string; vert: string; etroit: boolean; onFin: () => void }) {
+    const c0 = f?.culture || {}, r0 = f?.repartition || {}
+    const [v, setV] = React.useState<Record<string, string>>(() => ({
+        auteur: f?.auteur || "", ex_genre: f?.ex_genre || ex || "", badges: (f?.badges || []).join(", "), resume: f?.resume || "",
+        botanique: (f?.botanique || []).map(([k, x]) => `${k} : ${x}`).join("\n"), formes: f?.formes || "",
+        rep_texte: r0.texte || "", altitude: r0.altitude || "", milieu: r0.milieu || "",
+        expo: c0.expo || "", eau: c0.eau || "", hiver: c0.hiver || "", sol: c0.sol || "", engrais: c0.engrais || "", multi: c0.multi || "", froid: c0.froid || "", plus: (c0.plus || []).join("\n"),
+        synonymes: f?.synonymes || "", classement: f?.classement || "", sources: (f?.sources || []).map((x) => (x.u ? `${x.t} | ${x.u}` : x.t)).join("\n"),
+    }))
+    const [courte, setCourte] = React.useState(!!f?.courte), [publie, setPublie] = React.useState(f ? f.publie : true)
+    const [etat, setEtat] = React.useState<{ t: "envoi" | "erreur"; m?: string } | null>(null)
+    const ch = (k: string) => (e: any) => setV((o) => ({ ...o, [k]: e.target.value }))
+    const champ: React.CSSProperties = { width: "100%", boxSizing: "border-box", fontFamily: sans, fontSize: 15, lineHeight: 1.5, padding: "8px 10px", border: `1px solid ${trait2}`, background: champFond, color: encre, borderRadius: 0 }
+    const zone = (k: string, titre: string, aide?: string, h = 2) => (
+        <label key={k} style={{ display: "grid", gap: 4 }}>
+            <span style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: 0.4, color: vert }}>{titre}{aide && <span style={{ fontWeight: 400, opacity: 0.7, color: encre }}> · {aide}</span>}</span>
+            {h > 1 ? <textarea value={v[k]} onChange={ch(k)} rows={h} style={{ ...champ, resize: "vertical" }} /> : <input value={v[k]} onChange={ch(k)} style={champ} />}
+        </label>)
+    const bloc = (titre: string, contenu: React.ReactNode) => (
+        <section style={{ background: fondFiche, border: `1px solid ${trait}`, padding: etroit ? "14px 16px" : "18px 20px", display: "grid", gap: 12, alignContent: "start", minWidth: 0 }}>
+            <h3 style={{ fontFamily: serif, fontWeight: 600, fontSize: 21, margin: 0 }}>{titre}</h3>{contenu}</section>)
+    const grille: React.CSSProperties = { display: "grid", gridTemplateColumns: etroit ? "1fr" : "1fr 1fr", gap: 12 }
+    const selon = /\bselon\b|sources divergent/i.test(Object.values(v).join(" ")) // rappel de la règle de style
+    const enregistrer = async () => {
+        const c = sb(); if (!c) return
+        if (!v.resume.trim()) return setEtat({ t: "erreur", m: "Le résumé est obligatoire." })
+        setEtat({ t: "envoi" })
+        const cult: any = {}; for (const k of ["expo", "eau", "hiver", "sol", "engrais", "multi", "froid"]) if (v[k].trim()) cult[k] = v[k].trim()
+        if (lignes(v.plus).length) cult.plus = lignes(v.plus)
+        const fiche: any = {
+            genre, nom, auteur: v.auteur.trim(), ex_genre: v.ex_genre.trim(), couleur: f?.couleur || "",
+            badges: v.badges.split(",").map((x) => x.trim()).filter(Boolean), resume: v.resume.trim(),
+            botanique: lignes(v.botanique).map((l) => { const i = l.indexOf(":"); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ["", l] }),
+            formes: v.formes.trim(), repartition: { ...r0, texte: v.rep_texte.trim() || undefined, altitude: v.altitude.trim() || undefined, milieu: v.milieu.trim() || undefined },
+            culture: cult, synonymes: v.synonymes.trim(), classement: v.classement.trim(),
+            sources: lignes(v.sources).map((l) => { const [t, u] = l.split("|").map((x) => x.trim()); return u ? { t, u } : { t } }),
+            photo: f?.photo ?? null, courte, publie,
+        }
+        const { data, error } = await c.from("fiches_especes").upsert(fiche, { onConflict: "genre,nom" }).select("*").single()
+        if (error) return setEtat({ t: "erreur", m: /row-level|permission/i.test(error.message) ? "Vous n’avez pas les droits de rédaction." : error.message })
+        majFiche(data as FicheEspece); onFin()
+    }
+    const bouton = (plein: boolean): React.CSSProperties => ({ all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 14, fontWeight: 600, padding: "10px 18px", border: `1px solid ${vert}`, background: plein ? vert : "transparent", color: plein ? fondFiche : vert })
+    return (
+        <div style={{ display: "grid", gap: etroit ? 14 : 18 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 12, borderBottom: `1px solid ${trait}`, paddingBottom: 14 }}>
+                <div>
+                    <div style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: 1.4, textTransform: "uppercase", color: vert }}>{f ? "Modifier la fiche" : "Nouvelle fiche"}</div>
+                    <h3 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? 26 : 34, lineHeight: 1.1, margin: "4px 0 0" }}>{genre} {nom}</h3>
+                    {f?.modifie_le && <div style={{ fontSize: 12.5, opacity: 0.6, marginTop: 4 }}>Dernière modification le {new Date(f.modifie_le).toLocaleDateString("fr-FR")}{f.modifie_par ? ` · ${f.modifie_par}` : ""}</div>}
+                </div>
+                <div style={{ display: "flex", gap: 8 }}>
+                    <button onClick={onFin} style={bouton(false)}>Annuler</button>
+                    <button onClick={enregistrer} disabled={etat?.t === "envoi"} style={bouton(true)}>{etat?.t === "envoi" ? "Enregistrement…" : "Enregistrer"}</button>
+                </div>
+            </div>
+            <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, padding: "10px 14px", background: vertFond, borderLeft: `3px solid ${vert}` }}>
+                Rédigez à partir des sources citées, de façon concise. Pas de « selon tel site » dans les cases : les sources vont dans la case Sources. Si les sources ne concordent pas, gardez la plus sérieuse ou n’écrivez rien.
+            </p>
+            {selon && <p style={{ margin: 0, fontSize: 13.5, color: "#b5452f" }}>Le texte contient « selon » : à retirer des cases (les sources suffisent).</p>}
+            {etat?.t === "erreur" && <p style={{ margin: 0, fontSize: 14, color: "#b5452f" }}>{etat.m}</p>}
+            {bloc("Présentation", <>{zone("resume", "Résumé", "2 ou 3 phrases", 3)}<div style={grille}>{zone("auteur", "Auteur du nom", "", 1)}{zone("ex_genre", "Ancien genre", "", 1)}</div>{zone("badges", "Repères", "séparés par des virgules", 1)}</>)}
+            <div style={grille}>
+                {bloc("Botanique", <>{zone("botanique", "Caractères", "une ligne par caractère, « Tige : … »", 7)}{zone("formes", "Formes et variétés", "", 2)}</>)}
+                {bloc("Culture", <>{zone("plus", "Points clés", "une ligne par point", 2)}{zone("expo", "Exposition", "", 2)}{zone("eau", "Arrosage", "", 2)}{zone("hiver", "Hiver", "", 2)}{zone("sol", "Substrat", "", 2)}{zone("engrais", "Engrais", "", 2)}{zone("multi", "Multiplication", "", 2)}{zone("froid", "Froid", "", 2)}</>)}
+                {bloc("Répartition", <>{zone("rep_texte", "Aire naturelle", "", 2)}{zone("altitude", "Altitude", "", 2)}{zone("milieu", "Milieu", "", 2)}<span style={{ fontSize: 12, opacity: 0.6 }}>Les points de la carte sont conservés.</span></>)}
+                {bloc("Classification et sources", <>{zone("synonymes", "Synonymes", "", 2)}{zone("classement", "Classement", "", 2)}{zone("sources", "Sources", "une par ligne, « Titre | adresse »", 4)}</>)}
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 18, fontSize: 14 }}>
+                <label style={{ display: "flex", gap: 8, alignItems: "center", cursor: "pointer" }}><input type="checkbox" checked={publie} onChange={(e) => setPublie(e.target.checked)} />Publiée (visible des adhérents)</label>
+                <label style={{ display: "flex", gap: 8, alignItems: "center", cursor: "pointer" }}><input type="checkbox" checked={courte} onChange={(e) => setCourte(e.target.checked)} />Fiche courte</label>
+            </div>
+        </div>)
 }
