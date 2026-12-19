@@ -1,0 +1,73 @@
+[
+ {
+  "genre": "Airampoa",
+  "nom": "tilcarensis",
+  "auteur": "(Backeb.) Doweld 2002",
+  "ex_genre": "",
+  "couleur": "#f2c230",
+  "badges": [
+   "Argentine",
+   "Fleur jaune"
+  ],
+  "resume": "Cactus bas à tiges aplaties et semi-circulaires, couvert d’épines aciculaires, qui forme des tapis d’environ 1 m de diamètre ou moins. Il ne pousse que dans le nord-ouest de l’Argentine (Jujuy) et porte de grandes fleurs surtout jaunes, parfois orange ou rouges.",
+  "botanique": [
+   [
+    "Port",
+    "Bas, d’abord dressé puis couché et enraciné, il forme de nouvelles colonies"
+   ],
+   [
+    "Tiges",
+    "Aplaties, orbiculaires, parfois en croissant, légèrement tuberculées, 4 à 6 cm de long"
+   ],
+   [
+    "Épines",
+    "2 à 12 par aréole, souvent 5 à 8, aciculaires, raides, jaunâtres à brunâtres, 3 à 7 cm (jusqu’à 13 cm)"
+   ],
+   [
+    "Fleur",
+    "Surtout jaune, parfois orange ou rouge, jusqu’à 5,5 cm de long"
+   ],
+   [
+    "Fruit",
+    "Jusqu’à 2,5(–3) cm de long, sans aréoles à la base ; s’ouvre horizontalement ou verticalement sur l’ombilic"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : province de Jujuy, à Tilcara",
+   "altitude": "2 000 à 3 000 m",
+   "milieu": "Sols rocheux de la région de la Prépuna, au nord de l’Argentine",
+   "points": [
+    [
+     -65.39,
+     -23.57
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Tolère de −5 à −15 °C selon le clone ; bonne tolérance à la chaleur.",
+   "hiver": "Supporte bien l’humidité hivernale si le sol est bien drainé.",
+   "eau": "Dehors, très peu ou pas d’eau une fois installé ; en serre, arrosages réguliers de mars à octobre et plutôt sec en hiver ; supporte mal une sécheresse prolongée et sévère.",
+   "sol": "Sec, sableux ou graveleux, bien drainé ; accepte l’argile si le drainage est bon ; très adaptable, préfère un pH de 6 à 7,5.",
+   "engrais": "Engrais riche en potasse et phosphore, pauvre en azote.",
+   "expo": "Plein soleil ; en mi-ombre, peu de fleurs.",
+   "multi": "Boutures de segments aplatis à tout moment de la saison de croissance ; laisser cicatriser la coupe avant la plantation.",
+   "plus": "Plante couvre-sol peu exigeante, croissance relativement rapide, utile en jardin sec et en suspension ; pas de problème sérieux de ravageurs, surveiller les cochenilles farineuses."
+  },
+  "synonymes": "Tunilla tilcarensis (Backeb.) D.R.Hunt & Iliff ; Opuntia tilcarensis Backeb. ; Tephrocactus tilcarensis (Backeb.) G.D.Rowley",
+  "classement": "Pour certains auteurs, très proche de Tunilla soehrensii, voire identique, et traité comme synonyme ; il garde un intérêt pour les collectionneurs.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Airampoa tilcarensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3706/Airampoa_tilcarensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

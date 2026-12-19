@@ -1,0 +1,77 @@
+[
+ {
+  "genre": "Arthrocereus",
+  "nom": "rondonianus",
+  "auteur": "Backeb. & Voll 1935",
+  "ex_genre": "",
+  "couleur": "#c96aa0",
+  "badges": [
+   "Brésil",
+   "Fleur nocturne"
+  ],
+  "resume": "Petit cactus cereoïde à tiges cylindriques vert vif, dressées à couchées, du Minas Gerais et du sud de la Bahia. Ses grandes fleurs nocturnes, parfumées et rose pourpré, sont rares parmi les cactus à floraison nocturne.",
+  "botanique": [
+   [
+    "Port",
+    "Plutôt dressé, demi-dressé ou couché, à tiges grêles ramifiées depuis la base ; 25 à 70 cm de long"
+   ],
+   [
+    "Tiges",
+    "Cylindriques, vert vif, environ 2,5 cm de diamètre ; 14 à 18 côtes basses et arrondies"
+   ],
+   [
+    "Épines",
+    "Radiales 40 à 50, fines, aciculaires, serrées, jaune verdâtre, jaune doré ou brun rougeâtre, jusqu’à 5 mm ; centrales 1 à 2, jusqu’à 7,5 cm"
+   ],
+   [
+    "Fleur",
+    "Grande, surtout près des extrémités, sur les côtés des articles terminaux, rose pourpré, jusqu’à 8 cm de long, agréablement parfumée ; tube long et fin, à laine duveteuse et épines en forme de poils"
+   ],
+   [
+    "Fruit",
+    "Vert, rond, écailleux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Minas Gerais (Serro do Cobral, versant ouest de la Serra do Espinhaço et Serra de Minas, région de Diamantina) et sud de la Bahia",
+   "altitude": "environ 900 à 1 100 m",
+   "milieu": "Lieux rocheux, parfois sous des arbres, souvent avec Discocactus placentiformis ; certaines populations rampent sous les litières sèches ; menacé par la perte d’habitat",
+   "points": [
+    [
+     -43.6,
+     -18.24
+    ],
+    [
+     -43.37,
+     -18.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Ne supporte pas le froid ni la fraîcheur ; garder au-dessus de 10 °C sur racines propres, et au-dessus de 5 °C si greffé.",
+   "hiver": "Sous verre, pas difficile, mais apprécie des températures hivernales plus douces que la plupart des autres cactus.",
+   "eau": "Pourrit facilement sur racines propres ; ne supporte pas une sécheresse prolongée, mais l’excès d’eau au frais le fait pourrir ; arrosages généreux en été.",
+   "sol": "Substrat cactus très poreux à faible pH ; éviter les substrats riches en calcaire, qui arrêtent la croissance.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Lumière vive, filtrée ou ombre l’après-midi ; en intérieur, lumière vive et un peu de soleil direct ; bronze au soleil fort, ce qui favorise la floraison et les épines.",
+   "multi": "Semis, boutures ou greffage ; semis germant en 7 à 14 jours à 21–27 °C au printemps ; greffage des jeunes semis sur un porte-greffe bas souhaitable ; bouture de tige séchée une quinzaine de jours.",
+   "plus": "Pousse vite et fleurit spectaculairement ; peu répandue en collection ; épines dorées décoratives même hors floraison."
+  },
+  "synonymes": "Trichocereus rondonianus (Backeb. & Voll) H.P.Kelsey & Dayton",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Arthrocereus rondonianus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1472/Arthrocereus_rondonianus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "genre": "Acanthocephala",
+  "nom": "haselbergii",
+  "auteur": "(Haage ex Rümpler) Guiggi 2012",
+  "ex_genre": "",
+  "couleur": "#e0572b",
+  "badges": [
+   "Brésil",
+   "Fleur orange"
+  ],
+  "resume": "Petit cactus globuleux aplati, solitaire et à croissance rapide, presque entièrement couvert d’épines blanc argenté. Endémique du Brésil, il est très florifère : ses fleurs orange vif à rouge brique durent longtemps en fin d’hiver ou au début du printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux aplati, vert vif ; jusqu’à 10 cm de haut pour 15 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "Environ 30, basses"
+   ],
+   [
+    "Épines",
+    "Blanc argenté, pointe parfois jaunâtre, souples, en soies"
+   ],
+   [
+    "Fleur",
+    "Orange vif à rouge brique, jusqu’à 2 cm de large ; chacune reste ouverte une à trois semaines"
+   ],
+   [
+    "Floraison",
+    "Fin d’hiver ou début de printemps, sur une période pouvant atteindre deux mois"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Rio Grande do Sul et Santa Catarina",
+   "altitude": "200 à 1 500 m",
+   "milieu": "Affleurements rocheux, prairies et pampas, plaines et murs",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste brièvement à environ −5 °C.",
+   "hiver": "Hivernage conseillé à au moins 8 à 10 °C, en serre lumineuse et chaude ; en pot, sol sec en hiver, car la plante perd ses racines quand le sol est froid et humide.",
+   "eau": "Supporte bien l’eau pendant la saison de croissance, sans excès ; l’eau de pluie est préférable.",
+   "sol": "Substrat minéral, bien drainé, neutre à légèrement acide.",
+   "engrais": "Une fois pendant la saison de croissance, engrais pour cactus pauvre en azote, à demi-dose.",
+   "expo": "Lumière vive et filtrée, ou ombre l’après-midi en extérieur ; le plein soleil prolongé brûle la plante, la forte lumière favorise la floraison et bronze la plante.",
+   "multi": "Division ; semis direct après le dernier gel ; germination en 7 à 14 jours à 21–27 °C au printemps ; boutures de rameau séchées quelques semaines.",
+   "plus": "Bon en pot ou sur rocaille ; pourriture mineure si bien aéré ; acariens et cochenilles farineuses à surveiller."
+  },
+  "synonymes": "Parodia haselbergii (Rümpler) F.H.Brandt ; Echinocactus haselbergii Rümpler ; Notocactus haselbergii (Rümpler) A.Berger ; Brasilicactus haselbergii (Rümpler) Backeb. ex Schaffnit",
+  "classement": "Deux sous-espèces : la sous-espèce type et graessneri (K.Schum.) Hofacker & P.J.Braun. Pour certains auteurs, le nom retenu est Parodia haselbergii.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Acanthocephala haselbergii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/23611/Acanthocephala_haselbergii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

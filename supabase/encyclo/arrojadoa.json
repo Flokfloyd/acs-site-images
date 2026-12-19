@@ -1,0 +1,286 @@
+[
+ {
+  "genre": "Arrojadoa",
+  "nom": "dinae",
+  "auteur": "Buining & Brederoo 1973",
+  "ex_genre": "",
+  "couleur": "#a8506f",
+  "badges": [
+   "Brésil",
+   "Fleur bicolore"
+  ],
+  "resume": "Arrojadoa à tiges grêles et tubercules souterrains, du sud de la Bahia et du nord du Minas Gerais. Il forme un petit arbuste bas dont les fleurs tubulaires bicolores, brun rougeâtre à rose violacé, naissent en pseudocéphalium près de l’apex.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste bas et grêle, ramifié à la base à partir de tubercules souterrains ; jusqu’à 30 cm de haut"
+   ],
+   [
+    "Tiges",
+    "Cylindriques, fines, 1,8 à 2 cm de diamètre, 8 à 11 côtes étroites"
+   ],
+   [
+    "Épines",
+    "Jaune brunâtre à blanchâtres, souples, 4 à 8 mm ; 8 centrales et environ 12 radiales"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, souvent bicolore, brun rougeâtre à rose violacé, jusqu’à 30 mm de long, dans un pseudocéphalium"
+   ],
+   [
+    "Fruit",
+    "Baie juteuse, brun rougeâtre, ovale à piriforme"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : sud de la Bahia et nord du Minas Gerais, de Rio Pardo de Minas au sud d’Urandi",
+   "altitude": "800 à 1 400 m",
+   "milieu": "Taches sableuses dans la campo rupestre et le cerrado",
+   "points": [
+    [
+     -42.3,
+     -15.67
+    ],
+    [
+     -42.72,
+     -14.83
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputé sensible au gel ; dans son milieu la température ne descend jamais sous 15 °C. Résiste mieux si la plante est sèche avant et pendant le froid.",
+   "hiver": "Chaleur toute l’année conseillée, au moins 8 à 12 °C pendant le repos.",
+   "eau": "Arrosage généreux en saison de croissance, plus sec en hiver ; n’est pas une plante de désert et ne reste jamais longtemps sèche dans la nature ; en climat aride mieux vaut la culture en pot où les racines restent humides plus longtemps.",
+   "sol": "Substrat cactus très poreux ; peut aussi se cultiver sur écorce d’orchidée ou sur liège, comme une épiphyte.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Lumière vive et chaude, ou ombre l’après-midi en extérieur ; en intérieur, lumière vive et un peu de soleil direct ; la forte lumière favorise la floraison.",
+   "multi": "Boutures, semis ou greffage (souvent) ; semis germant en 7 à 14 jours à 21–27 °C au printemps ; bouture de rameau séchée une quinzaine de jours avant pose.",
+   "plus": "Excellente plante en pot, petite et toujours belle ; pourriture possible si l’arrosage est mal aéré ; acariens et cochenilles farineuses à surveiller."
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, A. eriocaulis et A. multiflora sont conspécifiques d’A. dinae, mais ils s’en distinguent par leurs tubercules, leurs tiges, leur bois, leurs fleurs bicolores et leurs fruits. Des observations de terrain plaident pour des espèces distinctes, qui poussent parfois ensemble sans s’hybrider.",
+  "sources": [
+   {
+    "t": "LLIFLE – Arrojadoa dinae",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4856/Arrojadoa_dinae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Arrojadoa",
+  "nom": "eriocaulis",
+  "auteur": "Buining & Brederoo 1973",
+  "ex_genre": "",
+  "couleur": "#d98ab4",
+  "badges": [
+   "Brésil",
+   "Fleur rose violacé"
+  ],
+  "resume": "Arrojadoa grêle, à tiges couvertes de laine blanche, du versant est de la Serra do Espinhaço, du nord du Minas Gerais jusqu’à la frontière avec la Bahia. Ses fleurs tubulaires rose violacé apparaissent près de l’apex, dès que la plante mesure environ 20 cm.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste bas, ramifié à la base à partir de tubercules souterrains ; tiges jusqu’à environ 30 cm"
+   ],
+   [
+    "Tiges",
+    "Grêles, cylindriques, très fines ; 8 à 9 côtes"
+   ],
+   [
+    "Aréoles",
+    "D’abord très laineuses, puis presque nues ; épines jaune brunâtre"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, près de l’apex dans un pseudocéphalium laineux à soies ; tube brun rougeâtre à rose violacé, jusqu’à 30 mm de long ; limbe rose violacé pâle ou blanc"
+   ],
+   [
+    "Floraison",
+    "Dès que la plante atteint environ 20 cm de haut"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Serra do Espinhaço, nord du Minas Gerais jusqu’à la frontière avec la Bahia, à l’est de Monte Azul et de Mato Verde, et à Grão Mogol",
+   "altitude": "700 à 1 100 m",
+   "milieu": "Cerrado sableux, élément de la campo rupestre",
+   "points": [
+    [
+     -42.87,
+     -15.15
+    ],
+    [
+     -42.87,
+     -15.39
+    ],
+    [
+     -42.89,
+     -16.57
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputé sensible au gel ; dans son milieu la température ne descend jamais sous 15 °C ; moins sensible si la plante est sèche avant et pendant le froid.",
+   "hiver": "Chaleur toute l’année conseillée, au moins 8 à 12 °C en période de repos.",
+   "eau": "Arrosage généreux en saison de croissance, plus sec en hiver ; moins d’eau si la plante est en grand pot.",
+   "sol": "Substrat cactus très poreux ; peut aussi se cultiver sur écorce d’orchidée, liège ou branche, comme une épiphyte.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Lumière vive et chaude, ou ombre l’après-midi en extérieur ; en intérieur, lumière vive et un peu de soleil direct ; la forte lumière favorise la floraison et la production de laine et d’épines.",
+   "multi": "Boutures, semis ou greffage ; semis germant en 7 à 14 jours à 21–27 °C au printemps ; boutures de tige séchées quelques semaines.",
+   "plus": "Excellente plante en pot, petite et toujours belle ; pourriture possible si l’arrosage est mal aéré ; acariens et cochenilles farineuses à surveiller."
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, sous-espèce d’A. dinae (Arrojadoa dinae subsp. eriocaulis). Des observations de terrain, au nord-est de Mato Verde, la montrent poussant avec A. dinae sans hybridation. Une forme plus petite, nana (P.J.Braun & Esteves) P.J.Braun & Esteves 1995, lui est rattachée.",
+  "sources": [
+   {
+    "t": "LLIFLE – Arrojadoa eriocaulis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4830/Arrojadoa_eriocaulis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Arrojadoa",
+  "nom": "penicillata",
+  "auteur": "(Gürke) Britton & Rose 1920",
+  "ex_genre": "",
+  "couleur": "#d4487a",
+  "badges": [
+   "Brésil",
+   "Fleur magenta"
+  ],
+  "resume": "Cactus arbustif très ramifié, aux tiges grêles pouvant atteindre 2 m, souvent soutenu par la végétation voisine. Il porte des fleurs rose magenta à rose rougeâtre, groupées au sommet des tiges dans un cephalium laineux. Plante pas facile à entretenir, mais très intéressante à cultiver.",
+  "botanique": [
+   [
+    "Port",
+    "Très ramifié, jusqu’à 2 m, soutenu par la végétation ou semi-grimpant à couché, surtout sur les dunes de sable"
+   ],
+   [
+    "Tiges",
+    "Segmentées, peu charnues, vert olive, très grêles ; 1 à 1,8 cm de diamètre, 2,5 à 3 cm sous les cephalia ; 10 à 12 côtes basses"
+   ],
+   [
+    "Épines",
+    "Centrales (1–)2 à 3(–4), rouge brunâtre, raides, 4 à 30 mm ; radiales (6–)8 à 10(–12), très fines, courtes (3 à 5 mm), plaquées contre la surface"
+   ],
+   [
+    "Fleur",
+    "Par 6 à 12, diurnes, pollinisées par les oiseaux, rose magenta ou rose rougeâtre, jusqu’à 3 cm de long et 2 cm de diamètre"
+   ],
+   [
+    "Cephalium",
+    "Laine blanche abondante et soies rouges à brunes de 20 à 30 mm ; floraison à partir des boutons du cephalium"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : sud-ouest du Pernambuco, nord et est de la Bahia à l’est de la Chapada Diamantina, vallée du Rio Jequitinhonha dans le nord-est du Minas Gerais",
+   "altitude": "200 à 850 m",
+   "milieu": "Inselbergs de granite ou de gneiss, lajedos, dunes de sable et sols pierreux, sous ou à travers les arbustes de la caatinga",
+   "points": [
+    [
+     -40.69,
+     -16.17
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Maintenir au-dessus de 8 à 12 °C en permanence ; un froid même modéré cause de graves dégâts, voire la mort ; tolère brièvement environ 4 °C.",
+   "hiver": "Repos d’octobre à avril ; minimum de 12 à 20 °C pendant le repos pour la réussite de la culture.",
+   "eau": "Croissance d’avril à octobre ; ne supporte ni une sécheresse totale prolongée ni l’excès d’eau ; laisser sécher assez entre les arrosages ; en hiver, environ une fois par mois.",
+   "sol": "Substrat cactus riche et très poreux.",
+   "engrais": "Pas d’engrais en hiver.",
+   "expo": "Lumière très vive, sans être aussi intense que pour les cactus les plus arides ; la forte lumière favorise la floraison mais bronze la plante.",
+   "multi": "Uniquement par semis, de février à mars, en substrat léger et sableux, sous verre, à 18 à 22 °C ; rejets latéraux possibles ; greffage inutile.",
+   "plus": "Racines faibles, supporte mal le rempotage ; port serpentant, idéal en suspension ; acariens et cochenilles farineuses à surveiller."
+  },
+  "synonymes": "Cephalocereus penicillatus (Gürke) Werderm. ; Cereus penicillatus Gürke",
+  "classement": "",
+  "sources": [
+   {
+    "t": "LLIFLE – Arrojadoa penicillata",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4866/Arrojadoa_penicillata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Arrojadoa",
+  "nom": "rhodantha",
+  "auteur": "(Gürke) Britton & Rose 1920",
+  "ex_genre": "",
+  "couleur": "#b02f66",
+  "badges": [
+   "Brésil",
+   "Tiges grimpantes"
+  ],
+  "resume": "Cactus arbustif d’abord dressé, puis ramifié à la base et grimpant, aux articles cylindriques courts, originaire de l’est du Brésil. Ses fleurs rouge violacé naissent en grappes dans un pseudocéphalium au sommet des tiges.",
+  "botanique": [
+   [
+    "Port",
+    "D’abord dressé, puis ramifié à la base et grimpant ; plus d’un mètre de haut, tiges de 1 à 2 m de long"
+   ],
+   [
+    "Articles",
+    "Cylindriques courts, aplatis au sommet, vert foncé, 20 à 40 (–50) mm d’épaisseur ; 10 à 12 côtes peu profondes"
+   ],
+   [
+    "Épines",
+    "Centrales 5 à 6, jusqu’à 3 cm ; radiales environ 20, jusqu’à 12 mm ; brunes, blanchissant avec l’âge, accompagnées de longs poils arachnéens"
+   ],
+   [
+    "Fleur",
+    "Rose foncé à rouge violacé, diurne, en grappes de 12 à 14 dans un pseudocéphalium, 3 à 4 cm de long"
+   ],
+   [
+    "Fruit",
+    "Baie rouge, nue, juteuse, oblongue à obovée, environ 2 cm de long"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Bahia, Piauí, Pernambuco, Minas Gerais et Goiás ; localité type : Riacho de Santana (Bahia)",
+   "altitude": "220 à 1 200 m",
+   "milieu": "Sous-bois très aride de la caatinga, sur divers substrats, à l’ombre de la caatinga dense ou à découvert sur les inselbergs ; lisière de la caatinga et de la campo rupestre",
+   "points": [
+    [
+     -42.94,
+     -13.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Ne supporte ni le froid ni la fraîcheur ; garder au-dessus de 8 à 12 °C en permanence ; tolère brièvement environ 4 °C.",
+   "hiver": "Repos d’octobre à avril ; minimum de 12 à 20 °C pendant le repos si possible.",
+   "eau": "Croissance d’avril à octobre ; ne supporte ni une sécheresse totale prolongée ni l’excès d’eau, qui la fait pourrir ; laisser sécher assez entre les arrosages ; en hiver, environ une fois par mois.",
+   "sol": "Substrat cactus riche mais très poreux.",
+   "engrais": "Pas d’engrais en hiver.",
+   "expo": "Lumière très vive, sans être aussi intense que pour les cactus les plus arides ; la forte lumière favorise la floraison mais bronze la plante.",
+   "multi": "Uniquement par semis, de février à mars, en substrat léger et sableux, sous verre, à 18 à 22 °C ; rejets latéraux possibles ; greffage inutile.",
+   "plus": "Pas facile à cultiver, pas pour les débutants ; port serpentant, idéal en suspension ; pourriture mineure si bien aéré ; acariens à surveiller."
+  },
+  "synonymes": "Cephalocereus rhodanthus Werderm. ; Cereus rhodanthus Gürke",
+  "classement": "Assez variable, avec plusieurs sous-espèces et variétés controversées, dont les sous-espèces aureispina (épines dorées) et reflexa ; pour certains auteurs, A. horstiana en est synonyme. Nombre chromosomique 2n = 22.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Arrojadoa rhodantha",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4847/Arrojadoa_rhodantha"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
