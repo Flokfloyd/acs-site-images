@@ -344,5 +344,198 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Matucana",
+  "nom": "celendinensis",
+  "auteur": "F.Ritter",
+  "ex_genre": "",
+  "couleur": "#E8772E",
+  "badges": [
+   "Amazonas, Pérou (Balsas)",
+   "Fleurs orange, épines fines et écartées"
+  ],
+  "resume": "Espèce d'été, de culture assez facile, qui pousse sur des pentes pierreuses parmi les mousses et les herbes. Elle diffère de Matucana aureiflora par ses fleurs orange et non jaune doré.",
+  "botanique": [
+   [
+    "Épines",
+    "Plus fines, plus longues, plus étalées et moins en peigne que celles de Matucana aureiflora."
+   ],
+   [
+    "Fleur",
+    "Orange, et non jaune doré."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Amazonas, Pérou (Balsas)",
+   "altitude": "",
+   "milieu": "Pentes pierreuses, parmi les mousses et les herbes.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Aime la chaleur (5°C minimum en hiver) ; les plantes bien sèches supportent parfois un léger gel.",
+   "hiver": "Garder tout à fait sec en hiver, ou quand les nuits passent sous 10°C.",
+   "expo": "Pleine lumière et soleil ; l'ombre légère est tolérée ; le soleil direct favorise la coloration des épines.",
+   "eau": "Arrosage parcimonieux et très prudent : les adultes pourrissent facilement, surtout après rempotage ; en pot plus grand, arroser moins.",
+   "sol": "Substrat cactus riche, ouvert, sablo-graveleux ; bon drainage et pot profond pour le pivot.",
+   "engrais": "Une fois par saison de croissance, engrais cactus riche en potasse et pauvre en azote, à demi-dose.",
+   "multi": "Semis au printemps, dans du sable fin et drainant, recouvert d'une fine couche de gravier et sous verre pendant 1 à 2 semaines ; cayeux rares.",
+   "plus": [
+    "Croissance lente dans la nature, plus rapide en serre.",
+    "Rempotage au printemps, tous les deux ans, quand les racines sont à l'étroit ; pas d'arrosage une semaine après.",
+    "Sensible à l'excès d'eau sans bonne aération."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, à rattacher à Matucana paucicostata ; plus proche de Matucana aurantiaca.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Matucana celendinensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5940/Matucana_celendinensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Matucana",
+  "nom": "intertexta",
+  "auteur": "F.Ritter",
+  "ex_genre": "",
+  "couleur": "#F0C419",
+  "badges": [
+   "Cajamarca, Pérou",
+   "Côtes crénelées, fleurs jaune doré"
+  ],
+  "resume": "Petite plante globuleuse solitaire, à côtes crénelées et épines brunes à pointes sombres. Ses fleurs jaune doré à pointes rouges s'ouvrent au printemps et au début de l'été.",
+  "botanique": [
+   [
+    "Tige",
+    "Déprimée à un peu cylindrique (surtout en culture), verte, jusqu'à 18 cm de large et environ 20 cm de haut, rarement jusqu'à 30 cm."
+   ],
+   [
+    "Côtes",
+    "15 à 25, crénelées."
+   ],
+   [
+    "Épines",
+    "Centrales 1 à 4, brunes à pointes sombres, 2 à 3,5 cm ; radiales 8 à 12, entrelacées, 8 à 20 mm."
+   ],
+   [
+    "Fleur",
+    "Presque régulière, mince, jusqu'à 7 cm de long et 3 cm de large ; segments jaune doré à orange pâle, parfois roses, à pointes rouge sang ou violettes."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou, seulement dans la région de Cajamarca ; aire de 800 km²",
+   "altitude": "2000 à 2600 m",
+   "milieu": "Vallées intercordillères ; la collecte illégale et le commerce menacent l'espèce, mais elle est aussi cultivée comme plante d'ornement.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Aime la chaleur (5°C minimum en hiver) ; les plantes bien sèches supportent parfois un léger gel.",
+   "hiver": "Garder complètement sec en hiver, ou quand les nuits passent sous 10°C.",
+   "expo": "Pleine lumière et soleil ; l'ombre légère est tolérée ; le soleil direct favorise la coloration des épines.",
+   "eau": "Arrosage parcimonieux : les adultes pourrissent facilement, surtout après rempotage ; en pot plus grand, arroser moins.",
+   "sol": "Substrat cactus riche, ouvert, sablo-graveleux ; bon drainage et pot profond pour le pivot.",
+   "engrais": "Une fois par saison de croissance, engrais cactus riche en potasse et pauvre en azote, à demi-dose.",
+   "multi": "Semis au printemps, dans du sable fin et drainant ; cayeux rares.",
+   "plus": [
+    "Croissance lente dans la nature, plus rapide en serre.",
+    "Rempotage au printemps, tous les deux ans ; pas d'arrosage une semaine après.",
+    "Plante d'été, assez facile, sensible à l'humidité sans bonne aération."
+   ]
+  },
+  "synonymes": "Borzicactus intertextus ; Submatucana intertexta",
+  "classement": "Apparentée à Matucana aurantiaca, dans le même groupe que M. formosa, M. weberbaueri, M. huagalensis et M. ritteri.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Matucana intertexta",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6019/Matucana_intertexta"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Matucana",
+  "nom": "polzii",
+  "auteur": "Diers, Donald & Zecher",
+  "ex_genre": "",
+  "couleur": "#A3243B",
+  "badges": [
+   "Haut Río Marañón, Huánuco, Pérou",
+   "Très prolifère, fleurs rouge carmin à orange"
+  ],
+  "resume": "Petit cactus en touffes, aux tiges aplaties-globuleuses et aux nombreux petits cayeux, formant avec l'âge un coussin pouvant atteindre 30 à 40 cm de diamètre et porter des centaines de têtes. Ses fleurs n'apparaissent que sur les tiges bien développées.",
+  "botanique": [
+   [
+    "Tige",
+    "Sphérique plus ou moins aplatie, vert herbe, jusqu'à 5 cm de haut et 8 cm de diamètre ; cayeux latéraux nombreux et plus petits."
+   ],
+   [
+    "Côtes",
+    "9 à 16, plates, arrondies, avec des sillons transversaux."
+   ],
+   [
+    "Épines",
+    "Très courtes, flexibles, en peigne, espacées, blanchâtres à jaune brun, noires à la pointe ; centrales 1 à 3, jusqu'à 25 (–30) mm ; radiales 6 à 12 (–13), 6 à 18 (–20) mm, jaunâtres à blanches."
+   ],
+   [
+    "Fleur",
+    "En entonnoir, légèrement courbée, rouge carmin foncé à orange, 5 à 7 cm de long et 3,5 à 5 cm de diamètre ; zygomorphe, rarement vue."
+   ],
+   [
+    "Fruit",
+    "Ovale, brun pourpre, 5 à 7 mm de diamètre."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Haut cours du Río Marañón, Huánuco, Pérou (Amérique du Sud occidentale)",
+   "altitude": "2100 à 2300 m",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {
+   "froid": "Tendre ; un court épisode de léger gel est possible si la plante est très sèche.",
+   "hiver": "Garder complètement sec à 10 à 12°C.",
+   "expo": "Plein soleil, tolère une ombre modérée ; une plante ombragée doit être endurcie progressivement avant le plein soleil, sinon elle brûle.",
+   "eau": "Jamais d'eau stagnante autour des racines ; tolère la sécheresse, mais mieux en sol riche avec arrosages réguliers ; peu d'eau au repos.",
+   "sol": "Milieu aéré, très perméable, surtout minéral (argile, pierre ponce, gravier de lave, ardoise expansée) avec un peu de tourbe ou de terreau de feuilles ; pH entre 4,5 et 6 ; pot profond à bons trous de drainage ; rempotage tous les deux ans.",
+   "engrais": "En été, engrais pour cactus riche en potassium et oligo-éléments, ou engrais à libération lente.",
+   "multi": "Semis ou boutures ; laisser sécher les cayeux quelques jours pour que la plaie cicatrise avant de les planter.",
+   "plus": [
+    "Très facile à cultiver, croissance lente mais accélérée par la chaleur, l'eau et l'engrais en saison.",
+    "Pourrit si le sol reste humide ; peu d'eau pendant le repos."
+   ]
+  },
+  "synonymes": "Matucana aurantiaca subs. polzii",
+  "classement": "Pour certains auteurs, sous-espèce de Matucana aurantiaca ; d'autres la tiennent pour une espèce à part entière.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Matucana polzii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20617/Matucana_polzii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
