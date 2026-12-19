@@ -816,5 +816,84 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "brandegeei",
+  "auteur": "(J.M.Coult.) K.Schum. 1897",
+  "ex_genre": "",
+  "couleur": "#d4487e",
+  "badges": [
+   "Basse-Californie",
+   "Floraison estivale"
+  ],
+  "resume": "Échinocereus à tiges en touffes lâches, présent dans la partie sud de la Basse-Californie et sur les îles du golfe de Californie. C’est l’espèce du genre la plus répandue sur les îles du golfe. Ses fleurs rose vif à pourpre s’ouvrent de fin juillet à septembre, alors que la plupart des échinocereus fleurissent au printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges en touffes lâches, jusqu’à plus de 2 m de diamètre pour moins de 35 cm de haut"
+   ],
+   [
+    "Tiges",
+    "Cylindriques, vert clair à vert-gris, 20–35 cm de long (parfois 1 m), 4–6 cm de diamètre ; 8 à 10 côtes indistinctes, presque entièrement remplacées par des tubercules hexagonaux"
+   ],
+   [
+    "Épines",
+    "Très variables ; 10–18 radiales étalées jusqu’à 2 cm ; généralement 4 centrales en croix, plus fortes, jusqu’à 8 cm"
+   ],
+   [
+    "Fleur",
+    "Rose vif à pourpre, base des pétales rouge foncé, 5,5–9,5 cm de long ; en entonnoir large"
+   ],
+   [
+    "Fruit",
+    "Globuleux, rouge, environ 3 cm de diamètre, épineux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Basse-Californie du Sud, de la partie centrale jusqu’à la pointe de la péninsule (le Cap), et presque toutes les îles du golfe de Californie, de San Marcos à Espíritu Santo",
+   "altitude": "0 à 400 m, parfois plus haut sur les arroyos et les mesas",
+   "milieu": "Région la plus sèche du Mexique : sol pauvre et pierreux sur les versants exposés, désert arbustif, collines pierreuses et anciens fonds marins",
+   "points": [
+    [
+     -109.9,
+     22.9
+    ],
+    [
+     -110.35,
+     24.45
+    ],
+    [
+     -111.7,
+     26.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte environ −5 °C pour de courtes périodes si le sol est très sec ; la pourriture menace alors.",
+   "hiver": "Au sec dès la baisse des températures en octobre ; 5 à 15 °C avec beaucoup de lumière.",
+   "eau": "Modérée pendant la croissance, hebdomadaire ou plus en été si le temps est ensoleillé, en laissant sécher complètement entre deux arrosages.",
+   "sol": "Mélange pour cactus meuble et bien drainé.",
+   "engrais": "Engrais liquide occasionnel riche en potasse pendant la croissance.",
+   "expo": "Plein soleil supporté ; ombre légère quand la plante est jeune, plein soleil ensuite. Bronze en forte lumière, ce qui favorise les épines.",
+   "multi": "Boutures au printemps ou en été, à laisser cicatriser ; semis en surface (germination en 14 à 28 jours à 20 °C).",
+   "plus": "Système racinaire fragile, sujet à la pourriture ; convient aux suspensions. Rempotage tous les deux ans environ."
+  },
+  "synonymes": "Cereus brandegeei J.M.Coult.",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus brandegeei",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/7505/Echinocereus_brandegeei"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

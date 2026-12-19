@@ -657,5 +657,143 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Coryphantha",
+  "nom": "georgii",
+  "auteur": "Boed. 1931",
+  "ex_genre": "",
+  "couleur": "#f4f0dc",
+  "badges": [
+   "Mexique",
+   "Fleur crème à blanche"
+  ],
+  "resume": "Petite Coryphantha solitaire et rare, de San Luis Potosí et des régions voisines, aux fleurs crème à blanches à gorge vert pâle. Son port globuleux ou claviforme dépend de l’emplacement, plus ou moins ensoleillé.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux aplati à claviforme, jusqu’à 4 cm de haut (ou plus) pour 7 cm de diamètre ; épiderme vert foncé brillant"
+   ],
+   [
+    "Tubercules",
+    "Disposés en spirales 5/8, 8/13 ou 13/21, grands, coniques, jusqu’à 12 mm ; aisselles laineuses avec de grosses glandes orange-rouge"
+   ],
+   [
+    "Épines",
+    "Centrales 1 à 3 (–4), rigides, jusqu’à 20 mm ou plus, recourbées vers le haut, grises ; 8 à 9 radiales aciculaires, toutes de même longueur, jusqu’à 12 mm, blanc-gris à pointes foncées"
+   ],
+   [
+    "Fleur",
+    "Crème ou blanche, gorge vert pâle, 2–4 cm de long et de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : San Luis Potosí, avec Guanajuato et Tamaulipas",
+   "altitude": "1 600 à 2 400 m",
+   "milieu": "Forêts sèches de chênes sur sols volcaniques, plaines et pentes, derrière les murets de pierre ; sous-bois souvent herbeux",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à environ −5 °C si les plantes sont tenues très sèches ; il vaut mieux éviter le gel.",
+   "hiver": "Au sec en hiver, ou quand les nuits restent sous 10 °C ; minimum recommandé de 5 °C.",
+   "eau": "Modérée ; les plantes adultes pourrissent facilement, surtout après le rempotage. Moins arroser en grand pot.",
+   "sol": "Substrat cactus ouvert, sableux et graveleux ; pot peu profond à bon drainage.",
+   "engrais": "Une fois pendant la croissance, avec un engrais cactus riche en potasse et pauvre en azote, à demi-dose.",
+   "expo": "Beaucoup de soleil ; un manque de lumière donne une croissance pauvre et une forme anormale.",
+   "multi": "Semis au printemps, sur sable fin, sous verre pendant environ deux semaines, puis ombrage léger et brumisation.",
+   "plus": "Croissance lente (8 à 12 ans pour atteindre son aspect définitif) ; cultivable en extérieur en bacs surélevés, à l’abri de la pluie d’hiver. Bonne aération indispensable."
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Coryphantha georgii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10210/Coryphantha_georgii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Coryphantha",
+  "nom": "glanduligera",
+  "auteur": "Lem. 1868",
+  "ex_genre": "",
+  "couleur": "#f2c94c",
+  "badges": [
+   "Nord-est du Mexique",
+   "Fleur jaune"
+  ],
+  "resume": "Coryphantha solitaire en forme de massue, très commun dans le nord-est du Mexique (Nuevo León, San Luis Potosí, Tamaulipas). Il se reconnaît à ses glandes rouges sur les tubercules, qui sécrètent un nectar sucré. Ses fleurs jaunes et parfumées s’ouvrent près du sommet.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, en massue renversée (jeune en œuf) à columnaire court, vert foncé terne à vert bleu foncé, jusqu’à 12 cm de haut et 6 cm de diamètre ; sommet un peu déprimé"
+   ],
+   [
+    "Tubercules",
+    "Coniques, jusqu’à 14 mm, en spirales 8 et 13 ; aisselles et sillons à laine blanche et 1 à 2 glandes rouges"
+   ],
+   [
+    "Épines",
+    "Centrales (3–)4, en alêne, blanchâtres ou grises à pointes rougeâtres, l’inférieure de 10–20 mm, les supérieures jusqu’à 12 mm ; radiales (15–)17 à 20, 9–17 mm, grises à blanches"
+   ],
+   [
+    "Fleur",
+    "Jaune, en entonnoir, très parfumée, jusqu’à 4 cm de long et 7 cm de diamètre"
+   ],
+   [
+    "Fruit",
+    "Grand, vert et juteux, environ 20 mm de long"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Nuevo León, San Luis Potosí et Tamaulipas",
+   "altitude": "",
+   "milieu": "Matorral sur pentes de collines, graviers calcaires, souvent protégé par d’autres arbustes comme les agaves et les opuntias",
+   "points": [
+    [
+     -99.38,
+     23.39
+    ],
+    [
+     -100.19,
+     23.66
+    ],
+    [
+     -100.1,
+     23.4
+    ]
+   ]
+  },
+  "culture": {
+   "hiver": "Plus sec en hiver.",
+   "eau": "Modérée.",
+   "sol": "Terreau cactus ordinaire, bien drainé.",
+   "expo": "Plein soleil à mi-ombre.",
+   "plus": "Les glandes produisent un nectar qui attire les fourmis ; en milieu humide, il peut moisir et noircir l’épiderme. Rincer à l’eau pour l’enlever et bien aérer."
+  },
+  "synonymes": "Mammillaria glanduligera Otto & A.Dietr. ; Echinocactus glanduliger (Otto & A.Dietr.) Poselg. ; Coryphantha bergeriana Boed.",
+  "classement": "Pour certains auteurs, synonyme de Coryphantha echinoidea.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Coryphantha glanduligera",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10038/Coryphantha_glanduligera"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

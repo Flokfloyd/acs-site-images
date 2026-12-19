@@ -722,5 +722,234 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "calderana",
+  "auteur": "F.Ritter 1959",
+  "ex_genre": "",
+  "couleur": "#f2e06b",
+  "badges": [
+   "Côte nord du Chili",
+   "Fleur jaune"
+  ],
+  "resume": "Cactus solitaire ou en petites touffes lâches des déserts côtiers du nord du Chili. Il vit sur les collines côtières très arides, où le brouillard fournit une part notable de l’eau dans le nord de l’aire. Ses fleurs jaune clair, parfumées, naissent au sommet de la plante au printemps et en été.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ou en touffes lâches, globuleux aplati à cylindrique, 15 (–30) cm de haut, 5–10 cm de diamètre ; sommet densément laineux, gris"
+   ],
+   [
+    "Côtes",
+    "10 à 17, larges et émoussées, 6–10 mm de haut, à peine tuberculées"
+   ],
+   [
+    "Épines",
+    "Fines à épaisses, rouge-brun à noir, virant au gris en vieillissant ; 1 (à 2) centrales de 2,2 à 3 cm ; 4 à 7 radiales de 1,3 à 1,5 cm"
+   ],
+   [
+    "Fleur",
+    "Jaune clair, parfumée, en entonnoir peu ouvert, 2,5–3,5 cm de long, 3 cm de large ; au sommet des tiges"
+   ],
+   [
+    "Fruit",
+    "Vert pâle, rougeâtre au sommet, jusqu’à 15 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili : déserts côtiers du nord, région d’Antofagasta (au sud de la péninsule de Mejillones) et littoral d’Atacama jusqu’au nord de Caldera",
+   "altitude": "0 à 1 000 m",
+   "milieu": "Collines côtières rocheuses (lomas), dans un climat très aride ; le brouillard côtier (camanchaca) compense au nord de l’aire",
+   "points": [
+    [
+     -70.35,
+     -23.7
+    ],
+    [
+     -70.45,
+     -25.03
+    ],
+    [
+     -70.5,
+     -26.3
+    ],
+    [
+     -70.78,
+     -27.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à un léger gel, environ −2 °C pour de courtes périodes, si le sol est sec.",
+   "hiver": "Repos strictement sec ; minimum de 5 à 10 °C pendant le repos.",
+   "eau": "Léger mais régulier en été, en laissant le substrat sécher entre deux arrosages ; très sensible à l’humidité en hiver.",
+   "sol": "Mélange minéral très grossier ; un compost trop riche l’allonge.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Plein soleil ou ombre légère ; une ombre légère peut aider aux journées les plus chaudes de l’été. Bronze en forte lumière, ce qui favorise floraison et épines.",
+   "multi": "Semis (germination en 7 à 14 jours à 21–27 °C au printemps) ; greffage parfois utilisé pour accélérer la croissance.",
+   "plus": "Racine pivotante, sensible à l’excès d’eau ; bonne aération indispensable ; pot à bon drainage. Croissance lente, surtout estivale."
+  },
+  "synonymes": "Copiapoa atacamensis var. calderana (F.Ritter) A.E.Hoffm. ; Neoporteria pulchella (F.Ritter) Ferryman",
+  "classement": "Deux sous-espèces : la sous-espèce type et atacamensis (Middled.) D.R.Hunt, à tiges très épineuses formant de grosses touffes. Le nom horticole lembckei n’est pas valablement publié.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Copiapoa calderana",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1739/Copiapoa_calderana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "longistaminea",
+  "auteur": "F.Ritter 1963",
+  "ex_genre": "",
+  "couleur": "#f2d43a",
+  "badges": [
+   "Chili côtier",
+   "Coussins denses"
+  ],
+  "resume": "Copiapoa formant de grands coussins denses, faits de nombreuses têtes couvertes de cire grise, avec de la laine orange au sommet. Très localisé sur la côte d’Antofagasta, près d’Esmeralda, il ne survit que grâce à l’eau du brouillard côtier. Ses fleurs jaune vif ne s’ouvrent que le jour et demandent beaucoup de soleil.",
+  "botanique": [
+   [
+    "Port",
+    "Coussins très ramifiés, 30–100 cm de diamètre, jusqu’à 60 cm de haut, avec 15 à 21 têtes"
+   ],
+   [
+    "Tiges",
+    "Globuleuses à cylindriques courtes ou en poire, 7–15 cm de diamètre, gris-vert ; laine orange dans la couronne"
+   ],
+   [
+    "Côtes",
+    "15 à 21, entaillées et fondues en tubercules bas"
+   ],
+   [
+    "Épines",
+    "1 à 3 cm, rigides, brunâtres au début, puis rouge foncé à noir, enfin grises ; 1 centrale, souvent absente ; 4 à 6 radiales"
+   ],
+   [
+    "Fleur",
+    "Jaune vif, 2,2–2,5 cm de long, en entonnoir, diurne, se refermant la nuit ; été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili : région d’Antofagasta, près d’Esmeralda, sur une zone côtière très restreinte",
+   "altitude": "0 à 500 m",
+   "milieu": "Substrats granitiques très compacts et mal drainés, sur le littoral ; à l’abri du soleil direct grâce au brouillard côtier",
+   "points": [
+    [
+     -70.55,
+     -25.85
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Peu tolérant au gel : résiste à un léger gel, environ −2 °C, pour de courtes périodes si le sol est sec.",
+   "hiver": "Strictement sec en hiver ; repos dans un endroit frais, minimum de 5 à 10 °C.",
+   "eau": "Léger mais régulier en été, en laissant le substrat sécher entre deux arrosages ; ne pas trop arroser, sensible à la pourriture.",
+   "sol": "Mélange minéral très grossier ; un compost trop riche l’allonge.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Plein soleil ou ombre légère ; une ombre légère peut aider aux journées les plus chaudes. Bronze en forte lumière, ce qui favorise floraison et épines.",
+   "multi": "Semis ou rejets quand il y en a ; greffage parfois utilisé pour accélérer la croissance.",
+   "plus": "Racine pivotante, sensible à l’excès d’eau ; bonne aération indispensable ; pot à bon drainage. Croissance lente, mais forme des touffes dans de bonnes conditions."
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, sous-espèce de Copiapoa calderana ou variété de Copiapoa cinerea.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Copiapoa longistaminea",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1389/Copiapoa_longistaminea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "taltalensis",
+  "auteur": "Werderm. 1929",
+  "ex_genre": "",
+  "couleur": "#f0e3a0",
+  "badges": [
+   "Désert côtier chilien",
+   "Fleur jaune pâle"
+  ],
+  "resume": "Copiapoa à racine tubéreuse, solitaire ou formant de grandes touffes, du désert côtier de Taltal à Esmeralda, dans la région d’Antofagasta. Il pousse sur les pentes rocheuses et dans les sables, à l’abri du soleil direct grâce au brouillard côtier. Ses fleurs jaune pâle, faiblement parfumées, s’ouvrent pendant tout l’été.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, ou rejetant très peu à la base ; grandes touffes jusqu’à 50 cm de haut ; racine tubéreuse"
+   ],
+   [
+    "Tiges",
+    "Globuleuses à cylindriques courtes, 5–15 cm de haut (ou plus), 5–10 cm de diamètre, vert pâle à vert olive ; sommet couvert de laine brun soyeux"
+   ],
+   [
+    "Côtes",
+    "10 à 17, proéminentes, tubercules d’environ 7 mm"
+   ],
+   [
+    "Épines",
+    "1 à 6 centrales, plus de 2 cm ; 7 à 12 radiales d’environ 2 cm ; blanches, jaunes, brunes ou noires"
+   ],
+   [
+    "Fleur",
+    "Jaune pâle ou rougeâtre, 3,5–4,2 cm de long, faiblement parfumée, groupée au sommet dans la laine ; ouverte plusieurs jours"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili : du désert côtier de Taltal jusqu’à Esmeralda et à la région à l’est de Cifuncho, dans la région d’Antofagasta",
+   "altitude": "0 à 500 (–800) m",
+   "milieu": "Zones ouvertes du désert côtier, pentes rocheuses et sables ; brouillard côtier (camanchaca)",
+   "points": [
+    [
+     -70.43,
+     -25.38
+    ],
+    [
+     -70.55,
+     -25.85
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à un léger gel, environ −2 °C pour de courtes périodes, si le sol est sec.",
+   "hiver": "Strictement sec en hiver ; repos dans un endroit frais, minimum de 5 à 10 °C.",
+   "eau": "Léger mais régulier en été, en laissant le substrat sécher entre deux arrosages ; ne pas trop arroser, sensible à la pourriture.",
+   "sol": "Mélange minéral très grossier ; un compost trop riche l’allonge.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Plein soleil ou ombre légère ; une ombre légère peut aider aux journées les plus chaudes. Bronze en forte lumière, ce qui favorise floraison et épines.",
+   "multi": "Semis (germination en 7 à 14 jours à 21–27 °C au printemps) ; greffage parfois utilisé pour accélérer la croissance.",
+   "plus": "Racine pivotante, sensible à l’excès d’eau ; bonne aération indispensable ; pot à bon drainage. Croissance lente."
+  },
+  "synonymes": "Echinocactus taltalensis Werderm. ; Copiapoa humilis var. taltalensis (Werderm.) A.E.Hoffm.",
+  "classement": "Sous-espèce desertorum (F.Ritter) Charles 2005 rattachée à l’espèce.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Copiapoa taltalensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1391/Copiapoa_taltalensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
