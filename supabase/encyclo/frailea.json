@@ -256,5 +256,312 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Frailea",
+  "nom": "chiquitana",
+  "auteur": "Cárdenas 1951",
+  "ex_genre": "",
+  "couleur": "#f2e27a",
+  "badges": [
+   "Bolivie",
+   "Fleur jaune"
+  ],
+  "resume": "Petit cactus déprimé-sphérique, qui pousse profondément enfoncé dans le sol. Contrairement à la plupart des Frailea, il ne produit pas de fleurs cléistogames.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire le plus souvent, rarement à rejets ; tige déprimée-sphérique à sphérique, 2,5 à 3,5(–4) cm de diamètre, 2 à 3 cm de haut (davantage en culture)"
+   ],
+   [
+    "Côtes",
+    "(14–)18 à 24(–31), très basses, coupées en tubercules obtus de 2 à 3 mm de diamètre"
+   ],
+   [
+    "Épines",
+    "Peu ou pas entrelacées, jusqu’à 3 mm ; centrales absentes ou 1 à 3 brun foncé ; radiales (4–)5 à 8(–12), en peigne, blanchâtres, appliquées"
+   ],
+   [
+    "Fleur",
+    "Apicale, diurne, en entonnoir à cloche, jaune clair à jaune soufre, 2,2 à 2,5(–4) cm de large ; boutons à laine brun clair"
+   ],
+   [
+    "Fruit",
+    "Sec, indéhiscent, à écailles et soies qui se détachent facilement, jusqu’à 10 mm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chiquitos et province de Cordillera, département de Santa Cruz (Bolivie)",
+   "altitude": "150 à 900 m",
+   "milieu": "Inselbergs, sur roches plates, seulement dans des zones ombragées et boisées ; sol fin, sablo-limoneux et perméable ; pluviométrie supérieure à 1000 mm par an",
+   "points": [
+    [
+     -60.75,
+     -17.82
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Minimum de 5 à 10 °C ; quelques degrés sous 0 °C ne sont pas dangereux si la plante est restée au sec avant et pendant le froid.",
+   "hiver": "Au sec dès que la température baisse en octobre, totalement sec en hiver entre 5 et 15 °C ; pourrit en repos s’il reste humide, et pas d’humidité atmosphérique élevée.",
+   "eau": "Arrosages parcimonieux de mars à octobre, seulement quand le terrain environnant est sec ; les racines fines et fibreuses craignent l’humidité.",
+   "sol": "Substrat minéral très perméable, avec peu de matière organique (tourbe, humus) ; un compost trop riche la fait trop s’allonger.",
+   "engrais": "Engrais pauvre en azote au printemps et en été ; la potasse aide à garder la plante compacte et saine.",
+   "expo": "De l’ombre légère au plein soleil ; à l’ombre légère, la couleur devient plus riche et plus foncée.",
+   "multi": "Semis à partir de graines fraîches, ou greffage (rare) ; les jeunes semis craignent la forte lumière et la sécheresse.",
+   "plus": [
+    "Espèce à croissance estivale, relativement facile à cultiver.",
+    "Espèce de courte durée de vie : rarement plus de 10 à 15 ans en culture, elle se ressème au pied de la mère.",
+    "Excellente plante de pot, qui reste petite."
+   ]
+  },
+  "synonymes": "Astrophytum chiquitanum (Cárdenas) Halda & Malina",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Frailea chiquitana",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3603/Frailea_chiquitana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Frailea",
+  "nom": "phaeodisca",
+  "auteur": "(Speg.) Y.Itô 1957",
+  "ex_genre": "",
+  "couleur": "#f2e27a",
+  "badges": [
+   "Brésil et Uruguay",
+   "Fleur jaune soufre"
+  ],
+  "resume": "Frailea en forme de disque, qui pousse profondément enfoncé dans le sol. Le genre est cléistogame : la plante peut produire des graines sans ouverture de la fleur.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire (sauf si endommagée), en disque à globuleux aplati, 1,5 à 3 cm de haut ; 1,5 à 5,5(–7) cm de diamètre, gris-vert pâle à foncé, ou brun foncé"
+   ],
+   [
+    "Côtes",
+    "22 à 26(–30), entièrement plates ou divisées en tubercules très bas, reconnaissables seulement à une ligne verticale sombre marquant chaque sinus"
+   ],
+   [
+    "Aréoles",
+    "Allongées, feutrées de violet-noir à brun-noir"
+   ],
+   [
+    "Épines",
+    "Nombreuses, sans distinction entre centrales et radiales ; centrales généralement absentes ; radiales 6 à 14, petites, en peigne, non entrelacées, de 1 à 2,5(–4) mm, blanc vitreux à base brun-noir, complètement appliquées"
+   ],
+   [
+    "Fleur",
+    "Jaune soufre ou plus pâle, tépales acuminés, 2,2 à 4 cm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Brésil (Rio Grande do Sul) et Uruguay (Tacuarembó)",
+   "altitude": "Jusqu’à 300 m",
+   "milieu": "Affleurements rocheux et terrains pierreux des prairies de la pampa",
+   "points": [
+    [
+     -55.98,
+     -31.73
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Minimum de 5 à 10 °C ; quelques degrés sous 0 °C ne sont pas dangereux si la plante est restée au sec avant et pendant le froid.",
+   "hiver": "Au sec dès que la température baisse en octobre, totalement sec en hiver entre 5 et 15 °C ; pourrit en repos s’il reste humide, et pas d’humidité atmosphérique élevée.",
+   "eau": "Arrosages parcimonieux de mars à octobre, seulement quand le terrain environnant est sec ; les racines fines et fibreuses craignent l’humidité.",
+   "sol": "Substrat minéral très perméable, avec peu de matière organique (tourbe, humus) ; un compost trop riche la fait trop s’allonger.",
+   "engrais": "Engrais pauvre en azote au printemps et en été ; la potasse aide à garder la plante compacte et saine.",
+   "expo": "De l’ombre légère au plein soleil ; à l’ombre légère, la couleur devient plus riche et plus foncée.",
+   "multi": "Semis à partir de graines fraîches, ou greffage (rare) ; les jeunes semis craignent la forte lumière et la sécheresse.",
+   "plus": [
+    "Espèce à croissance estivale, relativement facile à cultiver ; en culture, la plante se rétracte complètement sous terre pendant la saison sèche.",
+    "Espèce de courte durée de vie : rarement plus de 10 à 15 ans en culture, elle se ressème au pied de la mère.",
+    "Excellente plante de pot, qui reste petite."
+   ]
+  },
+  "synonymes": "Astrophytum phaeodiscum (Speg.) Halda & Malina ; Echinocactus pygmaeus var. phaeodiscus Speg. ; Frailea pygmaea var. phaeodisca (Speg.) Y.Itô",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Frailea phaeodisca",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3669/Frailea_phaeodisca"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Frailea",
+  "nom": "pumila",
+  "auteur": "(Lem.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f5d63d",
+  "badges": [
+   "Pampa sud-américaine",
+   "Fleur jaune"
+  ],
+  "resume": "L’une des plus grosses espèces globuleuses du genre, cespiteuse, jusqu’à 5 cm de diamètre. Les Frailea produisent souvent de petits fruits secs sans fleurir, mais cette espèce peut donner des fleurs qui s’ouvrent normalement.",
+  "botanique": [
+   [
+    "Port",
+    "Cespiteuse, en touffes à partir de la base ; corps sous-globuleux, aplati et ombiliqué au sommet, 2 à 5 cm de diamètre pour 2 cm de haut, vert profond, parfois rougeâtre"
+   ],
+   [
+    "Côtes",
+    "13 à 20, plates, plus nettes que chez les espèces voisines, plus ou moins tuberculées"
+   ],
+   [
+    "Aréoles",
+    "Petites, presque circulaires, à feutre blanchâtre"
+   ],
+   [
+    "Épines",
+    "Toutes pubescentes, 1 à 5 mm, brun jaunâtre ; 9 à 14 radiales sétacées, plus ou moins appliquées ; 1 à 2(–3) centrales dressées"
+   ],
+   [
+    "Fleur",
+    "Jaune, environ 2 cm de long ; aisselles des écailles de l’ovaire et tube floral laineux et hérissé de soies"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (Entre Ríos), Brésil (Rio Grande do Sul), Paraguay (Paraguarí) et Uruguay (Salto, Tacuarembó, Rivera et Artigas)",
+   "altitude": "20 à 300 m",
+   "milieu": "Pampa, sur affleurements rocheux, terrains pierreux et lits de ruisseaux rocheux, ou sur plates-formes rocheuses soumises à des inondations saisonnières",
+   "points": [
+    [
+     -57.96,
+     -31.38
+    ],
+    [
+     -55.98,
+     -31.73
+    ],
+    [
+     -55.55,
+     -30.9
+    ],
+    [
+     -56.47,
+     -30.4
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Minimum de 5 à 10 °C ; quelques degrés sous 0 °C ne sont pas dangereux si la plante est restée au sec avant et pendant le froid.",
+   "hiver": "Au sec dès que la température baisse en octobre, totalement sec en hiver entre 5 et 15 °C ; pourrit en repos s’il reste humide, et pas d’humidité atmosphérique élevée.",
+   "eau": "Arrosages parcimonieux de mars à octobre, seulement quand le terrain environnant est sec ; les racines fines et fibreuses craignent l’humidité.",
+   "sol": "Substrat minéral très perméable, avec peu de matière organique (tourbe, humus) ; un compost trop riche la fait trop s’allonger.",
+   "engrais": "Engrais à faible teneur en azote au printemps et en été ; la potasse maintient la plante compacte et saine.",
+   "expo": "De l’ombre légère au plein soleil ; à l’ombre légère, la couleur devient plus riche et plus foncée.",
+   "multi": "Semis à partir de graines fraîches, ou greffage (rare) ; les jeunes semis craignent la forte lumière et la sécheresse.",
+   "plus": [
+    "Espèce à croissance estivale, relativement facile à cultiver ; en culture, la plante se rétracte complètement sous terre pendant la saison sèche.",
+    "Espèce de courte durée de vie : rarement plus de 10 à 15 ans en culture, elle se ressème au pied de la mère.",
+    "Excellente plante de pot, qui reste petite."
+   ]
+  },
+  "synonymes": "Echinocactus pumilus Lem. ; Astrophytum pumilum (Lem.) Halda & Malina",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Frailea pumila",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2188/Frailea_pumila"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Frailea",
+  "nom": "pygmaea",
+  "auteur": "(Spegazzini) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f5efa6",
+  "badges": [
+   "Uruguay",
+   "Fleur jaune pâle"
+  ],
+  "resume": "Très petit cactus qui vit à demi enterré. Ses fleurs jaune pâle ne s’ouvrent que par forte chaleur, si elles s’ouvrent : la fleur produit souvent des graines sans s’ouvrir.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire sauf si endommagé ; corps aplati, vert clair à vert terne, déprimé au sommet, à base turbinée, 1 à 3 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "13 à 21, assez plates, divisées par des dépressions transversales en minuscules tubercules, plus visibles quand le corps est déshydraté"
+   ],
+   [
+    "Épines",
+    "6 à 10 radiales fines, courtes, sétacées, vitreuses, blanches, de 1 à 4 mm, appliquées ; une ou deux petites centrales, rares, droites ou légèrement courbées"
+   ],
+   [
+    "Fleur",
+    "Naissant du sommet dans un bouton très laineux, souvent cléistogame, 2 à 2,5 cm, jusqu’à 3 cm de diamètre, jaune pâle ; extérieur couvert d’un duvet blanchâtre à rosé"
+   ],
+   [
+    "Floraison",
+    "Pleine chaleur de l’été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Marginale en Argentine (Entre Ríos) et au Brésil (Rio Grande do Sul), présente dans tout l’Uruguay",
+   "altitude": "0 à 400 m",
+   "milieu": "Fentes des affleurements rocheux, entre les galets proches de ces affleurements, ou zones herbeuses et graveleuses à sol mince",
+   "points": []
+  },
+  "culture": {
+   "froid": "Minimum de 5 à 10 °C ; quelques degrés sous 0 °C ne sont pas dangereux si la plante est restée au sec avant et pendant le froid.",
+   "hiver": "Au sec dès que la température baisse en octobre, totalement sec en hiver entre 5 et 15 °C ; pourrit en repos s’il reste humide, et pas d’humidité atmosphérique élevée.",
+   "eau": "Arrosages parcimonieux de mars à octobre, seulement quand le terrain environnant est sec ; les racines fines et fibreuses craignent l’humidité.",
+   "sol": "Substrat minéral très perméable, avec peu de matière organique (tourbe, humus) ; un compost trop riche la fait trop s’allonger.",
+   "engrais": "Engrais à faible teneur en azote au printemps et en été ; la potasse maintient la plante compacte et saine.",
+   "expo": "De l’ombre légère au plein soleil ; à l’ombre légère, la couleur devient plus riche et plus foncée.",
+   "multi": "Semis à partir de graines fraîches, ou greffage (rare) ; les jeunes semis craignent la forte lumière et la sécheresse.",
+   "plus": [
+    "Espèce à croissance estivale, relativement facile à cultiver ; en culture, la plante se rétracte complètement sous terre pendant la saison sèche.",
+    "Espèce de courte durée de vie : rarement plus de 10 à 15 ans en culture, elle se ressème au pied de la mère.",
+    "Excellente plante de pot, qui reste petite."
+   ]
+  },
+  "synonymes": "Astrophytum pygmaeum (Speg.) Halda & Malina",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Frailea pygmaea",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3317/Frailea_pygmaea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

@@ -1,0 +1,88 @@
+[
+ {
+  "genre": "Hamatocactus",
+  "nom": "setispinus",
+  "auteur": "(Engelm.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f0d040",
+  "badges": [
+   "Texas et nord du Mexique",
+   "Fleur jaune"
+  ],
+  "resume": "Cactus globuleux puis cylindroïde, à côtes obliques ou tordues. Il produit en été et en automne de grandes fleurs soyeuses, jaunes à centre rouge profond.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, rarement 2 à 3 rameaux près de la base, parfois en grands groupes ; 7 à 15(–30) cm de haut, 5 à 9 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "12 à 15, plus ou moins obliques ou tordues, minces, hautes, ondulées au bord, non tuberculées ; 1 à 2 mm de large, 14 à 18 mm de haut"
+   ],
+   [
+    "Aréoles",
+    "5 à 9 mm de long, 2 à 3 mm de large, espacées de 20 mm, avec nectaires extrafloraux"
+   ],
+   [
+    "Épines",
+    "Radiales 9 à 17, fines, droites, blanches ou brunâtres, 9 à 24 mm ; centrales 1 à 3, plus longues que les radiales, dont une dressée et crochue, jaune-blanc à rouge, 16 à 27 mm"
+   ],
+   [
+    "Fleur",
+    "Radiale, 4 à 5(–7) cm de long, 3 à 4 cm de diamètre, jaune, à centre rouge profond ; floraison de l’été à l’automne"
+   ],
+   [
+    "Fruit",
+    "Rond à ovoïde, rouge à pulpe blanche, 8 à 15 mm de long, 10 à 14 mm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Texas (comtés de Cameron, Hidalgo et Starr) et nord du Mexique (Coahuila, Nuevo León et Tamaulipas)",
+   "altitude": "Du niveau de la mer à 550 m",
+   "milieu": "Fourrés épineux et broussailles à mesquite des basses terres côtières",
+   "points": [
+    [
+     -97.5,
+     25.9
+    ],
+    [
+     -98.23,
+     26.2
+    ],
+    [
+     -98.82,
+     26.38
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Rusticité d’environ −12 à −7 °C selon l’origine.",
+   "hiver": "Totalement sec à 5 °C en hiver, ce qui aide à garder la plante saine.",
+   "eau": "Beaucoup d’eau pendant la croissance estivale, environ une fois par semaine ; éviter de mouiller le corps en plein soleil, qui peut brûler, cicatriser ou se couvrir d’infections fongiques.",
+   "sol": "Terre riche et bien drainée ; un mélange poreux pour cactus, sans trop d’humus.",
+   "engrais": "Engrais pendant le cycle de croissance estivale.",
+   "expo": "Plein soleil toute l’année ; mieux avec un peu d’ombre légère en été.",
+   "multi": "Semis au printemps ou en été, graines en surface d’un sol bien drainé, recouvertes de quartz fin, sous verre ; les boutures de tige, laissées sécher quelques jours, s’enracinent aussi.",
+   "plus": [
+    "Espèce facile, qui demande peu de soins une fois à taille de floraison.",
+    "Une fumagine peut se former sur les sécrétions sucrées près des aréoles."
+   ]
+  },
+  "synonymes": "Echinocactus setispinus Engelm. ; Ferocactus setispinus (Engelm.) L.D.Benson",
+  "classement": "Pour certains auteurs, Thelocactus setispinus. Taxon très variable, à au moins 30 synonymes scientifiques, aucun reconnu.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Hamatocactus setispinus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3446/Hamatocactus_setispinus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
