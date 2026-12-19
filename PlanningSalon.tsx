@@ -18,6 +18,7 @@ const ORANGE = "#d9a441"
 // ---------- dates et heures ----------
 const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+const MOIS_C = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 const dt = (d: string) => new Date(d + "T12:00:00")
 export const jourFr = (d: string, annee = false) => { const x = dt(d); const s = `${JOURS[x.getDay()]} ${x.getDate()} ${MOIS[x.getMonth()]}${annee ? " " + x.getFullYear() : ""}`; return s.charAt(0).toUpperCase() + s.slice(1) }
 export const heure = (t: string) => { const [h, m] = String(t).split(":"); return `${Number(h)} h${m && m !== "00" ? " " + m : ""}` }
@@ -560,6 +561,7 @@ export function RetroplanningAdmin({ client, etroit }: { client: any; etroit: bo
     const [msg, setMsg] = React.useState<{ t: string; err: boolean } | null>(null)
     const [neuf, setNeuf] = React.useState<any>({ titre: "", semaines_avant: 4, responsable: "", cle: false })
     const [masquerFaits, setMasquerFaits] = React.useState(false)
+    const [edite, setEdite] = React.useState<string | null>(null)
     const recharger = React.useCallback(async () => {
         const r = await client.from("salon_reglages").select("*").order("edition", { ascending: false }).limit(1)
         if (r.error) return setMsg({ t: r.error.message, err: true })
@@ -592,6 +594,9 @@ export function RetroplanningAdmin({ client, etroit }: { client: any; etroit: bo
     const cles = l.filter((t) => t.cle && !t.fait).length
     const retards = l.filter((t) => etat(t) === "retard").length
     const vis = masquerFaits ? l.filter((t) => !t.fait) : l
+    // tâches rangées par urgence : en retard, sous 15 jours, plus tard, faites (dans l'ordre des dates)
+    const groupe = (t: any) => (t.fait ? "fait" : etat(t) || "plus")
+    const GROUPES: [string, string, string][] = [["retard", "En retard", "à traiter en premier"], ["bientot", "Dans les 15 jours", ""], ["plus", "Plus tard", ""], ["fait", "Faites", ""]]
     return (
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
             <div style={box}>
@@ -606,29 +611,50 @@ export function RetroplanningAdmin({ client, etroit }: { client: any; etroit: bo
                 </div>
                 {msg && <p style={{ margin: "12px 0 0", color: msg.err ? `var(--ct-C-danger, ${C.danger})` : `var(--ct-C-accent, ${C.accent})`, fontSize: 14 }}>{msg.t}</p>}
             </div>
-            <div style={box}>
-                {vis.length === 0 && <p style={discret}>Aucune tâche.</p>}
-                {vis.map((t) => {
-                    const e = ech(t), s = etat(t)
-                    return (
-                        <div key={t.id} style={{ display: "flex", flexWrap: etroit ? "wrap" : "nowrap", gap: "6px 10px", alignItems: "center", padding: "10px 0 10px 10px", borderTop: `1px solid var(--cl-C-line, ${C.line})`, borderLeft: `3px solid ${COUL[s] || "transparent"}` }}>
-                            <div style={{ display: "flex", gap: 10, alignItems: "center", flex: etroit ? "1 1 100%" : "1 1 auto", minWidth: 0 }}>
-                                <input type="checkbox" checked={!!t.fait} title="Fait" onChange={(x) => maj(t, { fait: x.target.checked, fait_le: x.target.checked ? new Date().toISOString() : null })} style={{ width: 18, height: 18, flex: "none", accentColor: `var(--cb-C-accent, ${C.accent})` }} />
-                                <div style={{ minWidth: 0, flex: "1 1 auto" }}>
-                                    <textarea rows={etroit ? 2 : 1} style={{ ...champ, resize: "none", border: "1px solid transparent", background: "transparent", padding: "4px 6px", lineHeight: 1.35, fontWeight: t.cle ? 700 : 400, textDecoration: t.fait ? "line-through" : "none", opacity: t.fait ? 0.6 : 1 }} defaultValue={t.titre} onBlur={(x) => x.target.value.trim() !== t.titre && x.target.value.trim().length > 1 && maj(t, { titre: x.target.value.trim() })} />
-                                    <div style={{ fontSize: 12.5, color: COUL[s] || `var(--ct-C-mute, ${C.mute})`, paddingLeft: 6 }}>{e ? `${t.semaines_avant >= 0 ? "avant le" : "le"} ${jourFr(e, true).toLowerCase()}` : `${t.semaines_avant} sem. avant`}{s === "retard" ? " · en retard" : s === "bientot" ? " · bientôt" : ""}{t.cle ? " · étape clé" : ""}</div>
-                                </div>
-                            </div>
-                            <div style={{ display: "flex", gap: 10, alignItems: "center", flex: etroit ? "1 1 100%" : "none", marginLeft: etroit ? 28 : 0, flexWrap: "wrap", minWidth: 0 }}>
-                                <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})` }}><input style={{ ...champ, width: 58, padding: "5px 6px" }} type="number" min={-12} max={104} defaultValue={t.semaines_avant} onBlur={(x) => Number(x.target.value) !== t.semaines_avant && maj(t, { semaines_avant: Number(x.target.value) || 0 })} />sem. avant</label>
-                                <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13, cursor: "pointer", color: t.cle ? ORANGE : `var(--ct-C-mute, ${C.mute})` }} title="Étape clé"><input type="checkbox" checked={!!t.cle} onChange={(x) => maj(t, { cle: x.target.checked })} style={{ accentColor: ORANGE }} />clé</label>
-                                <input style={{ ...champ, padding: "5px 8px", width: etroit ? 120 : 130 }} defaultValue={t.responsable || ""} placeholder="Responsable" onBlur={(x) => (x.target.value || null) !== (t.responsable || null) && maj(t, { responsable: x.target.value || null })} />
-                                <button style={petit(true)} title="Supprimer" onClick={() => supprimer(t)}>×</button>
-                            </div>
+            {vis.length === 0 && <div style={box}><p style={discret}>Aucune tâche.</p></div>}
+            {GROUPES.map(([cle, nomG, aide]) => {
+                const lg = vis.filter((t) => groupe(t) === cle)
+                if (!lg.length) return null
+                const coul = cle === "retard" ? C.danger : cle === "bientot" ? ORANGE : cle === "fait" ? C.accent : C.mute
+                return (
+                    <div key={cle} style={box}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
+                            <h4 style={{ ...titre2, fontSize: 19, margin: 0, color: cle === "plus" ? undefined : coul }}>{nomG} <span style={{ fontFamily: font.fontFamily, fontSize: 14, fontWeight: 400, color: `var(--ct-C-mute, ${C.mute})` }}>· {lg.length}</span></h4>
+                            {aide && <span style={{ ...discret, fontSize: 13 }}>{aide}</span>}
                         </div>
-                    )
-                })}
-            </div>
+                        {lg.map((t) => {
+                            const e = ech(t), st = etat(t), ouvert = edite === t.id
+                            const j = e ? Math.round((dt(e).getTime() - dt(auj).getTime()) / 864e5) : null
+                            const quand = j === null ? `${t.semaines_avant} sem. avant` : t.fait ? "" : j < 0 ? `${-j} jour${j < -1 ? "s" : ""} de retard` : j === 0 ? "aujourd’hui" : `dans ${j} jour${j > 1 ? "s" : ""}`
+                            return (
+                                <div key={t.id} style={{ borderTop: `1px solid var(--cl-C-line, ${C.line})` }}>
+                                    <div style={{ display: "grid", gridTemplateColumns: etroit ? "22px 64px minmax(0,1fr)" : "24px 86px minmax(0,1fr) auto", gap: etroit ? "4px 10px" : "4px 14px", alignItems: "center", padding: "11px 0" }}>
+                                        <input type="checkbox" checked={!!t.fait} title="Fait" aria-label={`Fait : ${t.titre}`} onChange={(x) => maj(t, { fait: x.target.checked, fait_le: x.target.checked ? new Date().toISOString() : null })} style={{ width: 18, height: 18, accentColor: `var(--cb-C-accent, ${C.accent})` }} />
+                                        <div style={{ lineHeight: 1.15, color: COUL[st] || `var(--ct-C-txt, ${C.txt})`, opacity: t.fait ? 0.6 : 1 }}>
+                                            {e ? <><div style={{ fontSize: etroit ? 15.5 : 20, fontWeight: 700, whiteSpace: "nowrap" }}>{dt(e).getDate()} {MOIS_C[dt(e).getMonth()]}</div><div style={{ fontSize: 11.5, color: `var(--ct-C-mute, ${C.mute})` }}>{dt(e).getFullYear()}</div></> : <div style={{ fontSize: 13 }}>—</div>}
+                                        </div>
+                                        <div style={{ minWidth: 0 }}>
+                                            <div style={{ fontSize: 15, fontWeight: t.cle ? 700 : 500, lineHeight: 1.35, textDecoration: t.fait ? "line-through" : "none", opacity: t.fait ? 0.6 : 1 }}>{t.titre}</div>
+                                            <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 8px", alignItems: "center", marginTop: 4, fontSize: 12.5, color: `var(--ct-C-mute, ${C.mute})` }}>
+                                                {quand && <span style={{ color: COUL[st] || undefined, fontWeight: st ? 600 : 400 }}>{quand}</span>}
+                                                {t.cle && <span style={{ border: `1px solid ${ORANGE}`, color: ORANGE, padding: "0 6px", fontSize: 11.5 }}>étape clé</span>}
+                                                {t.responsable && <span style={{ border: `1px solid var(--cl-C-line, ${C.line})`, padding: "0 6px", fontSize: 11.5, color: `var(--ct-C-txt, ${C.txt})` }}>{t.responsable}</span>}
+                                                <span>{t.semaines_avant >= 0 ? `${t.semaines_avant} sem. avant le salon` : `${-t.semaines_avant} sem. après le salon`}</span>
+                                            </div>
+                                        </div>
+                                        <button style={{ ...petit(), gridColumn: etroit ? "3" : "auto", justifySelf: etroit ? "start" : "end" }} onClick={() => setEdite(ouvert ? null : t.id)}>{ouvert ? "Fermer" : "Modifier"}</button>
+                                    </div>
+                                    {ouvert && <div style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr)" : "minmax(0,3fr) 110px minmax(0,1.2fr) auto auto", gap: 10, alignItems: "end", padding: "0 0 14px", marginLeft: etroit ? 0 : 124 }}>
+                                        <div><span style={etiquette}>Tâche</span><input style={champ} defaultValue={t.titre} onBlur={(x) => x.target.value.trim() !== t.titre && x.target.value.trim().length > 1 && maj(t, { titre: x.target.value.trim() })} /></div>
+                                        <div><span style={etiquette}>Sem. avant</span><input style={champ} type="number" min={-12} max={104} defaultValue={t.semaines_avant} onBlur={(x) => Number(x.target.value) !== t.semaines_avant && maj(t, { semaines_avant: Number(x.target.value) || 0 })} /></div>
+                                        <div><span style={etiquette}>Responsable</span><input style={champ} defaultValue={t.responsable || ""} onBlur={(x) => (x.target.value || null) !== (t.responsable || null) && maj(t, { responsable: x.target.value || null })} /></div>
+                                        <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 14, cursor: "pointer", paddingBottom: 9 }}><input type="checkbox" checked={!!t.cle} onChange={(x) => maj(t, { cle: x.target.checked })} style={{ accentColor: ORANGE }} />Étape clé</label>
+                                        <button style={{ ...petit(true), marginBottom: 4 }} onClick={() => supprimer(t)}>Supprimer</button>
+                                    </div>}
+                                </div>)
+                        })}
+                    </div>)
+            })}
             <div style={box}>
                 <h4 style={{ ...titre2, fontSize: 18 }}>Ajouter une tâche</h4>
                 <div style={{ display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr)" : "minmax(0,3fr) 110px minmax(0,1.2fr) auto auto", gap: 10, alignItems: "end", marginTop: 8 }}>
