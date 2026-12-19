@@ -423,10 +423,10 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
         ["CITES", bot?.[4] || ""], ["Difficulté", cul ? DIFF[cul[8]] || "" : ""], ["Floraison", cul?.[7] || ""],
     ].filter(([, v]) => v) as [string, string][]
     const tete = (
-        <div style={{ background: bandeau, borderBottom: `1px solid ${trait}`, padding: etroit ? "20px 16px" : "28px 28px 26px", display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0,1.5fr) minmax(0,1fr)", gap: etroit ? 18 : 32, alignItems: "end" }}>
-            <div>
+        <div style={{ background: bandeau, borderBottom: `1px solid ${trait}`, padding: etroit ? "20px 16px" : "28px 28px 26px", display: "grid", gridTemplateColumns: etroit ? "minmax(0,1fr)" : "minmax(0,1.5fr) minmax(0,1fr)", gap: etroit ? 18 : 32, alignItems: "end" }}>
+            <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: 13, opacity: 0.7, marginBottom: 6 }}><span style={{ color: vert, fontWeight: 500 }}>{g?.c === "Succulentes" ? famille(genre) || "Succulentes" : g?.c}</span>{g?.pays?.length ? ` · ${g.pays.join(", ")}` : ""}</div>
-                <h2 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? 38 : 52, lineHeight: 1.05, margin: 0 }}>{genre}</h2>
+                <h2 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? Math.max(24, Math.min(38, Math.floor(560 / Math.max(genre.length, 1)))) : 52, lineHeight: 1.05, margin: 0, overflowWrap: "break-word" }}>{genre}</h2>
                 {textes[genre]?.long ? <><p style={{ fontSize: 15.5, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "68ch" }}>{textes[genre].long}</p><p style={{ fontSize: 11.5, opacity: 0.6, margin: "6px 0 0" }}>{textes[genre].src || "D’après Lodé, Taxonomie des Cactaceae (texte de l’ACS)."}</p></> : g?.note ? <p style={{ fontSize: 16, lineHeight: 1.6, margin: "12px 0 0", maxWidth: "62ch" }}>{g.note}</p> : null}
             </div>
             {faits.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", border: `1px solid ${trait}`, background: fondFiche }}>
