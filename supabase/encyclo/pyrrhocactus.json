@@ -1,0 +1,139 @@
+[
+ {
+  "genre": "Pyrrhocactus",
+  "nom": "bulbocalyx",
+  "auteur": "(Werderm.) Backeb.",
+  "ex_genre": "",
+  "couleur": "#E6D36B",
+  "badges": [
+   "Argentine (La Rioja, San Juan, San Luis)",
+   "Apex à épines rousses"
+  ],
+  "resume": "Cactus solitaire globuleux, à sommet couvert d'épines épaisses et recourbées couleur rouille. Endémique de l'ouest argentin, où il est relativement abondant.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à sous-globuleuse, puis cylindrique courte, gris vert, jusqu'à 12 cm de diamètre et 50 cm de haut"
+   ],
+   [
+    "Côtes",
+    "12 à 13 (–17), renflées sous les aréoles"
+   ],
+   [
+    "Épines",
+    "Centrales 1 à 4, environ 2,5 cm, rousses ou corne ; radiales 7 à 12, 1,5 à 2 cm"
+   ],
+   [
+    "Fleur",
+    "Subapicale, urcéolée, 2,5 à 5 cm de diamètre, paille à jaune ou jaune-vert avec gorge rouge"
+   ],
+   [
+    "Fruit",
+    "Petit, presque sphérique, sec, vert, se désagrégeant à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (La Rioja, San Juan, San Luis)",
+   "altitude": "500 à 1 500 (–2 400) m",
+   "milieu": "Broussailles du monte et forêt chaquéenne, sols rocheux peu profonds",
+   "points": []
+  },
+  "culture": {
+   "froid": "Aime la chaleur ; minimum hivernal recommandé de 5 °C, les plantes bien sèches supportent des nuits sous 0 °C",
+   "hiver": "Sec complet en hiver, surtout sous 10 °C la nuit",
+   "expo": "Très ensoleillé ; supporte une ombre légère mais se déforme",
+   "eau": "Arrosage parcimonieux ; très sensible à la pourriture, surtout après rempotage",
+   "sol": "Substrat minéral sableux-graveleux, drainage très bon",
+   "engrais": "Une fois en saison de croissance, engrais riche en potasse et faiblement azoté, à moitié dose",
+   "multi": "Semis au printemps ou greffage",
+   "plus": [
+    "Bonne ventilation indispensable ; la plupart des problèmes viennent d'un excès d'eau"
+   ]
+  },
+  "synonymes": "Eriosyce bulbocalyx ; Echinocactus bulbocalyx ; Neoporteria bulbocalyx",
+  "classement": "Pour certains auteurs, Eriosyce bulbocalyx",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pyrrhocactus bulbocalyx",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1820/Pyrrhocactus_bulbocalyx"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pyrrhocactus",
+  "nom": "strausianus",
+  "auteur": "(K.Schum.) A.Berger",
+  "ex_genre": "",
+  "couleur": "#D9B26B",
+  "badges": [
+   "Argentine (La Pampa, San Juan, La Rioja, Neuquén, Río Negro, Mendoza)",
+   "Épines très fortes"
+  ],
+  "resume": "Cactus solitaire ou formant lentement des touffes, aux épines très fortes, fleurissant au sommet. Commun et abondant en Argentine.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à cylindrique en vieillissant, jusqu'à 20 cm de haut et 8 à 15 cm de large, vert foncé à vert olive"
+   ],
+   [
+    "Côtes",
+    "12 à 14 chez les adultes, obtuses et un peu entaillées"
+   ],
+   [
+    "Épines",
+    "Radiales 8 à 14, 25 à 30 mm, noir grisâtre à corne foncée ; centrales 1 à 8, 30 à 40 mm"
+   ],
+   [
+    "Fleur",
+    "3 à 4 cm de long, 3,5 à 5 cm de diamètre, en entonnoir, paille à ambre jaune sale"
+   ],
+   [
+    "Fruit",
+    "7 à 10 mm, ovoïde, verdâtre, s'ouvrant par un pore basal"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (La Pampa, San Juan, La Rioja, Neuquén, Río Negro, Mendoza)",
+   "altitude": "500 à 3 000 m",
+   "milieu": "Broussailles du monte et prairies d'altitude, sols rocheux ou sableux",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à environ –12 °C si la plante est sèche ; mieux vaut éviter le gel",
+   "hiver": "Sec, minimum de 0 °C",
+   "expo": "Supporte un soleil très vif, qui favorise floraison et épines",
+   "eau": "Modéré en été ; très sensible à la pourriture",
+   "sol": "Substrat minéral très poreux ; trop riche, la plante s'allonge",
+   "engrais": "Riche en potasse en été",
+   "multi": "Graines ou greffage ; les graines germent très difficilement",
+   "plus": [
+    "Rempoter tous les deux ans ; besoin de beaucoup de place pour les racines",
+    "Très longévif, croissance lente"
+   ]
+  },
+  "synonymes": "Eriosyce strausiana ; Cereus catamarcensis ; Echinocactus strausianus ; Malacocarpus straussianus ; Neoporteria strausiana",
+  "classement": "Pour certains auteurs, Eriosyce strausiana",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pyrrhocactus strausianus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/25/Pyrrhocactus_strausianus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

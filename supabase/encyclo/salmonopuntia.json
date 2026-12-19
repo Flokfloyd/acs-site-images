@@ -1,0 +1,70 @@
+[
+ {
+  "genre": "Salmonopuntia",
+  "nom": "salmiana",
+  "auteur": "(Pfeiff.) P.V.Heath",
+  "ex_genre": "",
+  "couleur": "#F2D200",
+  "badges": [
+   "Paraguay, Bolivie, nord de l'Argentine",
+   "Fruits stériles écarlates"
+  ],
+  "resume": "Opuntia arbustif et ramifié, aux articles bleu vert souvent pourprés et aux grandes fleurs jaunes. Il fleurit même en intérieur ; ses fruits stériles peuvent former de nouvelles plantes.",
+  "botanique": [
+   [
+    "Articles",
+    "Faibles, cylindriques, jusqu'à 25 cm de long et 1,5 cm de diamètre ou moins, bleu vert profond souvent pourpre, non tuberculés"
+   ],
+   [
+    "Aréoles",
+    "Petites, avec de la laine, des glochides jaunes et des épines"
+   ],
+   [
+    "Épines",
+    "Parfois absentes, souvent plusieurs, blanches, jusqu'à 1,5 cm ou moins"
+   ],
+   [
+    "Fleur",
+    "2 à 3,5 cm de large, disposées le long des articles ; boutons roses à écarlates ; pétales jaune pâle à blancs, parfois teintés de rose"
+   ],
+   [
+    "Fruit",
+    "Stérile, en massue, écarlate, presque sans épines, capable de s'enraciner"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Paraguay (départements de Boquerón et Alto Paraguay), Bolivie, nord de l'Argentine",
+   "altitude": "100 à 1 500 m",
+   "milieu": "Bordure de la forêt chaquéenne sèche, sols alcalins et zones rocheuses des Sierras Pampeanas ; envahissant dans de nombreuses zones",
+   "points": []
+  },
+  "culture": {
+   "froid": "Semi-rustique ; ne pas exposer en dessous de –4 °C, mieux vaut ne pas descendre sous –5 °C ; éviter le gel en air humide",
+   "hiver": "Sec en hiver ; ne pas arroser par temps couvert, humide ou froid",
+   "expo": "Plein soleil ou ombre de l'après-midi en extérieur ; en intérieur, lumière vive avec un peu de soleil direct",
+   "eau": "En été, arrosage régulier en laissant le substrat sécher complètement entre deux arrosages ; ne pas trop arroser",
+   "sol": "Substrat très drainant, sableux ou graveleux",
+   "multi": "Division de raquettes ou boutures ; ne se reproduit pas par graines",
+   "plus": [
+    "Ne pas laisser en pot, qui limite sa croissance ; planter en pleine terre en jardin sec",
+    "Manipuler avec précaution : les glochides à la base des épines sont très gênants, des gants sont conseillés"
+   ]
+  },
+  "synonymes": "Austrocylindropuntia salmiana ; Cylindropuntia salmiana ; Opuntia salmiana ; Platyopuntia salmiana",
+  "classement": "Pour certains auteurs, Austrocylindropuntia salmiana",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Salmonopuntia salmiana",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4033/Salmonopuntia_salmiana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -161,5 +161,293 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Sclerocactus",
+  "nom": "brevihamatus",
+  "auteur": "(Engelm.) D.R.Hunt",
+  "ex_genre": "",
+  "couleur": "#A8B890",
+  "badges": [
+   "Sud du Texas (plateau d'Edwards)",
+   "Petit cactus enfoui dans le sol"
+  ],
+  "resume": "Petit cactus solitaire à racine pivotante courte, enfoui dans le sol, au corps vert foncé à vert gris. Il vit plus de 10 ans, les grands individus pouvant atteindre au moins 50 ans.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse, aplatie, hémisphérique ou obovoïde, 3 à 5 (–15) cm de haut et 1 à 8 (–15) cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "10 à 12, complètement divisées en tubercules"
+   ],
+   [
+    "Épines centrales",
+    "1 à 5 (souvent 4), blanchâtres ou jaunâtres, parfois à pointe rouge ; la centrale inférieure horizontale, aplatie, souvent recourbée, 22 à 30 (–45) mm"
+   ],
+   [
+    "Épines radiales",
+    "7 à 9 (–14), blanches ou grisâtres, droites, 10 à 20 mm"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, 2,5 à 3 cm de long, verdâtre à crème, à reflets pourpres, fin de l'hiver ou début du printemps"
+   ],
+   [
+    "Fruit",
+    "Ovoïde allongé, 15 à 30 mm, vert rosé"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis (sud du Texas : plateau d'Edwards)",
+   "altitude": "300 à 1 300 m",
+   "milieu": "Plaines graveleuses et collines rocheuses, sol peu profond et argileux sur calcaire, légèrement alcalin ; sous graminées et chênes et genévriers épars",
+   "points": []
+  },
+  "culture": {
+   "froid": "Supporte des températures basses, environ –7 °C (–12 °C) ; serre non chauffée idéale",
+   "hiver": "Complètement sec en hiver ou quand les nuits passent sous 10 °C",
+   "expo": "Plein soleil, sinon il s'étiole",
+   "eau": "Arrosage parcimonieux ; très sensible au trop-plein",
+   "sol": "Substrat minéral sablo-graveleux ; grand pot profond, avec un très bon drainage",
+   "engrais": "Une fois en saison de croissance, riche en potasse, à moitié dose",
+   "multi": "Graines difficiles ; greffage souvent utilisé pour accélérer la croissance",
+   "plus": [
+    "Plante rare en culture, réputée difficile sur ses propres racines, mais facile greffée sur un porte-greffe rustique"
+   ]
+  },
+  "synonymes": "Ancistrocactus brevihamatus ; Ancistrocactus scheeri var. brevihamatus ; Echinocactus brevihamatus ; Pediocactus brevihamatus ; Sclerocactus scheeri",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Sclerocactus brevihamatus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/25266/Sclerocactus_brevihamatus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Sclerocactus",
+  "nom": "intertextus",
+  "auteur": "(Engelm.) N.P.Taylor",
+  "ex_genre": "",
+  "couleur": "#E8A0B0",
+  "badges": [
+   "Sud-est de l'Arizona, ouest du Texas, Chihuahua et Sonora",
+   "Épines serrées contre le corps"
+  ],
+  "resume": "Petit cactus globuleux, rarement plus de 15 cm, dont les épines serrées masquent le corps d'une teinte rosée pâle. Fleurs petites, blanches à roses. Rarement cultivé, il est souvent greffé.",
+  "botanique": [
+   [
+    "Tige",
+    "Verte, globuleuse à un peu cylindrique, 5 à 15 cm de long à maturité et 2 à 10 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "11 à 13, un peu aiguës"
+   ],
+   [
+    "Épines centrales",
+    "Environ 4, rigides, 10 à 18 mm, d'abord rouge pourpre puis gris bleuté ou rosé"
+   ],
+   [
+    "Épines radiales",
+    "13 à 25, couchées, 8 à 15 mm, plus pâles que les centrales"
+   ],
+   [
+    "Fleur",
+    "Jusqu'à 20 à la fois au sommet, en entonnoir, 2,3 à 3 cm, rose ou blanc rosé"
+   ],
+   [
+    "Fruit",
+    "Globuleux à ovoïde, 8 à 15 mm, vert puis brunâtre à rougeâtre, toujours dans une masse de laine au sommet"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-est de l'Arizona et ouest du Texas (États-Unis), Chihuahua et Sonora (Mexique)",
+   "altitude": "900 à 2 250 m",
+   "milieu": "Prairies et broussailles xérophiles",
+   "points": []
+  },
+  "culture": {
+   "froid": "Supporte des températures sous zéro, jusqu'à –15 °C ou moins",
+   "hiver": "Complètement sec, sans forte humidité de l'air",
+   "expo": "Plein soleil et très bonne ventilation, surtout en hiver ; vire au bronze en lumière forte",
+   "eau": "Arrosage parcimonieux en végétation ; trop d'eau et d'ombre le fait gonfler",
+   "sol": "Substrat minéral très perméable, très peu de matière organique",
+   "engrais": "Riche en potasse et phosphore, pauvre en azote",
+   "multi": "Graines (germent en 7 à 14 jours à 21–27 °C) ou greffage",
+   "plus": [
+    "Très sensible à la pourriture ; repiquer tous les 2 à 3 ans dans un pot plus petit",
+    "Espèce difficile sur ses propres racines"
+   ]
+  },
+  "synonymes": "Echinomastus intertextus ; Echinocactus intertextus ; Neolloydia intertexta ; Pediocactus intertextus ; Thelocactus intertextus",
+  "classement": "Pour certains auteurs, Echinomastus intertextus",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Sclerocactus intertextus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11306/Sclerocactus_intertextus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Sclerocactus",
+  "nom": "johnsonii",
+  "auteur": "(Parry ex Engelm.) N.P.Taylor",
+  "ex_genre": "",
+  "couleur": "#E0548A",
+  "badges": [
+   "Sud de l'Utah, Nevada, Californie et Arizona (États-Unis)",
+   "Corps presque caché par les épines"
+  ],
+  "resume": "Petit cactus en tonnelet presque entièrement masqué par des épines enchevêtrées. Floraison en printemps, aux fleurs jaunes à magenta ; c'est l'un des plus beaux cactus, rarement cultivé.",
+  "botanique": [
+   [
+    "Tige",
+    "Ovoïde à ellipsoïde-cylindrique, 10 à 25 cm de long et 7 à 15 cm de diamètre, sommet dépourvu d'épines"
+   ],
+   [
+    "Côtes",
+    "(13–)18 à 21, étroites et ondulées"
+   ],
+   [
+    "Épines radiales",
+    "9 à 16 par aréole, étalées, 6 à 19 mm pour la plus courte, 27 à 40 mm pour les plus longues"
+   ],
+   [
+    "Épines centrales",
+    "4 à 9 par aréole, droites ou légèrement courbées, jamais crochues, 27 à 41 mm"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, 4 à 6 cm de long et 4 à 7,5 cm de diamètre, tépales internes jaunes, roses ou magenta à reflets argentés"
+   ],
+   [
+    "Fruit",
+    "Vert puis brun paille, 10 à 18 mm, sphérique à oblong"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis (sud de l'Utah, Nevada, Californie dont la Dead Valley, Arizona)",
+   "altitude": "500 à 1 400 m",
+   "milieu": "Désert de Mojave et lisière du désert de Sonora, collines rocheuses et graveleuses sur sol calcaire",
+   "points": []
+  },
+  "culture": {
+   "froid": "Supporte des températures sous zéro, jusqu'à –15 °C ou moins",
+   "hiver": "Complètement sec",
+   "expo": "Plein soleil et très bonne ventilation, surtout en hiver",
+   "eau": "Arrosage parcimonieux ; les grands individus pourrissent si les conditions ne sont pas bonnes",
+   "sol": "Drainage parfait",
+   "multi": "Graines difficiles (germination faible) ; greffage souvent utilisé pour accélérer la croissance",
+   "plus": [
+    "Très sensible à la pourriture sur ses propres racines ; mieux vaut souvent le greffer sur un porte-greffe rustique"
+   ]
+  },
+  "synonymes": "Echinomastus johnsonii ; Echinocactus johnsonii ; Ferocactus johnsonii ; Neolloydia johnsonii ; Pediocactus johnsonii ; Thelocactus johnsonii",
+  "classement": "Pour certains auteurs, Echinomastus johnsonii",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Sclerocactus johnsonii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/14883/Sclerocactus_johnsonii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Sclerocactus",
+  "nom": "mariposensis",
+  "auteur": "(Hester) N.P.Taylor",
+  "ex_genre": "",
+  "couleur": "#B8C4A8",
+  "badges": [
+   "Coahuila (Mexique) et région de Big Bend (Texas)",
+   "Petit globe bleu vert très épineux"
+  ],
+  "resume": "Petit cactus arrondi, solitaire, densément couvert d'épines pâles, aux fleurs roses regroupées au sommet. Il pousse dans les pentes calcaires arides du désert de Chihuahua. Des prélèvements illégaux existent dans la nature.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à ovoïde, bleu vert, (3–)6 à 10 cm de haut et (3–)4 à 6 cm de diamètre, couverte d'épines"
+   ],
+   [
+    "Côtes",
+    "Peu visibles, environ 21, nettement tuberculées"
+   ],
+   [
+    "Épines radiales",
+    "(19–)23 à 26 (–30), blanchâtres, couchées, 3 à 6 (–11) mm"
+   ],
+   [
+    "Épines centrales",
+    "2 à 4 (–6), dressées ou ascendantes, 15 à 20 mm, blanchâtres puis sombres avec l'âge"
+   ],
+   [
+    "Fleur",
+    "Groupées au sommet, en entonnoir, rose, 2,2 à 2,5 cm de long et 2 à 4 cm de diamètre, s'ouvrant à midi"
+   ],
+   [
+    "Fruit",
+    "Vert clair ou jaunâtre, oblong à globuleux, 12 mm de long et 8 mm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Coahuila (Mexique) et région de Big Bend (Texas, États-Unis)",
+   "altitude": "250 à 1 500 m",
+   "milieu": "Pentes et plaines calcaires arides du désert de Chihuahua, en broussailles à sotol et lechuguilla",
+   "points": []
+  },
+  "culture": {
+   "froid": "Supporte des températures sous zéro, jusqu'à –15 °C ou moins",
+   "hiver": "Complètement sec, sans forte humidité de l'air",
+   "expo": "Plein soleil et très bonne ventilation, surtout en hiver ; vire au bronze en lumière forte",
+   "eau": "Arrosage parcimonieux en végétation ; trop d'eau et d'ombre le fait gonfler",
+   "sol": "Substrat minéral très perméable, très peu de matière organique",
+   "engrais": "Riche en potasse et phosphore, pauvre en azote",
+   "multi": "Graines (germent en 7 à 14 jours à 21–27 °C) ou greffage",
+   "plus": [
+    "Très sensible à la pourriture ; repiquer tous les 2 à 3 ans dans un pot plus petit"
+   ]
+  },
+  "synonymes": "Echinomastus mariposensis ; Neolloydia mariposensis ; Pediocactus mariposensis",
+  "classement": "Pour certains auteurs, Echinomastus mariposensis",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Sclerocactus mariposensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/26085/Sclerocactus_mariposensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

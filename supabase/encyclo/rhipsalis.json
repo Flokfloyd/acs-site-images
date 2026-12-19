@@ -65,11 +65,11 @@
    ]
   },
   "culture": {
-   "froid": "Zones USDA 9b à 11b.",
-   "expo": "Lumière vive indirecte, forte humidité ; arrosage à réduire en hiver."
+   "froid": "Zones USDA 9b à 11b selon NC State Extension.",
+   "expo": "Lumière vive indirecte, forte humidité ; arrosage à réduire en hiver (NC State)."
   },
   "synonymes": "Cassytha baccifera ; Cereus baccifer ; Rhipsalis cassytha",
-  "classement": "UICN : préoccupation mineure. Considérée comme en danger en Floride. Hypothèses d’arrivée dans l’Ancien Monde : oiseaux migrateurs ou navires européens.",
+  "classement": "UICN : Préoccupation mineure (Wikipédia) ; considérée comme en danger en Floride (NC State). Hypothèses d’arrivée dans l’Ancien Monde : oiseaux migrateurs ou navires européens.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -82,6 +82,196 @@
    {
     "t": "NC State Extension – Rhipsalis baccifera",
     "u": "https://plants.ces.ncsu.edu/plants/rhipsalis-baccifera/common-name/mistletoe-cactus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Rhipsalis",
+  "nom": "cereuscula",
+  "auteur": "Haw.",
+  "ex_genre": "",
+  "couleur": "#F5F0E6",
+  "badges": [
+   "Brésil, Bolivie, Argentine, Paraguay, Uruguay",
+   "Tiges fines en pinceaux"
+  ],
+  "resume": "Épiphyte buissonnant, retombant, aux tiges fines cylindriques, en fins rameaux terminaux. Très facile à cultiver, il tolère la négligence.",
+  "botanique": [
+   [
+    "Tiges",
+    "Vert frais, rondes, longues tiges de (7–)10 à 30 (–60) cm, 3 à 4 mm de diamètre, à racines adventives"
+   ],
+   [
+    "Rameaux",
+    "Courts rameaux terminaux, cylindriques, 0,5 à 1,5 cm de long, groupés"
+   ],
+   [
+    "Aréoles",
+    "Rapprochées, 2 à 4 soies transparentes, caduques, jusqu'à 1,5 mm"
+   ],
+   [
+    "Fleur",
+    "En cloche pendante, 8 à 15 mm de long et 10 à 20 mm de diamètre, blanc à rose crème, sans parfum, en hiver-printemps"
+   ],
+   [
+    "Fruit",
+    "Baie blanche (rouge hors du Brésil), 5 à 7 mm, à pulpe très muqueuse"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (nord-est, est et centre-sud, jusqu'à La Paz en Bolivie) ; nord de l'Argentine (Corrientes, Entre Ríos, Misiones), Paraguay, Uruguay",
+   "altitude": "200 à 1 400 m",
+   "milieu": "Épiphyte ou lithophyte, sur troncs ou rochers, en forêt humide ; destruction de l'habitat au nord-est du Brésil",
+   "points": []
+  },
+  "culture": {
+   "froid": "Sensible au gel ; à rentrer en hiver sauf en climat très doux",
+   "hiver": "Nuits d'au moins 5 °C",
+   "expo": "Mi-ombre",
+   "eau": "Abondante en été, mais laisser le substrat sécher un peu entre deux arrosages ; brumisation occasionnelle",
+   "sol": "Substrat riche en matière organique, comme la tourbe ou la sphaigne ; drainage excellent",
+   "multi": "Boutures de tiges",
+   "plus": [
+    "Fleurit abondamment à température élevée et constante ; une température variant entre 4 et 18 °C réduit la floraison",
+    "Les boutons tombent si la plante est déplacée",
+    "Pousse en retombant, ce qui convient aux paniers suspendus"
+   ]
+  },
+  "synonymes": "Erythrorhipsalis cereuscula ; Hariota cereuscula",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Rhipsalis cereuscula",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/32874/Rhipsalis_cereuscula"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Rhipsalis",
+  "nom": "floccosa",
+  "auteur": "Salm-Dyck ex Pfeiff.",
+  "ex_genre": "",
+  "couleur": "#EDF2E0",
+  "badges": [
+   "Brésil, Argentine, Bolivie, Pérou, Venezuela",
+   "Tiges fines sans épines"
+  ],
+  "resume": "Épiphyte ou lithophyte, d'abord dressé puis retombant, aux tiges fines sans épines et à floraison blanc verdâtre à rose très pâle au début de l'été. Espèce large et abondante en Amérique du Sud.",
+  "botanique": [
+   [
+    "Tiges",
+    "Fines, sans feuilles ni épines, cylindriques, gris vert mat, 5 à 6 mm de diamètre, de 4 à 25 (–35) cm de long"
+   ],
+   [
+    "Aréoles",
+    "Enfoncées, feutrées de laine, sans soies"
+   ],
+   [
+    "Fleur",
+    "Solitaire, 8 mm de long, 6 à 15 (–20) mm de large, blanc verdâtre à crème, parfois teinté de rouge"
+   ],
+   [
+    "Fruit",
+    "Globuleux à turbiné-globuleux, 5 à 10 mm, blanc presque ou teinté de rose-rouge au sommet"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil, Argentine, Bolivie, Pérou, Venezuela",
+   "altitude": "Du niveau de la mer à 1 750 m",
+   "milieu": "Forêts humides et mésophiles, de plaine et de montagne ; présente aussi sur arbres de plantations et en ville",
+   "points": []
+  },
+  "culture": {
+   "plus": [
+    "Croissance déterminée, ramification strictement tournée vers le haut ; les rameaux bas tombent naturellement",
+    "Peut être confondue avec Lepismium lumbricoides, mais elle a de nombreuses racines adventives sur les tiges"
+   ]
+  },
+  "synonymes": "Hariota floccosa ; Hatiora floccosa ; Hylorhipsalis floccosa ; Lepismium floccosum",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Rhipsalis floccosa",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/32842/Rhipsalis_floccosa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Rhipsalis",
+  "nom": "mesembryanthemoides",
+  "auteur": "Haw.",
+  "ex_genre": "",
+  "couleur": "#F7F2F2",
+  "badges": [
+   "Brésil (État de Rio de Janeiro)",
+   "Petits rameaux trapus"
+  ],
+  "resume": "Épiphyte aux tiges robustes couvertes de petits rameaux, d'abord dressé puis retombant. Connu seulement dans des parcs publics de l'agglomération de Rio, où il est potentiellement éteint à l'état sauvage.",
+  "botanique": [
+   [
+    "Rameaux principaux",
+    "Allongés, cylindriques, ligneux à la base, 10 à 20 cm de long et 1 à 2 mm de diamètre"
+   ],
+   [
+    "Rameaux secondaires",
+    "Nombreux, trapus, verts, 7 à 15 mm de long et 2 à 4 mm de diamètre"
+   ],
+   [
+    "Fleur",
+    "Solitaire, latérale, s'ouvrant tôt le matin, 8 mm de long et 15 mm de large, blanche ou rose clair"
+   ],
+   [
+    "Fruit",
+    "Sphérique à oblong court, 5 à 6 mm, blanc ou teinté de rouge, périanthe persistant"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (État de Rio de Janeiro, de part et d'autre de la baie de Guanabara)",
+   "altitude": "Moins de 600 m",
+   "milieu": "Épiphyte sur troncs d'arbres de parcs publics ; disparition probable avec l'urbanisation",
+   "points": []
+  },
+  "culture": {
+   "froid": "Craint le gel ; à rentrer en hiver sauf en climat très doux ; nuits d'au moins 5 °C",
+   "expo": "Mi-ombre",
+   "eau": "Abondante en été, en laissant le substrat sécher un peu ; à réduire en automne, puis régulière dès le début de la floraison",
+   "sol": "Substrat léger, acide et riche en matière organique, comme la tourbe ou la sphaigne ; drainage excellent",
+   "multi": "Boutures de tiges",
+   "plus": [
+    "Fleurit abondamment en hiver si la température reste élevée et constante ; la floraison diminue si la température varie entre 4 et 18 °C",
+    "Les boutons tombent si la plante est déplacée"
+   ]
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Rhipsalis mesembryanthemoides",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/32886/Rhipsalis_mesembryanthemoides"
    }
   ],
   "courte": false,

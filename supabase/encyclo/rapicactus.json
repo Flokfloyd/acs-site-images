@@ -1,0 +1,291 @@
+[
+ {
+  "genre": "Rapicactus",
+  "nom": "beguinii",
+  "auteur": "(F.A.C.Weber ex K.Schum.)",
+  "ex_genre": "",
+  "couleur": "#C8146E",
+  "badges": [
+   "Nord-est à centre du Mexique",
+   "Poils blancs très denses"
+  ],
+  "resume": "Petit cactus globuleux, presque toujours solitaire, au sommet caché sous une laine blanche épaisse. Espèce du Mexique, de la région de Coahuila à Hidalgo.",
+  "botanique": [
+   [
+    "Tige",
+    "Sphérique ou un peu conique, bleu vert, 6 à 8 (10) cm de haut et 6 à 8 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "13 à 21, formées de tubercules disposés en spirales serrées"
+   ],
+   [
+    "Racine",
+    "En forme de carotte"
+   ],
+   [
+    "Épines",
+    "Radiales environ 12, blanc translucide, jusqu'à 17 mm ; centrale unique jusqu'à 30 mm, devenant noire à brune"
+   ],
+   [
+    "Fleur",
+    "Largement en entonnoir, 2 à 2,5 cm, tépales vert à bord violet, pétales internes magenta"
+   ],
+   [
+    "Fruit",
+    "En urne, 12 mm de long"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, du nord-est au centre (Zacatecas, San Luis Potosí, Coahuila, jusqu'à Hidalgo)",
+   "altitude": "1 900 à 2 100 m",
+   "milieu": "Steppes chaudes et forêts de pins ou broussailles, sur calcaire riche en matière organique ; le principal danger est le feu",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à un léger gel si la plante est bien sèche ; minimum recommandé de 5 °C",
+   "hiver": "Sec en hiver ou quand les nuits passent sous 10 °C",
+   "expo": "Plein soleil, favorise aussi la formation des épines",
+   "eau": "Arrosage peu fréquent ; craint le trop-plein, surtout après la première floraison",
+   "sol": "Substrat minéral sablo-graveleux, très bon drainage ; 30 % de gypse conseillé",
+   "engrais": "Une fois en saison de croissance, riche en potasse et faiblement azoté, à moitié dose",
+   "multi": "Semis au printemps ; la plante produit rarement des rejets, souvent greffée",
+   "plus": [
+    "Croissance très lente ; floraison en été"
+   ]
+  },
+  "synonymes": "Turbinicarpus mandragora ; Echinocactus beguinii ; Gymnocactus beguinii ; Mammillaria beguinii ; Neolloydia beguinii ; Neolloydia glassii",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Rapicactus beguinii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1903/Rapicactus_beguinii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Rapicactus",
+  "nom": "booleanus",
+  "auteur": "(G.S.Hinton) D.Donati",
+  "ex_genre": "",
+  "couleur": "#B0306A",
+  "badges": [
+   "Est de San Roberto (Nuevo León)",
+   "Affleurements de gypse"
+  ],
+  "resume": "Cactus solitaire, à racine tubéreuse reliée à la tige par un col étroit. Localisé à l'est de San Roberto, au Nuevo León, sur des affleurements de gypse.",
+  "botanique": [
+   [
+    "Racine",
+    "Tubéreuse, reliée à la tige par un col étroit de 1 à 5 cm"
+   ],
+   [
+    "Tige",
+    "Gris vert, sphérique à turbinée, 2,5 à 4,5 cm de haut et 2,5 à 5,5 cm de diamètre"
+   ],
+   [
+    "Tubercules",
+    "Durs, en spirale serrée, à 4 angles, rhomboïdes"
+   ],
+   [
+    "Épines",
+    "Centrales 2, dressées, blanchâtres à pointes brun foncé, 12 à 21 mm ; radiales 18 à 20, blanches, 3 à 17 mm"
+   ],
+   [
+    "Fleur",
+    "Magenta pâle à foncé, à nervures médianes plus sombres, 2 cm de long et 2,5 cm de diamètre, en été"
+   ],
+   [
+    "Fruit",
+    "7 mm de long, 6 mm de diamètre, sans écailles, vert foncé à pourpre, s'ouvrant à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Est de San Roberto (Nuevo León, Mexique)",
+   "altitude": "",
+   "milieu": "Affleurements de gypse",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à un léger gel si la plante est bien sèche ; minimum recommandé de 5 °C",
+   "hiver": "Sec en hiver ou quand les nuits passent sous 10 °C",
+   "expo": "Plein soleil ; le soleil direct favorise une bonne croissance des épines",
+   "eau": "Arrosage peu fréquent ; craque ou pourrit si trop arrosé",
+   "sol": "Substrat minéral sablo-graveleux, très bon drainage",
+   "engrais": "Une fois en saison de croissance, riche en potasse, à moitié dose",
+   "multi": "Semis au printemps ; greffage possible",
+   "plus": [
+    "Croissance très lente, sensible à la pourriture sur ses propres racines"
+   ]
+  },
+  "synonymes": "Turbinicarpus booleanus ; Neolloydia booleana",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Rapicactus booleanus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1925/Rapicactus_booleanus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Rapicactus",
+  "nom": "mandragora",
+  "auteur": "(Frič ex A.Berger) Buxb. & Oehme",
+  "ex_genre": "",
+  "couleur": "#F2E6EE",
+  "badges": [
+   "Mexique (Coahuila : Parras, Viesca)",
+   "Racines tubéreuses"
+  ],
+  "resume": "Petit cactus globuleux, gris vert, solitaire et à racines tubéreuses. Espèce très rare, de croissance lente.",
+  "botanique": [
+   [
+    "Tige",
+    "Gris vert, sphérique à turbinée, 4 à 6 cm de diamètre, plus étroite au col"
+   ],
+   [
+    "Tubercules",
+    "Durs, en spirale serrée, à 4 angles, rhomboïdes"
+   ],
+   [
+    "Racines",
+    "Tubéreuses, solides"
+   ],
+   [
+    "Épines",
+    "Centrales 2, blanchâtres à pointes brun foncé, 2 cm ; radiales 12, 5 à 8 mm"
+   ],
+   [
+    "Fleur",
+    "Blanche à nervures médianes roses, 2 cm de long et 2,5 cm de diamètre, en été"
+   ],
+   [
+    "Fruit",
+    "Sans écailles, s'ouvrant à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique (Coahuila : Parras, Viesca)",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à un léger gel si la plante est bien sèche ; minimum recommandé de 5 °C",
+   "hiver": "Sec en hiver ou quand les nuits passent sous 10 °C",
+   "expo": "Plein soleil ; le soleil direct favorise une bonne croissance des épines",
+   "eau": "Arrosage peu fréquent ; craint le trop-plein",
+   "sol": "Substrat minéral sablo-graveleux, très bon drainage",
+   "engrais": "Une fois en saison de croissance, riche en potasse, à moitié dose",
+   "multi": "Semis au printemps ; greffage possible",
+   "plus": [
+    "Très lente et sensible à la pourriture sur ses propres racines, d'où sa rareté"
+   ]
+  },
+  "synonymes": "Turbinicarpus mandragora ; Echinocactus mandragora ; Gymnocactus mandragora ; Lodia mandragora ; Neolloydia mandragora ; Pediocactus mandragora",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Rapicactus mandragora",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1895/Rapicactus_mandragora"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Rapicactus",
+  "nom": "subterraneus",
+  "auteur": "(Backeb.) Buxb. & Oehme",
+  "ex_genre": "",
+  "couleur": "#C2407A",
+  "badges": [
+   "Nuevo León (Mexique), micro-endémique",
+   "Racine tubéreuse et long col"
+  ],
+  "resume": "Petit cactus à racine tubéreuse reliée à un corps en massue par un col très fin. Espèce menacée, car les collectionneurs la prélèvent dans la nature.",
+  "botanique": [
+   [
+    "Tige",
+    "En massue, jusqu'à 150 mm de haut et 30 mm de large, vert bleuté, souvent couchée ; apex laineux"
+   ],
+   [
+    "Tubercules",
+    "À 4 angles, 3 à 5 mm de haut"
+   ],
+   [
+    "Épines radiales",
+    "16 à 19, droites, horizontales, blanc vitreux, 2 à 6 mm"
+   ],
+   [
+    "Épines centrales",
+    "2, droites, dressées, gris noirâtre, 20 à 23 mm"
+   ],
+   [
+    "Fleur",
+    "Blanchâtre à rose violet ou magenta rosé, avec une ligne médiane rose ou brune, 20 à 25 mm de long et 30 mm de large, en été"
+   ],
+   [
+    "Fruit",
+    "Petit, brun verdâtre, relativement sec et peu attractif"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nuevo León (Mexique) : municipalités d'Aramberri, Doctor Arroyo et Mier y Noriega",
+   "altitude": "1 400 à 1 700 m",
+   "milieu": "Broussailles xérophiles basses sur pentes peu profondes, sols calcaires et gypseux ; cinq localités connues",
+   "points": []
+  },
+  "culture": {
+   "froid": "Supporte un léger gel si la plante est bien sèche ; minimum recommandé de 5 °C",
+   "hiver": "Sec en hiver ou quand les nuits passent sous 10 °C",
+   "expo": "Plein soleil, le soleil direct favorise une bonne croissance des épines",
+   "eau": "Arrosage peu fréquent ; craque ou pourrit si trop arrosé ; éviter les arrosages trop fréquents après rempotage",
+   "sol": "Substrat minéral sablo-graveleux, très bon drainage",
+   "engrais": "Une fois en saison de croissance, riche en potasse, à moitié dose",
+   "multi": "Graines ; la plante produit rarement des rejets ; greffage possible",
+   "plus": [
+    "Croissance très lente ; ventilation très bonne indispensable",
+    "Très sensible à la pourriture"
+   ]
+  },
+  "synonymes": "Echinocactus subterraneus ; Gymnocactus subterraneus ; Neolloydia subterranea ; Pediocactus subterraneus ; Thelocactus subterraneus",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Rapicactus subterraneus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1956/Rapicactus_subterraneus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

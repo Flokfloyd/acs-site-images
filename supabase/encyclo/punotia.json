@@ -1,0 +1,65 @@
+[
+ {
+  "genre": "Punotia",
+  "nom": "lagopus",
+  "auteur": "(K.Schum.) D.R.Hunt",
+  "ex_genre": "",
+  "couleur": "#E0B040",
+  "badges": [
+   "Pérou (Puno)",
+   "Cactus en coussins velus"
+  ],
+  "resume": "Cactus en coussins très denses, couverts de poils blanc crème. Espèce du sud du Pérou, avec une population signalée en Bolivie qui reste à vérifier.",
+  "botanique": [
+   [
+    "Tige",
+    "Articles cylindriques courts, 15 à 25 (–45) cm de long, parfois globuleux, tuberculés, très poilus"
+   ],
+   [
+    "Épines",
+    "Une seule, jaune, 2 à 2,5 cm"
+   ],
+   [
+    "Fleur",
+    "Diurne, jaune dorée, 1,5 à 3 (–4,5) cm de long"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, à paroi mince, vert vif puis jaune à rose clair à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou (Puno, Imata dans Arequipa) ; Bolivie (La Paz, à vérifier)",
+   "altitude": "4 100 à 4 600 m",
+   "milieu": "Prairies humides de la puna ; population restreinte",
+   "points": []
+  },
+  "culture": {
+   "froid": "Rustique ; à cultiver à l'extérieur protégé de la pluie et bien sec",
+   "hiver": "Repos au frais, de 0 à –10 °C",
+   "expo": "Plein soleil maximal pour des épines et une laine bien formées",
+   "eau": "Arrosage parcimonieux ; craint la pourriture",
+   "sol": "Drainage soigné",
+   "multi": "Graines rares et très difficiles à germer ; boutures peu fiables, plante souvent greffée",
+   "plus": [
+    "À l'ombre, la plante s'étiole et perd son revêtement velu"
+   ]
+  },
+  "synonymes": "Austrocylindropuntia lagopus ; Austrocylindropuntia malyana ; Andinopuntia lagopus ; Maihueniopsis lagopus ; Opuntia lagopus ; Tephrocactus lagopus",
+  "classement": "Genre monospécifique Punotia",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Punotia lagopus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/31960/Punotia_lagopus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

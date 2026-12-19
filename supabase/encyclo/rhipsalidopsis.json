@@ -1,0 +1,130 @@
+[
+ {
+  "genre": "Rhipsalidopsis",
+  "nom": "gaertneri",
+  "auteur": "(Regel) Linding.",
+  "ex_genre": "",
+  "couleur": "#C8102E",
+  "badges": [
+   "Brésil (Paraná, Rio Grande do Sul, Santa Catarina)",
+   "Cactus de Pâques"
+  ],
+  "resume": "Cactus épiphyte très ramifié, aux articles aplatis dentelés sur les bords. Floraison écarlate au printemps, en fin d'hiver ou début de printemps. Espèce ornementale très répandue, cultivée sous le nom de cactus de Pâques.",
+  "botanique": [
+   [
+    "Articles",
+    "Aplatis, oblongs à elliptiques, tronqués, 4 à 7 cm de long et environ 2 cm de large, vert mat, bords à petites encoches"
+   ],
+   [
+    "Aréoles",
+    "Petites, avec une courte laine blanche et quelques soies brunes ou jaunâtres, caduques"
+   ],
+   [
+    "Fleur",
+    "1 à 3, en entonnoir, 4 à 5 cm de long et 4 à 7,5 cm de diamètre, rouge écarlate foncé"
+   ],
+   [
+    "Fruit",
+    "Oblong, 15 mm, rouge mat, ouvert au sommet ; mûrit en été en culture"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (Paraná, Rio Grande do Sul, Santa Catarina)",
+   "altitude": "350 à 1 300 m",
+   "milieu": "Épiphyte de la forêt atlantique ; habitat en recul (déboisement) et prélèvements dans la nature",
+   "points": []
+  },
+  "culture": {
+   "froid": "Nuits d'au moins 12 °C, surtout en hiver ; supporte de courts gels, mais un froid prolongé le tue",
+   "hiver": "Nuits d'au moins 12 °C",
+   "expo": "Mi-ombre, lumière vive mais indirecte ; un peu de lumière au début du printemps favorise les boutons",
+   "eau": "Abondante en été, sans détrempage ; arrosage réduit pendant deux mois après la floraison",
+   "sol": "Substrat riche en matière organique, à base de sphaigne",
+   "engrais": "Riche en potasse au printemps, au quart de la dose",
+   "multi": "Boutures de tiges ; graines au printemps ; greffage possible sur Acanthocereus pentagonus",
+   "plus": [
+    "Les boutons tombent si la plante est déplacée après leur formation",
+    "Plantes à croissance rapide et longévives"
+   ]
+  },
+  "synonymes": "Hatiora gaertneri ; Epiphyllopsis gaertneri ; Epiphyllum gaertneri ; Phyllocactus gaertneri ; Rhipsalis gaertneri",
+  "classement": "Pour certains auteurs, Hatiora gaertneri",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Rhipsalidopsis gaertneri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/23278/Rhipsalidopsis_gaertneri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Rhipsalidopsis",
+  "nom": "rosea",
+  "auteur": "(Lagerh.) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#E88AA8",
+  "badges": [
+   "Brésil (Paraná, Rio Grande do Sul, Santa Catarina)",
+   "Petit cactus de Pâques"
+  ],
+  "resume": "Cactus épiphyte en buisson, à articles plus petits que ceux du cactus de Pâques et fleurs roses parfumées. Plante cultivée comme plante d'appartement, et menacée dans la nature par l'urbanisation et le déboisement.",
+  "botanique": [
+   [
+    "Articles",
+    "Plats ou à 3 à 5 angles, à faces concaves, rougeâtres puis vert foncé, 2 à 4 cm de long, bords avec 2 ou 3 encoches"
+   ],
+   [
+    "Aréoles",
+    "Marginales et apicales, avec quelques soies"
+   ],
+   [
+    "Fleur",
+    "Terminale, en entonnoir large, parfumée, 3 à 4 cm de long et de diamètre, rose"
+   ],
+   [
+    "Fruit",
+    "Boutons rouges ; fruit globuleux déprimé, jaunâtre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (Paraná, Rio Grande do Sul, Santa Catarina)",
+   "altitude": "1 000 à 2 000 m",
+   "milieu": "Épiphyte surtout sur Araucaria, en forêt de nuages ; pression de l'urbanisation, des routes et des cultures",
+   "points": []
+  },
+  "culture": {
+   "froid": "Mêmes exigences que le cactus de Pâques, avec nuits d'au moins 12 °C ; perd plus facilement ses tiges",
+   "expo": "Lumière vive mais indirecte, aime l'humidité",
+   "eau": "Régulière, avec prudence ; le sous-arrosage comme le trop-plein font perdre les tiges",
+   "sol": "Substrat léger riche en matière organique, à base de sphaigne",
+   "engrais": "Occasionnel",
+   "multi": "Boutures de tiges, y compris les tiges tombées ; greffage possible sur Acanthocereus pentagonus",
+   "plus": [
+    "Ne pas déplacer la plante une fois les boutons formés ; plantes longévives"
+   ]
+  },
+  "synonymes": "Hatiora rosea ; Rhipsalis rosea",
+  "classement": "Pour certains auteurs, Hatiora rosea",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Rhipsalidopsis rosea",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/23289/Rhipsalidopsis_rosea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
