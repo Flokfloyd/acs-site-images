@@ -1,0 +1,67 @@
+[
+ {
+  "genre": "Soehrensia",
+  "nom": "bruchii",
+  "auteur": "(Britton & Rose) Backeb.",
+  "ex_genre": "",
+  "couleur": "#C8302A",
+  "badges": [
+   "Nord de l'Argentine",
+   "Fleurs rouges à orangées"
+  ],
+  "resume": "Grand cactus globuleux des montagnes argentines, à nombreuses côtes et fleurs diurnes rouge vif à orangé. Il supporte jusqu'à -12 °C.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse, 20 à 30 cm de diamètre (jusqu'à 50 cm), devenant allongée avec l'âge jusqu'à 0,5 à 0,7 m de haut (jusqu'à 2 m) ; vert foncé brillant, déprimée au centre."
+   ],
+   [
+    "Côtes",
+    "15 à 50 ou plus, peu saillantes, parfois gonflées entre les aréoles."
+   ],
+   [
+    "Épines",
+    "Plusieurs, étalées, jaunâtres ou brunes ; radiales 8 à 10, centrales 2 à 4 ; celles des aréoles supérieures sont convergentes."
+   ],
+   [
+    "Fleur",
+    "Diurnes, petites, 4 à 5 cm de long (jusqu'à 8) et 4 à 5 cm de diamètre, rouge profond à orangé ; durent 1 à 3 jours. Floraison du printemps à l'été."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord de l'Argentine : Catamarca, Jujuy, La Rioja, Mendoza, Salta et San Juan",
+   "altitude": "1700 m à 3500 m",
+   "milieu": "Puna et prépuna, broussailles de monte et hauts Andes, parmi les gros rochers ; répartition discontinue mais localement abondante",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à la neige, à la glace et à la grêle ; supporte jusqu'à -12 °C, zones 8b à 10.",
+   "hiver": "Garder sec en hiver, à au moins 0 °C.",
+   "expo": "Lumière très vive, favorise floraison et épines ; brûlure possible en plein soleil à l'heure la plus chaude de l'été.",
+   "eau": "Arrosage modéré à copieux en été, sans excès (pourrit facilement).",
+   "sol": "Substrat cactus très poreux, à pH bas ; éviter les substrats riches en calcaire, qui arrêtent la croissance.",
+   "engrais": "En été, engrais riche en potassium.",
+   "multi": "Division des grosses touffes ; semis directs après le dernier gel ; bouturage après dessiccation de quelques semaines.",
+   "plus": [
+    "Croissance relativement rapide ; forme des touffes dans les bonnes conditions.",
+    "Bon pour les pots et la rocaille."
+   ]
+  },
+  "synonymes": "Echinopsis bruchii ; Lobivia bruchii ; Eriosyce bruchii ; Echinopsis formosa subs. bruchii",
+  "classement": "Pour certains auteurs, Echinopsis bruchii, ou sous-espèce d'Echinopsis formosa ; classement discuté",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Soehrensia bruchii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2533/Soehrensia_bruchii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

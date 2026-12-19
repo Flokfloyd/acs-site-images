@@ -53,13 +53,13 @@
    ]
   },
   "culture": {
-   "froid": "Environ −9 °C au sec.",
+   "froid": "Environ −9 °C au sec selon World of Succulents.",
    "plus": [
-    "Arrosage parcimonieux toute l’année."
+    "Arrosage parcimonieux toute l’année (Arboretum de l’Université d’Arizona)."
    ]
   },
   "synonymes": "Opuntia articulata ; Cereus articulatus Pfeiff. ; Tephrocactus papyracanthus ; T. diadematus",
-  "classement": "Espèce type du genre, longtemps incluse dans Opuntia au sens large. Très variable ; formes inermis et papyracanthus, sans valeur taxonomique.",
+  "classement": "Espèce type du genre, longtemps incluse dans Opuntia au sens large. Très variable ; formes inermis et papyracanthus, sans valeur taxonomique pour POWO.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -80,6 +80,151 @@
    {
     "t": "World of Succulents – T. articulatus var. papyracanthus",
     "u": "https://worldofsucculents.com/tephrocactus-articulatus-papyracanthus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Tephrocactus",
+  "nom": "bonnieae",
+  "auteur": "(D.J.Ferguson & R.Kiesling) Stuppy",
+  "ex_genre": "",
+  "couleur": "#F4B6C2",
+  "badges": [
+   "Catamarca, Argentine",
+   "Géophyte rose pâle"
+  ],
+  "resume": "Petit cactus de haute montagne argentine, enfoui dans le sol la plus grande partie de l'année. Ses fleurs rose pâle mesurent 3 à 4 cm de diamètre.",
+  "botanique": [
+   [
+    "Racine",
+    "Grosse racine pivotante charnue, en navet ; racines fibreuses ailleurs."
+   ],
+   [
+    "Tige",
+    "Petite, globuleuse à obconique ou légèrement allongée, jusqu'à 2,5 cm de haut et de diamètre ; bleu-vert terne, devenant gris sale avec l'âge. Forme lentement de petits coussins jusqu'à 15 cm de diamètre."
+   ],
+   [
+    "Aréoles",
+    "Jusqu'à 30 par segment, serrées ; glochides et épines seulement dans la partie haute de la tige."
+   ],
+   [
+    "Épines",
+    "Pas d'épines centrales ; radiales 9 à 20, très courtes et aplaties, rougeâtres puis gris-blanc."
+   ],
+   [
+    "Fleur",
+    "Rose pâle, 3 à 4 cm de diamètre, sortant de boutons à feutrage blanc ; péricarpe nu ou à quelques aréoles avec des soies de 3 mm."
+   ],
+   [
+    "Fruit",
+    "Obovoïde en toupie, 1 à 1,5 cm, presque nu, à paroi mince, sec à maturité."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine, province de Catamarca, près de Tinogasta, sur une aire d'environ 20 km²",
+   "altitude": "2500 m à 3300 m",
+   "milieu": "Sol rocailleux presque sans vie, dans la végétation de puna ; climat extrêmement sec, pluies rares ; se retire sous terre en saison sèche",
+   "points": []
+  },
+  "culture": {
+   "froid": "Supporte un léger gel, -5 à -10 °C ; repos au frais en hiver, important pour la floraison.",
+   "hiver": "Repos frais en hiver, sans quoi peu de boutons.",
+   "expo": "Besoin d'un bon ensoleillement.",
+   "eau": "Très sensible à l'excès d'eau ; il lui faut toutefois assez d'eau pendant la végétation.",
+   "sol": "Pot profond et substrat minéral très drainant, bien aéré.",
+   "multi": "Bouturage ou greffage ; le greffage est le plus courant, car les plantes greffées repoussent vigoureusement.",
+   "plus": [
+    "Racine pivotante allongée : pots profonds nécessaires.",
+    "Sur ses propres racines, croissance très lente et floraison au bout de plusieurs années."
+   ]
+  },
+  "synonymes": "Maihueniopsis bonnieae ; Opuntia bonnieae ; Puna bonnieae",
+  "classement": "Pour certains auteurs, Maihueniopsis bonnieae",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Tephrocactus bonnieae",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/19/Tephrocactus_bonnieae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Tephrocactus",
+  "nom": "nigrispinus",
+  "auteur": "(K.Schum.) Backeb.",
+  "ex_genre": "",
+  "couleur": "#8E1B3A",
+  "badges": [
+   "Argentine, Bolivie et Chili",
+   "Épines noir-violacé, fruits roses"
+  ],
+  "resume": "Cactus arbustif formant des touffes hémisphériques dans la puna, aux épines noir-violacé. Il est auto-fertile et ses fruits roses sont sucrés à maturité.",
+  "botanique": [
+   [
+    "Articles",
+    "Dressés, de croissance déterminée, oblongs à ellipsoïdes jusqu'à 4 cm, ou plus courts et subglobuleux ; vert terne ou violet rougeâtre ; touffes de 1 à 2 m de large."
+   ],
+   [
+    "Aréoles",
+    "2 à 3 mm, avec beaucoup de laine et de glochides."
+   ],
+   [
+    "Épines",
+    "3 à 5, sur les aréoles supérieures, droites, étalées et faibles, noir-violacé ou non, 2,5 à 5 cm de long."
+   ],
+   [
+    "Fleur",
+    "Rouge foncé à pourpre, ou écarlate vif, 2 à 2,5 cm de long ; péricarpe à peu de laine et 1 à 2 soies à l'aisselle des écailles."
+   ],
+   [
+    "Fruit",
+    "Indéhiscent, avec 4 à 5 petites aréoles près du bord ; épiderme et chair rouge foncé, molle, juteuse et sucrée à maturité."
+   ],
+   [
+    "Graines",
+    "Réniformes, dures, finement sculptées."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (provinces de Salta et Jujuy) et sud de la Bolivie ; population disjointe au Chili (Tarapacá et Antofagasta) et à Oruro (Bolivie) ; peu fréquent au Chili",
+   "altitude": "3400 m à 3700 m",
+   "milieu": "Sols sableux de la puna ; localement abondant dans son aire principale ; aucune utilisation ni menace connue",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à de fortes gelées ; environ -10 °C sans dommage. Une couche de paillis protège les plantes lorsque la neige manque pendant les pires mois.",
+   "hiver": "Supporte le gel ; en pot, un abri non chauffé ou un balcon, à l'abri de l'humidité.",
+   "expo": "Plein soleil indispensable, sinon la plante devient atypique ; au soleil, floraison abondante au printemps et en été.",
+   "eau": "En pot ou sous serre, arroser abondamment en été ; ne pas la laisser trop sèche.",
+   "sol": "Sol de jardin graveleux et non caillouteux ; en pot, substrat cactus ou terreau additionné de perlite, en pot profond.",
+   "engrais": "Pendant la belle saison, engrais riche en potassium et phosphore, pauvre en azote.",
+   "plus": [
+    "Croissance très lente ; reste longtemps dans le même pot. Rempotage tous les 2 à 3 ans.",
+    "Ne pas la garder chaude en été, car elle vient de hautes altitudes.",
+    "Risque de champignons au printemps (alternance de températures et pluies) : traitement préventif au fongicide systémique."
+   ]
+  },
+  "synonymes": "Maihueniopsis nigrispina ; Opuntia nigrispina ; Platyopuntia nigrispina ; Pseudomaihueniopsis nigrispina",
+  "classement": "Pour certains auteurs, Maihueniopsis nigrispina",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Tephrocactus nigrispinus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/32596/Tephrocactus_nigrispinus"
    }
   ],
   "courte": false,

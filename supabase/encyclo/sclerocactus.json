@@ -449,5 +449,343 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Sclerocactus",
+  "nom": "parviflorus",
+  "auteur": "Clover & Jotter",
+  "ex_genre": "",
+  "couleur": "#B5487F",
+  "badges": [
+   "Ouest américain",
+   "Petit cactus à crochets"
+  ],
+  "resume": "Espèce la plus répandue du genre, qui varie beaucoup par ses épines et la couleur de ses fleurs. Ses fleurs parfumées ouvrent à la fin du printemps.",
+  "botanique": [
+   [
+    "Tige",
+    "Souvent simple, parfois ramifiée près de la base ; 4,5 à 45 cm de haut, 3,5 à 14,5 cm de diamètre ; globuleuse, cylindrique ou allongée."
+   ],
+   [
+    "Côtes",
+    "Tubercules bien visibles sur les côtes."
+   ],
+   [
+    "Épines",
+    "Radiales 8 à 17 par aréole, le plus souvent blanches, 6 à 36 mm ; centrales 4 à 8, dont 1 à 5 crochues, violet-noir, 15 à 72 mm ; latérales 2 à 6, plus courtes, non crochues."
+   ],
+   [
+    "Fleur",
+    "Campanulées, fin du printemps, parfumées, rose à pourpre le plus souvent ; parfois jaunes ou blanches. Floraison d'avril à mai."
+   ],
+   [
+    "Fruit",
+    "10 à 30 mm de long, 10 à 15 mm de diamètre, vert virant au rose-rouge."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord de l'Arizona au Colorado, nord du Nouveau-Mexique et sud-est de l'Utah",
+   "altitude": "1000 m à 2100 m",
+   "milieu": "Collines sableuses, graveleuses ou argileuses, mesas et lits de ravins ; prairies désertiques sur grès rouge, sous armoises et genévriers",
+   "points": []
+  },
+  "culture": {
+   "froid": "Peut supporter jusqu'à -20 °C.",
+   "hiver": "Garder totalement sec en hiver.",
+   "expo": "Plein soleil et très bonne ventilation en serre.",
+   "sol": "Drainage parfait indispensable.",
+   "engrais": "Engrais riche en potassium, pauvre en azote.",
+   "multi": "Plantes greffées sur Opuntia humifusa faciles à cultiver ; semis très difficiles, 2 à 3 % de germination.",
+   "plus": [
+    "Rarement cultivé ; les sujets adultes pourrissent facilement.",
+    "Graines difficiles, quelques pour cent germent seulement."
+   ]
+  },
+  "synonymes": "Echinocactus parviflorus ; Ferocactus parviflorus ; Pediocactus parviflorus",
+  "classement": "Classement discuté : nombreux noms proposés pour ses formes",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Sclerocactus parviflorus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/19477/Sclerocactus_parviflorus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Sclerocactus",
+  "nom": "spinosior",
+  "auteur": "(Engelm.) D.Woodruff & L.D.Benson",
+  "ex_genre": "",
+  "couleur": "#9A3F80",
+  "badges": [
+   "Sud-ouest de l'Utah",
+   "Cactus rare très épineux"
+  ],
+  "resume": "Cactus le plus souvent solitaire, très épineux et rare, endémique du sud-ouest de l'Utah. Ses fleurs rouge-pourpre à lavande mesurent près de 4 cm de diamètre.",
+  "botanique": [
+   [
+    "Tige",
+    "Corps déprimé-globuleux à légèrement allongé, 4 à 15 cm de long (extrêmes 2 à 23), 4 à 10 cm de diamètre ; vert clair à foncé, glauque."
+   ],
+   [
+    "Côtes",
+    "13 à 14, nettement tuberculées."
+   ],
+   [
+    "Épines",
+    "Centrales 2 à 6 : une ou deux crochues, sombres (rougeâtres à noires), jusqu'à 4 cm ; supérieures blanches, aplaties, souples, 20 à 60 mm. Radiales 6 à 10 (jusqu'à 12), blanches, 1 à 3,5 cm."
+   ],
+   [
+    "Fleur",
+    "Infundibuliforme à campanulée, rouge-pourpre à lavande, 2 à 5 cm de long. Floraison fin du printemps (avril-mai)."
+   ],
+   [
+    "Fruit",
+    "Vert à rose ou rouge pâle, en barillet, 9 à 13 mm de long, s'ouvrant par 2 à 4 fentes."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest de l'Utah (comtés de Beaver, Juab, Millard, Iron et Sevier)",
+   "altitude": "1500 m à 2000 m",
+   "milieu": "Forêts de pins pinyon et genévriers, broussailles d'armoises ; sols de graviers ignés ou calcaires",
+   "points": []
+  },
+  "culture": {
+   "froid": "Greffé, peut passer l'hiver en serre non chauffée (-20 °C) ; pas sûrement rustique en zone 5 (-20 à -28 °C).",
+   "expo": "Très xérophile ; mieux vaut un microclimat protégé, au sud d'un bâtiment chauffé.",
+   "sol": "Supporte mal les sols humides.",
+   "multi": "Greffage sur Opuntia humifusa ou Echinocereus triglochidiatus, plus facile ; semis extrêmement difficiles.",
+   "plus": [
+    "Très rare en culture ; les sujets adultes pourrissent, surtout après la plantation.",
+    "Pour une serre chauffée, sujet recommandé : Eriocereus jusbertii, mais la plante perd son aspect naturel."
+   ]
+  },
+  "synonymes": "Echinocactus whipplei var. spinosior ; Ferocactus spinosior ; Sclerocactus pubispinus var. spinosior ; Sclerocactus whipplei var. spinosior",
+  "classement": "Pour certains auteurs, rattachée à Sclerocactus pubispinus ; classement discuté",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Sclerocactus spinosior",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/19510/Sclerocactus_spinosior"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Sclerocactus",
+  "nom": "unguispinus",
+  "auteur": "(Engelm.) N.P.Taylor",
+  "ex_genre": "",
+  "couleur": "#A9A95E",
+  "badges": [
+   "Nord du Mexique",
+   "Épines couvrant le corps"
+  ],
+  "resume": "Cactus solitaire du désert du Chihuahua, dont les épines cachent presque le corps. Ses fleurs jaunâtres, peu visibles au milieu des épines, deviennent brun-rougeâtre en mûrissant.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à cylindrique court, 7 à 14 cm de haut, 7 à 15 cm de diamètre ; gris-vert à vert bleuté, sommet légèrement aplati."
+   ],
+   [
+    "Côtes",
+    "13 à 21 (jusqu'à 25), fortement tuberculées."
+   ],
+   [
+    "Épines",
+    "Radiales 15 à 30, blanches à jaunâtres ou bleu-gris, pointe noire, 15 à 33 mm. Centrales 3 à 9 (souvent 4), 15 à 35 mm, dirigées vers le haut ; la inférieure est épaisse et recourbée vers le bas."
+   ],
+   [
+    "Fleur",
+    "Infundibuliforme, vert jaunâtre sale, jusqu'à 2,5 cm de diamètre ; floraison au début du printemps."
+   ],
+   [
+    "Fruit",
+    "13 à 25 mm de long, 8 à 12 mm de large, vert à brun."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Chihuahua, Coahuila, Durango, Zacatecas et San Luis Potosí",
+   "altitude": "1300 m à 2100 m",
+   "milieu": "Désert du Chihuahua : broussailles xérophiles et pelouses très sèches ; aire surpâturée par les chèvres",
+   "points": []
+  },
+  "culture": {
+   "froid": "Supporte -5 °C ou moins.",
+   "hiver": "Garder totalement sec en hiver.",
+   "expo": "Plein soleil et très bonne ventilation, surtout en hiver.",
+   "eau": "En été, laisser sécher le sol entre deux arrosages.",
+   "sol": "Substrat ouvert qui draine vite ; éviter la tourbe et la sphaigne.",
+   "multi": "Greffage fréquent pour accélérer la croissance ; semis peu germinatifs.",
+   "plus": [
+    "Les sujets adultes pourrissent facilement si les conditions ne sont pas optimales.",
+    "Les graines se perdent facilement entre les épines.",
+    "Très beau, mais rarement cultivé ; l'observer en photo ou dans la nature est jugé préférable."
+   ]
+  },
+  "synonymes": "Echinomastus unguispinus ; Echinocactus unguispinus ; Neolloydia unguispina ; Thelocactus unguispinus",
+  "classement": "Pour certains auteurs, Echinomastus unguispinus",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Sclerocactus unguispinus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/14905/Sclerocactus_unguispinus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Sclerocactus",
+  "nom": "warnockii",
+  "auteur": "(L.D.Benson) N.P.Taylor",
+  "ex_genre": "",
+  "couleur": "#FFFDF2",
+  "badges": [
+   "Big Bend (Texas) et nord du Mexique",
+   "Corps bleu-vert, épines denses"
+  ],
+  "resume": "Cactus solitaire bleu-vert du désert du Chihuahua, presque entièrement recouvert d'épines. Ses fleurs blanches à crème, parfois roses, ouvrent l'après-midi.",
+  "botanique": [
+   [
+    "Racines",
+    "Fibreuses et diffuses."
+   ],
+   [
+    "Tige",
+    "Simple, bleu-vert clair, ovale à allongée, 7 à 11 cm de haut (jusqu'à 20), 5 à 7,5 cm d'épaisseur ; 13 à 21 côtes bien marquées."
+   ],
+   [
+    "Épines",
+    "Radiales 12 à 14 (jusqu'à 17), la centrale inférieure épaisse et tubéreuse chez l'adulte, 20 à 25 mm. Jeunes épines rouge vif à pointe brun foncé, puis beiges, jaune terne ou brunes."
+   ],
+   [
+    "Fleur",
+    "Près du sommet, 23 à 30 mm de long et de large, blanche à crème, parfois rose ; auto-incompatible. Floraison de février à mars, pendant plusieurs semaines."
+   ],
+   [
+    "Fruit",
+    "Vert puis brun à maturité, sphérique, 6 à 10 mm de diamètre, à quelques larges écailles blanches."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Ouest du Texas, surtout la région de Big Bend, nord-est du Chihuahua (Mexique) ; probable au nord-est du Coahuila",
+   "altitude": "560 m à 1500 m",
+   "milieu": "Désert du Chihuahua : prairies à herbes courtes et broussailles de créosote, collines calcaires, parfois gypse à 1350 m ; sous les petits arbustes, versants exposés au sud ; étés jusqu'à 50 °C, hivers jusqu'à -20 °C",
+   "points": []
+  },
+  "culture": {
+   "froid": "Supporte -15 °C ou moins.",
+   "hiver": "Totalement sec en hiver ; pas d'humidité atmosphérique élevée au repos.",
+   "expo": "Plein soleil et très bonne ventilation ; bronze en forte lumière, ce qui favorise floraison et épines.",
+   "eau": "Arrosage modéré en végétation ; trop d'eau ou trop d'ombre le déforme.",
+   "sol": "Substrat minéral très perméable, très peu de matière organique (tourbe, humus).",
+   "engrais": "En végétation, engrais riche en potassium et phosphore, pauvre en azote.",
+   "multi": "Semis ou greffage ; les semis germent en 7 à 14 jours à 21-27 °C au printemps.",
+   "plus": [
+    "Très sujet à la pourriture ; rempoter tous les 2 à 3 ans dans un pot plus petit et très poreux.",
+    "Cultivé avec peu d'espoir sur ses propres racines : greffage conseillé.",
+    "Présentation sur étagères : éloigne les plantes des rongeurs et des escargots."
+   ]
+  },
+  "synonymes": "Echinomastus warnockii ; Echinocactus warnockii ; Neolloydia warnockii ; Pediocactus warnockii",
+  "classement": "Pour certains auteurs, Echinomastus warnockii",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Sclerocactus warnockii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/32471/Sclerocactus_warnockii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Sclerocactus",
+  "nom": "whipplei",
+  "auteur": "(Engelm. & J.M.Bigelow) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#F5CC1E",
+  "badges": [
+   "Nord-est de l'Arizona",
+   "Fleurs jaunes, épine en dague"
+  ],
+  "resume": "Cactus souvent solitaire, reconnaissable à ses fleurs jaunes et à son épine supérieure aplatie en forme de dague. Très rustique, il fleurit au printemps.",
+  "botanique": [
+   [
+    "Tige",
+    "5 à 35 cm de haut ou plus, déprimée-globuleuse à cylindrique allongée ; 13 à 15 côtes, souvent en spirale (parfois 8)."
+   ],
+   [
+    "Épines",
+    "Radiales 5 à 12, blanches, les deux extérieures souvent rose-pourpre à noires, 6 à 25 mm. Centrales 4 à 5 : une inférieure crochue, 16 à 45 mm ; deux latérales, 14 à 45 mm ; une supérieure blanche, aplatie, en dague, 17 à 65 mm."
+   ],
+   [
+    "Fleur",
+    "3 à 5 cm, au centre de la plante, souvent abondantes ; jaunes le plus souvent, parfois lilas. Floraison fin avril à juin."
+   ],
+   [
+    "Fruit",
+    "Baie sèche ou charnue, ovoïde, 10 à 25 mm de long, verte à beige ou rougeâtre à maturité ; s'ouvre à la base pour libérer les graines."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord de l'Arizona, nord-ouest du Nouveau-Mexique, extrême sud-ouest du Colorado et extrême sud-est de l'Utah",
+   "altitude": "1500 m à 2500 m",
+   "milieu": "Collines graveleuses, sableuses ou argileuses, bords de canyons et mesas ; prairies désertiques, pinèdes à pins pinyon et genévriers ; souvent sous de petits arbustes",
+   "points": []
+  },
+  "culture": {
+   "froid": "Très rustique : jusqu'à -23 °C dans la nature ; en culture, supporte -20 °C.",
+   "hiver": "Totalement sec en hiver.",
+   "expo": "Serre bien ventilée et plein soleil indispensables.",
+   "eau": "Arrosage modéré en végétation, en laissant le sol sécher quelques jours avant de réarroser.",
+   "sol": "Drainage parfait indispensable.",
+   "engrais": "Au printemps, engrais riche en potassium, pauvre en azote, pour éviter une végétation excessive sensible aux champignons.",
+   "multi": "Greffé sur Opuntia compressa, facile à cultiver ; semis extrêmement difficiles (2 à 3 % de germination).",
+   "plus": [
+    "Rarement cultivé ; les sujets adultes pourrissent facilement.",
+    "Pâturage et exploration pétrolière et gazière sont des menaces importantes dans une partie de son aire."
+   ]
+  },
+  "synonymes": "Echinocactus whipplei ; Ferocactus whipplei ; Pediocactus whipplei",
+  "classement": "Pour certains auteurs, la sous-espèce heilii est une espèce à part",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Sclerocactus whipplei",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/19525/Sclerocactus_whipplei"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

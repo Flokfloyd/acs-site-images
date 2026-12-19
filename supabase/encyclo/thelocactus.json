@@ -243,7 +243,7 @@
   "botanique": [
    [
     "Port",
-    "Sphérique à cylindrique, généralement solitaire, 7–17 cm de diamètre pour 6 à 25 cm de haut ; jaunâtre, grisâtre ou vert pâle"
+    "Sphérique à cylindrique, généralement solitaire, 7–17 cm de diamètre pour 6 à 25 cm de haut (Llifle) ; jaunâtre, grisâtre ou vert pâle"
    ],
    [
     "Tubercules",
@@ -266,7 +266,7 @@
   "repartition": {
    "texte": "Nord-est du Mexique : Nuevo León, San Luis Potosí et Tamaulipas",
    "altitude": "1 200 à 2 200 m",
-   "milieu": "Matorral xérophile sur collines calcaires, en compagnie notamment de Mammillaria candida, Astrophytum myriostigma et Thelocactus bicolor",
+   "milieu": "Matorral xérophile sur collines calcaires, en compagnie notamment de Mammillaria candida, Astrophytum myriostigma et Thelocactus bicolor (Llifle)",
    "points": [
     [
      -100.65,
@@ -287,19 +287,19 @@
    ]
   },
   "culture": {
-   "froid": "À sec, supporte un gel modéré jusqu’à environ −7 °C.",
-   "hiver": "Minimum recommandé de 5 °C, complètement au sec.",
-   "expo": "Plein soleil, mi-ombre tolérée ; un manque de lumière déforme la plante.",
-   "eau": "Parcimonieuse ; les sujets adultes pourrissent facilement, surtout après un rempotage ; ventilation importante.",
-   "sol": "Mélange minéral sablo-graveleux très drainant.",
-   "engrais": "Une fois en saison de croissance, engrais riche en potasse et pauvre en azote à demi-dose.",
-   "multi": "Semis principalement ; greffe parfois utilisée pour éviter la pourriture des racines.",
+   "froid": "À sec, supporte un gel modéré jusqu’à environ −7 °C (Llifle).",
+   "hiver": "Minimum recommandé de 5 °C, complètement au sec (Llifle).",
+   "expo": "Plein soleil, mi-ombre tolérée ; un manque de lumière déforme la plante (Llifle).",
+   "eau": "Parcimonieuse ; les sujets adultes pourrissent facilement, surtout après un rempotage ; ventilation importante (Llifle).",
+   "sol": "Mélange minéral sablo-graveleux très drainant (Llifle).",
+   "engrais": "Une fois en saison de croissance, engrais riche en potasse et pauvre en azote à demi-dose (Llifle).",
+   "multi": "Semis principalement ; greffe parfois utilisée pour éviter la pourriture des racines (Llifle).",
    "plus": [
-    "Croissance lente, assez facile."
+    "Croissance lente, assez facile (Llifle)."
    ]
   },
-  "synonymes": "Echinocactus conothelos ; Gymnocactus conothelos ; Thelocactus saussieri ; Thelocactus smithii",
-  "classement": "Sous-espèces notamment argenteus (Nuevo León), aurantiacus (fleurs jaune orangé) et garciae.",
+  "synonymes": "Echinocactus conothelos ; Gymnocactus conothelos ; Thelocactus saussieri ; Thelocactus smithii (Llifle)",
+  "classement": "Llifle distingue notamment les sous-espèces argenteus (Nuevo León) et aurantiacus (fleurs jaune orangé) ; Wikipédia en accepte quatre, dont garciae.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -344,7 +344,7 @@
    ],
    [
     "Épines",
-    "6 à 20 radiales étoilées (5 à 20 mm), blanc jaunâtre devenant rougeâtres à grisâtres ; 0 à 3 centrales dressées, 9–50 mm, du blanc jaunâtre au presque noir"
+    "6 à 20 radiales étoilées (5 à 20 mm selon les sources), blanc jaunâtre devenant rougeâtres à grisâtres ; 0 à 3 centrales dressées, 9–50 mm, du blanc jaunâtre au presque noir"
    ],
    [
     "Fleur",
@@ -358,8 +358,8 @@
   "formes": "",
   "repartition": {
    "texte": "Mexique : Hidalgo (sous-espèce type) et Querétaro (sous-espèce schmollii)",
-   "altitude": "Environ 1 200 à 2 200 m",
-   "milieu": "Matorral xérophile sur calcaire",
+   "altitude": "Environ 1 200 à 2 200 m selon les sources",
+   "milieu": "Matorral xérophile sur calcaire (Cactus Art, Wikipédia)",
    "points": [
     [
      -99.2,
@@ -380,14 +380,14 @@
    ]
   },
   "culture": {
-   "expo": "Plein soleil ou ombre légère.",
-   "eau": "Arrosages réguliers du printemps à l’automne sans excès : un arrosage mesuré garde la plante compacte aux épines bien colorées, et un substrat trop riche favorise l’étiolement.",
-   "hiver": "Au sec en hiver.",
-   "sol": "Substrat très poreux et bien drainé.",
-   "multi": "Semis ou boutures de rejets basaux."
+   "expo": "Plein soleil ou ombre légère (Cactus Art).",
+   "eau": "Arrosages réguliers du printemps à l’automne sans excès : un arrosage mesuré garde la plante compacte aux épines bien colorées, et un substrat trop riche favorise l’étiolement (Cactus Art).",
+   "hiver": "Au sec en hiver (Cactus Art).",
+   "sol": "Substrat très poreux et bien drainé (Cactus Art).",
+   "multi": "Semis ou boutures de rejets basaux (Cactus Art)."
   },
-  "synonymes": "Echinocactus leucacanthus Zucc. ex Pfeiff. ; Ferocactus leucacanthus ; Thelocactus porrectus ; Thelocactus ehrenbergii ; Thelocactus sanchezmejoradae",
-  "classement": "Deux sous-espèces : leucacanthus (fleurs jaunes, Hidalgo) et schmollii (fleurs violettes à carmin, Querétaro). Préoccupation mineure (UICN 3.1).",
+  "synonymes": "Echinocactus leucacanthus Zucc. ex Pfeiff. ; Ferocactus leucacanthus ; Thelocactus porrectus ; Thelocactus ehrenbergii ; Thelocactus sanchezmejoradae (Cactus Art)",
+  "classement": "Deux sous-espèces : leucacanthus (fleurs jaunes, Hidalgo) et schmollii (fleurs violettes à carmin, Querétaro) selon Cactus Art. Wikipédia, citant l’UICN 3.1, indique « préoccupation mineure ». Les sources donnent des fourchettes différentes pour la tige, les épines et l’altitude.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -418,40 +418,40 @@
   "couleur": "#c03f78",
   "badges": [
    "Mexique (Coahuila)",
-   "Fleur rose"
+   "Fleur rose à magenta"
   ],
-  "resume": "Petit cactus globuleux, à aréoles blanches et épines blanches, dont la floraison de mi-hiver à fin d’hiver donne de grandes fleurs roses. Espèce rare, d’aire très réduite au Mexique.",
+  "resume": "Petit cactus globuleux, à aréoles blanches et épines blanches, dont la floraison de mi-hiver à fin d’hiver (février à mars selon Cactus-mall) donne de grandes fleurs rose à magenta. Espèce rare, d’aire très réduite au Mexique.",
   "botanique": [
    [
     "Port",
-    "Tige globuleuse, jusqu’à 10 cm de haut et de large ; côtes peu distinctes, divisées en tubercules coniques"
+    "Tige globuleuse, jusqu’à 10 cm de haut et de large (Llifle et Desert Tropicals) ; côtes peu distinctes, divisées en tubercules coniques"
    ],
    [
     "Aréoles",
-    "Blanches, sans glandes"
+    "Blanches, sans glandes (Llifle et Cactus-mall)"
    ],
    [
     "Épines",
-    "Radiales blanc verre, aciculaires, 15 à 25 ; centrales de 2 à 4, blanches à jaune clair"
+    "Radiales blanc verre, aciculaires, 15 à 25 ; centrales de 2 à 4, blanches à jaune clair selon Llifle, blanches à grisâtres selon Cactus-mall"
    ],
    [
     "Fleur",
-    "Rose, en entonnoir à centre jaune, environ 6 cm de large"
+    "Rose selon Llifle et Desert Tropicals, magenta selon Cactus-mall ; en entonnoir à centre jaune (Llifle) ; de 4 à 8 cm de large selon Cactus-mall, environ 6 cm selon Llifle"
    ],
    [
     "Floraison",
-    "De mi-hiver à fin d’hiver, le plus souvent une seule fois, parfois une seconde ; non autofertile"
+    "De mi-hiver à fin d’hiver, le plus souvent une seule fois, parfois une seconde ; non autofertile (Llifle) ; de février à mars selon Cactus-mall"
    ],
    [
     "Fruit",
-    "Vert et brillant, sans poils ni épines"
+    "Vert et brillant, sans poils ni épines (Llifle)"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Mexique, Coahuila et Nuevo León, désert de Chihuahua. Aire très réduite, moins de 100 km² ; localité type à 33 km au nord-est de Saltillo, sur la route vers Monterrey",
-   "altitude": "Environ 1 500 m",
-   "milieu": "Matorral xérophile sur collines calcaires",
+   "texte": "Mexique, Coahuila et Nuevo León, désert de Chihuahua. Aire très réduite, moins de 100 km² ; localité type à 33 km au nord-est de Saltillo, sur la route vers Monterrey (Llifle)",
+   "altitude": "Environ 1 500 m selon Llifle ; 1 300 à 1 600 m selon Cactus-mall",
+   "milieu": "Matorral xérophile sur collines calcaires (Llifle et Cactus-mall)",
    "points": [
     [
      -100.8,
@@ -460,15 +460,15 @@
    ]
   },
   "culture": {
-   "froid": "Résiste jusqu’à −7 °C.",
-   "hiver": "Repos frais avec peu ou pas d’eau.",
-   "eau": "Arrosage régulier de printemps à automne, sans excès.",
-   "sol": "Drainage soigné, substrat très poreux ; un compost trop riche le fait s’allonger.",
-   "expo": "Plein soleil ou ombre légère avec bonne circulation de l’air ; ombragé l’après-midi en été.",
-   "multi": "Graines le plus souvent, ou boutures."
+   "froid": "Résiste jusqu’à −7 °C selon Llifle et Desert Tropicals ; zones USDA 9 à 11 selon Desert Tropicals.",
+   "hiver": "Repos frais avec peu ou pas d’eau (Llifle).",
+   "eau": "Arrosage régulier de printemps à automne, sans excès (Llifle) ; arrosage modéré (Desert Tropicals).",
+   "sol": "Drainage soigné, substrat très poreux ; un compost trop riche le fait s’allonger (Llifle).",
+   "expo": "Plein soleil ou ombre légère avec bonne circulation de l’air (Llifle) ; ombragé l’après-midi en été à Phoenix (Desert Tropicals).",
+   "multi": "Graines le plus souvent, ou boutures (Llifle) ; graines (Desert Tropicals)."
   },
   "synonymes": "Echinocactus macdowellii Rebut ex Quehl ; Echinomastus macdowellii (Rebut ex Quehl) Britton & Rose ; Neolloydia macdowellii (Quehl) H.E.Moore ; Thelocactus conothelos var. macdowellii (Rebut ex Quehl) Glass & R.A.Foster ; Thelocactus conothelos ssp. macdowellii var. sniceri Halda & Sladkovsky ; Thelomastus Mac Dowellii Frič (nom illégitime)",
-  "classement": "Indexée aussi sous Neolloydia macdowellii. Nom accepté non confirmé.",
+  "classement": "Auteur donné par Llifle comme W.T.Marshall et par Cactus-mall comme C. Glass. Llifle indexe la plante sous Neolloydia macdowellii. Nom accepté non confirmé (POWO introuvable).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -485,6 +485,75 @@
    {
     "t": "Cactus-mall (Thelocactus) – Species file macdowellii",
     "u": "https://thelocactus.cactus-mall.com/Species_Files/macdowellii.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Thelocactus",
+  "nom": "buekii",
+  "auteur": "(E.Klein bis) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#9B2D8F",
+  "badges": [
+   "Nord-est du Mexique (Nuevo León)",
+   "Globuleux, fleurs pourpre vif"
+  ],
+  "resume": "Petit cactus globuleux du Nuevo León, à tubercules courts et grosse racine pivotante. Il fleurit facilement, avec de grandes fleurs diurnes pourpre vif au début de l'été.",
+  "botanique": [
+   [
+    "Tige",
+    "Plate, côtes peu distinctes et divisées en larges tubercules ; vert glauque à brun foncé ou magenta ; 5 à 22 cm de haut."
+   ],
+   [
+    "Tubercules",
+    "1,5 à 2,5 cm de long."
+   ],
+   [
+    "Épines",
+    "3 à 7 centrales grises à rougeâtres, jusqu'à 2 cm ; 7 à 12 radiales."
+   ],
+   [
+    "Fleur",
+    "Pourpre vif, diurne, jusqu'à 8 cm de large, au début de l'été."
+   ],
+   [
+    "Racine",
+    "Grosse racine pivotante souterraine."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : État du Nuevo León",
+   "altitude": "800 m à 1000 m",
+   "milieu": "Matorral xérophile sur collines calcaires et, rarement, gypseuses",
+   "points": []
+  },
+  "culture": {
+   "froid": "Sensible au gel, mais supporte brièvement -7 °C si la plante est sèche ; minimum 5 à 8 °C au repos.",
+   "hiver": "Sec et bien aéré en hiver ; pas d'humidité atmosphérique élevée au repos.",
+   "expo": "Soleil vif, lumière filtrée ou mi-ombre l'après-midi ; une exposition directe trop longue brûle la plante. Il bronze en forte lumière, ce qui favorise floraison et laine et épines.",
+   "eau": "Arroser régulièrement en été, sans excès ; très sensible à l'humidité prolongée.",
+   "sol": "Substrat cactus très poreux, avec peu de matière organique (tourbe, humus).",
+   "engrais": "Pendant la croissance, engrais riche en potassium et phosphore, pauvre en azote.",
+   "multi": "Presque toujours par semis, la plante produisant rarement des rejets.",
+   "plus": [
+    "Croît vite en petite taille et peut remplir un pot de 25 cm en quelques années.",
+    "Racine pivotante : il faut un pot assez profond ; sensible à la pourriture en pot trop petit."
+   ]
+  },
+  "synonymes": "Thelocactus tulensis subs. buekii ; Echinocactus buekii ; Echinocactus buckii",
+  "classement": "Pour certains auteurs, sous-espèce de Thelocactus tulensis",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Thelocactus buekii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15141/Thelocactus_buekii"
    }
   ],
   "courte": false,

@@ -1,0 +1,130 @@
+[
+ {
+  "genre": "Selenicereus",
+  "nom": "anthonyanus",
+  "auteur": "(Alexander) D.R.Hunt",
+  "ex_genre": "",
+  "couleur": "#F3E9D2",
+  "badges": [
+   "Sud du Mexique",
+   "Épiphyte aux tiges plates lobées"
+  ],
+  "resume": "Épiphyte grimpante des forêts tropicales de basse altitude du Mexique, aux tiges plates et profondément lobées. Ses fleurs nocturnes, parfumées, ne durent qu'une nuit.",
+  "botanique": [
+   [
+    "Tige",
+    "Grimpante, vert vif à vert jaunâtre, lisse, 1 m ou plus, 7 à 15 cm de large ; aplatie, à lobes de 2,5 à 4,5 cm de long et 1 à 1,6 cm de large ; ramifications en grappes à intervalles le long de la tige ; racines aériennes."
+   ],
+   [
+    "Épines",
+    "3, courtes ; aréoles enfoncées près de la nervure centrale."
+   ],
+   [
+    "Fleur",
+    "Nocturne, parfumée, crème, 10 à 12 cm de long et 10 à 20 cm de diamètre, à tépales extérieurs pourpres. Floraison une seule fois par an, une nuit en fin de printemps ou début d'été."
+   ],
+   [
+    "Fruit",
+    "Ovoïde, 6 × 5 cm, parfumé, vert foncé ; aréoles de 4 mm portant des épines de 1 à 2 cm."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Chiapas, Oaxaca, Tabasco et Veracruz",
+   "altitude": "180 m à 700 m",
+   "milieu": "Forêts tropicales de basse altitude ; grimpe aux arbres. Principale menace : la déforestation pour l'élevage bovin",
+   "points": []
+  },
+  "culture": {
+   "froid": "Ne pas laisser descendre sous 5 °C en hiver.",
+   "expo": "Préfère la mi-ombre, mais tolère le plein soleil ; une lumière supplémentaire au début du printemps favorise les boutons floraux.",
+   "eau": "Résiste à la sécheresse ; laisser sécher entre deux arrosages sans laisser la plante se dessécher complètement. Les racines aériennes indiquent le besoin en eau ; ne pas les couper.",
+   "sol": "Compost riche en humus, humidité suffisante en été ; peut aussi être cultivé sur écorce ou substrat d'orchidée.",
+   "engrais": "Trop d'engrais donne une pousse luxuriante au détriment des fleurs.",
+   "multi": "Bouturage, les tiges étant enracinées dans de la mousse, en épiphyte.",
+   "plus": [
+    "Plante d'appartement en pot ou en suspension, à croissance rapide.",
+    "Cultivée surtout pour ses tiges, car les fleurs sont très fugaces."
+   ]
+  },
+  "synonymes": "Cryptocereus anthonyanus",
+  "classement": "Espèce isolée sans proche parent ; Selenicereus chrysocardium serait le plus proche",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Selenicereus anthonyanus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10700/Selenicereus_anthonyanus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Selenicereus",
+  "nom": "pteranthus",
+  "auteur": "(Link & Otto ex A.Dietr.) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#F7F3DC",
+  "badges": [
+   "Antilles et Mexique",
+   "Grande fleur nocturne parfumée"
+  ],
+  "resume": "Liane épiphyte aux tiges épaisses, dont les très grandes fleurs blanches ou crème s'ouvrent la nuit en dégageant un fort parfum. Très cultivée, elle est parfois naturalisée dans les fourrés secs tropicaux.",
+  "botanique": [
+   [
+    "Tige",
+    "Grêle, couchée ou pendante, 1 à 3 m de long, 2,5 à 5 cm de diamètre, vert bleuté à pourpre, à 4 à 6 angles."
+   ],
+   [
+    "Épines",
+    "1 à 5, courtes (1 à 3 mm), dures, coniques, persistantes ; en aiguilles sur les jeunes tiges."
+   ],
+   [
+    "Fleur",
+    "25 à 30 cm de long, très parfumées, blanches ou crème pâle ; tube et gorge de 13 cm. Tépales extérieurs longs, bruns ou pourpres. Elles s'ouvrent vers 22 h, sont épanouies vers minuit et se fanent à l'aube."
+   ],
+   [
+    "Fruit",
+    "Globuleux, rouge, 6 à 7 cm de diamètre, masqué par de courtes épines jaunâtres (jusqu'à 1 cm) et de longs poils blancs."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bahamas, Cuba, Haïti, îles Caïmans et Mexique (Hidalgo, Oaxaca, San Luis Potosí, Tabasco, Veracruz) ; les mentions du Campeche et du Quintana Roo sont douteuses",
+   "altitude": "0 m à 10 m",
+   "milieu": "Habitat mal connu ; fréquent sur les sites côtiers perturbés",
+   "points": []
+  },
+  "culture": {
+   "froid": "Ne pas laisser descendre sous 5 °C en hiver.",
+   "expo": "Préfère la mi-ombre, mais tolère le plein soleil ; une lumière supplémentaire au début du printemps favorise les boutons.",
+   "eau": "Résiste à la sécheresse ; laisser sécher entre deux arrosages sans dessécher totalement la plante. Les racines aériennes indiquent le besoin en eau ; ne pas les couper.",
+   "sol": "Compost riche en humus, humidité suffisante en été ; peut aussi être cultivé sur écorce ou substrat d'orchidée.",
+   "engrais": "Trop d'engrais favorise la végétation au détriment des fleurs.",
+   "multi": "Bouturage, les tiges étant enracinées dans de la mousse, en épiphyte.",
+   "plus": [
+    "Facile et à croissance rapide ; en pot ou suspendue, les tiges retombent de 1 à 2 m.",
+    "Floraison toute l'année en climat tempéré, avec des fleurs parfumées en juin."
+   ]
+  },
+  "synonymes": "Cereus pteranthus",
+  "classement": "Validité et identification de l'espèce discutées ; souvent confondue avec Selenicereus grandiflorus",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Selenicereus pteranthus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/7536/Selenicereus_pteranthus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

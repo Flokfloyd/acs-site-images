@@ -9,7 +9,7 @@
    "Nord de l’Argentine, Bolivie",
    "Port colonnaire"
   ],
-  "resume": "Cactus colonnaire et dressé, ramifié à la base, des Andes du nord de l’Argentine et de Bolivie. La fleur n’est pas décrite avec certitude pour cette espèce.",
+  "resume": "Cactus colonnaire et dressé, ramifié à la base, des Andes du nord de l’Argentine et de Bolivie. Son nom accepté varie selon les bases de données : la fleur n’est pas décrite avec certitude pour cette espèce.",
   "botanique": [
    [
     "Port",
@@ -17,7 +17,7 @@
    ],
    [
     "Côtes",
-    "9 à 15, basses et arrondies, espacées de 1 à 1,2 cm"
+    "9 à 15, basses et arrondies, espacées de 1 à 1,2 cm (selon Llifle)"
    ],
    [
     "Épines",
@@ -26,9 +26,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Nord de l’Argentine et Bolivie ; le type colonnaire est photographié en Bolivie, près de Cochabamba",
-   "altitude": "200 à 2 800 m",
-   "milieu": "Collines herbeuses parsemées de rochers et pentes rocailleuses de la Cordillère des Andes",
+   "texte": "Argentine (nord) et Bolivie ; Llifle indique le nord de l’Argentine et la Bolivie ; selon Trichocereusnet, le type colonnaire est photographié en Bolivie, près de Cochabamba",
+   "altitude": "200 à 2 800 m (selon Llifle)",
+   "milieu": "Collines herbeuses parsemées de rochers et pentes rocailleuses de la Cordillère des Andes (selon Llifle)",
    "points": [
     [
      -66.2,
@@ -45,16 +45,16 @@
    ]
   },
   "culture": {
-   "froid": "Résiste à environ −7 °C, parfois à −12 °C selon les clones.",
-   "hiver": "Sec en hiver, à au moins 0 °C.",
+   "froid": "Résiste à environ −7 °C, parfois à −12 °C selon les clones (selon Llifle).",
+   "hiver": "Sec en hiver, à au moins 0 °C (selon Llifle).",
    "eau": "Modérée à abondante en été, sans excès.",
-   "sol": "Substrat pour cactus très drainant, à pH bas ; éviter le calcaire.",
-   "engrais": "Riche en potassium en été.",
-   "expo": "Supporte le plein soleil, mais peut brûler en plein midi d’été ; une ombre filtrée ou en fin de journée reste possible.",
-   "plus": "Rempotage tous les deux ans."
+   "sol": "Substrat pour cactus très drainant, à pH bas ; éviter le calcaire (selon Llifle).",
+   "engrais": "Riche en potassium en été (selon Llifle).",
+   "expo": "Supporte le plein soleil, mais peut brûler en plein midi d’été ; une ombre filtrée ou en fin de journée reste possible (selon Llifle).",
+   "plus": "Rempotage tous les deux ans (selon Llifle)."
   },
-  "synonymes": "Cereus lamprochlorus Lem. ; Echinopsis lamprochlora (Lem.) F.A.C.Weber ex Friedrich & Glaetzle ; Echinopsis purpureopilosa (Weing.) H.Friedrich & G.D.Rowley ; Trichocereus purpureopilosus ; Trichocereus candicans ; Cereus nitens Salm-Dyck",
-  "classement": "Le nom Trichocereus lamprochlorus est retenu ici ; certains auteurs lui préfèrent Echinopsis lamprochlora. Les fleurs blanches de 20 à 25 cm parfois citées sont attribuées à Trichocereus neolamprochlorus et ne sont pas retenues pour cette espèce.",
+  "synonymes": "Cereus lamprochlorus Lem. ; Echinopsis lamprochlora (Lem.) F.A.C.Weber ex Friedrich & Glaetzle (nom accepté selon Llifle) ; Echinopsis purpureopilosa (Weing.) H.Friedrich & G.D.Rowley ; Trichocereus purpureopilosus ; Trichocereus candicans ; Cereus nitens Salm-Dyck",
+  "classement": "Nom accepté différent selon les sources : Llifle retient Echinopsis lamprochlora, le nom Trichocereus lamprochlorus est retenu ici d’après Lodé. Les fleurs de 20 à 25 cm, blanches, citées par certaines sources sont attribuées par Trichocereusnet à Trichocereus neolamprochlorus : elles ne sont pas retenues pour cette espèce.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -71,6 +71,69 @@
    {
     "t": "Trichocereusnet – Trichocereus lamprochlorus",
     "u": "https://trichocereusnet.blogspot.com/2015/04/trichocereus-lamprochlorus.html"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Trichocereus",
+  "nom": "bridgesii",
+  "auteur": "(Salm-Dyck) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#F8F8F2",
+  "badges": [
+   "Bolivie",
+   "Colonnaire à côtes larges"
+  ],
+  "resume": "Cactus colonnaire bolivien à croissance rapide, de 2 à 5 m de haut, aux tiges vert pâle légèrement glauques. Ses grandes fleurs ont des segments intérieurs probablement blancs.",
+  "botanique": [
+   [
+    "Tige",
+    "Arbustive ou petit arbre, 2 à 5 m de haut, plus ou moins ramifiée ; tiges de 10 à 15 cm de diamètre (jusqu'à 20), à 4 à 8 côtes, vert clair à bleuté."
+   ],
+   [
+    "Côtes",
+    "Obtuses, séparées par des intervalles larges mais peu profonds."
+   ],
+   [
+    "Aréoles",
+    "Grandes, espacées de 2 à 3 cm sur les côtes."
+   ],
+   [
+    "Épines",
+    "2 à 4 (jusqu'à 6), jaunâtres, couleur miel à brune, aciculaires à subulées, très inégales, jusqu'à 6 à 7 cm (parfois 10 cm), non renflées à la base."
+   ],
+   [
+    "Fleur",
+    "Grande, 18 cm de long ; tube de 5 à 6 cm, gorge large. Segments intérieurs oblongs, probablement blancs, 5 à 6 cm. Écailles de l'ovaire et du tube petites, parfois 3 à 4 mm."
+   ],
+   [
+    "Remarque",
+    "Souvent confondue avec Echinopsis bridgesii, plante globuleuse ou allongée de moins de 40 cm, en touffes de 3 à 6 tiges."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique de Bolivie : La Paz et Cochabamba, peut-être Santa Cruz",
+   "altitude": "2000 m à 3000 m",
+   "milieu": "Falaises au bord des rivières dans la vallée de La Paz, parfois en lisière de champs",
+   "points": []
+  },
+  "culture": {
+   "plus": []
+  },
+  "synonymes": "Echinopsis lageniformis ; Cereus bridgesii ; Cereus lageniformis ; Echinopsis salmiana var. bridgesii",
+  "classement": "Pour certains auteurs, Echinopsis lageniformis",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Trichocereus bridgesii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/7567/Trichocereus_bridgesii"
    }
   ],
   "courte": false,

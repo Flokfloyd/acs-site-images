@@ -1,0 +1,71 @@
+[
+ {
+  "genre": "Tacinga",
+  "nom": "inamoena",
+  "auteur": "(K.Schum.) N.P.Taylor & Stuppy",
+  "ex_genre": "",
+  "couleur": "#B5472A",
+  "badges": [
+   "Est du Brésil",
+   "Rampant, fleurs brique à orange"
+  ],
+  "resume": "Cactus buissonnant, souvent couché et étalé au sol, très commun dans l'est du Brésil. Ses fleurs diurnes brique à orange sont les plus spectaculaires du genre.",
+  "botanique": [
+   [
+    "Articles",
+    "Gris-vert ou bleuté, verts quand jeunes, arrondis à obovales ou oblongs, aplatis, 8 à 16 cm de long, jusqu'à 9 cm de large, parfois 3,5 cm d'épaisseur ; port jusqu'à 50 cm de haut et 3,5 m de large."
+   ],
+   [
+    "Épines",
+    "Généralement absentes ; rarement 1 à 2 épines grisâtres à blanches, jusqu'à 3 cm, sur certains articles."
+   ],
+   [
+    "Aréoles",
+    "Petites, grises à jaunes, remplies de glochides jaune-brun quand jeunes ; feuilles minuscules, 2 mm."
+   ],
+   [
+    "Fleur",
+    "Diurnes, étalées, jusqu'à 5,5 cm de long et 4 cm de diamètre, brique à orange. Étamines érigées formant une colonne autour du stigmate, insensibles au toucher. Floraison exigeant beaucoup de lumière."
+   ],
+   [
+    "Fruit",
+    "Globuleux à légèrement oblong, vert foncé puis orangé à maturité, 2,5 à 4,1 cm de diamètre, 10 à 14 g ; la pulpe comestible représente 62,8 % du poids."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Est du Brésil : de la vallée du Jequitinhonha (Minas Gerais) au nord du Maranhão et du Tocantins, et à l'ouest sur les grès du Bahia",
+   "altitude": "0 m à 1550 m",
+   "milieu": "Sur rochers ou sol très pierreux, presque tous types de substrats ; caatinga ouverte, campo rupestre et fourrés denses ; tolère un peu de perturbation",
+   "points": []
+  },
+  "culture": {
+   "froid": "Garder vers 5 °C en hiver ; non résistant au gel.",
+   "hiver": "Repos hivernal, au sec et au frais.",
+   "expo": "Beaucoup de lumière pour fleurir ; brûlure possible si on passe trop vite de l'ombre au plein soleil. Plein soleil au printemps, ombre ou mi-ombre l'après-midi en été chaud.",
+   "eau": "Arroser régulièrement en été, sans excès ; laisser sécher entre deux arrosages. Trop d'eau ou trop d'ombre le déforme.",
+   "sol": "Substrat minéral très poreux, avec ajout de perlite ou de pierre ponce pour un bon drainage.",
+   "engrais": "En été, engrais riche en potassium.",
+   "multi": "Boutures de tiges herbacées, en laissant la coupe se cicatriser avant plantation.",
+   "plus": [
+    "Sensible aux acariens rouges ; l'arrosage par aspersion aide à les contrôler.",
+    "Fruit consommé au Brésil comme aliment de remplacement ; plante représentée dans des peintures rupestres de plus de douze mille ans."
+   ]
+  },
+  "synonymes": "Opuntia inamoena ; Platyopuntia inamoena",
+  "classement": "Populations très variables ; hybridation possible avec Tacinga saxatilis dans certaines zones",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Tacinga inamoena",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/19087/Tacinga_inamoena"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
