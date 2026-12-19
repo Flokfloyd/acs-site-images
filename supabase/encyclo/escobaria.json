@@ -161,5 +161,162 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Escobaria",
+  "nom": "desertii",
+  "auteur": "(Engelm.) Buxb. 1951",
+  "ex_genre": "",
+  "couleur": "#d8c46a",
+  "badges": [
+   "Sud-ouest des États-Unis",
+   "Tige cylindrique"
+  ],
+  "resume": "Petit Escobaria solitaire à tige cylindrique, entièrement masquée par des épines serrées. Il pousse sur les sols calcaires du sud-ouest des États-Unis, où ses petites fleurs jaune paille à brun rouille s’ouvrent dans l’après-midi.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, rarement en petites touffes ; cylindrique, 8 à 15 cm de haut (parfois 25), 6 à 9 cm de diamètre"
+   ],
+   [
+    "Épines",
+    "Peu différenciées : 4 à 6 plus fortes (parfois jusqu’à 14), 12 à 20 mm, noires ou bleu-noir dans la moitié supérieure, rougissant puis presque blanches à la base ; 12 à 20 radiales blanches sauf à la pointe, étalées, 10 à 12 mm"
+   ],
+   [
+    "Fleur",
+    "Solitaire, jusqu’à 3 cm de long, 1,5 à 2,5 (–4,5) cm de diamètre ; tépales internes jaune paille à brun rouille, parfois rose terne ; ouverte environ deux heures"
+   ],
+   [
+    "Fruit",
+    "Central, vert, jusqu’à 2,5 cm, juteux, avec 5 ou 6 écailles près du sommet"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Nevada, est de la Californie, sud-ouest de l’Utah et nord-ouest de l’Arizona",
+   "altitude": "1 000 à 2 400 m",
+   "milieu": "Sols carbonatés, affleurements et crêtes calcaires, en bois de pins pignons et genévriers et de Yucca brevifolia",
+   "points": [
+    [
+     -115.5,
+     36.2
+    ],
+    [
+     -116.0,
+     35.5
+    ],
+    [
+     -113.6,
+     37.1
+    ],
+    [
+     -113.8,
+     35.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −10 °C pendant de courtes périodes, selon les clones.",
+   "hiver": "Repos sec en hiver, sans lequel la floraison ne vient pas ; espacer les arrosages dès octobre.",
+   "eau": "Arrosages modérés en période de croissance, en laissant sécher complètement entre deux. Sensible à la pourriture.",
+   "sol": "Mélange cactus léger et très drainant.",
+   "engrais": "Occasionnel, riche en potasse, pendant la croissance.",
+   "expo": "Ombre légère quand elle est jeune, plein soleil ensuite ; bronze en forte lumière, ce qui favorise les épines.",
+   "multi": "Semis à la surface du substrat (germination en 14 à 28 jours à 20 °C) ; boutures au printemps ou en été, après cicatrisation."
+  },
+  "synonymes": "Mammillaria deserti Engelm. ; Coryphantha deserti (Engelm.) Britton & Rose ; Coryphantha chlorantha var. deserti (Engelm.) Backeb.",
+  "classement": "Pour certains auteurs, simple variété d’Escobaria vivipara (Escobaria vivipara var. deserti). Souvent assimilée à Escobaria chlorantha, dont elle est plus petite.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Escobaria deserti",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10141/Escobaria_deserti"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Escobaria",
+  "nom": "hesteri",
+  "auteur": "(Y.Wright) Buxb. 1951",
+  "ex_genre": "",
+  "couleur": "#b0457f",
+  "badges": [
+   "Texas",
+   "Fleur rose pourpre"
+  ],
+  "resume": "Petit Escobaria à tige courte, endémique d’une petite zone du sud-ouest du Texas. Il forme avec l’âge des coussins de plusieurs têtes, et ses fleurs rose pourpre, nombreuses au printemps, sont très décoratives. Sa croissance est très lente.",
+  "botanique": [
+   [
+    "Port",
+    "Tige courte, sphérique à ovoïde, 5 à 9 cm de long ; (1,5–)2,5 à 4(4,5) cm de diamètre ; partie aérienne de 1 à 6,5 cm (souvent moins de 3 cm), la tige s’enfonce dans le sol en période sèche"
+   ],
+   [
+    "Épines",
+    "(5–)12 à 20 par aréole, 3 à 6 mm, toutes radiales, blanches à pointes brunes ; pas d’épines centrales"
+   ],
+   [
+    "Fleur",
+    "18 à 25 mm de long, 20 à 34 mm de diamètre, rose pourpre profond à magenta, gorge plus pâle"
+   ],
+   [
+    "Floraison",
+    "Abondante, d’avril à début juin, parfois en été et en automne"
+   ],
+   [
+    "Fruit",
+    "Vert jusqu’au séchage, sphérique à obovoïde, 5 à 8 mm de long, 3 à 6 mm de large"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest du Texas : petite zone au sud-ouest d’Alpine, bassin de Marathon (nord du comté de Brewster) et ouest de Sanderson (comté de Terrell)",
+   "altitude": "1 200 à 1 600 m",
+   "milieu": "Prairies semi-désertiques et bois de chênes, genévriers et pinyons, sur collines calcaires sèches et affleurements de novaculite, grès et calcaire",
+   "points": [
+    [
+     -103.66,
+     30.36
+    ],
+    [
+     -103.25,
+     30.21
+    ],
+    [
+     -102.39,
+     30.14
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte des températures basses, environ −12 °C.",
+   "hiver": "Repos complet au sec, en sol très drainant ; une serre non chauffée convient parfaitement.",
+   "eau": "Régulière en été, sans excès.",
+   "expo": "Plein soleil à ombre légère.",
+   "multi": "Semis, boutures et greffe faciles.",
+   "plus": [
+    "Croissance très lente, mais culture facile."
+   ]
+  },
+  "synonymes": "Coryphantha hesteri Y.Wright",
+  "classement": "Comme E. minima, miniature qui rappelle des races naines d’Escobaria vivipara, mais beaucoup plus petite dans toutes ses parties.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Escobaria hesteri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10222/Escobaria_hesteri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

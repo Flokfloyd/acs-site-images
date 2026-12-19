@@ -9,7 +9,7 @@
    "Vieillard du Pérou",
    "Cierge laineux"
   ],
-  "resume": "Cierge colonnaire des Andes occidentales, dont les tiges sont recouvertes d’un épais manteau de poils blancs. Il porte avec l’âge un pseudocéphalium latéral d’où sortent des fleurs nocturnes blanches à pourpres. Il fleurit rarement en culture.",
+  "resume": "Cierge colonnaire des Andes occidentales, dont les tiges sont recouvertes d’un épais manteau de poils blancs. Il porte avec l’âge un pseudocéphalium latéral d’où sortent des fleurs nocturnes blanches à pourpres. Se cultive aisément en pot en été mais fleurit rarement en culture selon World of Succulents.",
   "botanique": [
    [
     "Port",
@@ -61,17 +61,17 @@
    ]
   },
   "culture": {
-   "froid": "Craint le froid : la prudence s’impose en hiver.",
-   "eau": "Arroser bien puis laisser sécher ; pourrit si maintenu humide, surtout au froid.",
-   "hiver": "Repos au frais et au sec ; température hivernale d’au moins 12 °C conseillée.",
-   "expo": "Plein soleil une fois acclimaté.",
-   "sol": "Mélange très poreux et bien drainé.",
+   "froid": "Llifle et Cactus Art indiquent environ −12 °C ; World of Succulents donne la zone USDA 9b–11b (environ −4 °C) : la prudence s’impose.",
+   "eau": "Arroser bien puis laisser sécher ; pourrit si maintenu humide, surtout au froid (Llifle).",
+   "hiver": "Repos au frais et au sec (Llifle) ; température hivernale d’au moins 12 °C conseillée par World of Succulents.",
+   "expo": "Plein soleil une fois acclimaté (Llifle, Cactus Art).",
+   "sol": "Mélange très poreux et bien drainé (Llifle).",
    "plus": [
-    "Pousse peu bien en pot, où il fleurit rarement ; en pleine terre sous climat chaud, il forme des tiges qui finissent par fleurir."
+    "Pousse peu bien en pot selon World of Succulents, où il fleurit rarement ; en pleine terre sous climat chaud, il forme des tiges qui finissent par fleurir."
    ]
   },
   "synonymes": "Cactus lanatus Kunth ; Cereus lanatus ; Pilocereus lanatus ; Cleistocactus lanatus ; Oreocereus lanatus",
-  "classement": "Deux sous-espèces reconnues : lanianuligera (Cajamarca, céphalium orangé) et ruficeps. Nom anglais : « Peruvian old man cactus ».",
+  "classement": "Lodé reconnaît deux sous-espèces, lanianuligera (Cajamarca, céphalium orangé selon Llifle) et ruficeps. World of Succulents le nomme « Peruvian old man cactus ».",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -88,6 +88,99 @@
    {
     "t": "World of Succulents – Espostoa lanata",
     "u": "https://worldofsucculents.com/espostoa-lanata-peruvian-old-man-cactus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Espostoa",
+  "nom": "melanostele",
+  "auteur": "(Vaupel) Borg 1937",
+  "ex_genre": "",
+  "couleur": "#f7f7f2",
+  "badges": [
+   "Pérou",
+   "Cephalium laineux"
+  ],
+  "resume": "Cactus colonnaire grisâtre, haut et très laineux au sommet, du Pérou. Il ressemble à Espostoa lanata, mais porte des rangées d’épines jaunes en aiguilles. Ses fleurs blanches en cloche se forment sur un cephalium latéral, et ses petits fruits sont comestibles.",
+  "botanique": [
+   [
+    "Port",
+    "Arbustif, jusqu’à 3 m (le plus souvent moins de 2 m), ramifié à la base une fois assez haut (au moins 70 à 90 cm) ; tiges jusqu’à 10 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "Environ 18 à 25"
+   ],
+   [
+    "Aréoles",
+    "Très nombreuses et serrées ; couvertes de poils blancs ou brunâtres jusqu’à 10 mm sur les parties non fleuries"
+   ],
+   [
+    "Épines",
+    "Jaunes puis noirâtres ; 1 à 3 centrales, les plus longues de 4 à 10 cm ; 40 à 50 radiales en aiguilles, étalées, 5 à 10 mm"
+   ],
+   [
+    "Cephalium",
+    "Latéral, blanchâtre, jaune ou brun, 50 à 70 cm de long, couvrant jusqu’à 8 côtes"
+   ],
+   [
+    "Fleur",
+    "En cloche, 5 à 6 cm de long et 5 cm de large, blanche ; écailles du tube plus grandes et poilues"
+   ],
+   [
+    "Fruit",
+    "Très petit, moins de 5 cm de diamètre, blanc verdâtre, blanc jaunâtre à rougeâtre ; piquant mais savoureux et comestible"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou, du sud de Lambayeque au nord d’Ica (La Libertad, Lima, Áncash)",
+   "altitude": "(600–)800 à 1 500(2 500) m",
+   "milieu": "Matorral épineux sec des basses pentes occidentales de la cordillère andine, à proximité de Browningia candelaris et d’Armatocereus matucanensis",
+   "points": [
+    [
+     -77.0,
+     -11.8
+    ],
+    [
+     -78.5,
+     -8.0
+    ],
+    [
+     -77.5,
+     -9.5
+    ],
+    [
+     -75.7,
+     -14.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Rustique jusqu’à environ −12 °C, voire moins.",
+   "hiver": "Repos frais et lumineux, sans arrosage ni engrais, sinon la plante s’étiole.",
+   "eau": "Arroser à fond puis laisser sécher ; tolère un peu plus d’eau que la plupart des cactus, mais l’excès favorise les champignons.",
+   "sol": "Mélange cactus très poreux, peu de matière organique (tourbe, humus).",
+   "engrais": "Mensuel en saison de croissance, engrais équilibré.",
+   "expo": "Plein soleil dehors ; à l’intérieur, lumière vive avec un peu de soleil direct.",
+   "multi": "Boutures ou semis ; les graines demandent une forte humidité, un substrat drainant, de l’eau, de la lumière et des nutriments.",
+   "plus": [
+    "Peut produire jusqu’à 20 cm de croissance par an une fois établie, et former des touffes en quelques années."
+   ]
+  },
+  "synonymes": "Binghamia melanostele (Vaupel) Britton & Rose ; Cephalocereus melanostele Vaupel ; Cereus melanostele (Vaupel) A.Berger ; Haageocereus melanostele (Vaupel) W.T.Marshall ; Pseudoespostoa melanostele (Vaupel) Backeb.",
+  "classement": "Deux sous-espèces : la sous-espèce type et subsp. nana (F.Ritter) G.Charles ; une troisième, non décrite, est possible.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Espostoa melanostele",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5675/Espostoa_melanostele"
    }
   ],
   "courte": false,
