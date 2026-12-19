@@ -9,7 +9,7 @@
    "Très rustique",
    "Ouest américain"
   ],
-  "resume": "Pediocactus globuleux, très variable, le plus répandu de son genre dans les montagnes de l’Ouest américain. Très rustique ; ses épines peuvent presque masquer la tige et ses fleurs, roses à jaunâtres, s’ouvrent au printemps.",
+  "resume": "Pediocactus globuleux, très variable, le plus répandu de son genre dans les montagnes de l’Ouest américain. Rustique, il supporte selon l’origine de −10 à −25 °C (Llifle) ; ses épines peuvent presque masquer la tige et ses fleurs, roses à jaunâtres, s’ouvrent au printemps.",
   "botanique": [
    [
     "Tige",
@@ -17,7 +17,7 @@
    ],
    [
     "Tubercules",
-    "En spirale, coniques, 5–15 mm"
+    "En spirale, coniques, 5–15 mm (Llifle)"
    ],
    [
     "Épines",
@@ -25,7 +25,7 @@
    ],
    [
     "Fleur",
-    "Environ 2–3 cm, en cloche ; blanche, rose, magenta, jaune ou jaune-vert, avec des bandes médianes brun verdâtre sur les tépales externes ; avril à juin"
+    "Environ 2–3 cm, en cloche ; blanche, rose, magenta, jaune ou jaune-vert, avec des bandes médianes brun verdâtre sur les tépales externes ; avril à juin selon les sources"
    ],
    [
     "Fruit",
@@ -34,7 +34,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Ouest des États-Unis : Arizona, Colorado, Idaho, Nevada, Nouveau-Mexique, Dakota du Sud, Utah, Wyoming ; Montana également signalé",
+   "texte": "Ouest des États-Unis : Arizona, Colorado, Idaho, Nevada, Nouveau-Mexique, Dakota du Sud, Utah, Wyoming ; Montana signalé par la Flora of North America",
    "altitude": "1 400 à 3 500 m",
    "milieu": "Forêts de pins pignons et genévriers, armoise, prairies et steppes, forêts de conifères de montagne ; souvent dissimulé sous la végétation",
    "points": [
@@ -73,13 +73,13 @@
    ]
   },
   "culture": {
-   "froid": "Environ −10 à −25 °C selon la provenance.",
-   "eau": "Arroser en fin d’hiver et au printemps puis à l’automne à la formation des boutons ; rien en hiver ; l’excès d’eau est la cause de pourriture la plus courante.",
-   "sol": "Substrat poreux et bien drainé.",
-   "expo": "Ombre partielle aux heures les plus chaudes de l’été."
+   "froid": "Environ −10 à −25 °C selon la provenance (Llifle).",
+   "eau": "Arroser en fin d’hiver et au printemps puis à l’automne à la formation des boutons ; rien en hiver ; l’excès d’eau est la cause de pourriture la plus courante (Llifle).",
+   "sol": "Substrat poreux et bien drainé (Llifle).",
+   "expo": "Ombre partielle aux heures les plus chaudes de l’été (Llifle)."
   },
   "synonymes": "Echinocactus simpsonii Engelm. ; Mammillaria simpsonii (Engelm.) M.E.Jones",
-  "classement": "Espèce très variable, avec notamment les var. minor et robustior.",
+  "classement": "Espèce très variable : Llifle et le Forest Service reconnaissent notamment les var. minor et robustior.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -96,6 +96,83 @@
    {
     "t": "USDA Forest Service – Plant of the Week : Pediocactus simpsonii",
     "u": "https://www.fs.usda.gov/wildflowers/plant-of-the-week/pediocactus_simpsonii.shtml"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pediocactus",
+  "nom": "knowltonii",
+  "auteur": "L.D.Benson 1960",
+  "ex_genre": "",
+  "couleur": "#e7a3c0",
+  "badges": [
+   "Nouveau-Mexique et Colorado",
+   "Très petit cactus"
+  ],
+  "resume": "Le plus petit et le plus rare des Pediocactus, endémique d’une zone très restreinte du nord-ouest du Nouveau-Mexique et du Colorado voisin. Très petit, il émerge à peine du sol et fleurit tôt au printemps, à partir de 3 à 4 ans.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux à cylindrique court, 3,5 à 5,5 cm de haut et 2,5 à 3 cm de diamètre ; en général solitaire, parfois en touffes pouvant compter jusqu’à 30 tiges"
+   ],
+   [
+    "Épines",
+    "Pas d’épines centrales ; radiales 18 à 26 par aréole, lisses, assez dures, pubescentes, appliquées, de 1 à 1,5 mm, rouge-brun, roses ou blanches, plus foncées à la pointe"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, parfumée, 1 à 3,5 cm de long et 1 à 2,5 cm de diamètre, rose ; tépales blancs à magenta, le plus souvent roses"
+   ],
+   [
+    "Floraison",
+    "Tôt au printemps, en avril ou mai ; fleurs durant 2 à 3 jours, ouvertes environ 3 heures en milieu de matinée et début d’après-midi"
+   ],
+   [
+    "Fruit",
+    "Plat, en forme de tonneau, charnu mais non juteux, environ 4 mm de long ; en général 2 à 3 fruits par plante"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis : comtés de San Juan et de Rio Arriba (nord-ouest du Nouveau-Mexique) et comté d’Archuleta (Colorado), sur une zone très limitée",
+   "altitude": "± 1 800 à 2 300 m",
+   "milieu": "Pavements graveleux et pentes d’argile rouge-brun, dans les pinèdes à pins pignons et genévriers et les landes à armoise, sur des sites souvent dépourvus d’autre végétation",
+   "points": [
+    [
+     -108.2,
+     36.6
+    ],
+    [
+     -106.4,
+     36.5
+    ],
+    [
+     -107.0,
+     37.1
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très rustique sur ses propres racines.",
+   "hiver": "Repos sec en hiver ; les boutons floraux restent dormants au sommet toute la saison froide. Sur les sujets greffés en serre chauffée, ne pas laisser se dessécher complètement ; un léger arrosage hivernal aide les boutons.",
+   "eau": "Arrosage modéré, seulement de début mars à mai ; le reste de l’année, la plante est en dormance.",
+   "expo": "Bien ventilé, aime le vent ; éviter le soleil direct en été.",
+   "multi": "Greffage sur Opuntia ou Echinocereus, le plus souvent ; semis lent et difficile, avec minimum nocturne d’environ 17 °C et maximum pouvant atteindre près de 40 °C. Scarification et stratification aident.",
+   "plus": "Croissance très lente ; supporte mal les serres humides et chauffées. Culture difficile sur ses propres racines, réservée aux experts."
+  },
+  "synonymes": "Pediocactus bradyi var. knowltonii (L.D.Benson) Backeb. ; Pediocactus simpsonii var. knowltonii (L.D.Benson) Halda",
+  "classement": "Proche de Pediocactus simpsonii, dont il se distingue par des épines radiales appliquées et recourbées, sans épines centrales.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pediocactus knowltonii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/14412/Pediocactus_knowltonii"
    }
   ],
   "courte": false,

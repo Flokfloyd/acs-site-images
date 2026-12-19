@@ -149,7 +149,7 @@
    "Céphalium rose",
    "Caatinga"
   ],
-  "resume": "Melocactus du nord-est du Brésil, globuleux à cylindrique, vert pâle souvent glauque, coiffé d’un long céphalium de laine blanche et de soies rose rougeâtre.",
+  "resume": "Melocactus du nord-est du Brésil, globuleux à cylindrique, vert pâle souvent glauque, coiffé d’un long céphalium de laine blanche et de soies rose rougeâtre. Les petites fleurs pourpres, autofertiles, et les fruits en massue émergent du sommet du céphalium.",
   "botanique": [
    [
     "Corps",
@@ -178,9 +178,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Nord-est du Brésil, dans la caatinga : Ceará, Rio Grande do Norte, Paraíba, Pernambuco, Alagoas, Sergipe, Bahia",
-   "altitude": "200 à 1 000 m",
-   "milieu": "Caatinga, sur sol, sable ou roches variées (calcaire, gneiss-granite des inselbergs, grès, quartzite) ; souvent dans d’étroites fentes de rochers",
+   "texte": "Nord-est du Brésil, dans la caatinga : Ceará, Rio Grande do Norte, Paraíba, Pernambuco, Alagoas, Sergipe, Bahia (Llifle ajoute le Maranhão et le Tocantins)",
+   "altitude": "200 à 1 000 m (Llifle)",
+   "milieu": "Caatinga, sur sol, sable ou roches variées (calcaire, gneiss-granite des inselbergs, grès, quartzite) ; souvent dans d’étroites fentes de rochers (Llifle, Cactus Art)",
    "points": [
     [
      -39.5,
@@ -213,18 +213,18 @@
    ]
   },
   "culture": {
-   "froid": "Garder au-dessus de 8–12 °C en permanence ; le froid cause de gros dégâts.",
-   "hiver": "Repos d’octobre à avril ; pas d’engrais en hiver.",
-   "expo": "Lumière très vive, un peu moins que pour les cactus les plus désertiques.",
-   "eau": "Arroser peu et laisser sécher ; environ une fois par mois en hiver ; l’excès d’eau fait pourrir.",
-   "sol": "Substrat très drainant.",
-   "multi": "Semis uniquement, en février-mars, germination à 18–22 °C.",
+   "froid": "Garder au-dessus de 8–12 °C en permanence ; le froid cause de gros dégâts (Llifle, Cactus Art).",
+   "hiver": "Repos d’octobre à avril ; pas d’engrais en hiver (Llifle).",
+   "expo": "Lumière très vive, un peu moins que pour les cactus les plus désertiques (Llifle).",
+   "eau": "Arroser peu et laisser sécher ; environ une fois par mois en hiver (Llifle, Cactus Art) ; l’excès d’eau fait pourrir.",
+   "sol": "Substrat très drainant (Llifle, Cactus Art).",
+   "multi": "Semis uniquement, en février-mars, germination à 18–22 °C (Llifle, Cactus Art).",
    "plus": [
-    "Croissance d’avril à octobre ; racines faibles, supporte mal le rempotage."
+    "Croissance d’avril à octobre ; racines faibles, supporte mal le rempotage (Llifle)."
    ]
   },
-  "synonymes": "Cactus zehntneri Britton & Rose ; Melocactus giganteus Buining & Bredero ; M. macrodiscus Werderm.",
-  "classement": "Espèce répandue et abondante. Mentionnée à l’annexe II de la CITES. Sous-espèces notamment distinguées : canescens et arcuatispinus.",
+  "synonymes": "Cactus zehntneri Britton & Rose ; Melocactus giganteus Buining & Bredero ; M. macrodiscus Werderm. (selon Llifle)",
+  "classement": "Espèce répandue et abondante (Llifle). Cactus Art la mentionne à l’annexe II de la CITES. Llifle distingue notamment les sous-espèces canescens et arcuatispinus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -241,6 +241,155 @@
    {
     "t": "Wikipédia (en) – Melocactus zehntneri",
     "u": "https://en.wikipedia.org/wiki/Melocactus_zehntneri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "ernestii",
+  "auteur": "Vaupel 1920",
+  "ex_genre": "",
+  "couleur": "#c2508f",
+  "badges": [
+   "Brésil (Bahia)",
+   "Céphalium laineux"
+  ],
+  "resume": "Melocactus de grande taille, parmi les plus longuement épineux du genre, originaire de l’est du Brésil. Adulte, il porte un céphalium laineux et soyeux, d’où naissent chaque année, en plein été, de petites fleurs magenta rosé.",
+  "botanique": [
+   [
+    "Port",
+    "Sphérique à déprimé, conique, ellipsoïde ou court-cylindrique, vert jaunâtre clair à vert foncé ; (8–)9 à 25(–45) cm de haut et (7–)12 à 22(–25) cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "9 à 13, plus ou moins arrondies, parfois à arête vive"
+   ],
+   [
+    "Céphalium",
+    "En capuchon, globuleux à court-cylindrique, 2 à 18 cm de haut et 4 à 8 cm de diamètre, à soies rose-rouge et laine blanche"
+   ],
+   [
+    "Épines",
+    "Radiales 6 à 13, fines, droites ou recourbées vers l’extérieur, 4 à 15 cm ; centrales 3 à 8, 3,2 à 9 cm ; à bandes rouges et jaunes, grises ou noires avec l’âge"
+   ],
+   [
+    "Fleur",
+    "Magenta rosé clair à foncé, 17 à 30 mm de long et 7 à 18 mm de diamètre ; ouverte seulement quelques heures vers midi"
+   ],
+   [
+    "Fruit",
+    "Claviforme, parfois aplati, 1,5 à 4,5 cm de long, rose foncé à carmin"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Bahia et nord-est du Minas Gerais",
+   "altitude": "200 à 1 100 m",
+   "milieu": "Fentes de rochers sur les inselbergs de gneiss ou de granite, et affleurements rocheux sous une végétation xérophile basse",
+   "points": []
+  },
+  "culture": {
+   "froid": "Ne supporte ni le froid ni la fraîcheur ; à garder au-dessus de 8 à 12 °C en permanence.",
+   "hiver": "Repos d’octobre à avril ; arrosage environ une fois par mois, sans engrais.",
+   "eau": "Croissance d’avril à octobre ; ne supporte pas de longues périodes de sécheresse totale, mais un excès d’eau la fait pourrir : le sol doit bien sécher entre deux arrosages.",
+   "sol": "Substrat standard pour cactus, très poreux.",
+   "expo": "Très lumineux, moins toutefois que les cactus des déserts les plus arides ; la lumière vive la fait bronzer et favorise floraison et épines.",
+   "engrais": "Pas d’engrais en hiver.",
+   "multi": "Semis uniquement, en février–mars, sur un sol léger, sableux et poreux, couvert de verre ; germination optimale à 18–22 °C.",
+   "plus": "Pas une plante pour débutants. Système racinaire faible qui supporte mal le rempotage et met longtemps à se rétablir ; pot à bon drainage."
+  },
+  "synonymes": "",
+  "classement": "Une sous-espèce reconnue : longicarpus. Pour certains auteurs, cette espèce est une sous-espèce de Melocactus oreas.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Melocactus ernestii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2264/Melocactus_ernestii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "conoideus",
+  "auteur": "Buining & Brederoo 1973",
+  "ex_genre": "",
+  "couleur": "#c8649a",
+  "badges": [
+   "Brésil (Bahia)",
+   "Forme déprimée"
+  ],
+  "resume": "Petit Melocactus à tige fortement déprimée et à courtes épines, de l’est du Brésil (État de Bahia). Connu d’une seule localité, il porte un céphalium court et laineux, d’où sortent des fleurs rose magenta dans l’après-midi.",
+  "botanique": [
+   [
+    "Port",
+    "Fortement déprimé, déprimé à hémisphérique ou conique, d’environ 10 cm de haut et 17 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "11 à 14(–15), très basses et arrondies, jusqu’à 2,5 × 4 cm"
+   ],
+   [
+    "Épines",
+    "1 centrale de 20 à 22 mm, droite à légèrement recourbée ; 8 à 11 radiales, brunes voilées de gris, droites à légèrement courbées au bout"
+   ],
+   [
+    "Céphalium",
+    "Court, en général moins de 3 cm de haut (parfois jusqu’à 4 cm) et 7,5 cm de diamètre, à soies rougeâtres et abondante laine blanche"
+   ],
+   [
+    "Fleur",
+    "Rose à magenta, environ 22 mm de long et 10 mm de large, épanouie en début d’après-midi"
+   ],
+   [
+    "Fruit",
+    "Lilas magenta, plus pâle vers le bas, 18 à 21 mm de long et 5 à 6 mm de large"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Bahia, au-dessus de Vitória da Conquista (Serra do Periperi)",
+   "altitude": "900 à 1 200 m",
+   "milieu": "Zone de transition entre cerrado, campo rupestre et caatinga, parmi de maigres arbustes et herbes sur gravier de quartz ; souvent avec Melocactus concinnus",
+   "points": [
+    [
+     -40.84,
+     -14.86
+    ],
+    [
+     -40.8,
+     -14.8
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Garder au-dessus de 8 à 12 °C en permanence ; les températures que la plupart des cactus supportent sans mal peuvent causer de graves dégâts.",
+   "hiver": "Repos d’octobre à avril ; arrosage environ une fois par mois, sans engrais.",
+   "eau": "Croissance d’avril à octobre ; ne supporte ni longues périodes de sécheresse totale ni excès d’eau, le sol devant sécher assez entre deux arrosages.",
+   "sol": "Mélange très drainant.",
+   "expo": "Très lumineux, mais moins que les cactus des déserts les plus arides.",
+   "engrais": "Pas d’engrais en hiver.",
+   "multi": "Semis uniquement, en février–mars, sur sol léger et sableux, couvert de verre ; germination optimale à 18–22 °C.",
+   "plus": "Pas une plante pour débutants. Système racinaire faible, qui supporte mal le rempotage."
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Melocactus conoideus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/17766/Melocactus_conoideus"
    }
   ],
   "courte": false,
