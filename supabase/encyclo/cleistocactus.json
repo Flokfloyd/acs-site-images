@@ -105,7 +105,7 @@
    ],
    [
     "Fleur",
-    "Tubulaire, jaune-orangé à écarlate, 5 à 7 cm de long pour environ 1 cm de diamètre ; naît le long de la tige en été, pendant plusieurs mois"
+    "Tubulaire, jaune-orangé à écarlate, 5 à 7 cm de long pour environ 1 cm de diamètre selon Llifle (6 à 7,5 cm selon Earth.com) ; naît le long de la tige en été, pendant plusieurs mois selon Llifle"
    ],
    [
     "Fruit",
@@ -114,7 +114,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Bolivie (Chaco), Argentine, Paraguay et Uruguay",
+   "texte": "Bolivie (Chaco), Argentine (ouest selon la section origine de Llifle, nord-est selon la description de la sous-espèce type), Paraguay et Uruguay",
    "altitude": "De 10 à 1 000 m",
    "milieu": "Sols sableux et argileux ; lisières et forêts denses ou ouvertes, broussailles du Chaco sec, zones rocheuses et milieux ouverts ; localement abondant, présent dans plusieurs aires protégées",
    "points": [
@@ -137,7 +137,7 @@
    ]
   },
   "culture": {
-   "froid": "Tolère jusqu’à -7 °C, mais il vaut mieux éviter moins de 0 °C ; le gel en air humide favorise la pourriture des racines.",
+   "froid": "Tolère jusqu’à -7 °C selon Llifle ; il vaut mieux éviter moins de 0 °C, et le gel en air humide favorise la pourriture des racines.",
    "hiver": "Sec en hiver.",
    "eau": "Arrosage abondant en été.",
    "sol": "Substrat riche et très drainant ; laisser sécher entre deux arrosages.",
@@ -167,6 +167,78 @@
    {
     "t": "CCDB, Cleistocactus baumannii (Lem.) Lem.",
     "u": "https://ccdb.tau.ac.il/Angiosperms/Cactaceae/Cleistocactus/Cleistocactus baumannii (Lem.) Lem."
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Cleistocactus",
+  "nom": "ritteri",
+  "auteur": "Backeb. 1959",
+  "ex_genre": "",
+  "couleur": "#e8d84a",
+  "badges": [
+   "Bolivie, Yungas",
+   "Fleur jaune"
+  ],
+  "resume": "Cactus de la région des Yungas, dans le département bolivien de La Paz. Son aire est restreinte, mais l’espèce y est commune.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges dressées, ramifiées à la base, de 2 à 3 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "12 à 16"
+   ],
+   [
+    "Épines",
+    "Centrales 5, jaunâtres, jusqu’à 1 cm ; radiales jusqu’à 30, fines et blanches, jusqu’à 3 cm (surtout moins de 1,5 cm)"
+   ],
+   [
+    "Fleur",
+    "Jaune verdâtre à jaune citron, jusqu’à 4 cm"
+   ],
+   [
+    "Fruit",
+    "Globuleux, jusqu’à 1,5 cm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : département de La Paz, région des Yungas, provinces d’Inquisivi, de part et d’autre du Río La Paz",
+   "altitude": "",
+   "milieu": "Forêts des Yungas près du fleuve La Paz",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à environ −7 °C, moins si le sol est très sec ; craint le gel en atmosphère très humide.",
+   "hiver": "À sec en hiver.",
+   "eau": "Arrosage régulier en été ; le substrat est laissé sécher entre deux arrosages.",
+   "sol": "Substrat riche et très drainant ; sensible à la pourriture.",
+   "expo": "Plein soleil avec bonne aération ; supporte mal les fortes chaleurs estivales.",
+   "plus": "Rempotage au printemps, environ tous les deux ans."
+  },
+  "synonymes": "Cephalocleistocactus ritteri (Backeb.) Backeb.",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Cleistocactus ritteri - Llifle",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6924/Cleistocactus_ritteri"
+   },
+   {
+    "t": "Cleistocactus ritteri - Wikipedia (en)",
+    "u": "https://en.wikipedia.org/wiki/Cleistocactus_ritteri"
+   },
+   {
+    "t": "Cleistocactus ritteri - Desert Tropicals",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Cleistocactus_ritteri.html"
    }
   ],
   "courte": false,
