@@ -80,5 +80,146 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Epithelantha",
+  "nom": "greggii",
+  "auteur": "(Engelm.) Orcutt 1926",
+  "ex_genre": "",
+  "couleur": "#d97aa0",
+  "badges": [
+   "Coahuila (Mexique)",
+   "Épines blanches"
+  ],
+  "resume": "Petit cactus globuleux, couvert d’épines blanches à gris cendré, du nord du Mexique, surtout autour de Saltillo (Coahuila). Ses fleurs roses, discrètes, s’ouvrent au sommet en mai et juin.",
+  "botanique": [
+   [
+    "Port",
+    "Ramifié, sphérique à ovoïde, souvent aplati au sommet, 5 à 7,5 cm de diamètre ; tige entièrement cachée par les épines"
+   ],
+   [
+    "Tubercules",
+    "Nombreux, non soudés en côtes, très petits (environ 1 à 2 mm), disposés en spirales serrées"
+   ],
+   [
+    "Épines",
+    "20 ou plus, blanc crayeux à brun rougeâtre, de 3 à 5 mm, rayonnantes, droites, fines, inoffensives ; les supérieures sont bien plus longues"
+   ],
+   [
+    "Fleur",
+    "Discrète, en entonnoir, diurne, d’un rose plus soutenu que le type, insérée à la base des groupes d’épines au sommet ; mai à juin"
+   ],
+   [
+    "Fruit",
+    "Rouge vif, fin, cylindrique, 18 × 2 à 3 (–5) mm, sec et papyracé à maturité, sans épines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord du Mexique, surtout autour de Saltillo (Coahuila)",
+   "altitude": "700 à 1 300 m",
+   "milieu": "Collines à faible pente et plateaux de montagne, sur gravillons et cailloux grossiers",
+   "points": [
+    [
+     -101.0,
+     25.42
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Selon la variété, supporte jusqu’à -12 °C ; une plante tenue bien sèche survit à des nuits en dessous de 0 °C.",
+   "hiver": "À garder sec en hiver.",
+   "eau": "Arrosage parcimonieux, car très sensible à l’excès d’eau.",
+   "sol": "Substrat particulièrement drainant.",
+   "expo": "De l’ombre légère au plein soleil ; convient aux emplacements aérés.",
+   "multi": "Semis au printemps ou en été, rejets ou greffe.",
+   "plus": [
+    "Réputée difficile, elle est pourtant assez facile en culture ; parfois greffée pour éviter la pourriture des racines.",
+    "Sujette à la pourriture : rempoter dans un pot plus petit, avec un compost très poreux."
+   ]
+  },
+  "synonymes": "Mammillaria greggii (Engelm.) Saff. ; Cactus micromeris var. greggii (Engelm.) J.M.Coult. ; Mammillaria micromeris var. greggii Engelm. ; Epithelantha micromeris subs. greggii (Engelm.) N.P.Taylor (pour certains auteurs)",
+  "classement": "Pour certains auteurs, simple sous-espèce d’Epithelantha micromeris.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Epithelantha greggii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6929/Epithelantha_greggii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Epithelantha",
+  "nom": "pachyrhiza",
+  "auteur": "Backeb. 1954",
+  "ex_genre": "",
+  "couleur": "#f0e6e8",
+  "badges": [
+   "Coahuila (Mexique)",
+   "Racines tubéreuses"
+  ],
+  "resume": "Miniature rare à croissance très lente, endémique d’une très petite zone au sud-est et au nord-est de Saltillo (Coahuila). Ses racines sont nettement tubéreuses, en forme de carotte. Ses fleurs blanc rosé sont à peine visibles.",
+  "botanique": [
+   [
+    "Port",
+    "Lent, dressé à couché, en général non ramifié, de petite taille"
+   ],
+   [
+    "Racines",
+    "Nettement tubéreuses, en forme de carotte"
+   ],
+   [
+    "Épines",
+    "Blanches à brun orangé, qui ne masquent qu’en partie la tige"
+   ],
+   [
+    "Fleur",
+    "Blanc rosé, peu visibles, dépassant à peine de la laine au sommet"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique d’une très petite zone au sud-est et au nord-est de Saltillo (Coahuila, Mexique)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -101.0,
+     25.42
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Jusqu’à -5 °C ou moins selon la variété.",
+   "eau": "Arrosages plutôt espacés, pour garder la plante compacte et éviter qu’elle s’allonge.",
+   "sol": "Substrat grossier et très drainant, car sujette à la pourriture.",
+   "expo": "Soleil fort à mi-ombre pour une bonne croissance des épines ; un peu d’ombre estivale aux heures les plus chaudes ; bonne ventilation.",
+   "multi": "Semis ou boutures, mais souvent greffée, car lente sur ses propres racines ; les vieux sujets émettent des talles sous les tubercules.",
+   "plus": [
+    "Très lente : les jeunes semis demandent plusieurs années et un arrosage soigneux.",
+    "Un col trop enterré peut laisser des taches brunes par capillarité ; arroser par le bas réduit ce risque."
+   ]
+  },
+  "synonymes": "Epithelantha micromeris var. pachyrhiza W.T.Marshall ; Epithelantha pachyrhiza (W.T.Marshall) Backeb. ; Epithelantha micromeris subs. pachyrhiza (W.T.Marshall) N.P.Taylor (pour certains auteurs)",
+  "classement": "Pour certains auteurs, simple sous-espèce d’Epithelantha micromeris.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Epithelantha pachyrhiza",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12636/Epithelantha_pachyrhiza"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

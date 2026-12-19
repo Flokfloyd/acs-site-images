@@ -1,0 +1,158 @@
+[
+ {
+  "genre": "Epiphyllum",
+  "nom": "oxypetalum",
+  "auteur": "(DC.) Haw. 1829",
+  "ex_genre": "",
+  "couleur": "#f7f3e8",
+  "badges": [
+   "Fleur nocturne",
+   "Mexique, Amérique centrale"
+  ],
+  "resume": "Cactus épiphyte ou lithophyte sans épines, très ramifié, de 3 m ou plus. Ses grandes fleurs blanches, très parfumées, s’ouvrent en début de soirée et sont au mieux vers minuit. Originaire du Mexique et du Guatemala, il est aujourd’hui répandu en Amérique centrale.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges primaires rondes, de 2 à 6 m de long ; rameaux florifères articulés, plats, elliptiques, de 15 à 40 cm de long et 5 à 6 (–12) cm de large"
+   ],
+   [
+    "Fleur",
+    "Nocturne, en entonnoir, très parfumée, solitaire, de (20–)25 à 30 cm de long et (10–)12 à 17 (–20) cm de large ; tépales internes blanchâtres"
+   ],
+   [
+    "Floraison",
+    "Fin du printemps ou début de l’été ; les gros sujets peuvent faire plusieurs vagues de floraison"
+   ],
+   [
+    "Fruit",
+    "Rare, oblong, 12 à 16 × 6 à 8 cm, rouge pourpré, anguleux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique (Chiapas, Tabasco, Veracruz) et Guatemala ; aujourd’hui présente dans la plus grande partie de l’Amérique centrale et du nord de l’Amérique du Sud, jusqu’au Venezuela et au Brésil",
+   "altitude": "(75–)200 à 600 (–2 000) m",
+   "milieu": "Forêt tropicale humide, climat chaud ; espèce répandue et commune, sans menace majeure",
+   "points": [
+    [
+     -96.13,
+     19.18
+    ],
+    [
+     -92.93,
+     17.99
+    ],
+    [
+     -93.12,
+     16.75
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Préfère des nuits d’au moins 12 °C, surtout en hiver ; supporte de courtes gelées, mais un froid prolongé la tue ; à protéger du gel.",
+   "hiver": "Nuits vers 10 °C à partir de fin août ; arrêt des arrosages pendant 4 semaines en janvier ou février pour favoriser la floraison.",
+   "eau": "Arrosage régulier de mars à août, sans dessèchement complet ; fin août, arrosage réduit à environ une fois par semaine jusqu’en janvier.",
+   "sol": "Mélange bien drainé, à base de matière organique comme la tourbe ou la sphaigne, comme pour les orchidées.",
+   "engrais": "Engrais équilibré une fois par mois pendant la période de croissance.",
+   "expo": "Plein soleil ou léger ombrage l’après-midi ; une lumière supplémentaire au début du printemps stimule la formation des boutons.",
+   "multi": "Boutures de rameaux plats, très faciles ; semis rare, germination en 14 à 28 jours à 18-21 °C.",
+   "plus": [
+    "Ne pas déplacer la plante une fois les boutons formés : ils tombent facilement.",
+    "Plante facile, qui tolère la négligence."
+   ]
+  },
+  "synonymes": "Cactus oxypetalus Moc. & Sessé ex DC. ; Cereus oxypetalus DC. ; Phyllocactus oxypetalus (DC.) Link",
+  "classement": "Proche d’Epiphyllum thomasianum et d’E. pumilum, mais bien distincte. Fleurs séchées utilisées en soupe.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Epiphyllum oxypetalum",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8223/Epiphyllum_oxypetalum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Epiphyllum",
+  "nom": "phyllanthus",
+  "auteur": "(L.) Haw. 1826",
+  "ex_genre": "",
+  "couleur": "#f4f1e8",
+  "badges": [
+   "Amérique du Sud",
+   "Fleur nocturne"
+  ],
+  "resume": "Cactus épiphyte très ramifié, à articles plats en forme de feuilles, sans épines chez l’adulte. Ses longues fleurs blanches, nocturnes et parfumées, sont visitées par des papillons de nuit. Répandu de la Colombie à l’Argentine, il est absent d’Amérique centrale et des Caraïbes.",
+  "botanique": [
+   [
+    "Port",
+    "Articles plats et linéaires, de 25 à 50 cm de long et 3 à 10 cm de large, vert clair à moyen, bordés de pourpre net"
+   ],
+   [
+    "Épines",
+    "Absentes chez les plantes adultes ; présentes seulement sous forme de fines soies chez les semis et les jeunes formes"
+   ],
+   [
+    "Fleur",
+    "Nocturne, parfumée, de 7,5 à 30 cm de long et 4,5 à 23 cm de diamètre ; tube très allongé ; tépales internes étroits, blanc à crème"
+   ],
+   [
+    "Fruit",
+    "Ellipsoïde à ovoïde, de 3 à 9 cm, rouge vif à pourpre ; pulpe blanche, sucrée et collante"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Amérique du Sud, de la Colombie à l’Argentine : Argentine, Bolivie, Brésil (plusieurs États, dont Bahia, Ceará et Rio de Janeiro), Colombie, Équateur, Guyane française, Guyana, Paraguay, Pérou, Suriname, Venezuela ; absente d’Amérique centrale et des Caraïbes",
+   "altitude": "Du niveau de la mer à au moins 1 300 m",
+   "milieu": "Épiphyte des forêts humides, de la forêt atlantique, de la caatinga, du cerrado, de la forêt ciliaire et de la mangrove ; très commune, tolère les perturbations",
+   "points": [
+    [
+     -38.51,
+     -12.97
+    ],
+    [
+     -43.17,
+     -22.91
+    ],
+    [
+     -38.54,
+     -3.73
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Températures nocturnes d’au moins 12 °C, surtout en hiver ; supporte de courtes gelées, mais un froid prolongé la tue ; à protéger du gel.",
+   "hiver": "Repos hivernal : arrêt des arrosages pendant 4 semaines en janvier ou février pour favoriser la floraison.",
+   "eau": "Arrosage régulier de mars à août, sans dessèchement complet ; plus d’eau que la plupart des cactus, puis réduite à environ une fois par semaine de fin août à janvier.",
+   "sol": "Mélange bien drainé, riche en matière organique comme la tourbe ou la sphaigne, comme pour les orchidées.",
+   "engrais": "Engrais équilibré une fois par mois pendant la période de croissance.",
+   "expo": "Plein soleil ou léger ombrage l’après-midi ; un peu plus de lumière au début du printemps stimule la formation des boutons.",
+   "multi": "Boutures de rameaux plats, très faciles ; semis rare, germination en 14 à 28 jours à 18-21 °C, au printemps.",
+   "plus": [
+    "Les boutons tombent facilement si la plante est déplacée : ne pas la bouger une fois les boutons formés.",
+    "Plante facile, qui tolère la négligence."
+   ]
+  },
+  "synonymes": "Cactus phyllanthus L. ; Cereus phyllanthus (L.) DC. ; Phyllocactus phyllanthus Link ; Rhipsalis phyllanthus (L.) K.Schum.",
+  "classement": "Deux sous-espèces sont reconnues : la sous-espèce type et subsp. rubrocoronatum.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Epiphyllum phyllanthus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8523/Epiphyllum_phyllanthus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

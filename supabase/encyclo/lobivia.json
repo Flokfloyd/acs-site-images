@@ -366,5 +366,157 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Lobivia",
+  "nom": "haematantha",
+  "auteur": "(Speg.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#c9455a",
+  "badges": [
+   "Nord de l’Argentine",
+   "Fleur diurne"
+  ],
+  "resume": "Cactus globuleux à cylindrique court, le plus souvent solitaire ou en petites touffes, du nord de l’Argentine (Salta et Catamarca). Très variable, il compte de nombreuses formes. Ses fleurs diurnes, jaunes à pourpres, ont une gorge blanche à crème jaunâtre.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux à cylindrique court, gris-vert, bleuté, vert olive ou brun-vert ; 5 à 8(–12) cm de haut pour 5 à 7 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "8 à 15, verticales ou légèrement spiralées, un peu tuberculées, obtuses et étroites"
+   ],
+   [
+    "Épines",
+    "1 à 4 centrales inégales, plus fortes que les radiales, frisées, souvent crochues, de 3 à 6 cm, jaunâtres à brun orangé foncé ou noires ; 6 à 12 radiales fines, appliquées, de 0,5 à 1 cm, gris pâle à pointe jaune foncé"
+   ],
+   [
+    "Fleur",
+    "Diurne, en entonnoir large, jaune à pourpre avec une gorge blanche ou crème jaunâtre, 3 à 4 cm de large ; 9 à 12 stigmates blancs"
+   ],
+   [
+    "Fruit",
+    "Globuleux à ovoïde, vert à brun violacé, semi-sec, déhiscent"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord de l’Argentine : Salta et Catamarca ; localité type à Amblayo (Salta)",
+   "altitude": "1 800 à 3 600 m",
+   "milieu": "Broussailles sur sols rocheux, en haute altitude ; localement abondante, mais populations très fragmentées",
+   "points": [
+    [
+     -65.41,
+     -24.79
+    ],
+    [
+     -65.78,
+     -28.47
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez résistante au gel si elle reste sèche, jusqu’à -5 °C.",
+   "hiver": "Presque sèche pendant l’hiver ; les racines peuvent être perdues si le sol reste trop sec longtemps, ou si la plante est à la fois humide et froide.",
+   "eau": "Repos court en hiver ; reprise des arrosages en mars, progressive jusqu’à fin mai, régulière en été sans soucoupe pleine ; réduction à partir de fin septembre.",
+   "sol": "Substrat très drainant et poreux, légèrement acide (milieu naturel sur sols volcaniques).",
+   "engrais": "Souvent inutile si le substrat est frais ; en été seulement si la plante n’a pas été rempotée récemment ; aucun engrais à partir de septembre.",
+   "expo": "Plein soleil, en évitant seulement le soleil le plus dur de l’été ; trop sombre, elle devient plus luxuriante et plus verte, et sujette à la pourriture en cas d’excès d’eau.",
+   "multi": "Semis direct après les dernières gelées ; produit rarement des rejets.",
+   "plus": [
+    "Pot large nécessaire pour le gros pivot ; rempotages fréquents jusqu’à la taille voulue.",
+    "Sensible aux acariens, aux cochenilles farineuses et aux cochenilles."
+   ]
+  },
+  "synonymes": "Echinocactus haematanthus Speg. ; Echinopsis haematantha (Speg.) D.R.Hunt (pour certains auteurs)",
+  "classement": "Placée dans le genre Echinopsis par certains auteurs.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Echinopsis haematantha",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12412/Echinopsis_haematantha"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lobivia",
+  "nom": "marsoneri",
+  "auteur": "(Werderm.) Backeb. 1935",
+  "ex_genre": "",
+  "couleur": "#e06a3b",
+  "badges": [
+   "Salta et Jujuy",
+   "Gorge sombre et brillante"
+  ],
+  "resume": "Petit cactus globuleux puis allongé, solitaire ou en groupes, du nord-ouest de l’Argentine (Salta et Jujuy). Ses fleurs, très variables en couleur, ont toutes une gorge pourpre violacé à noire, épaissie et brillante.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux puis allongé avec l’âge, 5 à 7 cm de diamètre ; vert-gris, vert, vert foncé ou vert tanné selon les clones"
+   ],
+   [
+    "Côtes",
+    "10 à 14, comprimées, divisées en tubercules obliques qui dessinent une ligne ondulée"
+   ],
+   [
+    "Épines",
+    "Radiales une dizaine ou moins, d’environ 1 cm ; centrales 1 à 3, fortes, sombres, souvent rouges ; la supérieure atteint souvent 3 cm, est souvent crochue et épaissie à la base (parfois 4 à 6 cm)"
+   ],
+   [
+    "Fleur",
+    "Naissant sur les tubercules basaux, jusqu’à 7 cm de large ; jaune, orange, rouge tomate, rouge vigne et tons violets ; étamines pourpres, anthères jaunes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l’Argentine : provinces de Salta et Jujuy",
+   "altitude": "2 800 à 4 000 m",
+   "milieu": "Zones rocheuses de l’altiplano ; assez commune là où elle est présente",
+   "points": [
+    [
+     -65.41,
+     -24.79
+    ],
+    [
+     -65.3,
+     -24.19
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez résistante au gel si elle reste sèche, jusqu’à -5 °C ou moins pendant de courtes périodes ; ne supporte pas la chaleur stagnante.",
+   "hiver": "Garder parfaitement sèche, entre 5 et 15 °C ; pas d’humidité atmosphérique élevée pendant le repos.",
+   "eau": "Arrosage régulier de mars à octobre, sans excès ; trop d’eau et d’ombre la rendent gonflée et de croissance désordonnée.",
+   "sol": "Substrat très poreux, légèrement acide, bien drainé ; pot assez profond pour le pivot.",
+   "engrais": "Pendant la croissance, engrais riche en potasse et en phosphore, pauvre en azote.",
+   "expo": "Le plus de soleil et de lumière possible ; le bronzage en forte lumière favorise la floraison et la production d’épines.",
+   "multi": "Semis ou rejets ; les graines germent en 7 à 14 jours à 21-27 °C, au printemps.",
+   "plus": [
+    "Rempotage tous les 2 à 3 ans.",
+    "Surveiller les acariens rouges et les cochenilles farineuses."
+   ]
+  },
+  "synonymes": "Echinopsis marsoneri Werderm. ; Lobivia chrysantha subsp. marsoneri (Werderm.) Rausch ex G.D.Rowley",
+  "classement": "Placée dans le genre Echinopsis par certains auteurs.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Echinopsis marsoneri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4623/Echinopsis_marsoneri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
