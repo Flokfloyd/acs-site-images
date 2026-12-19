@@ -1,0 +1,413 @@
+[
+ {
+  "genre": "Bolivicactus",
+  "nom": "hausteinianus",
+  "auteur": "(Rausch) Doweld 2000",
+  "ex_genre": "",
+  "couleur": "#f0b040",
+  "badges": [
+   "Bolivie (Cochabamba)",
+   "Fleurs jaunes ou orangées"
+  ],
+  "resume": "Petit cactus solitaire, globuleux à court-cylindrique, endémique des environs de Mizque, dans la région de Cochabamba (Bolivie). Ses épines épaisses, jaunes ou ambrées, le rendent remarquable. Son aire de répartition est très restreinte.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, non ramifié, vert clair, globuleux à court-cylindrique, jusqu’à 5 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "Environ 13, légèrement torsadées"
+   ],
+   [
+    "Épines",
+    "4 centrales en croix, épaisses, jaunes, crochues, jusqu’à 13 mm ; 26 à 30 radiales fines, jaunes puis blanchâtres, jusqu’à 8 (–10) mm"
+   ],
+   [
+    "Fleur",
+    "Jaune, parfois orange, jusqu’à 10 mm de long et de diamètre"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, vert olive, 3 à 4 mm de long"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique des environs de Mizque, dans la région de Cochabamba (Bolivie)",
+   "altitude": "(1 900 ?)2 100 à 2 500 m",
+   "milieu": "Affleurements rocheux des vallées interandines, parfois avec Sulcorebutia vizcarrae",
+   "points": [
+    [
+     -65.34,
+     -17.94
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Hiver sec à 0 °C minimum ; résiste à environ −5 °C, voire moins, pour de courtes périodes si elle reste sèche avant et pendant le froid.",
+   "hiver": "Repos hivernal au sec, à 0 °C minimum ; un arrosage trop abondant pendant ce repos empêche la floraison de l’année suivante.",
+   "expo": "Supporte une forte lumière, mais préfère le soleil filtré ou l’ombre d’après-midi ; le soleil très fort de midi en été peut la brûler.",
+   "eau": "Arroser avec soin, en laissant le pot sécher entre deux arrosages ; l’excès d’eau provoque la pourriture.",
+   "sol": "Mélange très ouvert et minéral, avec au moins 50 % de sable ou de gravier de pierre ponce.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Semis uniquement, procédé difficile car lent ; germination en 7 à 14 jours à 21–27 °C au printemps ou en été.",
+   "plus": [
+    "Les épines centrales crochues s’accrochent aux rideaux et aux vêtements ; manipuler avec précaution.",
+    "Plante facile, recommandée aux débutants.",
+    "Un rempotage régulier augmente le nombre de fleurs."
+   ]
+  },
+  "synonymes": "Parodia hausteiniana Rausch",
+  "classement": "Espèce très proche de Parodia laui, dont les fleurs sont rouge-orangé.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Bolivicactus hausteinianus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5782/Bolivicactus_hausteinianus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Bolivicactus",
+  "nom": "maassii",
+  "auteur": "(Heese) Doweld 2000",
+  "ex_genre": "",
+  "couleur": "#d9732f",
+  "badges": [
+   "Sud de la Bolivie et Argentine",
+   "Fleurs cuivrées à rouges"
+  ],
+  "resume": "Petit cactus globuleux du sud de la Bolivie et du nord de l’Argentine, aux longues épines crochues de couleur très variable. Il est répandu et souvent commun dans les prairies d’altitude. Ses fleurs en entonnoir apparaissent au printemps et en été.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ou en touffes, globuleux, vert moyen à vert intense, jusqu’à 15 cm de large ; sommet densément laineux"
+   ],
+   [
+    "Côtes",
+    "13 à 21, disposées en spirale"
+   ],
+   [
+    "Épines",
+    "Radiales 8 à 10 (ou plus), jaunâtres ou ambrées puis blanches, de 5 à 10 mm ; centrales 1 à 4 (ou plus), fortes, de 3 à 7 cm, crochues, de teinte très variable"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, de 3 cm ou plus, jaune cuivré ou orange, parfois carmin ou rouge à centre orangé ; s’ouvrent une à une"
+   ],
+   [
+    "Aréoles",
+    "Grandes et laineuses au début, puis nues avec l’âge"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud de la Bolivie (Chuquisaca, Oruro, Potosí, Tarija) et nord de l’Argentine (Jujuy, Salta)",
+   "altitude": "3 000 à 4 200 m",
+   "milieu": "Prairies d’altitude sur affleurements rocheux ; localement menacé par le surpâturage ovin",
+   "points": [
+    [
+     -65.26,
+     -19.04
+    ],
+    [
+     -67.11,
+     -17.97
+    ],
+    [
+     -65.75,
+     -19.58
+    ],
+    [
+     -64.73,
+     -21.53
+    ],
+    [
+     -65.3,
+     -24.19
+    ],
+    [
+     -65.41,
+     -24.79
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Hiver sec à 5–10 °C ; tolère un léger gel sporadique si la plante est sèche avant et pendant le froid.",
+   "hiver": "Sec en hiver, sauf une brumisation rapide et périodique les jours plus doux de fin d’hiver.",
+   "expo": "Tolère une lumière très vive ; avec trop d’ombre, elle devient trop tendre et sujette à la pourriture. En extérieur, sol bien drainé et plein soleil, avec protection contre les rayons de midi.",
+   "eau": "Régulière en été, très modérée en hiver ; pourrit facilement si le substrat reste humide et froid.",
+   "sol": "Substrat ouvert, minéral et drainant, peu riche en matière organique (tourbe, humus) ; en extérieur, sol rocheux ou sableux bien drainé.",
+   "engrais": "Engrais pauvre en azote, toutes les 6 à 8 semaines, de la mi-printemps à la fin de l’été.",
+   "multi": "Semis uniquement ; graines très fines à poser en surface, non enterrées ; la germination se fait souvent en pot stérilisé fermé dans un sachet plastique.",
+   "plus": [
+    "Pot peu profond à bon drainage ; la plante peut rester plusieurs années dans le même pot.",
+    "Les araignées rouges peuvent être délogées en arrosant ou en brumisant la plante par le dessus.",
+    "Plante assez résistante à la culture, presque sans parasites si elle est bien aérée."
+   ]
+  },
+  "synonymes": "Parodia maassii (Heese) A.Berger ; Echinocactus maassii Heese ; Malacocarpus maassii (Heese) Britton & Rose",
+  "classement": "Très variable, avec de nombreuses formes locales ; plusieurs noms de variétés sont peu acceptés par les botanistes, qui les tiennent pour synonymes.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Bolivicactus maassii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5787/Bolivicactus_maassii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Bolivicactus",
+  "nom": "ritteri",
+  "auteur": "(Buining) Doweld 2000",
+  "ex_genre": "",
+  "couleur": "#9e3a2a",
+  "badges": [
+   "Bolivie (Chuquisaca, Potosí, Tarija)",
+   "Fleurs rouge sang"
+  ],
+  "resume": "Cactus colonnaire, le plus souvent solitaire, aux épines roses à blanchâtres. Il pousse en prépuna, sur pentes rocheuses et versants de vallées de Bolivie. Ses fleurs rouge sang à brun-rouge ou jaune-brun se succèdent de l’été au début de l’automne.",
+  "botanique": [
+   [
+    "Port",
+    "Le plus souvent solitaire, parfois en touffes ; globuleux puis cylindrique, vert avec feutrage blanc au sommet, environ 30 à 50 cm de haut et 8 à 10 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "15 à 21, tuberculées d’abord, moins marquées ensuite"
+   ],
+   [
+    "Épines",
+    "Centrale unique au début, jusqu’à quatre avec l’âge, rose à blanchâtre ; radiales 10 à 14, plus ou moins dressées, de 14 à 40 mm"
+   ],
+   [
+    "Fleur",
+    "Plusieurs à la fois au sommet, en entonnoir, 2,5 à 3,5 cm de long ; stigmates jaune vif ; été et début d’automne, plusieurs fois par saison chaude"
+   ],
+   [
+    "Fruit",
+    "Rouge, de 4 à 8 mm, à laine blanche bien visible"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : Chuquisaca, Potosí et Tarija",
+   "altitude": "2 300 à 3 200 m",
+   "milieu": "Prépuna, sur pentes rocheuses et versants escarpés de vallées ; population abondante",
+   "points": [
+    [
+     -65.26,
+     -19.04
+    ],
+    [
+     -65.75,
+     -19.58
+    ],
+    [
+     -64.73,
+     -21.53
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Préfère la chaleur, avec 5 °C minimum en hiver ; une plante bien sèche peut survivre vers −5 °C brièvement, mais mieux vaut éviter le gel.",
+   "hiver": "Au sec en hiver, ou dès que les nuits restent sous 10 °C.",
+   "expo": "Beaucoup de soleil ; un manque de lumière donne une croissance pauvre et une forme irrégulière.",
+   "eau": "Modérée ; les sujets adultes pourrissent facilement, surtout après un rempotage. Arroser moins si le pot est grand.",
+   "sol": "Substrat ouvert, sablonneux et graveleux.",
+   "engrais": "Une fois pendant la croissance, à demi-dose, avec un engrais pour cactus riche en potasse et pauvre en azote ; trop d’engrais favorise une végétation fragile, attaquée par les champignons.",
+   "multi": "Semis au printemps dans un sable fin et drainant couvert de gravillon ; sous vitre pendant 1 à 2 semaines, puis ombrage léger et brumisation.",
+   "plus": [
+    "Une très bonne ventilation est indispensable : presque tous les problèmes viennent d’un excès d’eau combiné à un air confiné ou humide.",
+    "Pot peu profond à bon drainage ; bonne plante de serre froide, ou en bac surélevé dehors à l’abri de la pluie d’hiver.",
+    "Araignées rouges et cochenilles farineuses à surveiller ; brumiser la plante par le dessus déloge les araignées rouges."
+   ]
+  },
+  "synonymes": "Parodia ritteri Buining",
+  "classement": "Les nombreux noms anciens désignent des plantes très proches, difficiles à distinguer sans connaître leur provenance.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Bolivicactus ritteri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5838/Bolivicactus_ritteri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Bolivicactus",
+  "nom": "stuemeri",
+  "auteur": "(Werderm.) Doweld 2000",
+  "ex_genre": "",
+  "couleur": "#e88a4f",
+  "badges": [
+   "Nord-ouest argentin (Salta, Jujuy)",
+   "Fleurs jaunes à rougeâtres"
+  ],
+  "resume": "Cactus globuleux à cylindrique, solitaire mais parfois en groupes, de la prépuna du nord-ouest argentin (Salta et Jujuy). Ses épines vont du jaune sombre au presque noir. Ses fleurs comptent parmi les dernières de la saison, parfois jusqu’à la fin de l’été.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux à cylindrique, jusqu’à 20 cm de haut et 15 cm de diamètre, vert terne ; sommet feutré blanc ou brun"
+   ],
+   [
+    "Côtes",
+    "Environ 20 ou plus, verticales ou légèrement en spirale, aplaties et tuberculées"
+   ],
+   [
+    "Épines",
+    "4 centrales jusqu’à 25 mm, raides, de blanc-gris à jaune sombre, rouge cuivré, brun, violet-gris ou noir, plus sombres à l’apex ; radiales fines, jusqu’à 25, blanchâtres, entrelacées"
+   ],
+   [
+    "Fleur",
+    "3 à 4 cm de long et de large, campanulée à en entonnoir, jaunâtre, orange ou rougeâtre ; fin de saison, parfois fin d’été ou début d’automne"
+   ],
+   [
+    "Aréoles",
+    "Blanches, laineuses dans la jeunesse"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l’Argentine : provinces de Salta et Jujuy",
+   "altitude": "2 300 à 3 100 m",
+   "milieu": "Prépuna, dans la végétation riveraine, sur sol argileux clair parmi les débris rocheux et sur falaises ; plantes souvent couvertes de poussière grise",
+   "points": [
+    [
+     -65.41,
+     -24.79
+    ],
+    [
+     -65.3,
+     -24.19
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Préfère la chaleur, avec 5 °C minimum en hiver ; une plante bien sèche peut survivre vers −5 °C pour de courtes périodes, mais mieux vaut éviter le gel.",
+   "hiver": "Au sec en hiver, ou quand les nuits restent sous 10 °C.",
+   "expo": "Beaucoup de soleil ; avec un éclairage insuffisant, la croissance reste pauvre et la forme irrégulière.",
+   "eau": "Modérée ; les sujets adultes pourrissent facilement, surtout après un rempotage. Arroser moins si le pot est grand.",
+   "sol": "Substrat ouvert, sablonneux et graveleux.",
+   "engrais": "Une fois pendant la croissance, à demi-dose, avec un engrais pour cactus riche en potasse et pauvre en azote.",
+   "multi": "Semis au printemps en sable fin et drainant couvert de gravillon ; sous vitre 1 à 2 semaines, puis ombrage léger avec brumisation.",
+   "plus": [
+    "Presque tous les problèmes viennent d’un excès d’eau et d’une aération insuffisante.",
+    "Se cultive en serre froide non chauffée, ou en bac surélevé à l’extérieur à l’abri de la pluie d’hiver.",
+    "Araignées rouges et cochenilles farineuses à surveiller ; brumiser la plante par le dessus déloge les araignées rouges."
+   ]
+  },
+  "synonymes": "Parodia stuemeri (Werderm.) Backeb. ; Echinocactus stuemeri Werderm.",
+  "classement": "Très variable selon les stations, et de même dans les collections.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Bolivicactus stuemeri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5864/Bolivicactus_stuemeri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Bolivicactus",
+  "nom": "tuberculatus",
+  "auteur": "(Cárdenas) Doweld 2000",
+  "ex_genre": "",
+  "couleur": "#d9552b",
+  "badges": [
+   "Bolivie (Potosí, Chuquisaca)",
+   "Petites fleurs orange-rouge"
+  ],
+  "resume": "Cactus globuleux déprimé, simple ou rarement en touffes, aux gros tubercules arrondis. Il vit dans les montagnes de Bolivie. Ses petites fleurs orange-rouge s’ouvrent de la fin du printemps au milieu de l’été. Le taxon est morphologiquement variable.",
+  "botanique": [
+   [
+    "Port",
+    "Déprimé-sphérique, 4 à 5 cm de haut pour 7 à 11 cm de large, gris-vert ; sommet peu laineux"
+   ],
+   [
+    "Côtes",
+    "13 à 20, en spirale, fortement tuberculées d’abord"
+   ],
+   [
+    "Épines",
+    "Centrales 1 à 4, dont une crochue, tournée vers le bas, brun à noirâtre ou grise, 13 à 18 (–25) mm ; radiales 7 à 11, grises, jusqu’à 10 mm, appliquées contre la tige"
+   ],
+   [
+    "Fleur",
+    "Campanulée, 3 à 5 à la fois près du point végétatif, 1,8 à 2,7 cm de long, orange-jaunâtre à rouge-orangé terne ; fin du printemps au milieu de l’été"
+   ],
+   [
+    "Fruit",
+    "Sphérique, 6 à 7 mm, pourpre, nu"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : Potosí et Chuquisaca, dans les montagnes andines",
+   "altitude": "2 600 à 3 200 m",
+   "milieu": "Prairies rocheuses sèches et de haute altitude, sur pentes exposées des Andes",
+   "points": [
+    [
+     -65.75,
+     -19.58
+    ],
+    [
+     -65.26,
+     -19.04
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −7 °C pour de courtes périodes si la plante est sèche avant et pendant le froid ; très résistante au froid en hiver quand elle est sèche.",
+   "hiver": "Repos sec, avec un minimum de 0 °C ; ce repos est nécessaire, car une chaleur ou un arrosage excessifs empêchent la floraison de l’année suivante.",
+   "expo": "Supporte une forte lumière, mais préfère le soleil filtré ou l’ombre d’après-midi ; le soleil très fort de midi peut la brûler.",
+   "eau": "Arrosage soigneux pour garder la plante compacte, avec séchage entre deux arrosages ; elle pourrit si elle reste mouillée.",
+   "sol": "Mélange très ouvert et minéral, avec au moins 50 % de sable ou de gravier de pierre ponce, légèrement acide.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Par rejets et par semis ; les graines minuscules se posent en surface, non enterrées, et la germination se fait en sachet fermé.",
+   "plus": [
+    "Plante à croissance estivale, facile à cultiver et recommandée aux débutants ; elle reste compacte en pot.",
+    "Un rempotage régulier, dans un pot à peine plus grand que la plante, favorise la floraison.",
+    "Cultivée, elle grossit et se ramifie plus vigoureusement qu’à l’état sauvage."
+   ]
+  },
+  "synonymes": "Parodia tuberculata Cárdenas",
+  "classement": "Taxon morphologiquement variable, auquel ont été attribués de nombreux noms superflus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Bolivicactus tuberculatus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5880/Bolivicactus_tuberculatus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

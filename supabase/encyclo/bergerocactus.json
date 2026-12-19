@@ -1,0 +1,85 @@
+[
+ {
+  "genre": "Bergerocactus",
+  "nom": "emoryi",
+  "auteur": "(Engelm.) Britton & Rose 1909",
+  "ex_genre": "",
+  "couleur": "#f2d43a",
+  "badges": [
+   "Californie et Basse-Californie",
+   "Épines jaunes"
+  ],
+  "resume": "Cactus arbustif à tiges cylindriques couvertes d’épines jaune vif, formant souvent d’épais fourrés. Il pousse sur la côte, de la région de San Diego jusqu’au sud de la Basse-Californie. Ses fleurs jaunes s’ouvrent au printemps, suivies de fruits hérissés d’épines.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges cylindriques de 0,2 à 1,5 (–2) m de long et 2 à 4 (–6) cm de diamètre, couchées ou dressées, s’enracinant parfois au contact du sol"
+   ],
+   [
+    "Côtes",
+    "(14–)16 à 18(–25), peu marquées, à 2 à 3 mm de haut, légèrement tuberculées"
+   ],
+   [
+    "Épines",
+    "10 à 30 (–50), fines, jaunes puis sombres avec l’âge ; 1 à 3 (–6) centrales plus fortes, dont la principale recourbée vers l’arrière, de 3 à 7 cm"
+   ],
+   [
+    "Fleur",
+    "Diurne, jaune citron légèrement verdâtre à l’extérieur, de 2 à 6 cm de large ; printemps"
+   ],
+   [
+    "Fruit",
+    "Globuleux, 2 à 3,5 (–6) cm de diamètre, lavé de rouge pourpré, couvert d’épines de 0,5 à 1,5 cm ; sec à maturité, sa pulpe sort en ruban pendant plusieurs jours"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "De la région de San Diego et de l’île Santa Catalina (Californie) jusqu’à quelques miles au-delà de Rosario (Basse-Californie, Mexique)",
+   "altitude": "Du niveau de la mer à 300 (–500) m",
+   "milieu": "Chaparral côtier sur sols surtout sableux et versants proches de la mer, parfois sur des îles de la côte californienne ; menacé par l’urbanisation",
+   "points": [
+    [
+     -117.16,
+     32.72
+    ],
+    [
+     -118.42,
+     33.39
+    ],
+    [
+     -115.7,
+     30.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Hiver frais et lumineux, entre 5 et 15 °C ; résiste à environ −2 °C pour de courtes périodes si le sol est sec.",
+   "hiver": "Repos hivernal au sec, sans eau ni engrais, dans un endroit frais et lumineux ; sans ce repos, la plante s’étiole et fleurit peu.",
+   "expo": "Plein soleil en extérieur ; à l’intérieur, lumière vive avec un peu de soleil direct.",
+   "eau": "Modérée pendant la croissance, en laissant sécher complètement entre deux arrosages ; sec dès octobre et tout l’hiver.",
+   "sol": "Terreau pour cactus léger et bien drainant.",
+   "engrais": "Occasionnel, liquide et riche en potasse, pendant la période de croissance.",
+   "multi": "Boutures au printemps ou en été, laissées à cicatriser avant replantation ; semis en surface, germination en 14 à 28 jours à 20 °C.",
+   "plus": [
+    "Sensible aux cochenilles et aux acariens ; surveiller les cochenilles farineuses des tiges et des racines, qui peuvent ouvrir la voie à une attaque fongique.",
+    "Cultivée, elle préfère des étés relativement frais.",
+    "Culture relativement facile, adaptée aux suspensions comme aux pots."
+   ]
+  },
+  "synonymes": "Bergerocereus emoryi (Engelm.) Britton & Rose ; Cereus emoryi Engelm. ; Echinocereus emoryi Rümpler",
+  "classement": "Deux hybrides intergénériques naturels ont été décrits, avec Myrtillocactus et avec Pachycereus ; aucun ne forme de population autonome.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Bergerocactus emoryi",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5475/Bergerocactus_emoryi"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

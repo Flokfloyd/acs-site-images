@@ -1,0 +1,88 @@
+[
+ {
+  "genre": "Brasiliopuntia",
+  "nom": "brasiliensis",
+  "auteur": "(Willd.) A.Berger 1926",
+  "ex_genre": "",
+  "couleur": "#f1d94a",
+  "badges": [
+   "Brésil et Amérique du Sud",
+   "Arbre-cactus à fleurs jaunes"
+  ],
+  "resume": "Cactus arborescent au tronc droit et élancé, qui peut dépasser 9 m, avec des rameaux latéraux horizontaux et des articles aplatis vert vif. Ses fleurs jaune citron s’ouvrent au printemps et en été. Ses fruits, jaunes à rouges, sont comestibles.",
+  "botanique": [
+   [
+    "Port",
+    "Tronc droit, ligneux, cylindrique ou effilé, 3 à 9 m de haut (parfois 20 m ou plus), 20 à 35 cm de diamètre à la base"
+   ],
+   [
+    "Rameaux",
+    "Latéraux horizontaux, de 20 à 100 cm, en verticilles ; articles terminaux allant jusqu’à 15 cm de long et 6 cm de large, vert vif à foncé"
+   ],
+   [
+    "Épines",
+    "1 à 3, fines, rougeâtres ou brunâtres, jusqu’à 15 mm, sur les jeunes pousses ; plus nombreuses sur le tronc, ou absentes"
+   ],
+   [
+    "Fleur",
+    "Diurne, jaune citron vif à brun clair, de 4 à 6 cm ; pétales jaunes oblongs ; printemps et été, sur les adultes de 60 à 100 cm de haut"
+   ],
+   [
+    "Fruit",
+    "Sphérique à poiriforme, 2,5 à 4 cm de diamètre, jaune, orange-rouge, rouge ou pourpre ; pulpe juteuse, acidulée"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (Paraíba, Pernambuco, Alagoas, Sergipe, Bahia, Minas Gerais, Espírito Santo), Argentine, Pérou, Paraguay et Bolivie ; naturalisée au Mexique, au Honduras, au Costa Rica, en Floride et à Porto Rico",
+   "altitude": "0 à 1 000 m",
+   "milieu": "Forêts semi-humides et caatinga du Brésil extra-amazonien, sur sables profonds, parfois en lithophyte",
+   "points": [
+    [
+     -34.88,
+     -8.05
+    ],
+    [
+     -38.51,
+     -12.97
+    ],
+    [
+     -40.31,
+     -20.32
+    ],
+    [
+     -43.94,
+     -19.92
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Peu résistant au gel ; supporte environ −2 °C s’il est très sec, mais il vaut mieux ne pas descendre sous 10 °C pour éviter les taches sur l’épiderme.",
+   "hiver": "Au sec en hiver ; éviter d’arroser les jours couverts, humides ou froids. Après un rempotage, ne pas arroser pendant une semaine.",
+   "expo": "Plein soleil ou ombre d’après-midi en extérieur ; à l’intérieur, lumière vive avec un peu de soleil direct.",
+   "eau": "En été, arrosages réguliers en laissant le substrat sécher entre deux arrosages ; ne pas trop arroser.",
+   "sol": "Tout sol bien drainé, qui tolère la sécheresse ; en pot, substrat bien drainant, car l’humidité et le froid favorisent la pourriture.",
+   "multi": "Boutures et semis ; les graines doivent être fermentées pour imiter le passage dans un tube digestif. Les raquettes s’enracinent facilement dans un sol léger et drainant.",
+   "plus": [
+    "Très piquant : épines extrêmement acérées, à retirer à la pince ; garder la plante loin des passages, des enfants et des animaux.",
+    "Les fruits sont comestibles ; la plante sert parfois de haie ou de sujet de jardin de type désertique.",
+    "Rempotage au printemps, environ tous les deux ans, lorsque les racines se resserrent."
+   ]
+  },
+  "synonymes": "Cactus brasiliensis Willd. ; Opuntia brasiliensis (Willd.) Haw.",
+  "classement": "Plusieurs espèces anciennes ne sont plus considérées que comme des variantes de Brasiliopuntia brasiliensis.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Brasiliopuntia brasiliensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6150/Brasiliopuntia_brasiliensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
