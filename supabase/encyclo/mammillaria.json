@@ -1987,5 +1987,603 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "albilanata",
+  "auteur": "Backeb. 1939",
+  "ex_genre": "",
+  "couleur": "#c2407a",
+  "badges": [
+   "Sud-ouest du Mexique",
+   "Fleurs carmin"
+  ],
+  "resume": "Mammillaria souvent solitaire, parfois en petites touffes, dont les aisselles très laineuses et épineuses cachent presque entièrement l’épiderme. Une couronne de fleurs étoilées entoure le sommet de la plante à la fin du printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Le plus souvent solitaire, parfois ramifié à la base en petites touffes ; globuleux aplati, allongé ou court-cylindrique, enfoncé au sommet ; jusqu’à 15 cm de haut et 8 cm de diamètre"
+   ],
+   [
+    "Tubercules",
+    "Vert gris, en spirales, fermes, sans latex ; aisselles grossièrement laineuses"
+   ],
+   [
+    "Épines",
+    "2 à 4 centrales, raides, droites, très courtes (2 à 3 mm), blanches, crème ou jaune pâle à pointes brunâtres ; 15 à 26 radiales raides, droites à légèrement courbées, blanc crayeux, 2 à 4 mm"
+   ],
+   [
+    "Fleur",
+    "Très petite (7 à 8 mm), en couronne autour du sommet ; carmin à rose pourpré ou rose ; fin du printemps"
+   ],
+   [
+    "Fruit",
+    "En massue, rose à rouge"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud-ouest du Mexique : États du Chiapas, Colima, Guerrero, Oaxaca et Puebla ; espèce endémique, rare et peu commune, mais abondante par endroits",
+   "altitude": "500 à 2 200 m",
+   "milieu": "Forêts tropicales caducifoliées et tempérées, sur calcaires clairsemés et falaises verticales, sol humifère",
+   "points": [
+    [
+     -96.73,
+     17.06
+    ],
+    [
+     -98.2,
+     19.04
+    ],
+    [
+     -103.72,
+     19.24
+    ],
+    [
+     -99.5,
+     17.55
+    ],
+    [
+     -93.12,
+     16.75
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Protéger du gel ; résiste à environ −5 °C si la plante reste sèche.",
+   "hiver": "Repos sec : la plante peut se rider et perdre jusqu’à 25 % de sa hauteur estivale, ce qui favorise la floraison et la longévité.",
+   "eau": "Arroser seulement quand le sol est sec au toucher, sans arroser par-dessus ; pas d’arrosage en hiver.",
+   "sol": "Substrat cactus très perméable, avec au moins 50 % de matériau minéral.",
+   "engrais": "Pendant la belle saison, engrais riche en potasse et en phosphore, pauvre en azote.",
+   "expo": "Plein soleil ou ombre l’après-midi en extérieur ; en intérieur, forte lumière avec un peu de soleil direct, qui favorise la floraison et la production d’épines.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ; boutures plus rares.",
+   "plus": [
+    "Culture sans difficulté avec un arrosage soigné et une bonne ventilation.",
+    "Croissance lente, mais floraison dès le jeune âge. Rempoter tous les 2 à 3 ans, dans de petits pots."
+   ]
+  },
+  "synonymes": "Neomammillaria albilanata (Backeb.) Y.Itô ; Mammillaria fitauxiana Backeb.",
+  "classement": "Quatre sous-espèces : la forme type, oaxacana, reppenhagenii et tegelbergiana.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria albilanata",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15150/Mammillaria_albilanata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "beneckei",
+  "auteur": "Ehrenb. 1844",
+  "ex_genre": "",
+  "couleur": "#f2c12e",
+  "badges": [
+   "Sud du Mexique",
+   "Grande fleur jaune"
+  ],
+  "resume": "Mammillaria très répandu et abondant, qui produit souvent des rejets. Ses grandes fleurs jaunes s’ouvrent la nuit et ne durent qu’un court moment, à la manière des Echinopsis.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire au début, formant ensuite de grandes touffes de plus de 50 cm de large ; tige globuleuse déprimée, vert à vert brunâtre, souvent pourprée, tendant à s’allonger avec l’âge ; 5 à 10 cm de haut et 5 à 7 cm de diamètre"
+   ],
+   [
+    "Tubercules",
+    "Largement coniques, mous, souvent rougeâtres ou pourprés, sans latex ; aisselles peu laineuses, avec peu de soies ou sans soies"
+   ],
+   [
+    "Épines",
+    "2 à 6 centrales, aciculaires, brunes ou noires, de 8 à 12 mm, dont 1 à 2 plus longues et crochues ; 12 à 15 radiales fines, blanches ou jaunes à pointes sombres, de 6 à 8 mm"
+   ],
+   [
+    "Fleur",
+    "Grande mais rarement produite, hypocratériforme, jaune profond (parfois orange), 20 à 25 (–35) mm de long et jusqu’à 30 mm de diamètre ; stigmates jaune profond à orange"
+   ],
+   [
+    "Fruit",
+    "Grêle, en massue à l’extrémité, rouge"
+   ],
+   [
+    "Graine",
+    "Très grosses, jusqu’à 2,5 mm, brun foncé, rugueuses"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Mexique : Michoacán, Nayarit, Sinaloa, Colima, Jalisco, État de Mexico, Oaxaca et Guerrero ; espèce très répandue et abondante, localement menacée par la construction de barrages dans l’État de Jalisco",
+   "altitude": "0 à 1 600 m",
+   "milieu": "Forêt sèche caducifoliée, parmi d’autres succulentes et xérophytes",
+   "points": [
+    [
+     -101.19,
+     19.7
+    ],
+    [
+     -104.89,
+     21.51
+    ],
+    [
+     -107.39,
+     24.81
+    ],
+    [
+     -103.72,
+     19.24
+    ],
+    [
+     -103.35,
+     20.67
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très sensible au gel ; demande de la chaleur supplémentaire en hiver, moins sensible si la plante est gardée au sec avant et pendant le froid.",
+   "hiver": "Chaleur toute l’année favorise la réussite ; 8 à 12 °C en saison de repos.",
+   "eau": "Arrosage généreux en saison de croissance, sans excès (sensible à la pourriture) ; moins que la moyenne en grand pot, les petits pots étant préférés ; sec en hiver.",
+   "sol": "Substrat cactus standard, très poreux et neutre.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Extérieur : conditions chaudes et lumineuses, ou ombre l’après-midi ; intérieur : forte lumière et un peu de soleil direct. Brunit ou rougit en forte lumière, lumière nécessaire pour induire la floraison.",
+   "multi": "Division, semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ou greffe, souvent.",
+   "plus": [
+    "Forme des touffes très étalées : des coupes peu profondes et de grand diamètre deviennent nécessaires avec l’âge.",
+    "Plante d’excellente culture en pot, qui reste petite."
+   ]
+  },
+  "synonymes": "Cactus beneckei (Ehrenb.) Kuntze ; Dolichothele beneckei (Ehrenb.) Backeb. ; Mammillaria coronaria var. beneckei (Ehrenb.) Schelle ; Oehmea beneckei (Ehrenb.) Buxb.",
+  "classement": "Sous-espèce balsasoides (Craig) J.Lodé 2015 ; pour certains auteurs, balsasoides n’est qu’un synonyme. Plante très variable, qui a reçu de nombreux noms aujourd’hui réduits en synonymes.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria beneckei",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9048/Mammillaria_beneckei"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "carnea",
+  "auteur": "Zucc. ex Pfeiff. 1837",
+  "ex_genre": "",
+  "couleur": "#f2c6d0",
+  "badges": [
+   "Mexique central et sud",
+   "Fleur rose pâle"
+  ],
+  "resume": "Mammillaria assez robuste, solitaire puis formant des touffes avec l’âge, aux tubercules anguleux et aux épines peu nombreuses. Une couronne de fleurs rose pâle entoure le sommet de la tige.",
+  "botanique": [
+   [
+    "Port",
+    "Sphérique, puis allongé ou cylindrique, épais, arrondi au sommet, vert bleuté à presque bronze ; 8 à 9 (–20) cm de haut et (6–)8 à 12 cm de diamètre ; rejets à la base en vieillissant"
+   ],
+   [
+    "Tubercules",
+    "À 4 angles, pyramidaux, nettement anguleux, fermes, laiteux ; aisselles souvent jaunes et laineuses ; les supérieurs dressés, vert clair cireux"
+   ],
+   [
+    "Épines",
+    "Le plus souvent 4 (parfois 5), droites à arquées, rigides, brun rougeâtre à pointes noires ; l’inférieure de 8 à 20 mm, deux fois plus longue que les trois autres ; radiales absentes ou réduites à des soies"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, rose pâle ou rose clair, 15 à 20 mm de long et 12 à 15 mm de diamètre, dans les anciennes aisselles, en couronne autour du sommet ; segments externes jusqu’à 2 cm, presque dressés, couleur chair"
+   ],
+   [
+    "Fruit",
+    "En poire, obtus, rouge vif"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique central et sud : Guerrero, Oaxaca et Puebla ; localité type à Ixmiquilpan. Espèce abondante, à populations denses, mais certaines sous-populations reculent avec la mise en culture des plaines",
+   "altitude": "500 à 2 000 m",
+   "milieu": "Plaines et pentes, souvent près de plantes abris ; forêt tropicale caducifoliée et broussaille xérophile",
+   "points": [
+    [
+     -99.22,
+     20.48
+    ],
+    [
+     -97.39,
+     18.46
+    ],
+    [
+     -96.73,
+     17.06
+    ],
+    [
+     -99.5,
+     17.55
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputée sensible au gel, moins si la plante est gardée au sec avant et pendant le froid.",
+   "hiver": "Chaleur toute l’année favorise la réussite ; 8 à 12 °C en saison de repos.",
+   "eau": "Arrosage généreux en saison de croissance, sans excès ; moins si la plante est en gros pot ; sec en hiver.",
+   "sol": "Substrat cactus standard, très poreux et neutre.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Extérieur : conditions chaudes et lumineuses, ou ombre l’après-midi ; intérieur : forte lumière et un peu de soleil direct. La forte lumière favorise la floraison et la production de laine et d’épines.",
+   "multi": "Division, semis ou greffe, souvent.",
+   "plus": [
+    "Forme des touffes avec l’âge ; de grands godets peu profonds deviennent nécessaires."
+   ]
+  },
+  "synonymes": "Cactus carneus (Zucc. ex Pfeiff.) Kuntze ; Mammillaria villifera var. carnea (Zucc. ex Pfeiff.) Salm-Dyck ; Neomammillaria carnea (Zucc. ex Pfeiff.) Britton & Rose",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria carnea",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/23756/Mammillaria_carnea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "chionocephala",
+  "auteur": "J.A.Purpus 1906",
+  "ex_genre": "",
+  "couleur": "#f4eef0",
+  "badges": [
+   "Hauts plateaux du Mexique",
+   "Fleurs blanches à rose rouge"
+  ],
+  "resume": "Mammillaria globuleux, qui se ramifie lentement, dont le sommet est enveloppé d’une laine blanche dense. Une couronne de fleurs blanches à rouge rosé entoure le sommet au printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire au départ, se ramifiant lentement ; globuleux aplati à court-cylindrique, déprimé ou arrondi au sommet, vert clair à foncé ; 15 à 20 cm de haut et 9 à 10 cm de diamètre ; suc laiteux"
+   ],
+   [
+    "Tubercules",
+    "13 à 21 rangées, bas, serrés, obtusément tétragonaux-pyramidaux, très laiteux ; aisselles remplies de laine blanche dense et de soies nombreuses pouvant atteindre 20 mm"
+   ],
+   [
+    "Épines radiales",
+    "22 à 24 (parfois jusqu’à 40), en soies rigides, blanches, jusqu’à 8 mm, un peu pectinées, étalées"
+   ],
+   [
+    "Épines centrales",
+    "Habituellement 2 à 4 (rarement 7), droites ou un peu courbes, divergentes, nettement plus fortes que les radiales, rigides, blanches à pointes brunâtres"
+   ],
+   [
+    "Fleur",
+    "Environ 1 cm de long et de diamètre, blanche à rose rouge, en cercle près du sommet ; floraison au printemps"
+   ],
+   [
+    "Fruit",
+    "En massue, rouge carmin, jusqu’à 10 mm de long"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Hauts plateaux du centre du Mexique : Coahuila, Nuevo León et Durango ; localité type dans la Sierra de Parras, Coahuila",
+   "altitude": "1 450 à 2 400 m",
+   "milieu": "Zones rocheuses, avec notamment Lophophora williamsii et Ariocarpus retusus",
+   "points": [
+    [
+     -102.18,
+     25.44
+    ],
+    [
+     -101.0,
+     25.42
+    ],
+    [
+     -100.31,
+     25.67
+    ],
+    [
+     -104.67,
+     24.03
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte de brèves gelées (environ −4 °C) si la plante est endurcie progressivement et tenue au sec.",
+   "hiver": "Ne demande pratiquement pas d’eau en hiver.",
+   "eau": "En croissance, arroser abondamment puis laisser sécher complètement avant l’arrosage suivant.",
+   "sol": "Mélange bien drainé.",
+   "expo": "Le plus de lumière possible sans brûler la plante, pour garder des tiges compactes.",
+   "multi": "Semis, le plus souvent : germe facilement à 20 à 22 °C ; sélectionner les plants à laine abondante. Rejets quand il y en a.",
+   "plus": [
+    "Culture facile ; une mise en pot fréquente est nécessaire pour maîtriser son exubérance.",
+    "Peut former des colonies de 50 cm de diamètre ou plus en 12 à 15 ans."
+   ]
+  },
+  "synonymes": "Neomammillaria chionocephala (J.A.Purpus) Britton & Rose ; Mammillaria acanthophlegma (nom donné par Pringle en 1890)",
+  "classement": "Espèce distincte ; pour certains auteurs, c’est une sous-espèce de Mammillaria formosa (M. formosa subsp. chionocephala (J.A.Purpus) D.R.Hunt).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria chionocephala",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15848/Mammillaria_chionocephala"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "colombiana",
+  "auteur": "Salm-Dyck 1850",
+  "ex_genre": "",
+  "couleur": "#e0457b",
+  "badges": [
+   "Amérique centrale et du Sud",
+   "Fleurs rose vif"
+  ],
+  "resume": "Mammillaria surtout solitaire, très variable du fait de son aire étendue, d’où son surnom de « cactus aux mille visages ». Ses petites fleurs rose-rouge vif s’ouvrent mal et dépassent à peine de la laine.",
+  "botanique": [
+   [
+    "Port",
+    "Surtout solitaire, rejetant lentement ; tige colonnaire étroite, 8 à 25 cm de haut et 5 à 18 cm de large ; sans latex"
+   ],
+   [
+    "Tubercules",
+    "Courts, coniques"
+   ],
+   [
+    "Épines radiales",
+    "18 à 20, en soies, blanches, 4 à 6 mm"
+   ],
+   [
+    "Épines centrales",
+    "(3–)4 à 5 (–7), dorées ou grisâtres, aciculaires, droites, 6 à 8 mm"
+   ],
+   [
+    "Fleur",
+    "Petite, ne s’ouvre pas complètement, rose-rouge vif, à peine visible hors de la laine"
+   ],
+   [
+    "Fruit",
+    "En massue, orange-rouge à pourpre ; graine brun à noir brillant, petite"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Du sud du Mexique (Chiapas, Oaxaca, Yucatán) au Honduras, Guatemala, Nicaragua, Panama, Jamaïque, Colombie et Venezuela ; très petites populations isolées et à faible densité",
+   "altitude": "(0–)500 à 2 150 (–2 800) m",
+   "milieu": "Pentes et terrasses rocheuses, bords de petites rivières et canyons, clairières de forêts sèches épineuses ; dunes côtières au Yucatán",
+   "points": [
+    [
+     -89.66,
+     21.28
+    ],
+    [
+     -93.12,
+     16.75
+    ],
+    [
+     -96.73,
+     17.06
+    ],
+    [
+     -90.51,
+     14.63
+    ],
+    [
+     -87.2,
+     14.07
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Plante tropicale, ne supporte aucun gel ; sensible aux basses températures, moins si elle est gardée au sec avant et pendant le froid.",
+   "hiver": "Chaleur toute l’année favorise la réussite ; sec en hiver.",
+   "eau": "Arrosage régulier en été, sans excès ; besoin en eau plus élevé que les espèces mexicaines apparentées ; tolère l’humidité autour des racines un peu mieux que la plupart des espèces.",
+   "sol": "Très poreux, alcalin, avec une bonne part de matière organique.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Extérieur : plein soleil ou ombre l’après-midi ; intérieur : forte lumière et un peu de soleil direct. Coup de soleil possible si elle est trop longtemps exposée ; le bronzage en forte lumière favorise la floraison.",
+   "multi": "Division ou semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ; boutures possibles.",
+   "plus": [
+    "Croissance relativement rapide et floraison facile ; forme des touffes dans de bonnes conditions.",
+    "Épines très coupantes et dures : gants conseillés pour la manipulation."
+   ]
+  },
+  "synonymes": "Mammillaria columbiana Salm-Dyck ; Neomammillaria columbiana (Salm-Dyck) Y.Itô",
+  "classement": "Sous-espèces jamaicensis, ruestii, tamayonis et yucatanensis (sous-espèce yucatanensis à épines centrales rouge foncé).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria columbiana",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/18469/Mammillaria_columbiana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "compressa",
+  "auteur": "DC. 1828",
+  "ex_genre": "",
+  "couleur": "#b8385a",
+  "badges": [
+   "Mexique central",
+   "Fleur rose pourpre"
+  ],
+  "resume": "Mammillaria globuleux du centre du Mexique, facile à cultiver, qui forme de grosses touffes. Ses fleurs en cloche rose pourpré à rouge profond apparaissent en hiver et au début du printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux, solitaire au début, formant ensuite de très grosses touffes pouvant dépasser 1 m de large ; tige en massue à cylindrique, vert gris bleuté, jusqu’à 10 cm de diamètre et 25 cm de haut ; avec latex"
+   ],
+   [
+    "Tubercules",
+    "Proéminents, serrés, fermes, obtusément anguleux et carénés ; aisselles avec laine blanche et soies"
+   ],
+   [
+    "Épines centrales",
+    "En général absentes"
+   ],
+   [
+    "Épines radiales",
+    "4 à 6, inégales, blanc crayeux à pointes brunâtres, 20 à 70 mm, certaines très courtes"
+   ],
+   [
+    "Fleur",
+    "En cloche, rose pourpré à rouge profond, 1 à 1,5 cm de diamètre ; floraison en hiver et au début du printemps"
+   ],
+   [
+    "Fruit",
+    "En massue, rouge"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique central : Hidalgo, Querétaro, Guanajuato, Tamaulipas, Nuevo León et San Luis Potosí ; localement abondant, avec 16 sous-populations reconnues",
+   "altitude": "1 000 à 2 240 m",
+   "milieu": "Matorral crassicaule, riche en endémiques locales (Thelocactus leucacanthus, Echinocereus cinerascens, Marginatocereus marginatus)",
+   "points": [
+    [
+     -98.73,
+     20.12
+    ],
+    [
+     -100.39,
+     20.59
+    ],
+    [
+     -101.26,
+     21.02
+    ],
+    [
+     -99.14,
+     23.74
+    ],
+    [
+     -100.98,
+     22.15
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez résistante au gel si elle reste sèche, jusqu’à −5 °C.",
+   "hiver": "Un peu de chaleur toute l’année ; minimum de 5 à 8 °C en saison de repos. Pas d’humidité atmosphérique élevée pendant le repos.",
+   "eau": "Arrosage régulier en été, sans excès : les racines se perdent facilement dans un pot qui reste humide. Sec et bien aéré en hiver ; trop d’eau et trop d’ombre la rendent gonflée et désordonnée.",
+   "sol": "Substrat cactus très poreux, avec peu de matière organique (tourbe, humus).",
+   "engrais": "En saison de croissance, engrais riche en potasse et en phosphore, pauvre en azote, qui rendrait les tissus mous et gorgés d’eau.",
+   "expo": "Extérieur : soleil vif, lumière filtrée ou ombre l’après-midi ; intérieur : forte lumière et un peu de soleil direct. Coup de soleil possible si l’exposition est trop longue ; le bronzage en forte lumière favorise la floraison et les épines.",
+   "multi": "Division ou semis après le dernier gel ; semis germant en 7 à 14 jours à 21 à 27 °C au printemps. Boutures de rejets atteignant 1/3 de la taille du parent.",
+   "plus": [
+    "Grand espace nécessaire : une coupe large et peu profonde, remplie d’un compost très poreux, convient."
+   ]
+  },
+  "synonymes": "Cactus compressus (DC.) Kuntze ; Mammillaria angularis var. compressa (DC.) K.Schum. ; Mammillaria angularis f. compressa (DC.) Schelle ; Neomammillaria compressa (DC.) Britton & Rose",
+  "classement": "Sous-espèce centralifera (Repp.) D.R.Hunt.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria compressa",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11897/Mammillaria_compressa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "crinita",
+  "auteur": "DC. 1828",
+  "ex_genre": "",
+  "couleur": "#f1e3c6",
+  "badges": [
+   "Complexe très variable",
+   "Fleurs crème"
+  ],
+  "resume": "Complexe très variable de formes, de variétés et d’espèces, à épines variables. C’est l’une des Mammillaria les plus florifères.",
+  "botanique": [
+   [
+    "Fleur",
+    "Crème à rose crème"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Non précisée pour l’espèce",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {
+   "froid": "Réputée sensible au gel, moins si la plante est gardée au sec avant et pendant le froid ; résiste brièvement à −5 °C.",
+   "hiver": "Minimum de 5 à 8 °C en saison de repos ; chaleur toute l’année favorise la réussite. Pas d’humidité atmosphérique élevée pendant le repos.",
+   "eau": "Arrosage régulier en été, sans excès (très sensible à l’humidité, à cause de ses racines succulentes) ; sec et bien aéré en hiver.",
+   "sol": "Substrat cactus standard très poreux, avec peu de matière organique (tourbe, humus).",
+   "engrais": "Pendant la saison de croissance, engrais riche en potasse et en phosphore, pauvre en azote.",
+   "expo": "Extérieur : soleil vif, lumière filtrée ou ombre l’après-midi ; intérieur : forte lumière et un peu de soleil direct. Coup de soleil possible ; le bronzage en forte lumière favorise la floraison et la laine et les épines.",
+   "multi": "Semis après le dernier gel, ou boutures plus rarement. Semis germant en 7 à 14 jours à 21 à 27 °C au printemps.",
+   "plus": [
+    "Culture facile, recommandée pour les collections qui ont besoin de beaucoup de lumière et d’aération.",
+    "Racine pivotante : un pot assez profond est nécessaire."
+   ]
+  },
+  "synonymes": "Cactus crinitus (DC.) Kuntze ; Chilita crinita (DC.) Buxb. ; Ebnerella crinita (DC.) Buxb. ; Krainzia crinita (DC.) Doweld ; Mammillaria glochidiata var. crinita (DC.) K.Schum. ; Mammillaria glochidiata f. crinita (DC.) Schelle",
+  "classement": "Une sous-espèce wildii (A.Dietr.) D.R.Hunt est reconnue.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria crinita",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8841/Mammillaria_crinita"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
