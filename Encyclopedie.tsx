@@ -13,7 +13,7 @@ export type FicheEspece = {
     id?: string; genre: string; nom: string; auteur: string; ex_genre: string; couleur: string; badges: string[]; resume: string
     botanique: [string, string][]; formes: string; repartition: { texte?: string; altitude?: string; milieu?: string; points?: [number, number][] }
     culture: { expo?: string; eau?: string; hiver?: string; sol?: string; engrais?: string; multi?: string; froid?: string; plus?: string[] }
-    synonymes: string; classement: string; sources: { t: string; u?: string }[]; photo?: { url: string; credit?: string; lien?: string } | null
+    synonymes: string; classement: string; sources: { t: string; u?: string }[]; photo?: { url: string; credit?: string; lien?: string } | null; photos_exclues?: string[]
     courte: boolean; publie: boolean; modifie_le?: string; modifie_par?: string
 }
 
@@ -41,21 +41,23 @@ const BZH = "Les sources annoncent parfois des froids de −10 °C ou plus, vala
 const DIFF = ["", "Facile", "Moyenne", "Délicate"]
 
 // ---------- iNaturalist (facultatif, jamais bloquant) ----------
-type Inat = { id: number; photo?: string; credit?: string; pts: [number, number][]; obs: number } | "absent" | "erreur" | undefined
+type Inat = { id: number; photo?: string; credit?: string; pts: [number, number][]; obs: number; sous?: string } | "absent" | "erreur" | undefined
 const cacheInat = new Map<string, Inat>()
 // photo iNaturalist : on privilégie une photo sous licence libre (CC0, CC BY…) plutôt que « tous droits réservés »
 const LICENCES_LIBRES = "cc0,cc-by,cc-by-sa,cc-by-nc,cc-by-nc-sa,cc-by-nd,cc-by-nc-nd"
 // photo prise dans la nature : observation de qualité « recherche », marquée non cultivée, sous licence libre, la plus appréciée d'abord
-async function photoSauvage(id: number, signal?: AbortSignal): Promise<any> {
+// identifiant d'une photo iNaturalist d'après son adresse (…/photos/123456/medium.jpg → « 123456 »)
+export const idPhoto = (u?: string) => (String(u || "").match(/\/photos\/(\d+)\//) || [])[1] || ""
+async function photoSauvage(id: number, signal?: AbortSignal, exclus: string[] = []): Promise<any> {
     try {
-        const d = await (await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${id}&quality_grade=research&captive=false&photo_license=${LICENCES_LIBRES}&order_by=votes&per_page=5`, { signal })).json()
-        const p = (d.results || []).map((x: any) => x.photos?.[0]).find((x: any) => x?.url && x.license_code)
+        const d = await (await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${id}&quality_grade=research&captive=false&photo_license=${LICENCES_LIBRES}&order_by=votes&per_page=${exclus.length ? 20 : 5}`, { signal })).json()
+        const p = (d.results || []).flatMap((x: any) => (exclus.length ? x.photos || [] : [x.photos?.[0]])).find((x: any) => x?.url && x.license_code && !exclus.includes(idPhoto(x.url)))
         if (p) return { medium_url: p.url.replace("/square.", "/medium."), attribution: p.attribution, license_code: p.license_code }
     } catch (e) {}
     return null
 }
-async function photoLibre(tx: any, signal?: AbortSignal): Promise<any> {
-    const sauvage = await photoSauvage(tx.id, signal)
+async function photoLibre(tx: any, signal?: AbortSignal, exclus: string[] = []): Promise<any> {
+    const sauvage = await photoSauvage(tx.id, signal, exclus)
     // pas de repli sur la photo « par défaut » du taxon : elle peut montrer une plante en pot. Mieux vaut aucune photo.
     return sauvage
 }
@@ -122,14 +124,28 @@ function useBandeau(actif: boolean) {
 
 // chaque fiche affichée s'abonne : une photo arrivée après un changement de fiche ou de page s'affiche quand même
 const ecoutesInat = new Set<() => void>()
-function useInatEspece(nom: string | null) {
+// synonymes d'une fiche (« Lobivia jajoiana, Echinopsis marsoneri subsp. … ») → noms binomiaux à essayer sur iNaturalist
+export function nomsSynonymes(syn: string | undefined, genre: string) {
+    const r: string[] = []
+    for (const m of String(syn || "").replace(/\([^)]*\)/g, " ").split(/[,;\n]/)) {
+        const w = m.trim().split(/\s+/)
+        if (w.length < 2) continue
+        let g = w[0]; const e = w[1]
+        if (/^[A-Z][a-z]?\.$/.test(g)) g = genre.startsWith(g[0]) ? genre : ""
+        if (!/^[A-Z][a-z-]+$/.test(g) || !/^[a-z][a-z-]+$/.test(e)) continue
+        const n = `${g} ${e}`; if (!r.includes(n)) r.push(n)
+    }
+    return r.slice(0, 5)
+}
+function useInatEspece(nom: string | null, exclus: string[] = [], synonymes: string[] = []) {
+    const cle = nom ? [nom, ...exclus].join("|") : null
     const [, maj] = React.useState(0)
     React.useEffect(() => { const f = () => maj((x) => x + 1); ecoutesInat.add(f); return () => { ecoutesInat.delete(f) } }, [])
     React.useEffect(() => {
-        if (!nom) return
-        if (cacheInat.get(nom) === "erreur") cacheInat.delete(nom) // nouvel essai après un échec réseau
-        if (cacheInat.has(nom)) return
-        cacheInat.set(nom, undefined)
+        if (!nom || !cle) return
+        if (cacheInat.get(cle) === "erreur") cacheInat.delete(cle) // nouvel essai après un échec réseau
+        if (cacheInat.has(cle)) return
+        cacheInat.set(cle, undefined)
         const rafraichir = () => ecoutesInat.forEach((f) => f())
         // délai séparé pour chaque appel : sur mobile, les observations (lourdes) ne doivent pas faire perdre la photo
         const appel = async (url: string, ms: number) => {
@@ -141,27 +157,41 @@ function useInatEspece(nom: string | null) {
             let id: number | null = null, nb = 0
             try {
                 // 1. photo : d'abord le stock du dépôt (pas d'appel à l'API), sinon iNaturalist
-                const st = (await chargerStock())[nom]
-                if (st) { id = st.t; cacheInat.set(nom, { id, photo: st.u.replace("/medium.", "/large."), credit: st.c, pts: [], obs: 0 }); rafraichir() }
+                const st0 = (await chargerStock())[nom]
+                const st = st0 && !exclus.includes(idPhoto(st0.u)) ? st0 : null
+                if (st) { id = st.t; cacheInat.set(cle, { id, photo: st.u.replace("/medium.", "/large."), credit: st.c, pts: [], obs: 0 }); rafraichir() }
                 if (!st) {
-                    const r = await appel(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(nom)}&per_page=10&locale=fr`, 15000)
-                    const tx = (r.results || []).find((x: any) => sansAccent(x.name) === sansAccent(nom) && x.iconic_taxon_name === "Plantae") || (r.results || []).find((x: any) => sansAccent(x.name) === sansAccent(nom))
-                    if (!tx) { cacheInat.set(nom, "absent"); rafraichir(); return }
+                    // taxon sous ce nom (iNaturalist reconnaît aussi ses propres synonymes), sinon sous les synonymes de la fiche
+                    const chercher = async (n: string) => {
+                        const r = await appel(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(n)}&per_page=10&locale=fr`, 15000)
+                        const meme = (x: any) => sansAccent(x.name) === sansAccent(n) || sansAccent(x.matched_term || "") === sansAccent(n)
+                        return (r.results || []).find((x: any) => meme(x) && x.iconic_taxon_name === "Plantae" && x.rank !== "genus") || null
+                    }
+                    let tx = await chercher(nom), sous: string | undefined
+                    let ph = tx ? await photoLibre(tx, undefined, exclus) : null
+                    for (const n of synonymes) {
+                        if (tx && ph) break
+                        const t2 = await chercher(n); if (!t2) continue
+                        const p2 = await photoLibre(t2, undefined, exclus)
+                        if (!tx) { tx = t2; sous = n }
+                        if (p2) { ph = p2; sous = n; if (!tx || tx.id !== t2.id) tx = t2 }
+                    }
+                    if (!tx) { cacheInat.set(cle, "absent"); rafraichir(); return }
+                    if (!sous && sansAccent(tx.name) !== sansAccent(nom)) sous = tx.name
                     id = tx.id; nb = tx.observations_count || 0
-                    const ph = await photoLibre(tx)
-                    cacheInat.set(nom, { id, photo: ph?.medium_url?.replace("/medium.", "/large."), credit: ph?.attribution, pts: [], obs: nb }); rafraichir()
+                    cacheInat.set(cle, { id, photo: ph?.medium_url?.replace("/medium.", "/large."), credit: ph?.attribution, pts: [], obs: nb, sous }); rafraichir()
                 }
-            } catch (e) { if (!cacheInat.get(nom)) { cacheInat.set(nom, "erreur"); rafraichir() }; return }
+            } catch (e) { if (!cacheInat.get(cle)) { cacheInat.set(cle, "erreur"); rafraichir() }; return }
             // 2. observations pour la carte, sans bloquer la photo
             try {
                 const o = await appel(`https://api.inaturalist.org/v1/observations?taxon_id=${id}&quality_grade=research&captive=false&geo=true&per_page=200&order_by=votes`, 20000)
                 const pts: [number, number][] = (o.results || []).map((x: any) => x.geojson?.coordinates).filter(Boolean)
-                const cur = cacheInat.get(nom)
-                if (cur && typeof cur === "object") { cacheInat.set(nom, { ...cur, pts, obs: cur.obs || o.total_results || 0 }); rafraichir() }
+                const cur = cacheInat.get(cle)
+                if (cur && typeof cur === "object") { cacheInat.set(cle, { ...cur, pts, obs: cur.obs || o.total_results || 0 }); rafraichir() }
             } catch (e) {}
         })()
-    }, [nom])
-    return nom ? cacheInat.get(nom) : undefined
+    }, [cle])
+    return cle ? cacheInat.get(cle) : undefined
 }
 
 // ---------- fiches espèces d'un genre (base) ----------
@@ -328,7 +358,23 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     const especesTriees = React.useMemo(() => (qEsp.trim() ? [...especes].sort((a, b) => triQ(sansAccent(qEsp.trim()))(a.nom, b.nom)) : especes), [especes, qEsp])
     const choisie = esp ? especes.find((x) => sansAccent(x.nom) === sansAccent(epithete(esp))) : null
     const nomComplet = choisie ? `${genre} ${choisie.nom}` : null
-    const inat = useInatEspece(nomComplet)
+    // espèce sans fiche : une fiche existe peut-être sous un autre nom dont celui-ci est synonyme (ou l'inverse)
+    const [autreNom, setAutreNom] = React.useState<{ pour: string; genre: string; nom: string } | null>(null)
+    React.useEffect(() => {
+        if (!nomComplet || choisie?.f) return
+        const c = sb(); if (!c) return
+        let fini = false
+        const ep = nomComplet.split(" ")[1] || ""
+        c.from("fiches_especes").select("genre,nom,synonymes").eq("publie", true).ilike("synonymes", `%${ep}%`).limit(20).then(({ data }: any) => {
+            if (fini) return
+            const hit = (data || []).find((x: any) => nomsSynonymes(x.synonymes, x.genre).some((n) => sansAccent(n) === sansAccent(nomComplet)) && `${x.genre} ${x.nom}` !== nomComplet)
+            setAutreNom(hit ? { pour: nomComplet, genre: hit.genre, nom: hit.nom } : null)
+        })
+        return () => { fini = true }
+    }, [nomComplet, choisie?.f])
+    const renvoi = autreNom && autreNom.pour === nomComplet ? autreNom : null
+    const exclus = choisie?.f?.photos_exclues || []
+    const inat = useInatEspece(nomComplet, exclus, nomsSynonymes(choisie?.f?.synonymes, genre))
     // « Ajouter à ma collection » : crée la plante dans la collection de l'adhérent (à compléter ensuite dans « Ma collection »)
     const [ajout, setAjout] = React.useState<{ nom: string; etat: "envoi" | "ok" | "erreur" } | null>(null)
     const ajouter = async () => {
@@ -400,13 +446,15 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
         </nav>)
 
     // ----- photo iNaturalist -----
-    const photoUrl = choisie?.f?.photo?.url || (inat && typeof inat === "object" ? inat.photo : undefined)
-    const credit = choisie?.f?.photo?.url ? choisie.f.photo.credit : inat && typeof inat === "object" ? inat.credit : undefined
+    const photoFiche = choisie?.f?.photo?.url && !exclus.includes(idPhoto(choisie.f.photo.url) || choisie.f.photo.url) ? choisie.f.photo : null
+    const photoUrl = photoFiche?.url || (inat && typeof inat === "object" ? inat.photo : undefined)
+    const credit = photoFiche ? photoFiche.credit : inat && typeof inat === "object" ? inat.credit : undefined
+    const sousNom = !photoFiche && inat && typeof inat === "object" ? inat.sous : undefined
     // la photo ouvre le bloc Classification, le crédit posé en bas de l'image
     const photo = photoUrl ? (
         <figure style={{ margin: "0 0 12px", position: "relative", aspectRatio: "4 / 3", background: voile, overflow: "hidden" }}>
             <img src={photoUrl} alt={nomComplet || ""} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-            {credit && <figcaption style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "5px 8px", fontSize: 10.5, lineHeight: 1.35, color: "#f6f0e6", background: "rgba(29,22,18,0.62)" }}>{credit}{!choisie?.f?.photo?.url && " — via iNaturalist"}</figcaption>}
+            {credit && <figcaption style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "5px 8px", fontSize: 10.5, lineHeight: 1.35, color: "#f6f0e6", background: "rgba(29,22,18,0.62)" }}>{credit}{!photoFiche && " — via iNaturalist"}{sousNom && <> · sous le nom <i>{sousNom}</i></>}</figcaption>}
         </figure>) : inat === undefined && nomComplet ? <div style={{ aspectRatio: "4 / 3", background: voile, marginBottom: 12 }} /> : null
 
     // « Ajouter à ma collection » : le bouton occupe tout le rectangle ; une fois ajoutée, le rectangle en pointillé l'indique
@@ -441,8 +489,10 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                     <h3 style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 600, fontSize: etroit ? 28 : 38, lineHeight: 1.1, margin: 0 }}>{genre} {choisie.nom}</h3>
                     <div style={{ fontSize: 13.5, opacity: 0.65, marginTop: 4 }}>{[f?.auteur, choisie.ex].filter(Boolean).join(" · ")}</div>
                 </div>
-                {redacteur && <button onClick={() => setEdition(true)} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 13, fontWeight: 600, padding: "7px 12px", border: `1px solid ${vert}`, color: vert }}>{f ? "Modifier la fiche" : "Rédiger la fiche"}</button>}
-                {f?.badges?.length ? <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{f.badges.map((b, i) => <span key={b} style={{ fontSize: 12, padding: "3px 8px", border: `1px solid ${i === 0 ? vert : trait2}`, color: i === 0 ? vert : encre }}>{b}</span>)}</div> : null}
+                {(redacteur || f?.badges?.length) ? <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, marginLeft: "auto" }}>
+                    {redacteur && <button onClick={() => setEdition(true)} style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 13, fontWeight: 600, padding: "7px 12px", border: `1px solid ${vert}`, color: vert }}>{f ? "Modifier la fiche" : "Rédiger la fiche"}</button>}
+                    {f?.badges?.length ? <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>{f.badges.map((b, i) => <span key={b} style={{ fontSize: 12, padding: "3px 8px", border: `1px solid ${i === 0 ? vert : trait2}`, color: i === 0 ? vert : encre }}>{b}</span>)}</div> : null}
+                </div> : null}
             </div>)
         const resume = (txt: string) => <p style={{ margin: "18px 0", fontSize: 16.5, lineHeight: 1.6, padding: etroit ? "14px 18px" : "18px 24px", background: vertFond, borderLeft: `3px solid ${vert}` }}>{txt}</p>
         const sources = (l: { t: string; u?: string }[]) => bloc("Sources",
@@ -454,6 +504,10 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
         if (!f || f.courte) {
             ficheVue = <>
                 {entete}
+                {renvoi && !f ? <div style={{ margin: "18px 0 0", padding: "12px 16px", border: `1px solid ${vert}`, fontSize: 15, lineHeight: 1.55, display: "flex", flexWrap: "wrap", gap: "8px 16px", alignItems: "center", justifyContent: "space-between" }}>
+                    <span>Ce nom est un synonyme : la fiche est rédigée sous <i>{renvoi.genre} {renvoi.nom}</i>.</span>
+                    <button onClick={() => { setGenre(renvoi.genre); setEsp(renvoi.nom); haut.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }) }} style={{ all: "unset", cursor: "pointer", fontSize: 13.5, fontWeight: 600, padding: "7px 12px", background: vert, color: fondFiche }}>Voir la fiche</button>
+                </div> : null}
                 {resume(f?.resume || "Fiche détaillée à venir. En attendant, la photo et la carte viennent des observations publiées sur iNaturalist.")}
                 <div style={grille2}>
                     {bloc("Répartition", <>{photo}{f?.repartition?.texte && <p style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.45, margin: "0 0 10px" }}>{f.repartition.texte}</p>}{carte}{obs.length ? <p style={{ fontSize: 12, opacity: 0.6, margin: "6px 0 0" }}>Points clairs : {obs.length} observations iNaturalist dans la nature.</p> : null}</>)}
@@ -489,7 +543,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
         }
     }
 
-    if (edition && choisie && genre) ficheVue = <EditeurFiche genre={genre} nom={choisie.nom} ex={choisie.ex} f={choisie.f} encre={encre} vert={vert} etroit={etroit} onFin={() => setEdition(false)} />
+    if (edition && choisie && genre) ficheVue = <EditeurFiche genre={genre} nom={choisie.nom} ex={choisie.ex} f={choisie.f} photo={photoUrl ? { url: photoUrl, credit } : null} encre={encre} vert={vert} etroit={etroit} onFin={() => setEdition(false)} />
 
     // ----- page d'entrée : tous les genres, de A à Z -----
     const CATS = ["Tous", ...Array.from(new Set(GENRES.map((x) => x.c)))]
@@ -574,7 +628,11 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
 
 // ---------- édition d'une fiche directement sur la page (administrateurs et rédacteurs) ----------
 const lignes = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean)
-function EditeurFiche({ genre, nom, ex, f, encre, vert, etroit, onFin }: { genre: string; nom: string; ex: string; f?: FicheEspece; encre: string; vert: string; etroit: boolean; onFin: () => void }) {
+function EditeurFiche({ genre, nom, ex, f, photo, encre, vert, etroit, onFin }: { genre: string; nom: string; ex: string; f?: FicheEspece; photo?: { url: string; credit?: string } | null; encre: string; vert: string; etroit: boolean; onFin: () => void }) {
+    // photos écartées (ne montrant pas la plante : paysage, étiquette…) : la suivante d'iNaturalist s'affichera
+    const [exclues, setExclues] = React.useState<string[]>(f?.photos_exclues || [])
+    const idCourant = photo ? idPhoto(photo.url) || photo.url : ""
+    const ecartee = !!idCourant && exclues.includes(idCourant)
     const c0 = f?.culture || {}, r0 = f?.repartition || {}
     const [v, setV] = React.useState<Record<string, string>>(() => ({
         auteur: f?.auteur || "", ex_genre: f?.ex_genre || ex || "", badges: (f?.badges || []).join(", "), resume: f?.resume || "",
@@ -610,7 +668,7 @@ function EditeurFiche({ genre, nom, ex, f, encre, vert, etroit, onFin }: { genre
             formes: v.formes.trim(), repartition: { ...r0, texte: v.rep_texte.trim() || undefined, altitude: v.altitude.trim() || undefined, milieu: v.milieu.trim() || undefined },
             culture: cult, synonymes: v.synonymes.trim(), classement: v.classement.trim(),
             sources: lignes(v.sources).map((l) => { const [t, u] = l.split("|").map((x) => x.trim()); return u ? { t, u } : { t } }),
-            photo: f?.photo ?? null, courte, publie,
+            photo: f?.photo ?? null, photos_exclues: exclues, courte, publie,
         }
         const { data, error } = await c.from("fiches_especes").upsert(fiche, { onConflict: "genre,nom" }).select("*").single()
         if (error) return setEtat({ t: "erreur", m: /row-level|permission/i.test(error.message) ? "Vous n’avez pas les droits de rédaction." : error.message })
@@ -635,6 +693,14 @@ function EditeurFiche({ genre, nom, ex, f, encre, vert, etroit, onFin }: { genre
             </p>
             {selon && <p style={{ margin: 0, fontSize: 13.5, color: "#b5452f" }}>Le texte contient « selon » : à retirer des cases (les sources suffisent).</p>}
             {etat?.t === "erreur" && <p style={{ margin: 0, fontSize: 14, color: "#b5452f" }}>{etat.m}</p>}
+            {bloc("Photo", <div style={{ display: "grid", gridTemplateColumns: etroit ? "1fr" : "minmax(0,240px) minmax(0,1fr)", gap: 14, alignItems: "start" }}>
+                {photo ? <div style={{ position: "relative", aspectRatio: "4 / 3", overflow: "hidden", background: trait, opacity: ecartee ? 0.35 : 1 }}><img src={photo.url} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /></div> : <div style={{ fontSize: 13.5, opacity: 0.7 }}>Aucune photo affichée.</div>}
+                <div style={{ display: "grid", gap: 8, fontSize: 13.5, lineHeight: 1.5 }}>
+                    <span>Si la photo ne montre pas la plante (paysage, étiquette, pot…), écartez-la : la photo suivante d’iNaturalist s’affichera après l’enregistrement.</span>
+                    {photo && <button onClick={() => setExclues((l) => (ecartee ? l.filter((x) => x !== idCourant) : [...l, idCourant]))} style={{ ...bouton(false), justifySelf: "start", padding: "7px 12px", fontSize: 13 }}>{ecartee ? "Garder cette photo" : "Écarter cette photo"}</button>}
+                    {exclues.length > 0 && <span style={{ opacity: 0.7 }}>{exclues.length} photo{exclues.length > 1 ? "s" : ""} écartée{exclues.length > 1 ? "s" : ""} · <button onClick={() => setExclues([])} style={{ all: "unset", cursor: "pointer", color: vert, textDecoration: "underline" }}>tout rétablir</button></span>}
+                </div>
+            </div>)}
             {bloc("Présentation", <>{zone("resume", "Résumé", "2 ou 3 phrases", 3)}<div style={grille}>{zone("auteur", "Auteur du nom", "", 1)}{zone("ex_genre", "Ancien genre", "", 1)}</div>{zone("badges", "Repères", "séparés par des virgules", 1)}</>)}
             <div style={grille}>
                 {bloc("Botanique", <>{zone("botanique", "Caractères", "une ligne par caractère, « Tige : … »", 7)}{zone("formes", "Formes et variétés", "", 2)}</>)}
