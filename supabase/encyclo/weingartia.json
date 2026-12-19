@@ -317,5 +317,63 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Weingartia",
+  "nom": "azurduyensis",
+  "auteur": "(Gertel, Jucker & de Vries) Hentzschel & Augustin 2008",
+  "ex_genre": "",
+  "couleur": "#f5f5f0",
+  "badges": [
+   "Bolivie",
+   "Fleur blanche"
+  ],
+  "resume": "Petit cactus formant des coussins, à épines soyeuses et courtes, connu entre Azurduy et La Angostura en Bolivie. Ses fleurs blanches sont d’aspect particulier.",
+  "botanique": [
+   [
+    "Port",
+    "Petit cactus formant des coussins"
+   ],
+   [
+    "Épines",
+    "Jaunâtres à brunâtres, soyeuses et courtes"
+   ],
+   [
+    "Fleur",
+    "Blanche, d’aspect particulier"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : entre Azurduy et La Angostura",
+   "altitude": "environ 2 350 à 2 450 m",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste au gel si elle reste sèche avant et pendant les grands froids ; rusticité indiquée jusqu’à −7 °C pour de courtes périodes.",
+   "hiver": "Repos hivernal au sec, à 0 °C minimum ; une température trop élevée ou un arrosage trop fort pendant ce repos empêche la floraison de l’année suivante.",
+   "eau": "Arrosage soigneux, pour garder la plante compacte et les épines denses ; elle pourrit si elle est trop humide.",
+   "sol": "Mélange minéral très ouvert, avec au moins 50 % de sable ou de pierre ponce ; pH légèrement acide.",
+   "expo": "Plein soleil ou ombre légère ; préfère le soleil filtré ou l’ombre de l’après-midi, et la lumière vive à l’intérieur. La forte lumière fait bronzer les tiges et favorise floraison et épines, mais le plein soleil de midi en été peut brûler la plante.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Rejets et semis ; graines germant en 7 à 14 jours à 21–27 °C au printemps ou en été.",
+   "plus": "Petite plante de pot, qui préfère les pots profonds et bien drainés pour ses racines pivotantes ; difficile à faire grossir sur ses propres racines ; rempotage annuel jusqu’à environ 100 mm, puis tous les deux ou trois ans, en fin d’hiver ; sensible à la pourriture racinaire et aux araignées rouges."
+  },
+  "synonymes": "Aylostera azurduyensis J.de Vries ; Rebutia fiebrigii var. azurduyensis (J.de Vries) ; Aylostera fiebrigii var. azurduyensis (J.de Vries) Mieczak. ; Rebutia azurduyensis (J.de Vries) hort.",
+  "classement": "Pour certains auteurs, simple forme locale de Rebutia fiebrigii, à y rattacher.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Aylostera azurduyensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4952/Aylostera_azurduyensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

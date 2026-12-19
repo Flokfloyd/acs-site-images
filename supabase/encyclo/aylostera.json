@@ -399,5 +399,493 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aylostera",
+  "nom": "flavistyla",
+  "auteur": "(F.Ritter) Mosti & Papini 2011",
+  "ex_genre": "",
+  "couleur": "#f08a24",
+  "badges": [
+   "Bolivie (Tarija)",
+   "Fleur orange vif"
+  ],
+  "resume": "Petit cactus globuleux aplati, couvert de fines épines blanches, des pentes rocheuses andines du département de Tarija (Bolivie). Il se couvre au printemps de nombreuses fleurs orange vif, à étamines et pistil jaunes.",
+  "botanique": [
+   [
+    "Tige",
+    "Sphérique et aplatie, verte, 4 à 5 cm de large pour 4 cm de haut"
+   ],
+   [
+    "Côtes",
+    "15 à 27, enroulées, couvertes de tubercules semblables à ceux d’un Mammillaria"
+   ],
+   [
+    "Épines",
+    "Jaunes puis blanches, fines, souples, presque droites ; radiales 15 à 22, un peu pectinées, de 6 à 10 mm ; centrales semblables, légèrement saillantes"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, orange vif, à tube campanulé d’environ 20 mm ; étamines et style jaunes"
+   ],
+   [
+    "Floraison",
+    "Abondante au printemps ; chaque fleur reste ouverte jusqu’à six jours"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : Méndez, département de Tarija",
+   "altitude": "",
+   "milieu": "Prairies sèches et rocailleuses d’altitude, pentes andines entièrement exposées",
+   "points": [
+    [
+     -64.73,
+     -21.53
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste au gel si elle reste sèche avant et pendant les grands froids ; rusticité indiquée jusqu’à −7 °C pour de courtes périodes.",
+   "hiver": "Repos hivernal au sec, à 0 °C minimum.",
+   "eau": "Arrosage prudent, en laissant le pot sécher entre deux arrosages ; elle pourrit si elle est trop humide.",
+   "sol": "Mélange minéral très ouvert, avec au moins 50 % de sable ou de pierre ponce ; pH légèrement acide.",
+   "expo": "Supporte une forte lumière mais préfère le soleil filtré ou l’ombre de l’après-midi ; la lumière vive fait bronzer la plante et favorise floraison et épines, mais le plein soleil de midi en été peut la brûler.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Semis ; rejets seulement avec l’âge. Graines germant en 7 à 14 jours à 21–27 °C au printemps.",
+   "plus": "Croissance lente mais floraison facile ; les jeunes plants surtout sont sensibles aux araignées rouges."
+  },
+  "synonymes": "Rebutia flavistyla F.Ritter",
+  "classement": "Pour certains auteurs, l’une des formes géographiques de Rebutia fiebrigii, espèce extrêmement variable.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Aylostera flavistyla",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/25450/Aylostera_flavistyla"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Aylostera",
+  "nom": "hoffmannii",
+  "auteur": "(Diers & Rausch) Mosti & Papini 2011",
+  "ex_genre": "",
+  "couleur": "#b8483a",
+  "badges": [
+   "Argentine, Bolivie",
+   "Fleur rouge brique"
+  ],
+  "resume": "Petit cactus aplati à sphérique, couvert de fines épines blanches très serrées, de la province de Salta (Argentine) et du département de Tarija (Bolivie). Ses petites fleurs rouge brique ont des pétales externes souvent teintés de pourpre.",
+  "botanique": [
+   [
+    "Tige",
+    "Solitaire puis en coussins, aplatie à sphérique, jusqu’à 40 mm de large, vert clair, sommet un peu déprimé"
+   ],
+   [
+    "Côtes",
+    "Environ 25, basses, divisées en petits tubercules coniques"
+   ],
+   [
+    "Épines",
+    "Nombreuses, fines, en soies, peu distinctes entre radiales et centrales, blanches ; 5 à 6 centrales plus fortes, à pointe brunâtre"
+   ],
+   [
+    "Fleur",
+    "Rouge brique clair, plus foncée à l’intérieur, en entonnoir, d’environ 30 mm de long ; tépales externes à nervure orange et pointes pourpres"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : province de Salta ; Bolivie : département de Tarija",
+   "altitude": "2 300 à 2 500 m",
+   "milieu": "",
+   "points": [
+    [
+     -65.41,
+     -24.78
+    ],
+    [
+     -64.73,
+     -21.53
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste au gel si elle reste sèche avant et pendant les grands froids ; rusticité indiquée jusqu’à −7 °C pour de courtes périodes.",
+   "hiver": "Repos hivernal au sec, à 0 °C minimum.",
+   "eau": "Arrosage soigneux, pour garder la plante compacte et les épines denses ; laisser le pot sécher entre deux arrosages, car elle pourrit si elle est trop humide.",
+   "sol": "Mélange minéral très ouvert, avec au moins 50 % de sable ou de pierre ponce ; pH légèrement acide.",
+   "expo": "Supporte une forte lumière mais préfère le soleil filtré ou l’ombre de l’après-midi ; la lumière vive fait bronzer la plante et favorise floraison et épines, mais le plein soleil de midi en été peut la brûler.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Rejets et semis ; graines germant en 7 à 14 jours à 21–27 °C au printemps.",
+   "plus": "Croissance lente mais floraison facile ; rempotage annuel jusqu’à environ 100 mm, puis tous les deux ou trois ans ; sensible aux araignées rouges."
+  },
+  "synonymes": "Rebutia hoffmannii Diers & Rausch",
+  "classement": "Pour certains auteurs, synonyme de Rebutia spinosissima, elle-même forme de Rebutia fiebrigii.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Aylostera hoffmannii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/25460/Aylostera_hoffmannii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Aylostera",
+  "nom": "huasiensis",
+  "auteur": "(Rausch) Mosti & Papini 2011",
+  "ex_genre": "",
+  "couleur": "#b3263f",
+  "badges": [
+   "Bolivie (Chuquisaca)",
+   "Fleur rouge carmin"
+  ],
+  "resume": "Petit cactus globuleux à court-cylindrique, à épiderme vert bleuté foncé, de la région d’Inca Huasi en Chuquisaca (Bolivie). Ses fleurs rouge carmin, d’environ 4 cm, ont des pétales externes blancs ou verdâtres sur le bord.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à court-cylindrique, jusqu’à 30 mm de diamètre, épiderme vert bleuté foncé"
+   ],
+   [
+    "Côtes",
+    "Divisées en petits tubercules disposés en spirale, ronds, d’environ 4 mm de long"
+   ],
+   [
+    "Épines",
+    "7 à 9 radiales, symétriques, fines et courtes (3 à 5(–8) mm), brunes à pointe plus sombre puis grisâtres ; pas d’épine centrale"
+   ],
+   [
+    "Fleur",
+    "Rouge carmin, d’environ 4 cm de diamètre ; tépales internes orange-rouge à nervure médiane légèrement rouge pourpre et bord plus pâle ; tépales externes blancs ou verdâtres sur le bord"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : Inca Huasi et ses environs, du nord de Pucara jusqu’à Huankanki (Chuquisaca)",
+   "altitude": "2 800 à 3 400 m",
+   "milieu": "",
+   "points": [
+    [
+     -65.26,
+     -19.04
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste au gel si elle reste sèche ; rusticité indiquée jusqu’à −12 °C pour de courtes périodes, mais il vaut mieux éviter le gel pour une culture sûre.",
+   "hiver": "Repos hivernal au sec, à 0 °C minimum.",
+   "eau": "Arrosages modérés à abondants en été, sans excès ; laisser le pot sécher entre deux arrosages.",
+   "sol": "Mélange standard pour cactus, très poreux, à pH légèrement acide.",
+   "expo": "Supporte une forte lumière mais préfère le soleil filtré ou l’ombre de l’après-midi ; la lumière vive fait bronzer la plante et favorise floraison et épines, mais le plein soleil de midi en été peut la brûler.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Division des touffes ; semis, graines germant en 7 à 14 jours à 21–27 °C au printemps.",
+   "plus": "N’aime pas les fortes chaleurs d’été ; se cultive bien en pot ; sensible aux acariens et aux thrips."
+  },
+  "synonymes": "Rebutia huasiensis Rausch ; Lobivia atrovirens var. huasiensis (Rausch) Rausch",
+  "classement": "Pour certains auteurs, l’une des nombreuses formes locales de Rebutia pygmaea, espèce très variable.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Aylostera huasiensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/25463/Aylostera_huasiensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Aylostera",
+  "nom": "muscula",
+  "auteur": "(F.Ritter & Thiele) Backeb. 1963",
+  "ex_genre": "",
+  "couleur": "#e0652a",
+  "badges": [
+   "Bolivie (Tarija)",
+   "Fleur orange profond"
+  ],
+  "resume": "Petit cactus en coussin, couvert d’épines blanches fines, douces et serrées, du département de Tarija (Bolivie). Ses fleurs orange profond s’ouvrent du printemps à l’été, avec quelques reprises à l’automne ; ses épines pourraient la protéger des écarts de froid et de soleil.",
+  "botanique": [
+   [
+    "Tige",
+    "Hémisphérique puis allongée, légèrement déprimée au sommet, vert pâle, 3 à 4 cm de large pour 4 cm de haut"
+   ],
+   [
+    "Côtes",
+    "25 à 40, à tubercules presque carrés d’environ 2 mm de haut"
+   ],
+   [
+    "Épines",
+    "Environ 50 (souvent moins en culture, jusqu’à 30), blanc vif, de 2 à 4 mm, fines et souples ; centrales peu distinctes et plus courtes"
+   ],
+   [
+    "Fleur",
+    "Orange profond, en entonnoir, jusqu’à 3,5 cm de long et 2 à 3 cm de diamètre ; tépales rouge orangé pâle"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : Tarija",
+   "altitude": "1 800 à 3 000 m",
+   "milieu": "Prairies sèches et rocailleuses d’altitude, pentes andines entièrement exposées",
+   "points": [
+    [
+     -64.73,
+     -21.53
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste au gel si elle reste sèche avant et pendant les grands froids ; rusticité indiquée jusqu’à −7 °C pour de courtes périodes.",
+   "hiver": "Repos hivernal au sec, à 0 °C minimum ; un arrosage trop abondant ou une chaleur trop forte pendant ce repos empêche la floraison de l’année suivante.",
+   "eau": "Arrosage soigneux, pour garder la plante compacte et ses épines denses ; elle pourrit si elle est trop humide.",
+   "sol": "Mélange minéral très ouvert, avec au moins 50 % de sable ou de pierre ponce ; pH légèrement acide.",
+   "expo": "Supporte une forte lumière mais préfère le soleil filtré ou l’ombre de l’après-midi ; la lumière vive fait bronzer la plante et favorise floraison et épines, mais le plein soleil de midi en été peut la brûler.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Rejets seulement avec l’âge ; semis, graines germant en 7 à 14 jours à 21–27 °C au printemps.",
+   "plus": "Croissance lente mais floraison facile ; rempotage annuel jusqu’à environ 100 mm, puis tous les deux ou trois ans ; sensible aux araignées rouges."
+  },
+  "synonymes": "Rebutia muscula F.Ritter & Thiele",
+  "classement": "Pour certains auteurs, l’une des formes géographiques de Rebutia fiebrigii, espèce extrêmement variable.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Aylostera muscula",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4986/Aylostera_muscula"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Aylostera",
+  "nom": "narvaecense",
+  "auteur": "Cárdenas 1971",
+  "ex_genre": "",
+  "couleur": "#eec3cf",
+  "badges": [
+   "Bolivie (Tarija)",
+   "Fleur rose pâle"
+  ],
+  "resume": "Petit cactus groupé à tiges globuleuses gris-vert, de Narvaez dans le département de Tarija (Bolivie). Il porte un bouquet de nombreuses fleurs rose pâle, qui peuvent parfois masquer complètement la plante.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse, gris-vert, légèrement déprimée au sommet, 3 à 3,5 cm de haut pour 2,5 à 3,5 cm d’épaisseur"
+   ],
+   [
+    "Côtes",
+    "18 à 22, disposées en spirale, formant de petits tubercules d’environ 4 mm de large et 2 mm de haut"
+   ],
+   [
+    "Épines",
+    "10 à 30, fines, en aiguille, droites et étalées, blanchâtres à jaunâtres, de 2 à 3 (–5) mm ; jusqu’à 6 centrales parfois plus foncées"
+   ],
+   [
+    "Fleur",
+    "Nombreuses, sur les côtés des tiges, rose pâle à blanc rosé, de 4 à 4,2 (–4,5) cm ; tube fin d’environ 22 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : Narvaez, département de Tarija (province O’Connor)",
+   "altitude": "1 800 à 3 000 m",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste au gel si elle reste sèche ; rusticité indiquée jusqu’à −7 °C pour de courtes périodes.",
+   "hiver": "Repos hivernal frais et sec, à 0 °C minimum.",
+   "eau": "Arrosage soigneux, pour garder la plante compacte ; laisser le pot sécher entre deux arrosages ; elle pourrit si elle est trop humide.",
+   "sol": "Mélange minéral très ouvert, avec au moins 50 % de sable ou de pierre ponce ; pH légèrement acide.",
+   "expo": "Supporte une forte lumière mais préfère le soleil filtré ou l’ombre de l’après-midi ; la lumière vive fait bronzer la plante et favorise floraison et épines, mais le plein soleil de midi en été peut la brûler.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Rejets et semis ; graines germant en 7 à 14 jours à 21–27 °C au printemps ou en été.",
+   "plus": "Petite plante de pot, sensible à la pourriture racinaire et aux araignées rouges ; rempotage annuel jusqu’à environ 100 mm, puis tous les deux ou trois ans, en fin d’hiver."
+  },
+  "synonymes": "Rebutia narvaecensis (Cárdenas) Donald ; Rebutia espinosae Kníže",
+  "classement": "Pour certains auteurs, synonyme de Rebutia fiebrigii.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Aylostera narvaecense",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5020/Aylostera_narvaecense"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Aylostera",
+  "nom": "robustispina",
+  "auteur": "(F.Ritter) Mosti & Papini 2011",
+  "ex_genre": "",
+  "couleur": "#f08c3c",
+  "badges": [
+   "Bolivie (Tarija)",
+   "Fleur orange"
+  ],
+  "resume": "Petit cactus globuleux à cylindrique, vert foncé brillant, formant de petites touffes, de Tarija (Bolivie). Il se distingue de la forme type par ses épines brunes, plus fortes et hérissées.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à un peu cylindrique, parfois effilée au sommet, vert foncé brillant, 5 à 6 cm de haut pour jusqu’à 3,5 cm de diamètre (souvent plus en culture)"
+   ],
+   [
+    "Côtes",
+    "10 à 14, peu marquées, un peu spiralées, tuberculées ; tubercules coniques de 5 × 7–8 mm"
+   ],
+   [
+    "Épines",
+    "10 à 12, brunâtres, raides, de 4 à 20 mm, en aiguille ; 1 à 4 centrales et 7 à 14 radiales ; elles deviennent blanches à pointe rousse"
+   ],
+   [
+    "Fleur",
+    "Plusieurs, orange, en couronne autour de la base de la tige ; en entonnoir, jusqu’à 3 cm de long et de diamètre ; tube d’environ 1,5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : Tarija",
+   "altitude": "2 200 à 3 800 m",
+   "milieu": "Pentes herbeuses ou rocailleuses",
+   "points": [
+    [
+     -64.73,
+     -21.53
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste au gel si elle reste sèche avant et pendant les grands froids ; rusticité indiquée jusqu’à −4 °C pour de courtes périodes.",
+   "hiver": "Repos hivernal au sec, à 0 °C minimum.",
+   "eau": "Arrosages modérés à abondants en été, sans excès ; elle pourrit facilement si elle est trop humide.",
+   "sol": "Mélange très poreux, de type mélange standard pour cactus ; pH neutre ou bas ; éviter les substrats riches en calcaire.",
+   "expo": "Lumière vive, avec soleil filtré ou ombre de l’après-midi ; supporte un peu de soleil direct ; la forte lumière fait bronzer la plante, mais le plein soleil de midi en été peut la brûler.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Division des touffes et semis ; graines germant en 7 à 14 jours à 21–27 °C au printemps.",
+   "plus": "Plante d’été, facile à cultiver ; se prête bien à la culture en pot ; rempotage annuel jusqu’à environ 100 mm, puis tous les deux ou trois ans."
+  },
+  "synonymes": "Rebutia robustispina F.Ritter ; Rebutia pseudodeminuta var. robustispina Brunelle",
+  "classement": "Pour certains auteurs, forme très variable de Rebutia deminuta ; on ignore si ce complexe forme une ou plusieurs espèces.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Aylostera robustispina",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/16507/Aylostera_robustispina"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Aylostera",
+  "nom": "vulpina",
+  "auteur": "(F.Ritter) Mosti & Papini 2011",
+  "ex_genre": "",
+  "couleur": "#d7262e",
+  "badges": [
+   "Bolivie, Argentine",
+   "Fleur rouge vif"
+  ],
+  "resume": "Cactus globuleux et groupé, à environ 20 côtes et aréoles à laine blanche, de Bolivie (Chuquisaca et Tarija) et d’Argentine (Jujuy, Salta, Catamarca). Ses fleurs rouge vif, à pétales pointés en écarlate, sont abondantes et la plante fleurit facilement.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse, groupée, 3 à 5 cm de large, environ 20 côtes ; aréoles à laine blanche"
+   ],
+   [
+    "Épines radiales",
+    "10 à 14, fines, blanches, écartées, rugueuses, de 3 à 15 mm"
+   ],
+   [
+    "Épines centrales",
+    "1 à 7, brun-rouge"
+   ],
+   [
+    "Fleur",
+    "Rouge vif, pétales pointés en écarlate, stigmate blanc"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : Chuquisaca et Tarija ; Argentine : Jujuy, Salta et Catamarca",
+   "altitude": "3 400 à 3 900 m",
+   "milieu": "",
+   "points": [
+    [
+     -64.73,
+     -21.53
+    ],
+    [
+     -65.26,
+     -19.04
+    ],
+    [
+     -65.3,
+     -24.19
+    ],
+    [
+     -65.41,
+     -24.78
+    ],
+    [
+     -65.78,
+     -28.47
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste bien au gel si elle est sèche ; rusticité indiquée de −5 °C à −18 °C pour de courtes périodes, selon les variétés et les conditions de culture.",
+   "hiver": "Sec en hiver, à 0 °C minimum ; la chaleur toute l’année favorise la réussite (au moins 5 °C pendant le repos).",
+   "eau": "Arrosages modérés à abondants en été, plus exigeants que d’autres cactus, mais sans excès ; garder sec en hiver.",
+   "sol": "Mélange un peu plus riche que la moyenne des cactus, très drainant ; pH bas, éviter les substrats riches en calcaire.",
+   "expo": "Lumière vive, qui favorise la floraison et les épines ; le plein soleil de midi en été peut la brûler ou ralentir sa croissance ; supporte bien le soleil filtré ou l’ombre de l’après-midi.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Semis direct après les dernières gelées, ou rejets ; graines germant en 7 à 14 jours à 21–27 °C au printemps.",
+   "plus": "Convient au pot, à la rocaille ou à la serre froide ; sert de porte-greffe pour des espèces délicates à croissance lente ; pourrit facilement : pot peu profond, rempotage tous les deux ans ou quand il devient trop petit."
+  },
+  "synonymes": "Rebutia vulpina F.Ritter ; Rebutia vulpes F.Ritter",
+  "classement": "Pour certains auteurs, rattaché à Rebutia spegazziniana, espèce très variable ayant reçu de nombreux noms ; souvent mal identifiée en culture.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Aylostera vulpina",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15873/Aylostera_vulpina"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
