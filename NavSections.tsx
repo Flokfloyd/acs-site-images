@@ -84,7 +84,8 @@ export function NavSections({ rubriques, actif, choisir, etroit, children, sousA
     }
     return (
         <div ref={boite} style={{ display: "grid", gridTemplateColumns: "250px minmax(0, 1fr)", gap: 28, alignItems: "start" }}>
-            <nav aria-label="Rubriques" style={{ display: "flex", flexDirection: "column", gap: 8, position: "sticky", top: 90, maxHeight: "calc(100vh - 110px)", overflowY: "auto", overscrollBehavior: "contain", scrollbarWidth: "thin", paddingRight: 4 }}>
+            <nav aria-label="Rubriques" className="acs-nav-sections" style={{ display: "flex", flexDirection: "column", gap: 8, position: "sticky", top: 90, maxHeight: "calc(100vh - 110px)", overflowY: "auto", overscrollBehavior: "contain", scrollbarWidth: "none", msOverflowStyle: "none" } as any}>
+                <style>{`.acs-nav-sections::-webkit-scrollbar{display:none}`}</style>
                 {rubriques.map((x) => <Tuile key={x.k} r={x} actif={x.k === r!.k} onClick={() => choisir(x.k)} />)}
             </nav>
             <div style={{ display: "flex", flexDirection: "column", gap: 20, minWidth: 0 }}>{entete}{children}</div>
