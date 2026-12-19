@@ -198,6 +198,9 @@ function useInatEspece(nom: string | null, exclus: string[] = [], synonymes: str
 const cacheFiches = new Map<string, FicheEspece[]>()
 const ecoutesFiches = new Set<(genre: string) => void>()
 // après un enregistrement depuis la page : remplace la fiche dans le cache et rafraîchit l'affichage
+function oterFiche(genre: string, nom: string) {
+    cacheFiches.set(genre, (cacheFiches.get(genre) || []).filter((x) => sansAccent(x.nom) !== sansAccent(nom))); ecoutesFiches.forEach((e) => e(genre))
+}
 function majFiche(f: FicheEspece) {
     const l = (cacheFiches.get(f.genre) || []).filter((x) => sansAccent(x.nom) !== sansAccent(f.nom))
     cacheFiches.set(f.genre, [...l, f]); ecoutesFiches.forEach((e) => e(f.genre))
@@ -674,6 +677,25 @@ function EditeurFiche({ genre, nom, ex, f, photo, encre, vert, etroit, onFin }: 
         if (error) return setEtat({ t: "erreur", m: /row-level|permission/i.test(error.message) ? "Vous n’avez pas les droits de rédaction." : error.message })
         majFiche(data as FicheEspece); onFin()
     }
+    // version précédente (chaque enregistrement en garde une copie) et suppression (administrateurs seulement)
+    const fid = (f as any)?.id
+    const revenir = async () => {
+        const c = sb(); if (!c || !fid) return
+        const { data } = await c.from("fiches_especes_versions").select("contenu,le").eq("fiche", fid).order("le", { ascending: false }).limit(1).maybeSingle()
+        if (!data) return setEtat({ t: "erreur", m: "Aucune version précédente." })
+        if (!window.confirm(`Remettre la fiche telle qu’elle était le ${new Date(data.le).toLocaleDateString("fr-FR")} ?`)) return
+        const x = { ...data.contenu }; delete x.id; delete x.modifie_le; delete x.modifie_par
+        const r = await c.from("fiches_especes").update(x).eq("id", fid).select("*").single()
+        if (r.error) return setEtat({ t: "erreur", m: r.error.message })
+        majFiche(r.data as FicheEspece); onFin()
+    }
+    const supprimer = async () => {
+        const c = sb(); if (!c || !fid) return
+        if (!window.confirm(`Supprimer la fiche de ${genre} ${nom} ? Une copie reste dans l’historique.`)) return
+        const r = await c.from("fiches_especes").delete().eq("id", fid).select("id")
+        if (r.error || !r.data?.length) return setEtat({ t: "erreur", m: "La suppression est réservée aux administrateurs." })
+        oterFiche(genre, nom); onFin()
+    }
     const bouton = (plein: boolean): React.CSSProperties => ({ all: "unset", cursor: "pointer", boxSizing: "border-box", fontSize: 14, fontWeight: 600, padding: "10px 18px", border: `1px solid ${vert}`, background: plein ? vert : "transparent", color: plein ? fondFiche : vert })
     return (
         <div style={{ display: "grid", gap: etroit ? 14 : 18 }}>
@@ -711,6 +733,10 @@ function EditeurFiche({ genre, nom, ex, f, photo, encre, vert, etroit, onFin }: 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 18, fontSize: 14 }}>
                 <label style={{ display: "flex", gap: 8, alignItems: "center", cursor: "pointer" }}><input type="checkbox" checked={publie} onChange={(e) => setPublie(e.target.checked)} />Publiée (visible des adhérents)</label>
                 <label style={{ display: "flex", gap: 8, alignItems: "center", cursor: "pointer" }}><input type="checkbox" checked={courte} onChange={(e) => setCourte(e.target.checked)} />Fiche courte</label>
+                {fid && <span style={{ display: "flex", gap: 18, marginLeft: "auto", flexWrap: "wrap" }}>
+                    <button onClick={revenir} style={{ all: "unset", cursor: "pointer", color: vert, textDecoration: "underline" }}>Revenir à la version précédente</button>
+                    <button onClick={supprimer} style={{ all: "unset", cursor: "pointer", color: "#b5452f", textDecoration: "underline" }}>Supprimer la fiche</button>
+                </span>}
             </div>
         </div>)
 }
