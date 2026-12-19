@@ -222,5 +222,87 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Neoporteria",
+  "nom": "curvispina",
+  "auteur": "(Bertero ex Colla) Donald & G.D.Rowley 1966",
+  "ex_genre": "",
+  "couleur": "#dcc35a",
+  "badges": [
+   "Chili central",
+   "Fleur jaune"
+  ],
+  "resume": "Cactus globuleux à subglobuleux, solitaire ou formant de petites touffes, très variable en apparence. Ses fleurs en entonnoir large vont du jaune au rougeâtre. L’espèce est endémique du Chili, de Copiapó jusqu’au fleuve Maule.",
+  "botanique": [
+   [
+    "Tige",
+    "Subglobuleuse à globuleuse, parfois allongée en culture, vert-gris, de 8 à 20 cm de diamètre ; souvent nue ou peu épineuse au sommet"
+   ],
+   [
+    "Côtes",
+    "14 à 24, nettement entaillées, avec des protubérances en forme de menton"
+   ],
+   [
+    "Épines",
+    "Longues, raides, en alêne, brun-gris à pointe plus foncée ; centrales de 4 à 8 de 20 à 30 mm ; radiales de 10 à 15 de 10 à 30 mm ; les jeunes presque noires, les anciennes grisissent"
+   ],
+   [
+    "Fleur",
+    "D’environ 3 à 5,5 cm de long et de large, en entonnoir large, vert jaunâtre, jaune terne, jaune à nervures médianes brun-rouge, ou rougeâtre"
+   ],
+   [
+    "Fruit",
+    "Un peu allongé, rougeâtre, charnu, d’environ 1 cm ; s’ouvre à la base"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique du Chili, de Copiapó et Caldera (Atacama) jusqu’au fleuve Maule",
+   "altitude": "0 à 2 400 m",
+   "milieu": "Forêt sclérophylle sur sols rocheux ; fréquente mais à faible densité ; menacée par l’agriculture, les mines, l’urbanisation et la collecte illégale",
+   "points": [
+    [
+     -70.33,
+     -27.37
+    ],
+    [
+     -70.83,
+     -27.07
+    ],
+    [
+     -72.41,
+     -35.33
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Minimum hivernal conseillé de 5 °C ; résiste à −5 °C au moins, peut-être à −10 °C brièvement.",
+   "hiver": "À garder sec en hiver, ou quand les nuits restent sous 10 °C.",
+   "eau": "Arrosage régulier en été sans excès ; sol complètement sec en hiver. Les sujets adultes pourrissent facilement, surtout après rempotage.",
+   "sol": "Substrat minéral, sableux à graveleux, à drainage très rapide.",
+   "expo": "Très ensoleillé ; tolère une légère ombre, mais un manque de lumière donne une croissance pauvre et une forme anormale.",
+   "engrais": "Une fois pendant la saison de croissance, engrais pour cactus riche en potasse et pauvre en azote, dilué à moitié.",
+   "multi": "Surtout par semis ; greffage possible ; rejets rares.",
+   "plus": [
+    "Croissance lente.",
+    "Très bonne aération : la plupart des problèmes viennent d’un arrosage excessif et d’une ventilation insuffisante."
+   ]
+  },
+  "synonymes": "Horridocactus curvispinus (Bertero ex Colla) Backeb. ; Echinocactus curvispinus (Bertero ex Colla) Gay ; Malacocarpus curvispinus (Bertero ex Colla) Britton & Rose ; Pyrrhocactus curvispinus (Bertero ex Colla) A.Berger ; Hildmannia curvispina (Bertero ex Colla) Kreuz. & Buining",
+  "classement": "Pour certains auteurs, Eriosyce curvispina. Espèce très variable, qui a reçu de nombreux noms ; trois sous-espèces sont reconnues (la forme type, armata et marksiana).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Horridocactus curvispinus (Eriosyce curvispina)",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2436/Horridocactus_curvispinus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

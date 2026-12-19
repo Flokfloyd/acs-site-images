@@ -1,0 +1,245 @@
+[
+ {
+  "genre": "Harrisia",
+  "nom": "bonplandii",
+  "auteur": "(Parm.) Britton & Rose 1920",
+  "ex_genre": "",
+  "couleur": "#f7f4ea",
+  "badges": [
+   "Gran Chaco",
+   "Fleur nocturne blanche"
+  ],
+  "resume": "Cactus à tiges grêles, dressées, grimpantes ou retombantes, du Gran Chaco. Ses grandes fleurs blanches, nocturnes et en entonnoir, se referment peu après le lever du soleil. Ses fruits rouges, sans épines, sont comestibles.",
+  "botanique": [
+   [
+    "Tiges",
+    "Grêles et faibles, dressées ou grimpantes jusqu’à 1 à 1,5 m, ou couchées à retombantes jusqu’à 2,5 à 3 m ; 3 à 8 cm de diamètre, (3–)4 angles, bords tranchants et ondulés"
+   ],
+   [
+    "Épines",
+    "4 à 6 (rarement plus), aciculaires, les plus longues de 0,5 à 2(-4) cm ; rouges et souvent à pointe noire quand jeunes, grises avec l’âge ; une centrale forte de 2,5 à 3 cm si présente"
+   ],
+   [
+    "Aréoles",
+    "Espacées d’environ 2 cm"
+   ],
+   [
+    "Fleur",
+    "Blanche, nocturne, en entonnoir, de 15 à 22(-25) cm de long ; tépales externes verts à pointe rose ; tube et écailles laineux aux aisselles"
+   ],
+   [
+    "Fruit",
+    "Globuleux, fortement tuberculé, rouge, de 4 à 6 cm de diamètre, sans épines ; s’ouvre sur le côté et montre une pulpe blanche et des graines noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Gran Chaco : Paraguay, nord de l’Argentine, Bolivie et sud-ouest du Brésil",
+   "altitude": "",
+   "milieu": "Sous-bois en lisière de forêts sèches, ou parmi des plantes tropicales ; naturalisé dans les fourrés secondaires secs de nombreux pays tropicaux",
+   "points": [
+    [
+     -60.0,
+     -22.3
+    ],
+    [
+     -58.2,
+     -26.2
+    ],
+    [
+     -63.5,
+     -21.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Ne supporte pas les gelées prolongées ; minimum de −4 °C ; supporte une légère gelée.",
+   "eau": "Laisser le sol sécher entre deux arrosages.",
+   "sol": "Riche, poreux et sableux ; un quart du pot rempli de tessons ou de gravier pour le drainage.",
+   "expo": "Endroit ensoleillé, en serre à cactus.",
+   "multi": "Semis, ou boutures de tiges saines de 7 à 10 cm prélevées au printemps ou en été ; enracinement en 2 à 6 semaines après formation d’un cal.",
+   "plus": [
+    "Culture sans difficulté particulière.",
+    "Rempotage tous les deux ans environ, au printemps, si les racines sont à l’étroit ; pas d’arrosage pendant une semaine ou plus après rempotage.",
+    "Bon porte-greffe : il ne provoque ni étiolement ni épinage faible des greffons."
+   ]
+  },
+  "synonymes": "Cereus bonplandii J.Parm. ex Pfeiff. ; Eriocereus bonplandii (J.Parm. & Pfeiff.) Riccobono",
+  "classement": "Sous-genre Eriocereus. Pour certains auteurs, ce taxon n’est qu’une sous-espèce de H. pomanensis. Se distingue d’H. martini par des aréoles à 4 à 6 épines (et non 1 à 3) et des épines radiales bien plus longues (5 à 20 mm).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Harrisia bonplandii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8551/Harrisia_bonplandii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Harrisia",
+  "nom": "martini",
+  "auteur": "(Labour.) Britton 1917",
+  "ex_genre": "",
+  "couleur": "#f2ecef",
+  "badges": [
+   "Bassin du Chaco",
+   "Fleur nocturne blanche"
+  ],
+  "resume": "Cactus grêle et grimpant, très ramifié, du bassin sédimentaire du Chaco. Ses grandes fleurs blanches à teinte rosée, en entonnoir, sont nocturnes et ne restent ouvertes qu’une nuit. Ses fruits rouges, sphériques, portent des écailles et parfois des épines.",
+  "botanique": [
+   [
+    "Tiges",
+    "Vertes à gris-vert, charnues, à 4 ou 5(-6) côtes ; les vieilles tiges sont rondes et sans épines"
+   ],
+   [
+    "Épines",
+    "1(-3) centrale, raide, de 2 à 3 cm, jaune paille à pointe foncée ; 5 à 7 radiales courtes, parfois moitié moins longues que la centrale"
+   ],
+   [
+    "Fleur",
+    "Blanche à teinte rosée, en entonnoir, nocturne, de 15 à 20 cm de long ; chaque fleur ne s’ouvre qu’une nuit"
+   ],
+   [
+    "Floraison",
+    "Surtout au printemps et en été ; de nombreuses fleurs s’ouvrent sur plusieurs jours"
+   ],
+   [
+    "Fruit",
+    "Rouge, de 3,5 à 4(-5) cm de long, peu ou pas tuberculé, contenant jusqu’à 1 000 petites graines noires dans une pulpe blanche ; attire les oiseaux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bassin sédimentaire du Chaco, des collines subandines du nord-ouest de l’Argentine (provinces de Chaco, Entre Ríos, Formosa et Santa Fe) aux fleuves Paraná et Paraguay, dans le nord-est de l’Argentine et au Paraguay (départements Central, Concepción, Cordillera, Paraguarí et Presidente Hayes) ; aussi en Uruguay entre Bella Unión et Paysandú, et dans le sud de la Bolivie",
+   "altitude": "10 à 500 m",
+   "milieu": "Zones vallonnées parmi les arbustes, en forêts et clairières ; préfère les sols argileux profonds ; pluviométrie estivale de 500 à 1 300 mm par an",
+   "points": [
+    [
+     -58.08,
+     -32.32
+    ],
+    [
+     -57.62,
+     -30.26
+    ],
+    [
+     -57.58,
+     -25.1
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Ne supporte pas les gelées prolongées ; minimum de −4 °C ; supporte une légère gelée.",
+   "eau": "Laisser le sol sécher entre deux arrosages.",
+   "sol": "Riche, poreux et sableux ; un quart du pot rempli de tessons ou de gravier pour le drainage.",
+   "expo": "Endroit ensoleillé, en serre à cactus.",
+   "multi": "Semis, ou boutures de tiges saines de 7 à 10 cm prélevées au printemps ou en été ; enracinement en 2 à 6 semaines après formation d’un cal.",
+   "plus": [
+    "Culture sans difficulté particulière.",
+    "Rempotage tous les deux ans environ, au printemps, si les racines sont à l’étroit ; pas d’arrosage pendant une semaine ou plus après rempotage.",
+    "Forme de longues colonnes, utilisées comme porte-greffe."
+   ]
+  },
+  "synonymes": "Cereus martinii Labour. ; Cereus monacanthus A.Cels. in K.Schum. ; Eriocereus martinii (Labour.) Riccobono",
+  "classement": "Sous-genre Eriocereus. Introduit en Australie vers 1900, il est devenu un problème majeur dans le Queensland, où il forme des fourrés denses ; mauvaise herbe nuisible en Afrique du Sud.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Harrisia martinii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8325/Harrisia_martinii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Harrisia",
+  "nom": "pomanensis",
+  "auteur": "(F.A.C.Weber) Britton & Rose 1920",
+  "ex_genre": "",
+  "couleur": "#f5f2e6",
+  "badges": [
+   "Chaco",
+   "Fleur nocturne blanche"
+  ],
+  "resume": "Cactus étalé ou grimpant du Chaco, à tiges bleu-vert à gris-vert, glauques, pouvant dépasser 3 m. Ses fleurs nocturnes, blanches et très parfumées, apparaissent en été et attirent les papillons de nuit. Ses fruits rouges, sphériques, sont sans épines.",
+  "botanique": [
+   [
+    "Tiges",
+    "Dressées au début, puis arquées à rampantes ou grimpantes, presque rondes, articulées, jusqu’à 3 m et plus, de 2 à 4 cm de diamètre (rarement jusqu’à 8)"
+   ],
+   [
+    "Côtes",
+    "4 à 7 côtes obtuses et arrondies, non tuberculées"
+   ],
+   [
+    "Épines",
+    "Rigides, aciculaires, rose-blanc ou rouges quand jeunes puis blanchâtres à grisâtres, à pointe noirâtre ; 1 centrale de 10 à 20(-25) mm ; 5 à 8 radiales d’environ 1 cm"
+   ],
+   [
+    "Fleur",
+    "Nocturne, blanche, en entonnoir, d’environ 15 cm de long ; tube à écailles ovales de 1 cm ou plus, poilues aux aisselles ; tépales internes blancs ; floraison en été"
+   ],
+   [
+    "Fruit",
+    "Sphérique, légèrement tuberculé, sans épines, rouge, de 3 à 5 cm de diamètre ; s’ouvre sur le côté et montre des funicules blancs spongieux et des graines noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine, Bolivie, Uruguay et Paraguay (départements d’Alto Paraguay, Boquerón, Central, Cordillera, Paraguarí et Presidente Hayes) ; naturalisé en Australie et dans les régions tropicales et subtropicales",
+   "altitude": "10 à 1 000 m",
+   "milieu": "Lisières et clairières de la forêt sèche du Chaco ; sous des arbustes, notamment dans la province du Monte ; localement abondant",
+   "points": [
+    [
+     -66.22,
+     -28.4
+    ],
+    [
+     -59.0,
+     -27.45
+    ],
+    [
+     -60.0,
+     -22.35
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Ne supporte pas les gelées prolongées ; minimum de −4 °C ; supporte une légère gelée.",
+   "eau": "Laisser le sol sécher entre deux arrosages.",
+   "sol": "Riche, poreux et sableux ; un quart du pot rempli de tessons ou de gravier pour le drainage.",
+   "expo": "Endroit ensoleillé, en serre à cactus.",
+   "multi": "Semis, ou boutures de tiges saines de 7 à 10 cm prélevées au printemps ou en été ; enracinement en 2 à 6 semaines après formation d’un cal.",
+   "plus": [
+    "Culture sans difficulté particulière.",
+    "Rempotage tous les deux ans environ, au printemps, si les racines sont à l’étroit ; pas d’arrosage pendant une semaine ou plus après rempotage.",
+    "Forme de longues colonnes, utilisées comme porte-greffe."
+   ]
+  },
+  "synonymes": "Cereus bonplandii var. pomanensis F.A.C.Weber ; Cereus pomanensis F.A.C.Weber ex K.Schum. ; Eriocereus pomanensis (F.A.C.Weber) A.Berger",
+  "classement": "Sous-genre Eriocereus. Harrisia bonplandii et H. regelii sont traitées comme espèces distinctes ; pour certains auteurs, ce sont des sous-espèces de H. pomanensis. Localité type : Poman, Catamarca (Argentine).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Harrisia pomanensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8539/Harrisia_pomanensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
