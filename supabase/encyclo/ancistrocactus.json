@@ -61,11 +61,11 @@
    ]
   },
   "culture": {
-   "expo": "Beaucoup de soleil ; un éclairage insuffisant donne une croissance médiocre et une forme anormale.",
+   "expo": "Beaucoup de soleil ; un éclairage insuffisant donne une croissance médiocre et une forme anormale (Cactus Art).",
    "multi": "Une tige séparée de ses racines tubéreuses émet de nouvelles tiges, même en pot."
   },
-  "synonymes": "Sclerocactus scheeri (Salm-Dyck) N.P. Taylor ; Ancistrocactus megarhizus (Rose) Britton & Rose ; Pediocactus scheeri (Salm-Dyck) Halda ; Ferocactus scheeri (Salm-Dyck) N.P. Taylor ; Echinocactus scheeri Salm-Dyck",
-  "classement": "Le genre Ancistrocactus est conservé ici ; certains auteurs placent l’espèce dans le genre Sclerocactus (Sclerocactus scheeri).",
+  "synonymes": "Sclerocactus scheeri (Salm-Dyck) N.P. Taylor, nom accepté selon POWO ; Ancistrocactus megarhizus (Rose) Britton & Rose ; Pediocactus scheeri (Salm-Dyck) Halda ; Ferocactus scheeri (Salm-Dyck) N.P. Taylor ; Echinocactus scheeri Salm-Dyck",
+  "classement": "Nom accepté selon POWO : Sclerocactus scheeri ; le genre Ancistrocactus est conservé ici, selon Lodé.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -86,6 +86,80 @@
    {
     "t": "POWO - Ancistrocactus scheeri (Salm-Dyck) Britton & Rose (synonyme)",
     "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:12546-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Ancistrocactus",
+  "nom": "brevihamatus",
+  "auteur": "(Engelm.) Britton & Rose 1923",
+  "ex_genre": "",
+  "couleur": "#e26f9c",
+  "badges": [
+   "Texas et Mexique",
+   "Épines crochues"
+  ],
+  "resume": "Petit cactus non ramifié des plaines et steppes du Texas et du nord du Mexique.",
+  "botanique": [
+   [
+    "Port",
+    "Tige sphérique, obconique ou subcylindrique chez les très vieux sujets, aplatie au sommet chez les jeunes ; enterrée quand jeune ; 4,5 à 10 cm sur 4,5 à 8 cm (exceptionnellement 15 cm)"
+   ],
+   [
+    "Épines",
+    "Radiales 7 à 14 par aréole, jaunâtres à brun clair, les plus longues de 10 à 18 mm ; 1 centrale crochue de 7 à 43 mm ; 3 à 4 centrales dressées allant jusqu’à 65 mm"
+   ],
+   [
+    "Fleur",
+    "Tépales internes blanchâtres, rose vif ou jaune vif, souvent brun rosé ou vert olive ; floraison de janvier à mars"
+   ],
+   [
+    "Fruit",
+    "Indéhiscent, 8 à 25 mm de long pour 6 à 13 mm de large"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Texas et Mexique (Coahuila, Nuevo León)",
+   "altitude": "300 à 1 300 m",
+   "milieu": "Fourrés épineux tamaulipèques, steppe désertique du Chihuahua, prairies clairsemées, forêts de chênes et de genévriers, plaines à créosote ; sols rocheux à graveleux, substrats sédimentaires dont calcaire",
+   "points": [
+    [
+     -100.5,
+     31.0
+    ],
+    [
+     -101.5,
+     27.0
+    ],
+    [
+     -100.0,
+     25.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Sous-espèce tobuschii (W.T.Marshall) Doweld 1999.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Ancistrocactus brevihamatus (Flora of North America, via SEINet/ASU)",
+    "u": "https://biokic3.rc.asu.edu/seinet/ecoflora/portal/taxa/index.php?tid=71952"
+   },
+   {
+    "t": "Ancistrocactus brevihamatus (biorepo NEON)",
+    "u": "https://biorepo.neonscience.org/portal/taxa/index.php?tid=2993"
+   },
+   {
+    "t": "Ancistrocactus brevihamatus var. brevihamatus (Wildflower / USDA)",
+    "u": "https://www.wildflower.org/plants/result.php?id_plant=ANBRB"
    }
   ],
   "courte": false,

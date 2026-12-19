@@ -1,0 +1,126 @@
+[
+ {
+  "genre": "Acanthocereus",
+  "nom": "horridus",
+  "auteur": "Britton & Rose 1920",
+  "ex_genre": "",
+  "couleur": "#f5f5f5",
+  "badges": [
+   "Guatemala",
+   "Fleur blanche"
+  ],
+  "resume": "Acanthocereus originaire du Guatemala, dont le statut d’espèce distincte est discuté.",
+  "botanique": [
+   [
+    "Épines radiales",
+    "1 à 6, courtes, coniques, de moins de 1 cm"
+   ],
+   [
+    "Fleur",
+    "Blanche, 18 à 20 cm de long ; segments externes bruns ou verdâtres"
+   ],
+   [
+    "Fruit",
+    "Rouge, d’environ 3,5 cm, à pulpe rouge ; grandes aréoles à feutre blanc"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Guatemala",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -90.5,
+     14.6
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Espèce distincte. Pour certains auteurs, synonyme d’Acanthocereus tetragonus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Acanthocereus horridus (desert-tropicals)",
+    "u": "https://desert-tropicals.com/Plants/Cactaceae/Acanthocereus_horridus.html"
+   },
+   {
+    "t": "Acanthocereus horridus Britton & Rose (POWO)",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1640-2"
+   },
+   {
+    "t": "Acanthocereus horridus (CactusPro encyclopedie)",
+    "u": "https://www.cactuspro.com/encyclo/Acanthocereus/horridus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Acanthocereus",
+  "nom": "tetragonus",
+  "auteur": "(L.) Hummelinck 1938",
+  "ex_genre": "",
+  "couleur": "#d9d9d9",
+  "badges": [
+   "Floride (USA)",
+   "Fruit comestible"
+  ],
+  "resume": "Cactus indigène en Floride, à tiges anguleuses et à fruits rouges comestibles.",
+  "botanique": [
+   [
+    "Côtes",
+    "3 à 5 angles, diamètre de 6 à 8 cm"
+   ],
+   [
+    "Épines",
+    "6 à 8 épines radiales"
+   ],
+   [
+    "Fruit",
+    "Rouge à maturité, comestible, d’environ 5 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis : Floride (indigène)",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -81.0,
+     27.5
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "",
+  "classement": "Distinct d’Acanthocereus pitajaya (Jacq.) Dugand ex Croizat 1943.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Acanthocereus tetragonus (Wikipedia en)",
+    "u": "https://en.wikipedia.org/wiki/Acanthocereus_tetragonus"
+   },
+   {
+    "t": "Acanthocereus tetragonus (Florida Plant Atlas, USF)",
+    "u": "https://florida.plantatlas.usf.edu/plant/species/?ID=622"
+   },
+   {
+    "t": "Acanthocereus tetragonus (botanic.jp)",
+    "u": "https://botanic.jp/plants-aa/acatet.htm"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
