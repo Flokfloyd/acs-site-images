@@ -139,5 +139,73 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Trichocereus",
+  "nom": "tacaquirensis",
+  "auteur": "(Vaupel) Cárdenas ex Backeb.",
+  "ex_genre": "",
+  "couleur": "#f4e9ee",
+  "badges": [
+   "Bolivie, Argentine",
+   "Colonne ramifiée, fleurs blanches"
+  ],
+  "resume": "Cactus en colonne arbustive, ramifié à la base, qui atteint 2,5 m et parfois 5 m. Ses fleurs blanches à rose pâle, en entonnoir, poussent dans les vallées inter-andines sèches entre 2 000 et 3 500 m.",
+  "botanique": [
+   [
+    "Tige",
+    "Cylindrique, robuste, vert foncé, jusqu'à 15 cm de diamètre."
+   ],
+   [
+    "Côtes",
+    "Jusqu'à 9, variables, obtuses, de moins de 2 cm de haut."
+   ],
+   [
+    "Épines",
+    "Moins de 20, en soies ou aiguilles raides mais non piquantes, blanches, roses, brun-rougeâtre à noirâtres, 1 à 6 (-8) cm."
+   ],
+   [
+    "Fleur",
+    "Blanche à rose pâle, en entonnoir, jusqu'à 23 cm de long."
+   ],
+   [
+    "Fruit",
+    "Vert foncé, jusqu'à 4 cm de diamètre."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie (Chuquisaca, Potosí, Tarija) et ouest de l'Argentine",
+   "altitude": "2 000 à 3 500 m",
+   "milieu": "Vallées inter-andines sèches à végétation clairsemée, plutôt sur les versants nord ; localement abondante.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Assez rustique : supporte de courtes gelées vers -5 °C ; hiverner vers 10 °C et au sec.",
+   "hiver": "Au sec vers 10 °C ; un sol humide est fatal.",
+   "expo": "Ombre légère quand il est jeune, plein soleil ensuite ; en culture, il préfère la mi-ombre (coups de soleil).",
+   "eau": "Arroser régulièrement en été en laissant sécher entre deux arrosages ; sec en hiver.",
+   "sol": "Substrat très drainant.",
+   "multi": "Semis en surface, germination en 14 à 28 jours à 20 °C ; boutures de tige au printemps après cicatrisation.",
+   "plus": [
+    "Croissance lente ; rempotage tous les deux ans.",
+    "Grand format : prévoir beaucoup d'espace pour les racines."
+   ]
+  },
+  "synonymes": "Echinopsis tacaquirensis ; Cereus tacaquirensis",
+  "classement": "Pour certains auteurs, Echinopsis tacaquirensis",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Trichocereus tacaquirensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8722/Trichocereus_tacaquirensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

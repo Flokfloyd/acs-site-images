@@ -1,0 +1,70 @@
+[
+ {
+  "genre": "Weberbauerocereus",
+  "nom": "weberbaueri",
+  "auteur": "(K.Schum. ex Vaupel) Backeb.",
+  "ex_genre": "",
+  "couleur": "#d8e6a4",
+  "badges": [
+   "Sud du Pérou, nord du Chili",
+   "Désert côtier, fleurs qui changent de couleur"
+  ],
+  "resume": "Cactus arbustif ou colonnaire très épineux, ramifié à la base, de 1 à 6 m de haut. Il pousse en grand nombre sur les pentes arides de l'Atacama, où les pluies restent sous 220 mm par an.",
+  "botanique": [
+   [
+    "Tige",
+    "Nombreuses, dressées ou courbées, gris-vert, 6 à 10 (-15) cm de diamètre."
+   ],
+   [
+    "Côtes",
+    "14 à 22 (-35), plus ou moins tuberculées."
+   ],
+   [
+    "Épines",
+    "Centrales 6 à 8 (-10), brunâtres, 6 à 10 cm ; radiales 20 à 60, fines, jaune-brun, 1 à 1,5 cm."
+   ],
+   [
+    "Fleur",
+    "6 à 11 cm de long et 2 à 4,5 cm de large ; vert-jaune pâle ou blanchâtre à l'ouverture, virant au rose-pourpre délicat à maturité. Auto-fertile."
+   ],
+   [
+    "Fruit",
+    "Globuleux, jusqu'à 4 cm de long, jaune-orangé, à poils courts."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Pérou et nord du Chili",
+   "altitude": "2 200 à 2 800 m (1 700 à 3 100 m)",
+   "milieu": "Pentes rocheuses et arides du désert d'Atacama ; il capte un peu d'humidité de la camanchaca, la brume côtière ; pollinisé la nuit par une chauve-souris et le jour par un colibri.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Rustique jusqu'à -2 °C pour de courtes périodes s'il est sec ; en culture, mieux vaut ne pas descendre sous 5 °C.",
+   "hiver": "Parfaitement sec de octobre à mars, entre 5 et 15 °C ; il pourrit s'il reste humide en repos.",
+   "expo": "Plein soleil avec une bonne aération.",
+   "eau": "Arroser de mars à octobre, quand le sol environnant est sec ; éviter les jours couverts, humides ou froids.",
+   "sol": "Substrat riche et très drainant ; rempotage tous les deux ans au printemps, sans eau pendant une semaine après.",
+   "engrais": "Engrais pauvre en azote au printemps et en été, pour une croissance plus rapide.",
+   "multi": "Presque uniquement par semis, au printemps, sur sable fin et drainant.",
+   "plus": [
+    "Croissance lente, mais relativement facile."
+   ]
+  },
+  "synonymes": "Cereus weberbaueri ; Haageocereus weberbaueri ; Meyenia weberbaueri",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Weberbauerocereus weberbaueri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8785/Weberbauerocereus_weberbaueri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

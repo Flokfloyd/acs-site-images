@@ -1,0 +1,74 @@
+[
+ {
+  "genre": "Vatricania",
+  "nom": "guentheri",
+  "auteur": "(Kupper) Backeb.",
+  "ex_genre": "",
+  "couleur": "#efe9c2",
+  "badges": [
+   "Bolivie orientale",
+   "Colonne à céphalium brun-roux"
+  ],
+  "resume": "Cactus colonnaire arbustif aux tiges vert pâle, qui atteint 2 m et parfois 3 m, avec des épines jaune paille. À maturité, il développe un céphalium latéral de laine brun-roux, qui peut finir par entourer le sommet.",
+  "botanique": [
+   [
+    "Tige",
+    "Vert pâle, dressée, jusqu'à 2 (-3) m de haut et 10 cm de diamètre ; jusqu'à quinze branches à la base."
+   ],
+   [
+    "Côtes",
+    "27, à peine tuberculées."
+   ],
+   [
+    "Épines",
+    "15 à 25, jaune paille, 5 à 22 mm."
+   ],
+   [
+    "Céphalium",
+    "Latéral, jusqu'à 50 cm de long et 6 à 7 cm d'épaisseur, laine brun-roux à grise, soies rougeâtres, épines de 4 à 6 cm."
+   ],
+   [
+    "Fleur",
+    "En cloche à tubulaire, jaunâtre ou blanchâtre, jusqu'à 8 cm de long et 2,5 à 3 cm de diamètre ; floraison en début d'été."
+   ],
+   [
+    "Fruit",
+    "Arrondi, écailleux."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie orientale (vallée du Río Grande, Chuquisaca et Santa Cruz)",
+   "altitude": "800 à 1 300 m",
+   "milieu": "Forêt sèche de vallée inter-andine, souvent en peuplement de cactus sur les versants ; assez commune là où elle est présente. La construction de routes réduit la population au sud de l'aire.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Supporte 0 °C ou un peu moins ; garder au moins 10 °C pour éviter les marques sur la tige.",
+   "hiver": "Mettre au frais et à la lumière, sans eau ni engrais, sinon elle s'étiole.",
+   "expo": "Plein soleil dehors ; en intérieur, lumière vive et un peu de soleil direct.",
+   "eau": "Bien arroser puis laisser sécher ; un peu plus d'eau que la plupart des cactus.",
+   "sol": "Terreau fertile et très drainant.",
+   "engrais": "Mensuel en saison de croissance, engrais équilibré.",
+   "multi": "Boutures ou semis, faciles ; les semis demandent une forte humidité et un substrat drainant.",
+   "plus": [
+    "Peut produire 20 cm de croissance par an si elle est bien nourrie et arrosée en été ; sensible aux champignons si elle reste humide par temps froid."
+   ]
+  },
+  "synonymes": "Espostoa guentheri ; Cephalocereus guentheri ; Cereus guentheri",
+  "classement": "Pour certains auteurs, genre Espostoa",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Vatricania guentheri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6821/Vatricania_guentheri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

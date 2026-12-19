@@ -693,5 +693,73 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Turbinicarpus",
+  "nom": "hoferi",
+  "auteur": "Lüthy & A.B.Lau",
+  "ex_genre": "",
+  "couleur": "#f6f1f1",
+  "badges": [
+   "Mexique (Nuevo León)",
+   "Petite boule grise, une seule station"
+  ],
+  "resume": "Petit cactus solitaire gris-vert, en partie enterré, à racine tubéreuse. Il n'est connu que d'une station, sur une falaise de gypse vers 1 060 à 1 220 m, où le prélèvement illégal fait décliner la population.",
+  "botanique": [
+   [
+    "Tige",
+    "0,5 à 2 cm de haut, 2 à 5 cm de diamètre, déprimée-globuleuse, grisâtre, sommet à feutre blanc."
+   ],
+   [
+    "Tubercules",
+    "Arrondis à rhomboïdaux, peu développés, 4 à 10 mm de haut."
+   ],
+   [
+    "Épines",
+    "Dimorphes : les jeunes plants ont 6 à 13 épines pectinées de 2,5 à 3 mm ; les adultes 4 à 7 aiguilles grises à blanches, jusqu'à 2 cm."
+   ],
+   [
+    "Fleur",
+    "Blanche, en entonnoir au sommet, jusqu'à 2,5 cm, avec une bande médiane souvent rosée ; 60 à 80 étamines."
+   ],
+   [
+    "Fruit",
+    "Verdâtre puis brunâtre à maturité, 5 à 7 mm de long, avec une cinquantaine de graines."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique, Nuevo León (une seule station)",
+   "altitude": "1 060 à 1 220 m",
+   "milieu": "Falaise de gypse dans une broussaille xérophile ; population en déclin par collecte illégale.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Aime la chaleur (5 °C minimum en hiver conseillé) ; bien sec, il supporte des nuits sous 0 °C.",
+   "hiver": "Très sec en hiver ou quand les nuits restent sous 10 °C.",
+   "expo": "Plein soleil, supporte la mi-ombre ; le manque de lumière donne une croissance pauvre et une forme anormale.",
+   "eau": "Arrosage parcimonieux ; le pivot se fendille ou pourrit si l'on arrose trop, surtout après rempotage.",
+   "sol": "Substrat minéral sablo-graveleux, très drainant, bien aéré.",
+   "engrais": "Une fois par saison de croissance, engrais pour cactées riche en potasse et pauvre en azote, dilué à la moitié.",
+   "multi": "Semis au printemps sur sable fin, avec fongicide contre la fonte ; greffage possible sur porte-greffe robuste.",
+   "plus": [
+    "Espèce estivale de culture relativement facile, à croissance lente."
+   ]
+  },
+  "synonymes": "Neolloydia hoferi ; Pediocactus hoferi",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Turbinicarpus hoferi",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12737/Turbinicarpus_hoferi"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
