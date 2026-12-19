@@ -1149,5 +1149,237 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "paraguayense",
+  "auteur": "(K.Schum.) Hosseus 1939",
+  "ex_genre": "",
+  "couleur": "#f5f3ea",
+  "badges": [
+   "Paraguay",
+   "Fleurs blanches, gorge rose"
+  ],
+  "resume": "Gymnocalycium globuleux aplati, très variable selon les populations, du Paraguay. Ses fleurs en entonnoir sont blanches à gorge rose ou rouge vineux ; avec l’âge, la plante forme des groupes de 20 à 30 têtes.",
+  "botanique": [
+   [
+    "Port",
+    "Sphérique ou plus ou moins aplati, 4 à 5 cm de haut et 5 à 8 (–12) cm de diamètre, puis légèrement cylindrique ; vert pâle à vert moyen brillant, virant au bronze au plein soleil"
+   ],
+   [
+    "Côtes",
+    "(5–)8 à 9 (–12) ou plus, droites, anguleuses, divisées en tubercules par des sillons transversaux"
+   ],
+   [
+    "Épines",
+    "Centrales généralement absentes. Radiales : 3 à 9 (le plus souvent 5) ; la supérieure d’environ 1 cm, les autres de 1 à 3,5 cm (rarement 6), étalées, incurvées, jaune miel ou brun pâle au début, puis blanches ou grisâtres"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, dioïque, 4 à 5 (–6) cm de long et de large, blanche à gorge rose profond ou rouge vineux (rarement entièrement blanche)"
+   ],
+   [
+    "Fruit",
+    "Presque sphérique, en poire ou en massue courte, jusqu’à 1,5 cm, qui se ramollit sans s’ouvrir à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Paraguay : départements de Paraguarí et de Cordillera, et région du Chaco",
+   "altitude": "150 à 300 m",
+   "milieu": "Parmi les rochers exposés au plein soleil ou, le plus souvent, à mi-ombre sous de petits arbustes, entre l’herbe ou la mousse, sans autre cactus",
+   "points": [
+    [
+     -57.15,
+     -25.62
+    ],
+    [
+     -57.14,
+     -25.39
+    ],
+    [
+     -60.03,
+     -22.35
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez résistante au gel si la plante reste sèche : environ −5 °C, voire moins pour de courtes périodes.",
+   "hiver": "Sec.",
+   "eau": "Arrosages modérés à abondants en été, sans excès (sensible à la pourriture).",
+   "sol": "Mélange cactus très poreux, pH neutre ou acide ; éviter les substrats riches en calcaire.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Lumière vive mais filtrée, ou ombre d’après-midi ; à l’intérieur, lumière vive et un peu de soleil direct. Bronze en forte lumière, ce qui favorise la floraison et les épines.",
+   "multi": "Division ; semis direct après les gelées (germination en 7 à 14 jours à 21 à 27 °C au printemps) ; boutures en coupant un rameau.",
+   "plus": "Plante d’été, culture facile ; pousse et fleurit bien en pot, en serre froide ou en rocaille."
+  },
+  "synonymes": "Echinocactus paraguayensis K.Schum. ; Echinocactus denudatus var. paraguayensis Mundt ; Gymnocalycium denudatum var. paraguayense F.Haage ex Y.Itô",
+  "classement": "Espèce retenue. Pour certains auteurs, elle n’est pas distincte de G. fleischerianum ; le sillon sur les côtes entre les aréoles est le principal critère de séparation, peu fiable sur certaines plantes.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium paraguayense",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/17505/Gymnocalycium_paraguayense"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "pflanzii",
+  "auteur": "(Vaupel) Werderm. 1935",
+  "ex_genre": "",
+  "couleur": "#f5f3ea",
+  "badges": [
+   "Bolivie, Paraguay, Argentine",
+   "Fleurs blanches, gorge carmin"
+  ],
+  "resume": "Gymnocalycium solitaire ou formant lentement de petites touffes, aux épines raides recourbées vers l’arrière. Originaire du sud-est de la Bolivie, du nord-ouest du Paraguay et du nord de l’Argentine, il vit en bordure du Chaco sec. Ses fleurs blanches à gorge carmin s’ouvrent près du sommet.",
+  "botanique": [
+   [
+    "Port",
+    "Aplati-globuleux, 10 à 15 cm de diamètre (jusqu’à 25), environ 10 cm de haut, vert pâle à olive, pouvant tirer sur le pourpre orangé au plein soleil ; épiderme velouté"
+   ],
+   [
+    "Côtes",
+    "10 à 12, épaisses, divisées en tubercules polygonaux arrondis, sans menton, séparés par des sillons arqués"
+   ],
+   [
+    "Aréoles",
+    "Grandes, ovales, 10 × 14 mm, à laine crème-jaunâtre qui noircit avec le temps"
+   ],
+   [
+    "Épines",
+    "Radiales : (5–)7 à 9, jusqu’à 25 mm. Centrales : une ou deux, de même longueur ; raides, recourbées vers l’arrière, noirâtres à base brune puis gris-rosé à brun blanchâtre, à pointe noire"
+   ],
+   [
+    "Fleur",
+    "En entonnoir près du sommet, 45 à 50 mm de diamètre et de haut ; tépales externes blancs à nervure brun-vert, internes blancs à gorge carmin rosé ; style carmin"
+   ],
+   [
+    "Fruit",
+    "Globuleux, environ 2 cm de diamètre, rouge carmin à maturité, à pulpe rouge cerise intense"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie (Cochabamba, Chuquisaca, Potosí, Santa Cruz, Tarija), nord-ouest du Paraguay (Alto Paraguay, Boquerón) et nord de l’Argentine (Salta, Jujuy, Tucumán)",
+   "altitude": "500 à 2 500 m",
+   "milieu": "Sol sableux profond, riche, souvent à demi enterré ; zones ensoleillées rocheuses, pentes, sous-bois épineux et clairières du Chaco sec",
+   "points": [
+    [
+     -66.157,
+     -17.394
+    ],
+    [
+     -63.182,
+     -17.784
+    ],
+    [
+     -64.729,
+     -21.534
+    ],
+    [
+     -65.411,
+     -24.783
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résistante au gel si elle reste sèche, environ −12 °C pour de courtes périodes ; éviter le gel pour une culture sûre.",
+   "hiver": "Sec, à 0 °C minimum.",
+   "eau": "Arrosages modérés à abondants en été, sans excès (sensible à la pourriture).",
+   "sol": "Mélange cactus très poreux, à pH bas ; éviter les substrats calcaires, sinon la croissance s’arrête.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Supporte le grand soleil, mais préfère le soleil filtré ou l’ombre d’après-midi ; risque de brûlure ou de croissance freinée au soleil direct le plus fort de l’été.",
+   "multi": "Surtout par semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ; la greffe ne sert à rien.",
+   "plus": "Culture facile ; besoin de beaucoup de place pour les racines, rempotage tous les deux ans. Bien en pot, en serre froide ou en rocaille."
+  },
+  "synonymes": "Echinocactus pflanzii Vaupel",
+  "classement": "Espèce très variable, avec plusieurs variétés et sous-espèces controversées (dont argentinense, zegarrae et dorisiae).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium pflanzii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/18750/Gymnocalycium_pflanzii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "stenopleurum",
+  "auteur": "F.Ritter 1979",
+  "ex_genre": "",
+  "couleur": "#f5f3ea",
+  "badges": [
+   "Paraguay (Chaco)",
+   "Fleurs blanches"
+  ],
+  "resume": "Petit Gymnocalycium solitaire, au corps vert-gris à rouge brunâtre en bandes, qui produit en général de grandes fleurs blanches entièrement ouvertes. Présent à Cerro León (Boquerón, Paraguay), peut-être aussi dans la Bolivie voisine ; relativement commun, sans être abondant.",
+  "botanique": [
+   [
+    "Port",
+    "Aplati-globuleux à globuleux, vert-gris, jusqu’à 12 cm de haut ou plus, 6 à 12 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "8 à 14, arrondies"
+   ],
+   [
+    "Épines",
+    "Centrales généralement absentes. Radiales : 3 à 6, de 7 à 40 mm, en alêne, brun clair à foncé, un peu tordues"
+   ],
+   [
+    "Fleur",
+    "Blanche, 5 à 7 cm de long, parfois rose pâle à foncé"
+   ],
+   [
+    "Fruit",
+    "Gris-vert, jusqu’à 4 cm de long et 1 cm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Paraguay : Cerro León, département de Boquerón (Chaco sec), possiblement aussi en Bolivie voisine",
+   "altitude": "10 à 500 m",
+   "milieu": "Forêt xérophile du Chaco, sur sol argileux",
+   "points": []
+  },
+  "culture": {
+   "froid": "Assez résistante au gel si elle reste sèche, environ −10 °C ; éviter le gel pour une culture sûre.",
+   "hiver": "Sec, à 0 °C minimum.",
+   "eau": "Arrosages modérés à abondants en été, sans excès (sensible à la pourriture).",
+   "sol": "Mélange cactus très poreux, à pH bas ; éviter les substrats calcaires, sinon la croissance s’arrête.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Supporte le grand soleil, mais préfère le soleil filtré ou l’ombre d’après-midi. Brunit en forte lumière, ce qui favorise la floraison ; risque de brûlure au soleil le plus fort.",
+   "multi": "Semis seulement, les rejets sont rares ; germination en 7 à 14 jours à 21 à 27 °C au printemps.",
+   "plus": "Plante d’été, culture facile ; rempotage tous les deux ans."
+  },
+  "synonymes": "",
+  "classement": "Espèce retenue. Se distingue de G. mihanovichii par ses fleurs blanches entièrement ouvertes ; le complexe compte de nombreuses formes de transition.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium stenopleurum",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11931/Gymnocalycium_stenopleurum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

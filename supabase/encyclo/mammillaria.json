@@ -1680,5 +1680,312 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "painteri",
+  "auteur": "Rose ex Quehl 1917",
+  "ex_genre": "",
+  "couleur": "#eaeed2",
+  "badges": [
+   "Mexique central",
+   "Fleurs blanc verdâtre"
+  ],
+  "resume": "Petite Mammillaria globuleuse, presque cachée par ses épines, de la région de Querétaro. Elle fleurit facilement et ses épines centrales vont du rouge au brun foncé selon les formes.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleuse, vert foncé, environ 2 à 8 cm de haut ; une touffe se forme avec l’âge"
+   ],
+   [
+    "Tubercules",
+    "Coniques ou cylindriques, non serrés, aisselles en général sans poils raides, sans latex"
+   ],
+   [
+    "Épines",
+    "Radiales : environ 20, raides, blanches, couchées contre le corps. Centrales : 4 ou 5, parfois absentes, en alêne, dressées, rouge à brun foncé, une parfois crochue"
+   ],
+   [
+    "Fleur",
+    "Infundibuliforme peu profonde, 15 mm de long, blanc verdâtre à jaune pâle ; rarement rose ou magenta"
+   ],
+   [
+    "Fruit",
+    "Globuleux à ovoïde, vert à rouge vif"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Querétaro et régions voisines d’Hidalgo et de Guanajuato ; localité type à San Juan del Río",
+   "altitude": "1 800 à 2 240 m",
+   "milieu": "Zones sèches, parmi les arbustes, avec Stenocereus marginatus, Ferocactus latispinus et Agave salmiana",
+   "points": [
+    [
+     -99.996,
+     20.389
+    ],
+    [
+     -100.389,
+     20.589
+    ],
+    [
+     -101.257,
+     21.019
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Sensible au gel, moins si le sol reste sec ; environ −5 °C pour de courtes périodes.",
+   "hiver": "Sec et très aéré ; 5 à 8 °C minimum pendant le repos.",
+   "eau": "Régulier en été, sans excès ; sec en hiver.",
+   "sol": "Mélange cactus très poreux.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Soleil vif, soleil filtré ou ombre d’après-midi ; brûle si l’exposition directe dure trop longtemps. Brunit en forte lumière.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ; boutures plus rarement.",
+   "plus": "Excellente plante pour la culture en pot et en serre froide."
+  },
+  "synonymes": "Chilita painteri (Rose) Buxb. ; Ebnerella painteri (Rose) Buxb. ; Neomammillaria painteri (Rose) Britton & Rose",
+  "classement": "Espèce retenue. Pour certains auteurs, sous-espèce de Mammillaria crinita, parmi les formes à épines centrales rouges, brunes ou café.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria painteri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8862/Mammillaria_painteri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "duwei",
+  "auteur": "H.Rogozinski & P.J.Braun 1985",
+  "ex_genre": "",
+  "couleur": "#f4eec4",
+  "badges": [
+   "Guanajuato (Mexique)",
+   "Fleurs crème à jaune pâle"
+  ],
+  "resume": "Petite Mammillaria solitaire, qui forme parfois de petits coussinets, connue d’une seule localité au nord-est de la ville de Guanajuato. Ses épines blanches et duveteuses enveloppent étroitement le corps ; sa population, d’environ 500 individus, décline sous l’effet de la récolte et de l’aménagement.",
+  "botanique": [
+   [
+    "Port",
+    "Tête vert foncé, molle, 2 à 4 cm de haut pour 3,5 à 6 cm de diamètre"
+   ],
+   [
+    "Tubercules",
+    "Petits, claviformes, 4 à 5 mm de haut, aisselles laineuses et peu poilues"
+   ],
+   [
+    "Épines",
+    "Radiales : 28 à 36, fines, blanches, légèrement brunâtres à la base, 3,5 à 4 mm. Centrales : 0 à 2 (parfois 4), la plus longue jaunâtre, crochue, jusqu’à 8 mm"
+   ],
+   [
+    "Fleur",
+    "Infundibuliforme, peu enfoncée, jaune crème à jaune clair, environ 20 mm ; printemps à début d’été"
+   ],
+   [
+    "Fruit",
+    "Allongé, rouge clair à rouge"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : une seule localité au nord-est de Guanajuato",
+   "altitude": "1 800 à 2 000 m",
+   "milieu": "Roches volcaniques, dans une brousse xérophile",
+   "points": []
+  },
+  "culture": {
+   "froid": "Sensible au gel, moins si le sol est sec ; environ −5 °C brièvement.",
+   "hiver": "Sec, dans un endroit très sec et aéré ; 5 à 8 °C minimum pendant le repos.",
+   "eau": "Régulier en été, sans excès ; sec en hiver.",
+   "sol": "Mélange cactus très poreux.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Soleil vif, soleil filtré ou ombre d’après-midi ; se bronze en forte lumière, ce qui favorise la floraison ; brûle si l’exposition directe est trop longue.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ; boutures plus rarement.",
+   "plus": "Culture moins facile que celle de la plupart des mammillaires, plus exigeante sur le substrat."
+  },
+  "synonymes": "Mammillaria nana subs. duwei (Rogoz. & P.J.Braun) Pilbeam ; Mammillaria trichacantha subs. duwei (Rogoz. & P.J.Braun) Mottram",
+  "classement": "Espèce retenue. Pour certains auteurs, synonyme de Mammillaria crinita ; pour d’autres, sous-espèce de M. nana.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria duwei",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8895/Mammillaria_duwei"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "deherdtiana",
+  "auteur": "Farwig 1969",
+  "ex_genre": "",
+  "couleur": "#b5336e",
+  "badges": [
+   "Oaxaca (Mexique)",
+   "Fleurs rose violet"
+  ],
+  "resume": "Petite Mammillaria globuleuse et solitaire des hautes montagnes d’Oaxaca, aux grandes fleurs rose violet largement ouvertes en été. Sa croissance est lente et sa culture à racines propres est délicate.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleuse déprimée, 2 à 5 cm de haut pour 4,5 à 5 cm de diamètre ; racines fibreuses épaissies, sans racine pivotante tubéreuse"
+   ],
+   [
+    "Tubercules",
+    "Coniques, jusqu’à 19 mm, vert foncé, en 8 et 13 spirales ; aisselles légèrement laineuses ou nues"
+   ],
+   [
+    "Épines",
+    "Centrales : 1 à 6 (parfois absentes), fines, brun-rouge à jaunes, 3 à 7 mm. Radiales : 20 à 36, fines, jaunes puis blanc brillant, 3 à 6 (–20) mm"
+   ],
+   [
+    "Fleur",
+    "Longue, en entonnoir, rose violet vif, jusqu’à 50 mm de diamètre ; anthères jaune d’œuf ; été"
+   ],
+   [
+    "Fruit",
+    "Globuleux, 3 à 4 mm, à moitié enfoncé dans la tige"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : sud-ouest, Oaxaca, entre Nejapa, Juquila, les Mixes et Lachiguiri",
+   "altitude": "2 000 à 2 300 m",
+   "milieu": "Sols rocheux nus, dans une pinède ouverte, souvent dans des coussins de mousse humide sur de gros rochers exposés",
+   "points": [
+    [
+     -96.03,
+     16.63
+    ],
+    [
+     -97.29,
+     16.23
+    ],
+    [
+     -95.62,
+     16.58
+    ],
+    [
+     -96.0,
+     17.05
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C si la plante est bien sèche ; pour une culture sûre, éviter le gel.",
+   "hiver": "Sec en hiver, surtout si la nuit descend sous 10 °C ; 5 °C minimum conseillé.",
+   "eau": "Modérée et très prudente, surtout après l’empotage : les adultes pourrissent facilement. Moins d’eau dans les grands pots.",
+   "sol": "Mélange cactus sableux et graveleux, plus riche en matière organique (sphaigne, terreau de feuilles ou écorce de pin fine) ; pot peu profond, bien drainé.",
+   "engrais": "Une fois pendant la croissance, à demi-dose ; peu d’engrais pour éviter un excès de végétation.",
+   "expo": "Beaucoup de soleil ; un manque de lumière donne une croissance pauvre et une forme irrégulière.",
+   "multi": "Semis difficiles, à faible taux de réussite, au printemps.",
+   "plus": "Croissance lente ; peut rester plusieurs années dans le même pot. Plante difficile à cultiver sur ses propres racines, plus facile greffée sur un porte-greffe rustique."
+  },
+  "synonymes": "Bartschella deherdtiana (Farwig) Doweld",
+  "classement": "Espèce retenue, avec une sous-espèce dodsonii (Bravo) D.R.Hunt aux limites floues avec le type ; le type a davantage d’épines.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria deherdtiana",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5387/Mammillaria_deherdtiana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "wrightii",
+  "auteur": "Engelm. 1856",
+  "ex_genre": "",
+  "couleur": "#a63d7e",
+  "badges": [
+   "Nouveau-Mexique, Sonora, Chihuahua",
+   "Fleurs magenta"
+  ],
+  "resume": "Petite Mammillaria simple, au corps tendre couvert d’épines blanches serrées. Ses grosses fleurs rose pourpre à magenta apparaissent en fin d’été, suivies de gros fruits agréables au goût.",
+  "botanique": [
+   [
+    "Port",
+    "Simple, en général sans ramification ; globuleuse déprimée à cylindrique courte, vert foncé, 3 à 8 cm de diamètre, 4 à 8 cm de haut quand elle est gonflée ; en sécheresse, la tige s’aplatit et se rétracte au ras du sol"
+   ],
+   [
+    "Tubercules",
+    "Cylindriques, flasques, sans latex, jusqu’à 12 mm, aisselles nues"
+   ],
+   [
+    "Épines",
+    "Radiales : 8 à 15, étalées, aciculaires, 5 à 10 mm, couchées contre le corps, blanches à pointe sombre ou brunâtres sur toute leur longueur. Centrales : 2 à 3 (parfois 1 à 4 ou plus), plus raides, rouge-brun, noires ou noir et blanc, dont 2 ou 3 crochues au sommet, (6–)12 à 14 (–20) mm"
+   ],
+   [
+    "Fleur",
+    "Grande pour une Mammillaria, 2,5 à 4 cm de long et 2,5 à 7,5 cm de diamètre, rose pourpre à magenta (rarement blanche) ; tépales internes pourpre vif ; anthères jaune vif"
+   ],
+   [
+    "Fruit",
+    "Globuleux ou ovoïde, 1,3 à 2 cm, vert ou pourpre terne, très juteux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nouveau-Mexique (États-Unis), Sonora et Chihuahua (Mexique) ; localité type : Anton Chico, à l’est de Santa Fe ; se trouve aussi dans les Franklin Mountains",
+   "altitude": "1 000 à 2 200 m",
+   "milieu": "Terrains graveleux ou sableux, collines et plaines, prairies désertiques jusqu’aux zones à pins pignons et genévriers ; souvent parmi les graminées",
+   "points": [
+    [
+     -105.15,
+     35.2
+    ],
+    [
+     -106.4,
+     34.6
+    ],
+    [
+     -106.5,
+     31.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez résistante au gel si elle reste sèche, environ −5 °C ; la résistance varie beaucoup selon les clones.",
+   "hiver": "Au sec, avec une bonne circulation d’air ; pas d’humidité atmosphérique élevée au repos ; 5 °C minimum.",
+   "eau": "Régulier en été, sans excès : les racines succulentes se perdent dans les pots qui restent humides. Trop d’eau et d’ombre la font gonfler et pousser de manière désordonnée.",
+   "sol": "Mélange cactus très poreux, peu de matière organique (tourbe, humus) ; rempotage tous les 2 à 3 ans ou plus tôt si les racines sont à l’étroit ; pot plutôt petit, car elle pourrit facilement.",
+   "engrais": "En saison de croissance, engrais riche en potasse et en phosphore, pauvre en azote.",
+   "expo": "Plein soleil à ombre légère ; une lumière forte est nécessaire pour fleurir et pour les épines. Peut brûler si on la sort trop vite de l’ombre au plein soleil.",
+   "multi": "Semis direct après les dernières gelées (germination en 7 à 14 jours à 21 à 27 °C au printemps) ; repiquage une fois bien enracinés.",
+   "plus": "Croissance lente ; culture en pot ou en serre froide. Au Mexique, les épines crochues servaient d’hameçons."
+  },
+  "synonymes": "Cactus wrightii (Engelm.) Kuntze ; Chilita wrightii (Engelm.) Orcutt ; Cochemiea wrightii (Engelm.) Doweld ; Ebnerella wrightii (Engelm.) Buxb. ; Neomammillaria wrightii (Engelm.) Britton & Rose",
+  "classement": "Espèce retenue, avec une sous-espèce wilcoxii (Toumey ex K.Schum.) D.R.Hunt.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mammillaria wrightii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9411/Mammillaria_wrightii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
