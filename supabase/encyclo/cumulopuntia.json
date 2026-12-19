@@ -1,0 +1,87 @@
+[
+ {
+  "genre": "Cumulopuntia",
+  "nom": "boliviana",
+  "auteur": "(Salm-Dyck) F.Ritter 1980",
+  "ex_genre": "",
+  "couleur": "#f2d13b",
+  "badges": [
+   "Andes méridionales",
+   "Fleurs jaunes"
+  ],
+  "resume": "Cactus en coussin des hautes Andes, de 2 000 à 4 400 m, qui forme de grandes buttes jusqu’à 100 cm de diamètre, couvertes d’épines brun doré. En culture, il se montre un peu délicat et fleurit rarement.",
+  "botanique": [
+   [
+    "Port",
+    "Formant de grands monticules jusqu’à 100 cm de diamètre ; articles allongés à ovoïdes, vert clair, de 3,5 à 7 cm de long pour 3,5 à 4 cm de diamètre"
+   ],
+   [
+    "Aréoles",
+    "Environ 15, près du sommet des articles, arrondies, d’environ 4 mm, à glochides brun-jaune ; les aréoles basales sont sans épines"
+   ],
+   [
+    "Épines",
+    "1 à 10 (ou plus), seulement sur les aréoles supérieures, dressées ou un peu étalées, jaune à brun-rougeâtre, puis grises à noires avec l’âge"
+   ],
+   [
+    "Fleur",
+    "Jaune (rarement orange, rose ou rouge), de 4 à 5,5 cm de long pour 5 à 6 cm de diamètre ; étamines sensibles"
+   ],
+   [
+    "Fruit",
+    "Presque sphérique et tronqué, vert à jaune, presque sans épines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Andes méridionales : sud du Pérou (Puno, Tacna, Moquegua, Arequipa), altiplano bolivien, nord du Chili (Arica et Parinacota, Tarapacá, Antofagasta), jusqu’en Argentine (Jujuy, Salta, Catamarca, La Rioja, San Juan)",
+   "altitude": "2 000 à 4 400 m",
+   "milieu": "Sols sableux, plats ou en pente exposée au nord, où la sécheresse dure 3 à 5 mois ; jamais sur les rochers",
+   "points": [
+    [
+     -71.54,
+     -16.41
+    ],
+    [
+     -68.2,
+     -22.91
+    ],
+    [
+     -65.41,
+     -24.79
+    ],
+    [
+     -65.78,
+     -28.47
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à −8 °C et supporte une couverture de neige occasionnelle, jusqu’à deux semaines par an.",
+   "hiver": "Au sec et frais ; la sécheresse stimule la floraison, et un premier arrosage est donné quand les boutons commencent à se former.",
+   "eau": "Arrosée et nourrie pendant la période de végétation, d’avril à mi-septembre.",
+   "sol": "Compost très drainant, à forte teneur minérale ; pots plus profonds pour accueillir la grosse racine pivotante ; rempotage tous les deux ans.",
+   "expo": "Endroit très aéré et très ensoleillé ; ne supporte pas la chaleur stagnante.",
+   "multi": "Boutures après quelques semaines de dessiccation ; semis : enveloppe très dure, à faire tremper 24 h puis à scarifier ; germination en 5 à 6 jours.",
+   "plus": [
+    "Cultivée en serre, car l’humidité du nord de l’Europe et de l’Amérique, avec une faible intensité lumineuse, donne des plantes moins compactes.",
+    "En culture, elle développe peu d’épines et fleurit rarement."
+   ]
+  },
+  "synonymes": "Austrocylindropuntia boliviana (Salm-Dyck) G.D.Rowley ; Maihueniopsis boliviana (Salm-Dyck) R.Kiesling ; Opuntia boliviana Salm-Dyck ; Tephrocactus bolivianus (Salm-Dyck) Backeb.",
+  "classement": "Espèce retenue, avec trois sous-espèces : dactylifera, echinacea et ignescens. Pour certains auteurs, ce complexe ne forme qu’une seule espèce.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Cumulopuntia boliviana",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4047/Cumulopuntia_boliviana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -795,5 +795,169 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Coryphantha",
+  "nom": "ottonis",
+  "auteur": "(Pfeiff.) Lem. 1868",
+  "ex_genre": "",
+  "couleur": "#d9d9d9",
+  "badges": [
+   "Centre du Mexique",
+   "Couleurs de fleurs variables"
+  ],
+  "resume": "Coryphantha sphérique et solitaire, à tubercules sillonnés, du centre du Mexique. Ses fleurs de 4 à 5 cm, blanches, jaunes, rose pâle ou rose vif, apparaissent en abondance du printemps à l’automne.",
+  "botanique": [
+   [
+    "Port",
+    "Simple, globuleux à cylindrique court en vieillissant, 12 cm de haut au plus, 4 à 8 cm de diamètre ; vert foncé brillant à vert glauque ou gris-vert"
+   ],
+   [
+    "Tubercules",
+    "Émoussés et coniques, tendres, en séries de 5 et de 8, de 10 à 15 mm de long pour 18 mm de large, à sillon complet ; aisselles des tubercules florifères densément laineuses, à glandes rouges"
+   ],
+   [
+    "Épines",
+    "Radiales : 8 à 12, rayonnantes, plaquées contre la tige, jaunes à rougeâtres, à pointe brune puis grise, de 8 à 12 mm ; centrales : 1 à 4, grises, jaunâtres ou rougeâtres, de 15 à 20 mm, parfois crochues sur les jeunes plantes"
+   ],
+   [
+    "Fleur",
+    "Blanche, jaune, rose pâle ou rose vif, de 4 à 5 cm de long pour 4 à 6,5 cm de diamètre ; filets jaunes, anthères jaune safran"
+   ],
+   [
+    "Fruit",
+    "Petit, arrondi, jusqu’à 15 mm de long, vert et juteux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre du Mexique : Zacatecas, San Luis Potosí, Aguascalientes, Puebla, Tlaxcala, Hidalgo, Querétaro, Guanajuato, Jalisco, État de Mexico et Durango ; localité type à Mineral del Monte",
+   "altitude": "",
+   "milieu": "Champs de lave plats, parmi des roches plus rugueuses, parfois abrités entre les buissons",
+   "points": [
+    [
+     -98.67,
+     20.14
+    ],
+    [
+     -100.98,
+     22.15
+    ],
+    [
+     -102.58,
+     22.77
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Température hivernale minimale recommandée 5 °C ; une plante gardée bien sèche supporte environ −5 °C, mais mieux vaut éviter le gel.",
+   "hiver": "Au sec, surtout quand la nuit descend sous 10 °C.",
+   "eau": "Arrosage modéré et très prudent ; les adultes pourrissent facilement, surtout après la plantation ; moins d’eau dans les grands pots.",
+   "sol": "Substrat cactus sableux et graveleux, ouvert ; pot peu profond et bien drainé, car les racines sont fibreuses.",
+   "engrais": "Une fois pendant la croissance, avec un engrais pour cactus riche en potasse et faible en azote, à demi-dose.",
+   "expo": "Beaucoup de soleil ; un éclairage insuffisant donne une croissance pauvre et une forme irrégulière.",
+   "multi": "Semis au printemps, en substrat sableux fin recouvert de gravier, sous verre 1 à 2 semaines, puis sous ombrage léger et brumisation.",
+   "plus": [
+    "Espèce de croissance estivale, de culture facile mais lente.",
+    "Très bonne aération indispensable : presque tous les problèmes viennent d’un excès d’eau ou d’une aération insuffisante.",
+    "Peut se cultiver en plein air sur buttes surélevées ou terrasses, à l’abri de la pluie d’hiver.",
+    "Acariens et cochenilles farineuses à surveiller ; cochenilles écailles, thrips et pucerons rarement gênants."
+   ]
+  },
+  "synonymes": "Aulacothele ottonis (Pfeiff.) Monv. ; Cactus ottonis Kuntze ; Mammillaria ottonis Pfeiff.",
+  "classement": "Espèce retenue. Pour la plupart des auteurs, ce taxon regroupe plusieurs formes difficiles à séparer, la transition entre elles étant continue.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Coryphantha ottonis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/735/Coryphantha_ottonis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Coryphantha",
+  "nom": "pallida",
+  "auteur": "Britton & Rose 1923",
+  "ex_genre": "",
+  "couleur": "#f5f0a0",
+  "badges": [
+   "Puebla et Oaxaca",
+   "Fleurs jaune citron pâle"
+  ],
+  "resume": "Coryphantha sphérique, solitaire ou en groupes, endémique de la vallée de Tehuacán-Cuicatlán (Puebla et Oaxaca). Ses grandes fleurs jaune citron pâle, souvent de 6 à 7 cm, apparaissent régulièrement.",
+  "botanique": [
+   [
+    "Port",
+    "Lent, globuleux, solitaire ou formant des groupes d’une dizaine de tiges ou plus ; tiges de 8 à 12 cm de diamètre, vert-gris glauque"
+   ],
+   [
+    "Tubercules",
+    "Serrés, courts et épais, à base losangique, en 13 rangées, jusqu’à 10 mm ; aisselles d’abord laineuses, puis nues"
+   ],
+   [
+    "Épines",
+    "Centrales : en général 3 (parfois davantage), jusqu’à 15 mm, noires ou blanchâtres à pointe noire, parfois entièrement noires ; radiales : 20 ou plus, légèrement courbées, blanches, plaquées contre la tige"
+   ],
+   [
+    "Fleur",
+    "Jaune citron pâle, de 6 à 7 cm de long et de diamètre ; étamines rouge foncé, nombreuses ; style jaune"
+   ],
+   [
+    "Fruit",
+    "Brun verdâtre, jusqu’à 20 mm de long"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Endémique du Mexique : Puebla et Oaxaca, dans la vallée de Tehuacán-Cuicatlán",
+   "altitude": "1 000 à 2 450 m",
+   "milieu": "Forêt tropicale caducifoliée basse et brousse xérophile, sur les pentes et collines, sur gravier calcaire alluvial",
+   "points": [
+    [
+     -97.39,
+     18.46
+    ],
+    [
+     -96.96,
+     17.79
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Environ −5 °C si la plante reste bien sèche ; température hivernale minimale recommandée 5 °C ; éviter le gel pour une culture sûre.",
+   "hiver": "Sec en hiver, surtout quand la nuit descend sous 10 °C.",
+   "eau": "Arrosage modéré ; les adultes pourrissent et meurent facilement, surtout après la plantation ; moins d’eau dans les grands pots.",
+   "sol": "Compost cactus ouvert, sablo-graveleux ; pot peu profond et bien drainé, car les racines sont fibreuses.",
+   "engrais": "Une fois pendant la croissance, avec un engrais pour cactus riche en potasse et faible en azote, à demi-dose.",
+   "expo": "Beaucoup de soleil ; un manque de lumière donne une croissance pauvre et une forme irrégulière.",
+   "multi": "Semis au printemps, en substrat sableux fin recouvert de gravier, sous verre 1 à 2 semaines, puis sous ombrage léger et brumisation pendant deux semaines.",
+   "plus": [
+    "Sans problème particulier en culture ; croissance lente, 8 à 12 ans pour atteindre son aspect typique.",
+    "Très bonne aération indispensable : presque tous les problèmes viennent d’un excès d’eau ou d’une aération insuffisante.",
+    "Peut se cultiver en plein air sur buttes surélevées ou terrasses, à l’abri de la pluie d’hiver.",
+    "Acariens et cochenilles farineuses à surveiller."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Deux sous-espèces reconnues, dont calipensis à l’est de l’aire. Pour certains auteurs, C. pseudoradians est indiscernable de C. pallida.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Coryphantha pallida",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10262/Coryphantha_pallida"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

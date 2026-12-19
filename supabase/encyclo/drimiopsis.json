@@ -1,0 +1,153 @@
+[
+ {
+  "genre": "Drimiopsis",
+  "nom": "maculata",
+  "auteur": "Lindl. & Paxton 1851",
+  "ex_genre": "",
+  "couleur": "#e9efd9",
+  "badges": [
+   "Afrique du Sud, Tanzanie",
+   "Feuilles tachetées"
+  ],
+  "resume": "Bulbe robuste d’Afrique du Sud, à feuilles fortement tachetées, qui s’étale rapidement en touffes. Au printemps, une hampe de 30 cm porte de petites clochettes vert pâle à blanc cassé.",
+  "botanique": [
+   [
+    "Port",
+    "Plante vivace géophyte caduque, bulbes qui se multiplient en surface ; jusqu’à 30 (–35) cm de haut, touffes de 30 cm de large ou plus"
+   ],
+   [
+    "Bulbes",
+    "Globuleux et charnus, presque à la surface du sol, d’environ 2,5 cm de diamètre, à écailles visibles"
+   ],
+   [
+    "Feuilles",
+    "3 à 6, à limbe mince et un peu charnu, triangulaire à cordé-ovale, de 7,5 à 12 cm de long pour environ 4,5 cm de large ; vert moyen, fortement tachetées de vert sombre translucide ou de brun pourpre presque noir ; pétiole de 2,5 à 15 cm"
+   ],
+   [
+    "Fleur",
+    "Petites, en grappe dense de 2,5 à 5 cm sur une hampe dépassant le feuillage de 30 cm au plus ; blanc vif en bouton, puis vert pâle, gris-vert, jaunâtre ou crème ; périanthe de 4 mm"
+   ],
+   [
+    "Floraison",
+    "Printemps (de fin avril à mai en Europe)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud (Gauteng, KwaZulu-Natal, Mpumalanga), Eswatini (Swaziland) et Tanzanie (district de Mpwapwa, à Kongwa) ; signalée en culture aux îles Canaries",
+   "altitude": "25 à 1 340 m",
+   "milieu": "Zones semi-arides, prairies de vallée sur argile sableuse brune ; lisières de forêt, berges ombragées, près de la côte",
+   "points": [
+    [
+     31.02,
+     -29.86
+    ],
+    [
+     28.05,
+     -26.2
+    ],
+    [
+     36.43,
+     -6.19
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte un léger gel, mais pas un gel fort ; à garder hors gel en intérieur, ou dehors s’il n’y a aucun risque de gel.",
+   "hiver": "Caduque : les feuilles disparaissent en hiver, la plante est en repos.",
+   "eau": "Pendant la croissance estivale, besoin d’eau bien supérieur à celui de la plupart des succulentes ; laisser sécher complètement entre deux arrosages.",
+   "sol": "Bien drainé ; s’adapte à un terreau cactus ou à un terreau ordinaire, mais un mélange organique riche (2:1 à 1:1) convient très bien ; n’aime pas les pieds mouillés.",
+   "expo": "Ombre légère à soleil partiel, quelques heures de soleil sans problème ; s’adapte à l’ombre profonde ; un peu d’ombre donne les plus belles couleurs au feuillage.",
+   "engrais": "Mensuel pendant la croissance, à 50 % de la dose, avec un engrais soluble pour plantes d’intérieur.",
+   "multi": "Division des bulbes, très facile, ou semis ; les touffes se divisent tous les quelques ans.",
+   "plus": [
+    "Plante peu exigeante, couvre-sol apprécié sous les arbres, en rocaille ou en pot.",
+    "Tolère la chaleur et la sécheresse ; les bulbes doivent rester au-dessus du sol.",
+    "Un humus riche la fait multiplier très vite.",
+    "Les limaces et escargots l’attaquent moins que les hostas."
+   ]
+  },
+  "synonymes": "Ledebouria petiolata J.C.Manning & Goldblatt",
+  "classement": "Très proche de Ledebouria par le port et les fleurs ; s’en distingue par des feuilles à limbe plus large, qui disparaissent davantage en hiver.",
+  "sources": [
+   {
+    "t": "LLIFLE – Drimiopsis maculata",
+    "u": "https://www.llifle.com/Encyclopedia/BULBS/Family/Hyacinthaceae/27240/Drimiopsis_maculata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Drimiopsis",
+  "nom": "atropurpurea",
+  "auteur": "N.E.Br. 1921",
+  "ex_genre": "",
+  "couleur": "#4a1d4f",
+  "badges": [
+   "Afrique du Sud",
+   "Fleurs pourpre foncé"
+  ],
+  "resume": "Bulbe d’Afrique du Sud, qui pousse dans les prairies rocheuses de Gauteng, du KwaZulu-Natal et du Mpumalanga. Ses fleurs pourpre foncé le distinguent des autres espèces du genre.",
+  "botanique": [
+   [
+    "Feuilles",
+    "Souvent solitaires ; pétiole de 7 à 12 cm ; limbe de 9 à 15 cm de long pour 5 à 7 cm de large, ovale allongé, base légèrement cordée, apex aigu ; face supérieure glabre, face inférieure pubescente"
+   ],
+   [
+    "Hampe",
+    "De 18 à 30 cm, assez grêle, de 1 à 2 mm de diamètre, pubescente"
+   ],
+   [
+    "Fleur",
+    "Grappe de 2,5 à 7 cm, dense, sans bractées ; périanthe campanulé, glabre, pourpre foncé, de 3 à 5 mm de long ; étamines incluses, anthères jaune pâle"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Gauteng, KwaZulu-Natal et Mpumalanga, dans les prairies rocheuses sur argiles peu profondes et sur les collines de norite",
+   "altitude": "",
+   "milieu": "Prairies rocheuses de hautes herbes, sur argiles peu profondes, mi-pentes et crêtes de collines ondulées de norite",
+   "points": [
+    [
+     28.05,
+     -26.2
+    ],
+    [
+     31.02,
+     -29.86
+    ],
+    [
+     30.98,
+     -25.47
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte un léger gel, mais pas un gel fort ; à garder hors gel en intérieur, ou dehors s’il n’y a aucun risque de gel.",
+   "hiver": "Caduque en hiver.",
+   "eau": "En période de croissance estivale, besoin d’eau bien supérieur à celui de la plupart des succulentes ; laisser sécher complètement entre deux arrosages.",
+   "sol": "Bien drainé ; s’adapte à un terreau cactus ou ordinaire ; un mélange organique riche (2:1 à 1:1) convient très bien ; n’aime pas les pieds mouillés.",
+   "expo": "Ombre légère à soleil partiel ; s’adapte à l’ombre profonde ; un peu d’ombre donne les plus belles couleurs au feuillage.",
+   "engrais": "Mensuel pendant la croissance, à 50 % de la dose, avec un engrais soluble pour plantes d’intérieur.",
+   "multi": "Division des bulbes ou semis ; les touffes se divisent tous les quelques ans.",
+   "plus": [
+    "Plante facile et peu exigeante ; couvre-sol excellent sous les arbres, en rocaille ou en pot.",
+    "Tolère la chaleur et la sécheresse ; les bulbes doivent rester au-dessus du sol.",
+    "Les limaces et escargots l’attaquent moins que les hostas."
+   ]
+  },
+  "synonymes": "Drimiopsis purpurea ; Ledebouria atropurpurea (N.E.Br.) J.C.Manning & Goldblatt",
+  "classement": "Pour certains auteurs, ce taxon est placé dans le genre Ledebouria.",
+  "sources": [
+   {
+    "t": "LLIFLE – Drimiopsis atropurpurea",
+    "u": "https://www.llifle.com/Encyclopedia/BULBS/Family/Hyacinthaceae/33646/Drimiopsis_atropurpurea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
