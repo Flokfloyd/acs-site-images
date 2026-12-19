@@ -895,5 +895,414 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "barthelowanus",
+  "auteur": "Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#c8a2c8",
+  "badges": [
+   "Basse-Californie du Sud",
+   "Fleur lavande"
+  ],
+  "resume": "Échinocéreus très épineux, à tiges groupées en grands coussins, connu de deux localités seulement dans la région de Magdalena (Basse-Californie du Sud) et sur les îles voisines. Ses fleurs lavande, en entonnoir, sont petites. C'est une plante difficile à cultiver, aux racines fragiles.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges cylindriques de 10 à 20 (30) cm de long pour 3,5 à 5 cm de diamètre ; coussins atteignant 80 cm de large"
+   ],
+   [
+    "Côtes",
+    "8 à 10, un peu tuberculées vers le bas, entièrement masquées par les épines"
+   ],
+   [
+    "Épines",
+    "Nombreuses, aciculaires ; centrales 5 à 9, droites, jusqu'à 7 cm ; radiales jusqu'à 18, de 1 à 2 cm ; rosées à rouges quand jeunes, puis blanches à jaunes à pointes brunes ou noirâtres"
+   ],
+   [
+    "Fleur",
+    "En entonnoir large, lavande, 10 à 50 mm de long pour moins de 6 cm de diamètre ; naît du sommet des tiges jusqu'à leur base"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Basse-Californie du Sud (Mexique) : région de Magdalena, îles Magdalena et Margarita",
+   "altitude": "10 à 300 m",
+   "milieu": "Collines rocheuses basses et sables des lits de torrent près de la côte, en matorral xérophile",
+   "points": [
+    [
+     -112.1,
+     24.6
+    ],
+    [
+     -112.0,
+     24.4
+    ],
+    [
+     -112.1,
+     24.2
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à −5 °C pour de courtes périodes si le sol est très sec.",
+   "hiver": "Hiver sans problème entre 5 et 15 °C, avec beaucoup de lumière ; sec dès la baisse de température en octobre, puis sec tout l'hiver.",
+   "eau": "Modéré pendant la saison de croissance, plus fréquent en été si le temps est ensoleillé ; laisser sécher complètement entre deux arrosages.",
+   "sol": "Substrat pour cactées, lâche et bien drainant.",
+   "engrais": "Engrais liquide riche en potasse, occasionnellement, pendant la croissance.",
+   "expo": "Ombrage léger quand la plante est jeune, plein soleil ensuite. Le soleil vif fait bronzer la plante et favorise la production d'épines.",
+   "multi": "Boutures (laisser sécher les coupes avant de planter) ; semis, germination en 14 à 28 jours à 20 °C.",
+   "plus": [
+    "Culture difficile : système racinaire fragile, sujet à la pourriture.",
+    "Sensible aux cochenilles et aux acariens."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Espèce distincte, proche d'Echinocereus brandegeei, dont elle se distingue par des épines plus longues et plus entrelacées.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus barthelowanus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/21867/Echinocereus_barthelowanus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "cinerascens",
+  "auteur": "(DC.) Lem. 1868",
+  "ex_genre": "",
+  "couleur": "#d6518a",
+  "badges": [
+   "Mexique central",
+   "Fleur rose à pourpre"
+  ],
+  "resume": "Échinocéreus très variable du Mexique central, qui forme des touffes de tiges semi-dressées à couchées. Ses grandes fleurs rose à pourpre, à gorge plus pâle, sont suivies de fruits comestibles. C'est une espèce répandue, facile à cultiver et souvent cultivée pour ses fleurs.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes de 6 à 12 dm de large, tiges semi-dressées à ascendantes de 10 à 30 cm de haut (rarement 60 cm)"
+   ],
+   [
+    "Tiges",
+    "Vert pâle, cylindriques, (1,5–)4 à 10 (–12) cm de diamètre ; rougissent au soleil ou au froid"
+   ],
+   [
+    "Côtes",
+    "5 à 8 (–12), obtuses et saillantes"
+   ],
+   [
+    "Épines",
+    "7 à 16 blanches ou pâles, droites, rugueuses, de 1,5 à 2 cm ; centrales 1 à 4 (–6), surtout 2 à 4,5 cm ; radiales 7 à 10, de 1 à 5,5 cm"
+   ],
+   [
+    "Fleur",
+    "Grande, largement en entonnoir, 6 à 8 cm de long et jusqu'à 12 cm de diamètre, rose à pourpre, à gorge jaune pâle, crème ou verdâtre ; tube très court"
+   ],
+   [
+    "Fruit",
+    "Presque sphérique, verdâtre et épineux, de 2 à 3 cm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique central : Hidalgo, Mexico, Guanajuato, Querétaro, San Luis Potosí et Zacatecas",
+   "altitude": "2000 à 2600 m",
+   "milieu": "Scrub épineux à Prosopis (mesquite) et fourrés xérophiles",
+   "points": [
+    [
+     -99.22,
+     20.48
+    ],
+    [
+     -100.39,
+     20.59
+    ],
+    [
+     -101.0,
+     22.15
+    ],
+    [
+     -102.58,
+     22.77
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −5 °C pour de courtes périodes si la plante est tenue au sec avant et pendant le froid.",
+   "hiver": "Repos frais et sec en hiver, nécessaire pour une floraison abondante ; sans ce repos, peu de boutons.",
+   "eau": "Arrosages modérés à abondants de mars à octobre, sans excès (sujet à la pourriture) ; sec en hiver.",
+   "sol": "Substrat cactée très poreux, à pH bas ; éviter les substrats riches en calcaire.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Supporte le soleil très vif ; apprécie la lumière filtrée ou l'ombre de l'après-midi aux heures les plus chaudes de l'été. Le soleil vif fait rougir la plante et favorise floraison et épines.",
+   "multi": "Boutures de tiges en été (laisser sécher quelques jours avant de rempoter) ; semis également.",
+   "plus": [
+    "Croissance rapide, floraison facile.",
+    "Les tiges peuvent violacer et se ramollir en hiver, puis reprennent au printemps."
+   ]
+  },
+  "synonymes": "Cereus cinerascens DC.",
+  "classement": "Trois sous-espèces sont reconnues : ehrenbergii, septentrionalis et tulensis.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus cinerascens",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/7775/Echinocereus_cinerascens"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "maritimus",
+  "auteur": "(M.E.Jones) K.Schum. 1897",
+  "ex_genre": "",
+  "couleur": "#f2d43a",
+  "badges": [
+   "Basse-Californie",
+   "Fleur jaune"
+  ],
+  "resume": "Échinocéreus endémique de la côte ouest de la Basse-Californie et d'îles voisines, qui forme des colonies de tiges cylindriques. Ses fleurs jaune vif s'ouvrent du printemps à l'automne. L'espèce est menacée par l'urbanisation côtière.",
+  "botanique": [
+   [
+    "Port",
+    "Très ramifié, en coussins formant des colonies de tiges cylindriques de 30 (–40) cm de haut et 0,6 à 2 m de large"
+   ],
+   [
+    "Tiges",
+    "Globuleuses à cylindriques, vert clair à foncé, de 5 à 16 (–30) cm de haut pour 2,5 à 7 cm de diamètre ; 8 à 10 côtes aiguës"
+   ],
+   [
+    "Épines",
+    "Rouge vif quand jeunes, puis jaune sale ou corne en grisant ; centrales 4 ou plus, robustes, aplaties, de 2,5 à 6 cm ; radiales 7 à 10, de 1,5 à 5 cm"
+   ],
+   [
+    "Fleur",
+    "Petite, en entonnoir, jaune clair à vif, de 3 à 4 (–6) cm de long et de diamètre ; souvent peu ouverte, les épines s'entremêlent"
+   ],
+   [
+    "Fruit",
+    "Globuleux, vert puis rouge, épineux, d'environ 3 cm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Basse-Californie (Mexique) : côte ouest et îles voisines",
+   "altitude": "0 à 50 m",
+   "milieu": "Dunes littorales sableuses et rochers proches de la côte, en désert arbustif",
+   "points": [
+    [
+     -116.6,
+     31.87
+    ],
+    [
+     -115.2,
+     27.9
+    ],
+    [
+     -115.2,
+     28.1
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Ne supporte qu'un gel léger occasionnel, au-dessus de −2 °C.",
+   "hiver": "Demande des hivers chauds ; absolument sec en hiver.",
+   "eau": "Sensible à l'excès d'eau (sujet à la pourriture).",
+   "sol": "Bon drainage indispensable.",
+   "engrais": "Engrais liquide à demi-dose en été.",
+   "expo": "Plein soleil.",
+   "multi": "Semis ou boutures, si disponibles."
+  },
+  "synonymes": "Cereus maritimus M.E.Jones",
+  "classement": "Une sous-espèce hancockii, plus robuste et très armée, est reconnue.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus maritimus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8323/Echinocereus_maritimus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "nicholii",
+  "auteur": "(L.D.Benson) B.D.Parfitt 1987",
+  "ex_genre": "",
+  "couleur": "#e8b4c8",
+  "badges": [
+   "Arizona – Sonora",
+   "Fleur rose pâle"
+  ],
+  "resume": "Grand échinocéreus robuste d'Arizona et du Sonora, aux tiges très longues formant de larges touffes couvertes d'épines jaune doré. Ses fleurs, petites, sont rose pâle à lavande et contrastent avec les épines. Il pousse dans le désert sonorien, sur les pentes exposées de collines calcaires, granitiques ou basaltiques.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes atteignant souvent 30 à 60 (–80) cm de haut et 60 à 120 cm de large ou plus, avec 16 à 24 tiges ou davantage"
+   ],
+   [
+    "Tiges",
+    "Dressées à ascendantes, de 6 à 9 cm de diamètre"
+   ],
+   [
+    "Épines",
+    "Jaune vif, souvent dorées, presque uniformes ; les plus anciennes plus sombres, voire noirâtres ; centrales 4 à 8, les plus longues de 40 à 72 mm, souvent tordues et aplaties ; radiales 8 à 12"
+   ],
+   [
+    "Fleur",
+    "Petite, tépales internes roses ; floraison de la mi-printemps à la fin du printemps"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, de 23 à 34 mm de long pour 17 à 23 mm de large ; reste épineux à maturité, déhiscent"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Arizona (États-Unis), du massif des Silver Bell près de Tucson au Organ Pipe Cactus National Monument ; Sonora (Mexique) jusqu'à la sierra Seri",
+   "altitude": "300 à 900 m",
+   "milieu": "Broussailles du désert sonorien sur les pentes exposées de collines et montagnes calcaires, granitiques et basaltiques",
+   "points": [
+    [
+     -111.4,
+     32.4
+    ],
+    [
+     -112.8,
+     32.0
+    ],
+    [
+     -112.2,
+     28.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Naturellement très résistant, jusqu'à −8 à −12 °C pour de courtes périodes. En culture, il faut le maintenir au-dessus de 5 °C.",
+   "hiver": "Hiver frais et lumineux, sec, sans eau ni engrais, pour favoriser le repos ; sans cela, la plante s'étiole.",
+   "eau": "Sensible à l'excès d'eau et bon drainage indispensable ; il demande plus d'humidité que les vrais cactus du désert pour pousser et fleurir.",
+   "sol": "Substrat minéral très poreux, peu de matière organique ; ajouter de la ponce, de la vulcanite ou de la perlite. En extérieur, il pousse bien sur sols pauvres et rocailleux.",
+   "engrais": "Engrais liquide à demi-dose pendant la période de croissance.",
+   "expo": "Plein soleil vif pour la floraison et la coloration des épines ; en intérieur, 4 à 6 h de soleil direct le matin ou l'après-midi.",
+   "multi": "Semis, ou bouturage ; la plante se ramifie lentement à la base.",
+   "plus": [
+    "Culture assez facile ; pot large et peu profond, rempotage tous les deux ans.",
+    "Le fruit mûr est comestible."
+   ]
+  },
+  "synonymes": "Echinocereus engelmannii var. nicholii L.D.Benson",
+  "classement": "Autrefois classée comme variété d'Echinocereus engelmannii, dont elle se distingue par son nombre chromosomique et plusieurs caractères morphologiques.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus nicholii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/21818/Echinocereus_nicholii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "papillosus",
+  "auteur": "Linke ex Rümpler 1885",
+  "ex_genre": "",
+  "couleur": "#f4d03f",
+  "badges": [
+   "Texas – Tamaulipas",
+   "Fleur jaune"
+  ],
+  "resume": "Échinocéreus bas, à tiges vert clair à foncé, couchées ou dressées, du sud du Texas et du nord-est du Mexique. Ses grandes fleurs jaune vif à gorge rouge s'ouvrent au printemps et sont délicatement parfumées. Il pousse à l'abri des broussailles ou des grands Opuntia, sur un sol limono-sableux calcaire.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes d’environ 10 à 12 tiges, souvent seulement 2 ou 3 ; tiges cylindriques de 5 à 30 cm de long pour 2 à 4 cm d'épaisseur"
+   ],
+   [
+    "Côtes",
+    "6 à 10, prononcées, fortement entaillées en tubercules coniques d'environ 1 cm"
+   ],
+   [
+    "Épines",
+    "Radiales 7 à 11, fines, blanc terne à jaunes, de 10 à 12 mm ; centrale solitaire, porrigée, à base bulbeuse, de 12 à 18 mm ou plus"
+   ],
+   [
+    "Fleur",
+    "Jaune vif, 12 cm de large, gorge rouge ; tépales de 4 à 6 cm ; s'ouvre de début avril à mai"
+   ],
+   [
+    "Fruit",
+    "Petite baie verte couverte de soies courtes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Texas (de Laredo au comté de McMullen, puis Alice et Edinburg) ; nord du Tamaulipas et nord du Nuevo León (Mexique)",
+   "altitude": "Vers 400 m",
+   "milieu": "Sol limono-sableux calcaire, sous le chaparral ou les grands Opuntia",
+   "points": [
+    [
+     -99.5,
+     27.5
+    ],
+    [
+     -98.07,
+     27.75
+    ],
+    [
+     -98.16,
+     26.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez résistant au gel, jusqu'à −7 °C ou moins pour de courtes périodes ; en climat doux, cultivable en pleine terre bien drainée.",
+   "hiver": "Repos frais, de −5 à +10 °C, important pour la floraison comme pour la santé de la plante ; sans lui, peu ou pas de boutons. Sec en hiver.",
+   "eau": "Sensible à l'excès d'eau, bon drainage indispensable. Arrosages croissants de mars à fin mai, puis réguliers en été quand il fait chaud. Un sol trop sec longtemps, ou humide avec le froid, entraîne la perte des racines.",
+   "sol": "Sol riche et bien drainé (argile, ponce, lave) avec un peu de tourbe ou de terreau de feuilles ; peu exigeant.",
+   "engrais": "Engrais riche en potasse en été, si le substrat n'est pas frais ; pas de fumure à partir de septembre.",
+   "expo": "Lumière vive ou soleil partiel en été, dans un endroit aéré ; beaucoup de soleil pour une bonne densité d'épines.",
+   "multi": "Semis de graines bien mûres ; bouturage possible, la plante se ramifie à la base.",
+   "plus": [
+    "Surveiller les cochenilles farineuses, les cochenilles à écaille et les acariens."
+   ]
+  },
+  "synonymes": "Cereus papillosus (Linke ex Rümpler) A.Berger ; Echinocereus berlandieri var. papillosus (Linke ex Rümpler) L.D.Benson ; Echinocereus blanckii var. papillosus (Linke ex Rümpler) L.D.Benson",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus papillosus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8474/Echinocereus_papillosus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
