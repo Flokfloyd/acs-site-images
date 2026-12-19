@@ -1005,7 +1005,7 @@ function Aide({ children }: { children: React.ReactNode }) {
 }
 
 // ---------- Éditeur générique (liste + formulaire) ----------
-export type Champ = { suggestions?: string[]; riche?: boolean; defaut?: string; k: string; t: string; type: "text" | "textarea" | "date" | "number" | "bool" | "admin" | "sommaire" | "fichier" | "choix"; options?: [string, string][]; requis?: boolean; aide?: string; dossier?: string; accept?: string; place?: string; taille?: number ; prive?: string }
+export type Champ = { suggestions?: string[]; riche?: boolean; defaut?: string; k: string; t: string; type: "text" | "textarea" | "date" | "number" | "bool" | "admin" | "sommaire" | "fichier" | "choix" | "mots"; options?: [string, string][]; requis?: boolean; aide?: string; dossier?: string; accept?: string; place?: string; taille?: number ; prive?: string }
 
 export const JOURS_MOIS = (d: string) => { try { return new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, (c) => c.toUpperCase()) } catch (e) { return d } }
 export function preparerEvenement(r: any): string | null {
@@ -1168,6 +1168,36 @@ function Editeur({ table, ordre, desc, titre, champs, resume, fixes, nouveau, pr
     )
 }
 
+// ---------- mots-clés limités : grandes catégories de la carte + noms de genres de l'encyclopédie ----------
+export const CATEGORIES_PLANTES = ["Cactées", "Mésembs", "Succulentes", "Caudex", "Bulbes"]
+let cacheGenresNoms: Promise<string[]> | null = null
+function useGenresNoms() {
+    const [l, setL] = React.useState<string[]>([])
+    React.useEffect(() => {
+        cacheGenresNoms ??= Promise.resolve(sb()?.from("fiches_genres").select("nom").order("nom")).then((r: any) => (r?.data ?? []).map((x: any) => x.nom), () => [])
+        cacheGenresNoms.then(setL)
+    }, [])
+    return l
+}
+function MotsForm({ v, set }: { v: any; set: (v: any) => void }) {
+    const genres = useGenresNoms()
+    const [saisie, setSaisie] = React.useState("")
+    const mots = String(v || "").split(",").map((x) => x.trim()).filter(Boolean)
+    const ecrire = (l: string[]) => set([...new Set(l)].join(", "))
+    const permis = (m: string) => CATEGORIES_PLANTES.includes(m) || genres.includes(m)
+    const ajouter = (m: string) => { const g = genres.find((x) => x.toLowerCase() === m.trim().toLowerCase()); if (g) { ecrire([...mots, g]); setSaisie("") } }
+    const puce = (actif: boolean): React.CSSProperties => ({ padding: "5px 11px", fontSize: 13.5, cursor: "pointer", border: `1px solid var(--cl-C-line, ${C.line})`, background: actif ? `var(--cb-C-accent, ${C.accent})` : "transparent", color: actif ? `var(--ct-C-accentDark, ${C.accentDark})` : `var(--ct-C-txt, ${C.txt})` })
+    return <div style={{ display: "grid", gap: 10 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{CATEGORIES_PLANTES.map((m) => <button type="button" key={m} style={puce(mots.includes(m))} onClick={() => ecrire(mots.includes(m) ? mots.filter((x) => x !== m) : [...mots, m])}>{m}</button>)}</div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            {mots.filter((m) => !CATEGORIES_PLANTES.includes(m)).map((m) => <button type="button" key={m} title="Retirer" style={{ ...puce(permis(m)), fontStyle: "italic", ...(permis(m) ? {} : { textDecoration: "line-through", opacity: 0.6 }) }} onClick={() => ecrire(mots.filter((x) => x !== m))}>{m} ✕</button>)}
+            <input list="acs-genres-mots" placeholder="Ajouter un genre…" value={saisie} onChange={(e) => { setSaisie(e.target.value); if (genres.includes(e.target.value)) ajouter(e.target.value) }} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); ajouter(saisie) } }} style={{ ...input, width: 200, padding: "5px 10px" }} />
+            <datalist id="acs-genres-mots">{genres.map((g) => <option key={g} value={g} />)}</datalist>
+        </div>
+        {mots.some((m) => !permis(m)) && genres.length > 0 && <span style={{ fontSize: 13, color: `var(--ct-C-danger, ${C.danger})` }}>Les mots barrés ne font pas partie des catégories ni des genres : cliquez dessus pour les retirer.</span>}
+    </div>
+}
+
 function ChampForm({ c, v, set }: { c: Champ; v: any; set: (v: any) => void }) {
     const aide = c.aide ? <span style={{ display: "block", fontSize: 13, color: `var(--ct-C-mute, ${C.mute})`, marginTop: 4 }}>{c.aide}</span> : null
     if (c.type === "admin") return (
@@ -1184,6 +1214,7 @@ function ChampForm({ c, v, set }: { c: Champ; v: any; set: (v: any) => void }) {
     if (c.type === "textarea") el = c.riche ? <ZoneTexte v={v ?? ""} set={set} place={c.place} photos />
         : <textarea style={{ ...input, minHeight: 90, resize: "vertical" }} value={v ?? ""} onChange={(e) => set(e.target.value)} />
         else if (c.type === "sommaire") el = <SommaireForm v={v} set={set} />
+    else if (c.type === "mots") el = <MotsForm v={v} set={set} />
     else if (c.type === "choix") el = <select style={input} value={v ?? ""} ref={(x) => { if (x && c.defaut && !(c.options || []).some(([k]) => k === v)) setTimeout(() => set(c.defaut), 0) }} onChange={(e) => set(e.target.value)}>{(c.options || []).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>
     else if (c.type === "fichier") el = <FichierForm v={v} set={set} dossier={c.dossier || "divers"} accept={c.accept} taille={c.taille} prive={c.prive} />
     else if (c.suggestions) el = <><input style={input} type="text" list={"acs-sugg-" + c.k} placeholder={c.place} value={v ?? ""} onChange={(e) => set(e.target.value)} /><datalist id={"acs-sugg-" + c.k}>{c.suggestions.map((x) => <option key={x} value={x} />)}</datalist></>

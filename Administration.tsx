@@ -202,7 +202,7 @@ const CHAMPS_LIVRE: Champ[] = [
     { k: "pages", t: "Nombre de pages", type: "number" },
     { k: "langue", t: "Langue", type: "text" },
     { k: "isbn", t: "ISBN", type: "text" },
-    { k: "genres", t: "Genres et familles de plantes (mots-clés, séparés par des virgules)", type: "text", place: "Cactaceae, Mammillaria" },
+    { k: "genres", t: "Mots-clés (grandes catégories et genres)", type: "mots", aide: "Cliquez sur les catégories concernées, puis ajoutez au besoin les genres traités en détail (liste des genres de l’encyclopédie). Pas d’autre mot : ils servent de filtres dans la bibliothèque." },
     { k: "favori", t: "Favori (affiché d’emblée, 4 au plus)", type: "bool" },
     { k: "caracteristiques", t: "Caractéristiques", type: "textarea", place: "Format, illustrations, niveau…" },
     { k: "avis", t: "Pourquoi on le recommande", type: "textarea" },
