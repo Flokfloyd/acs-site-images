@@ -164,8 +164,8 @@ export default function Administration(props: { pageMembre: string }) {
             {onglet === "salon" && sousSalon === "retro" && <RetroplanningAdmin client={client} etroit={etroit} />}
             {onglet === "salon" && sousSalon === "exposants" && <><Aide>Les exposants déposent leur demande sur la page Salon (ou sur le formulaire papier). Acceptez, attribuez la zone, la surface (m²), les tables et le n° de stand, puis fixez la contribution : elle se calcule d’après les tarifs au m², et reste modifiable. Rien n’est envoyé aux exposants automatiquement.</Aide>
                 <GestionSalon etroit={etroit} /></>}
-            {onglet === "boutique" && <><Aide>Les articles cochés « En vente » apparaissent sur la page Boutique du site, dans l’ordre indiqué. Laissez le stock vide si vous ne le suivez pas.</Aide>
-                <Editeur table="produits" ordre="ordre" titre="Articles" champs={CHAMPS_PROD} nouveau={(l) => ({ actif: true, ordre: (l.length + 1) * 10 })} resume={(r) => `${r.categorie ? r.categorie + " · " : ""}${r.nom} · ${euros(r.prix)}${r.stock != null ? ` · stock ${r.stock}` : ""}${r.actif ? "" : " (retiré)"}`} />
+            {onglet === "boutique" && <><Aide>Les articles cochés « En vente » apparaissent sur la page Boutique du site, dans l’ordre indiqué. La réservation par e-mail est toujours proposée ; cochez « Proposer aussi le paiement en ligne » pour qu’un panier composé uniquement de ces articles puisse être payé (remise lors d’un événement). Le stock (article ou format) empêche de vendre plus que disponible et diminue à chaque commande payée. Les commandes payées et les ventes sur place (Tap to Pay) arrivent dans « Achats et commandes ».</Aide>
+                <Editeur table="produits" ordre="ordre" titre="Articles" champs={CHAMPS_PROD} nouveau={(l) => ({ actif: true, ordre: (l.length + 1) * 10 })} resume={(r) => `${r.categorie ? r.categorie + " · " : ""}${r.nom} · ${euros(r.prix)}${r.stock != null ? ` · stock ${r.stock}` : ""}${r.en_ligne ? " · paiement en ligne" : ""}${r.actif ? "" : " (retiré)"}`} />
                 <Editeur table="inscriptions" ordre="cree_le" desc titre="Achats et commandes" champs={CHAMPS_INSCR} garder={(r) => !r.evenement_id} nouveau={() => ({ montant: 0, statut: "valide", nb_personnes: 1 })} resume={(r) => `${dateFr(r.cree_le)} · ${r.formulaire} · ${r.email}${r.nb_personnes > 1 ? " · " + r.nb_personnes + " pers." : ""} · ${euros(r.montant)}${r.statut !== "valide" ? " · " + STATUTS[r.statut] : ""}`} /></>}
             {onglet === "campagnes" && <Campagnes moi={email} ouverte={campagneOuverte} setOuverte={setCampagneOuverte} />}
             {onglet === "sondages" && <SondagesAdmin moi={email} ouvrirCampagne={ouvrirCampagne} />}
@@ -256,12 +256,13 @@ const CHAMPS_PROD: Champ[] = [
     { k: "nom", t: "Nom de l’article", type: "text", requis: true, place: "Tee-shirt ACS" },
     { k: "categorie", t: "Catégorie", type: "text", place: "Tee-shirts, Substrats, Engrais…" },
     { k: "prix", t: "Prix (€, le plus bas s’il y a plusieurs formats)", type: "number", requis: true },
-    { k: "variantes", t: "Formats ou tailles, un par ligne : nom ; prix (facultatif)", type: "textarea", place: "Petites 8,5 × 1,2 cm ; 5\nGrandes 10 × 2 cm ; 6,50" },
+    { k: "variantes", t: "Formats ou tailles, un par ligne : nom ; prix ; stock (prix et stock facultatifs)", type: "textarea", place: "Petites 8,5 × 1,2 cm ; 5 ; 20\nGrandes 10 × 2 cm ; 6,50 ; 12", aide: "Le stock d’un format (3ᵉ valeur) empêche d’en vendre plus en ligne ; il diminue tout seul à chaque commande payée. Sans stock par format, c’est le stock de l’article qui compte." },
     { k: "description", t: "Description", type: "textarea" },
     { k: "image_url", t: "Photo (sans personne reconnaissable)", type: "fichier", dossier: "boutique", accept: "image/*" },
-    { k: "stock", t: "Stock (vide = non suivi)", type: "number" },
+    { k: "stock", t: "Stock (vide = non suivi)", type: "number", aide: "Quantité disponible : le site n’en vend pas plus en ligne, et il diminue tout seul à chaque commande payée. À 0, l’article s’affiche « Rupture »." },
     { k: "ordre", t: "Ordre d’affichage", type: "number" },
     { k: "actif", t: "En vente sur le site", type: "bool" },
+    { k: "en_ligne", t: "Proposer aussi le paiement en ligne (la réservation par e-mail reste proposée en premier)", type: "bool" },
 ]
 const CHAMPS_ECR: Champ[] = [
     { k: "le", t: "Date", type: "date", requis: true },

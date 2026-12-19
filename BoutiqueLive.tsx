@@ -7,22 +7,22 @@ import { addPropertyControls, ControlType } from "framer"
 import { useEmailContact, EMAIL_DEFAUT } from "./EditionTextes.tsx"
 import { sb, imgLeger } from "./AcsBase.tsx"
 
-type Produit = { id: string; nom: string; categorie?: string; prix: number; description?: string; image_url?: string; stock?: number | null; variantes?: string | null }
-// « Formats ou tailles » saisis dans l’administration, un par ligne : nom ; prix
-const formats = (p: Produit): { nom: string; prix: number }[] =>
+type Produit = { id: string; nom: string; categorie?: string; prix: number; description?: string; image_url?: string; stock?: number | null; variantes?: string | null; en_ligne?: boolean }
+// « Formats ou tailles » saisis dans l’administration, un par ligne : nom ; prix ; stock (stock facultatif)
+const formats = (p: Produit): { nom: string; prix: number; stock: number | null }[] =>
     (p.variantes || "").split("\n").map((l) => l.split(";").map((x) => x.trim())).filter((l) => l[0])
-        .map(([nom, px]) => ({ nom, prix: Number(String(px || "").replace(",", ".").replace(/[^\d.]/g, "")) || 0 }))
+        .map(([nom, px, st]) => ({ nom, prix: Number(String(px || "").replace(",", ".").replace(/[^\d.]/g, "")) || 0, stock: st === undefined || st === "" ? null : Math.max(0, Math.round(Number(st) || 0)) }))
 
 const sans = "Poppins, sans-serif", serif = "Fraunces, Georgia, serif"
 // sans prix ou stock à 0 : l’article est affiché « Rupture » (renseigner le prix dans l’administration pour le remettre en vente)
-const enRupture = (p: Produit) => (p.stock != null && p.stock <= 0) || !(Number(p.prix) > 0)
+const enRupture = (p: Produit) => (p.stock != null && p.stock <= 0) || !(Number(p.prix) > 0) || (formats(p).length > 0 && formats(p).every((f) => f.stock === 0))
 const euros = (n: number) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" })
 const prix = (p: Produit) => { const f = formats(p).filter((x) => x.prix > 0); return new Set(f.map((x) => x.prix)).size > 1 ? "dès " + euros(Math.min(...f.map((x) => x.prix))) : euros(Number(p.prix)) }
 const lienMail = (email: string, p: Produit, format?: string) => `mailto:${email}?subject=${encodeURIComponent("Boutique : " + p.nom + (format ? " – " + format : "") + (enRupture(p) ? " (me prévenir au retour)" : ""))}`
 const ancre = (p: Produit) => "article-" + p.id.slice(0, 8)
 
 // ——— panier : gardé dans le navigateur, envoyé par e-mail à l’association ———
-type Ligne = { cle: string; id: string; nom: string; format?: string; prix: number; qte: number; max?: number | null }
+type Ligne = { cle: string; id: string; nom: string; format?: string; prix: number; qte: number; max?: number | null; enLigne?: boolean }
 const CLE_PANIER = "acs-panier"
 const lirePanier = (): Ligne[] => { try { return JSON.parse(localStorage.getItem(CLE_PANIER) || "[]") } catch { return [] } }
 const ecrirePanier = (l: Ligne[]) => { try { localStorage.setItem(CLE_PANIER, JSON.stringify(l)) } catch {} }
@@ -53,9 +53,10 @@ function Fiche({ p, email, accent, fermer, ajouter, voirPanier }: { p: Produit; 
     const [ajoute, setAjoute] = React.useState("")
     const q = (k: string) => qtes[k] ?? 1
     const max = p.stock != null && p.stock > 0 ? p.stock : null
+    const maxF = (nom?: string) => { const f = nom ? formats(p).find((x) => x.nom === nom) : null; return f && f.stock != null ? f.stock : max }
     const poser = (format?: string, prixU?: number) => {
         const k = format || ""
-        ajouter({ cle: p.id + "|" + k, id: p.id, nom: p.nom, format, prix: prixU ?? Number(p.prix), qte: q(k), max })
+        ajouter({ cle: p.id + "|" + k, id: p.id, nom: p.nom, format, prix: prixU ?? Number(p.prix), qte: q(k), max: maxF(format), enLigne: !!p.en_ligne })
         setAjoute(k || "·")
     }
     React.useEffect(() => {
@@ -83,8 +84,9 @@ function Fiche({ p, email, accent, fermer, ajouter, voirPanier }: { p: Produit; 
                                 <div key={f.nom} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 0", borderBottom: "1px solid var(--cl-rgba-29-22-18-0p12, rgba(29,22,18,0.12))", flexWrap: "wrap" }}>
                                     <span style={{ flex: 1, fontSize: 15, minWidth: 90 }}>{f.nom}</span>
                                     <span style={{ fontWeight: 600, fontSize: 15 }}>{f.prix > 0 ? euros(f.prix) : ""}</span>
-                                    <Quantite v={q(f.nom)} max={max} onChange={(n) => setQtes((x) => ({ ...x, [f.nom]: n }))} />
-                                    <button onClick={() => poser(f.nom, f.prix > 0 ? f.prix : Number(p.prix))} style={{ all: "unset", cursor: "pointer", font: `600 14px ${sans}`, color: accent }}><Bascule oui={ajoute === f.nom} a="Ajouter au panier" b="Ajouté ✓" /></button>
+                                    {f.stock === 0 ? <span style={{ fontSize: 14, color: "var(--ct-9a3b2a, #9a3b2a)", fontWeight: 600 }}>Épuisé</span> : <>
+                                    <Quantite v={q(f.nom)} max={maxF(f.nom)} onChange={(n) => setQtes((x) => ({ ...x, [f.nom]: n }))} />
+                                    <button onClick={() => poser(f.nom, f.prix > 0 ? f.prix : Number(p.prix))} style={{ all: "unset", cursor: "pointer", font: `600 14px ${sans}`, color: accent }}><Bascule oui={ajoute === f.nom} a="Ajouter au panier" b="Ajouté ✓" /></button></>}
                                 </div>
                             ))}
                         </div>
@@ -102,6 +104,60 @@ function Fiche({ p, email, accent, fermer, ajouter, voirPanier }: { p: Produit; 
         </div>,
         document.body
     )
+}
+
+// paiement en ligne (facultatif) : seulement si tous les articles du panier sont cochés « paiement en ligne » dans l’administration.
+// Les prix et les stocks sont revérifiés par la fonction serveur ; les articles sont remis lors d’un événement de l’association.
+function PayerEnLigne({ lignes, accent }: { lignes: Ligne[]; accent: string }) {
+    const [ouvert, setOuvert] = React.useState(false)
+    const [f, setF] = React.useState({ prenom: "", nom: "", email: "" })
+    const [etat, setEtat] = React.useState<{ t: "saisie" | "envoi" | "erreur"; m?: string }>({ t: "saisie" })
+    React.useEffect(() => { Promise.resolve(sb()?.auth?.getUser?.()).then((r: any) => { const em = r?.data?.user?.email; if (em) setF((o) => ({ ...o, email: o.email || em })) }, () => {}) }, [])
+    const champ: React.CSSProperties = { width: "100%", boxSizing: "border-box", font: `400 15px ${sans}`, padding: "10px 12px", border: "1px solid var(--cl-rgba-29-22-18-0p25, rgba(29,22,18,0.25))", background: "transparent", color: "inherit", borderRadius: 0 }
+    const payer = async () => {
+        if (!f.prenom.trim() || !f.nom.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return setEtat({ t: "erreur", m: "Indiquez votre prénom, votre nom et une adresse e-mail valide." })
+        setEtat({ t: "envoi" })
+        const { data, error } = (await sb()?.functions.invoke("helloasso", { body: { action: "payer_boutique", prenom: f.prenom.trim(), nom: f.nom.trim(), email: f.email.trim(), lignes: lignes.map((x) => ({ id: x.id, format: x.format || "", qte: x.qte })) } })) || ({} as any)
+        let m = data?.erreur as string | undefined
+        if (error && !m) try { m = (await (error as any).context?.json?.())?.erreur } catch (e) {}
+        if (!data?.url) return setEtat({ t: "erreur", m: m || "Le paiement en ligne est momentanément indisponible : envoyez la demande par e-mail." })
+        location.href = data.url
+    }
+    if (!ouvert) return <button onClick={() => setOuvert(true)} style={{ all: "unset", cursor: "pointer", alignSelf: "flex-start", font: `600 14px ${sans}`, color: accent, textDecoration: "underline" }}>Ou payer en ligne maintenant</button>
+    return <div style={{ display: "grid", gap: 10, border: "1px solid var(--cl-rgba-29-22-18-0p12, rgba(29,22,18,0.12))", padding: "14px 16px" }}>
+        <span style={{ font: `600 11px ${sans}`, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--ct-5b7a4a, #5b7a4a)" }}>Paiement en ligne</span>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+            <input placeholder="Prénom" value={f.prenom} onChange={(e) => setF({ ...f, prenom: e.target.value })} autoComplete="given-name" style={champ} />
+            <input placeholder="Nom" value={f.nom} onChange={(e) => setF({ ...f, nom: e.target.value })} autoComplete="family-name" style={champ} />
+        </div>
+        <input type="email" placeholder="Adresse e-mail" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoComplete="email" style={champ} />
+        <span style={{ fontSize: 13, color: "var(--ct-5e5247, #5e5247)" }}>Paiement sécurisé par HelloAsso (une contribution facultative à HelloAsso est proposée : vous pouvez la mettre à 0 € avec « Modifier »). Vos articles vous sont remis lors d’un prochain événement de l’association.</span>
+        {etat.t === "erreur" && <span style={{ fontSize: 14, color: "var(--ct-9a3b2a, #9a3b2a)" }}>{etat.m}</span>}
+        <button onClick={payer} disabled={etat.t === "envoi"} style={{ all: "unset", cursor: "pointer", alignSelf: "flex-start", background: accent, color: "var(--ct-tok-sMPcRCxvG, var(--token-sMPcRCxvG, #fbf7f0))", font: `600 15px ${sans}`, padding: "12px 20px", opacity: etat.t === "envoi" ? 0.7 : 1 }}>{etat.t === "envoi" ? "Ouverture du paiement…" : `Payer ${euros(lignes.reduce((s, x) => s + x.prix * x.qte, 0))}`}</button>
+    </div>
+}
+
+// retour du paiement en ligne : ?paiement=fini&checkoutIntentId=…
+function RetourPaiement({ vider }: { vider: () => void }) {
+    const [m, setM] = React.useState<string | null>(null)
+    React.useEffect(() => {
+        const q = new URLSearchParams(location.search), pa = q.get("paiement"), id = q.get("checkoutIntentId")
+        if (!pa) return
+        try { history.replaceState(null, "", location.pathname) } catch (e) {}
+        if (pa === "erreur") return setM("Le paiement n’a pas abouti : aucun montant n’a été prélevé.")
+        if (pa !== "fini" || !id) return
+        setM("Vérification du paiement…")
+        let n = 0
+        const v = async () => {
+            const { data } = (await sb()?.functions.invoke("helloasso", { body: { action: "verifier", checkoutIntentId: id } })) || ({} as any)
+            if (data?.paye) { vider(); return setM("Merci ! Votre commande est payée. Un e-mail de confirmation vous a été envoyé ; vos articles vous seront remis lors d’un prochain événement de l’association.") }
+            if (++n < 6) return setTimeout(v, 2500)
+            setM("HelloAsso n’a pas encore confirmé le paiement : votre commande sera enregistrée dès sa confirmation et vous recevrez un e-mail.")
+        }
+        v()
+    }, [])
+    if (!m) return null
+    return <div role="status" style={{ border: "1px solid var(--cl-rgba-29-22-18-0p12, rgba(29,22,18,0.12))", padding: "14px 16px", font: `400 15px/1.6 ${sans}`, marginBottom: 18 }}>{m}</div>
 }
 
 // récapitulatif du panier, centré comme la fiche d’un article
@@ -136,7 +192,8 @@ function Panier({ lignes, email, accent, maj, fermer }: { lignes: Ligne[]; email
                         <a href={mailPanier(email, lignes)} style={{ background: accent, color: "var(--ct-tok-sMPcRCxvG, var(--token-sMPcRCxvG, #fbf7f0))", font: `600 15px ${sans}`, padding: "13px 22px", textDecoration: "none" }}>Envoyer la demande par e-mail</a>
                         <button onClick={() => maj(() => [])} style={{ all: "unset", cursor: "pointer", font: `600 14px ${sans}`, color: "var(--ct-5e5247, #5e5247)" }}>Vider le panier</button>
                     </div>
-                    <span style={{ fontSize: 13, color: "var(--ct-5e5247, #5e5247)" }}>Votre messagerie s’ouvre avec la liste des articles : complétez votre nom et envoyez. Un membre du bureau confirme la disponibilité, le prix et le retrait (stand de l’association au salon de Bédée ou lors d’une sortie). Rien n’est payé en ligne.</span>
+                    <span style={{ fontSize: 13, color: "var(--ct-5e5247, #5e5247)" }}>Votre messagerie s’ouvre avec la liste des articles : complétez votre nom et envoyez. Un membre du bureau confirme la disponibilité, le prix et le retrait (stand de l’association au salon de Bédée ou lors d’une sortie). La demande par e-mail n’engage aucun paiement.</span>
+                    {lignes.every((x) => x.enLigne) && <PayerEnLigne lignes={lignes} accent={accent} />}
                 </>}
             </div>
         </div>,
@@ -183,6 +240,7 @@ export default function BoutiqueLive(props: { email: string; accent: string; nom
     if (liste.length === 0 && !panier.length) return <p style={{ font: `400 16px ${sans}`, color: texte, margin: 0 }}>Le catalogue est en cours de mise à jour. Écrivez-nous à {email} pour toute demande.</p>
     return (
         <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 20 }}>
+            <RetourPaiement vider={() => majPanier(() => [])} />
         <div style={{ width: "100%", display: "grid", gridTemplateColumns: sombre ? "repeat(auto-fill, minmax(min(100%, 280px), 1fr))" : "repeat(auto-fill, minmax(min(100%, 190px), 1fr))", gap: sombre ? 28 : 16 }}>
             <style>{`.acs-carte{transition:box-shadow .2s,transform .2s}.acs-carte:hover{box-shadow:0 10px 28px rgba(29,22,18,.14);transform:translateY(-2px)}.acs-carte:focus-visible{outline:2px solid ${accent};outline-offset:2px}`}</style>
             {liste.map((p) => {

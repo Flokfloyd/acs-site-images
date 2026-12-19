@@ -63,7 +63,7 @@ const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", 
 const P = (t: string) => `<p style="margin:0 0 16px;font-family:${SANS};font-size:15px;line-height:1.65;color:${TEXTE}">${t}</p>`
 const BOUTON = (t: string, h: string) => `<a href="${h}" style="display:inline-block;padding:11px 22px;background:${VERT};border:1px solid ${VERT};font-family:${SANS};font-size:14px;font-weight:bold;line-height:18px;color:${NOIR};text-decoration:none">${t}</a>`
 const ENCADRE = (t: string) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border:1px solid ${FILET};background:${CARTE};margin:4px 0 20px"><tr><td style="padding:16px 20px;font-family:${SANS};font-size:14.5px;line-height:1.7;color:${TEXTE}">${t}</td></tr></table>`
-export function gabarit(titre: string, corps: string) {
+export function gabarit(titre: string, corps: string, rubrique = "Adhésion") {
   const s = site(), now = new Date()
   const lien = (t: string, h: string) => `<a href="${h}" style="color:${VERT};text-decoration:none">${t}</a>`
   const point = `<span style="color:#5a5048">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`
@@ -73,21 +73,21 @@ export function gabarit(titre: string, corps: string) {
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px">
 <tr><td align="center" style="padding:0 0 26px"><a href="${s}"><img src="${LOGO}" width="230" alt="A.C.S. · Armorique Cactus Succulentes" style="display:block;border:0;width:230px;max-width:70%;height:auto"></a></td></tr>
 <tr><td style="border-top:1px solid ${FILET};font-size:0;line-height:0">&nbsp;</td></tr>
-<tr><td style="padding:30px 0 0;font-family:${SANS};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${VERT}">Adhésion · ${MOIS[now.getMonth()]} ${now.getFullYear()}</td></tr>
+<tr><td style="padding:30px 0 0;font-family:${SANS};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${VERT}">${rubrique} · ${MOIS[now.getMonth()]} ${now.getFullYear()}</td></tr>
 <tr><td style="padding:10px 0 18px;font-family:${SERIF};font-size:28px;line-height:1.25;color:${CLAIR}">${titre}</td></tr>
 <tr><td style="font-family:${SANS};font-size:15px;line-height:1.65;color:${TEXTE}">${corps}</td></tr>
 <tr><td style="padding:18px 0 0"><div style="border-top:1px solid ${FILET};font-size:0;line-height:0">&nbsp;</div></td></tr>
 <tr><td align="center" style="padding:20px 0 0;font-family:${SERIF};font-size:14px;color:${DOUX}">Armorique Cactus Succulentes · Bédée (35)</td></tr>
 <tr><td align="center" style="padding:8px 0 0;font-family:${SANS};font-size:13px">${lien("Le site", s)}${point}${lien("Espace membre", `${s}/espace-membre`)}${point}${lien("Le salon", `${s}/salon`)}</td></tr>
-<tr><td align="center" style="padding:16px 0 0;font-family:${SANS};font-size:11.5px;line-height:1.5;color:${GRIS}">Vous recevez cet e-mail à la suite de votre adhésion en ligne à l’association.</td></tr>
+<tr><td align="center" style="padding:16px 0 0;font-family:${SANS};font-size:11.5px;line-height:1.5;color:${GRIS}">Vous recevez cet e-mail à la suite de votre paiement en ligne à l’association.</td></tr>
 </table></td></tr></table></body></html>`
 }
-async function courriel(to: string, sujet: string, titre: string, corps: string) {
+async function courriel(to: string, sujet: string, titre: string, corps: string, rubrique = "Adhésion") {
   const cle = Deno.env.get("BREVO_API_KEY"), expediteur = Deno.env.get("EXPEDITEUR_EMAIL")
   if (!cle || !expediteur) return
   await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST", headers: { "api-key": cle, "Content-Type": "application/json", accept: "application/json" },
-    body: JSON.stringify({ sender: { name: "ACS Armorique Cactus Succulentes", email: expediteur }, to: [{ email: to }], subject: sujet, htmlContent: gabarit(titre, corps), tags: ["adhesion"] }),
+    body: JSON.stringify({ sender: { name: "ACS Armorique Cactus Succulentes", email: expediteur }, to: [{ email: to }], subject: sujet, htmlContent: gabarit(titre, corps, rubrique), tags: [rubrique === "Boutique" ? "boutique" : "adhesion"] }),
   })
 }
 function nouveauCode() {
@@ -151,6 +151,78 @@ async function activer(p: Paye, tarif: number) {
       + `<div style="margin:4px 0 22px">${BOUTON("Aller à l’espace membre", `${site()}/espace-membre`)}</div>`)
   }
   return { email, deja: false, nouveauCompte: !compte }
+}
+
+
+// ---------- boutique : commandes payées en ligne (remise lors d'un événement) ----------
+// formats saisis dans l'administration, un par ligne : nom ; prix ; stock (stock facultatif)
+const formatsDe = (v: string | null) => String(v || "").split("\n").map((l) => l.split(";").map((x) => x.trim())).filter((l) => l[0])
+  .map(([nom, px, st]) => ({ nom, prix: Number(String(px || "").replace(",", ".").replace(/[^\d.]/g, "")) || 0, stock: st === undefined || st === "" ? null : Math.max(0, Math.round(Number(st) || 0)) }))
+const ecrireFormats = (f: { nom: string; prix: number; stock: number | null }[]) => f.map((x) => [x.nom, x.prix ? String(x.prix).replace(".", ",") : "", x.stock == null ? null : String(x.stock)].filter((v) => v !== null).join(" ; ")).join("\n")
+type LigneCmd = { id: string; format?: string; qte: number; nom?: string; prix?: number }
+// contrôle d'une commande à partir de la base (prix et stocks réels, jamais ceux envoyés par le navigateur)
+async function controlerPanier(lignes: LigneCmd[]) {
+  const ids = [...new Set(lignes.map((l) => String(l.id)))]
+  const { data, error } = await svc().from("produits").select("id,nom,prix,stock,variantes,actif,en_ligne").in("id", ids)
+  if (error) throw error
+  const out: Required<LigneCmd>[] = []
+  for (const l of lignes) {
+    const p = (data ?? []).find((x: any) => x.id === l.id); const q = Math.round(Number(l.qte) || 0)
+    if (!p || !p.actif || !p.en_ligne || q < 1 || q > 50) return { erreur: `« ${p?.nom || "Un article"} » n’est pas disponible au paiement en ligne.` }
+    const f = l.format ? formatsDe(p.variantes).find((x) => x.nom === l.format) : null
+    if (l.format && !f) return { erreur: `Le format « ${l.format} » de « ${p.nom} » n’existe plus.` }
+    const dispo = f && f.stock != null ? f.stock : p.stock
+    const deja = out.filter((x) => x.id === p.id && (!f || x.format === f.nom)).reduce((s, x) => s + x.qte, 0)
+    if (dispo != null && q + deja > dispo) return { erreur: `Il ne reste que ${dispo} « ${p.nom}${f ? " – " + f.nom : ""} ».` }
+    const prix = f && f.prix > 0 ? f.prix : Number(p.prix)
+    if (!(prix > 0)) return { erreur: `« ${p.nom} » n’a pas de prix.` }
+    out.push({ id: p.id, format: f?.nom ?? "", qte: q, nom: p.nom + (f ? " – " + f.nom : ""), prix })
+  }
+  return { lignes: out, total: Math.round(out.reduce((s, x) => s + x.prix * x.qte, 0) * 100) / 100 }
+}
+async function enregistrerBoutique(o: any, meta: any) {
+  const db = svc(), ref = `HelloAsso n°${o.id}`
+  const { data: deja } = await db.from("inscriptions").select("id").eq("reference", ref).maybeSingle()
+  if (deja) return { deja: true }
+  const lignes: Required<LigneCmd>[] = Array.isArray(meta?.lignes) ? meta.lignes : []
+  const total = (o.amount?.total ?? 0) / 100
+  const email = String(o.payer?.email || meta?.email || "").toLowerCase()
+  const detail = lignes.map((x) => `${x.qte} × ${x.nom} (${(x.prix * x.qte).toFixed(2).replace(".", ",")} €)`).join("\n") + `\nÀ remettre lors d'un événement de l'association.`
+  const { error } = await db.from("inscriptions").insert({ email, formulaire: `Boutique en ligne : ${lignes.reduce((s, x) => s + x.qte, 0)} article(s)`, montant: total, statut: "valide", reference: ref, detail, nb_personnes: 1 })
+  if (error) { if (String(error.code) === "23505") return { deja: true }; throw error } // déjà enregistrée par un appel simultané
+  // décompte du stock (article ou format)
+  for (const l of lignes) {
+    const { data: p } = await db.from("produits").select("id,stock,variantes").eq("id", l.id).maybeSingle()
+    if (!p) continue
+    const f = formatsDe(p.variantes)
+    const i = l.format ? f.findIndex((x) => x.nom === l.format) : -1
+    if (i >= 0 && f[i].stock != null) { f[i].stock = Math.max(0, (f[i].stock as number) - l.qte); await db.from("produits").update({ variantes: ecrireFormats(f) }).eq("id", p.id) }
+    else if (p.stock != null) await db.from("produits").update({ stock: Math.max(0, p.stock - l.qte) }).eq("id", p.id)
+  }
+  if (emailOk(email)) {
+    const prenom = propre(o.payer?.firstName || meta?.prenom)
+    await courriel(email, "Votre commande à la boutique de l’ACS", "Merci pour votre commande",
+      P(`Bonjour${prenom ? " " + prenom : ""},`) + P("Votre paiement est bien reçu. Voici votre commande :")
+      + ENCADRE(lignes.map((x) => `${x.qte} × ${x.nom} · ${(x.prix * x.qte).toFixed(2).replace(".", ",")} €`).join("<br>") + `<br><b style="color:${CLAIR}">Total : ${total.toFixed(2).replace(".", ",")} €</b><br>Paiement : ${ref}`)
+      + P("Vos articles vous seront remis lors d’un prochain événement de l’association (sortie, salon, assemblée générale). Nous vous préviendrons."), "Boutique")
+  }
+  return { deja: false, email }
+}
+// ventes enregistrées directement chez HelloAsso (Tap to Pay sur place, autres formulaires) : notées pour la comptabilité
+const DEBUT_VENTES = "2026-12-19"
+async function enregistrerVente(o: any) {
+  if (String(o.date ?? "").slice(0, 10) < DEBUT_VENTES) return
+  const payes = (o.payments ?? []).filter((x: any) => ["Authorized", "Registered"].includes(x.state))
+  if ((o.payments ?? []).length && !payes.length) return
+  const db = svc(), ref = `HelloAsso n°${o.id}`
+  const { data: deja } = await db.from("inscriptions").select("id").eq("reference", ref).maybeSingle()
+  if (deja) return
+  const articles = (o.items ?? []).map((it: any) => `${it.name || it.type || "Article"}${it.amount ? " (" + (it.amount / 100).toFixed(2).replace(".", ",") + " €)" : ""}`)
+  const sur = /tap|tpe|terminal/i.test(`${o.formType} ${o.formSlug}`)
+  await db.from("inscriptions").insert({ // une erreur de doublon (appel simultané) est sans conséquence
+    email: String(o.payer?.email || "vente-sur-place@helloasso").toLowerCase(), formulaire: `${sur ? "Vente sur place" : "HelloAsso"} : ${articles[0] ? articles.join(", ").slice(0, 120) : o.formSlug || "paiement"}`,
+    montant: (o.amount?.total ?? 0) / 100, statut: "valide", reference: ref, detail: `Formulaire HelloAsso : ${o.formType || "?"} ${o.formSlug || ""}`.trim(), nb_personnes: 1,
+  })
 }
 
 // commande HelloAsso → paiement d'adhésion (ou null si ce n'en est pas un, ou s'il n'est pas validé)
@@ -222,11 +294,37 @@ Deno.serve(async (req) => {
       return json({ ok: true, url: r.redirectUrl, id: r.id })
     }
 
+    // 1 bis. boutique : paiement en ligne d'un panier (articles cochés « paiement en ligne »)
+    if (b.action === "payer_boutique") {
+      const email = String(b.email ?? "").trim().toLowerCase()
+      if (!emailOk(email)) return json({ erreur: "Adresse e-mail invalide." }, 400)
+      const prenom = propre(b.prenom), nom = propre(b.nom)
+      if (!prenom || !nom) return json({ erreur: "Prénom et nom sont nécessaires." }, 400)
+      const r = await controlerPanier(Array.isArray(b.lignes) ? b.lignes.slice(0, 30) : [])
+      if ("erreur" in r) return json({ erreur: r.erreur }, 400)
+      const retour = `${site()}/boutique`
+      const ci = await ha(`/organizations/${ORGA}/checkout-intents`, {
+        method: "POST",
+        body: JSON.stringify({
+          totalAmount: Math.round(r.total * 100), initialAmount: Math.round(r.total * 100), itemName: `Boutique ACS : ${r.lignes.reduce((s, x) => s + x.qte, 0)} article(s)`,
+          backUrl: `${retour}?paiement=retour`, errorUrl: `${retour}?paiement=erreur`, returnUrl: `${retour}?paiement=fini`, containsDonation: false,
+          payer: { firstName: prenom, lastName: nom, email }, metadata: { type: "boutique", email, prenom, nom, lignes: r.lignes },
+        }),
+      })
+      return json({ ok: true, url: ci.redirectUrl, id: ci.id })
+    }
+
     // 2. retour sur le site après paiement
     if (b.action === "verifier") {
       const id = Number(b.checkoutIntentId)
       if (!id) return json({ erreur: "Paiement inconnu." }, 400)
       const ci = await ha(`/organizations/${ORGA}/checkout-intents/${id}`)
+      if (ci.metadata?.type === "boutique") {
+        const o = ci.order
+        if (!o?.id || !(o.payments ?? []).some((x: any) => ["Authorized", "Registered"].includes(x.state))) return json({ ok: true, paye: false })
+        const r = await enregistrerBoutique(o, ci.metadata)
+        return json({ ok: true, paye: true, boutique: true, ...r })
+      }
       const p = lireCommande(ci.order ? { ...ci.order, formType: "Checkout" } : null, ci.metadata, c.annee)
       if (!p) return json({ ok: true, paye: false })
       const r = await activer(p, c.tarif)
@@ -243,8 +341,10 @@ Deno.serve(async (req) => {
         if (o.checkoutIntentId) { try { meta = (await ha(`/organizations/${ORGA}/checkout-intents/${o.checkoutIntentId}`)).metadata } catch (e) {} }
         const nomArticle = String(o.items?.[0]?.name ?? "")
         if (!meta && o.formType === "Checkout" && /^Adhésion ACS/.test(nomArticle)) meta = { type: "adhesion", annee: Number(nomArticle.match(/20\d\d/)?.[0]) || c.annee, formule: /don/.test(nomArticle) ? "don" : /demi/.test(nomArticle) ? "demi" : "couple" }
+        if (meta?.type === "boutique") { const r = await enregistrerBoutique(o, meta); if (!r.deja) faits.push(`boutique n°${o.id}`); continue }
         const p = lireCommande(o, meta, c.annee)
         if (p && emailOk(p.email)) { const r = await activer(p, c.tarif); if (!r.deja) faits.push(`${p.email} ${p.annee}`) }
+        else if (!p) await enregistrerVente(o)
       }
       return json({ ok: true, actives: faits })
     }
@@ -252,8 +352,13 @@ Deno.serve(async (req) => {
     // 3. notification HelloAsso : relue chez HelloAsso avant activation
     if (b.eventType === "Order" && b.data?.id) {
       const o = await ha(`/orders/${Number(b.data.id)}`)
-      const p = lireCommande({ ...o, formType: o.formType ?? b.data.formType, formSlug: o.formSlug ?? b.data.formSlug }, b.metadata, c.annee)
+      const oo = { ...o, formType: o.formType ?? b.data.formType, formSlug: o.formSlug ?? b.data.formSlug }
+      let meta = b.metadata
+      if (o.checkoutIntentId) { try { meta = (await ha(`/organizations/${ORGA}/checkout-intents/${o.checkoutIntentId}`)).metadata ?? meta } catch (e) {} }
+      if (meta?.type === "boutique") { await enregistrerBoutique(oo, meta); return json({ ok: true }) }
+      const p = lireCommande(oo, meta, c.annee)
       if (p && emailOk(p.email)) await activer(p, c.tarif)
+      else if (!p) await enregistrerVente(oo)
       return json({ ok: true })
     }
     return json({ ok: true, ignore: true })
