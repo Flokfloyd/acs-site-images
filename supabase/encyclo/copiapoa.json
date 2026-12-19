@@ -951,5 +951,302 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "atacamensis",
+  "auteur": "Middleditch 1980",
+  "ex_genre": "",
+  "couleur": "#d9d9d9",
+  "badges": [
+   "Chili : Antofagasta",
+   "Port globuleux"
+  ],
+  "resume": "Copiapoa du désert d’Atacama, au nord du Chili. Ses populations sont disjointes et peu fréquentes ; sa relation avec C. calderana reste discutée.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux à allongé, jusqu’à 12 cm de diamètre, gris-vert couvert d’un voile cireux, couronné d’une laine jaune terne à brunâtre ; solitaire ou en touffes massives"
+   ],
+   [
+    "Côtes",
+    "12 à 13 (-16), aiguës à obtuses, à peine divisées en tubercules"
+   ],
+   [
+    "Épines",
+    "Très variables en couleur : noires, brunes ou grises ; 1 centrale droite de 33 à 38 mm ; 5 à 7 radiales plus fines, légèrement recourbées vers l’arrière, de 10 à 12 mm"
+   ],
+   [
+    "Fleur",
+    "Peu à la fois, en entonnoir, parfumées, de 3 à 3,5 cm de long ; ouvertes le jour et refermées la nuit, la floraison s’étale sur plusieurs jours"
+   ],
+   [
+    "Fruit",
+    "Vert à rosé, avec quelques écailles"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili : désert d’Atacama, entre Paposo et Cerro Moreno (province d’Antofagasta)",
+   "altitude": "100 à 1 100 m",
+   "milieu": "Terrain rocheux et nu, protégé du soleil direct par le brouillard côtier ; l’eau provient surtout de la condensation",
+   "points": [
+    [
+     -70.44,
+     -25.04
+    ],
+    [
+     -70.42,
+     -23.48
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Peu résistante au gel : tolérance de 0 °C.",
+   "hiver": "Au chaud et au sec, vers 10 °C, pour éviter la pourriture.",
+   "eau": "Régulière de printemps à automne, sans excès, en laissant le substrat sécher entre deux arrosages ; sec en hiver.",
+   "sol": "Mélange pour cactées très poreux ; un compost trop riche l’allonge.",
+   "engrais": "Riche en potassium, en été.",
+   "expo": "Plein soleil ou légère ombre, avec des arrosages prudents ; le bronzage en forte lumière favorise la floraison et la production d’épines. Protéger de la chaleur excessive en été.",
+   "multi": "Graines ou rejets ; greffage possible sur Selenicereus. Semis : 7 à 14 jours à 21 à 27 °C au printemps.",
+   "plus": [
+    "Reste petite ; convient aux pots, à une serre froide ou à une rocaille extérieure.",
+    "Sensible à la pourriture si elle est mal aérée.",
+    "Acariens rouges et cochenilles farineuses à surveiller ; traitement insecticide systémique deux fois par an conseillé pour une collection."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, sous-espèce de C. calderana, dont elle est souvent présentée comme synonyme.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Copiapoa atacamensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1741/Copiapoa_atacamensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "fiedleriana",
+  "auteur": "(K.Schum.) Backeb. 1935",
+  "ex_genre": "",
+  "couleur": "#f2dc3d",
+  "badges": [
+   "Chili : Atacama",
+   "Coussinets denses"
+  ],
+  "resume": "Copiapoa endémique du Chili, qui forme des coussinets denses de têtes sphériques. Localement abondante, l’espèce décline sous l’effet des véhicules tout-terrain, de l’urbanisation et de l’industrie.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ou en touffes, corps globuleux non allongé, gris-vert à brun, 5 à 8 cm de haut et de diamètre"
+   ],
+   [
+    "Côtes",
+    "15 à 20, droites, profondément crénelées, comprimées latéralement, nettement tuberculées sous les aréoles"
+   ],
+   [
+    "Épines",
+    "Noirâtres ou brunes, grisâtres avec l’âge ; centrales en général absentes ; 4 à 8 radiales raides, en aiguille, droites à légèrement courbées, de 8 à 30 mm"
+   ],
+   [
+    "Fleur",
+    "Jaune, 2,5 à 3 cm de long ; tépales internes jaune citron, les externes ornés d’une bande rouge centrale à la pointe"
+   ],
+   [
+    "Fruit",
+    "Globuleux, 10 à 15 mm de diamètre, verdâtre, à quelques longues écailles rougeâtres"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili : Atacama, des environs de Huasco jusqu’au nord de Carrizal Bajo",
+   "altitude": "0 à 600 m",
+   "milieu": "Collines côtières sèches (lomas costeras) dominant le bas de la vallée du Huasco, en compagnie d’autres cactus",
+   "points": [
+    [
+     -71.22,
+     -28.47
+    ],
+    [
+     -71.2,
+     -28.08
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Tolérance au gel de 0 °C.",
+   "hiver": "Au chaud et au sec pour éviter la pourriture.",
+   "eau": "Arrosages légers.",
+   "sol": "Bien drainé.",
+   "expo": "Plein soleil, sans lequel le corps s’allonge ; protéger de la chaleur et du soleil excessifs en été.",
+   "multi": "Graines ; rejets rarement.",
+   "plus": [
+    "Pot profond pour loger la racine pivotante.",
+    "Greffage souvent utilisé pour accélérer la croissance et garder une sauvegarde de la collection."
+   ]
+  },
+  "synonymes": "Echinocactus fiedlerianus K.Schum. ; Copiapoa coquimbana var. fiedleriana (K.Schum.) A.E.Hoffm. ; Copiapoa pepiniana var. fiedleriana (K.Schum.) Backeb.",
+  "classement": "Pour certains auteurs, variété de C. coquimbana.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Copiapoa fiedleriana",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1328/Copiapoa_fiedleriana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "leonensis",
+  "auteur": "Schaub & R.Keim 2006",
+  "ex_genre": "",
+  "couleur": "#f2a33a",
+  "badges": [
+   "Chili : Atacama",
+   "Fleur jaune orangé"
+  ],
+  "resume": "Copiapoa de la quebrada El León, dans la région d’Atacama, que certains auteurs rattachent à C. humilis. Souvent vu greffé, il pousse lentement.",
+  "botanique": [
+   [
+    "Port",
+    "Une à deux têtes, parfois davantage ; corps dur au toucher, sphérique ou légèrement allongé, gris-vert virant au rose au soleil, 55 mm de diamètre (35 à 80 mm)"
+   ],
+   [
+    "Racine",
+    "Napiforme, forte, jusqu’à 150 mm de long et 30 mm de large, à col étroit"
+   ],
+   [
+    "Côtes",
+    "11 à 16, d’environ 8 mm d’épaisseur et 40 à 50 mm de long ; les jeunes plants ont des tubercules en spirale"
+   ],
+   [
+    "Épines",
+    "8 à 10 radiales droites, en aiguille, de 50 à 130 mm, dirigées dans toutes les directions ; 1 à 3 centrales un peu plus épaisses, écartées du corps, qui deviennent gris foncé"
+   ],
+   [
+    "Fleur",
+    "1 à 2 à la fois au sommet laineux, jaune orangé, de 20 à 30 mm, diurnes, fermées la nuit, parfumées ; tépales externes verts virant au jaune à la base, pointe brun-rouge"
+   ],
+   [
+    "Fruit",
+    "Globuleux, 5 à 6 mm de diamètre, vert"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili : quebrada El León, région d’Atacama",
+   "altitude": "Du littoral jusqu’à environ 970 m",
+   "milieu": "Pentes sableuses et sol graveleux couvert de galets ou de blocs, souvent dans les fissures rocheuses ; parfois parmi de rares Euphorbia lactiflua",
+   "points": []
+  },
+  "culture": {
+   "froid": "Relativement résistante au froid, jusqu’à −5 °C, voire moins pendant de courtes périodes.",
+   "hiver": "Parfaitement sèche entre 5 et 15 °C, sans humidité atmosphérique élevée pendant le repos.",
+   "expo": "De l’ombre légère au plein soleil ; cette lumière garde les plantes saines, malgré une croissance lente.",
+   "eau": "Peu d’eau de mars à octobre, environ une fois par semaine en été par temps ensoleillé. Peu ou pas d’eau en hiver froid ou quand la nuit reste sous 10 °C, pour éviter la perte de racines. Sensible à l’excès d’eau.",
+   "sol": "Substrat minéral très perméable, avec peu de matière organique (tourbe, humus).",
+   "engrais": "Pas forcément nécessaire si le compost est frais ; en été seulement si le rempotage est ancien. Aucun engrais à partir de septembre, car une pousse luxuriante peut être fatale pendant les mois froids et sombres.",
+   "multi": "Souvent greffé, mais pousse aussi sur ses propres racines ; semis : 7 à 14 jours à 21 à 27 °C au printemps.",
+   "plus": [
+    "Culture en serre pas très difficile, mais croissance lente.",
+    "Boutures : enracinement en 2 à 6 semaines, à au moins 20 °C ; les tiges saines se prélèvent au printemps et en été."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, forme locale de C. humilis, dont elle se distingue par un corps plus ferme et une racine plus solide.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Copiapoa leonensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9809/Copiapoa_leonensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Copiapoa",
+  "nom": "solaris",
+  "auteur": "(F.Ritter) F.Ritter 1980",
+  "ex_genre": "",
+  "couleur": "#f2d43a",
+  "badges": [
+   "Chili : Antofagasta",
+   "Coussinets"
+  ],
+  "resume": "Copiapoa en coussinets, très lent à croître, endémique d’une aire restreinte près de Blanco Encalada et d’El Cobre, au sud d’Antofagasta. Il ne figure dans aucune aire protégée et subit la pression de l’exploitation minière et de ses poussières.",
+  "botanique": [
+   [
+    "Port",
+    "Coussinets à croissance lente ; les vieux sujets atteignent 2,30 m de diamètre et 90 cm de haut, avec des centaines de têtes ; tiges de 8 à 12 cm de diamètre, cylindriques, vert à gris-vert"
+   ],
+   [
+    "Côtes",
+    "8 à 12, élevées jusqu’à 3,5 cm, non tuberculées"
+   ],
+   [
+    "Épines",
+    "Jaunes, ambre ou brun-rougeâtres quand jeunes, puis gris crayeux ; robustes, droites ou un peu courbées, longues et entremêlées ; 2 à 5 centrales de 2 à 6 cm ; 7 à 10 radiales de 2 à 3 cm"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 3 cm de long et de diamètre, en entonnoir, jaune, parfois à gorge rosée ou rougeâtre ; tube laineux, souvent cachée dans la laine et les épines du sommet"
+   ],
+   [
+    "Fruit",
+    "Laineux, jusqu’à 15 mm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili : endémique d’une aire restreinte près de Blanco Encalada et d’El Cobre, au sud d’Antofagasta",
+   "altitude": "600 à plus de 1 000 m",
+   "milieu": "Pentes des collines côtières, sur sols granitiques ; climat très aride sans gel, température moyenne de 17,2 °C et 4 mm de pluie par an",
+   "points": []
+  },
+  "culture": {
+   "froid": "Peu résistante au gel : tolérance de 0 °C.",
+   "hiver": "Au chaud et au sec, vers 10 °C, pour éviter la pourriture.",
+   "expo": "Protéger de la chaleur et du soleil excessifs en été ; semble mieux pousser à l’ombre légère.",
+   "eau": "Arrosages légers mais réguliers en été, en laissant le substrat sécher entre deux ; sensible à l’excès d’eau.",
+   "sol": "Bien drainé.",
+   "multi": "Graines, à germination très lente (souvent un an) ; greffage pour accélérer la croissance.",
+   "plus": [
+    "Croissance extrêmement lente, même greffée.",
+    "Fleurit peu en serre, car elle a besoin de beaucoup de lumière."
+   ]
+  },
+  "synonymes": "Pilocopiapoa solaris F.Ritter",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Copiapoa solaris",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9786/Copiapoa_solaris"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
