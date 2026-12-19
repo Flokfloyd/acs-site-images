@@ -2585,5 +2585,663 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "crucigera",
+  "auteur": "Mart. 1832",
+  "ex_genre": "",
+  "couleur": "#d94f8c",
+  "badges": [
+   "Mexique",
+   "Fleur rose foncé"
+  ],
+  "resume": "Mammillaria à tiges globuleuses aplaties à cylindriques courtes, qui se divisent par dichotomie avec l’âge. Endémique d’une petite région à la frontière des États de Puebla et d’Oaxaca, elle pousse dans les fentes de falaises de gypse presque pur. Sa croissance extrêmement lente la rend rare et chère.",
+  "botanique": [
+   [
+    "Tiges",
+    "Aplaties globuleuses à cylindriques courtes, incurvées, jusqu’à 10 cm de haut et 4 à 6 cm de diamètre ; vert olive à vert-gris, parfois presque brun ou pourpre"
+   ],
+   [
+    "Mamelons",
+    "Serrés, fermes, carénés, aisselles pleines de laine blanche ; un peu de latex en période de croissance"
+   ],
+   [
+    "Épines",
+    "Radiales 22 à 30, fines, aciculaires ou sétacées, blanc vitré, jusqu’à 2 mm ; centrales 4 (–5), jaunâtres ou brunes, raides, jusqu’à 2 mm"
+   ],
+   [
+    "Fleur",
+    "Petite, en entonnoir, jusqu’à 1,2 cm, rose foncé, rarement au-dessus des épines ; floraison de fin d’hiver au début du printemps"
+   ],
+   [
+    "Fruit",
+    "Rose à rouge"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre du Mexique, à la frontière des États de Puebla et d’Oaxaca ; étendue d’environ 2 500 km² ; région de Teotitlán del Camino (Oaxaca)",
+   "altitude": "800 à 1 150 m",
+   "milieu": "Falaises verticales, dans les fentes et crevasses de la roche, souvent en gypse presque pur ; forêt tropicale sèche et végétation xérophile",
+   "points": [
+    [
+     -97.07,
+     18.13
+    ],
+    [
+     -97.4,
+     18.2
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte jusqu’à −5 °C si elle est tenue au sec.",
+   "hiver": "Très sec en hiver ; hivernage recommandé en serre lumineuse et chaude, à au moins 8 à 10 °C.",
+   "expo": "Plein soleil ou ombre l’après-midi en extérieur ; en intérieur, lumière vive avec un peu de soleil direct.",
+   "eau": "Sensible à l’humidité, risque de pourriture ; arrosages parcimonieux en croissance, très sec en hiver.",
+   "sol": "Substrat minéral très poreux, bon drainage.",
+   "engrais": "Riche en potasse, en été.",
+   "multi": "Semis direct après les dernières gelées, boutures ou greffe ; certaines plantes forment facilement des rejets, et des touffes en très peu d’années.",
+   "plus": [
+    "Pot bien drainé."
+   ]
+  },
+  "synonymes": "Cactus cruciger (Mart.) Kuntze ; Cactus curvispinus (Otto) Kuntze ; Mammillaria curvispina Otto ; Mammillaria discolor var. curvispina (Otto) Salm-Dyck",
+  "classement": "Deux sous-espèces sont reconnues, la nominale et la subsp. tlalocii.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria crucigera",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1835/Mammillaria_crucigera"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "decipiens",
+  "auteur": "Scheidw. 1838",
+  "ex_genre": "",
+  "couleur": "#f5e6ec",
+  "badges": [
+   "Mexique oriental",
+   "Fleur blanc rosé"
+  ],
+  "resume": "Mammillaria en touffes, à tiges globuleuses à claviformes, dont les longues épines radiales sétacées se croisent et forment un nid d’oiseau. Elle vit dans les canyons et les collines rocheuses, souvent sur sols volcaniques. Elle se multiplie facilement par boutures et forme vite de grosses touffes.",
+  "botanique": [
+   [
+    "Port",
+    "En touffes, formant souvent de larges monticules ; tiges globuleuses à claviformes, vert herbacé à vert foncé, 6 à 10 cm de haut et 4 à 7 (–10) cm de diamètre"
+   ],
+   [
+    "Mamelons",
+    "Mous, cylindriques à obtus, 10 à 22 mm de long et 5 à 7 mm de diamètre ; aisselles avec un peu de laine et 3 fines soies ; sans latex"
+   ],
+   [
+    "Épines",
+    "Radiales 5 à 11, étalées, 7 à 15 mm (parfois jusqu’à 30 mm), sétacées, droites, blanches à blanc brunâtre ; centrales 1 à 2 (rarement aucune), 10 à 27 mm, brun foncé"
+   ],
+   [
+    "Fleur",
+    "15 à 18 mm de long et 10 mm de large, en entonnoir large, légèrement parfumée ; segments internes presque blancs ou teintés de rose ; boutons rosés"
+   ],
+   [
+    "Fruit",
+    "Cylindrique, vert rougeâtre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique oriental : San Luis Potosí, Guanajuato et Querétaro ; canyons et collines rocheuses, souvent sur sols volcaniques",
+   "altitude": "1 550 à 2 150 m",
+   "milieu": "Canyons et collines rocheuses, sols volcaniques ; matorral, sous les arbustes",
+   "points": [
+    [
+     -101.0,
+     22.15
+    ],
+    [
+     -101.25,
+     21.02
+    ],
+    [
+     -100.39,
+     20.59
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez résistante si elle est sèche : −5 °C, certaines indications donnent −7 °C ; une chaleur minimale de 5 à 8 °C en repos est préférable.",
+   "hiver": "Repos hivernal nécessaire pour bien fleurir ; au sec, bien aérée, sans humidité atmosphérique élevée pendant le repos.",
+   "expo": "Filtrée ou ombre l’après-midi en extérieur ; en intérieur, lumière vive et un peu de soleil direct. Brûlure possible si trop exposée au soleil direct. Supporte mieux que la plupart des espèces la faible lumière, mais préfère la lumière vive ou le soleil du matin.",
+   "eau": "Régulier en été, sans excès, car les racines sont fragiles ; trop d’eau et d’ombre la rendent gonflée et désordonnée.",
+   "sol": "Substrat minéral très poreux ; éviter la tourbe et les apports humiques.",
+   "engrais": "Riche en potasse et phosphore, pauvre en azote, pendant la croissance.",
+   "multi": "Semis après les dernières gelées (germination en 7 à 14 jours à 21 à 27 °C) ; division ; boutures prélevées sur les rejets au tiers de la taille du parent, enracinement en 2 à 6 semaines.",
+   "plus": [
+    "Très bonne plante pour la culture en pot ; elle reste petite.",
+    "Convient à une serre froide ou à un châssis."
+   ]
+  },
+  "synonymes": "Cactus decipiens (Scheidw.) Kuntze ; Neomammillaria decipiens (Scheidw.) Britton & Rose ; Pseudomammillaria decipiens (Scheidw.) Buxb. ; Krainzia decipiens (Scheidw.) Doweld",
+  "classement": "Deux sous-espèces en plus de la forme nominale : albescens et camptotricha.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria decipiens",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9068/Mammillaria_decipiens"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "densispina",
+  "auteur": "(J.M.Coult.) Orcutt 1926",
+  "ex_genre": "",
+  "couleur": "#f2d74e",
+  "badges": [
+   "Mexique central",
+   "Fleur jaune"
+  ],
+  "resume": "Minuscule Mammillaria solitaire, entièrement cachée sous une couverture dense d’épines translucides jaune pâle à brun ambré. Elle produit au printemps de petites fleurs jaunâtres. Répandue dans les forêts de chênes sur sols volcaniques, elle croît lentement.",
+  "botanique": [
+   [
+    "Tiges",
+    "Globuleuses à cylindriques courtes, vert foncé, jusqu’à 6 (–10) cm de diamètre et 12 cm de haut, entièrement cachées par les épines"
+   ],
+   [
+    "Mamelons",
+    "Fermes à souples, coniques, courts et épais, verts, sans latex ; aisselles laineuses au début puis nues, sans soies"
+   ],
+   [
+    "Radiales",
+    "20 à 25 ou plus, blanc vitré, jaune pâle ou brun pâle, inégales, raides, fines, aciculaires, légèrement étalées, d’environ 1 cm"
+   ],
+   [
+    "Centrales",
+    "5 ou 6, droites, raides, plus longues que les radiales, à base bulbeuse, 10 à 12 (–15) mm ; rose-fuchsia à la pousse puis jaunes, souvent brun foncé dans la moitié ou le tiers supérieur"
+   ],
+   [
+    "Fleur",
+    "En entonnoir ; jaune, orangé ou pourpré à l’extérieur, jaune pâle à l’intérieur"
+   ],
+   [
+    "Fruit",
+    "Allongé, rose verdâtre ou crème"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique central : San Luis Potosí, Guanajuato, Jalisco, Aguascalientes, Durango, Querétaro et Zacatecas ; forêts de chênes sur sols volcaniques",
+   "altitude": "1 750 à 3 000 m",
+   "milieu": "Forêts de chênes sur sols volcaniques, souvent sur de gros rochers",
+   "points": [
+    [
+     -102.29,
+     21.88
+    ],
+    [
+     -101.0,
+     22.15
+    ],
+    [
+     -102.58,
+     22.77
+    ],
+    [
+     -104.67,
+     24.03
+    ],
+    [
+     -100.39,
+     20.59
+    ],
+    [
+     -101.25,
+     21.02
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à −5 °C ou moins si elle est tenue au sec.",
+   "hiver": "Repos hivernal et forte lumière nécessaires pour bien fleurir ; au sec.",
+   "expo": "Beaucoup de lumière pour fleurir et bien développer les épines ; passer progressivement de l’ombre au plein soleil, sinon brûlure. Au printemps, plein soleil possible jusqu’à l’arrivée de la chaleur ; dans une zone au soleil d’après-midi très fort, soleil du matin et ombre l’après-midi.",
+   "eau": "Régulier en été, sans excès ; arroser à fond seulement quand le sol est sec, et laisser sécher entre deux arrosages.",
+   "sol": "Substrat minéral très poreux et très drainant, avec perlite ou pierre ponce ajoutées.",
+   "engrais": "Riche en potasse, en été.",
+   "multi": "Semis direct après les dernières gelées, ou division ; prélever les rejets une fois qu’ils atteignent le tiers de la taille du parent.",
+   "plus": [
+    "Culture facile, croissance lente ; forme des touffes après plusieurs années.",
+    "Pot peu profond et du plus petit diamètre possible ; sensible aux acariens rouges, qu’on combat par arrosage au-dessus."
+   ]
+  },
+  "synonymes": "Cactus densispinus J.M.Coult. ; Neomammillaria densispina (J.M.Coult.) Britton & Rose ; Krainzia densispina (J.M.Coult.) Doweld ; Leptocladia densispina (J.M.Coult.) Buxb.",
+  "classement": "Ressemble vaguement à Mammillaria rhodantha, mais ne se divise pas par dichotomie. Sa relation avec Mammillaria microhelia reste à étudier.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria densispina",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20899/Mammillaria_densispina"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "dioica",
+  "auteur": "K.Brandegee 1897",
+  "ex_genre": "",
+  "couleur": "#f4ec9c",
+  "badges": [
+   "Californie, Mexique",
+   "Fleur jaune à blanche"
+  ],
+  "resume": "Mammillaria très épineuse, à tiges sphériques à longuement cylindriques, vert bleuté. Ses plantes portent souvent des fleurs toutes bisexuées ou toutes pistillées, un trait peu courant chez les Cactaceae. Elle vit en Californie (comté de San Diego), en Basse-Californie et à Sonora, sur coteaux herbeux et pentes graveleuses.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ou à plusieurs tiges à la base, parfois ramifiée ; sphérique à cylindrique allongée, 4 à 25 (parfois jusqu’à 33) cm de haut et 3 à 7 cm de diamètre ; vert bleuté, sans pilosité au sommet"
+   ],
+   [
+    "Mamelons",
+    "Fermes, cylindriques courts, sans latex ; aisselles laineuses avec 4 à 15 soies à peu près aussi longues que les mamelons"
+   ],
+   [
+    "Épines",
+    "Radiales 10 à 22, aciculaires, droites, blanches à pointes rosées, pourprées, brunes ou noires, 4 à 10 mm, étalées ; centrales 1 à 4 par aréole (parfois absentes), brun à brun-noir, aciculaires, robustes, l’inférieure plus épaisse et crochue"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, jaune à presque blanche avec une nervure médiane rose ou pourpre, 10 à 22 mm de long ; tépales internes crème à blancs, souvent échancrés ; floraison de la fin de l’hiver à la fin du printemps"
+   ],
+   [
+    "Fruit",
+    "Écarlate, ovoïde à claviforme, 10 à 25 mm, dressé hors de la tige, parfois encore présent quand une nouvelle floraison s’ouvre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud de la Californie (comté de San Diego), péninsule de Basse-Californie et Sonora, versant ouest des montagnes jusqu’à la baie de Magdalena",
+   "altitude": "10 à 1 500 m",
+   "milieu": "Coteaux herbeux, pentes graveleuses, lits de ravines sèches, scrub côtier et scrub à créosote, dans l’association avec Opuntia bigelovii",
+   "points": [
+    [
+     -117.16,
+     32.72
+    ],
+    [
+     -112.1,
+     24.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à −4 °C pendant une courte durée ; mieux vaut rester au-dessus de 5 °C pour éviter les taches sur l’épiderme.",
+   "hiver": "Repos hivernal presque au sec ; si le sol reste trop sec longtemps les racines peuvent se perdre, de même si la plante est à la fois humide et froide.",
+   "expo": "Plein soleil, en évitant seulement le soleil le plus dur de l’été ; trop d’ombre la rend plus verte, lâche et sujette à la pourriture. Elle bronze en pleine lumière, ce qui favorise la floraison, la laine et les épines.",
+   "eau": "De mars à fin mai, arrosage progressivement augmenté ; en été, régulier sans soucoupe d’eau ; de fin septembre à octobre, réduit pour la semi-dormance, puis régime d’hiver.",
+   "sol": "Substrat minéral ouvert et très drainant, avec peu de matière organique (tourbe, humus).",
+   "engrais": "Souvent inutile si le compost est frais ; en été seulement si la plante n’a pas été rempotée récemment ; aucune fertilisation à partir de septembre.",
+   "multi": "Semis direct après les dernières gelées (germination en 7 à 14 jours à 21 à 27 °C) ; rejets rares, à prélever quand ils atteignent un tiers de la taille du parent.",
+   "plus": [
+    "Culture assez difficile, mais floraison facile.",
+    "Excellente plante pour la culture en pot ; elle reste petite et convient à une serre froide ou à un châssis."
+   ]
+  },
+  "synonymes": "Chilita dioica (K.Brandegee) Buxb. ; Cochemiea dioica (K.Brandegee) Doweld ; Ebnerella dioica (K.Brandegee) Buxb. ; Neomammillaria dioica (K.Brandegee) Britton & Rose",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria dioica",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/916/Mammillaria_dioica"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "dixanthocentron",
+  "auteur": "Backeb. 1963",
+  "ex_genre": "",
+  "couleur": "#e57373",
+  "badges": [
+   "Mexique",
+   "Fleur rouge clair"
+  ],
+  "resume": "Mammillaria cylindrique robuste, pouvant atteindre 30 cm, à deux longues épines centrales jaunes. Elle pousse dans le nord-ouest de l’Oaxaca et le sud de Puebla, sur falaises, pentes rocheuses et murs calcaires. Dans de bonnes conditions, elle fleurit facilement et forme vite de grosses touffes.",
+  "botanique": [
+   [
+    "Port",
+    "Le plus souvent solitaire et non ramifiée, parfois divisée par dichotomie à maturité"
+   ],
+   [
+    "Tiges",
+    "Trapues, globuleuses à cylindriques courtes, 20 (–30) cm de haut et 7 à 8 cm de diamètre"
+   ],
+   [
+    "Mamelons",
+    "Cylindriques, sans latex ; aisselles avec peu de laine au début, puis laine frisée"
+   ],
+   [
+    "Épines",
+    "Radiales 19 à 20, fines, blanches, 2 à 4 mm ; centrales 2 à 4, jaunes le plus souvent, parfois blanches à rougeâtres, puis brunâtres ou blanchâtres à pointes sombres ; la supérieure jusqu’à 5 mm, l’inférieure jusqu’à 15 mm"
+   ],
+   [
+    "Fleur",
+    "Petite, rouge clair à rose rougeâtre pâle"
+   ],
+   [
+    "Fruit",
+    "Jaune à la base, orange au sommet"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l’Oaxaca et sud de Puebla ; près de San Juan de los Cues (Oaxaca) ; falaises, pentes rocheuses et murs calcaires",
+   "altitude": "500 à 2 500 m",
+   "milieu": "Forêt tropicale sèche à caducifoliés et forêt à Quercus et Pinus ; saxicole facultative (falaises, pentes rocheuses, murs calcaires, collines à l’ombre des arbres) ; sol alcalin (pH 7 à 8)",
+   "points": [
+    [
+     -97.07,
+     18.13
+    ],
+    [
+     -97.39,
+     18.46
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputée sensible au gel, un peu moins si elle est gardée sèche avant et pendant le froid.",
+   "hiver": "Repos hivernal à 8 à 12 °C si possible ; au sec.",
+   "expo": "En extérieur, situation vive et chaude ou ombre l’après-midi ; en intérieur, lumière vive et un peu de soleil direct. La forte lumière favorise la floraison, la laine et les épines.",
+   "eau": "Généreux pendant la croissance, sans excès (sujet à la pourriture) ; arroser moins en gros pot, les petits pots sont préférés.",
+   "sol": "Substrat cactus très poreux, neutre ou légèrement alcalin.",
+   "engrais": "Riche en potasse, en été.",
+   "multi": "Division, semis direct après les dernières gelées ou greffe ; semis germant en 7 à 14 jours à 21 à 27 °C ; bouture : laisser sécher la branche environ deux semaines, puis la poser sur le sol.",
+   "plus": [
+    "Pas particulièrement difficile sur racines propres ; excellente plante pour la culture en pot, qui reste petite."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Nom publié en 1963, invalide à l’origine (type non conservé), puis validé par Mottram en 1980.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria dixanthocentron",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/19098/Mammillaria_dixanthocentron"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "formosa",
+  "auteur": "Galeotti ex Pfeiff. 1838",
+  "ex_genre": "",
+  "couleur": "#f3e4ea",
+  "badges": [
+   "Nord du Mexique",
+   "Fleur rose pâle"
+  ],
+  "resume": "Mammillaria solitaire qui se ramifie par dichotomie avec l’âge et forme des monticules au fil du temps ; elle gagne en beauté en vieillissant. Très répandue et abondante dans plusieurs États du Mexique, elle pousse sous les arbustes en végétation xérophile. Ses fleurs, blanc terne à rose clair, forment une couronne au sommet.",
+  "botanique": [
+   [
+    "Tiges",
+    "Globuleuses d’abord puis cylindriques, sommet déprimé, 5 à 20 cm de haut et jusqu’à 10 cm (ou plus) de diamètre ; vert clair, devenant caoutchouteuse à la base avec l’âge"
+   ],
+   [
+    "Mamelons",
+    "Serrés, pyramidaux, à latex, en spirales très serrées ; aisselles laineuses et blanches, surtout dans la partie florifère"
+   ],
+   [
+    "Épines",
+    "Radiales 20 à 22, parfois absentes, fines, aciculaires à sétacées, parfois aplaties, presque horizontales, blanches, 3 à 6 mm ; centrales 4 à 7 (le plus souvent 6), rosâtres à brunes à pointes plus sombres, jusqu’à 8 mm"
+   ],
+   [
+    "Fleur",
+    "Diurne, en entonnoir, blanc terne à rose clair, en couronne sur les aréoles de l’année précédente ; floraison du printemps à l’été"
+   ],
+   [
+    "Fruit",
+    "Claviforme, rouge rosé terne"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord et centre du Mexique : Coahuila, Aguascalientes, Guanajuato, Zacatecas, Tamaulipas, Nuevo León et San Luis Potosí ; très répandue et abondante",
+   "altitude": "960 à 2 350 m",
+   "milieu": "Sous les arbustes, en matorral xérophile, sur collines et plaines",
+   "points": [
+    [
+     -101.0,
+     25.42
+    ],
+    [
+     -102.29,
+     21.88
+    ],
+    [
+     -102.58,
+     22.77
+    ],
+    [
+     -101.0,
+     22.15
+    ],
+    [
+     -99.15,
+     23.73
+    ],
+    [
+     -100.31,
+     25.67
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte brièvement −4 °C si elle est bien endurcie et tenue au sec.",
+   "hiver": "Aime peu l’eau en hiver, voire pas du tout.",
+   "expo": "Le maximum de lumière possible sans brûler la plante, pour garder des tiges compactes.",
+   "eau": "Bien arroser, puis laisser sécher complètement avant de réarroser pendant la croissance.",
+   "sol": "Substrat bien drainant.",
+   "multi": "Semis, qui germe facilement à 20 à 22 °C ; rejets quand il y en a ; pour le semis, trier les plants à laine blanche abondante.",
+   "plus": [
+    "Croît par dichotomie et par rejets ; en 12 à 15 ans, forme de grosses colonies de 50 cm de diamètre ou plus.",
+    "Rempotages fréquents nécessaires pour maîtriser sa croissance."
+   ]
+  },
+  "synonymes": "Cactus formosus Kuntze ; Neomammillaria formosa Britton & Rose",
+  "classement": "Quatre sous-espèces reconnues. Pour certains auteurs, chionocephala et microthele seraient de bonnes espèces. Pourrait être confondue avec M. sempervivi, dont les fleurs sont jaunes et les radiales peu nombreuses et vite caduques.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria formosa",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15832/Mammillaria_formosa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "hernandezii",
+  "auteur": "Glass & R.A.Foster 1983",
+  "ex_genre": "",
+  "couleur": "#c8325a",
+  "badges": [
+   "Mexique (Oaxaca)",
+   "Fleur rouge cerise"
+  ],
+  "resume": "Minuscule Mammillaria globuleuse, sans épines centrales, aux radiales blanches, crème ou fauves, un peu pectinées. Connue d’une aire de moins de 5 km² dans la vallée de Tehuacán-Cuicatlán, elle se rétracte dans le sol en saison sèche. Ses fruits restent enfouis dans la tige, un cas rare chez les cactus.",
+  "botanique": [
+   [
+    "Tiges",
+    "Déprimées globuleuses à globuleuses, molles, vert foncé, en général 2,5 cm au plus de diamètre et de hauteur (jusqu’à 4,5 cm de diamètre en culture) ; sans latex"
+   ],
+   [
+    "Mamelons",
+    "Pyramidaux, avec une courte laine blanche à l’aisselle"
+   ],
+   [
+    "Épines",
+    "Radiales 17 à 25, blanches, crème ou fauves, rayonnantes, un peu pectinées et recourbées vers l’arrière, non entrecroisées, 1,2 à 2,2 mm ; pas d’épines centrales"
+   ],
+   [
+    "Fleur",
+    "Diurne, rouge cerise à fuchsia (parfois blanche), gorge plus pâle, jusqu’à 20 mm de long et 2,5 cm de large ; se ferme la nuit. En culture, floraison en automne et en hiver, souvent mal développée en climat tempéré froid et humide ; une journée d’octobre bien ensoleillée est nécessaire pour l’ouverture"
+   ],
+   [
+    "Fruit",
+    "Reste enfoui dans la tige (fruit cryptocarpique) ; les graines y restent souvent environ 9 ans"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Oaxaca, vallée de Tehuacán-Cuicatlán (aire de répartition de moins de 5 km²) ; pentes calcaires",
+   "altitude": "2 200 à 2 300 m",
+   "milieu": "Espaces ouverts de la forêt chêne-pin et touffes d’herbe sur pentes calcaires",
+   "points": [
+    [
+     -97.39,
+     18.46
+    ],
+    [
+     -96.97,
+     17.79
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Peut supporter brièvement −5 °C.",
+   "hiver": "Hivernage lumineux et chaud, à au moins 8 à 10 °C, au sec.",
+   "expo": "Plein soleil indispensable ; avec moins de lumière, la plante devient verte, avec des aréoles ouvertes et très espacées.",
+   "eau": "Peu d’eau pendant la croissance et très sec en hiver ; sensible à l’excès d’eau, le drainage doit être bon.",
+   "sol": "Substrat minéral.",
+   "multi": "Semis, boutures (qui s’enracinent bien, si disponibles) ou greffe ; le semis est délicat et les plantes sur leurs propres racines sont lentes.",
+   "plus": [
+    "Culture délicate ; la plupart des sujets du commerce sont greffés, ce qui accélère la croissance et la floraison."
+   ]
+  },
+  "synonymes": "Bartschella hernandezii (Glass & R.A.Foster) Doweld",
+  "classement": "Fait partie des Mammillaria à fruits cryptocarpiques (série Longiflorae).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria hernandezii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5413/Mammillaria_hernandezii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Mammillaria",
+  "nom": "herrerae",
+  "auteur": "Werderm. 1931",
+  "ex_genre": "",
+  "couleur": "#d46a9a",
+  "badges": [
+   "Mexique (Querétaro)",
+   "Fleur rose à violet"
+  ],
+  "resume": "Petite Mammillaria en forme de balle de golf, couverte d’épines blanches appliquées qui la protègent du soleil et retiennent une couche d’air. Endémique d’une très petite zone du Querétaro, elle a fortement décliné à cause de la collecte illégale. Ses fleurs roses à rouge-violet, grandes pour une Mammillaria, sont très voyantes.",
+  "botanique": [
+   [
+    "Tiges",
+    "Globuleuses, parfois légèrement allongées avec l’âge, 2 à 3,5 cm de diamètre et de hauteur ; jusqu’à 8 cm de haut en culture, très lentement ; sans latex"
+   ],
+   [
+    "Mamelons",
+    "Serrés, cylindriques, tronqués au sommet ; aisselle nue"
+   ],
+   [
+    "Épines",
+    "Radiales 100 ou plus, inégales, entrelacées, sétacées, blanches ou grises, 1 à 5 mm ; pas d’épines centrales"
+   ],
+   [
+    "Fleur",
+    "Diurne, rose pâle à rouge-violet, 20 à 25 mm de long ; apparaît vers 5 à 7 ans, en avril et mai"
+   ],
+   [
+    "Fruit",
+    "Globuleux, blanchâtre, petit"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Querétaro, endémique d’une très petite zone : aire d’occupation de 0,87 km², une seule localité ; Cadereyta et Vista Hermosa",
+   "altitude": "(1 300–)1 800 à 2 050(–2 500) m",
+   "milieu": "Espaces ouverts entre les graminées et rochers calcaires en pente, fourrés semi-désertiques",
+   "points": [
+    [
+     -99.82,
+     20.68
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Peut être sensible au gel, mais résiste à −5 °C ou moins si elle est sèche.",
+   "hiver": "Totalement sec en hiver, avec une bonne ventilation.",
+   "expo": "Plein soleil, lumière maximale pour bien fleurir ; une forte lumière favorise une production dense d’épines.",
+   "eau": "Arroser avec parcimonie pendant la croissance ; très sensible à l’excès d’eau, qui fait pourrir les sujets.",
+   "sol": "Substrat minéral très perméable, sans tourbe ni humus, sans calcaire, modérément acide.",
+   "engrais": "Riche en potasse et phosphore, pauvre en azote, pendant la croissance.",
+   "multi": "Semis (germination difficile, en 7 à 14 jours à 21 à 27 °C au printemps) ou greffe ; rejets rares.",
+   "plus": [
+    "Rarement vue en culture ; veiller à favoriser une croissance lente. Souvent greffée sur un porte-greffe résistant au gel."
+   ]
+  },
+  "synonymes": "Chilita herrerae (Werderm.) Buxb. ; Escobariopsis herrerae (Werderm.) Doweld ; Neomammillaria herrerae (Werderm.) Y.Itô",
+  "classement": "Décrite en 1931 par Werdermann ; retrouvée à Vista Hermosa (Querétaro) en 1974.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Mammillaria herrerae",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9214/Mammillaria_herrerae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
