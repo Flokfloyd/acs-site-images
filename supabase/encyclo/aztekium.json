@@ -122,5 +122,65 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Aztekium",
+  "nom": "valdezii",
+  "auteur": "Velazco, Alvarado & Arias 2013",
+  "ex_genre": "",
+  "couleur": "#c2338f",
+  "badges": [
+   "Nuevo León (Mexique)",
+   "Fleur magenta"
+  ],
+  "resume": "Très petit cactus globuleux, étoilé vu d’en haut, endémique d’une zone d’environ 2 miles carrés du Rancho Guadelupe, dans l’État mexicain de Nuevo León. Il ne resterait que peu de sujets sauvages, leur milieu ayant été presque détruit par les pillards.",
+  "botanique": [
+   [
+    "Port",
+    "Étoilé vu d’en haut, simple ou ramifié à la base ; 2 à 6 cm de haut dans la nature"
+   ],
+   [
+    "Tige",
+    "Globuleuse, 1 à 6 cm de haut et jusqu’à 6 cm de diamètre, vert-gris ; surtout 5 côtes, sans côtes intercalaires"
+   ],
+   [
+    "Épines",
+    "3(–4), aplaties, papyracées, de 6 à 11 mm, courbées et tordues vers le sommet, présentes seulement dans la moitié supérieure"
+   ],
+   [
+    "Fleur",
+    "Apicale, en entonnoir, 10 à 19 mm de long et 15 à 25 mm de diamètre ; tépales externes blancs à la base et magenta clair à intense au sommet, internes rose foncé à magenta ; floraison fin du printemps et début de l’été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Rancho Guadelupe, Nuevo León (Sierra Madre Oriental)",
+   "altitude": "",
+   "milieu": "Ravins ombragés, parmi un mélange d’arbustes et de succulentes ; seul Selaginella lepidophylla pousse à proximité immédiate",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à de courtes périodes vers −4 °C lorsqu’il est au repos sec.",
+   "hiver": "Repos complet au sec en hiver.",
+   "eau": "Bon drainage et arrosages réguliers en été.",
+   "expo": "Préfère un peu d’ombre.",
+   "multi": "Semis : graines très fines, qui germent facilement mais avec un taux inférieur à 5 % ; plantules très sensibles pendant deux mois. Souvent greffé pour accélérer la croissance.",
+   "plus": "Croissance extrêmement lente. Les Aztekium sont de loin les cactus les plus difficiles à cultiver ; une fois établi sur ses propres racines, il est facile à entretenir."
+  },
+  "synonymes": "",
+  "classement": "Troisième espèce du genre Aztekium, après A. ritteri et A. hintonii. Le nom est parfois écrit « valdesii ».",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Aztekium valdezii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/25623/Aztekium_valdezii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

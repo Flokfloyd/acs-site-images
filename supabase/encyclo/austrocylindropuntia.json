@@ -1,0 +1,330 @@
+[
+ {
+  "genre": "Austrocylindropuntia",
+  "nom": "floccosa",
+  "auteur": "(Salm-Dyck ex Winterfeld) F.Ritter 1981",
+  "ex_genre": "",
+  "couleur": "#f2c53d",
+  "badges": [
+   "Puna andine",
+   "Couvert de laine"
+  ],
+  "resume": "Cactus couvre-sol formant des coussins compacts ou des colonies de milliers de têtes, couvert d’une laine blanche dense. Il vit à haute altitude sur la puna andine, du centre-nord du Pérou à la Bolivie.",
+  "botanique": [
+   [
+    "Port",
+    "Couvre-sol, en coussins compacts ou colonies de milliers de têtes, jusqu’à 60 cm de diamètre et plus"
+   ],
+   [
+    "Articles",
+    "Cylindriques, parfois ellipsoïdes à subglobuleux, jusqu’à 15 cm de long et 6 cm de diamètre, à tubercules en spirale"
+   ],
+   [
+    "Épines",
+    "Occasionnellement 2 ou plus, dressées, jaunes, d’environ 2 cm ; glochides longs, mous, sinueux, blanc-gris, parfois absents"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 3 cm de long, pétales orange-rouge (ou jaunes) à centre jaune ; péricarpelle sans épines"
+   ],
+   [
+    "Fruit",
+    "Globuleux tronqué, jaunâtre avant maturité, orangé et légèrement velu à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Du centre-nord du Pérou à la Bolivie, sur le haut plateau andin",
+   "altitude": "3 500 à 4 700 m",
+   "milieu": "Vallées sèches et pentes rocheuses de la puna, parmi les graminées et les arbustes bas",
+   "points": [
+    [
+     -77.0,
+     -9.0
+    ],
+    [
+     -75.5,
+     -12.0
+    ],
+    [
+     -68.2,
+     -16.5
+    ],
+    [
+     -67.5,
+     -19.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Rustique en extérieur si elle est protégée de la pluie et tenue au sec.",
+   "hiver": "Repos frais, entre 0 et −10 °C, et sec ; ce repos est important pour la floraison.",
+   "eau": "Arrosages moyens en été, sans excès (sensible à la pourriture) ; sec en hiver.",
+   "sol": "Substrat minéral très drainant ; pot à bon drainage.",
+   "expo": "Le maximum de soleil direct pour former laine et épines ; à l’ombre, la plante s’étiole et perd sa laine.",
+   "engrais": "Riche en potassium en été.",
+   "plus": "Croissance lente, mais forme de grosses touffes avec le temps. Excellente en pot, elle reste petite."
+  },
+  "synonymes": "Tephrocactus floccosus (Salm-Dyck) Backeb. in Möller ; Opuntia floccosa Salm-Dyck in Otto & A.Dietr. ; Andinopuntia floccosa (Salm-Dyck) Guiggi",
+  "classement": "Une sous-espèce, yanganucensis (Rauh & Backeb.) Ostolaza, est reconnue.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Austrocylindropuntia floccosa",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4105/Austrocylindropuntia_floccosa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Austrocylindropuntia",
+  "nom": "pachypus",
+  "auteur": "(K.Schum.) Backeb. 1941",
+  "ex_genre": "",
+  "couleur": "#e0402a",
+  "badges": [
+   "Pérou côtier",
+   "Fleur écarlate"
+  ],
+  "resume": "Cactus colonnaire endémique du Pérou central, près de la côte, où il est peu abondant et réparti par taches. Ses fleurs écarlates ou orange foncé sont rarement vues en culture.",
+  "botanique": [
+   [
+    "Port",
+    "Colonnaire, peu ramifié, environ 1 m de haut (parfois jusqu’à 3 m), en candélabre"
+   ],
+   [
+    "Tiges",
+    "Cylindriques, vert vif à foncé, 3 à 8 cm de diamètre, à larges tubercules rhomboïdaux en spirale, avec des épines partout"
+   ],
+   [
+    "Épines",
+    "20 à 30, subulées, filiformes, blanc-jaunâtre virant au gris, jusqu’à 2 cm, la plupart dirigées vers le bas"
+   ],
+   [
+    "Fleur",
+    "Petite, diurne, écarlate vif ou orange foncé, 2 à 4,5 cm de diamètre et 7 cm de long ovaire compris ; floraison en été"
+   ],
+   [
+    "Fruit",
+    "Parfois sans graines ; ceux-ci peuvent former des chaînes qui s’enracinent en tombant"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou central : Ancash (limite nord, vallée du Río Casma) et Lima (limite sud, vallée du Río Rímac)",
+   "altitude": "600 à 2 500 m",
+   "milieu": "Pentes rocheuses du matorral, uniquement dans les vallées ; touché par l’urbanisation et l’agriculture",
+   "points": [
+    [
+     -78.3,
+     -9.5
+    ],
+    [
+     -77.6,
+     -10.2
+    ],
+    [
+     -77.0,
+     -11.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Demande une température assez élevée, d’au moins 5 à 8 °C selon le porte-greffe.",
+   "hiver": "Sec en hiver.",
+   "eau": "Arrosages modérés pendant la saison de croissance ; sensible à l’humidité.",
+   "sol": "Substrat très drainant et minéral.",
+   "expo": "Plein soleil.",
+   "multi": "Graines rarement disponibles et très difficiles à germer ; bouturage souvent infructueux ou très lent, d’où la greffe fréquente.",
+   "plus": "Croissance lente. A. subulata est souvent utilisé comme porte-greffe, peu recommandé car trop vigoureux et sensible au froid ; de nouveaux clones plus résistants existent."
+  },
+  "synonymes": "Cylindropuntia pachypus (K.Schum.) Backeb. ; Maihueniopsis pachypus (K.Schum.) R.Kiesling ; Opuntia pachypus K.Schum.",
+  "classement": "Le nom évoque le péricarpelle épaissi de la fleur.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Austrocylindropuntia pachypus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4183/Austrocylindropuntia_pachypus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Austrocylindropuntia",
+  "nom": "shaferi",
+  "auteur": "(Britton & Rose) Backeb. 1951",
+  "ex_genre": "",
+  "couleur": "#8e1b2c",
+  "badges": [
+   "Jujuy et Bolivie",
+   "Fleur rouge foncé"
+  ],
+  "resume": "Cactus en touffes dressées, très épineux, de la prépuna et de la puna andines, présent dans la province argentine de Jujuy et en Bolivie.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes dressées de 30 cm de haut ou plus et 15 cm de diamètre, de 2 à 20 tiges ramifiées près du sol"
+   ],
+   [
+    "Segments",
+    "Cylindriques à subclaviformes, jusqu’à 15 cm de long et 2,5 à 3,5 cm de diamètre, vert foncé, très épineux"
+   ],
+   [
+    "Épines",
+    "6 à 15 par aréole, brunâtres, rouge-brun ou blanchâtres, fines, souples, étalées, de 1 à 5 cm ; parfois accompagnées de poils blancs"
+   ],
+   [
+    "Fleur",
+    "Rouge foncé, jusqu’à 3 cm de long, insérée sur les aréoles supérieures ; étamines jaunes"
+   ],
+   [
+    "Fruit",
+    "Globuleux, environ 2 cm de diamètre, rouge vif, à demi sec, sans épines ; tombe à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (Jujuy) ; Bolivie (Chuquisaca, Oruro, Potosí, Tarija)",
+   "altitude": "1 500 à 3 800 m",
+   "milieu": "Sols très rocheux, peu végétalisés ; collines sèches et rives de rivières",
+   "points": [
+    [
+     -65.5,
+     -23.2
+    ],
+    [
+     -65.26,
+     -19.04
+    ],
+    [
+     -67.1,
+     -17.97
+    ],
+    [
+     -65.75,
+     -19.58
+    ],
+    [
+     -64.74,
+     -21.53
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Protéger des fortes gelées.",
+   "hiver": "Sec en hiver.",
+   "eau": "Arrosages réguliers quand le sol est sec pendant la saison de croissance, mais prudents : sujet à la pourriture des racines.",
+   "sol": "Substrat minéral très drainant.",
+   "expo": "Plein soleil ou légère ombre.",
+   "multi": "Graines rares et très difficiles à germer ; bouturage facile, les tiges s’enracinent bien.",
+   "plus": "Originaire de haute altitude, il supporte mal les étés chauds et confinés : le placer dans un endroit aéré et bien ventilé."
+  },
+  "synonymes": "Opuntia shaferi Britton & Rose ; Cylindropuntia shaferi (Britton & Rose) Backeb. ; Austrocylindropuntia vestita var. shaferi (Britton & Rose) F.Ritter",
+  "classement": "A. weingartiana est considéré comme synonyme. Voisin d’A. vestita, dont il se distingue par ses tiges poilues seulement sur la jeune croissance et ses épines de 10 à 50 mm.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Austrocylindropuntia shaferi",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4151/Austrocylindropuntia_shaferi"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Austrocylindropuntia",
+  "nom": "subulata",
+  "auteur": "(Muehlenpf.) Backeb. 1941",
+  "ex_genre": "",
+  "couleur": "#d1452d",
+  "badges": [
+   "Pérou (origine probable)",
+   "Port arborescent"
+  ],
+  "resume": "Arbuste ou petit arbre aux longues tiges vert vif, à feuilles subulées persistantes. Probablement originaire des Andes du Pérou, il est aujourd’hui l’un des Opuntia les plus répandus d’Amérique du Sud, plantés en clôture naturelle.",
+  "botanique": [
+   [
+    "Port",
+    "Arbuste à tiges multiples ou petit arbre à tronc dressé simple, 3 à 4(–5) m de haut ; tronc de 6 à 10 cm de diamètre, écorce lisse et brune"
+   ],
+   [
+    "Rameaux",
+    "Allongés, non segmentés, 30 à 50 cm de long et 4 à 7 cm de diamètre, vert vif, un peu fragiles"
+   ],
+   [
+    "Feuilles",
+    "Subulées, vertes, plus charnues que chez les autres espèces, persistantes plus d’un an, 5 à 12 cm"
+   ],
+   [
+    "Épines",
+    "Une ou deux par aréole, parfois absentes (plus nombreuses sur les vieilles tiges), fines, droites, fortes, jaune pâle à gris blanchâtre, jusqu’à 8 cm"
+   ],
+   [
+    "Fleur",
+    "Rouge, portée vers l’extrémité des rameaux, ne s’ouvrant pas largement, jusqu’à 6 cm de long"
+   ],
+   [
+    "Fruit",
+    "Ovoïde à oblong ou en massue, 6 à 10 cm, feuillu, parfois épineux, parfois prolifère"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou (Andes), Bolivie et Argentine ; naturalisé en Europe du Sud et dans les tropiques",
+   "altitude": "",
+   "milieu": "Vallées interandines et matorrals ; très abondant là où il pousse",
+   "points": [
+    [
+     -75.0,
+     -12.0
+    ],
+    [
+     -66.5,
+     -17.5
+    ],
+    [
+     -65.5,
+     -27.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Semi-rustique : supporte −4 °C si le sol est très sec ; éviter moins de −5 °C pour ne pas tacher l’épiderme. Zone USDA 9–10. Conseil : pas de nuit sous 5 °C.",
+   "hiver": "Sec en hiver ; pas d’arrosage les jours couverts, humides ou froids.",
+   "eau": "Régulier en été, en laissant le substrat sécher complètement entre deux arrosages ; sensible à la pourriture en cas d’humidité et de froid.",
+   "sol": "Très drainant, sableux ou graveleux.",
+   "expo": "Plein soleil ou ombre de l’après-midi en extérieur ; en intérieur, forte lumière avec un peu de soleil direct.",
+   "multi": "Division des tiges ; les articles s’enracinent facilement dans un sol léger et drainant.",
+   "plus": "Supporte les très fortes chaleurs d’été ; feuilles comestibles, vendues comme légume en Amérique du Sud."
+  },
+  "synonymes": "Opuntia subulata (Muehlenpf.) Engelm. ; Pereskia subulata Muehlenpf. ; Maihueniopsis subulata (Muehlenpf.) R.Kiesling ; Cylindropuntia subulata (Muehlenpf.) F.M.Knuth",
+  "classement": "Deux sous-espèces : la sous-espèce type et exaltata (A.Berger) D.R.Hunt.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Austrocylindropuntia subulata",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4092/Austrocylindropuntia_subulata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

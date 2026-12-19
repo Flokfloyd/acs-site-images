@@ -1,0 +1,85 @@
+[
+ {
+  "genre": "Austrocactus",
+  "nom": "bertinii",
+  "auteur": "(Cels ex Hérincq) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#e9bfc6",
+  "badges": [
+   "Argentine et Chili",
+   "Fleur rosâtre ou jaunâtre"
+  ],
+  "resume": "Cactus colonnaire bas, aux épines crochues, extrêmement variable selon les populations. Ses grandes fleurs diurnes, rosâtres ou jaunâtres, naissent près du sommet ; le fruit reste presque sec.",
+  "botanique": [
+   [
+    "Port",
+    "Colonnaire bas, simple ou ramifié à la base, à plusieurs tiges ; 20 à 30(–50) cm de haut et 3 à 5(–8) cm de diamètre, vert olive foncé"
+   ],
+   [
+    "Côtes",
+    "Jusqu’à 12, saillantes et tuberculées"
+   ],
+   [
+    "Épines",
+    "Centrales 1 à 4, crochues, plus ou moins arquées ou presque droites ; la plus basse et la plus longue mesure 3 à 4(–6) cm, blanc crème, jaune-brun, brun-rouge, acajou ou presque noire ; radiales 6 à 10, claires, jusqu’à 1,5 cm"
+   ],
+   [
+    "Fleur",
+    "Diurne, jusqu’à 10 cm de diamètre et 6 cm de long, rosâtre ou jaunâtre, parfois avec un peu de violet ; stigmates rouges ou pourpres"
+   ],
+   [
+    "Fruit",
+    "Presque sec, globuleux, épineux et laineux, à fleur persistante"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (Chubut, La Pampa, Neuquén, Río Negro, Santa Cruz) et Chili (Aisén)",
+   "altitude": "",
+   "milieu": "Sols rocheux, souvent parmi les arbustes et les graminées ; espèce commune en Argentine",
+   "points": [
+    [
+     -70.5,
+     -38.5
+    ],
+    [
+     -68.0,
+     -43.5
+    ],
+    [
+     -69.0,
+     -50.0
+    ],
+    [
+     -72.5,
+     -45.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Théoriquement rustique jusqu’à −18 °C ou moins, surtout au sec.",
+   "hiver": "Hiver frais (−5 à −10 °C) et strictement sec.",
+   "eau": "Croît assez vite en été avec des arrosages copieux, à condition de laisser le substrat bien sécher entre deux.",
+   "sol": "Substrat minéral grossier, très drainant ; entourer le collet de sable ou de gravier grossier.",
+   "engrais": "Riche en potasse et en phosphore, pauvre en azote.",
+   "expo": "Plein soleil ; une ombre légère peut aider lors des journées les plus chaudes de l’été.",
+   "multi": "Rejets basaux, à laisser sécher quelques jours avant bouturage ; semis au printemps à 22–24 °C, graines non recouvertes.",
+   "plus": "Souvent greffé pour protéger ses racines sensibles. Culture relativement facile si elle reste froide et sèche en automne et en hiver."
+  },
+  "synonymes": "Cereus bertinii Cels ex Hérincq ; Echinocactus bertinii (Cels ex Hérincq) A.Berger ; Malacocarpus bertinii (Cels ex Hérincq) Hosseus ; Notocactus bertinii (Cels ex Hérincq) W.T.Marshall",
+  "classement": "A. patagonicus est rattaché à cette espèce. Une forme grêle, aux tiges de 1 à 2 cm de diamètre, est connue sous le nom d’A. gracilis.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Austrocactus bertinii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3996/Austrocactus_bertinii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

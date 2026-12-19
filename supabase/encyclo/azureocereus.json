@@ -1,0 +1,81 @@
+[
+ {
+  "genre": "Azureocereus",
+  "nom": "hertlingianus",
+  "auteur": "(Backeb.) Backeb. 1956",
+  "ex_genre": "",
+  "couleur": "#f4f4ef",
+  "badges": [
+   "Sud du Pérou",
+   "Jeunes tiges bleutées"
+  ],
+  "resume": "Grand cierge colonnaire des vallées interandines du sud du Pérou, très recherché des collectionneurs pour le voile bleu givré de ses jeunes tiges. Ses fleurs nocturnes blanches n’apparaissent qu’en été, sur les sujets de plus d’un mètre.",
+  "botanique": [
+   [
+    "Port",
+    "Tronc d’environ 1 m, puis plusieurs tiges érigées peu ramifiées ; jusqu’à 8 m de haut et 4 m d’étalement dans de bonnes conditions"
+   ],
+   [
+    "Tiges",
+    "Jusqu’à 30 cm de diamètre ; jeune croissance bleu turquoise vif, vieille croissance vert olive pâle"
+   ],
+   [
+    "Épines",
+    "Dimorphes : sur les jeunes tiges, 5 à 8, la plus longue jusqu’à 8 cm, jaunes à gris-jaune, pointe brune ; au sommet des tiges florales, jusqu’à 30 souples, en soies, jaunâtres"
+   ],
+   [
+    "Fleur",
+    "Nocturne, blanche, jusqu’à 5 cm de diamètre ; tube courbé, brun-pourpre foncé, à écailles frangées ; boutons et tépales externes presque noirs"
+   ],
+   [
+    "Fruit",
+    "Sec, 2,5 cm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Pérou : vallée du Mantaro (Apurímac, Ayacucho, Huancavelica)",
+   "altitude": "1 000 à 3 000 m",
+   "milieu": "Pentes des vallées interandines, dans des forêts andines sèches ; population abondante, localement en recul à cause de l’agriculture",
+   "points": [
+    [
+     -74.2,
+     -13.2
+    ],
+    [
+     -75.0,
+     -12.8
+    ],
+    [
+     -72.9,
+     -13.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez rustique : supporte −5 °C ou moins pendant de courtes périodes si le sol est sec ; éviter moins de 5 °C en culture.",
+   "hiver": "Repos frais à sec, entre 5 et 15 °C ; arrêter les arrosages dès octobre.",
+   "eau": "Arroser régulièrement de mars à octobre, quand le sol est sec ; les racines fines craignent l’humidité.",
+   "sol": "Substrat riche et très drainant ; pot à bon drainage.",
+   "engrais": "Pauvre en azote, au printemps et en été.",
+   "expo": "Plein soleil avec bonne aération.",
+   "multi": "Presque uniquement par graines, à semer au printemps ; les branches ne se bouturent ni ne se greffent.",
+   "plus": "Les vieux sujets s’affaissent sous leur poids : les tuteurer. Pourrit en hiver s’il reste humide. Décoratif, même hors floraison."
+  },
+  "synonymes": "Browningia hertlingiana (Backeb.) Buxb. in Krainz ; Clistanthocereus hertlingianus Backeb.",
+  "classement": "Pour certains auteurs, le nom retenu est Browningia hertlingiana. Les sujets de l’extrême sud de l’aire (vallée de Cotahuasi) diffèrent par leur morphologie et pourraient appartenir à une autre espèce, A. viridis.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Azureocereus hertlingianus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4254/Azureocereus_hertlingianus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
