@@ -2066,5 +2066,706 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "ochoterenae",
+  "auteur": "Backeb. 1936",
+  "ex_genre": "",
+  "couleur": "#f6eeee",
+  "badges": [
+   "Argentine",
+   "Fleur blanche"
+  ],
+  "resume": "Gymnocalycium aplati, brunâtre à gris-vert, solitaire ou formant de petites touffes en culture, de Córdoba et de San Luis (Argentine). Ses fleurs blanches à gorge rose pâle sont en entonnoir ; l’espèce est très variable en forme et en épines.",
+  "botanique": [
+   [
+    "Corps",
+    "Aplati, hémisphérique à sphérique, gris-vert, vert olive à brunâtre ; 3 à 4,5 cm de haut pour jusqu’à 8 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "9 à 12(-16), larges et plates, ou légèrement tuberculées"
+   ],
+   [
+    "Épines",
+    "Souvent pas d’épine centrale ; 3 radiales en général (1 ou 5, rarement 7), raides, droites à légèrement courbées, jaune brunâtre à jaune blanchâtre à pointe plus sombre, 1 à 1,5 cm (rarement jusqu’à 2,2 cm)"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, blanche à gorge rose pâle, 3,5 à 5,5 cm de long (rarement jusqu’à 6,5 cm) et 3,5 à 5,5 cm de diamètre"
+   ],
+   [
+    "Fruit",
+    "En barillet, vert à rouge terne, 1,5 à 2(-3) cm de long pour 1,5 à 2 cm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : Córdoba et San Luis ; signalée aussi à La Rioja",
+   "altitude": "",
+   "milieu": "Forêt de chaco, sur sols de montagne",
+   "points": [
+    [
+     -64.18,
+     -31.42
+    ],
+    [
+     -66.34,
+     -33.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputée résistante au gel si elle est maintenue au sec avant et pendant le froid ; rustique jusqu’à −5 °C, ou moins brièvement.",
+   "hiver": "Au sec, à 0 °C minimum.",
+   "eau": "Modérée à abondante en été, sans excès (sensible à la pourriture).",
+   "sol": "Substrat cactus très poreux, à pH bas ; éviter les sols riches en calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Supporte une lumière très vive mais préfère la lumière filtrée ou l’ombre de l’après-midi ; le soleil de midi en été peut brûler la plante ou freiner sa croissance. En forte lumière, elle bronze, ce qui favorise la floraison et les épines.",
+   "multi": "Division, semis (germination en 7 à 14 jours à 21–27 °C au printemps), bouturage de rameau.",
+   "plus": [
+    "Espèce à croissance estivale, facile à cultiver mais à croissance lente.",
+    "Floraison facile ; excellente plante de pot qui reste petite.",
+    "Rempotage tous les deux ans, dans un pot à bon drainage."
+   ]
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium ochoterenae",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/13754/Gymnocalycium_ochoterenae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "mesopotamicum",
+  "auteur": "R.Kiesling 1980",
+  "ex_genre": "",
+  "couleur": "#f8f8f4",
+  "badges": [
+   "Argentine",
+   "Fleur blanche"
+  ],
+  "resume": "Petit Gymnocalycium aplati, souvent solitaire dans la nature mais formant des touffes en culture, connu d’une zone très restreinte de la province de Corrientes (Argentine). Ses fleurs blanches peuvent atteindre 5,5 cm de long.",
+  "botanique": [
+   [
+    "Corps",
+    "Aplati-sphérique, ombiliqué au sommet, vert foncé ; 1,2 à 2,5 cm de haut pour jusqu’à 4 cm de diamètre (davantage en culture)"
+   ],
+   [
+    "Côtes",
+    "7 à 9, basses et obtuses, plus ou moins nettes, arrondies, à sillons transversaux"
+   ],
+   [
+    "Épines",
+    "Pas d’épine centrale ; 9 à 12 radiales inégales, en soies souples et plaquées, de 2 à 9 mm, brun rougeâtre puis grisâtres ou teintées de rose"
+   ],
+   [
+    "Fleur",
+    "Blanche, jusqu’à 5,5 cm de long et 6,5 cm de diamètre ; tépales externes rosés à strie médiane brunâtre plus foncée, internes blancs ; gorge rougeâtre"
+   ],
+   [
+    "Fruit",
+    "Étroitement en massue, vert terne, 20 à 30 mm de long, 7 à 8 mm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : Corrientes et Mercedes",
+   "altitude": "environ 200 m",
+   "milieu": "Herbages parsemés de pierres, sur sol peu profond",
+   "points": [
+    [
+     -58.08,
+     -29.18
+    ],
+    [
+     -58.83,
+     -27.47
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputée résistante au gel si elle est au sec avant et pendant le froid ; rustique jusqu’à −12 °C, ou moins brièvement ; mieux vaut éviter le gel pour une culture sûre.",
+   "hiver": "Au sec, à 0 °C minimum.",
+   "eau": "Modérée à abondante en été, sans excès (sensible à la pourriture).",
+   "sol": "Substrat cactus très poreux, à pH bas ; éviter les sols riches en calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Supporte une lumière très vive mais préfère la lumière filtrée ou l’ombre de l’après-midi ; le soleil de midi en été peut brûler la plante ou freiner sa croissance.",
+   "multi": "Division, semis (germination en 7 à 14 jours à 21–27 °C au printemps), bouturage de rameau.",
+   "plus": [
+    "Espèce à croissance estivale, facile à cultiver.",
+    "Croissance assez rapide et floraison facile ; forme des touffes dans les meilleures conditions.",
+    "Excellente plante de pot qui reste petite."
+   ]
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium mesopotamicum",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15257/Gymnocalycium_mesopotamicum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "nigriareolatum",
+  "auteur": "Backeb. 1934",
+  "ex_genre": "",
+  "couleur": "#f3f3ec",
+  "badges": [
+   "Argentine",
+   "Fleur blanche"
+  ],
+  "resume": "Gymnocalycium solitaire, vert glauque à vert velouté, aux aréoles noircissant dans la nature, des environs de la ville de Catamarca (Argentine). Ses épines assez robustes et ses fleurs blanches à gorge verdâtre à rougeâtre le distinguent.",
+  "botanique": [
+   [
+    "Corps",
+    "Solitaire, d’abord aplati-sphérique puis sub-sphérique, 10 à 15 cm de haut pour 10 à 20 cm de diamètre ; vert glauque à vert velouté, rougissant en plein soleil"
+   ],
+   [
+    "Côtes",
+    "8 à 16(-20), régulières et droites, divisées par des sillons transversaux en tubercules anguleux allant jusqu’à 3 cm de large"
+   ],
+   [
+    "Aréoles",
+    "Rondes à oblongues, 7 × 8 mm ; laine blanche à brun jaunâtre, qui grisonne ou noircit avec le temps dans la nature"
+   ],
+   [
+    "Épines",
+    "Radiales 5 à 7(-9), gris blanchâtre ou gris rosé, à pointe brune à noire, pouvant atteindre 30 mm ; épine centrale absente ou une, un peu plus longue, à pointe plus sombre"
+   ],
+   [
+    "Fleur",
+    "Blanche près du sommet, en entonnoir large, 45 à 50 mm de long et 35 à 45 mm de diamètre ; gorge verdâtre à rougeâtre ; anthères jaunes"
+   ],
+   [
+    "Fruit",
+    "Sphérique, vert clair à vert bleuté foncé, jusqu’à 1,5 cm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : autour de la ville de Catamarca, Cuesta de los Ángeles au sud-ouest, Sierra de Graciana au nord, Cuesta de Portezuelo au sud-est, et Belén",
+   "altitude": "500 à 1 500 m",
+   "milieu": "Parmi les rochers, dans les clairières et les buissons ; jamais dans les lieux dépourvus de pierres",
+   "points": [
+    [
+     -65.78,
+     -28.47
+    ],
+    [
+     -65.7,
+     -28.65
+    ],
+    [
+     -67.04,
+     -27.65
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputée résistante au gel si elle est au sec avant et pendant le froid ; rustique jusqu’à −5 °C, ou moins brièvement.",
+   "hiver": "Au sec, à 0 °C minimum.",
+   "eau": "Modérée à abondante en été, sans excès (sensible à la pourriture).",
+   "sol": "Substrat cactus très poreux, à pH bas ; éviter les sols riches en calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Supporte une lumière très vive mais préfère la lumière filtrée ou l’ombre de l’après-midi ; le soleil de midi en été peut brûler la plante ou freiner sa croissance.",
+   "multi": "Division, semis (germination en 7 à 14 jours à 21–27 °C au printemps), bouturage de rameau.",
+   "plus": [
+    "Espèce à croissance estivale, facile à cultiver.",
+    "Forme des touffes dans les meilleures conditions ; excellente plante de pot qui reste petite."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, synonyme de G. hybopleurum, dont il se distingue par la tige solitaire, les aréoles noires et les fruits bleutés. Proche de G. glaucum par la couleur jaune des anthères.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium nigriareolatum",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15765/Gymnocalycium_nigriareolatum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "oenanthemum",
+  "auteur": "Backeb. 1934",
+  "ex_genre": "",
+  "couleur": "#a33a4c",
+  "badges": [
+   "Argentine",
+   "Fleur rouge vineux"
+  ],
+  "resume": "Gymnocalycium solitaire, de taille modeste, aux épines robustes légèrement recourbées vers l’intérieur, de la Sierra Ambato (Catamarca, Argentine). Il se remarque par ses fleurs brillantes rouge vineux ou rose saumon profond.",
+  "botanique": [
+   [
+    "Corps",
+    "Aplati-globuleux, gris-vert terne à vert bleuté, 6 à 8(-10) cm de haut pour 7 à 9(-12) cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "(6-)11 à 13, larges, obtuses et nettement anguleuses"
+   ],
+   [
+    "Épines",
+    "Épine centrale en général absente, parfois une, dressée ; radiales en général 5(-7), gris rougeâtre à pointe sombre, d’abord rosâtres puis grises, robustes, droites à légèrement recourbées vers l’intérieur, jusqu’à 1,5–2 cm"
+   ],
+   [
+    "Fleur",
+    "Rouge vineux ou rose saumon profond, brillante, jusqu’à 5 cm de long et 4 à 4,5 cm de diamètre, durant environ 4 jours"
+   ],
+   [
+    "Fruit",
+    "Ovoïde, vert"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : Sierra Ambato, province de Catamarca (et peut-être La Rioja)",
+   "altitude": "800 à 1 800 m",
+   "milieu": "Prairies d’altitude ; les feux volontaires sont la principale menace",
+   "points": [
+    [
+     -66.25,
+     -28.35
+    ],
+    [
+     -66.4,
+     -28.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputée un peu résistante au gel si elle est au sec avant et pendant le froid ; rustique jusqu’à −12 °C, ou moins brièvement.",
+   "hiver": "Au sec.",
+   "eau": "Arroser régulièrement en été, sans excès (sensible à la pourriture).",
+   "sol": "Substrat cactus très poreux ; moins exigeante sur le sol que la plupart des cactus.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "À l’extérieur, lumière vive mais filtrée ou ombre de l’après-midi ; à l’intérieur, lumière vive et un peu de soleil direct. En forte lumière, elle bronze, ce qui favorise la floraison et les épines.",
+   "multi": "Division, semis, bouturage.",
+   "plus": [
+    "Facile à cultiver.",
+    "Excellente plante de pot qui reste petite et s’affiche bien."
+   ]
+  },
+  "synonymes": "Gymnocalycium carminanthum (Borth & Koop) H.Till ; Gymnocalycium tillianum Rausch",
+  "classement": "Autrefois, les plantes du versant ouest (G. tillianum) et celles à fleurs rouge carmin (G. carminanthum) étaient séparées ; elles ne diffèrent guère que par la forme des graines.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium oenanthemum",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/28334/Gymnocalycium_oenanthemum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "paediophilum",
+  "auteur": "F.Ritter ex Schütz 1977",
+  "ex_genre": "",
+  "couleur": "#f3e4e6",
+  "badges": [
+   "Paraguay",
+   "Fleur blanc rosé"
+  ],
+  "resume": "Petit Gymnocalycium vert pâle, formant de denses touffes, connu seulement du Cerro León, au Paraguay. Ses fleurs blanches à rose pâle, à gorge rougeâtre, fleurissent à la mi-été ; il est apparenté à G. chiquitanum.",
+  "botanique": [
+   [
+    "Corps",
+    "Déprimé-globuleux à cylindrique court, terne, vert clair à foncé, 5 à 8(-12) cm de diamètre ; ramifié en touffes dès la base"
+   ],
+   [
+    "Côtes",
+    "Le plus souvent 7, parfois jusqu’à 10 ; arrondies, plus marquées et légèrement tuberculées chez les vieux sujets"
+   ],
+   [
+    "Épines",
+    "Radiales 5 à 9, en aiguille, droites, jusqu’à 30 mm, brun rougeâtre puis grises à pointe brune ; 1 centrale robuste et rigide, 1,5 à 2,5(-4) cm, parfois accompagnée de 2 à 3 plus fines"
+   ],
+   [
+    "Fleur",
+    "Blanche à rose pâle, à gorge rougeâtre, 4,5 à 6(-8) cm de long et 5 à 6(-8) cm de diamètre ; boutons crème à jaunâtres ; pistil et stigmates roses"
+   ],
+   [
+    "Fruit",
+    "Ovale à sphérique, 5 à 18 mm de long, vert à vert bleuté avec des écailles rosées ; s’ouvre en longueur à maturité, pulpe blanche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Paraguay : Cerro León, département du Boquerón (Alto Paraguay)",
+   "altitude": "220 à 270 m",
+   "milieu": "Sommet d’une butte du Cerro León, sur les pentes entre des roches de quartz, dans les broussailles ; jamais dans la plaine",
+   "points": [
+    [
+     -61.5,
+     -21.7
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputée résistante au gel si elle est au sec avant et pendant le froid ; rustique jusqu’à −5 °C, ou moins brièvement.",
+   "hiver": "Au sec, à 0 °C minimum.",
+   "eau": "Modérée à abondante en été, sans excès (sensible à la pourriture).",
+   "sol": "Substrat cactus très poreux, à pH bas ; éviter les sols riches en calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Supporte une lumière très vive mais préfère la lumière filtrée ou l’ombre de l’après-midi ; le soleil de midi en été peut brûler la plante ou freiner sa croissance. En forte lumière, elle bronze, ce qui favorise la floraison et les épines.",
+   "multi": "Division, semis (germination en 7 à 14 jours à 21–27 °C au printemps), bouturage de rameau.",
+   "plus": [
+    "Espèce à croissance estivale, facile à cultiver.",
+    "Croissance assez rapide et floraison facile ; forme des touffes dans les meilleures conditions.",
+    "Excellente plante de pot qui reste petite."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Orthographe variable selon les auteurs : paediophylum (Plesnik 1977), pediophilum (Hunt 1999).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium paediophilum",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/17825/Gymnocalycium_paediophilum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "robustum",
+  "auteur": "Ferrari & Metzing 2002",
+  "ex_genre": "",
+  "couleur": "#f5eff1",
+  "badges": [
+   "Argentine",
+   "Fleur blanche"
+  ],
+  "resume": "Gymnocalycium robuste, aux côtes épaisses et aux tubercules arrondis, endémique du nord de Córdoba et du sud de Santiago del Estero (Argentine). Ses fleurs blanches à gorge rose, en entonnoir, apparaissent 2 à 3 à la fois près du centre.",
+  "botanique": [
+   [
+    "Corps",
+    "Sphérique ou hémisphérique, déprimé au sommet, 3 à 5 cm de haut pour 8 à 11 cm de diamètre ; gris ou gris-vert, teinté de mauve"
+   ],
+   [
+    "Côtes",
+    "9 à 11, droites, très plates et obtuses, de 15 mm de haut et 20 à 35 mm de large, divisées en 3 à 5 tubercules bas et arrondis, avec des podaria sous chaque aréole"
+   ],
+   [
+    "Épines",
+    "5 à 7, raides, jusqu’à 15 mm, dont une dirigée vers le bas ; blanches comme la craie à l’état sec, jaunâtres à base brune une fois mouillées ; pas d’épine centrale"
+   ],
+   [
+    "Fleur",
+    "En entonnoir large, blanche à gorge rose, jusqu’à 6 cm de long (rarement 7) et 6 cm de large"
+   ],
+   [
+    "Fruit",
+    "En massue (rarement fusiforme), gris et pruineux, 40 à 45 mm de long pour 15 à 18 mm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : nord de la province de Córdoba et sud de Santiago del Estero ; localité type près de Quilino (Córdoba)",
+   "altitude": "300 à 600 (-750) m",
+   "milieu": "Collines et crêtes basses de roche granitique friable, dans la forêt de chaco",
+   "points": [
+    [
+     -64.47,
+     -30.25
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputée résistante au gel si elle est au sec avant et pendant le froid ; rustique jusqu’à −5 °C, ou moins brièvement.",
+   "hiver": "Au sec, à 0 °C minimum.",
+   "eau": "Modérée à abondante en été, sans excès (sensible à la pourriture).",
+   "sol": "Substrat cactus très poreux, à pH bas ; éviter les sols riches en calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Supporte une lumière très vive mais préfère la lumière filtrée ou l’ombre de l’après-midi ; en plein soleil elle prend une couleur brun-rouge inégale, et le soleil de midi en été peut la brûler.",
+   "multi": "Semis direct après le dernier gel (germination en 7 à 14 jours à 21–27 °C au printemps).",
+   "plus": [
+    "Croissance lente mais floraison facile ; forme des touffes dans les meilleures conditions.",
+    "Excellente plante de pot qui reste petite."
+   ]
+  },
+  "synonymes": "Gymnocalycium cordobensis",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium robustum",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/25919/Gymnocalycium_robustum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "schroederianum",
+  "auteur": "Osten 1941",
+  "ex_genre": "",
+  "couleur": "#e3ead0",
+  "badges": [
+   "Argentine et Uruguay",
+   "Fleur vert pâle"
+  ],
+  "resume": "Gymnocalycium bas, solitaire dans la nature, d’Argentine (Buenos Aires, Corrientes, Santa Fe, Entre Ríos) et d’Uruguay (Río Negro). Ses fleurs vert jaunâtre pâle apparaissent de juin à l’automne, dès le jeune âge.",
+  "botanique": [
+   [
+    "Corps",
+    "Déprimé-sphérique, jusqu’à 7 cm de haut pour 14 cm de large, vert gris foncé"
+   ],
+   [
+    "Côtes",
+    "Environ 24, larges et obtuses, divisées par des sillons transversaux en tubercules très larges et marqués"
+   ],
+   [
+    "Épines",
+    "Pas d’épine centrale ; 7 radiales en général, jaune pâle puis gris cendré, à base rouge, inégales ; la plus basse est la plus longue et atteint souvent l’aréole du dessous"
+   ],
+   [
+    "Fleur",
+    "Près du sommet, en cloche ou en entonnoir, environ 70 mm de long et 55 mm de diamètre ; tube mince à écailles vert olive bordées de blanc ; tépales vert blanchâtre pâle, ou vert jaunâtre à base vert pâle"
+   ],
+   [
+    "Fruit",
+    "En poire étroite, environ 25 mm de long, vert gris pâle"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : Buenos Aires, Corrientes, Santa Fe et Entre Ríos ; Uruguay : Río Negro",
+   "altitude": "100 à 500 m",
+   "milieu": "Bois clairsemés bas, sur argile blanche ou rosée souvent inondée ; aussi terrain plat dégagé, lisière de bois ou sous les buissons, parfois dans l’herbe avec de la mousse",
+   "points": [
+    [
+     -60.32,
+     -36.89
+    ],
+    [
+     -60.17,
+     -36.93
+    ],
+    [
+     -58.3,
+     -33.12
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputée un peu résistante au gel si elle est au sec avant et pendant le froid ; rustique jusqu’à −12 °C, ou moins brièvement.",
+   "hiver": "Au sec.",
+   "eau": "Régulière en été, sans excès (sensible à la pourriture).",
+   "sol": "Substrat cactus très poreux.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "À l’extérieur, lumière vive mais filtrée ou ombre de l’après-midi ; à l’intérieur, lumière vive et un peu de soleil direct. En forte lumière, elle bronze, ce qui favorise la floraison et les épines.",
+   "multi": "Division, semis direct après le dernier gel (germination en 7 à 14 jours à 21–27 °C) ; bouturage de rameau.",
+   "plus": [
+    "Facile à cultiver, moins exigeante sur le sol que la plupart des cactus.",
+    "Excellente plante de pot qui reste petite."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, réuni à G. hyptiacanthum.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium schroederianum",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/29277/Gymnocalycium_schroederianum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "taningaense",
+  "auteur": "Piltz 1990",
+  "ex_genre": "",
+  "couleur": "#f4f2e2",
+  "badges": [
+   "Argentine",
+   "Fleur blanche"
+  ],
+  "resume": "Petit cactus gris-vert, à peine sorti du sol, de Córdoba et de San Luis (Argentine), solitaire dans la nature et formant des touffes en culture. Ses fleurs blanches ont la gorge jaunâtre et le tube mince.",
+  "botanique": [
+   [
+    "Corps",
+    "Déprimé-globuleux, gris-vert à reflet soyeux, 4,5 à 6 cm de diamètre et moins de 2,5 cm de haut (jusqu’à 4 cm en culture)"
+   ],
+   [
+    "Côtes",
+    "9 à 11, peu profondes, jusqu’à 12 mm de large, à faibles protubérances en menton"
+   ],
+   [
+    "Épines",
+    "Radiales 7 à 10, de 3 à 8 mm, dirigées sur le côté ou vers le bas, brun rougeâtre à gris ; 1 à 2 centrales, souvent absentes, jusqu’à 11 mm"
+   ],
+   [
+    "Fleur",
+    "Blanche à gorge jaunâtre, mince, 4 à 5,5 cm de long et 3 à 4,5 cm de diamètre ; péricarpelle de 1,4 à 2 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : provinces de Córdoba et de San Luis",
+   "altitude": "500 à 1 500 m",
+   "milieu": "Terrain plat et broussailleux du chaco, prairies et pentes modérées de roche sur sol sableux, souvent avec des Prosopis",
+   "points": [
+    [
+     -65.09,
+     -31.32
+    ],
+    [
+     -66.34,
+     -33.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputée un peu résistante au gel si elle est au sec avant et pendant le froid ; rustique jusqu’à −5 °C, ou moins brièvement.",
+   "hiver": "Au sec.",
+   "eau": "Modérée à abondante en été, sans excès (sensible à la pourriture).",
+   "sol": "Substrat cactus très poreux, à pH neutre ou acide ; éviter les sols riches en calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "À l’extérieur, lumière vive mais filtrée ou ombre de l’après-midi ; à l’intérieur, lumière vive et un peu de soleil direct. En forte lumière, elle bronze, ce qui favorise la floraison et les épines.",
+   "multi": "Division, semis direct après le dernier gel (germination en 7 à 14 jours à 21–27 °C) ; bouturage de rameau.",
+   "plus": [
+    "Culture facile, à croissance assez rapide et floraison facile ; forme des touffes dans les meilleures conditions.",
+    "Excellente plante de pot qui reste petite."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Proche de G. calochlorum : gorge de fleur jaune (rouge chez G. calochlorum), tube floral plus fin et graines plus grosses.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium taningaense",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/25309/Gymnocalycium_taningaense"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Gymnocalycium",
+  "nom": "marianae",
+  "auteur": "Perea, O.Ferrari, Las Peñas & R.Kiesling 2009",
+  "ex_genre": "",
+  "couleur": "#b5285a",
+  "badges": [
+   "Argentine",
+   "Fleur rouge magenta"
+  ],
+  "resume": "Gymnocalycium déprimé aux fleurs rouge magenta très voyantes, qui le distinguent de la plupart des Gymnocalycium, du département d’Andalgalá (Catamarca, Argentine). Il est connu d’une seule localité.",
+  "botanique": [
+   [
+    "Corps",
+    "Déprimé-sphérique, vert foncé parfois bronzé en plein soleil, jusqu’à 11 cm de haut pour 16 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "13 à 16, aiguës, avec des protubérances en menton sous les aréoles"
+   ],
+   [
+    "Épines",
+    "Radiales 5 à 11, droites à courbées, rigides, 15 à 20 mm, gris noirâtre à base plus sombre ; 1 centrale parfois absente, 20 à 25 mm"
+   ],
+   [
+    "Fleur",
+    "Campanulée, naissant du creux du sommet, souvent plusieurs à la fois ; rouge magenta, parfois rose à orangé avec une gorge magenta, 35 à 50 mm de long et 30 à 50 mm de diamètre ; elle change de couleur au fil des jours d’épanouissement"
+   ],
+   [
+    "Fruit",
+    "Fusiforme"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : département d’Andalgalá, province de Catamarca ; une seule localité connue",
+   "altitude": "1 700 à 1 800 m",
+   "milieu": "Vallée sèche en forêt de chaco, surtout sur des pentes rocheuses",
+   "points": [
+    [
+     -66.32,
+     -27.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Plus résistante au froid que la plupart ; rustique jusqu’à −12 °C, ou moins brièvement, si elle est au sec avant et pendant le froid.",
+   "hiver": "Au sec.",
+   "eau": "Régulière en été, sans excès (sensible à la pourriture).",
+   "sol": "Substrat cactus très poreux.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "À l’extérieur, lumière vive mais filtrée ou ombre de l’après-midi ; à l’intérieur, lumière vive et un peu de soleil direct. En forte lumière, elle bronze, ce qui favorise la floraison et les épines.",
+   "multi": "Division, semis direct après le dernier gel (germination en 7 à 14 jours à 21–27 °C) ; bouturage de rameau.",
+   "plus": [
+    "Culture facile, peu exigeante sur le sol ; croissance assez rapide.",
+    "Excellente plante de pot qui reste petite."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Classée vulnérable : collecte illégale probable et amélioration d’une route voisine déjà prévue.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Gymnocalycium marianae",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/28333/Gymnocalycium_marianae"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
