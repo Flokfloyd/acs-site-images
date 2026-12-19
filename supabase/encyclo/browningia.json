@@ -1,0 +1,92 @@
+[
+ {
+  "genre": "Browningia",
+  "nom": "candelaris",
+  "auteur": "Britton & Rose 1920",
+  "ex_genre": "",
+  "couleur": "#f4f1e4",
+  "badges": [
+   "Chili et Pérou",
+   "Fleur blanche"
+  ],
+  "resume": "Arborescent du désert d’Atacama, à tronc épais et branches sinueuses au sommet. Ses fleurs blanches tubulaires ne s’ouvrent qu’une fois par an, pendant 24 heures.",
+  "botanique": [
+   [
+    "Port",
+    "Tronc de 2 à 3 m, de 30 à 50 cm de diamètre à la base ; hauteur souvent de 3 à 5 m, parfois plus de 7 m"
+   ],
+   [
+    "Côtes",
+    "Environ 50 par tige"
+   ],
+   [
+    "Épines",
+    "Sur le tronc, 20 à 50 épines droites, brunes, de 6 à 15 cm ; sur les jeunes tiges, épines fines jaune brunâtre jusqu’à 1,3 cm"
+   ],
+   [
+    "Fleur",
+    "Tubulaire, blanche, de 8 à 12 cm, sur les longues branches sans épines ; une floraison par an, ouverte 24 heures"
+   ],
+   [
+    "Fruit",
+    "Charnu, jaune à maturité, jusqu’à 7 cm, comestible"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord du Chili et sud du Pérou, jusqu’à près de Lima",
+   "altitude": "1 600 à 2 800 m",
+   "milieu": "Désert d’Atacama, extrêmement aride ; moins de 200 mm de précipitations par an",
+   "points": [
+    [
+     -70.2,
+     -19.0
+    ],
+    [
+     -69.6,
+     -22.4
+    ],
+    [
+     -72.5,
+     -16.5
+    ],
+    [
+     -76.5,
+     -13.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte de courtes périodes vers −2 °C en sol sec ; peu résistant au gel.",
+   "hiver": "Hiver sec ; minimum conseillé de 5 à 10 °C pendant le repos.",
+   "eau": "Arrosages légers et réguliers en été, le sol séchant entre deux ; sensible à la surhumidité.",
+   "sol": "Substrat minéral très grossier, drainage soigné.",
+   "expo": "Plein soleil ou ombre légère.",
+   "engrais": "Engrais riche en potassium, en été.",
+   "plus": "Croissance de 5 à 10 mm par an ; environ 25 cm après 25 ans en culture."
+  },
+  "synonymes": "Cereus candelaris Meyen ; Browningia icaensis F.Ritter (sous-espèce icaensis)",
+  "classement": "Sous-espèce icaensis (F.Ritter) Hunt 2002 rattachée à l’espèce.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "Llifle – Browningia candelaris (Cereus candelaris)",
+    "u": "https://llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6317/Cereus_candelaris"
+   },
+   {
+    "t": "Desert-Tropicals – Browningia candelaris",
+    "u": "https://www.desert-tropicals.com/Plants/Cactaceae/Browningia_candelaris.html"
+   },
+   {
+    "t": "POWO – Cereus candelaris Meyen (accepté : Browningia candelaris)",
+    "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:52846-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
