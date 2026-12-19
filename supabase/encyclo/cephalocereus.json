@@ -146,5 +146,83 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Cephalocereus",
+  "nom": "senilis",
+  "auteur": "(Haw.) Pfeiff. 1838",
+  "ex_genre": "",
+  "couleur": "#e9a1ae",
+  "badges": [
+   "Mexique (Hidalgo)",
+   "Fleur rose-jaunâtre"
+  ],
+  "resume": "Cactus colonnaire d’Hidalgo et de Veracruz (Mexique), couvert d’un manteau de longs poils blancs soyeux. Ses fleurs nocturnes, roses à jaunâtres, naissent dans une zone laineuse (pseudocéphalium) au sommet ou près du sommet.",
+  "botanique": [
+   [
+    "Port",
+    "Colonnaire, dressé, 6 à 10 m, parfois jusqu’à 15 m ; ramifié seulement à la base"
+   ],
+   [
+    "Tiges",
+    "Vert clair à vert vif, puis grisâtres ; jusqu’à 30 cm de diamètre ; 20 à 30 côtes basses, légèrement entaillées"
+   ],
+   [
+    "Aréoles",
+    "Soies blanches à gris-blanc de 6 à 14 cm (épines radiales modifiées) ; épines centrales 1 à 5 (souvent 3), jaunâtres à grises, 1 à 5 cm"
+   ],
+   [
+    "Fleur",
+    "Nocturne, solitaire, en entonnoir, 5 à 9 cm de long et 7 à 8 cm de diamètre, rose-jaunâtre à rose"
+   ],
+   [
+    "Fruit",
+    "Obovoïde, 2,5 à 3 cm, rose ; graines noir brillant"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : endémique des États de Hidalgo et Veracruz",
+   "altitude": "",
+   "milieu": "Canyons calcaires, dans la végétation xérophile ; l’un des éléments dominants du matorral où il pousse",
+   "points": [
+    [
+     -98.74,
+     20.59
+    ],
+    [
+     -99.2,
+     20.4
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Tolère 0 °C ou moins, mais un minimum de 10 °C évite les marques sur la tige.",
+   "hiver": "Repos au frais et à la lumière, sans eau ni engrais, pour éviter l’étiolement.",
+   "expo": "Plein soleil à l’extérieur ; à l’intérieur, lumière vive et un peu de soleil direct.",
+   "eau": "Bien arroser puis laisser sécher ; préfère un peu plus d’eau que la plupart des cactées. Sensible aux maladies fongiques si le sol reste humide par temps froid.",
+   "sol": "Mélange fertile et bien drainé.",
+   "engrais": "Mensuel pendant la croissance, avec un engrais équilibré.",
+   "multi": "Boutures ou semis ; les semis germent facilement sous forte humidité, dans un substrat drainant.",
+   "plus": [
+    "Peut croître de 20 cm par an si elle est bien nourrie et arrosée pendant les mois les plus chauds.",
+    "Peut ne fleurir qu’à 10 à 20 ans."
+   ]
+  },
+  "synonymes": "Cactus senilis Haw. ; Cereus senilis (Haw.) DC. ; Pilocereus senilis (Haw.) Lem. ; Echinocactus senilis (Haw.) Beaton ; Cephalophorus senilis (Haw.) Lem.",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Cephalocereus senilis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6893/Cephalocereus_senilis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
