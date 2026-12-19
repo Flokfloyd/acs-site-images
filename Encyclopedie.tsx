@@ -214,14 +214,9 @@ const possede = (s: Set<string>, genre: string, nom: string) => { const k = sans
 
 // ---------- petite carte : points de la fiche + observations iNaturalist ----------
 // noms de pays affichés sur les cartes de répartition (position approximative de l'étiquette : longitude, latitude)
-const PAYS: [string, number, number][] = [
-    ["États-Unis", -100, 39], ["Mexique", -102, 23.5], ["Guatemala", -90.3, 15.6], ["Honduras", -86.6, 14.8], ["Nicaragua", -85, 12.8], ["Costa Rica", -84.1, 9.9], ["Panamá", -80.1, 8.5], ["Cuba", -78.5, 21.7], ["Haïti", -72.5, 19], ["Rép. dominicaine", -70.4, 18.9], ["Jamaïque", -77.3, 18.1], ["Porto Rico", -66.5, 18.2],
-    ["Colombie", -73.5, 4], ["Venezuela", -66.5, 7.5], ["Équateur", -78.3, -1.5], ["Pérou", -75, -9.5], ["Bolivie", -64.5, -16.8], ["Brésil", -51, -10], ["Paraguay", -58.3, -23.3], ["Uruguay", -56, -32.8], ["Argentine", -65, -35], ["Chili", -70.5, -30], ["Guyane", -53, 4],
-    ["Maroc", -6.5, 31.8], ["Canaries", -15.5, 28.3], ["Algérie", 2.5, 28], ["Égypte", 30, 26.5], ["Éthiopie", 39.5, 8.6], ["Somalie", 46, 6], ["Kenya", 37.9, 0.3], ["Tanzanie", 34.9, -6.3], ["Ouganda", 32.4, 1.4], ["Rép. dém. du Congo", 23.6, -2.9],
-    ["Angola", 17.5, -12.3], ["Zambie", 27.8, -13.5], ["Malawi", 34, -13.3], ["Mozambique", 35.5, -17.3], ["Zimbabwe", 29.8, -19], ["Botswana", 24.2, -22.3], ["Namibie", 17.5, -22], ["Afrique du Sud", 24.5, -30.5], ["Lesotho", 28.2, -29.6], ["Eswatini", 31.5, -26.5], ["Madagascar", 46.7, -19.4], ["Socotra", 53.8, 12.5],
-    ["Yémen", 47.5, 15.6], ["Oman", 57, 21], ["Arabie saoudite", 44.5, 23.9], ["Inde", 78.9, 22], ["Sri Lanka", 80.7, 7.8], ["Chine", 103, 34], ["Australie", 134, -25.5], ["Espagne", -3.7, 40.2], ["Italie", 12.5, 42.8], ["Grèce", 22, 39.3], ["Turquie", 35, 39],
+const PAYS: [string, number, number][] = [ // du plus grand au plus petit : les grands pays ont la priorité d’affichage
+    ["États-Unis", -100, 39], ["Mexique", -102, 23.5], ["Brésil", -51, -10], ["Argentine", -65, -35], ["Bolivie", -64.5, -16.8], ["Pérou", -75, -9.5], ["Chili", -70.5, -30], ["Colombie", -73.5, 4], ["Venezuela", -66.5, 7.5], ["Australie", 134, -25.5], ["Chine", 103, 34], ["Inde", 78.9, 22], ["Afrique du Sud", 24.5, -30.5], ["Namibie", 17.5, -22], ["Madagascar", 46.7, -19.4], ["Angola", 17.5, -12.3], ["Botswana", 24.2, -22.3], ["Rép. dém. du Congo", 23.6, -2.9], ["Éthiopie", 39.5, 8.6], ["Arabie saoudite", 44.5, 23.9], ["Algérie", 2.5, 28], ["Égypte", 30, 26.5], ["Maroc", -6.5, 31.8], ["Mozambique", 35.5, -17.3], ["Zambie", 27.8, -13.5], ["Tanzanie", 34.9, -6.3], ["Kenya", 37.9, 0.3], ["Somalie", 46, 6], ["Zimbabwe", 29.8, -19], ["Paraguay", -58.3, -23.3], ["Équateur", -78.3, -1.5], ["Oman", 57, 21], ["Yémen", 47.5, 15.6], ["Turquie", 35, 39], ["Espagne", -3.7, 40.2], ["Guatemala", -90.3, 15.6], ["Honduras", -86.6, 14.8], ["Nicaragua", -85, 12.8], ["Costa Rica", -84.1, 9.9], ["Panamá", -80.1, 8.5], ["Cuba", -78.5, 21.7], ["Haïti", -72.5, 19], ["Rép. dominicaine", -70.4, 18.9], ["Jamaïque", -77.3, 18.1], ["Porto Rico", -66.5, 18.2], ["Uruguay", -56, -32.8], ["Guyane", -53, 4], ["Canaries", -15.5, 28.3], ["Ouganda", 32.4, 1.4], ["Malawi", 34, -13.3], ["Lesotho", 28.2, -29.6], ["Eswatini", 31.5, -26.5], ["Socotra", 53.8, 12.5], ["Sri Lanka", 80.7, 7.8], ["Italie", 12.5, 42.8], ["Grèce", 22, 39.3],
 ]
-
 // cadrage robuste : les points des sources priment ; les observations éloignées (plantes cultivées, erreurs) ne décentrent plus la carte
 function cadrage(pts: [number, number][], obs: [number, number][], pt: Outils["pt"]) {
     const P = pts.map(([lo, la]) => pt(lo, la)), O = obs.map(([lo, la]) => pt(lo, la))
@@ -253,7 +248,15 @@ function CarteEspece({ pts, obs, encre, vert, o }: { pts: [number, number][]; ob
     if (lw / lh > 4 / 3) lh = lw * 0.75; else lw = lh * 4 / 3
     const u = lw / 400
     const vx0 = cx - lw / 2, vy0 = cy - lh / 2
-    const noms = PAYS.map(([n, lo, la]) => [n, ...pt(lo, la)] as [string, number, number]).filter(([, x, y]) => x > vx0 + 8 * u && x < vx0 + lw - 8 * u && y > vy0 + 10 * u && y < vy0 + lh - 6 * u)
+    // noms de pays sans chevauchement : on place d'abord les plus grands pays, puis on saute tout nom qui toucherait un nom déjà placé
+    const fs = 11 * u, places: [number, number, number, number][] = []
+    const noms = PAYS.map(([n, lo, la]) => [n, ...pt(lo, la)] as [string, number, number]).filter(([n, x, y]) => {
+        const l = n.length * fs * 0.68 + 6 * u, h = fs * 1.3
+        const b: [number, number, number, number] = [x - l / 2, y - h, x + l / 2, y + h * 0.3]
+        if (b[0] < vx0 + 4 * u || b[2] > vx0 + lw - 4 * u || b[1] < vy0 + 4 * u || b[3] > vy0 + lh - 4 * u) return false
+        if (places.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) return false
+        places.push(b); return true
+    })
     return (
         <svg viewBox={`${vx0} ${vy0} ${lw} ${lh}`} role="img" aria-label="Carte de répartition" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", background: carteFond }}>
             <path d={FRONTIERES} fill="none" stroke={encre} strokeOpacity={0.32} strokeWidth={0.8 * u} strokeDasharray={`${2.2 * u} ${2.2 * u}`} strokeLinejoin="round" />
