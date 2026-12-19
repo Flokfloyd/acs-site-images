@@ -34,9 +34,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Argentine (Buenos Aires, Córdoba, Entre Ríos, La Pampa, Río Negro, San Luis, Santiago del Estero), Brésil (Rio Grande do Sul), Uruguay ; la Colombie est aussi citée par POWO",
-   "altitude": "Jusqu’à 30 m (selon Llifle)",
-   "milieu": "Affleurements rocheux, prairies et pampas (selon Llifle) ; plante sous-arbustive succulente du biome subtropical (selon POWO)",
+   "texte": "Argentine (Buenos Aires, Córdoba, Entre Ríos, La Pampa, Río Negro, San Luis, Santiago del Estero), Brésil (Rio Grande do Sul), Uruguay ; la Colombie est aussi citée",
+   "altitude": "Jusqu’à 30 m",
+   "milieu": "Affleurements rocheux, prairies et pampas ; plante sous-arbustive succulente du biome subtropical",
    "points": [
     [
      -64.2,
@@ -69,16 +69,16 @@
    ]
   },
   "culture": {
-   "froid": "Ne pas laisser descendre sous 0 °C ; un substrat humide et froid fait pourrir la plante (selon Llifle).",
-   "hiver": "Garder au sec en hiver (selon Llifle).",
-   "eau": "Arrosage en été, de préférence à l’eau de pluie (selon Llifle).",
-   "engrais": "Fertilisation en été (selon Llifle).",
-   "sol": "Bien drainé, neutre à légèrement acide, très graveleux (selon Llifle).",
-   "expo": "Lumineuse et chaude ; supporte la mi-ombre, le plein soleil est à éviter (selon Llifle).",
-   "multi": "Par semis (selon Llifle)."
+   "froid": "Ne pas laisser descendre sous 0 °C ; un substrat humide et froid fait pourrir la plante.",
+   "hiver": "Garder au sec en hiver.",
+   "eau": "Arrosage en été, de préférence à l’eau de pluie.",
+   "engrais": "Fertilisation en été.",
+   "sol": "Bien drainé, neutre à légèrement acide, très graveleux.",
+   "expo": "Lumineuse et chaude ; supporte la mi-ombre, le plein soleil est à éviter.",
+   "multi": "Par semis."
   },
-  "synonymes": "Cactus erinaceus Haw. ; Echinocactus erinaceus (Haw.) Lem. ; Malacocarpus erinaceus (Haw.) Rümpler ; Notocactus erinaceus (Haw.) Krainz ; Parodia erinacea (Haw.) N.P.Taylor (selon Llifle et RHS) ; Parodia erinaceus (Haw.) N.P.Taylor (selon POWO)",
-  "classement": "Nom accepté différent selon les sources : Llifle et RHS retiennent Parodia erinacea, POWO écrit Parodia erinaceus. Le genre Wigginsia, retenu d’après Lodé, est conservé ici.",
+  "synonymes": "Cactus erinaceus Haw. ; Echinocactus erinaceus (Haw.) Lem. ; Malacocarpus erinaceus (Haw.) Rümpler ; Notocactus erinaceus (Haw.) Krainz ; Parodia erinaceus (Haw.) N.P.Taylor",
+  "classement": "Le genre Wigginsia est conservé ici ; certains auteurs la rattachent au genre Parodia (Parodia erinaceus).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

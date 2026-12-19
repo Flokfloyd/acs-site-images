@@ -13,7 +13,7 @@
   "botanique": [
    [
     "Port",
-    "Arborescent, 1–3 m (jusqu’à 4 m selon Wikipédia) ; tronc bas, couronne étalée et très ramifiée"
+    "Arborescent, 1–3 m ; tronc bas, couronne étalée et très ramifiée"
    ],
    [
     "Articles",
@@ -62,7 +62,7 @@
   },
   "culture": {},
   "synonymes": "",
-  "classement": "Deux variétés : fulgida et mamillata (Flora of North America). Hybride avec C. spinosior (C. ×kelvinensis, répandu) et avec C. leptocaulis selon Opuntiads. Nom anglais « chain fruit cholla » (Opuntiads).",
+  "classement": "Deux variétés : fulgida et mamillata. Hybride avec C. spinosior (C. ×kelvinensis, répandu) et avec C. leptocaulis. Nom anglais « chain fruit cholla ».",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -103,19 +103,19 @@
   "botanique": [
    [
     "Port",
-    "Arbuste ou petit arbre très ramifié, jusqu’à 3 m de haut selon Llifle, de 0,5 à 3 m selon Flora of North America, de 1 à 2,5 m selon l’Arboretum de l’Arizona ; tronc plein de 10 à 12 cm de diamètre (selon Llifle)"
+    "Arbuste ou petit arbre très ramifié, de 0,5 à 3 m de haut ; tronc plein de 10 à 12 cm de diamètre"
    ],
    [
     "Articles",
-    "Cylindriques, de 6 à 11 cm de long pour 5 à 30 mm de diamètre selon Llifle (6 à 10,5 cm pour 0,5 à 1,3 cm selon Flora of North America) ; tubercules allongés de 1 à 2 cm (selon Flora of North America)"
+    "Cylindriques, de 6 à 10,5 cm de long pour 0,5 à 1,3 cm de diamètre ; tubercules allongés de 1 à 2 cm"
    ],
    [
     "Épines",
-    "Épine principale de 8 à 35 mm, parfois jusqu’à 50 mm, généralement recourbée vers le bas selon Llifle ; les plus longues de 0,8 à 3,5 cm, jusqu’à 5 cm, selon Flora of North America ; jaune pâle à brun-rouge puis noires (selon Flora of North America)"
+    "Épine principale généralement recourbée vers le bas, les plus longues de 0,8 à 3,5 cm, jusqu’à 5 cm ; jaune pâle à brun-rouge puis noires"
    ],
    [
     "Fleur",
-    "2,5 à 3 cm de diamètre ; bronze foncé à orangé ; tépales internes de 17 à 20 mm (jaunes selon Llifle, verts ou orange-bronze selon Flora of North America) ; floraison de mai à juin selon Llifle, d’avril à juin selon Flora of North America"
+    "2,5 à 3 cm de diamètre ; bronze foncé à orangé ; tépales internes de 17 à 20 mm, verts ou orange-bronze ; floraison d’avril à juin"
    ],
    [
     "Fruit",
@@ -125,7 +125,7 @@
   "formes": "",
   "repartition": {
    "texte": "Arizona et Sonora (Mexique)",
-   "altitude": "300 à 1 000 m selon Llifle et Flora of North America ; 305 à 1 067 m selon l’Arboretum de l’Arizona",
+   "altitude": "300 à 1 000 m",
    "milieu": "Plaines désertiques, bajadas, bords de thalwegs et broussailles, notamment au Sonora",
    "points": [
     [
@@ -147,11 +147,11 @@
    ]
   },
   "culture": {
-   "eau": "Boutures : arrosage 1 à 2 fois par semaine (selon l’Arboretum de l’Arizona).",
-   "sol": "Sol bien drainant (selon l’Arboretum de l’Arizona).",
-   "expo": "Mi-ombre (selon l’Arboretum de l’Arizona).",
+   "eau": "Boutures : arrosage 1 à 2 fois par semaine.",
+   "sol": "Sol bien drainant.",
+   "expo": "Mi-ombre.",
    "multi": "Bouturage, plus facile que le semis ; semis possible.",
-   "plus": "Planter les boutures enracinées à 2 à 6 cm de profondeur (selon l’Arboretum de l’Arizona). Parfois utilisée en aménagement paysager (selon Flora of North America)."
+   "plus": "Planter les boutures enracinées à 2 à 6 cm de profondeur. Parfois utilisée en aménagement paysager."
   },
   "synonymes": "Grusonia arbuscula ; Opuntia arbuscula",
   "classement": "",
@@ -191,23 +191,23 @@
    "Nouveau-Mexique, Texas",
    "Fleur rose"
   ],
-  "resume": "Cactus arbustif très ramifié, à articles cylindriques, des plaines désertiques du Nouveau-Mexique et du Texas. Ses fleurs, rose, magenta ou lavande selon la plupart des sources, s’ouvrent en mai et en juin, et ses fruits sont sans épines.",
+  "resume": "Cactus arbustif très ramifié, à articles cylindriques, des plaines désertiques du Nouveau-Mexique et du Texas. Ses fleurs, rose, magenta ou lavande, s’ouvrent en mai et en juin, et ses fruits sont sans épines.",
   "botanique": [
    [
     "Port",
-    "Arbuste étalé, presque sans tronc, jusqu’à 1,8 m de haut et 60 à 90 cm de large selon Southwest Desert Flora (60 cm à 2,1 m de haut selon NPS) ; vieilles tiges ligneuses"
+    "Arbuste étalé, presque sans tronc, large de 60 à 90 cm ; vieilles tiges ligneuses"
    ],
    [
     "Articles",
-    "De 10 à 30 cm de long selon Southwest Desert Flora (jusqu’à 20 cm selon NPS), à tubercules proéminents"
+    "À tubercules proéminents"
    ],
    [
     "Épines",
-    "1 à 4 par aréole selon Southwest Desert Flora et NPS, grises ou roses selon Southwest Desert Flora, de 10 à 28 mm et jaunes à grises selon NPS ; gaine détachable et glochides (selon NPS)"
+    "1 à 4 par aréole, de 10 à 28 mm ; gaine détachable et glochides"
    ],
    [
     "Fleur",
-    "Rose, magenta ou lavande selon Southwest Desert Flora et NPS (brun-rougeâtre pâle selon American Southwest), environ 2,5 cm de diamètre selon NPS ; mai à juin"
+    "Rose, magenta ou lavande, environ 2,5 cm de diamètre ; mai à juin"
    ],
    [
     "Fruit",
@@ -216,8 +216,8 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "États-Unis : Nouveau-Mexique, Texas et, selon les sources, Oklahoma ou nord-est du Mexique (Southwest Desert Flora) ; extrême ouest du Texas selon American Southwest",
-   "altitude": "760 à 1 680 m selon Southwest Desert Flora ; 790 à 1 830 m selon NPS et American Southwest",
+   "texte": "États-Unis : Nouveau-Mexique et Texas, notamment l’extrême ouest du Texas ; signalée aussi en Oklahoma ou dans le nord-est du Mexique",
+   "altitude": "790 à 1 830 m",
    "milieu": "Plaines à créosote et mésquite, pentes rocheuses calcaires du désert de Chihuahua",
    "points": [
     [
@@ -235,11 +235,11 @@
    ]
   },
   "culture": {
-   "hiver": "Hivernage sec entre 5 et 15 °C (forme cristata, selon Llifle).",
-   "froid": "Rustique jusqu’à environ −5 °C (forme cristata, selon Llifle).",
-   "eau": "Arrosage modéré de mars à octobre ; sensible à la pourriture (forme cristata, selon Llifle).",
-   "sol": "Minéral, très drainant, peu de matière organique (forme cristata, selon Llifle).",
-   "expo": "Mi-ombre légère à plein soleil (forme cristata, selon Llifle)."
+   "hiver": "Hivernage sec entre 5 et 15 °C (forme cristata).",
+   "froid": "Rustique jusqu’à environ −5 °C (forme cristata).",
+   "eau": "Arrosage modéré de mars à octobre ; sensible à la pourriture (forme cristata).",
+   "sol": "Minéral, très drainant, peu de matière organique (forme cristata).",
+   "expo": "Mi-ombre légère à plein soleil (forme cristata)."
   },
   "synonymes": "Opuntia kleiniae DC. ; Grusonia kleiniae (DC.) G.D.Rowley ; Opuntia perrita Griffiths",
   "classement": "",
@@ -283,38 +283,38 @@
    "USA et Mexique",
    "Fleur magenta"
   ],
-  "resume": "Cylindropuntia arbustif ou petit arbre des régions arides du centre-sud des États-Unis et du centre et nord du Mexique, à articles cylindriques couverts d’épines gainées. Ses fleurs en coupe, pourpre ou magenta, s’ouvrent de la fin du printemps à l’été. Naturalisée dans plusieurs régions du monde, elle est aussi signalée dans le Victoria, en Australie.",
+  "resume": "Cylindropuntia arbustif ou petit arbre des régions arides du centre-sud des États-Unis et du centre et nord du Mexique, à articles cylindriques couverts d’épines gainées. Ses fleurs en coupe, rose à magenta, s’ouvrent de mai à août. Naturalisée dans plusieurs régions du monde, elle est aussi signalée dans le Victoria, en Australie.",
   "botanique": [
    [
     "Port",
-    "Arbuste ou petit arbre ; environ 1 m de haut selon Llifle (exceptionnellement 4,6 m), 3 m (jusqu’à 5) selon FNA, jusqu’à environ 3 m selon VicFlora ; tronc de 25 cm de diamètre selon Llifle, jusqu’à environ 23 cm selon VicFlora"
+    "Arbuste ou petit arbre de 3 m de haut (jusqu’à 5 m) ; tronc jusqu’à environ 23 cm de diamètre"
    ],
    [
     "Articles",
-    "Articles cylindriques de 8 à 40 cm de long et 2 à 3,5 cm de diamètre selon Llifle ; segments de 12 à 40 cm selon FNA ; feuilles cylindriques de 8 à 24 mm, caduques (Llifle)"
+    "Cylindriques, de 12 à 40 cm de long et 2 à 3,5 cm de diamètre ; feuilles cylindriques de 8 à 24 mm, caduques"
    ],
    [
     "Épines",
-    "8 à 30 par aréole selon Llifle, 2 à 30 selon VicFlora, longues de 2 à 3 cm selon Llifle, argentées, jaunes, brunes ou roses, à gaine papyracée ; FNA les dit beige à blanc sale, parfois jaunâtres, parfois absentes, avec des nombres incertains"
+    "2 à 30 par aréole, longues de 2 à 3 cm, à gaine papyracée ; beige à blanc sale, parfois jaunâtres, parfois absentes"
    ],
    [
     "Fleur",
-    "En coupe, pourpre ou magenta (rarement rose) selon Llifle, rose à magenta selon FNA ; 4 à 6 cm de long et parfois 8 à 9 cm de large (Llifle) ; floraison de fin du printemps à l’été selon Llifle, de mai à août selon FNA"
+    "En coupe, rose à magenta ; 4 à 6 cm de long et parfois 8 à 9 cm de large ; floraison de mai à août"
    ],
    [
     "Fruit",
-    "Obovoïde, nu, de 2,5 à 4,4 cm de long, vert à jaune selon Llifle ; tuberculé selon FNA"
+    "Obovoïde, nu, tuberculé, de 2,5 à 4,4 cm de long, vert à jaune"
    ],
    [
     "Graines",
-    "De 2,5 à 3,5 (-4) mm de diamètre (Llifle) ; 2n = 22 chromosomes (FNA)"
+    "De 2,5 à 3,5 (-4) mm de diamètre ; 2n = 22 chromosomes"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Texas, Nouveau-Mexique et Arizona (Llifle et FNA), Nevada (Llifle seul), Colorado, Kansas et Oklahoma (FNA seul) ; Mexique : Durango, Zacatecas et San Luis Potosí (Llifle et FNA), Chihuahua, Coahuila, Nuevo León et Tamaulipas (FNA seul). Naturalisée en Amérique du Sud, en Afrique du Sud, dans le bassin méditerranéen et en Australie selon Llifle ; en Australie, introduite et naturalisée en Australie-Occidentale, Australie-Méridionale, Queensland et Nouvelle-Galles du Sud selon VicFlora, et dans le Victoria, signalée dans les districts de Mildura et de Manangatang (VicFlora).",
-   "altitude": "1 200 à 2 400 m selon Llifle ; 1 100 à 1 800 m selon FNA (800 à 2 200 m aux extrêmes)",
-   "milieu": "Régions arides sur sols sableux ou graveleux, désert de Chihuahua et scrub xérophile (Llifle) ; déserts, prairies, bois de pins pignons et de genévriers, collines et plaines (FNA) ; bords de routes et anciens sites de décharge en Victoria, où elle est introduite (VicFlora)",
+   "texte": "États-Unis : Texas, Nouveau-Mexique, Arizona, Colorado, Kansas et Oklahoma. Mexique : Durango, Zacatecas, San Luis Potosí, Chihuahua, Coahuila, Nuevo León et Tamaulipas. Naturalisée en Amérique du Sud, en Afrique du Sud et dans le bassin méditerranéen. En Australie, introduite et naturalisée en Australie-Occidentale, Australie-Méridionale, Queensland et Nouvelle-Galles du Sud, et signalée dans le Victoria, dans les districts de Mildura et de Manangatang.",
+   "altitude": "1 100 à 1 800 m (800 à 2 200 m aux extrêmes)",
+   "milieu": "Déserts, prairies, bois de pins pignons et de genévriers, collines et plaines, sur sols sableux ou graveleux ; désert de Chihuahua et scrub xérophile ; en Victoria, bords de routes et anciens sites de décharge, où elle est introduite",
    "points": [
     [
      -106.5,
@@ -343,11 +343,11 @@
    ]
   },
   "culture": {
-   "froid": "Zone USDA 5A selon Llifle.",
-   "eau": "Selon Llifle, arrosage en été une fois le substrat complètement sec ; sec en hiver.",
-   "sol": "Très drainant selon Llifle.",
-   "expo": "Plein soleil ou ombre l’après-midi (Llifle).",
-   "plus": "Croissance estivale ; rempotage tous les deux ans au printemps (Llifle)."
+   "froid": "Zone USDA 5A.",
+   "eau": "Arrosage en été une fois le substrat complètement sec ; sec en hiver.",
+   "sol": "Très drainant.",
+   "expo": "Plein soleil ou ombre l’après-midi.",
+   "plus": "Croissance estivale ; rempotage tous les deux ans au printemps."
   },
   "synonymes": "Cactus imbricatus (Haw.) Lem. ; Cereus imbricatus Haw. ; Grusonia imbricata (Haw.) G.D.Rowley ; Opuntia imbricata (Haw.) DC. ; Opuntia arborescens Engelm. ; Cactus cylindricus James",
   "classement": "",
@@ -387,30 +387,30 @@
   "botanique": [
    [
     "Port",
-    "Arbuste succulent selon POWO ; cactus moyen à grand, jusqu’à plus de 2,4 m, à petit tronc ligneux distinct selon l’Arboretum"
+    "Arbuste succulent, cactus moyen à grand, jusqu’à plus de 2,4 m, à petit tronc ligneux distinct"
    ],
    [
     "Articles",
-    "Segments vert à vert-bleuté, souvent rougissants ou violacés sous fort ensoleillement (Arboretum)"
+    "Segments vert à vert-bleuté, souvent rougissants ou violacés sous fort ensoleillement"
    ],
    [
     "Épines",
-    "Plante épineuse ; nombre et longueur non précisés (Arboretum)"
+    "Plante épineuse ; nombre et longueur non précisés"
    ],
    [
     "Fleur",
-    "Environ 5 cm de diamètre, jaune, orange ou rouge selon l’individu, à la fin du printemps (Arboretum)"
+    "Environ 5 cm de diamètre, jaune, orange ou rouge selon l’individu, à la fin du printemps"
    ],
    [
     "Fruit",
-    "Peu distinct, sans épines, difficile à distinguer des tiges à distance (Arboretum)"
+    "Peu distinct, sans épines, difficile à distinguer des tiges à distance"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Mexique : Sonora, nord-ouest de Sinaloa et Chihuahua selon POWO ; sud-est de l’Arizona et nord du Mexique selon l’Arboretum.",
+   "texte": "Mexique : Sonora, nord-ouest de Sinaloa et Chihuahua ; sud-est de l’Arizona.",
    "altitude": "",
-   "milieu": "Biome désertique ou de broussailles sèches (POWO) ; collines rocheuses et bajadas, en peuplements denses où les oiseaux nichent (Arboretum)",
+   "milieu": "Biome désertique ou de broussailles sèches ; collines rocheuses et bajadas, en peuplements denses où les oiseaux nichent",
    "points": [
     [
      -110.5,
@@ -431,13 +431,13 @@
    ]
   },
   "culture": {
-   "eau": "Très peu d’eau une fois établi (Arboretum).",
-   "sol": "Bien drainé (Arboretum).",
-   "expo": "Plein soleil (Arboretum).",
-   "multi": "Boutures de tiges, à laisser cicatriser à l’air libre avant plantation (Arboretum)."
+   "eau": "Très peu d’eau une fois établi.",
+   "sol": "Bien drainé.",
+   "expo": "Plein soleil.",
+   "multi": "Boutures de tiges, à laisser cicatriser à l’air libre avant plantation."
   },
   "synonymes": "Opuntia thurberi Engelm. (1856) ; Grusonia thurberi (Engelm.) G.D.Rowley",
-  "classement": "Trois sous-espèces acceptées selon POWO : subsp. alamosensis, subsp. thurberi et subsp. versicolor.",
+  "classement": "Trois sous-espèces acceptées : subsp. alamosensis, subsp. thurberi et subsp. versicolor.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -470,34 +470,34 @@
    "Basse-Californie",
    "Fleur pourpre bronze"
   ],
-  "resume": "Cylindropuntia arbustif à tronc distinct, présent en Basse-Californie et Basse-Californie du Sud ainsi que sur l’île Tortuga selon Llifle. Ses fleurs pourpre bronze s’ouvrent d’avril à juin, et ses fruits sont verts puis jaunes à maturité. Selon Llifle, il résiste à environ -2 °C.",
+  "resume": "Cylindropuntia arbustif à tronc distinct, présent en Basse-Californie, en Basse-Californie du Sud et sur l’île Tortuga. Ses fleurs pourpre bronze s’ouvrent d’avril à juin, et ses fruits sont verts puis jaunes à maturité.",
   "botanique": [
    [
     "Port",
-    "Arbuste ouvert à tronc distinct, de 1 à 2 m (parfois plus de 2,4 m ; 60 cm en culture) selon Llifle ; var. molesta jusqu’à 2,5 m"
+    "Arbuste ouvert à tronc distinct, de 1 à 2 m (parfois plus de 2,4 m ; 60 cm en culture) ; var. molesta jusqu’à 2,5 m"
    ],
    [
     "Articles",
-    "Articles de 7 à 12 (-40) cm de long, 1 à 3 cm de large, jusqu’à 4 cm de diamètre au sommet ; vert pâle à vert-gris ; feuilles linéaires de 10 mm au plus (Llifle)"
+    "Articles de 7 à 12 (-40) cm de long, 1 à 3 cm de large, jusqu’à 4 cm de diamètre au sommet ; vert pâle à vert-gris ; feuilles linéaires de 10 mm au plus"
    ],
    [
     "Épines",
-    "(4 à) 6 à 10 (-11) épines inégales, à gaines papyracées ; 1 à 5 les plus longues de 2,5 à 5 cm ; 2 à 7 secondaires de 0,5 à 1,2 cm (Llifle)"
+    "(4 à) 6 à 10 (-11) épines inégales, à gaines papyracées ; 1 à 5 les plus longues de 2,5 à 5 cm ; 2 à 7 secondaires de 0,5 à 1,2 cm"
    ],
    [
     "Fleur",
-    "Pourpre bronze, parfois jaune, vert-bronze ou marron foncé ; 19 à 26 mm de long et 3 à 5 cm de diamètre ; d’avril à juin (Llifle)"
+    "Pourpre bronze, parfois jaune, vert-bronze ou marron foncé ; 19 à 26 mm de long et 3 à 5 cm de diamètre ; d’avril à juin"
    ],
    [
     "Fruit",
-    "Ovoïde, vert, jaune à maturité, de 2 à 4 cm de long, avec ou sans épines (Llifle)"
+    "Ovoïde, vert, jaune à maturité, de 2 à 4 cm de long, avec ou sans épines"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Mexique : Basse-Californie, Basse-Californie du Sud et île Tortuga (Llifle).",
+   "texte": "Mexique : Basse-Californie, Basse-Californie du Sud et île Tortuga.",
    "altitude": "",
-   "milieu": "Matorral désertique et côtier, sols volcaniques, alluvions sableuses ou graveleuses, vallées et pentes (Llifle)",
+   "milieu": "Matorral désertique et côtier, sols volcaniques, alluvions sableuses ou graveleuses, vallées et pentes",
    "points": [
     [
      -115.5,
@@ -518,13 +518,13 @@
    ]
   },
   "culture": {
-   "froid": "Rustique jusqu’à -2 °C selon Llifle, moins si le sol est très sec ; en culture, éviter moins de 0 °C.",
-   "eau": "Régulière en été, substrat complètement sec entre deux arrosages ; sec en hiver (Llifle).",
-   "sol": "Très drainant (Llifle).",
-   "expo": "Plein soleil, ou ombre l’après-midi en extérieur ; en intérieur, lumière vive avec un peu de soleil direct (Llifle)."
+   "froid": "Rustique jusqu’à -2 °C, moins si le sol est très sec ; en culture, éviter moins de 0 °C.",
+   "eau": "Régulière en été, substrat complètement sec entre deux arrosages ; sec en hiver.",
+   "sol": "Très drainant.",
+   "expo": "Plein soleil, ou ombre l’après-midi en extérieur ; en intérieur, lumière vive avec un peu de soleil direct."
   },
   "synonymes": "Opuntia molesta Brandegee ; Grusonia molesta (Brandegee) G.D.Rowley",
-  "classement": "eFloraMex nomme le taxon Cylindropuntia molesta subsp. molesta. Les données botaniques de cette fiche proviennent de la seule encyclopédie Llifle ; eFloraMex et SEINet ne servent qu’à l’identification du nom.",
+  "classement": "Le taxon est aussi nommé Cylindropuntia molesta subsp. molesta.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

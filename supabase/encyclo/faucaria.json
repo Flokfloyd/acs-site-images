@@ -118,11 +118,11 @@
   "botanique": [
    [
     "Port",
-    "Petite plante en rosettes, d’environ 5 cm de haut (World of Succulents)"
+    "Petite plante en rosettes, d’environ 5 cm de haut"
    ],
    [
     "Feuilles",
-    "Triangulaires à lancéolées, de 3 à 4 cm de long, vert pâle à gris-vert ; marge blanche cornée avec 0 à 3 dents assez grandes ; plus petites, plus étroites et sans marques que chez les autres Faucaria (Llifle)"
+    "Triangulaires à lancéolées, de 3 à 4 cm de long, vert pâle à gris-vert ; marge blanche cornée avec 0 à 3 dents assez grandes ; plus petites, plus étroites et sans marques que chez les autres Faucaria"
    ],
    [
     "Fleur",
@@ -130,12 +130,12 @@
    ],
    [
     "Précocité",
-    "Floraison souvent dès l’âge de deux ans (Llifle)"
+    "Floraison souvent dès l’âge de deux ans"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique du Sud : Cap-Oriental (World of Succulents, Desert-Tropicals) ; Wikipédia ajoute le Cap-Occidental",
+   "texte": "Afrique du Sud : Cap-Oriental",
    "altitude": "",
    "milieu": "",
    "points": [
@@ -150,18 +150,18 @@
    ]
   },
   "culture": {
-   "froid": "Supporte un court épisode de gel léger (Llifle) ; World of Succulents : zones USDA 9b à 11b.",
-   "hiver": "Très sec en hiver, arroser juste assez pour éviter le flétrissement (Llifle).",
-   "expo": "Plein soleil à ombre légère (Llifle) ; ombre partielle en cas de forte chaleur (World of Succulents).",
-   "eau": "Arroser en saison de croissance et laisser bien sécher entre deux arrosages ; tolère un peu d’excès (Llifle).",
-   "sol": "Sol bien drainé (Llifle).",
-   "multi": "Semis facile (7 à 14 jours vers 21 °C) ; boutures difficiles à enraciner (Llifle).",
+   "froid": "Supporte un court épisode de gel léger.",
+   "hiver": "Très sec en hiver, arroser juste assez pour éviter le flétrissement.",
+   "expo": "Plein soleil à ombre légère ; ombre partielle en cas de forte chaleur.",
+   "eau": "Arroser en saison de croissance et laisser bien sécher entre deux arrosages ; tolère un peu d’excès.",
+   "sol": "Sol bien drainé.",
+   "multi": "Semis facile (7 à 14 jours vers 21 °C) ; boutures difficiles à enraciner.",
    "plus": [
-    "Croissance surtout au printemps et à l’automne (World of Succulents)."
+    "Croissance surtout au printemps et à l’automne."
    ]
   },
-  "synonymes": "Mesembryanthemum bosscheanum A.Berger ; Faucaria albidens N.E.Br. ; F. haagei Tischer ; F. kendrewensis L.Bolus ; F. paucidens N.E.Br. ; F. peersii L.Bolus (selon Llifle)",
-  "classement": "Llifle précise que plusieurs variétés ont été décrites mais que leur statut reste incertain. Bonne plante pour débutant.",
+  "synonymes": "Mesembryanthemum bosscheanum A.Berger ; Faucaria albidens N.E.Br. ; F. haagei Tischer ; F. kendrewensis L.Bolus ; F. paucidens N.E.Br. ; F. peersii L.Bolus",
+  "classement": "Plusieurs variétés ont été décrites, mais leur statut reste incertain. Bonne plante pour débutant.",
   "sources": [
    {
     "t": "Llifle – Faucaria bosscheana",

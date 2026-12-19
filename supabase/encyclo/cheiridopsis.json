@@ -126,7 +126,7 @@
    ],
    [
     "Fleur",
-    "Jusqu’à 8 cm de diamètre, crème à jaune pâle (jaune, orange ou blanche selon PlantZAfrica), souvent violette à rouge à l’extérieur et au bout des pétales ; s’ouvre l’après-midi ; pollinisée par des abeilles"
+    "Jusqu’à 8 cm de diamètre, crème à jaune pâle, souvent violette à rouge à l’extérieur et au bout des pétales ; s’ouvre l’après-midi ; pollinisée par des abeilles"
    ],
    [
     "Cycle",
@@ -136,8 +136,8 @@
   "formes": "",
   "repartition": {
    "texte": "Afrique du Sud (Namaqualand et Richtersveld, Cap-Nord, jusqu’au nord du Cap-Occidental) et sud de la Namibie jusqu’à Lüderitz ; plus forte concentration près de Stinkpot et Platbakkies",
-   "altitude": "Environ 300 m (Llifle)",
-   "milieu": "Petits peuplements presque purs sur plaines sableuses, souvent dans des lits de rivières asséchés, sur gneiss et granite ; régions à pluies d’hiver (100–200 mm par an, Llifle)",
+   "altitude": "Environ 300 m",
+   "milieu": "Petits peuplements presque purs sur plaines sableuses, souvent dans des lits de rivières asséchés, sur gneiss et granite ; régions à pluies d’hiver (100–200 mm par an)",
    "points": [
     [
      18.0,
@@ -154,18 +154,18 @@
    ]
   },
   "culture": {
-   "froid": "Gel léger toléré jusqu’à environ −5 °C si le sol est sec ; zones USDA 9A à 11 (Llifle).",
-   "hiver": "Plante hivernale, en repos l’été (Llifle, PlantZAfrica).",
-   "expo": "Plein soleil ou ombre légère en hiver ; frais et ombragé en été (Llifle).",
-   "eau": "Très peu en été, davantage à l’automne et au printemps ; un manque d’eau en saison de croissance est aussi nuisible (Llifle).",
-   "sol": "Sol sableux, minéral, très bien drainé ; sensible à l’excès de potassium (Llifle).",
-   "multi": "Semis à l’automne (graines trempées 24 h, recouvertes d’environ 1 mm de sable, germination en 7 à 14 jours) (PlantZAfrica, Llifle).",
+   "froid": "Gel léger toléré jusqu’à environ −5 °C si le sol est sec ; zones USDA 9A à 11.",
+   "hiver": "Plante hivernale, en repos l’été.",
+   "expo": "Plein soleil ou ombre légère en hiver ; frais et ombragé en été.",
+   "eau": "Très peu en été, davantage à l’automne et au printemps ; un manque d’eau en saison de croissance est aussi nuisible.",
+   "sol": "Sol sableux, minéral, très bien drainé ; sensible à l’excès de potassium.",
+   "multi": "Semis à l’automne (graines trempées 24 h, recouvertes d’environ 1 mm de sable, germination en 7 à 14 jours).",
    "plus": [
-    "Culture jugée facile (PlantZAfrica) ; sujette à la pourriture des racines (Llifle)."
+    "Culture jugée facile ; sujette à la pourriture des racines."
    ]
   },
-  "synonymes": "Mesembryanthemum denticulatum Haw. ; Cheiridopsis candidissima (Haw.) N.E.Br. ; C. inconspicua N.E.Br. ; C. littlewoodii L.Bolus ; C. macrophylla L.Bolus ; C. vanheerdei L.Bolus (selon Llifle)",
-  "classement": "Préoccupation mineure (PlantZAfrica).",
+  "synonymes": "Mesembryanthemum denticulatum Haw. ; Cheiridopsis candidissima (Haw.) N.E.Br. ; C. inconspicua N.E.Br. ; C. littlewoodii L.Bolus ; C. macrophylla L.Bolus ; C. vanheerdei L.Bolus",
+  "classement": "Préoccupation mineure.",
   "sources": [
    {
     "t": "Llifle – Cheiridopsis denticulata",

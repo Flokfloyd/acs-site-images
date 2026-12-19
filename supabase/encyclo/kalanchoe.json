@@ -163,7 +163,7 @@
    "Rosette en palettes",
    "Rougit au froid"
   ],
-  "resume": "Rosette de grandes feuilles arrondies, épaisses, gris-vert à pruine grise et bordées de rouge au froid. Une haute hampe porte au début du printemps des fleurs tubulaires blanchâtres à jaune pâle, parfumées.",
+  "resume": "Rosette de grandes feuilles arrondies, épaisses, gris-vert à pruine grise et bordées de rouge au froid. Une haute hampe porte des fleurs tubulaires blanchâtres à jaune pâle, parfumées.",
   "botanique": [
    [
     "Port",
@@ -179,18 +179,18 @@
    ],
    [
     "Fleur",
-    "Tube de corolle de 6–10 mm, blanc à jaune verdâtre pâle ; floraison de la fin de l’hiver au début de l’été selon les sources (PlantZAfrica : février à juin)"
+    "Tube de corolle de 6–10 mm, blanc à jaune verdâtre pâle ; floraison de février à juin"
    ],
    [
     "Après la floraison",
-    "La rosette meurt souvent après avoir fleuri mais laisse de nombreux rejets à la base (RHS)"
+    "La rosette meurt souvent après avoir fleuri mais laisse de nombreux rejets à la base"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique du Sud (escarpement du Limpopo et du Mpumalanga, nord-est du KwaZulu-Natal), Eswatini (Swaziland) ; Llifle l’indique aussi vers le nord jusqu’au Zimbabwe et au Mozambique",
+   "texte": "Afrique du Sud (escarpement du Limpopo et du Mpumalanga, nord-est du KwaZulu-Natal), Eswatini (Swaziland) ; aussi, plus au nord, jusqu’au Zimbabwe et au Mozambique",
    "altitude": "",
-   "milieu": "Prairie et bushveld, sites rocheux, pentes exposées et sommets ; pentes granitiques en bois ou savane (Llifle)",
+   "milieu": "Prairie et bushveld, sites rocheux, pentes exposées et sommets ; pentes granitiques en bois ou savane",
    "points": [
     [
      30.0,
@@ -215,18 +215,18 @@
    ]
   },
   "culture": {
-   "froid": "Supporte brièvement environ −2 °C (Llifle) ; gel léger à moyen toléré, gel sévère brûle les feuilles (PlantZAfrica). RHS : H1B, protection hivernale en climat britannique.",
-   "hiver": "Plutôt au sec en hiver (Llifle) ; les feuilles rougissent complètement avec des nuits fraîches.",
-   "expo": "Plein soleil à mi-ombre, endroit chaud et aéré (Llifle) ; RHS conseille de protéger du soleil brûlant d’été.",
-   "eau": "Arrosages modérés à l’automne et au printemps, copieux en été puis laisser sécher ; l’excès d’eau est la première cause d’échec (Llifle).",
-   "sol": "Substrat très drainant et pauvre, avec sable, pierre ponce ou lave (Llifle).",
-   "multi": "Rejets de la base ou boutures de feuilles ; les feuilles tombées s’enracinent facilement (Llifle).",
+   "froid": "Gel léger à moyen toléré, gel sévère brûle les feuilles ; protection hivernale en climat britannique (H1B).",
+   "hiver": "Plutôt au sec en hiver ; les feuilles rougissent complètement avec des nuits fraîches.",
+   "expo": "Plein soleil à mi-ombre, endroit chaud et aéré ; protéger du soleil brûlant d’été.",
+   "eau": "Arrosages modérés à l’automne et au printemps, copieux en été puis laisser sécher ; l’excès d’eau est la première cause d’échec.",
+   "sol": "Substrat très drainant et pauvre, avec sable, pierre ponce ou lave.",
+   "multi": "Rejets de la base ou boutures de feuilles ; les feuilles tombées s’enracinent facilement.",
    "plus": [
-    "Pucerons et cochenilles farineuses possibles (Llifle) ; plante toxique pour les moutons (PlantZAfrica)."
+    "Pucerons et cochenilles farineuses possibles ; plante toxique pour les moutons."
    ]
   },
-  "synonymes": "Kalanchoe albiflora H.M.L.Forbes ; K. aleurodes Stearn (selon Llifle)",
-  "classement": "Préoccupation mineure (PlantZAfrica). Souvent confondu avec Kalanchoe thyrsiflora (Llifle). Sous-espèce montana, plus petite (moins de 1 m, tige glanduleuse-poilue).",
+  "synonymes": "Kalanchoe albiflora H.M.L.Forbes ; K. aleurodes Stearn",
+  "classement": "Préoccupation mineure. Souvent confondu avec Kalanchoe thyrsiflora. Sous-espèce montana, plus petite (moins de 1 m, tige glanduleuse-poilue).",
   "sources": [
    {
     "t": "Llifle – Kalanchoe luciae",
@@ -255,7 +255,7 @@
    "Madagascar",
    "Plante de jours courts"
   ],
-  "resume": "Kalanchoe succulent d’intérieur courant, à feuilles luisantes et à denses corymbes de petites fleurs, rouge écarlate à l’état sauvage. Originaire de Madagascar, il fleurit sous jours courts.",
+  "resume": "Kalanchoe succulent d’intérieur courant, à feuilles luisantes et à denses corymbes de petites fleurs, rouge écarlate à l’état sauvage. Originaire de Madagascar.",
   "botanique": [
    [
     "Port",
@@ -271,7 +271,7 @@
    ],
    [
     "Fleur",
-    "Petites, dressées, généralement écarlates ; corolle à tube de 8–15 mm et 4 lobes ; cultivars rouges, roses, orange, jaunes ou blancs (Wikipédia)"
+    "Petites, dressées, généralement écarlates ; corolle à tube de 8–15 mm et 4 lobes ; cultivars rouges, roses, orange, jaunes ou blancs"
    ],
    [
     "Fruit",
@@ -295,16 +295,16 @@
    ]
   },
   "culture": {
-   "froid": "Éviter moins de 5 °C selon Llifle ; au moins 10 °C selon Wikipédia.",
-   "hiver": "En hiver, arroser seulement quand la plante commence à se flétrir (Llifle).",
-   "eau": "Modéré ; l’excès d’eau est la cause d’échec la plus fréquente (Llifle).",
+   "froid": "Éviter moins de 5 °C.",
+   "hiver": "En hiver, arroser seulement quand la plante commence à se flétrir.",
+   "eau": "Modéré ; l’excès d’eau est la cause d’échec la plus fréquente.",
    "sol": "Terreau avec sable grossier, pierre ponce ou grain de lave pour le drainage.",
-   "engrais": "Mensuel, de la fin du printemps au début de l’automne (Llifle).",
+   "engrais": "Mensuel, de la fin du printemps au début de l’automne.",
    "expo": "Ombre lumineuse ; soleil du matin possible, éviter le plein soleil fort.",
-   "multi": "Boutures de tête au printemps (Llifle)."
+   "multi": "Boutures de tête au printemps."
   },
-  "synonymes": "Kalanchoe globulifera var. coccinea H.Perrier ; Kalanchoe coccinea var. blossfeldiana (Poelln.) Boiteau (POWO : synonyme)",
-  "classement": "Plante de jours courts : la floraison est déclenchée après 6–8 semaines à environ 10 h de jour (Wikipédia). Nom anglais « flaming Katy » (Llifle). Toxique en cas d’ingestion (Wikipédia).",
+  "synonymes": "Kalanchoe globulifera var. coccinea H.Perrier ; Kalanchoe coccinea var. blossfeldiana (Poelln.) Boiteau (synonyme)",
+  "classement": "Plante de jours courts : la floraison est déclenchée après 6–8 semaines à environ 10 h de jour. Nom anglais « flaming Katy ». Toxique en cas d’ingestion.",
   "sources": [
    {
     "t": "Llifle – Kalanchoe blossfeldiana",

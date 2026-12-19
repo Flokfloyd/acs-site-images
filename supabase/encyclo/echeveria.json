@@ -132,7 +132,7 @@
   "botanique": [
    [
     "Rosette",
-    "Sans tige apparente, étoilée, jusqu’à 20 cm de diamètre selon Llifle et Cactus Art (7–15 cm selon Wikipédia) ; souvent solitaire, rejetant lentement ou pas ; tige de 3–5 cm"
+    "Sans tige apparente, étoilée, jusqu’à 20 cm de diamètre ; souvent solitaire, rejetant lentement ou pas ; tige de 3–5 cm"
    ],
    [
     "Feuilles",
@@ -149,7 +149,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Plateau du centre du Mexique, San Luis Potosí cité par Llifle et Cactus Art ; Wikipédia ajoute Aguascalientes, Durango, Guanajuato, Hidalgo, Jalisco, Querétaro et Zacatecas",
+   "texte": "Plateau du centre du Mexique : San Luis Potosí, Aguascalientes, Durango, Guanajuato, Hidalgo, Jalisco, Querétaro et Zacatecas",
    "altitude": "",
    "milieu": "Affleurements rocheux en altitude ; canyons rocheux et collines arides du plateau",
    "points": [
@@ -172,19 +172,19 @@
    ]
   },
   "culture": {
-   "froid": "Tolère de légères gelées (Llifle, Cactus Art).",
-   "hiver": "Pour fleurir, un repos hivernal au frais et au sec, sans descendre sous 5 °C (Wikipédia).",
-   "expo": "Plein soleil idéal ; une lumière insuffisante la fait s’étioler ; habituer progressivement au soleil pour éviter les brûlures (Llifle, Cactus Art).",
-   "eau": "Résiste à la sécheresse et pousse mieux avec de l’humidité en saison de croissance ; éviter l’eau stagnante et l’arrosage par le dessus en atmosphère humide, surtout en hiver (Llifle, Cactus Art).",
-   "sol": "Substrat très poreux et drainant, avec un peu de matière organique ; racines superficielles (Llifle).",
-   "engrais": "Engrais à libération lente, pauvre à modéré en azote (Llifle, Cactus Art).",
-   "multi": "Facile par bouture de feuille ou division des touffes ; certaines feuilles se dessèchent sans produire de plantule (Llifle, Cactus Art).",
+   "froid": "Tolère de légères gelées.",
+   "hiver": "Pour fleurir, un repos hivernal au frais et au sec, sans descendre sous 5 °C.",
+   "expo": "Plein soleil idéal ; une lumière insuffisante la fait s’étioler ; habituer progressivement au soleil pour éviter les brûlures.",
+   "eau": "Résiste à la sécheresse et pousse mieux avec de l’humidité en saison de croissance ; éviter l’eau stagnante et l’arrosage par le dessus en atmosphère humide, surtout en hiver.",
+   "sol": "Substrat très poreux et drainant, avec un peu de matière organique ; racines superficielles.",
+   "engrais": "Engrais à libération lente, pauvre à modéré en azote.",
+   "multi": "Facile par bouture de feuille ou division des touffes ; certaines feuilles se dessèchent sans produire de plantule.",
    "plus": [
-    "Les pucerons sont attirés par cette espèce (Llifle, Cactus Art)."
+    "Les pucerons sont attirés par cette espèce."
    ]
   },
   "synonymes": "Urbinia agavoides (Lem.) Rose ; Cotyledon agavoides (Lem.) Baker ; Echeveria yuccoides hort. ex E.Morren ; Echeveria obscura (Rose) A.Berger",
-  "classement": "Cultivars : « Lipstick » (marges rouges), « Ebony » (bords brun-bordeaux), « Aquamarine » (feuilles vert émeraude pâle), « Red Edge » ; forme cristata et variétés corderoyi, multifida, prolifera. Annexe II de la CITES selon Cactus Art ; Award of Garden Merit de la RHS selon Wikipédia. Nom anglais : Molded Wax Agave (Llifle).",
+  "classement": "Cultivars : « Lipstick » (marges rouges), « Ebony » (bords brun-bordeaux), « Aquamarine » (feuilles vert émeraude pâle), « Red Edge » ; forme cristata et variétés corderoyi, multifida, prolifera. Inscrite à l’annexe II de la CITES ; Award of Garden Merit de la RHS. Nom anglais : Molded Wax Agave.",
   "sources": [
    {
     "t": "Llifle – Echeveria agavoides (Urbinia agavoides)",
@@ -229,7 +229,7 @@
    ],
    [
     "Inflorescence",
-    "Cymes hélicoïdes arquées, simples ou à 2 branches, de 15 à 20 cm selon Llifle (jusqu’à environ 30 cm selon World of Succulents et Wikipédia en), avec 6 à 9 fleurs"
+    "Cymes hélicoïdes arquées, simples ou à 2 branches, de 15 à 20 cm, avec 6 à 9 fleurs"
    ],
    [
     "Fleur",
@@ -240,7 +240,7 @@
   "repartition": {
    "texte": "Mexique, états de Puebla et d’Oaxaca",
    "altitude": "",
-   "milieu": "Zones semi-désertiques du Mexique, courante dans le Puebla (Wikipédia en)",
+   "milieu": "Zones semi-désertiques du Mexique, courante dans le Puebla",
    "points": [
     [
      -97.8,
@@ -253,14 +253,14 @@
    ]
   },
   "culture": {
-   "froid": "Craint le gel ; minimum de 7 °C selon Wikipédia (en).",
+   "froid": "Craint le gel ; minimum de 7 °C.",
    "eau": "Arroser copieusement quand le sol est sec au toucher ; éviter l’humidité constante.",
-   "expo": "Lumière vive, sans quoi les rosettes s’étiolent (Llifle).",
+   "expo": "Lumière vive, sans quoi les rosettes s’étiolent.",
    "sol": "Très poreux et bien drainé.",
    "multi": "Semis, boutures de feuilles ou rosettes-rejets."
   },
   "synonymes": "",
-  "classement": "Cinq variétés citées : setosa, ciliata, deminuta, minor et oteroi (Llifle ; Wikipédia en) ; Llifle signale aussi une forme crêtée horticole, f. cristata. Les poils peuvent irriter la peau selon Wikipédia (en).",
+  "classement": "Cinq variétés citées : setosa, ciliata, deminuta, minor et oteroi ; une forme crêtée horticole, f. cristata, est aussi signalée. Les poils peuvent irriter la peau.",
   "sources": [
    {
     "t": "Llifle – Echeveria setosa",

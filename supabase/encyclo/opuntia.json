@@ -13,7 +13,7 @@
   "botanique": [
    [
     "Port",
-    "Buisson bas, ramifié, rampant ou presque dressé, de 40–60 cm à 1 m de haut (Cactus Art, Llifle), formant des touffes"
+    "Buisson bas, ramifié, rampant ou presque dressé, de 40–60 cm à 1 m de haut, formant des touffes"
    ],
    [
     "Articles",
@@ -77,18 +77,18 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C brièvement, à condition d’être très sec (Llifle, Cactus Art).",
-   "hiver": "Un endroit frais à 5–10 °C ; arroser juste assez pour que les articles ne se rident pas (Llifle, Cactus Art).",
-   "expo": "Plein soleil à mi-ombre (Llifle, Cactus Art).",
-   "eau": "Arroser, puis laisser sécher complètement avant l’arrosage suivant (Llifle, Cactus Art).",
-   "sol": "Substrat bien drainé (Llifle, Cactus Art).",
-   "multi": "Par bouturage d’un article en saison de croissance : le laisser cicatriser quelques jours avant de le planter dans un compost poreux (Llifle, Cactus Art).",
+   "froid": "Environ −5 °C brièvement, à condition d’être très sec.",
+   "hiver": "Un endroit frais à 5–10 °C ; arroser juste assez pour que les articles ne se rident pas.",
+   "expo": "Plein soleil à mi-ombre.",
+   "eau": "Arroser, puis laisser sécher complètement avant l’arrosage suivant.",
+   "sol": "Substrat bien drainé.",
+   "multi": "Par bouturage d’un article en saison de croissance : le laisser cicatriser quelques jours avant de le planter dans un compost poreux.",
    "plus": [
-    "Les glochides se détachent au moindre contact et irritent la peau : manipuler avec précaution (Cactus Art, Wikipédia)."
+    "Les glochides se détachent au moindre contact et irritent la peau : manipuler avec précaution."
    ]
   },
   "synonymes": "Cactus microdasys Lehm. (basionyme) ; Opuntia macrocalyx Griffiths",
-  "classement": "Variétés albispina (glochides blanches) et pallida (glochides jaunes) ; cultivar « Caress », sans glochides. O. rufida, aux glochides rouge-brun, est proche et certains botanistes l’y rattachent. Llifle signale un risque d’espèce envahissante hors de son aire. Préoccupation mineure (UICN 3.1) selon Wikipédia ; Award of Garden Merit de la RHS. Noms anglais : Bunny Ears, Angel’s Wings (Llifle, Cactus Art).",
+  "classement": "Variétés albispina (glochides blanches) et pallida (glochides jaunes) ; cultivar « Caress », sans glochides. O. rufida, aux glochides rouge-brun, est proche et certains botanistes l’y rattachent. Risque d’espèce envahissante hors de son aire. Préoccupation mineure (UICN 3.1) ; Award of Garden Merit de la RHS. Noms anglais : Bunny Ears, Angel’s Wings.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -125,11 +125,11 @@
   "botanique": [
    [
     "Port",
-    "Environ 30 cm de haut (jusqu’à 60 cm selon Llifle et Cactus Art), en touffes ramifiées de 90 cm de diamètre au plus"
+    "Environ 30 cm de haut, jusqu’à 60 cm, en touffes ramifiées de 90 cm de diamètre au plus"
    ],
    [
     "Raquettes",
-    "Ovales à arrondies, bleu-gris-vert à reflet pourpre variable selon la température, lisses à ridées par temps sec ; Wikipédia (en) donne 5 à 21 cm de long pour 1 à 1,5 cm d’épaisseur"
+    "Ovales à arrondies, bleu-gris-vert à reflet pourpre variable selon la température, lisses à ridées par temps sec ; 5 à 21 cm de long pour 1 à 1,5 cm d’épaisseur"
    ],
    [
     "Aréoles et épines",
@@ -148,7 +148,7 @@
   "repartition": {
    "texte": "Sud-ouest des États-Unis (Arizona, sud de l’Utah, sud du Nevada, sud de la Californie ; déserts de Mojave et du Colorado) et nord-ouest du Mexique (nord de la Basse-Californie et nord du Sonora)",
    "altitude": "Du niveau de la mer à 1 300 m",
-   "milieu": "Plaines et vallées très arides, sols sableux ou rocheux de pH 6 à 8 ; précipitations d’environ 200 à 500 mm, surtout hivernales (Llifle)",
+   "milieu": "Plaines et vallées très arides, sols sableux ou rocheux de pH 6 à 8 ; précipitations d’environ 200 à 500 mm, surtout hivernales",
    "points": [
     [
      -115.5,
@@ -181,17 +181,17 @@
    ]
   },
   "culture": {
-   "froid": "Résiste à environ −5 °C ou moins (Llifle, Cactus Art).",
+   "froid": "Résiste à environ −5 °C ou moins.",
    "eau": "Peu d’eau une fois installée ; très sensible à la pourriture.",
    "hiver": "Sec en hiver.",
    "expo": "Plein soleil, exposition maximale.",
    "sol": "Minéral et très drainant ; éviter les sols acides, riches en humus ou argileux.",
    "plus": [
-    "Les glochides pénètrent facilement dans la peau : manipuler avec protection (Llifle)."
+    "Les glochides pénètrent facilement dans la peau : manipuler avec protection."
    ]
   },
   "synonymes": "",
-  "classement": "Espèce à plusieurs variétés (brachyclada, longiareolata, treleasii…). Wikipédia (en) la classe en préoccupation mineure à l’UICN, la var. treleasii étant protégée comme espèce en danger aux États-Unis et en Californie.",
+  "classement": "Espèce à plusieurs variétés (brachyclada, longiareolata, treleasii…). Préoccupation mineure à l’UICN, la var. treleasii étant protégée comme espèce en danger aux États-Unis et en Californie.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -240,7 +240,7 @@
    ],
    [
     "Fleur",
-    "Jaune vif à jaune orangé, 5–7 cm (jusqu’à 10), à l’extrémité des raquettes, à la mi-printemps (université d’État d’Arizona)"
+    "Jaune vif à jaune orangé, 5–7 cm (jusqu’à 10), à l’extrémité des raquettes, à la mi-printemps"
    ],
    [
     "Fruit",
@@ -276,14 +276,14 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C brièvement selon Llifle ; zones USDA 9–11 selon l’université d’État d’Arizona.",
-   "hiver": "Repos à 5–8 °C ; éviter le gel humide (Llifle).",
-   "eau": "Pas d’arrosage nécessaire une fois établi (université d’État d’Arizona).",
+   "froid": "Environ −5 °C brièvement.",
+   "hiver": "Repos à 5–8 °C ; éviter le gel humide.",
+   "eau": "Pas d’arrosage nécessaire une fois établi.",
    "sol": "Sableux ou graveleux, bien drainé, pH d’environ 6–7,5.",
    "expo": "Plein soleil ; la mi-ombre réduit la floraison."
   },
-  "synonymes": "Opuntia vulgaris Mill. ; Platyopuntia vulgaris (Mill.) F.Ritter (selon Llifle)",
-  "classement": "Taxon très complexe selon Lodé. Noms anglais « Indian fig », « Barbary fig » (Wikipédia). Envahissant en Afrique du Nord et en Australie selon Wikipédia (en) ; données insuffisantes pour l’UICN (3.1).",
+  "synonymes": "Opuntia vulgaris Mill. ; Platyopuntia vulgaris (Mill.) F.Ritter",
+  "classement": "Taxon très complexe. Noms anglais « Indian fig », « Barbary fig ». Envahissant en Afrique du Nord et en Australie ; données insuffisantes pour l’UICN (3.1).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

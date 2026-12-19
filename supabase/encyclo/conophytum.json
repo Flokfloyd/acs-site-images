@@ -860,11 +860,11 @@
    ],
    [
     "Surface",
-    "Vert grisâtre à pourpre, vert à brun-rouge selon les sources, avec des stries ou sillons vert foncé ; souvent recouverts de vieille peau blanche (World of Succulents)"
+    "Vert grisâtre à pourpre, avec des stries ou sillons vert foncé ; souvent recouverts de vieille peau blanche"
    ],
    [
     "Fleur",
-    "8–10 mm de diamètre, rose pâle à pourpre, rarement jaune ou blanche ; étamines saillantes (Llifle) ; floraison d’automne (World of Succulents)"
+    "8–10 mm de diamètre, rose pâle à pourpre, rarement jaune ou blanche ; étamines saillantes ; floraison d’automne"
    ],
    [
     "Fruit",
@@ -875,7 +875,7 @@
   "repartition": {
    "texte": "Afrique du Sud : Namaqualand (Cap-Nord)",
    "altitude": "",
-   "milieu": "Affleurements ou crevasses ombragées de quartz ou de granite, dans les champs de quartz blanc ; pluies surtout hivernales, étés longs et secs (Llifle)",
+   "milieu": "Affleurements ou crevasses ombragées de quartz ou de granite, dans les champs de quartz blanc ; pluies surtout hivernales, étés longs et secs",
    "points": [
     [
      17.9,
@@ -892,18 +892,18 @@
    ]
   },
   "culture": {
-   "froid": "Environ −2 °C selon Llifle ; World of Succulents indique plutôt 1,7 °C minimum (zones USDA 10b à 11b). Bonne ventilation.",
-   "hiver": "Plante hivernale : croissance de la fin de l’hiver à la fin du printemps (Llifle) ; World of Succulents : arrosage profond à l’automne.",
-   "expo": "Plein soleil ou ombre légère ; frais et ombragé en été (Llifle).",
-   "eau": "Très peu en été, régulier en saison de croissance (Llifle) ; protéger de l’humidité hivernale.",
-   "sol": "Substrat très drainant (Llifle, World of Succulents).",
-   "multi": "Semis ou boutures (Llifle).",
+   "froid": "Environ −2 °C. Bonne ventilation.",
+   "hiver": "Plante hivernale : croissance de la fin de l’hiver à la fin du printemps. Arrosage profond à l’automne.",
+   "expo": "Plein soleil ou ombre légère ; frais et ombragé en été.",
+   "eau": "Très peu en été, régulier en saison de croissance ; protéger de l’humidité hivernale.",
+   "sol": "Substrat très drainant.",
+   "multi": "Semis ou boutures.",
    "plus": [
-    "Sensible aux cochenilles farineuses (Llifle)."
+    "Sensible aux cochenilles farineuses."
    ]
   },
-  "synonymes": "Conophytum chloratum Tischer ; C. limbatum N.E.Br. ; C. tischleri Schwantes ex H.Jacobsen (selon Llifle)",
-  "classement": "Espèce variable : Llifle retient les sous-espèces cruciatum, sulcatum, brownii et ignavum. La forme limbatum, à corps cunéiformes nettement carénés, est photographiée au sud d’Umdaus (Smale).",
+  "synonymes": "Conophytum chloratum Tischer ; C. limbatum N.E.Br. ; C. tischleri Schwantes ex H.Jacobsen",
+  "classement": "Espèce variable, avec les sous-espèces cruciatum, sulcatum, brownii et ignavum. La forme limbatum, à corps cunéiformes nettement carénés, est photographiée au sud d’Umdaus.",
   "sources": [
    {
     "t": "Llifle – Conophytum ectypum",

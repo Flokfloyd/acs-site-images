@@ -25,7 +25,7 @@
    ],
    [
     "Floraison",
-    "Du printemps à l’automne selon Llifle ; en été selon Wikipédia"
+    "Du printemps à l’automne"
    ]
   ],
   "formes": "",
@@ -49,19 +49,19 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C brièvement selon Llifle ; la RHS la classe H2 (environ 1 à 5 °C, pas de gel).",
-   "hiver": "Minimum de 5–8 °C au repos ; arroser moins et garder l’air sec (Llifle).",
-   "expo": "Légère ombre tamisée avec 2 à 3 heures de soleil direct par jour (Llifle).",
-   "eau": "Régulière en saison de croissance, en arrosant à fond puis en laissant égoutter (Llifle).",
-   "sol": "Terreau pour cactées bien drainant (Llifle).",
-   "engrais": "Engrais liquide pour succulentes, riche en potassium et phosphore, pauvre en azote (Llifle).",
-   "multi": "Par boutures de tiges, enracinées en 2 à 6 semaines (Llifle).",
+   "froid": "Craint le gel : à garder hors gel en hiver.",
+   "hiver": "Minimum de 5–8 °C au repos ; arroser moins et garder l’air sec.",
+   "expo": "Légère ombre tamisée avec 2 à 3 heures de soleil direct par jour.",
+   "eau": "Régulière en saison de croissance, en arrosant à fond puis en laissant égoutter.",
+   "sol": "Terreau pour cactées bien drainant.",
+   "engrais": "Engrais liquide pour succulentes, riche en potassium et phosphore, pauvre en azote.",
+   "multi": "Par boutures de tiges, enracinées en 2 à 6 semaines.",
    "plus": [
-    "Sensible aux pucerons et aux cochenilles farineuses (Llifle)."
+    "Sensible aux pucerons et aux cochenilles farineuses."
    ]
   },
   "synonymes": "Senecio rowleyanus H.Jacobsen 1968 ; Kleinia rowleyana (H.Jacobsen) G.Kunkel",
-  "classement": "Forme marmoratus décrite par Heath. Feuilles toxiques : ne pas les ingérer (Llifle, Wikipédia). Noms anglais : String of Pearls, String of Beads (Wikipédia, RHS).",
+  "classement": "Forme marmoratus décrite par Heath. Feuilles toxiques : ne pas les ingérer. Noms anglais : String of Pearls, String of Beads.",
   "sources": [
    {
     "t": "Llifle – Curio rowleyanus (Senecio rowleyanus)",

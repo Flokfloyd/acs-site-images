@@ -105,7 +105,7 @@
    ],
    [
     "Fleur",
-    "Tubulaire, jaune-orangé à écarlate, 5 à 7 cm de long pour environ 1 cm de diamètre selon Llifle (6 à 7,5 cm selon Earth.com) ; naît le long de la tige en été, pendant plusieurs mois selon Llifle"
+    "Tubulaire, jaune-orangé à écarlate, 5 à 7 cm de long pour environ 1 cm de diamètre ; naît le long de la tige en été, pendant plusieurs mois"
    ],
    [
     "Fruit",
@@ -114,7 +114,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Bolivie (Chaco), Argentine (ouest selon la section origine de Llifle, nord-est selon la description de la sous-espèce type), Paraguay et Uruguay",
+   "texte": "Bolivie (Chaco), Argentine, Paraguay et Uruguay",
    "altitude": "De 10 à 1 000 m",
    "milieu": "Sols sableux et argileux ; lisières et forêts denses ou ouvertes, broussailles du Chaco sec, zones rocheuses et milieux ouverts ; localement abondant, présent dans plusieurs aires protégées",
    "points": [
@@ -137,7 +137,7 @@
    ]
   },
   "culture": {
-   "froid": "Tolère jusqu’à -7 °C selon Llifle ; il vaut mieux éviter moins de 0 °C, et le gel en air humide favorise la pourriture des racines.",
+   "froid": "Tolère jusqu’à -7 °C, mais il vaut mieux éviter moins de 0 °C ; le gel en air humide favorise la pourriture des racines.",
    "hiver": "Sec en hiver.",
    "eau": "Arrosage abondant en été.",
    "sol": "Substrat riche et très drainant ; laisser sécher entre deux arrosages.",

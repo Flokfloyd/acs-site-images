@@ -9,38 +9,38 @@
    "Mexique",
    "Fleur nocturne"
   ],
-  "resume": "Cactus semi-prostré et très ramifié, de 1 à 2 m de haut, du Mexique central. Ses fleurs nocturnes, crème ou brun-verdâtre, apparaissent en hiver selon Llifle et Cactus Art. Il pousse sur les parties les plus ensoleillées de falaises rocheuses.",
+  "resume": "Cactus semi-prostré et très ramifié, de 1 à 2 m de haut, du Mexique. Ses fleurs nocturnes, crème ou brun-verdâtre, apparaissent en hiver. Il pousse sur les parties les plus ensoleillées de falaises rocheuses.",
   "botanique": [
    [
     "Port",
-    "Arbuste semi-prostré et très ramifié, de 1 à 2 m de haut (Llifle, Wikipédia) ; tiges de 4 à 7 cm de diamètre selon Llifle et Cactus Art, 5 à 7 cm selon Wikipédia ; POWO le décrit comme un arbre"
+    "Arbuste semi-prostré et très ramifié, de 1 à 2 m de haut ; tiges de 4 à 7 cm de diamètre"
    ],
    [
     "Côtes",
-    "5 à 9, fortement tuberculées (Llifle, Cactus Art)"
+    "5 à 9, fortement tuberculées"
    ],
    [
     "Épines",
-    "1 à 3 selon Llifle, 1 à 5 selon Cactus Art, grises à pointe rougeâtre ; une centrale jusqu’à 4 cm ; épines inférieures de 1 à 1,5 cm (selon Llifle)"
+    "1 à 3, grises à pointe rougeâtre ; une centrale jusqu’à 4 cm ; épines inférieures de 1 à 1,5 cm"
    ],
    [
     "Fleur",
-    "Nocturne, en entonnoir, crème (Cactus Art) ou crème à brun-verdâtre (Llifle) ; 4 cm de long ou plus selon Llifle et Cactus Art, 6,5 à 8 cm selon Wikipédia ; floraison en hiver (Llifle, Cactus Art)"
+    "Nocturne, en entonnoir, crème à brun-verdâtre ; 4 cm de long ou plus ; floraison en hiver"
    ],
    [
     "Fruit",
-    "Brun-grisâtre à brun-rougeâtre, tuberculé, d’au plus 5 cm de long pour 2 à 3 cm de large, 8 à 9 épines par aréole (Llifle, Cactus Art) ; vert puis rouge à maturité selon Wikipédia"
+    "Brun-grisâtre à brun-rougeâtre, tuberculé, d’au plus 5 cm de long pour 2 à 3 cm de large, 8 à 9 épines par aréole"
    ],
    [
     "Graine",
-    "Grande, d’environ 3,5 mm, noire et brillante (Llifle, Cactus Art)"
+    "Grande, d’environ 3,5 mm, noire et brillante"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Mexique central selon Llifle et Cactus Art ; régions Centre et Sud-Ouest selon POWO",
+   "texte": "Centre et sud-ouest du Mexique",
    "altitude": "",
-   "milieu": "Parties les plus ensoleillées de falaises rocheuses (Llifle, Cactus Art) ; désert ou matorral sec (selon POWO)",
+   "milieu": "Parties les plus ensoleillées de falaises rocheuses ; désert ou matorral sec",
    "points": [
     [
      -99.1,
@@ -53,13 +53,13 @@
    ]
   },
   "culture": {
-   "froid": "Peu rustique : résiste brièvement à environ −4 °C selon Llifle et Cactus Art.",
-   "hiver": "Repos à 8 à 12 °C selon Llifle ; eau et engrais arrêtés en hiver selon Cactus Art.",
-   "eau": "Arrosage régulier en été, sans excès, en laissant sécher entre deux arrosages ; sensible à la pourriture en cas de surarrosage (Llifle, Cactus Art).",
-   "sol": "Substrat cactus très poreux et fertile, pot à bon drainage (selon Llifle) ; mélange fertile et bien drainant (selon Cactus Art).",
-   "engrais": "Riche en potassium, en été (selon Llifle).",
-   "expo": "Plein soleil en extérieur ; à l’intérieur, lumière vive avec un peu de soleil direct (Llifle, Cactus Art).",
-   "multi": "Bouturage ou semis (selon Cactus Art)."
+   "froid": "Peu rustique : résiste brièvement à environ −4 °C.",
+   "hiver": "Repos à 8 à 12 °C ; eau et engrais arrêtés en hiver.",
+   "eau": "Arrosage régulier en été, sans excès, en laissant sécher entre deux arrosages ; sensible à la pourriture en cas de surarrosage.",
+   "sol": "Substrat cactus très poreux et fertile, pot à bon drainage.",
+   "engrais": "Riche en potassium, en été.",
+   "expo": "Plein soleil en extérieur ; à l’intérieur, lumière vive avec un peu de soleil direct.",
+   "multi": "Bouturage ou semis."
   },
   "synonymes": "Cereus beneckei ; Hertrichocereus beneckei ; Lemaireocereus beneckei ; Piptanthocereus beneckei ; Rathbunia beneckei ; Cereus farinosus ; Echinocactus farinosus",
   "classement": "",
@@ -99,26 +99,26 @@
    "Basse-Californie du Sud",
    "Port rampant"
   ],
-  "resume": "Plante succulente qui rampe et s’enracine en progressant, endémique selon Llifle de l’île Magdalena et du Llano de la Magdalena, en Basse-Californie. Ses tiges à 12 côtes portent une épine centrale plate, nettement plus large que les autres. Elle pousse surtout sur sols sableux, dans les plaines et sur les dunes côtières.",
+  "resume": "Plante succulente qui rampe et s’enracine en progressant, de Basse-Californie du Sud. Ses tiges à 12 côtes portent une épine centrale plate, nettement plus large que les autres. Elle pousse sur sols sableux, dans les plaines et sur les dunes côtières.",
   "botanique": [
    [
     "Port",
-    "Tiges couchées et rampantes, à extrémité légèrement redressée, jusqu’à 3 m de long et 4 à 8 cm de diamètre selon Llifle ; sous-arbrisseau succulent selon POWO ; succulente rampante à croissance lente, de 0 à 1,5 m de haut et de large selon l’Arboretum"
+    "Sous-arbrisseau succulent à tiges couchées et rampantes, à extrémité légèrement redressée, jusqu’à 3 m de long et 4 à 8 cm de diamètre ; croissance lente"
    ],
    [
     "Côtes",
-    "12 côtes (Llifle)"
+    "12"
    ],
    [
     "Épines",
-    "Aréoles espacées de 2 cm ; une épine centrale plate de 3 cm, nettement plus large que les autres ; une vingtaine de radiales gris clair ou blanchâtres, de longueurs inégales (Llifle)"
+    "Aréoles espacées de 2 cm ; une épine centrale plate de 3 cm, nettement plus large que les autres ; une vingtaine de radiales gris clair ou blanchâtres, de longueurs inégales"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Île Magdalena et Llano de la Magdalena, en Basse-Californie (Mexique), selon Llifle ; Basse-Californie du Sud et nord-ouest du pays selon POWO ; côte centrale du Pacifique de Basse-Californie du Sud selon l’Arboretum.",
+   "texte": "Basse-Californie du Sud et nord-ouest du Mexique ; côte centrale du Pacifique de Basse-Californie du Sud.",
    "altitude": "",
-   "milieu": "Plaines sableuses et dunes côtières selon Llifle ; désert ou broussailles sèches selon POWO ; sols sableux uniquement selon l’Arboretum",
+   "milieu": "Désert ou broussailles sèches ; plaines sableuses et dunes côtières ; sols sableux uniquement",
    "points": [
     [
      -112.1,
@@ -135,12 +135,12 @@
    ]
   },
   "culture": {
-   "froid": "Peu résistante au froid, classée « Tender » selon l’Arboretum.",
-   "eau": "Tolérante à la sécheresse, besoins en eau faibles (Arboretum).",
-   "sol": "Très sableux (Llifle).",
-   "expo": "Plein soleil requis (Arboretum).",
-   "multi": "Boutures ou graines (Llifle et Arboretum) ; boutures de tige aoûtée et herbacée à cicatriser avant plantation, semis possible à partir de fruits très mûrs (Arboretum).",
-   "plus": "Plante rarement cultivée ; à placer en position semi-couchée pour qu’elle rampe (Llifle)."
+   "froid": "Peu résistante au froid.",
+   "eau": "Tolérante à la sécheresse, besoins en eau faibles.",
+   "sol": "Très sableux.",
+   "expo": "Plein soleil requis.",
+   "multi": "Boutures ou graines : boutures de tige aoûtée et herbacée à laisser cicatriser avant plantation ; semis possible à partir de fruits très mûrs.",
+   "plus": "Plante rarement cultivée ; à placer en position semi-couchée pour qu’elle rampe."
   },
   "synonymes": "Cereus eruca Brandegee ; Lemaireocereus eruca (Brandegee) Britton & Rose ; Machaerocereus eruca (Brandegee) Britton & Rose ; Rathbunia eruca (Brandegee) P.V.Heath",
   "classement": "",

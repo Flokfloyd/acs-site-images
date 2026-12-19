@@ -28,7 +28,7 @@
   "repartition": {
    "texte": "Afrique du Sud et Lesotho : du Karoo (Cap-Nord et Cap-Oriental) vers l’est par l’État-Libre et le Lesotho jusqu’à la frontière du KwaZulu-Natal",
    "altitude": "",
-   "milieu": "Karoo namaquois sableux et sec, prairies d’altitude, pentes froides du Lesotho, vallées boisées ombragées du KwaZulu-Natal (Wikipédia)",
+   "milieu": "Karoo namaquois sableux et sec, prairies d’altitude, pentes froides du Lesotho, vallées boisées ombragées du KwaZulu-Natal",
    "points": [
     [
      22.0,
@@ -53,14 +53,14 @@
    ]
   },
   "culture": {
-   "froid": "Environ −7 °C selon Wikipédia ; −12 °C (zones USDA 8a–10b) selon World of Succulents ; RHS : H2, hors gel.",
-   "eau": "Arrosages profonds seulement lorsque le substrat est sec, réduits en hiver ; ne pas mouiller les rosettes (World of Succulents).",
-   "expo": "Plein soleil (RHS) ; ombre légère aux heures chaudes (World of Succulents).",
-   "sol": "Substrat drainant (World of Succulents, Wikipédia).",
-   "multi": "Par rejets, boutures ou semis (World of Succulents)."
+   "froid": "Rusticité limitée : à protéger du gel sous climat rigoureux.",
+   "eau": "Arrosages profonds seulement lorsque le substrat est sec, réduits en hiver ; ne pas mouiller les rosettes.",
+   "expo": "Plein soleil ; ombre légère aux heures chaudes.",
+   "sol": "Substrat drainant.",
+   "multi": "Par rejets, boutures ou semis."
   },
   "synonymes": "Aloe aristata Haw. ; Tulista aristata ; Aloe longiaristata ; Aloe ellenbergeri",
-  "classement": "Genre monotypique. Les études phylogénétiques ont montré qu’elle n’appartient pas au genre Aloe ; elle est plus proche d’Astroloba et de certaines Haworthia (Wikipédia). Noms anglais « lace aloe », « guinea-fowl aloe » (Wikipédia). Hors floraison, on la confond avec Haworthiopsis fasciata (Wikipédia).",
+  "classement": "Genre monotypique. Les études phylogénétiques ont montré qu’elle n’appartient pas au genre Aloe ; elle est plus proche d’Astroloba et de certaines Haworthia. Noms anglais « lace aloe », « guinea-fowl aloe ». Hors floraison, on la confond avec Haworthiopsis fasciata.",
   "sources": [
    {
     "t": "Wikipédia (en) – Aristaloe",

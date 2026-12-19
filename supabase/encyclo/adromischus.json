@@ -41,15 +41,15 @@
    ]
   },
   "culture": {
-   "froid": "Zone USDA 10 selon Wikipedia (zones 9b–10b selon World of Succulents) ; supporte 0 °C mais à protéger du gel.",
+   "froid": "Zone USDA 10 ; supporte 0 °C mais à protéger du gel.",
    "sol": "Substrat à cactus et succulentes drainant, gritty.",
    "expo": "Lumière vive et bonne circulation d’air.",
    "eau": "Arroser quand le sol est sec, surtout du printemps à l’automne.",
    "hiver": "Arrosages réduits en hiver, rester au sec et hors gel.",
-   "multi": "Bouturage de feuilles isolées posées contre le bord du pot (World of Succulents)."
+   "multi": "Bouturage de feuilles isolées posées contre le bord du pot."
   },
   "synonymes": "",
-  "classement": "Noms anglais cités par Wikipedia : « Key Lime Pie » et « Crinkle Leaf Plant ».",
+  "classement": "Noms anglais : « Key Lime Pie » et « Crinkle Leaf Plant ».",
   "sources": [
    {
     "t": "Wikipedia (en) – Adromischus cristatus",
@@ -78,7 +78,7 @@
   "botanique": [
    [
     "Port",
-    "Vivace nain très ramifié, de 2 à 10 cm de haut selon les sources, environ 15 cm d’étalement ; tiges courtes, brun-gris, parfois à racines aériennes"
+    "Vivace nain très ramifié, de 2 à 10 cm de haut, environ 15 cm d’étalement ; tiges courtes, brun-gris, parfois à racines aériennes"
    ],
    [
     "Feuilles",
@@ -95,9 +95,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Afrique du Sud, Cap-Oriental (localités citées par Llifle : Soutvlei au nord de Grahamstown, monts Zuurberg)",
+   "texte": "Afrique du Sud, Cap-Oriental (Soutvlei au nord de Grahamstown, monts Zuurberg)",
    "altitude": "",
-   "milieu": "Fourrés succulents du Cap-Oriental (Llifle)",
+   "milieu": "Fourrés succulents du Cap-Oriental",
    "points": [
     [
      26.5,
@@ -110,18 +110,18 @@
    ]
   },
   "culture": {
-   "froid": "Sources divergentes : Llifle donne un minimum de 5 °C avec de brèves tolérances jusqu’à −7 °C ; Wikipédia, des baisses brèves à −2 °C ; World of Succulents, les zones USDA 9b à 11b.",
-   "hiver": "Garder au sec en hiver pour mieux supporter le froid (Llifle).",
-   "expo": "Mi-ombre selon Llifle, plein soleil selon World of Succulents ; atmosphère très sèche (Llifle).",
-   "eau": "Laisser sécher entre deux arrosages ; arroser surtout au printemps et à l’automne (Llifle, World of Succulents).",
-   "sol": "Substrat drainant et grossier (Llifle, World of Succulents).",
-   "multi": "Boutures de feuilles ou de tiges ; le semis est rare (Llifle).",
+   "froid": "Minimum de 5 °C, avec de brèves tolérances jusqu’à −7 °C.",
+   "hiver": "Garder au sec en hiver pour mieux supporter le froid.",
+   "expo": "Mi-ombre ; atmosphère très sèche.",
+   "eau": "Laisser sécher entre deux arrosages ; arroser surtout au printemps et à l’automne.",
+   "sol": "Substrat drainant et grossier.",
+   "multi": "Boutures de feuilles ou de tiges ; le semis est rare.",
    "plus": [
-    "Sensible à la pourriture de la base ou des hampes sèches, et aux cochenilles farineuses (Llifle)."
+    "Sensible à la pourriture de la base ou des hampes sèches, et aux cochenilles farineuses."
    ]
   },
-  "synonymes": "Cotyledon cooperi Baker ; Echeveria cooperi (Baker) Otto ; Adromischus festivus C.A.Sm. ; A. halesowensis Uitewaal ; A. pachylophus C.A.Sm. (selon Llifle)",
-  "classement": "Préoccupation mineure (UICN 3.1, selon Wikipédia). Llifle rappelle qu’on le confond souvent avec A. festivus, à petites feuilles demi-cylindriques mouchetées de rouge.",
+  "synonymes": "Cotyledon cooperi Baker ; Echeveria cooperi (Baker) Otto ; Adromischus festivus C.A.Sm. ; A. halesowensis Uitewaal ; A. pachylophus C.A.Sm.",
+  "classement": "Préoccupation mineure (UICN 3.1). On le confond souvent avec A. festivus, à petites feuilles demi-cylindriques mouchetées de rouge.",
   "sources": [
    {
     "t": "Llifle – Adromischus cooperi",

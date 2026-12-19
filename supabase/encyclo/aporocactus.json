@@ -31,8 +31,8 @@
   "formes": "",
   "repartition": {
    "texte": "Mexique, du centre-sud de Veracruz à l’État d’Oaxaca",
-   "altitude": "Environ 2 290 m (7 500 pieds) selon Huntington",
-   "milieu": "Forêt ouverte de chênes et de pins selon Huntington ; fissures et anfractuosités de falaises selon Chicago Botanic Garden ; biome tropical sec saisonnier selon POWO",
+   "altitude": "Environ 2 290 m (7 500 pieds)",
+   "milieu": "Forêt ouverte de chênes et de pins ; fissures et anfractuosités de falaises ; biome tropical sec saisonnier",
    "points": [
     [
      -96.6,
@@ -57,13 +57,13 @@
    ]
   },
   "culture": {
-   "froid": "Rusticité des zones USDA 8 à 11 selon Chicago Botanic Garden.",
-   "expo": "Plein soleil et lumière vive selon Chicago Botanic Garden.",
-   "sol": "Sol sec et très bien drainé selon Chicago Botanic Garden.",
-   "plus": "Plus facile à cultiver que les Disocactus tropicaux, selon Huntington."
+   "froid": "Rusticité des zones USDA 8 à 11.",
+   "expo": "Plein soleil et lumière vive.",
+   "sol": "Sol sec et très bien drainé.",
+   "plus": "Plus facile à cultiver que les Disocactus tropicaux."
   },
   "synonymes": "Cereaster martianus ; Cereus martianus ; Disocactus martianus ; Eriocereus martianus ; Aporocactus conzattii ; Aporocactus martianus var. conzattii ; Cereus conzattii ; Cereus martini",
-  "classement": "Placé dans le genre Disocactus par Barthlott selon Huntington ; le nom Aporocactus est retenu, conforme à POWO.",
+  "classement": "Le nom Aporocactus est retenu ; certains auteurs, dont Barthlott, placent l’espèce dans le genre Disocactus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

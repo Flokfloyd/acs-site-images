@@ -13,7 +13,7 @@
   "botanique": [
    [
     "Port",
-    "Racine tubéreuse et tige unique très petite, en éventail ; diamètre pouvant atteindre exceptionnellement 25 mm (selon Cactus-Art) ; selon Llifle et Cactus-Art, la plante est presque entièrement souterraine ; selon POWO, c’est un sous-arbrisseau succulent"
+    "Racine tubéreuse et tige unique très petite, en éventail, presque entièrement souterraine ; diamètre pouvant atteindre exceptionnellement 25 mm ; sous-arbrisseau succulent"
    ],
    [
     "Côtes",
@@ -34,9 +34,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Argentine, province de Jujuy, département de Yavi, près de La Quiaca ; sud-ouest de la Bolivie (selon POWO)",
-   "altitude": "3 700 m (selon Cactus-Art)",
-   "milieu": "Désert ou semi-désert pauvre, fissures de sol rocheux, pluies surtout de décembre à mars (selon Cactus-Art) ; biome tropical montagnard (selon POWO)",
+   "texte": "Argentine, province de Jujuy, département de Yavi, près de La Quiaca ; sud-ouest de la Bolivie",
+   "altitude": "3 700 m",
+   "milieu": "Désert ou semi-désert pauvre, fissures de sol rocheux, pluies surtout de décembre à mars ; biome tropical montagnard",
    "points": [
     [
      -65.6,
@@ -53,14 +53,14 @@
    ]
   },
   "culture": {
-   "froid": "Supporte brièvement environ −7 °C selon Llifle, jusqu’à −10 °C selon Cactus-Art.",
-   "hiver": "Garder au sec entre 5 et 15 °C, peu ou pas d’eau (selon Llifle).",
+   "froid": "Supporte brièvement environ −7 °C.",
+   "hiver": "Garder au sec entre 5 et 15 °C, peu ou pas d’eau.",
    "eau": "Arrosage parcimonieux de mars à octobre, environ une fois par semaine en été si le temps est ensoleillé.",
-   "engrais": "Un peu d’engrais avec l’arrosage (selon Llifle et Cactus-Art).",
-   "sol": "Substrat minéral, meuble et très drainant, peu de matière organique, en pots profonds (selon Llifle et Cactus-Art).",
-   "expo": "Mi-ombre à plein soleil ; la plante réclame beaucoup de lumière (selon Llifle et Cactus-Art).",
-   "multi": "Surtout par greffage, souvent sur Opuntia compressa ; le bouturage réussit mal et la plante peut émettre ses propres racines si elle est dégreffée (selon Llifle et Cactus-Art).",
-   "plus": "Inscrite à l’annexe 2 de la CITES (selon Cactus-Art)."
+   "engrais": "Un peu d’engrais avec l’arrosage.",
+   "sol": "Substrat minéral, meuble et très drainant, peu de matière organique, en pots profonds.",
+   "expo": "Mi-ombre à plein soleil ; la plante réclame beaucoup de lumière.",
+   "multi": "Surtout par greffage, souvent sur Opuntia compressa ; le bouturage réussit mal et la plante peut émettre ses propres racines si elle est dégreffée.",
+   "plus": "Inscrite à l’annexe 2 de la CITES."
   },
   "synonymes": "Blossfeldia cryptocarpa (R.Kiesling & Piltz) Halda",
   "classement": "",

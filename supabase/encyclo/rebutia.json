@@ -13,7 +13,7 @@
   "botanique": [
    [
     "Port",
-    "Globuleux à globuleux aplati, vert vif à terne, sommet déprimé ; 4–6 cm de diamètre selon Llifle (jusqu’à 5 cm selon Wikipédia) ; solitaire, formant des touffes avec l’âge"
+    "Globuleux à globuleux aplati, vert vif à terne, sommet déprimé ; 4–6 cm de diamètre ; solitaire, formant des touffes avec l’âge"
    ],
    [
     "Côtes",
@@ -57,19 +57,19 @@
    ]
   },
   "culture": {
-   "froid": "Environ −7 °C brièvement si la plante est tenue au sec avant et pendant le froid ; minimum hivernal conseillé 0 °C (Llifle).",
-   "hiver": "Un repos hivernal est nécessaire (Llifle) ; une dormance estivale en milieu d’été est fréquente (Llifle).",
-   "expo": "Plein soleil ou ombre légère ; préfère le soleil filtré ou l’ombre l’après-midi, et peut roussir en plein soleil d’été (Llifle).",
-   "eau": "Arrosages prudents, en laissant le pot sécher entre deux ; pourrit si le substrat reste humide (Llifle).",
-   "sol": "Mélange minéral très ouvert, avec au moins 50 % de sable ou de pouzzolane, légèrement acide (Llifle).",
-   "engrais": "Engrais riche en potassium en été (Llifle).",
-   "multi": "Par rejets ou par semis (Llifle).",
+   "froid": "Environ −7 °C brièvement si la plante est tenue au sec avant et pendant le froid ; minimum hivernal conseillé 0 °C.",
+   "hiver": "Un repos hivernal est nécessaire ; une dormance estivale en milieu d’été est fréquente.",
+   "expo": "Plein soleil ou ombre légère ; préfère le soleil filtré ou l’ombre l’après-midi, et peut roussir en plein soleil d’été.",
+   "eau": "Arrosages prudents, en laissant le pot sécher entre deux ; pourrit si le substrat reste humide.",
+   "sol": "Mélange minéral très ouvert, avec au moins 50 % de sable ou de pouzzolane, légèrement acide.",
+   "engrais": "Engrais riche en potassium en été.",
+   "multi": "Par rejets ou par semis.",
    "plus": [
-    "Les jeunes plants sont sensibles aux acariens rouges (Llifle)."
+    "Les jeunes plants sont sensibles aux acariens rouges."
    ]
   },
-  "synonymes": "Echinopsis minuscula (K.Schum.) F.A.C.Weber ; Lobivia minuscula (K.Schum.) H.P.Kelsey & Dayton ; Rebutia senilis (rapprochée par Lodé)",
-  "classement": "Llifle y réunit R. senilis, R. violaciflora, R. kariusiana, R. chrysacantha et d’autres ; Lodé maintient une subsp. wessneriana. Llifle cite comme menaces la récolte illégale et les changements d’usage des terres. Noms anglais cités par Llifle : Violet Crown Cactus, Red Crown Cactus.",
+  "synonymes": "Echinopsis minuscula (K.Schum.) F.A.C.Weber ; Lobivia minuscula (K.Schum.) H.P.Kelsey & Dayton ; Rebutia senilis (rapprochée)",
+  "classement": "Une subsp. wessneriana est maintenue. Menaces : récolte illégale et changements d’usage des terres. Noms anglais : Violet Crown Cactus, Red Crown Cactus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

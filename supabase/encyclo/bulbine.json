@@ -32,7 +32,7 @@
   "repartition": {
    "texte": "Afrique australe : Cap-Nord, Cap-Occidental, Cap-Oriental, État libre, KwaZulu-Natal, Lesotho, Eswatini et Namibie (Fish River Canyon et extrême sud du Namib)",
    "altitude": "",
-   "milieu": "Lieux secs, sableux ou rocailleux aux sols souvent pauvres : Karoo succulent, Nama-Karoo, fynbos, prairies et bushveld (Llifle)",
+   "milieu": "Lieux secs, sableux ou rocailleux aux sols souvent pauvres : Karoo succulent, Nama-Karoo, fynbos, prairies et bushveld",
    "points": [
     [
      17.6,
@@ -65,14 +65,14 @@
    ]
   },
   "culture": {
-   "froid": "Résiste au gel (Llifle).",
-   "expo": "Plein soleil, ombre partielle tolérée une partie de la journée (Llifle, PlantZAfrica).",
-   "eau": "Résiste à la sécheresse et demande très peu d’eau, mais réagit bien à des arrosages assez réguliers (Llifle).",
-   "sol": "Sol bien drainé, de préférence enrichi de compost (PlantZAfrica).",
-   "multi": "Semis, boutures ou division des touffes, au printemps ; taille des parties défraîchies et des hampes fanées pour relancer la floraison (PlantZAfrica)."
+   "froid": "Résiste au gel.",
+   "expo": "Plein soleil, ombre partielle tolérée une partie de la journée.",
+   "eau": "Résiste à la sécheresse et demande très peu d’eau, mais réagit bien à des arrosages assez réguliers.",
+   "sol": "Sol bien drainé, de préférence enrichi de compost.",
+   "multi": "Semis, boutures ou division des touffes, au printemps ; taille des parties défraîchies et des hampes fanées pour relancer la floraison."
   },
-  "synonymes": "Anthericum fruticosum ; Phalangium frutescens ; Bulbine caulescens ; Bulbine incurva ; Bulbine rostrata (Llifle)",
-  "classement": "Llifle y rattache deux variétés, incurva et rostrata. PlantZAfrica indique une présence particulièrement forte dans les vallées sèches riches en succulentes du Cap-Oriental. POWO classe l’espèce comme géophyte bulbeuse du biome désertique ou de broussailles sèches.",
+  "synonymes": "Anthericum fruticosum ; Phalangium frutescens ; Bulbine caulescens ; Bulbine incurva ; Bulbine rostrata",
+  "classement": "Deux variétés rattachées : incurva et rostrata. Présence particulièrement forte dans les vallées sèches riches en succulentes du Cap-Oriental. Géophyte bulbeuse du biome désertique ou de broussailles sèches.",
   "sources": [
    {
     "t": "Llifle – Bulbine frutescens",

@@ -17,7 +17,7 @@
    ],
    [
     "Tiges",
-    "Grimpantes, jusqu’à 90 cm (1,5 m selon le RBGE), caduques"
+    "Grimpantes, caduques"
    ],
    [
     "Fleur",
@@ -45,13 +45,13 @@
    ]
   },
   "culture": {
-   "hiver": "Pousse en hiver : arroser d’automne au printemps, garder sec l’été pendant le repos (SANBI).",
+   "hiver": "Pousse en hiver : arroser d’automne au printemps, garder sec l’été pendant le repos.",
    "plus": [
-    "Respecter le repos estival, indispensable (SANBI)."
+    "Respecter le repos estival, indispensable."
    ]
   },
   "synonymes": "Testudinaria elephantipes",
-  "classement": "Repos l’été (il perd ses feuilles vers octobre), croissance en hiver et au printemps. Riche en amidon, d’où son nom de « pain ».",
+  "classement": "Perd ses feuilles vers octobre. Riche en amidon, d’où son nom de « pain ».",
   "sources": [
    {
     "t": "PlantZAfrica (SANBI) – Dioscorea elephantipes",

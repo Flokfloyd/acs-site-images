@@ -9,7 +9,7 @@
    "Peyote",
    "Sans épines"
   ],
-  "resume": "Petit cactus globuleux aplati, vert glauque, sans épines, dont les aréoles portent des touffes de poils laineux. Il vit dans les matorrals désertiques du nord du Mexique et du sud du Texas, souvent sur ou près des collines calcaires.",
+  "resume": "Petit cactus globuleux aplati, vert glauque, sans épines, dont les aréoles portent des touffes de poils laineux. Il vit dans les matorrals désertiques du nord du Mexique et du sud du Texas.",
   "botanique": [
    [
     "Port",
@@ -69,15 +69,15 @@
    ]
   },
   "culture": {
-   "froid": "Zones USDA 10a à 11b selon World of Succulents.",
+   "froid": "Zones USDA 10a à 11b.",
    "expo": "Plein soleil en été.",
    "eau": "Arrosages abondants en été par forte chaleur, en laissant le substrat sécher complètement entre deux arrosages.",
    "sol": "Substrat minéral à drainage rapide, environ deux tiers de sable.",
    "engrais": "Deux apports par an ; un excès provoque fissures et éclatements.",
    "hiver": "Tolère les basses températures mais n’a pas besoin de repos froid pour fleurir."
   },
-  "synonymes": "Echinocactus williamsii ; Lophophora lewinii ; Lophophora echinata ; Lophophora jourdaniana ; L. fricii (selon Wikipedia)",
-  "classement": "UICN : Vulnérable (VU) selon Wikipedia ; espèce classée en danger au Texas en raison de la surexploitation. Croissance très lente dans la nature ; en culture, floraison possible en moins de trois ans depuis le semis, et le greffage accélère la croissance (Wikipedia).",
+  "synonymes": "Echinocactus williamsii ; Lophophora lewinii ; Lophophora echinata ; Lophophora jourdaniana ; L. fricii",
+  "classement": "UICN : Vulnérable (VU) ; espèce classée en danger au Texas en raison de la surexploitation. Croissance très lente dans la nature ; en culture, floraison possible en moins de trois ans depuis le semis, et le greffage accélère la croissance.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -106,7 +106,7 @@
    "Faux peyotl",
    "Querétaro"
   ],
-  "resume": "Lophophora jaune-vert, mou, quasi dépourvu de côtes, à large racine tubérisée. Endémique d’une toute petite zone du Querétaro, il est classé Vulnérable en raison de sa faible population et du prélèvement illégal.",
+  "resume": "Lophophora jaune-vert, mou, quasi dépourvu de côtes, à large racine tubérisée. Endémique d’une toute petite zone du Querétaro.",
   "botanique": [
    [
     "Port",
@@ -154,16 +154,16 @@
    ]
   },
   "culture": {
-   "froid": "Zones USDA 9b à 11b (environ −3,9 °C) selon World of Succulents.",
+   "froid": "Zones USDA 9b à 11b (environ −3,9 °C).",
    "sol": "Substrat minéral à drainage rapide, environ deux tiers de sable.",
    "eau": "Abondante en été par forte chaleur, en laissant sécher complètement entre les arrosages.",
    "expo": "Plein soleil.",
    "plus": [
-    "Floraison libre en culture, sans repos froid nécessaire (World of Succulents)."
+    "Floraison libre en culture, sans repos froid nécessaire."
    ]
   },
-  "synonymes": "Lophophora echinata var. diffusa Croizat ; Lophophora williamsii var. diffusa ; Lophophora viridescens ; Lophophora koehresii (selon Wikipedia ; Lodé conserve L. koehresii comme espèce distincte)",
-  "classement": "UICN : Vulnérable (VU) – aire très restreinte, moins de 3 000 individus, collecte illégale (Wikipedia). « False peyote » est le nom anglais donné par Wikipedia et World of Succulents.",
+  "synonymes": "Lophophora echinata var. diffusa Croizat ; Lophophora williamsii var. diffusa ; Lophophora viridescens. Lophophora koehresii est traité comme espèce distincte ; certains auteurs le considèrent comme synonyme.",
+  "classement": "UICN : Vulnérable (VU) – aire très restreinte, moins de 3 000 individus, collecte illégale. « False peyote » est le nom anglais.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

@@ -41,7 +41,7 @@
    ]
   },
   "culture": {
-   "froid": "Résiste à −15 °C ou moins au sec selon Cactus Art."
+   "froid": "Résiste à −15 °C ou moins au sec."
   },
   "synonymes": "Frailea bruchii Speg. ; Gymnocalycium lafaldense",
   "classement": "Décrit comme Frailea par Spegazzini en 1923 ; dédié à l’entomologiste Carlos Bruch. Nombreuses sous-espèces décrites par Neuhuber (atroviride, elegans, pawlovskyi…).",
@@ -274,7 +274,7 @@
   },
   "culture": {},
   "synonymes": "Echinocactus baldianus Speg. 1905",
-  "classement": "Décrit par Spegazzini en 1905, placé dans Gymnocalycium en 1925. Évaluations UICN divergentes (LC et VU) selon les sources reprises par POWO.",
+  "classement": "Décrit par Spegazzini en 1905, placé dans Gymnocalycium en 1925.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -555,7 +555,7 @@
   "botanique": [
    [
     "Corps",
-    "Solitaire, globuleux à aplati, vert grisâtre à vert foncé brillant ; 2–3 cm de haut pour 6–8 cm de diamètre selon Llifle, jusqu’à 10 × 15 cm en culture (Llifle, Cactus Art)"
+    "Solitaire, globuleux à aplati, vert grisâtre à vert foncé brillant ; 2–3 cm de haut pour 6–8 cm de diamètre"
    ],
    [
     "Côtes",
@@ -576,7 +576,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Sud du Brésil (Rio Grande do Sul) et nord-est de l’Argentine (Corrientes, Misiones), jusqu’en Uruguay ; présence possible au Paraguay selon Llifle et Cactus Art",
+   "texte": "Sud du Brésil (Rio Grande do Sul) et nord-est de l’Argentine (Corrientes, Misiones), jusqu’en Uruguay ; présence possible au Paraguay",
    "altitude": "",
    "milieu": "",
    "points": [
@@ -599,16 +599,16 @@
    ]
   },
   "culture": {
-   "froid": "Résiste à de légères gelées si elle est tenue au sec : environ −2 °C (Llifle) à −4 °C (Cactus Art), brièvement ; minimum hivernal 0 °C (Llifle).",
-   "hiver": "Au sec en hiver (Llifle, Cactus Art).",
-   "expo": "Soleil filtré ou ombre l’après-midi ; une lumière forte fait bronzer la plante, favorise la floraison et l’épinescence, mais le soleil de midi en été peut la brûler (Llifle).",
-   "eau": "Modérée à copieuse en été sans excès, la plante pourrit facilement (Llifle, Cactus Art).",
-   "sol": "Substrat très poreux, de préférence à pH bas ; éviter les mélanges riches en calcaire, qui bloquent la croissance (Llifle).",
-   "engrais": "Engrais riche en potassium en été (Llifle, Cactus Art).",
-   "multi": "Par semis ; les rejets sont rares (Cactus Art)."
+   "froid": "Résiste brièvement à de légères gelées si elle est tenue au sec ; minimum hivernal 0 °C.",
+   "hiver": "Au sec en hiver.",
+   "expo": "Soleil filtré ou ombre l’après-midi ; une lumière forte fait bronzer la plante, favorise la floraison et l’épinescence, mais le soleil de midi en été peut la brûler.",
+   "eau": "Modérée à copieuse en été sans excès, la plante pourrit facilement.",
+   "sol": "Substrat très poreux, de préférence à pH bas ; éviter les mélanges riches en calcaire, qui bloquent la croissance.",
+   "engrais": "Engrais riche en potassium en été.",
+   "multi": "Par semis ; les rejets sont rares."
   },
   "synonymes": "Echinocactus denudatus Link & Otto ; Cereus denudatus (Link & Otto) Pfeiff.",
-  "classement": "Llifle distingue la subsp. angelae (fleurs plus petites à gorge rouge, Corrientes) et traite G. megalothelon comme espèce voisine, que POWO range en synonyme. Le cultivar « Jan Suba », à fleurs rouges ou rose vif, serait un hybride avec G. baldianum ; Cactus Art précise que des fleurs rouges ne sont pas connues chez les plantes sauvages. Nom anglais : Spider Cactus (Llifle, Cactus Art).",
+  "classement": "La subsp. angelae (fleurs plus petites à gorge rouge, Corrientes) est distinguée. G. megalothelon est considéré comme synonyme ; certains auteurs le traitent comme espèce voisine. Le cultivar « Jan Suba », à fleurs rouges ou rose vif, serait un hybride avec G. baldianum ; des fleurs rouges ne sont pas connues chez les plantes sauvages. Nom anglais : Spider Cactus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -645,15 +645,15 @@
   "botanique": [
    [
     "Port",
-    "Globuleux très aplati, à peine au-dessus du sol, le plus souvent solitaire ; couleur rougeâtre à bleu-vert sombre ; environ 7 cm de large selon Llifle et Cactus Art (10 à 15 cm selon Wikipédia)"
+    "Globuleux très aplati, à peine au-dessus du sol, le plus souvent solitaire ; couleur rougeâtre à bleu-vert sombre ; environ 7 cm de large"
    ],
    [
     "Côtes",
-    "Environ 11 à 14 côtes basses, découpées en bosses arrondies par des sillons transversaux (Wikipédia)"
+    "Environ 11 à 14 côtes basses, découpées en bosses arrondies par des sillons transversaux"
    ],
    [
     "Épines",
-    "Courtes et plaquées contre le corps, presque inexistantes (Llifle) ; Wikipédia en compte 5 à 7, fines, courbées vers le bas, de 1 cm au plus"
+    "Courtes et plaquées contre le corps, presque inexistantes"
    ],
    [
     "Fleur",
@@ -661,14 +661,14 @@
    ],
    [
     "Fruit",
-    "Gris-brun, mince, en massue (Wikipédia, World of Succulents)"
+    "Gris-brun, mince, en massue"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Argentine, province de Córdoba (Sierras de Córdoba selon World of Succulents)",
-   "altitude": "Environ 600 à 1 200 m (World of Succulents) ; 500 à 1 500 m selon Wikipédia",
-   "milieu": "Affleurements rocheux (World of Succulents)",
+   "texte": "Argentine, province de Córdoba (Sierras de Córdoba)",
+   "altitude": "500 à 1 500 m",
+   "milieu": "Affleurements rocheux",
    "points": [
     [
      -64.2,
@@ -689,19 +689,19 @@
    ]
   },
   "culture": {
-   "froid": "Assez résistant au gel s’il est tenu au sec en hiver, jusqu’à −4 °C selon Llifle et Cactus Art ; World of Succulents le dit peu rustique (zones 9b à 11b).",
-   "hiver": "Au sec (Llifle).",
-   "expo": "Plein soleil à mi-ombre ; ombre partielle aux mois les plus chauds selon World of Succulents.",
-   "eau": "Modérée à copieuse en été, nulle en hiver (Llifle).",
-   "sol": "Substrat très drainant (World of Succulents).",
-   "engrais": "Engrais riche en potasse en été (Llifle).",
-   "multi": "Semis ; la forme panachée doit être greffée sur un porte-greffe vert (Cactus Art).",
+   "froid": "Assez résistant au gel s’il est tenu au sec en hiver, jusqu’à −4 °C.",
+   "hiver": "Au sec.",
+   "expo": "Plein soleil à mi-ombre ; ombre partielle aux mois les plus chauds.",
+   "eau": "Modérée à copieuse en été, nulle en hiver.",
+   "sol": "Substrat très drainant.",
+   "engrais": "Engrais riche en potasse en été.",
+   "multi": "Semis ; la forme panachée doit être greffée sur un porte-greffe vert.",
    "plus": [
-    "Facile et florifère, adapté aux rebords de fenêtre (Llifle)."
+    "Facile et florifère, adapté aux rebords de fenêtre."
    ]
   },
   "synonymes": "Echinocactus quehlianus F.Haage ex Quehl 1899 ; Echinocactus platensis var. quehliana ; souvent écrit à tort « quelianum »",
-  "classement": "Variétés citées par Llifle : albispinum, flavispinum, rolfianum et terweemeanum ; la forme panachée f. variegatum se cultive greffée. Nom anglais : Rose plaid cactus (Llifle, Cactus Art).",
+  "classement": "Variétés citées : albispinum, flavispinum, rolfianum et terweemeanum, ainsi que la forme panachée f. variegatum. Nom anglais : Rose plaid cactus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -764,8 +764,8 @@
   "formes": "",
   "repartition": {
    "texte": "Argentine : provinces de Córdoba (Sierras Grandes) et de San Luis",
-   "altitude": "À partir de 1 500 m ; jusqu’à 2 000 m selon Llifle, 2 700 m selon Wikipédia (en)",
-   "milieu": "Fissures rocheuses et humus entre les graminées, dans les parties hautes des montagnes ; climat humide avec pluies ou brumes fréquentes (Llifle)",
+   "altitude": "De 1 500 à 2 000 m",
+   "milieu": "Fissures rocheuses et humus entre les graminées, dans les parties hautes des montagnes ; climat humide avec pluies ou brumes fréquentes",
    "points": [
     [
      -64.8,
@@ -782,15 +782,15 @@
    ]
   },
   "culture": {
-   "froid": "Environ −15 °C et moins pour de courtes périodes, surtout au sec (Llifle).",
+   "froid": "Environ −15 °C et moins pour de courtes périodes, surtout au sec.",
    "eau": "Modérée à généreuse en été, risque de pourriture si l’arrosage est excessif.",
    "hiver": "Sec en hiver.",
    "expo": "Très lumineux ; le plein soleil bronze le corps et favorise la floraison, mais lumière filtrée ou ombre l’après-midi en intérieur.",
-   "sol": "Très poreux, peu calcaire ; le calcaire stoppe la croissance (Llifle).",
+   "sol": "Très poreux, peu calcaire ; le calcaire stoppe la croissance.",
    "engrais": "Engrais riche en potasse en été."
   },
   "synonymes": "Echinocactus andreae Boed.",
-  "classement": "Complexe de plusieurs sous-espèces et variétés, dont carolinense, fedjukinii, ludwigii et pabloi (Llifle).",
+  "classement": "Complexe de plusieurs sous-espèces et variétés, dont carolinense, fedjukinii, ludwigii et pabloi.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -831,7 +831,7 @@
    ],
    [
     "Côtes",
-    "Droites et anguleuses, 10 à 19 selon les sources"
+    "Droites et anguleuses"
    ],
    [
     "Épines",
@@ -850,7 +850,7 @@
   "repartition": {
    "texte": "Argentine : du sud de la province de Buenos Aires à la Patagonie (Chubut, La Pampa, Mendoza, Río Negro, San Luis, Santa Cruz)",
    "altitude": "0 à 1 000 m",
-   "milieu": "Sols alluviaux sableux ou graveleux le long des río Negro et Colorado, sous les buissons du monte et de la steppe patagonienne (Llifle)",
+   "milieu": "Sols alluviaux sableux ou graveleux le long des río Negro et Colorado, sous les buissons du monte et de la steppe patagonienne",
    "points": [
     [
      -63.9,
@@ -883,15 +883,15 @@
    ]
   },
   "culture": {
-   "froid": "Environ −12 °C si le sol reste sec (Cactus Art, Llifle) ; éviter le gel malgré tout.",
-   "hiver": "Au sec en hiver, minimum 0 °C (Llifle).",
-   "expo": "Mi-ombre à soleil filtré ; plein soleil brunit et teinte la tige de rouge-brun (Cactus Art, Llifle).",
+   "froid": "Environ −12 °C si le sol reste sec ; éviter le gel malgré tout.",
+   "hiver": "Au sec en hiver, minimum 0 °C.",
+   "expo": "Mi-ombre à soleil filtré ; plein soleil brunit et teinte la tige de rouge-brun.",
    "eau": "Arrosages réguliers en été sans excès ; sec en hiver.",
-   "sol": "Mélange très drainant, pH bas ; éviter le calcaire (Llifle).",
-   "engrais": "Engrais riche en potassium en été (Llifle)."
+   "sol": "Mélange très drainant, pH bas ; éviter le calcaire.",
+   "engrais": "Engrais riche en potassium en été."
   },
-  "synonymes": "Cactus gibbosus Haw. ; Cereus gibbosus (Haw.) Pfeiff. ; Echinocactus gibbosus (Haw.) DC. ; G. chubutense ; G. gerardii ; G. reductum (liste longue chez Llifle)",
-  "classement": "Complexe très variable à nombreux synonymes et sous-espèces (dont borthii, de San Luis). Wikipédia, citant l’UICN, indique « préoccupation mineure ». Les descriptions diffèrent un peu entre sources (côtes, nombre et longueur des épines) : fourchettes données.",
+  "synonymes": "Cactus gibbosus Haw. ; Cereus gibbosus (Haw.) Pfeiff. ; Echinocactus gibbosus (Haw.) DC. ; G. chubutense ; G. gerardii ; G. reductum (liste longue)",
+  "classement": "Complexe très variable à nombreux synonymes et sous-espèces (dont borthii, de San Luis). Préoccupation mineure (UICN).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -928,7 +928,7 @@
   "botanique": [
    [
     "Port",
-    "Solitaire, globuleux aplati, vert foncé à bleuté ; environ 6–7 cm de haut pour 13 cm de diamètre (jusqu’à 20 cm exceptionnellement selon Wikipédia)"
+    "Solitaire, globuleux aplati, vert foncé à bleuté ; environ 6–7 cm de haut pour 13 cm de diamètre"
    ],
    [
     "Côtes",
@@ -972,7 +972,7 @@
    ]
   },
   "culture": {
-   "froid": "Résiste à environ −12 °C en sol sec selon Llifle, qui conseille un minimum hivernal de 0 °C.",
+   "froid": "Résiste à environ −12 °C en sol sec ; minimum hivernal 0 °C.",
    "hiver": "Presque au sec en hiver.",
    "eau": "Arrosages réguliers en été.",
    "sol": "Terreau assez riche, au pH bas, de préférence sans calcaire.",
@@ -980,8 +980,8 @@
    "expo": "Ombre légère ; le soleil vif est toléré mais le plein soleil de midi en été peut brûler.",
    "multi": "Semis ; forme rarement des rejets."
   },
-  "synonymes": "Echinocactus mostii Gürke ; Gymnocalycium grandiflorum Backeb. ; Gymnocalycium kurtzianum (Gürke) Britton & Rose (selon Llifle)",
-  "classement": "Plusieurs infrataxons sont rapportés ; la sous-espèce valnicekianum (fleurs blanches à gorge rougeâtre, Sierra Ischilín) figure à part chez Lodé. Classée en préoccupation mineure (UICN 3.1) selon Wikipédia (en).",
+  "synonymes": "Echinocactus mostii Gürke ; Gymnocalycium grandiflorum Backeb. ; Gymnocalycium kurtzianum (Gürke) Britton & Rose",
+  "classement": "Plusieurs infrataxons sont rapportés ; la sous-espèce valnicekianum (fleurs blanches à gorge rougeâtre, Sierra Ischilín) est traitée à part. Classée en préoccupation mineure (UICN 3.1).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",

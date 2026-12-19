@@ -25,7 +25,7 @@
    ],
    [
     "Fleur",
-    "Nocturne, très parfumée, d’environ 7,5 cm de long sur 6 cm de diamètre, issue du céphalium garni de laine blanchâtre à brun clair et de soies ; floraison estivale abondante ; couleur des pétales non précisée par les sources lues"
+    "Nocturne, très parfumée, d’environ 7,5 cm de long sur 6 cm de diamètre, issue du céphalium garni de laine blanchâtre à brun clair et de soies ; floraison estivale abondante ; couleur des pétales non précisée"
    ],
    [
     "Fruit",
@@ -35,8 +35,8 @@
   "formes": "",
   "repartition": {
    "texte": "Brésil, nord du Minas Gerais : serra do Barão, au nord-ouest de Grão Mogol",
-   "altitude": "800 à 1 200 m (Llifle) ; environ 1 000 m (Cactus Art)",
-   "milieu": "Campo rupestre, dans le gravier et le sable quartzitiques sous les arbustes (Llifle)",
+   "altitude": "800 à 1 200 m",
+   "milieu": "Campo rupestre, dans le gravier et le sable quartzitiques sous les arbustes",
    "points": [
     [
      -42.95,
@@ -49,16 +49,16 @@
    ]
   },
   "culture": {
-   "froid": "Sensible au gel : plus de 15 °C sur ses propres racines, 8 °C si greffé (Llifle, Cactus Art) ; BCSS parle d’un minimum de 17 °C.",
-   "expo": "Plein soleil ou ombre de l’après-midi (Llifle).",
-   "eau": "Ne supporte pas une sécheresse prolongée, mais l’excès d’eau le fait pourrir (Llifle).",
-   "multi": "Semis ou greffage ; les jeunes semis sont généralement greffés car ils poussent lentement et pourrissent facilement (Llifle).",
+   "froid": "Sensible au gel : plus de 15 °C sur ses propres racines, 8 °C si greffé.",
+   "expo": "Plein soleil ou ombre de l’après-midi.",
+   "eau": "Ne supporte pas une sécheresse prolongée, mais l’excès d’eau le fait pourrir.",
+   "multi": "Semis ou greffage ; les jeunes semis sont généralement greffés car ils poussent lentement et pourrissent facilement.",
    "plus": [
-    "Culture difficile ; supporte mal le rempotage et met longtemps à s’établir (Llifle)."
+    "Culture difficile ; supporte mal le rempotage et met longtemps à s’établir."
    ]
   },
-  "synonymes": "Discocactus woutersianus Bredero & M.van de Broek (hybride naturel avec D. insignis, selon Llifle) ; formes horticoles cristata et variegata",
-  "classement": "Llifle : aire d’occurrence de moins de 100 km², connu de trois localités, populations aujourd’hui stables et protégées dans le parc national de Grão Mogol ; elles ont été réduites par la récolte commerciale et l’extraction du quartz. Cactus Art le mentionne à l’annexe I de la CITES.",
+  "synonymes": "Discocactus woutersianus Bredero & M.van de Broek (hybride naturel avec D. insignis) ; formes horticoles cristata et variegata",
+  "classement": "Aire d’occurrence de moins de 100 km², connu de trois localités, populations aujourd’hui stables et protégées dans le parc national de Grão Mogol ; elles ont été réduites par la récolte commerciale et l’extraction du quartz. Inscrit à l’annexe I de la CITES.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -99,11 +99,11 @@
    ],
    [
     "Côtes",
-    "Selon Llifle, 10 à 15 côtes ; selon Desert Tropicals, jusqu’à 10. Presque masquées par les épines"
+    "10 à 15, presque masquées par les épines"
    ],
    [
     "Épines",
-    "7 à 9, robustes, de 1,5 à 3 cm, recourbées vers l’arrière ; teinte ambre, rose à corne (selon Llifle)"
+    "7 à 9, robustes, de 1,5 à 3 cm, recourbées vers l’arrière ; teinte ambre, rose à corne"
    ],
    [
     "Fleur",
@@ -111,14 +111,14 @@
    ],
    [
     "Fruit",
-    "Petite baie nue, blanche à rose rougeâtre (selon Llifle)"
+    "Petite baie nue, blanche à rose rougeâtre"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Endémique du Brésil : Bahia, Pernambuco, Ceará, Piauí (selon Llifle)",
-   "altitude": "380 à 650 m (selon Llifle)",
-   "milieu": "Terrasses fluviales graveleuses et exposées, sur calcaire ou quartzite ferrugineux ; plaines inondées saisonnièrement de la caatinga (selon Llifle)",
+   "texte": "Endémique du Brésil : Bahia, Pernambuco, Ceará, Piauí",
+   "altitude": "380 à 650 m",
+   "milieu": "Terrasses fluviales graveleuses et exposées, sur calcaire ou quartzite ferrugineux ; plaines inondées saisonnièrement de la caatinga",
    "points": [
     [
      -41.7,
@@ -139,11 +139,11 @@
    ]
   },
   "culture": {
-   "froid": "Craint le gel ; racines propres à garder au-dessus de 15 °C, 8 °C si greffé (selon Llifle).",
-   "eau": "Craint l’excès d’eau, qui pourrit les racines ; arrosage prudent, et ne supporte pas une sécheresse totale prolongée (selon Llifle).",
-   "expo": "Plein soleil ou ombre l’après-midi (selon Llifle).",
-   "multi": "Jeunes semis, souvent greffés (selon Llifle).",
-   "plus": "N’aime pas être rempoté (selon Llifle)."
+   "froid": "Craint le gel ; racines propres à garder au-dessus de 15 °C, 8 °C si greffé.",
+   "eau": "Craint l’excès d’eau, qui pourrit les racines ; arrosage prudent, et ne supporte pas une sécheresse totale prolongée.",
+   "expo": "Plein soleil ou ombre l’après-midi.",
+   "multi": "Jeunes semis, souvent greffés.",
+   "plus": "N’aime pas être rempoté."
   },
   "synonymes": "Echinocactus bahiensis (Britton & Rose) Luetzelb. ; Discocactus bahiensis subsp. gracilis P.J.Braun & Esteves ; Discocactus bahiensis subsp. petr-halfari (M.Zachar) P.J.Braun & Esteves (incl. Discocactus petr-halfari M.Zachar) ; Discocactus bahiensis subsp. subviridigriseus (Buining & Bredero) P.J.Braun & Esteves (incl. Discocactus subviridigriseus)",
   "classement": "",
@@ -179,34 +179,34 @@
    "Brésil",
    "Fleur nocturne"
   ],
-  "resume": "Petit cactus solitaire, globuleux et aplati, sans feuilles, qui croît au Brésil dans les milieux rocailleux. Ses fleurs blanches, nocturnes et parfumées apparaissent souvent après sept ans environ de culture (selon Llifle). Il craint le froid et l’excès d’eau.",
+  "resume": "Petit cactus solitaire, globuleux et aplati, sans feuilles, qui croît au Brésil dans les milieux rocailleux. Ses fleurs blanches, nocturnes et parfumées apparaissent souvent après sept ans environ de culture. Il craint le froid et l’excès d’eau.",
   "botanique": [
    [
     "Port",
-    "Petit cactus globuleux et aplati, solitaire ; 3,5 à 13,4 cm de haut et 6 à 29 cm de diamètre selon Wikipédia, moins de 10 cm de haut et 6 à 22 cm de diamètre selon Llifle"
+    "Petit cactus globuleux et aplati, solitaire ; moins de 10 cm de haut et 6 à 22 cm de diamètre"
    ],
    [
     "Côtes",
-    "10 à 16 selon Llifle, 9 à 26 selon Wikipédia ; pas de feuilles"
+    "10 à 16 ; pas de feuilles"
    ],
    [
     "Épines",
-    "Radiales de 3 à 5, jusqu’à 9, de 1 à 3 cm selon Llifle, de 3 à 10 selon Wikipédia (0,5 à 4,5 cm) ; centrale parfois absente, de 1,5 à 2 cm selon Llifle et de 0,9 à 2 cm selon Wikipédia"
+    "Radiales de 3 à 5, jusqu’à 9, de 1 à 3 cm ; centrale parfois absente, de 1,5 à 2 cm"
    ],
    [
     "Fleur",
-    "Nocturne, blanche, parfumée, en entonnoir étroit ; jusqu’à 7,5 cm de long selon Llifle, 8,5 cm selon Wikipédia ; floraison en été (selon Llifle)"
+    "Nocturne, blanche, parfumée, en entonnoir étroit ; jusqu’à 7,5 cm de long ; floraison en été"
    ],
    [
     "Fruit",
-    "En massue, blanc à crème, pointe parfois rosée, graines noires ; 3 cm au plus selon Llifle, 3 à 5 cm selon Wikipédia"
+    "En massue, blanc à crème, pointe parfois rosée, graines noires ; 3 cm au plus"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Brésil : Minas Gerais (selon Llifle) ; Bahia et Mato Grosso également cités par Wikipédia",
-   "altitude": "500 à 1 000 m, parfois jusqu’à 1 350 m, selon Llifle ; 550 à 1 275 m selon Wikipédia",
-   "milieu": "Sol rocailleux, parmi les rochers et les herbes, souvent avec des broméliacées ou sous de petits arbustes (selon Llifle)",
+   "texte": "Brésil : Minas Gerais ; Bahia et Mato Grosso également cités",
+   "altitude": "500 à 1 000 m, parfois jusqu’à 1 350 m",
+   "milieu": "Sol rocailleux, parmi les rochers et les herbes, souvent avec des broméliacées ou sous de petits arbustes",
    "points": [
     [
      -44.0,
@@ -215,10 +215,10 @@
    ]
   },
   "culture": {
-   "froid": "Ne supporte pas le froid : au moins 15 °C sur racines propres, 8 °C si greffé (selon Llifle).",
-   "eau": "Craint la pourriture sur racines propres ; ne supporte ni sécheresse totale prolongée ni excès d’eau par temps frais (selon Llifle).",
-   "sol": "Substrat cactus très drainant, à pH bas, sans calcaire ; rempotage mal supporté (selon Llifle).",
-   "expo": "Lumière vive, soleil filtré ou ombre l’après-midi, avec un peu de soleil direct (selon Llifle)."
+   "froid": "Ne supporte pas le froid : au moins 15 °C sur racines propres, 8 °C si greffé.",
+   "eau": "Craint la pourriture sur racines propres ; ne supporte ni sécheresse totale prolongée ni excès d’eau par temps frais.",
+   "sol": "Substrat cactus très drainant, à pH bas, sans calcaire ; rempotage mal supporté.",
+   "expo": "Lumière vive, soleil filtré ou ombre l’après-midi, avec un peu de soleil direct."
   },
   "synonymes": "Cactus placentiformis Lehm. ; Echinocactus placentiformis (Lehm.) K.Schum. ; Melocactus placentiformis ; Discocactus lehmannii ; Discocactus alteolens ; Discocactus besleri ; Discocactus crystallophilus ; Discocactus insignis ; Discocactus latispinus ; Discocactus linkii ; Discocactus multicolorispinus ; Discocactus pseudolatispinus ; Discocactus pugionacanthus ; Discocactus pulvinicapitatus ; Discocactus tricornis",
   "classement": "",

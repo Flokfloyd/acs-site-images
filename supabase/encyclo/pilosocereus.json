@@ -40,7 +40,7 @@
   "repartition": {
    "texte": "Nord-est du Brésil jusqu’au nord du Minas Gerais (Piauí, Ceará, Rio Grande do Norte, Paraíba, Pernambuco, Alagoas, Sergipe, Bahia)",
    "altitude": "",
-   "milieu": "Biome tropical saisonnièrement sec (POWO)",
+   "milieu": "Biome tropical saisonnièrement sec",
    "points": [
     [
      -42.0,
@@ -81,10 +81,10 @@
    ]
   },
   "culture": {
-   "froid": "Environ −4 °C au mieux selon World of Succulents ; RHS H1B (serre chauffée)."
+   "froid": "Environ −4 °C au mieux ; serre chauffée recommandée."
   },
-  "synonymes": "Pseudopilocereus pachycladus ; P. azureus et P. glaucescens (rapprochements douteux selon Lodé)",
-  "classement": "Plusieurs sous-espèces, dont pernambucoensis (Bahia). Llifle la décrit comme l’un des cierges colonnaires les plus bleus.",
+  "synonymes": "Pseudopilocereus pachycladus ; P. azureus et P. glaucescens (rapprochements douteux)",
+  "classement": "Plusieurs sous-espèces, dont pernambucoensis (Bahia).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
