@@ -1,0 +1,289 @@
+[
+ {
+  "genre": "Massonia",
+  "nom": "depressa",
+  "auteur": "Houtt. 1780",
+  "ex_genre": "",
+  "couleur": "#e6e0c2",
+  "badges": [
+   "Afrique du Sud",
+   "Fleur au ras du sol"
+  ],
+  "resume": "Petite géophyte succulente à bulbe globuleux, dont les deux feuilles plates restent couchées sur le sol. Ses fleurs discrètes, sans vrais pétales, sont pollinisées par des rongeurs et s’ouvrent de mai à juillet.",
+  "botanique": [
+   [
+    "Bulbe",
+    "Globuleux, jusqu’à 4,5 cm de diamètre ; tuniques blanches et charnues"
+   ],
+   [
+    "Feuilles",
+    "2, opposées, couchées, oblongues à orbiculaires, jusqu’à 26 cm de long et 15 cm de large, vertes, parfois tachées de pourpre"
+   ],
+   [
+    "Inflorescence",
+    "Dense, en tête, jusqu’à 30 fleurs, entourée à la base d’une grande bractée"
+   ],
+   [
+    "Fleur",
+    "En coupe, verdâtre, blanc terne, crème ou parfois jaunâtre ou rosée ; odeur de levure ; tube de 3 à 17 mm ; nectar épais"
+   ],
+   [
+    "Floraison",
+    "Une fois par an, en hiver (mai à juillet)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Oriental, État libre, Northern Cape et Cap-Occidental, du Namaqualand jusqu’au Cap-Oriental, à travers le Karoo",
+   "altitude": "",
+   "milieu": "Plaines sableuses et argileuses pauvres du Succulent Karoo",
+   "points": [
+    [
+     17.5,
+     -29.5
+    ],
+    [
+     22.0,
+     -32.5
+    ],
+    [
+     25.0,
+     -33.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Protection d’une serre alpine ou d’un châssis à bulbes dans les régions sujettes aux gelées.",
+   "expo": "Emplacement lumineux et ensoleillé.",
+   "sol": "Sol bien drainé.",
+   "multi": "Semis ; floraison au bout de deux à trois ans."
+  },
+  "synonymes": "",
+  "classement": "Taxon variable : plusieurs taxons peuvent être regroupés sous ce nom. Une proposition de 2012 rattache certaines de ses formes à Massonia pustulata.",
+  "sources": [
+   {
+    "t": "Llifle – Massonia depressa",
+    "u": "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Hyacinthaceae/33427/Massonia_depressa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Massonia",
+  "nom": "jasminiflora",
+  "auteur": "Burch. ex Baker 1870",
+  "ex_genre": "",
+  "couleur": "#f5f5f0",
+  "badges": [
+   "Afrique du Sud, Lesotho",
+   "Fleur blanche parfumée"
+  ],
+  "resume": "La plus petite espèce du genre, à deux feuilles couchées sur le sol comme un livre ouvert. Elle fleurit en hiver, quand la prairie est dorée et sèche, avec des fleurs blanches au parfum de jasmin.",
+  "botanique": [
+   [
+    "Bulbe",
+    "Petit, globuleux, blanc, à racines superficielles"
+   ],
+   [
+    "Feuilles",
+    "2, couchées, oblongues à ovales, vert foncé, parfois striées de rouge, lisses ou parfois pustuleuses ou bosselées ; 3 à 6 (–7,5) cm de long, 2 à 5 cm de large"
+   ],
+   [
+    "Inflorescence",
+    "Ombelle sessile, d’au moins 2,5 cm de diamètre"
+   ],
+   [
+    "Fleur",
+    "Blanche (ou rose), périanthe de 12 à 28 mm ; tube cylindrique ; anthères vert, bleu, pourpre foncé ou presque noires"
+   ],
+   [
+    "Floraison",
+    "En hiver, dans une prairie sans autre floraison"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : État libre, Gauteng, Northern Cape et North West ; Lesotho",
+   "altitude": "",
+   "milieu": "Prairies des basses terres et des contreforts, prairies de montagne et sols pierreux à haute altitude ; gel fréquent et neige possible en hiver",
+   "points": [
+    [
+     27.0,
+     -28.5
+    ],
+    [
+     28.0,
+     -26.1
+    ],
+    [
+     27.5,
+     -29.6
+    ],
+    [
+     23.0,
+     -29.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Protection d’une serre alpine ou d’un châssis à bulbes dans les régions sujettes aux gelées.",
+   "expo": "Emplacement lumineux et ensoleillé.",
+   "sol": "Sol bien drainé.",
+   "multi": "Semis ; floraison au bout de deux à trois ans."
+  },
+  "synonymes": "",
+  "classement": "Variabilité importante ; des formes autrefois considérées comme espèces distinctes ont été regroupées ici à la suite d’analyses ADN.",
+  "sources": [
+   {
+    "t": "Llifle – Massonia jasminiflora",
+    "u": "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Hyacinthaceae/33408/Massonia_jasminiflora"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Massonia",
+  "nom": "pustulata",
+  "auteur": "Jacq. 1791",
+  "ex_genre": "",
+  "couleur": "#f2efe2",
+  "badges": [
+   "Cap-Occidental",
+   "Tête florale sphérique"
+  ],
+  "resume": "Petit bulbe endémique du Cap-Occidental et du Namaqualand, à deux feuilles larges couvertes de pustules, couchées sur le sol. En hiver, une tête sphérique de petites fleurs blanches apparaît entre elles, sans hampe.",
+  "botanique": [
+   [
+    "Bulbe",
+    "Ovoïde, 2,5 cm de diamètre, à racines permanentes qui persistent pendant la saison sèche"
+   ],
+   [
+    "Feuilles",
+    "2, opposées, couchées, oblongues à presque orbiculaires, 12 à 15 cm de long et 7 à 10 cm de large ; face supérieure rugueuse, couverte de pustules"
+   ],
+   [
+    "Inflorescence",
+    "Capitule presque sans pédoncule, de moins de 5 cm de diamètre"
+   ],
+   [
+    "Fleur",
+    "Périanthe crème, blanc verdâtre ou rose selon les formes, de 25 mm ; étamines plus longues que le périanthe, à filets blanchâtres d’environ 12 mm"
+   ],
+   [
+    "Floraison",
+    "De la mi-hiver à la fin de l’hiver"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud : Cap-Occidental, y compris le Namaqualand",
+   "altitude": "",
+   "milieu": "Zones chaudes et sèches en été",
+   "points": [
+    [
+     18.6,
+     -33.9
+    ],
+    [
+     19.5,
+     -33.0
+    ],
+    [
+     17.5,
+     -30.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Ne supporte pas le gel : protection en régions tempérées, où elle se cultive bien en pot sous abri.",
+   "hiver": "Croissance en hiver, repos estival, comme dans un climat méditerranéen.",
+   "eau": "Ne pas la laisser se dessécher trop pendant la période de croissance.",
+   "multi": "Caïeux, mais le semis est plus rapide : les graines germent facilement et la floraison arrive à la troisième saison. Semer fin d’été en couvrant à peine.",
+   "plus": "Excellent sujet de pot, en raison de sa petite taille."
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Llifle – Massonia pustulata",
+    "u": "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Hyacinthaceae/33424/Massonia_pustulata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Massonia",
+  "nom": "pygmaea",
+  "auteur": "Schltdl. ex Kunth 1843",
+  "ex_genre": "",
+  "couleur": "#f5f3f3",
+  "badges": [
+   "Afrique du Sud",
+   "Miniature à floraison précoce"
+  ],
+  "resume": "Miniature endémique d’Afrique du Sud, à deux feuilles verruqueuses couchées. Ses petites fleurs, aux filets blancs ou roses surmontés d’anthères brunes, s’ouvrent dès le début du printemps.",
+  "botanique": [
+   [
+    "Bulbe",
+    "Ovoïde à subglobuleux"
+   ],
+   [
+    "Feuilles",
+    "2, couchées, elliptiques, obtuses, en général jusqu’à 30 mm de long (rarement plus de 6 cm), pustuleuses ou papilleuses, coriaces mais un peu charnues, avec quelques longs poils"
+   ],
+   [
+    "Inflorescence",
+    "Unique, au centre entre les deux feuilles ; corymbe dense, pédoncule court"
+   ],
+   [
+    "Fleur",
+    "Tube du périanthe mince et allongé ; segments linéaires, réfléchis ; filets blancs ou roses surmontés d’anthères brunes ; l’ensemble évoque un blaireau à barbe"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Afrique du Sud, principalement du Cap-Nord au Cap-Occidental",
+   "altitude": "Souvent en altitude",
+   "milieu": "",
+   "points": [
+    [
+     17.5,
+     -30.5
+    ],
+    [
+     18.5,
+     -31.5
+    ],
+    [
+     19.0,
+     -33.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Une protection contre les grands froids est nécessaire.",
+   "sol": "En pot, dans un substrat sableux très drainant.",
+   "expo": "Plein soleil.",
+   "eau": "Arrêter complètement les arrosages pendant le repos estival.",
+   "multi": "Les bulbes finissent par se diviser ; le semis est assez simple.",
+   "plus": "Première Massonia à fleurir, dès le début du printemps."
+  },
+  "synonymes": "Neobakeria heterandra ; Polyxena bakeri (anciens noms)",
+  "classement": "Sous-espèce kamiesbergensis, à feuilles glabres ; l’espèce type a des feuilles pustuleuses ou papilleuses.",
+  "sources": [
+   {
+    "t": "Llifle – Massonia pygmaea",
+    "u": "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Hyacinthaceae/34285/Massonia_pygmaea"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
