@@ -1,0 +1,76 @@
+[
+ {
+  "genre": "Lepismium",
+  "nom": "houlletianum",
+  "auteur": "(Lem.) Barthlott 1987",
+  "ex_genre": "",
+  "couleur": "#f5f1d8",
+  "badges": [
+   "Forêt atlantique",
+   "Épiphyte"
+  ],
+  "resume": "Cactus épiphyte à longues tiges arquées, très florifère, originaire de la forêt atlantique du Brésil et de l’Argentine (Misiones). Ses fleurs crème en clochettes portent des étamines à base rouge, suivies de baies rouges.",
+  "botanique": [
+   [
+    "Port",
+    "Épiphyte buissonnant, tiges de 1 à 2 m, arquées ; articles aplatis en forme de feuille, 10 à 20 cm de long et 1 à 5 cm de large"
+   ],
+   [
+    "Articles",
+    "Minces, vert clair parfois teinté de rouge, à marge profondément dentée"
+   ],
+   [
+    "Fleur",
+    "Nombreuses, pendantes, 1,5 à 2 cm, en clochette à œil rouge ; crème, pâlissant en jaune ; étamines à base rouge ; floraison plusieurs fois par an"
+   ],
+   [
+    "Fruit",
+    "Baie globuleuse, rouge, rouge foncé ou noire, 5 à 10 mm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (Goiás, Mato Grosso, Mato Grosso do Sul, Minas Gerais, Paraná, Rio de Janeiro, Rio Grande do Sul, Santa Catarina, São Paulo) et Argentine (Misiones) ; Bolivie à confirmer",
+   "altitude": "300 à 1 900 m",
+   "milieu": "Forêt atlantique humide ; épiphyte sur arbres, rochers et falaises, des montagnes côtières battues par le vent jusqu’à l’intérieur des terres",
+   "points": [
+    [
+     -54.57,
+     -25.6
+    ],
+    [
+     -49.27,
+     -25.43
+    ],
+    [
+     -43.2,
+     -22.91
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Pas résistant au gel ; nuit à 5 °C au minimum, surtout en hiver ; en été, pas plus de 27 °C.",
+   "hiver": "Pas de repos sec : elle fleurit en hiver et doit être arrosée toute l’année.",
+   "eau": "Beaucoup d’eau au printemps et à l’automne, en laissant le substrat sécher légèrement entre deux arrosages ; brumisation possible. Une contrainte hivernale et estivale favorise le rougissement.",
+   "sol": "Substrat organique (tourbe, sphaigne ou terreau de feuilles) avec du sable grossier ou de la pierre ponce ; pH d’environ 5,5 à 6,0. Le terreau ordinaire convient s’il draine bien.",
+   "expo": "Ombre tamisée.",
+   "engrais": "Doses diluées occasionnelles ; un peu de vieux fumier de vache favorise une belle croissance.",
+   "multi": "Boutures de tiges ; semis possible."
+  },
+  "synonymes": "Rhipsalis houlletiana Lem. ; Acanthorhipsalis houlletiana (Lem.) Volgin ; Nothorhipsalis houlletiana (Lem.) Doweld",
+  "classement": "Pour certains auteurs, genre Rhipsalis ou Acanthorhipsalis.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Lepismium houlletianum",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4572/Lepismium_houlletianum"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

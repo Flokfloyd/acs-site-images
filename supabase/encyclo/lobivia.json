@@ -518,5 +518,157 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Lobivia",
+  "nom": "backebergii",
+  "auteur": "(Werdem. ex Backeb.) Backeb. 1935",
+  "ex_genre": "",
+  "couleur": "#a4234f",
+  "badges": [
+   "Bolivie, Pérou",
+   "Fleur carmin"
+  ],
+  "resume": "Petit cactus globuleux qui rejette abondamment à la base, des hauts plateaux de Bolivie et du Pérou, entre 3 200 et 4 000 m. Ses grandes fleurs diurnes, carmin à violettes, naissent latéralement près du sommet des tiges.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux puis cylindrique avec l’âge, 4 à 5 (jusqu’à 7) cm de diamètre ; rejets abondants à la base"
+   ],
+   [
+    "Côtes",
+    "13 à 19, aiguës, plus ou moins spiralées, entaillées au-dessus des aréoles"
+   ],
+   [
+    "Épines",
+    "1 à 11, inégales ; radiales 3 à 7 (jusqu’à 11), courtes (4 à 50 mm), fines, brun rougeâtre pâle, jaunes ou ambrées, puis grises ; une centrale parfois, de 1 à 3 cm"
+   ],
+   [
+    "Fleur",
+    "Grande, diurne, en entonnoir, carmin rouge à violette, souvent à reflet bleuté et gorge blanche ; 4 à 9 cm de long et 7,5 à 9 cm de diamètre"
+   ],
+   [
+    "Fruit",
+    "Environ 1,5 cm de long, vert beige à rouge brunâtre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Du sud-est de La Paz (Bolivie) jusqu’à Ayacucho, Cusco et Huancavelica (Pérou)",
+   "altitude": "3 200 à 4 000 m",
+   "milieu": "Puna d’altitude, climat sec aux pluies rares ; pendant la saison sèche, la plante se rétracte et se cache dans le sol",
+   "points": [
+    [
+     -68.15,
+     -16.5
+    ],
+    [
+     -71.97,
+     -13.52
+    ],
+    [
+     -74.22,
+     -13.16
+    ],
+    [
+     -74.97,
+     -12.79
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −10 °C pendant de courtes périodes, selon les clones ; un repos hivernal est nécessaire pour fleurir.",
+   "hiver": "Sec dès octobre et tout l’hiver ; dehors sans protection, elle est un peu sujette à la pourriture.",
+   "eau": "Régulier pendant la croissance, en laissant sécher complètement entre deux arrosages ; sensible à l’excès d’eau.",
+   "sol": "Mélange de cactus meuble et bien drainé.",
+   "expo": "Mi-ombre quand elle est jeune, plein soleil ensuite ; le fort soleil la fait bronzer, ce qui favorise les épines.",
+   "engrais": "Occasionnel, riche en potasse, pendant la croissance.",
+   "multi": "Graines, ou boutures prises au printemps ou en été ; semis en surface, germination en 14 à 28 jours à 20 °C."
+  },
+  "synonymes": "Echinopsis backebergii Werderm. in Backeb.",
+  "classement": "Pour certains auteurs, genre Echinopsis. Espèce très variable, avec plusieurs variétés et sous-espèces discutées.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Lobivia backebergii (Echinopsis backebergii)",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9503/Lobivia_backebergii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lobivia",
+  "nom": "winterana",
+  "auteur": "F.Ritter 1970",
+  "ex_genre": "",
+  "couleur": "#c4358a",
+  "badges": [
+   "Pérou",
+   "Fleur rose fuchsia"
+  ],
+  "resume": "Petit cactus solitaire ou ramifié à la base, du Pérou, vers 3 000 m d’altitude. Ses grandes fleurs en entonnoir, rose fuchsia à violet-pourpre, ont une gorge blanche.",
+  "botanique": [
+   [
+    "Port",
+    "Petit, solitaire ou ramifié à la base, globuleux puis cylindrique, 5 à 7 cm de diamètre ; forme des tapis avec l’âge"
+   ],
+   [
+    "Côtes",
+    "13 à 19, plus ou moins spiralées"
+   ],
+   [
+    "Épines",
+    "Radiales 6 à 14, courtes (4 à 7 mm), fines, inégales, brun pâle, jaunes ou ambrées quand elles sont jeunes, puis grises ; une centrale parfois, plus forte, de 1 à 3 cm, à pointe noire"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, rose fuchsia à violet-pourpre, souvent à reflet bleuté, gorge blanche ; 7,5 à 9 cm de diamètre"
+   ],
+   [
+    "Fruit",
+    "Environ 1,5 cm de long, vert beige à rouge brunâtre ; graines noires"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou : région de Huancavelica (Villa Azul)",
+   "altitude": "Environ 3 000 m",
+   "milieu": "",
+   "points": [
+    [
+     -74.97,
+     -12.79
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −10 °C pendant de courtes périodes, selon les clones ; un repos hivernal est nécessaire pour fleurir.",
+   "hiver": "Sec dès octobre et tout l’hiver ; dehors sans protection, elle est un peu sujette à la pourriture.",
+   "eau": "Régulier en saison de croissance, en laissant sécher complètement entre deux arrosages ; à espacer dès que la température baisse en octobre.",
+   "sol": "Mélange de cactus meuble et bien drainé.",
+   "expo": "Mi-ombre quand elle est jeune, plein soleil ensuite ; le fort soleil la fait bronzer et favorise les épines.",
+   "engrais": "Occasionnel, riche en potasse, pendant la croissance.",
+   "multi": "Graines, ou boutures prises au printemps ou en été ; semis en surface, germination en 14 à 28 jours à 20 °C."
+  },
+  "synonymes": "Echinopsis winteriana (F.Ritter) D.R.Hunt ; Neolobivia winteriana (F.Ritter) F.Ritter",
+  "classement": "Pour certains auteurs, synonyme d’Echinopsis backebergii.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Lobivia winterana (Echinopsis winteriana)",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/9515/Lobivia_winteriana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

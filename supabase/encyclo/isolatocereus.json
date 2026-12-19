@@ -1,0 +1,80 @@
+[
+ {
+  "genre": "Isolatocereus",
+  "nom": "dumortieri",
+  "auteur": "(Scheidw.) Backeb. 1942",
+  "ex_genre": "",
+  "couleur": "#eef2dc",
+  "badges": [
+   "Mexique",
+   "Port en candélabre"
+  ],
+  "resume": "Grand cactus arborescent en candélabre, endémique du Mexique, où il est largement réparti. Ses fleurs nocturnes, pâles, s’ouvrent depuis les aréoles du sommet et restent ouvertes jusqu’à midi.",
+  "botanique": [
+   [
+    "Port",
+    "Arborescent, 6 à 15 m ; tronc ligneux bien défini, rameaux dressés presque dès la base"
+   ],
+   [
+    "Rameaux",
+    "Nombreux, à nombreux étranglements, vert bleuté très pâle ou légèrement glauque"
+   ],
+   [
+    "Épines",
+    "6 à 9 (ou plus) radiales jusqu’à 1 cm et 1 à 4 centrales dont les plus longues atteignent 5 cm ; jaunâtres, puis noircies avec l’âge"
+   ],
+   [
+    "Fleur",
+    "Nocturne, tubulaire à en entonnoir, courte, vert pâle à blanche, jusqu’à 5 cm de long ; limbe d’environ 2,5 cm de large ; inodore"
+   ],
+   [
+    "Fruit",
+    "Oblong, petit, 2,5 à 4 cm, sans épines, orange-rougeâtre à l’intérieur, déhiscent à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Aguascalientes, District fédéral, Guanajuato, Hidalgo, Jalisco, Michoacán, Morelos, Oaxaca, Puebla, Querétaro, San Luis Potosí et Veracruz",
+   "altitude": "",
+   "milieu": "Matorral xérophile, forêt tropicale décidue et prairies ; pentes et falaises rocheuses",
+   "points": [
+    [
+     -98.75,
+     20.6
+    ],
+    [
+     -100.39,
+     20.59
+    ],
+    [
+     -101.26,
+     21.02
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −4 °C pendant un court moment ; garder au-dessus de 0 °C pour éviter les taches sur l’épiderme.",
+   "hiver": "Repos court, presque sec ; un sol sec trop longtemps, ou humide et froid, fait perdre les racines.",
+   "eau": "Régulier en été, sans stagnation dans la soucoupe ; réduire dès fin septembre, reprise progressive de mars à fin mai.",
+   "sol": "Mélange minéral ouvert et très drainant.",
+   "engrais": "Inutile si le substrat est frais ; en été seulement si le pot n’a pas été rempoté récemment ; pas de fumure à partir de septembre.",
+   "expo": "Plein soleil en évitant le soleil le plus dur de l’été ; trop sombre, la plante devient trop luxuriante et plus verte, et pourrit plus facilement en cas d’arrosage excessif. Dehors en été possible, au-delà de 30 °C sans dommage.",
+   "multi": "Graines ou boutures de tiges prises sur des plantes adultes."
+  },
+  "synonymes": "Cereus dumortieri Scheidw. ; Lemaireocereus dumortieri (Scheidw.) Britton & Rose ; Stenocereus dumortieri (Scheidw.) Buxb. ; Rathbunia dumortieri (Scheidw.) P.V.Heath",
+  "classement": "Genre monotypique, distinct de Stenocereus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Isolatocereus dumortieri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/7939/Isolatocereus_dumortieri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -49,10 +49,10 @@
    ]
   },
   "culture": {
-   "froid": "Environ −4 °C au sec."
+   "froid": "Environ −4 °C au sec selon World of Succulents."
   },
   "synonymes": "Pelecyphora valdeziana ; Normanbokea valdeziana ; Neolloydia valdeziana",
-  "classement": "Section Normanbokea. De nombreuses plantes ont été prélevées par des collectionneurs sur les sites connus.",
+  "classement": "Section Normanbokea. De nombreuses plantes ont été prélevées par des collectionneurs sur les sites connus (Llifle).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -559,28 +559,28 @@
   "botanique": [
    [
     "Port",
-    "Globuleux à presque colonnaire, touffes lentes ; tige vert bleuté à vert olive, de 4 à 9 cm de diamètre et 10 à 18 cm de haut ; racine renflée"
+    "Globuleux à presque colonnaire, touffes lentes ; tige vert bleuté à vert olive, de 4 à 9 cm de diamètre et 10 à 18 cm de haut ; racine renflée (Cactus Art)"
    ],
    [
     "Tubercules",
-    "Coniques, comprimés latéralement, de 5 à 7 mm de haut"
+    "Coniques, comprimés latéralement, de 5 à 7 mm de haut (Cactus Art)"
    ],
    [
     "Épines",
-    "Radiales de 8 à 15, de 9 à 11 mm, blanches à pointe brune ; centrales de 1 à 2, jusqu’à 3 cm, brun foncé"
+    "Radiales de 8 à 15, de 9 à 11 mm, blanches à pointe brune ; centrales de 1 à 2, jusqu’à 3 cm, brun foncé (Cactus Art)"
    ],
    [
     "Fleur",
-    "Diurne, pourpre profond, gorge blanchâtre, jusqu’à 4 cm de diamètre"
+    "Diurne, pourpre profond, gorge blanchâtre, jusqu’à 4 cm de diamètre (Cactus Art)"
    ],
    [
     "Fruit",
-    "Vert-rouge puis brun jaunâtre, de 4 à 6 mm de long sur 3 à 5 mm de large"
+    "Vert-rouge puis brun jaunâtre, de 4 à 6 mm de long sur 3 à 5 mm de large (Cactus Art)"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Mexique, État d’Hidalgo : localité de Metztitlán et de San Cristóbal",
+   "texte": "Mexique, État d’Hidalgo : localité de Metztitlán (graphie variable selon les sources) et de San Cristóbal (Llifle)",
    "altitude": "",
    "milieu": "",
    "points": [
@@ -591,15 +591,15 @@
    ]
   },
   "culture": {
-   "froid": "Résistance au gel d’environ −4 °C pendant une courte période.",
-   "hiver": "Garder au sec en hiver, ou quand les températures nocturnes restent sous 10 °C.",
-   "eau": "Arrosages plutôt rares ; arroser loin du corps pour préserver la laine des aréoles.",
-   "sol": "Sol très drainant.",
-   "expo": "Plein soleil à mi-ombre pour une bonne croissance des épines.",
-   "multi": "Semis (plantules rares) ou greffe."
+   "froid": "Résistance au gel d’environ −4 °C pendant une courte période, selon Cactus Art.",
+   "hiver": "Garder au sec en hiver, ou quand les températures nocturnes restent sous 10 °C (Cactus Art).",
+   "eau": "Arrosages plutôt rares ; arroser loin du corps pour préserver la laine des aréoles (Cactus Art).",
+   "sol": "Sol très drainant (Cactus Art).",
+   "expo": "Plein soleil à mi-ombre pour une bonne croissance des épines (Cactus Art).",
+   "multi": "Semis (plantules rares) ou greffe (Cactus Art)."
   },
   "synonymes": "Gymnocactus horripilus ; Echinocactus horripilus ; Thelocactus goldii ; Pediocactus horripilus ; Gymnocactus goldii ; Neolloydia horripila ; Mammillaria horripila ; Bravocactus horripilus ; Thelocactus horripilus",
-  "classement": "Graphie de l’auteur variable. Nom accepté non confirmé.",
+  "classement": "Auteur écrit différemment selon les sources ; nom accepté non confirmé par POWO.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -616,6 +616,78 @@
    {
     "t": "eFloraofIndia – Turbinicarpus horripilus",
     "u": "https://efloraofindia.com/efi/turbinicarpus-horripilus/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Turbinicarpus",
+  "nom": "pseudomacrochele",
+  "auteur": "(Backeb.) Buxb. & Backeb. 1937",
+  "ex_genre": "",
+  "couleur": "#e8c9d6",
+  "badges": [
+   "Mexique",
+   "Fleur diurne"
+  ],
+  "resume": "Minuscule Turbinicarpus, le plus souvent solitaire ou formant lentement des touffes, à globe vert pâle à vert plus foncé, originaire de l’Hidalgo et du Querétaro. Ses fleurs diurnes portent une strie médiane plus foncée.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux, 2,5 à 4 cm de haut et 2 à 4 cm de diamètre, sommet laineux ; racine pivotante"
+   ],
+   [
+    "Tubercules",
+    "Bas, arrondis, coniques, 3 à 5 mm de long ; aréoles blanches à la pointe des tubercules"
+   ],
+   [
+    "Épines",
+    "6 à 8, fines, souples et tordues, 15 à 30 mm ; blanches à brun-jaunâtre"
+   ],
+   [
+    "Fleur",
+    "Diurne, rose très pâle à vert-jaune vif ou pourpre, avec une strie médiane plus foncée ; jusqu’à 2 cm de long et 3,5 cm de diamètre"
+   ],
+   [
+    "Fruit",
+    "Vert, presque rond, 4 à 6 mm de long"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Hidalgo et Querétaro, sur collines calcaires",
+   "altitude": "1 100 à 2 160 m",
+   "milieu": "Matorral semi-désertique sur collines calcaires, parmi les roches calcaires",
+   "points": [
+    [
+     -100.39,
+     20.59
+    ],
+    [
+     -98.73,
+     20.12
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résiste à environ −4 °C pendant une courte période ; à garder au sec en hiver, ou quand les nuits restent sous 10 °C.",
+   "eau": "Arrosages plutôt espacés, en versant loin du corps de la plante pour garder la laine des aréoles ; la plante se fendille ou pourrit s’il est trop arrosé.",
+   "sol": "Très bien drainé.",
+   "expo": "Plein soleil ou mi-ombre ; un soleil fort garde la plante basse et compacte et favorise la croissance des épines.",
+   "multi": "Semis ; la plante produit rarement des rejets, greffage possible."
+  },
+  "synonymes": "Kadenicarpus pseudomacrochele (Backeb.) Doweld ; Strombocactus pseudomacrochele Backeb. ; Neolloydia pseudomacrochele (Backeb.) E.F.Anderson ; Pediocactus pseudomacrochele (Backeb.) Halda ; Toumeya pseudomacrochele (Backeb.) W.T.Marshall",
+  "classement": "Quatre sous-espèces sont reconnues, dont la sous-espèce type. Pour certains auteurs, genre Kadenicarpus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Kadenicarpus pseudomacrochele (Turbinicarpus pseudomacrochele)",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12804/Kadenicarpus_pseudomacrochele"
    }
   ],
   "courte": false,

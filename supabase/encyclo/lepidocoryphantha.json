@@ -1,0 +1,78 @@
+[
+ {
+  "genre": "Lepidocoryphantha",
+  "nom": "macromeris",
+  "auteur": "(Engelm. in Wisliz.) Backeb. 1942",
+  "ex_genre": "",
+  "couleur": "#b04a9c",
+  "badges": [
+   "États-Unis, Mexique",
+   "Fleur rose vif à magenta"
+  ],
+  "resume": "Cactus rustique et très ramifié, formant tapis ou coussins hémisphériques pouvant atteindre 100 cm de diamètre, présent aux États-Unis et au Mexique. Ses fleurs sont rose vif ou magenta, souvent à strie médiane plus foncée.",
+  "botanique": [
+   [
+    "Port",
+    "Ramifié, en tapis ou coussins hémisphériques jusqu’à 100 cm de diamètre ; tiges de 4 à 12 cm"
+   ],
+   [
+    "Tubercules",
+    "Nettement marqués, de 15 à 25 mm, sillonnés seulement sur la moitié supérieure, souples"
+   ],
+   [
+    "Épines",
+    "Radiales 9 à 15 par aréole, blanches, grises, beiges ou brunes, 15 à 25 mm ; centrales 3 à 8, gris pâle à noires"
+   ],
+   [
+    "Fleur",
+    "Rose vif ou magenta, souvent à strie médiane plus foncée et marges plus pâles ; tépales externes fortement frangés"
+   ],
+   [
+    "Fruit",
+    "Vert foncé, ovoïde à obpyriforme ou ellipsoïde"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis (Nouveau-Mexique, Texas) et Mexique (Chihuahua, Coahuila, Durango, San Luis Potosí, Tamaulipas, Zacatecas), dans le désert du Chihuahua",
+   "altitude": "30 à 1 700 m (exceptionnellement 2 000 m)",
+   "milieu": "Désert du Chihuahua, sur gypse pur, graviers, sables ou argiles alluviaux, à découvert ou sous les arbustes",
+   "points": [
+    [
+     -106.49,
+     31.76
+    ],
+    [
+     -106.09,
+     28.63
+    ],
+    [
+     -104.67,
+     24.03
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très résistant au froid, jusqu’à environ −10 °C ; la résistance varie beaucoup selon le clone.",
+   "hiver": "Plus sec en hiver ; en culture extérieure, elle supporte bien les conditions humides.",
+   "sol": "Bon drainage nécessaire.",
+   "expo": "Plein soleil à mi-ombre.",
+   "multi": "Semis, sans dormance (germe au mieux à 25 °C) ; rejets si disponibles, greffage occasionnel."
+  },
+  "synonymes": "Coryphantha macromeris (Engelm. in Wisliz.) Lem. ; Cactus macromeris (Engelm. in Wisliz.) Kuntze ; Mammillaria macromeris Engelm. in Wisliz. ; Echinocactus macromeris",
+  "classement": "Deux sous-espèces : macromeris et runyonii (plus petite, plaine du Rio Grande). Pour certains auteurs, genre Coryphantha.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Lepidocoryphantha macromeris (Coryphantha macromeris)",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10271/Lepidocoryphantha_macromeris"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
