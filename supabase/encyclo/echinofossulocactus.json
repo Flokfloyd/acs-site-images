@@ -39,5 +39,408 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echinofossulocactus",
+  "nom": "crispatus",
+  "auteur": "(DC.) Lawr. 1841",
+  "ex_genre": "",
+  "couleur": "#f2c6d4",
+  "badges": [
+   "Mexique central",
+   "Fleurs rose pâle"
+  ],
+  "resume": "Cactus globuleux, souvent solitaire, aux côtes fines et ondulées couvertes de longues épines aplaties. L’espèce est très variable : de nombreuses formes, autrefois décrites comme espèces distinctes, s’y rattachent. Ses petites fleurs en entonnoir s’ouvrent de la fin du printemps à l’été.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ou rarement ramifié, globuleux, obovoïde ou cylindrique court, jusqu’à 20 cm de haut pour 10 cm de large ; vert-bleuté à vert olive foncé"
+   ],
+   [
+    "Côtes",
+    "(25–)30 à 60(–80), fines, plus ou moins repliées, régulièrement ondulées et déprimées près des aréoles"
+   ],
+   [
+    "Épines",
+    "Radiales 4 à 6, aplaties, blanchâtres à brunâtres, 0,5 à 1 cm ; centrales 3 à 4, très aplaties, blanchâtres à presque noires, dont une très longue (1 à 10 cm)"
+   ],
+   [
+    "Fleur",
+    "Centrale, petite, jusqu’à 4 cm, en entonnoir ; tépales rose pâle à nervure médiane pourpre ; tube couvert d’écailles"
+   ],
+   [
+    "Fruit",
+    "8 à 12 mm de long, 4 à 6 mm de large, rougeâtre à grisâtre, sec à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord et centre du Mexique : Hidalgo, Querétaro, Veracruz, Oaxaca et Puebla",
+   "altitude": "1 500 à 2 600 m",
+   "milieu": "Matorral xérophile, pâturages et forêts ouvertes de genévriers et pins pignons",
+   "points": [
+    [
+     -98.73,
+     20.12
+    ],
+    [
+     -100.39,
+     20.59
+    ],
+    [
+     -96.92,
+     19.54
+    ],
+    [
+     -96.73,
+     17.07
+    ],
+    [
+     -98.2,
+     19.04
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputé sensible au gel ; tolère brièvement environ −5 °C s’il est tenu au sec.",
+   "hiver": "Minimum 5 °C pendant le repos ; des températures fraîches donnent des plantes plus robustes et favorisent la formation des boutons.",
+   "expo": "Plein soleil lumineux ; ombre légère pendant les fortes chaleurs de l’été ; brûle si exposé trop longtemps au soleil direct. La forte lumière le fait bronzer et favorise la floraison.",
+   "eau": "Arrosage à fond pendant la croissance, quand les 1,5 à 2 cm superficiels sont secs ; pas d’arrosage en profondeur au repos ; l’excès d’eau fait pourrir racines et tiges.",
+   "sol": "Substrat pour cactées avec peu de matière organique, bon drainage et bonne rétention d’humidité.",
+   "engrais": "Riche en potasse et en phosphore, pauvre en azote, pendant la croissance.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C, au printemps) ; boutures de jeunes pousses au printemps et en été.",
+   "plus": [
+    "Rempotage tous les deux ans, dans un pot plus petit rempli de compost très poreux, car l’espèce est très sujette à la pourriture.",
+    "Sensible aux araignées rouges ; un arrosage par aspersion aide à les contrôler."
+   ]
+  },
+  "synonymes": "Stenocactus crispatus (DC.) A.Berger ; Echinocactus crispatus DC. ; Echinocactus undulatus A.Dietr. ; Ferocactus crispatus (DC.) N.P.Taylor",
+  "classement": "Pour certains auteurs, rattaché au genre Stenocactus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinofossulocactus crispatus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6206/Echinofossulocactus_crispatus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinofossulocactus",
+  "nom": "dichroacanthus",
+  "auteur": "(Mart. ex Pfeiff.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#ecc3d3",
+  "badges": [
+   "Mexique",
+   "Fleurs rose pâle"
+  ],
+  "resume": "Cactus solitaire obovoïde, à côtes minces et aiguës, du Mexique. Il se reconnaît à ses épines centrales très aplaties et pourpres. Plusieurs fleurs en entonnoir s’ouvrent à la fois au sommet, de la fin du printemps à l’été.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire (rarement ramifié), obovoïde, jusqu’à 15 cm de haut pour 10 cm de large, légèrement ombiliqué au sommet"
+   ],
+   [
+    "Côtes",
+    "(25–)30 à 60(–80), fines et aiguës, régulièrement ondulées et déprimées près des aréoles"
+   ],
+   [
+    "Épines",
+    "Radiales 4 à 6 aplaties, blanchâtres à brunâtres, 0,5 à 1 cm, et 4 à 6 radiales blanc vitreux ; centrales 2 à 3, très aplaties, pourpres, dont une très longue"
+   ],
+   [
+    "Fleur",
+    "Plusieurs à la fois au sommet, petites, 2 à 4 cm, en entonnoir ; tépales rose pâle à nervure pourpre ; tube couvert d’écailles"
+   ],
+   [
+    "Fruit",
+    "8 à 12 mm de long, 4 à 6 mm de large, rougeâtre à grisâtre, sec à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Hidalgo, San Luis Potosí, Querétaro",
+   "altitude": "1 500 à 2 500 m",
+   "milieu": "",
+   "points": [
+    [
+     -98.73,
+     20.12
+    ],
+    [
+     -100.98,
+     22.15
+    ],
+    [
+     -100.39,
+     20.59
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputé sensible au gel ; tolère brièvement environ −5 °C s’il est tenu au sec.",
+   "hiver": "Minimum 5 °C pendant le repos ; des températures fraîches donnent des plantes plus robustes et favorisent la formation des boutons.",
+   "expo": "Plein soleil lumineux ; ombre légère pendant les fortes chaleurs de l’été ; brûle si exposé trop longtemps au soleil direct. La forte lumière le fait bronzer et favorise la floraison.",
+   "eau": "Arrosage à fond pendant la croissance, quand les 1,5 à 2 cm superficiels sont secs ; pas d’arrosage en profondeur au repos ; l’excès d’eau fait pourrir racines et tiges.",
+   "sol": "Substrat pour cactées avec peu de matière organique, bon drainage et bonne rétention d’humidité.",
+   "engrais": "Riche en potasse et en phosphore, pauvre en azote, pendant la croissance.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C, au printemps) ; boutures de jeunes pousses au printemps et en été.",
+   "plus": [
+    "Rempotage tous les deux ans, dans un pot plus petit rempli de compost très poreux, car l’espèce est très sujette à la pourriture.",
+    "Sensible aux araignées rouges ; un arrosage par aspersion aide à les contrôler."
+   ]
+  },
+  "synonymes": "Echinocactus dichroacanthus Mart. ex Pfeiff. ; Stenocactus dichroacanthus (Mart. ex Pfeiff.) A.Berger ex Backeb. & F.M.Knuth ; Brittonrosea dichroacantha (Mart. ex Pfeiff.) Speg. ; Echinocactus dichroacanthus spinosior Monv.",
+  "classement": "Pour certains auteurs, synonyme de Stenocactus crispatus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinofossulocactus dichroacanthus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6255/Echinofossulocactus_dichroacanthus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinofossulocactus",
+  "nom": "lamellosus",
+  "auteur": "(A.Dietr.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f5e6ec",
+  "badges": [
+   "Mexique",
+   "Fleurs blanches à roses"
+  ],
+  "resume": "Cactus à côtes minces, fortement aplaties et aux crêtes très ondulées ou frisées, Ses fleurs tubulaires à en entonnoir, blanches à roses, portent une nervure médiane pourpre foncé. L’espèce est présente dans les états d’Hidalgo, de Querétaro et de Veracruz.",
+  "botanique": [
+   [
+    "Port",
+    "Subglobuleux à court-cylindrique, vert olive, jusqu’à 20 cm de haut pour 8 à 10 cm de large ; sommet souvent légèrement déprimé"
+   ],
+   [
+    "Côtes",
+    "± 25 à 35, fines, fortement aplaties, aux crêtes très ondulées ou frisées"
+   ],
+   [
+    "Aréoles et épines",
+    "Aréoles arrondies, espacées (1 à 3 par côte), feutrées quand jeunes ; centrales aplaties, blanchâtres à jaunâtres à pointes brunes, dont une très longue (1 à 8 cm) dirigée vers le haut ; 5 (–6) radiales d’environ 1 cm"
+   ],
+   [
+    "Fleur",
+    "Tubulaires à en entonnoir, 3,5 à 4 cm ; tépales linéaires à lancéolés-linéaires, aigus, blancs à roses, à nervure médiane pourpre foncé ; 5 à 8 lobes stigmatiques jaunes ; tube court et écailleux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Hidalgo, Querétaro, Veracruz",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -98.73,
+     20.12
+    ],
+    [
+     -100.39,
+     20.59
+    ],
+    [
+     -96.92,
+     19.54
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputé sensible au gel ; tolère brièvement environ −5 °C s’il est tenu au sec.",
+   "hiver": "Repos à 5 à 8 °C au minimum, sans atmosphère très humide ; arrosages réduits en hiver.",
+   "expo": "Plein soleil lumineux ; ombre légère pendant les fortes chaleurs de l’été ; brûle si exposé trop longtemps au soleil direct.",
+   "eau": "Arrosage régulier en été sans excès, en laissant sécher entre deux arrosages ; les racines se perdent dans les pots qui restent humides.",
+   "sol": "Substrat pour cactées avec peu de matière organique (tourbe, humus).",
+   "engrais": "Riche en potasse et en phosphore, pauvre en azote, pendant la croissance.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C, au printemps) ; rejets de plantes adultes.",
+   "plus": [
+    "Petite taille et floraison facile ; bon sujet pour pot.",
+    "Rempotage tous les deux ans, dans un pot plus petit rempli de compost très poreux, car l’espèce est très sujette à la pourriture.",
+    "Sensible aux araignées rouges ; un arrosage par aspersion aide à les contrôler."
+   ]
+  },
+  "synonymes": "Echinocactus lamellosus A.Dietr. ; Stenocactus lamellosus (A.Dietr.) A.Berger ; Echinocactus lamellosus var. fulvescens Salm-Dyck ; Brittonrosea lamellosa (A.Dietr.) Speg.",
+  "classement": "Pour certains auteurs, synonyme de Stenocactus crispatus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinofossulocactus lamellosus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6219/Echinofossulocactus_lamellosus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinofossulocactus",
+  "nom": "obvallatus",
+  "auteur": "(DC.) Lawr. 1841",
+  "ex_genre": "",
+  "couleur": "#f6f1cf",
+  "badges": [
+   "Mexique central",
+   "Fleurs jaune pâle"
+  ],
+  "resume": "Cactus globuleux aux côtes ondulées et minces, à aréoles blanches portant 5 à 12 épines brun grisâtre. Endémique du centre du Mexique, il ouvre au printemps plusieurs grosses fleurs jaune pâle ou blanches, à strie pourpre.",
+  "botanique": [
+   [
+    "Port",
+    "Obovoïde à globuleux, souvent solitaire, parfois à deux tiges ; 6 à 10 (ou plus) cm de haut pour 6 à 11 (–15) cm de large ; sommet déprimé"
+   ],
+   [
+    "Côtes",
+    "25 à 50, plutôt fines et ondulées, très larges au niveau des aréoles"
+   ],
+   [
+    "Aréoles et épines",
+    "2 à 4 aréoles par côte ; environ 5 à 12 épines : 3 (–4) centrales subulées, dont la supérieure aplatie, brun rougeâtre, jusqu’à 5 cm, les 2 latérales plus larges ; 4 à 6 radiales blanches, d’environ 1 cm"
+   ],
+   [
+    "Fleur",
+    "Boutons cachés dans la laine du sommet ; plusieurs fleurs de 3 cm à la fois, jaune pâle ou blanches, à strie médiane pourpre et centre rougeâtre ; une seconde floraison est possible dans l’année"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre du Mexique : Aguascalientes, Durango, Guanajuato, Hidalgo, district fédéral de Mexico, État de Mexico, Oaxaca, Querétaro, San Luis Potosí et Tamaulipas",
+   "altitude": "",
+   "milieu": "Probablement matorral désertique ; population et écologie mal connues",
+   "points": [
+    [
+     -102.3,
+     21.88
+    ],
+    [
+     -101.25,
+     21.02
+    ],
+    [
+     -99.13,
+     19.43
+    ],
+    [
+     -96.73,
+     17.07
+    ],
+    [
+     -100.98,
+     22.15
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Réputé sensible au gel ; tolère brièvement environ −5 °C s’il est tenu au sec.",
+   "hiver": "Pas d’arrosage en hiver ; repos à 5 à 8 °C au minimum, sans atmosphère très humide.",
+   "expo": "Plein soleil lumineux ; ombre légère pendant les fortes chaleurs de l’été ; brûle si exposé trop longtemps au soleil direct.",
+   "eau": "Arrosage régulier en été sans excès, en laissant sécher entre deux arrosages ; les racines se perdent dans les pots qui restent humides.",
+   "sol": "Substrat pour cactées avec peu de matière organique (tourbe, humus).",
+   "engrais": "Riche en potasse et en phosphore, pauvre en azote, pendant la croissance.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C, au printemps), mode de multiplication habituel.",
+   "plus": [
+    "Petite taille, mais floraison facile.",
+    "Rempotage tous les deux ans, dans un pot plus petit rempli de compost très poreux, car l’espèce est très sujette à la pourriture.",
+    "Sensible aux araignées rouges ; un arrosage par aspersion aide à les contrôler."
+   ]
+  },
+  "synonymes": "Echinocactus obvallatus DC. ; Stenocactus obvallatus (DC.) A.Berger ; Cactus obvallatus Moc. & Sessé ex DC. ; Echinocactus obvallatus var. spinosior Salm-Dyck ; Brittonrosea obvallata (DC.) Speg.",
+  "classement": "Taxonomie incertaine : certaines plantes rapportées à cette espèce pourraient appartenir à d’autres taxons. Se distingue d’E. multicostatus, qui a jusqu’à 120 côtes vert pâle, alors qu’E. obvallatus en a moins de 50, bleu-vert.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinofossulocactus obvallatus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6292/Echinofossulocactus_obvallatus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinofossulocactus",
+  "nom": "vaupelianus",
+  "auteur": "(Werderm.) H.C.Whitm. 1934",
+  "ex_genre": "",
+  "couleur": "#f5efb0",
+  "badges": [
+   "Mexique (Hidalgo)",
+   "Fleurs jaune pâle"
+  ],
+  "resume": "Cactus globuleux solitaire, glauque, à nombreuses côtes ondulées et plissées, connu en horticulture pour son épiderme vert pâle et ses épines jaunes à brunâtres.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux, glauque, 7 à 12 cm de diamètre ; sommet laineux et épineux"
+   ],
+   [
+    "Côtes",
+    "Environ 35 (30 à 40), fines, profondément entaillées, ondulées et plissées"
+   ],
+   [
+    "Épines",
+    "Centrales 1 à 2 (jusqu’à 4), superposées, jusqu’à 7 cm, aiguës ou parfois aplaties, jaunes à brunâtres, à pointe brun-noirâtre ; radiales (10 à) 15 à 25, fines, blanches presque transparentes, 1 à 1,5 cm"
+   ],
+   [
+    "Fleur",
+    "2 (2,5) cm, souvent coincées entre les épines du sommet ; tépales jaune pâle, blanc crème (ou roses), à strie médiane plus foncée"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : État d’Hidalgo",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {
+   "froid": "Très résistant au froid à l’état de repos (près de −5 °C ou moins) ; plus sensible au gel quand il reste dehors.",
+   "hiver": "Arrosage réduit dès fin septembre pour amener la plante en semi-dormance, régime hivernal en octobre ; reprise de la croissance à partir de mars.",
+   "expo": "Beaucoup de lumière pour développer ses épines ; les clones tolèrent diversement le plein soleil ; ombre légère aux heures les plus chaudes de l’été ; trop sombre, il devient trop luxuriant, plus vert, et sujet à la pourriture en cas d’excès d’eau.",
+   "eau": "Arrosage régulier en été, sans soucoupe pleine ; laisser sécher entre deux arrosages ; un sol trop sec longtemps fait perdre les racines.",
+   "sol": "Substrat minéral très drainant ; peu exigeant.",
+   "engrais": "Riche en potasse, en été seulement ; aucun engrais à partir de septembre.",
+   "multi": "Semis ; rejets rares, mais l’espèce talle plus facilement que la plupart des autres.",
+   "plus": [
+    "Petite taille, facile à cultiver, bien adaptée aux débutants et au pot ; croissance lente.",
+    "Au-delà de 10 cm de diamètre, rempotage tous les 2 à 3 ans en conditions plus sèches ; les plantes âgées s’affaiblissent et peuvent mourir brusquement."
+   ]
+  },
+  "synonymes": "Echinocactus vaupelianus Werderm. ; Stenocactus vaupelianus (Werderm.) F.M.Knuth in Backeb. & F.M.Knuth ; Ferocactus vaupelianus (Werderm.) N.P.Taylor ; Echinofossulocactus spinosus f. vaupelianus (Werderm.) P.V.Heath",
+  "classement": "Position taxonomique discutée, avec des plantes cultivées qui ne correspondent pas à la description originale ; limites de l’espèce mal définies.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinofossulocactus vaupelianus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6187/Echinofossulocactus_vaupelianus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

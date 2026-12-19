@@ -83,7 +83,7 @@
    "Fleur dorée",
    "Quebrada del Toro"
   ],
-  "resume": "Peut-être la doyenne des Lobivia, elle vit dans l’une des vallées les plus sèches du nord de l’Argentine.",
+  "resume": "« Peut-être la doyenne des Lobivia » selon la BCSS : fleurs presque toujours dorées (chrysantha) et grosse racine pivotante ; elle vit dans l’une des vallées les plus sèches du nord de l’Argentine.",
   "botanique": [
    [
     "Racine",
@@ -231,14 +231,14 @@
    ],
    [
     "Racine",
-    "Pivot nécessitant un pot profond"
+    "Pivot nécessitant un pot profond (Cactus Art)"
    ]
   ],
   "formes": "",
   "repartition": {
    "texte": "Andes du sud du Pérou (Cusco, Puno) et de Bolivie (La Paz, Oruro, Cochabamba, Potosí)",
-   "altitude": "3 500 à 4 200 m",
-   "milieu": "Localement commun parmi les graminées et les gros blocs, sur replats, pentes et crêtes ; sols variés issus de granite, conglomérat ou grès",
+   "altitude": "3 500 à 4 200 m (Llifle)",
+   "milieu": "Localement commun parmi les graminées et les gros blocs, sur replats, pentes et crêtes ; sols variés issus de granite, conglomérat ou grès (Llifle)",
    "points": [
     [
      -71.97,
@@ -271,15 +271,15 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C, jusqu’à −10 °C si très sec ; éviter le gel en atmosphère humide.",
-   "hiver": "Sec en hiver ; garder au-dessus de 0 °C pour ne pas marquer l’épiderme.",
-   "expo": "Plein soleil ou ombre de l’après-midi ; supporte mal les fortes chaleurs d’été.",
+   "froid": "Environ −5 °C, jusqu’à −10 °C si très sec (Llifle) ; éviter le gel en atmosphère humide.",
+   "hiver": "Sec en hiver ; garder au-dessus de 0 °C pour ne pas marquer l’épiderme (Llifle).",
+   "expo": "Plein soleil ou ombre de l’après-midi ; supporte mal les fortes chaleurs d’été (Llifle).",
    "eau": "Régulier en été sans excès, laisser sécher entre deux arrosages.",
-   "sol": "Substrat très drainant : pourrit facilement avec l’humidité et le froid.",
-   "multi": "Semis ou boutures ; rempotage au printemps."
+   "sol": "Substrat très drainant : pourrit facilement avec l’humidité et le froid (Llifle).",
+   "multi": "Semis ou boutures (Llifle) ; rempotage au printemps."
   },
-  "synonymes": "Echinopsis pentlandii (Hook.) Salm-Dyck ex A.Dietr. ; Echinocactus pentlandii Hook. ; Echinopsis scheeri ; nombreux synonymes de Lobivia (une cinquantaine)",
-  "classement": "Complexe de variétés et de formes. Le genre Lobivia est maintenu ; certains auteurs classent l’espèce dans Echinopsis.",
+  "synonymes": "Echinopsis pentlandii (Hook.) Salm-Dyck ex A.Dietr. ; Echinocactus pentlandii Hook. ; Echinopsis scheeri ; nombreux synonymes de Lobivia (Llifle en cite une cinquantaine)",
+  "classement": "Complexe de variétés et de formes. Lodé maintient le genre Lobivia ; Llifle, Wikipédia et POWO (selon Wikipédia) classent l’espèce dans Echinopsis. Le nombre de côtes diffère entre Llifle (12–15) et Cactus Art (25–30) : non donné.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -296,6 +296,71 @@
    {
     "t": "Wikipédia (en) – Echinopsis pentlandii",
     "u": "https://en.wikipedia.org/wiki/Echinopsis_pentlandii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lobivia",
+  "nom": "aurea",
+  "auteur": "(Britton & Rose) Backeb. 1934",
+  "ex_genre": "",
+  "couleur": "#f7e04a",
+  "badges": [
+   "Argentine, Bolivie",
+   "Fleurs jaune citron"
+  ],
+  "resume": "Cactus vert foncé, globuleux ou allongé, solitaire ou à nombreux rejets, aux grandes fleurs jaune citron. L’espèce, à aire vaste et très variable, comprend plusieurs sous-espèces et variétés. Elle est originaire du nord de l’Argentine et du sud de la Bolivie.",
+  "botanique": [
+   [
+    "Port",
+    "Vert foncé, globuleux ou allongé, jusqu’à 15 cm de haut pour 4 à 10 cm de diamètre ou plus"
+   ],
+   [
+    "Côtes",
+    "14 à 15, aiguës, séparées par des sillons profonds"
+   ],
+   [
+    "Épines",
+    "8 à 10 radiales d’environ 1 cm, dirigées vers l’extérieur ; en général 4 centrales de 2 à 4 (–6) cm, les 1 à 4 plus épaisses, parfois aplaties, d’environ 3 cm (jusqu’à 6 cm), brunes à noires à pointes jaunes"
+   ],
+   [
+    "Fleur",
+    "Près de 10 cm, jaune citron et jaune vif à l’intérieur, mais aussi blanche, rose ou rouge ; tube légèrement courbé, en entonnoir, mince, blanc verdâtre ; floraison par vagues à la fin du printemps, parfois en été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord de l’Argentine et sud de la Bolivie",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {
+   "froid": "Assez résistant au gel s’il est tenu au sec : −5 °C à −18 °C ou moins brièvement, selon les variétés et les conditions de culture.",
+   "hiver": "Sec, à 0 °C au minimum ; 5 °C au minimum pendant le repos.",
+   "expo": "Lumière vive favorable à la floraison et aux épines ; le plein soleil de midi en été peut brûler ; soleil filtré ou ombre l’après-midi conviennent.",
+   "eau": "Arrosages modérés à abondants en été, plus exigeants que la plupart des cactées, sans excès.",
+   "sol": "Substrat un peu plus riche que la moyenne des cactées, très drainant ; pH bas, éviter les substrats riches en calcaire.",
+   "engrais": "Riche en potasse en été.",
+   "multi": "Semis direct après le dernier gel (germination en 7 à 14 jours à 21 à 27 °C) ; rejets quand il y en a ; boutures de rameaux après quelques semaines de séchage.",
+   "plus": [
+    "Très tolérante à la négligence, l’une des cactées les plus courantes.",
+    "Sujette à la pourriture : la cultiver dans un pot peu profond et à bon drainage, avec un rempotage tous les deux ans."
+   ]
+  },
+  "synonymes": "Echinopsis aurea Britton & Rose ; Hymenorebutia aurea (Britton & Rose) F.Ritter ; Pseudolobivia aurea (Britton & Rose) Backeb. ; Salpingolobivia aurea (Britton & Rose) Y.Itô ; Pseudoechinopsis aurea (Britton & Rose) W.R.Abraham",
+  "classement": "Pour certains auteurs, rattaché au genre Echinopsis.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Lobivia aurea (Echinopsis aurea)",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10643/Echinopsis_aurea"
    }
   ],
   "courte": false,
