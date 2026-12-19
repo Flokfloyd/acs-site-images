@@ -1,0 +1,71 @@
+[
+ {
+  "genre": "Pfeiffera",
+  "nom": "monacantha",
+  "auteur": "(Griseb.) P.V.Heath",
+  "ex_genre": "",
+  "couleur": "#E8772E",
+  "badges": [
+   "Argentine et Bolivie",
+   "Cactus épiphyte"
+  ],
+  "resume": "Arbuste épiphyte compact, aux tiges plates ou triangulaires à bords dentés. Il porte une petite fleur orange cireuse à chaque aréole et rougit lorsqu'il est stressé.",
+  "botanique": [
+   [
+    "Tige",
+    "Rameaux plats à trois angles, minces, linéaires-oblongs, de 2 à 3 cm de large, parfois jusqu'à 45 cm de long ; bords dentés ; pas de racines aériennes."
+   ],
+   [
+    "Épines",
+    "1 à 6, le plus souvent 1 ou 2, robustes, pointues, noires, de 5 à 10 mm ; quelques soies."
+   ],
+   [
+    "Fleur",
+    "Solitaire à chaque aréole, orange cireuse, de 1 à 1,5 cm de long et jusqu'à 2 cm de diamètre ; 40 à 100 étamines blanches à crème."
+   ],
+   [
+    "Fruit",
+    "Sphérique, translucide et nervé, orange ou rose pâle, écailleux."
+   ],
+   [
+    "Graines",
+    "Brun foncé à noirâtres, marquées de creux."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Salta (nord-ouest de l'Argentine), Cochabamba, Santa Cruz et Tarija (sud-est de la Bolivie) ; localité type à San Andrés, à l'ouest de San Ramón de la Nueva.",
+   "altitude": "300 à 2 000 m",
+   "milieu": "Épiphyte ou rupicole, dans les vallées sèches des Andes orientales et les yungas argentines, surtout sur les falaises. Aire étendue mais populations peu nombreuses et dispersées ; la principale menace est le changement d'usage des sols pour l'élevage.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Pas résistant au gel ; minimum de 5 °C la nuit, surtout en hiver ; prospère dans les jardins côtiers.",
+   "hiver": "Ne pas le laisser sécher comme un cactus du désert, car il fleurit en hiver ; les boutons tombent si la plante est déplacée ; une température fluctuant entre 4 et 18 °C limite la floraison.",
+   "expo": "Ombre claire ; en été, chaleur modérée, de préférence sous 27 °C.",
+   "eau": "Beaucoup d'eau au printemps et à l'automne, en laissant légèrement sécher entre deux arrosages ; le stress hydrique en hiver et en été fait rougir la plante ; brumisation possible.",
+   "sol": "Terreau organique (tourbe, sphaigne ou terre de feuilles) mêlé de sable grossier ou de pouzzolane, pH d'environ 5,5 à 6,0.",
+   "engrais": "Apports occasionnels d'engrais dilué ; le vieux fumier de vache est bénéfique.",
+   "multi": "Boutures de tiges ou graines.",
+   "plus": [
+    "Une des épiphytes les plus faciles à cultiver ; il tolère la négligence et vit longtemps.",
+    "Se cultive bien dans une jardinière plate, contre un mur clair, ou en cascade."
+   ]
+  },
+  "synonymes": "Acanthorhipsalis monacantha Britton & Rose ; Hariota monacantha (Griseb.) Kuntze ; Lepismium monacanthum (Griseb.) Barthlott ; Rhipsalis monacantha Griseb.",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pfeiffera monacantha",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4607/Pfeiffera_monacantha"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

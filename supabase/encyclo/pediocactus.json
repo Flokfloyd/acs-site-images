@@ -178,5 +178,197 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Pediocactus",
+  "nom": "nigrispinus",
+  "auteur": "(Hochstätter) Hochstätter",
+  "ex_genre": "",
+  "couleur": "#D6336C",
+  "badges": [
+   "Nord-ouest des États-Unis",
+   "Épines presque noires"
+  ],
+  "resume": "Cactus arrondi, solitaire ou en touffes formant de grands coussins, couvert d'épines brun-rougeâtre à presque noires. C'est l'espèce du genre la plus au nord et à l'ouest.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à allongée-ovoïde, de 5 à 30 cm de haut et 5 à 15 cm d'épaisseur, parfois en touffe de plus de 50 têtes ; tubercules de 12 à 25 mm sur 8 à 13 rangées spiralées."
+   ],
+   [
+    "Épines",
+    "Centrales 6 à 12, rigides, droites ou légèrement courbées, de 8 à 55 mm, brun-rougeâtre à presque noires, base jaune ou crème ; radiales 10 à 30 par aréole, de 8 à 20 mm, blanches à brun-rougeâtre."
+   ],
+   [
+    "Fleur",
+    "Souvent 4 à 8 boutons au sommet de chaque tige, en entonnoir, de 1 à 3,5 cm de long et 2,5 à 5 cm de large, rose ou magenta en général ; épanouie le jour, de couleur variable."
+   ],
+   [
+    "Fruit",
+    "Subglobuleux à cylindrique court, de 6 à 11 mm, vert teinté de rouge, brun-rougeâtre en séchant."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis : est de l'État de Washington (comtés de Chelan à Yakima), est de l'Oregon et centre-ouest de l'Idaho.",
+   "altitude": "400 à 1 000 m",
+   "milieu": "Vallées désertiques et collines basses, sur sols graveleux et coulées de lave, parmi l'armoise, les prairies, les pinèdes et les rochers. Il a été prélevé dans les zones accessibles ; le pâturage et l'urbanisation le menacent localement, mais la tendance de la population est stable.",
+   "points": []
+  },
+  "culture": {
+   "plus": [
+    "Présent dans le commerce et dans les collections spécialisées."
+   ]
+  },
+  "synonymes": "Pediocactus simpsonii var. nigrispinus Hochstätter",
+  "classement": "Proche de Pediocactus simpsonii, plus petit, dont les épines sont en général blanches ou presque blanches.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pediocactus nigrispinus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/19717/Pediocactus_nigrispinus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pediocactus",
+  "nom": "peeblesianus",
+  "auteur": "(Croizat) L.D.Benson",
+  "ex_genre": "",
+  "couleur": "#F3E9A1",
+  "badges": [
+   "Arizona (comté de Navajo)",
+   "Très petit, se rétracte dans le sol"
+  ],
+  "resume": "Très petit cactus géophyte, qui se rétracte dans le gravier pendant les sécheresses et ne forme presque jamais de touffes. Il est rare en culture et se cultive souvent greffé.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse, déprimée ou ovoïde, gris-vert, de 2,2 à 7,5 cm de haut et 2 à 5,5 cm de diamètre, souvent presque enterrée ; tubercules à pointe en spirale."
+   ],
+   [
+    "Épines",
+    "Liégeuses ou spongieuses, souples mais à pointes dures, blanc cendré à gris pâle ; centrale 3 à 4 (rarement 6), de 0,5 à 2,5 cm, disposées en croix de Malte ; radiales 3 à 7, de 2 à 10 mm, recourbées."
+   ],
+   [
+    "Fleur",
+    "Près de l'apex, en entonnoir, jusqu'à 2,5 cm de long et 2 cm de diamètre, crème, jaune ou vert-jaune ; pétales externes roses ou verts à nervure foncée."
+   ],
+   [
+    "Fruit",
+    "Vert, turbiné, sèchant en brun-rouge, de 6 à 11 mm de long et 5 à 8 mm de diamètre."
+   ],
+   [
+    "Graines",
+    "Brun foncé à noires, de 3 mm sur 2 mm, papilleuses et rugueuses."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Comté de Navajo, en Arizona.",
+   "altitude": "1 200 à 1 600 m",
+   "milieu": "Sols graveleux bien drainés, issus du calcaire de Kaibab, sur les bords de canyons, les collines plates et la steppe. Associé à Bouteloua gracilis, Hilaria jamesii et Artemisia tridentata ; mycorhizé avec Glomus deserticola. Seulement cinq populations connues, soit environ 1 000 individus, menacés par la destruction de l'habitat, les prélèvements illégaux et la sécheresse.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Peut supporter des températures négatives jusqu'à -15 °C ou moins.",
+   "hiver": "Totalement sec en hiver ; pas d'humidité atmosphérique élevée pendant le repos.",
+   "expo": "Plein soleil et très bonne ventilation, surtout en hiver ; le bronzage en forte lumière favorise la floraison et les épines.",
+   "eau": "Besoin d'eau régulier en fin d'hiver, au début du printemps et en automne ; trop d'eau ou trop d'ombre le rend gonflé et désordonné.",
+   "sol": "Substrat minéral très perméable, avec peu ou pas de matière organique.",
+   "engrais": "En saison de croissance, engrais riche en potassium et en phosphore, pauvre en azote.",
+   "multi": "Graines ou greffage ; les graines germent lentement et difficilement, le greffage sur porte-greffes rustiques est plus facile.",
+   "plus": [
+    "Très sujet à la pourriture ; pot très drainant, rempotage tous les deux à trois ans."
+   ]
+  },
+  "synonymes": "Echinocactus peeblesianus (Croizat) L.D.Benson ; Navajoa peeblesiana Croizat ; Neonavajoa peeblesiana (Croizat) Doweld ; Toumeya peeblesiana (Croizat) W.T.Marshall ; Utahia peeblesiana (Croizat) Kladiwa in Krainz",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pediocactus peeblesianus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11412/Pediocactus_peeblesianus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pediocactus",
+  "nom": "sileri",
+  "auteur": "(Engelm. ex J.M.Coult.) L.D.Benson",
+  "ex_genre": "",
+  "couleur": "#C9D957",
+  "badges": [
+   "Nord-ouest de l'Arizona, sud-ouest de l'Utah",
+   "Sols riches en gypse"
+  ],
+  "resume": "Cactus solitaire rare, pouvant atteindre 25 cm, qui pousse sur des sols riches en gypse. Ses épines à base épaisse et ses fleurs jaune-vert en font une espèce difficile en culture.",
+  "botanique": [
+   [
+    "Tige",
+    "Déprimée-hémisphérique ou parfois cylindrique allongée, de 5 à 15 cm (rarement jusqu'à 25) de haut et 6 à 12 cm de large, peu ramifiée ; tubercules de 9 à 15 mm."
+   ],
+   [
+    "Épines",
+    "Centrales 3 à 7 par aréole, rigides, de 13 à 30 mm, brun noirâtre puis blanches ou gris pâle avec l'âge ; radiales 11 à 16, blanches, de 11 à 21 mm, qui aident à ancrer la plante dans le sol."
+   ],
+   [
+    "Fleur",
+    "Vert-jaune, d'environ 2 cm de long et 2 à 3 cm de large ; les épines empêchent une ouverture complète ; tépales externes bruns à marges blanches, frangés."
+   ],
+   [
+    "Fruit",
+    "Sec, vert-jaune, cylindrique court, de 12 à 15 mm de long et 6 à 9 mm de large."
+   ],
+   [
+    "Graines",
+    "Grises à presque noires, de 3,5 à 5 mm de long."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord-ouest de l'Arizona et sud-ouest de l'Utah, dans une bande de 100 km de long sur 50 km de large, avec quelques sites en Utah.",
+   "altitude": "900 à 1 600 m",
+   "milieu": "Collines nues riches en gypse et en calcium, sols sableux de la formation Moenkopi, dans une steppe salée à Atriplex. Pollinisé par des abeilles du genre Anthophora et Ashmeadiella. Menacé par l'extraction de gypse, le piétinement, les prélèvements et la sécheresse.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Rustique jusqu'à -12 °C ou moins.",
+   "hiver": "Ne pas arroser pendant la saison froide.",
+   "expo": "Ombre partielle, surtout pendant les heures les plus chaudes de l'été.",
+   "eau": "Arrosage en fin d'hiver, au début du printemps et en automne, quand se forment les boutons ; trop d'eau fait pourrir, trop peu affaiblit la plante.",
+   "sol": "Sol poreux et bien drainé ; la plante ne pousse que sur sol gypseux.",
+   "multi": "Graines ; la germination est lente et difficile. Les plantes sont souvent greffées sur des porte-greffes rustiques comme Opuntia humifusa ou Echinocereus triglochidiatus.",
+   "plus": [
+    "Cultivable en bac surélevé, en rocaille ou sur un balcon ; les hybrides avec Navajoa sont remarquables."
+   ]
+  },
+  "synonymes": "Echinocactus sileri Engelm. ex J.M.Coult. ; Utahia sileri (Engelm. ex J.M.Coult.) Britton & Rose",
+  "classement": "Proche de Pediocactus simpsonii, mais toutes ses épines ont une base épaisse.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pediocactus sileri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/18235/Pediocactus_sileri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

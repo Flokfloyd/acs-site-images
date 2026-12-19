@@ -1,0 +1,388 @@
+[
+ {
+  "genre": "Pterocactus",
+  "nom": "araucanus",
+  "auteur": "A.Cast.",
+  "ex_genre": "",
+  "couleur": "#8E3B2F",
+  "badges": [
+   "Patagonie occidentale (Argentine)",
+   "Géophyte à caudex"
+  ],
+  "resume": "Géophyte presque entièrement enterré, à gros tubercule basal et segments caducs. Il fleurit en été sur les pousses nouvelles et est très apprécié des amateurs de plantes caudiciformes.",
+  "botanique": [
+   [
+    "Tige",
+    "Segments globuleux à piriformes, gris-brun, de 3 à 4 cm de long (jusqu'à 8 cm en culture) et 1 à 1,5 cm de diamètre ; la plante entière atteint 10 cm de large."
+   ],
+   [
+    "Racine",
+    "Rhizome épais, rétréci au collet, qui aide la plante à survivre aux périodes sèches."
+   ],
+   [
+    "Aréoles",
+    "Elliptiques, de 2 mm sur 1 mm."
+   ],
+   [
+    "Glochides",
+    "En général absents ; quelques-uns peuvent apparaître après le stade juvénile."
+   ],
+   [
+    "Épines",
+    "Environ 8, pectinées, jaunâtres à pointes plus foncées, jusqu'à 3 mm ; une longue épine centrale forte apparaît parfois sur les segments âgés."
+   ],
+   [
+    "Fleur",
+    "Diurne, brun-rougeâtre, opaque, de 3 à 4 cm de diamètre, à l'apex des pousses nouvelles ; étamines et style jaunes."
+   ],
+   [
+    "Fruit",
+    "Apical, sec à maturité, globuleux, de 2 cm de diamètre, s'ouvrant transversalement au sommet."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Région d'Arauco, province de Neuquén, à l'ouest du Río Negro et au nord-ouest du Chubut, en Patagonie occidentale (Argentine).",
+   "altitude": "200 à 600 m",
+   "milieu": "Plaines sableuses, où il est relativement fréquent. Le vent y balaie le sable, qui recouvre souvent les tiges en partie ; en automne, la plante perd une partie de ses parties aériennes.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Assez résistant au gel s'il reste sec, jusqu'à -15 °C ; zone USDA 9–10 recommandée.",
+   "hiver": "Frais mais sec en automne et en hiver.",
+   "expo": "Plein soleil indispensable, sinon la plante devient atypique ; la croissance nouvelle fleurit abondamment au printemps et en été.",
+   "eau": "Arrosage normal de mars à octobre ; aucune eau ne doit stagner autour des racines ; le caudex gonflé tolère bien le manque d'eau.",
+   "sol": "Substrat de cactus ou terreau additionné de perlite ou de pouzzolane ; compost graveleux très drainant ; pot profond, de préférence en terre cuite.",
+   "engrais": "En été, engrais riche en potassium, avec oligo-éléments, ou à libération lente.",
+   "multi": "Graines semées au printemps (germination en 1 semaine à 1 mois, à 15–21 °C) ou boutures.",
+   "plus": [
+    "Croissance très lente : le caudex met de nombreuses années à grossir.",
+    "Le caudex peut être dégagé au-dessus du sol, mais seulement après plusieurs années, car il ne grossit plus une fois dégagé.",
+    "Une pourriture rapide apparaît en cas d'excès d'eau ou d'arrosage hors saison ; garder la plante au chaud et humide en croissance, fraîche et sèche en dormance.",
+    "Les tiges fines tombent surtout en hiver ; tailler les pousses en automne peut donner des tiges à fleurs terminales au printemps."
+   ]
+  },
+  "synonymes": "Opuntia araucana (A.Cast.) M.Kiessling",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pterocactus araucanus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/30778/Pterocactus_araucanus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pterocactus",
+  "nom": "fischeri",
+  "auteur": "Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#C9A227",
+  "badges": [
+   "Argentine centrale-ouest",
+   "Géophyte à pivot"
+  ],
+  "resume": "Géophyte à long pivot souterrain et branches caduques, à fleurs jaunes en été. Endémique de l'Argentine, il s'étend du centre du Neuquén au sud de Mendoza.",
+  "botanique": [
+   [
+    "Tige",
+    "Fine, cylindrique, plus ou moins tuberculée, de moins de 10 cm en général (jusqu'à 15 cm), de 1 à 1,5 cm de diamètre, verte à brune."
+   ],
+   [
+    "Racine",
+    "Forte, napiforme, très longue, crème."
+   ],
+   [
+    "Aréoles",
+    "Un peu laineuses, avec de nombreux glochides jaunâtres de 2 à 4 mm."
+   ],
+   [
+    "Feuilles",
+    "Minuscules, elles tombent tôt."
+   ],
+   [
+    "Épines",
+    "Centrales environ 4, de 1 à 5 cm, aplaties et papyracées, brunes ou noirâtres à pointe jaunâtre ; 12 radiales ou plus, jusqu'à 6 mm, fines et blanchâtres."
+   ],
+   [
+    "Fleur",
+    "Diurne, jaune, jaune cuivré, brunâtre ou pourpre terne, avec un stigmate rouge, jusqu'à 2,5 cm de diamètre, à l'apex des nouvelles tiges ; pas de tube floral net."
+   ],
+   [
+    "Fruit",
+    "Sec, de 2 à 2,5 cm de diamètre, fortement tuberculé, s'ouvrant en couvercle à son sommet."
+   ],
+   [
+    "Graines",
+    "Ailées, avec un arille fortement aplati."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine, du centre du Neuquén au sud de Mendoza.",
+   "altitude": "",
+   "milieu": "",
+   "points": []
+  },
+  "culture": {
+   "froid": "Assez résistant au gel s'il reste sec, jusqu'à -15 °C ; zone USDA 9–10 recommandée.",
+   "hiver": "Sec en automne et en hiver.",
+   "expo": "Plein soleil indispensable, sinon la plante devient atypique ; floraison abondante au printemps et en été si elle est en plein soleil.",
+   "eau": "Arrosage de mars à octobre ; aucune eau ne doit stagner autour des racines ; le caudex tolère bien le manque d'eau.",
+   "sol": "Compost pour cactus additionné de perlite ou de pouzzolane ; pot profond.",
+   "engrais": "En été, engrais riche en potassium avec oligo-éléments, ou à libération lente.",
+   "multi": "Graines semées au printemps (germination en 1 semaine à 1 mois, à 15–21 °C) ou boutures.",
+   "plus": [
+    "En automne, la plante perd ses tiges : on arrête alors l'arrosage et on la laisse dormir ; une nouvelle pousse apparaît après quelques mois, et l'arrosage reprend à ce moment.",
+    "Pourriture rapide en cas d'arrosage excessif ou hors saison ; la racine peut rester saine même lorsque les tiges meurent."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, il est rattaché à Pterocactus australis.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pterocactus fischeri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12136/Pterocactus_fischeri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pterocactus",
+  "nom": "megliolii",
+  "auteur": "R.Kiesling",
+  "ex_genre": "",
+  "couleur": "#E3B93C",
+  "badges": [
+   "Nord de San Juan (Argentine)",
+   "Géophyte à tiges caduques"
+  ],
+  "resume": "Géophyte endémique du nord de San Juan, à tiges fines et caduques qui se détachent facilement et se disséminent. Il fleurit en été avec des fleurs jaunes à l'apex des tiges.",
+  "botanique": [
+   [
+    "Tige",
+    "Segment cylindrique fin, souvent issu de la base du rhizome, vert à brun, de 3 à 10 cm de long et 0,5 à 1 cm de diamètre."
+   ],
+   [
+    "Racine",
+    "Forte, napiforme, crème, jusqu'à 15 cm ou plus."
+   ],
+   [
+    "Aréoles",
+    "Très laineuses, sans glochides ou avec très peu."
+   ],
+   [
+    "Épines",
+    "Centrales 4 à 5, brunes ; radiales 10 à 20, très petites et vitrées, couchées presque à l'horizontale sur la tige, jusqu'à 2 mm."
+   ],
+   [
+    "Fleur",
+    "Diurne, en roue, jaune à jaune terne, jusqu'à 3 cm de diamètre, à l'apex des nouvelles tiges, sans tube floral net."
+   ],
+   [
+    "Fruit",
+    "Sec et plus grand que la tige elle-même, s'ouvrant en couvercle à son sommet."
+   ],
+   [
+    "Graines",
+    "Ailées, avec un arille fortement aplati."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : nord de la province de San Juan.",
+   "altitude": "",
+   "milieu": "En sécheresse sévère, les pousses aériennes meurent jusqu'au rhizome ; après les pluies, de nouvelles pousses remontent jusqu'à la surface du sol. Les vieilles branches se détachent au moindre choc, et les pousses sont dispersées par le vent et le sable sur de nouveaux sites, où elles donnent des plantes la saison suivante.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Assez résistant au gel s'il reste sec, jusqu'à -15 °C ; zone USDA 9–10 recommandée.",
+   "hiver": "Frais mais sec en automne et en hiver.",
+   "expo": "Plein soleil indispensable.",
+   "eau": "Arrosage de mars à octobre ; aucune eau ne doit stagner autour des racines ; le caudex tolère le sous-arrosage.",
+   "sol": "Compost pour cactus additionné de perlite ou de pouzzolane ; pot profond.",
+   "engrais": "En été, engrais riche en potassium avec oligo-éléments, ou à libération lente.",
+   "multi": "Graines semées au printemps (germination en 1 semaine à 1 mois, à 15–21 °C) ou boutures.",
+   "plus": [
+    "Si les pousses sont taillées, la plante produit de nouvelles tiges vertes portant des fleurs terminales, qui s'ouvrent à la fin du printemps ou au début de l'été.",
+    "Croissance très lente : le caudex met de nombreuses années à grossir ; il ne doit être dégagé que lorsque la plante est mûre."
+   ]
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pterocactus megliolii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/19639/Pterocactus_megliolii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pterocactus",
+  "nom": "tuberosus",
+  "auteur": "(Pfeiff.) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#E0B43C",
+  "badges": [
+   "Argentine, de Río Negro à Salta",
+   "Géophyte à gros tubercule"
+  ],
+  "resume": "Géophyte à gros tubercule souterrain et tiges fragiles, bleu clair à brun violacé, qui se détachent facilement. Il vit dans la brousse de monte argentine, sur des dunes sableuses où la plus grande partie de la plante est enterrée.",
+  "botanique": [
+   [
+    "Tige",
+    "Segments aériens de 7 à 20 (–40) cm de long et 0,8 à 1,5 cm de diamètre, brun ou vert-brun, avec une ligne violette verticale sous les aréoles ; chaque tige fleurit à son extrémité avant de se ramifier."
+   ],
+   [
+    "Racine",
+    "Tubérisée, jusqu'à 8 cm d'épaisseur, profondément enfouie."
+   ],
+   [
+    "Épines",
+    "8 à 12, blanchâtres, de 5 à 10 mm."
+   ],
+   [
+    "Fleur",
+    "Terminale et sans tube, de 1 à 5 cm de diamètre, jaune pâle à profond, brunâtre ou cuivré ; stigmate presque blanc, rose ou rouge profond."
+   ],
+   [
+    "Fruit",
+    "Sec."
+   ],
+   [
+    "Graines",
+    "Blanches et ailées, de 10 à 12 mm aile comprise, ce qui est unique parmi les graines de cactus."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord de l'Argentine, de Río Negro au sud jusqu'à Salta au nord, ainsi que la Patagonie ; provinces : Buenos Aires, Catamarca, Córdoba, La Pampa, La Rioja, Mendoza, Neuquén, Río Negro, Salta, San Juan, San Luis et Tucumán.",
+   "altitude": "0 à 2 500 m",
+   "milieu": "Brousse de monte, sur sol sableux parfois salé. Il perd ses pousses en automne et en hiver ; ces segments sont dispersés par le vent et le sable et donnent de nouvelles plantes la saison suivante. Espèce peu abondante mais à population stable, présente dans des aires protégées.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Assez résistant au gel s'il reste sec, jusqu'à -15 °C ; zone USDA 9–10 recommandée.",
+   "hiver": "Frais mais sec en automne et en hiver.",
+   "expo": "Plein soleil indispensable, sinon la plante devient atypique ; floraison abondante au printemps et en été.",
+   "eau": "Arrosage de mars à octobre ; aucune eau ne doit stagner autour des racines.",
+   "sol": "Compost pour cactus additionné de perlite ou de pouzzolane ; pot profond.",
+   "engrais": "En été, engrais riche en potassium avec oligo-éléments, ou à libération lente.",
+   "multi": "Graines semées au printemps (germination en 1 semaine à 1 mois, à 15–21 °C) ou boutures.",
+   "plus": [
+    "Son tubercule sert parfois de porte-greffe rustique pour des cactus sud-américains, comme Tephrocactus malyanus ; la greffe à plat y est adaptée, bien mieux qu'avec Pereskia.",
+    "Pourriture rapide en cas d'excès d'eau ou d'arrosage hors saison."
+   ]
+  },
+  "synonymes": "Opuntia tuberosa Pfeiff. in Pfeiff.",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pterocactus tuberosus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1126/Pterocactus_tuberosus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pterocactus",
+  "nom": "valentini",
+  "auteur": "Speg.",
+  "ex_genre": "",
+  "couleur": "#9C6B3C",
+  "badges": [
+   "Argentine : Chubut, Neuquén, Mendoza",
+   "Géophyte peu ramifié"
+  ],
+  "resume": "Géophyte en touffes peu ramifiées, très polymorphe. Ses petits segments aériens se détachent facilement et sont dispersés par le vent.",
+  "botanique": [
+   [
+    "Tige",
+    "Segments courts, épais, cylindriques mais effilés aux deux extrémités, obtus, de 4 à 8 cm de long et 1 à 1,5 cm de large, vert glauque à brun violacé ; ils se détachent facilement."
+   ],
+   [
+    "Racine",
+    "Tubérisée ou subtubérisée mais assez petite, de 2 à 4 cm de long."
+   ],
+   [
+    "Aréoles",
+    "Sans laine."
+   ],
+   [
+    "Épines",
+    "25 à 30 (–35), non différenciées en centrales et radiales, de 4 à 5 mm, transparentes, jaunes à presque noires, fines et légèrement aplaties ; certaines plantes ont des épines aplaties qui rappellent le genre Toumeya."
+   ],
+   [
+    "Fleur",
+    "Brun-gris foncé, cuivrée ou jaune."
+   ],
+   [
+    "Fruit",
+    "Jusqu'à 2 cm de diamètre."
+   ],
+   [
+    "Graines",
+    "Ailées : les Pterocactus sont les seuls cactus à disperser leurs graines par le vent."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : Chubut, Neuquén, Mendoza et la péninsule Valdés.",
+   "altitude": "",
+   "milieu": "Terrain aride et pierreux, en espaces ouverts ou parmi une végétation clairsemée. Les segments brisés sont emportés par le vent et le sable, et donnent de nouvelles plantes la saison suivante.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Assez résistant au gel s'il reste sec, jusqu'à -15 °C ; zone USDA 9–10 recommandée.",
+   "hiver": "Frais mais sec en automne et en hiver.",
+   "expo": "Plein soleil indispensable.",
+   "eau": "Arrosage de mars à octobre ; aucune eau ne doit stagner autour des racines ; le caudex tolère bien le sous-arrosage.",
+   "sol": "Compost pour cactus additionné de perlite ou de pouzzolane ; pot profond.",
+   "engrais": "En été, engrais riche en potassium avec oligo-éléments, ou à libération lente.",
+   "multi": "Graines semées au printemps (germination en 1 semaine à 1 mois, à 15–21 °C) ou boutures.",
+   "plus": [
+    "Croissance très lente : le caudex met de nombreuses années à grossir."
+   ]
+  },
+  "synonymes": "Opuntia valentinii (Speg.) M.Kiessling",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pterocactus valentini",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/19631/Pterocactus_valentini"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

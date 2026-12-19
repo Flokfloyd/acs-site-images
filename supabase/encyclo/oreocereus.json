@@ -123,8 +123,8 @@
   "formes": "",
   "repartition": {
    "texte": "Sud de la Bolivie (Chuquisaca, Tarija, Potosí) et nord-ouest de l’Argentine (Jujuy, Salta)",
-   "altitude": "Environ 2 900 à 4 300 m",
-   "milieu": "Zones montagneuses très arides (puna) ; biome montagnard tropical",
+   "altitude": "Environ 2 900 à 4 300 m selon Llifle (3 000–4 000 m selon Wikipédia)",
+   "milieu": "Zones montagneuses très arides (puna) ; biome montagnard tropical selon POWO",
    "points": [
     [
      -64.8,
@@ -149,13 +149,13 @@
    ]
   },
   "culture": {
-   "froid": "Ne supporte le froid qu’au sec.",
-   "eau": "Arroser régulièrement en été en laissant sécher entre deux arrosages ; sec en hiver ; très sensible à la pourriture par temps froid et humide.",
-   "expo": "Plein soleil et bonne aération.",
-   "sol": "Substrat très drainant : 4 parts de terreau pour cactus pour 1 part de gravillons calcaires."
+   "froid": "Llifle déconseille de descendre sous environ −5 °C, et seulement au sec ; RHS : H2 (minimum 1 à 5 °C).",
+   "eau": "Arroser régulièrement en été en laissant sécher entre deux arrosages ; sec en hiver ; très sensible à la pourriture par temps froid et humide (Llifle).",
+   "expo": "Plein soleil et bonne aération (Llifle, RHS).",
+   "sol": "Substrat très drainant ; la RHS conseille 4 parts de terreau pour cactus pour 1 part de gravillons calcaires."
   },
   "synonymes": "Cereus trollii Kupper ; Pilocereus trollii ; Borzicactus trollii (Kupper) Kimnach",
-  "classement": "Variétés crassiniveus et tenuior. Nom anglais « old man of the mountain ». Award of Garden Merit de la RHS.",
+  "classement": "Llifle cite les var. crassiniveus et tenuior. La RHS le nomme « old man of the mountain » et lui a décerné l’Award of Garden Merit.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -176,6 +176,74 @@
    {
     "t": "Wikipédia (en) – Oreocereus trollii",
     "u": "https://en.wikipedia.org/wiki/Oreocereus_trollii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Oreocereus",
+  "nom": "doelzianus",
+  "auteur": "(Backeb.) Borg",
+  "ex_genre": "",
+  "couleur": "#C8102E",
+  "badges": [
+   "Pérou central",
+   "Colonnaire très poilu"
+  ],
+  "resume": "Cactus colonnaire très poilu, dont les fleurs rouge vif tubulaires naissent au sommet des tiges. Il forme de petites colonies de tiges fines et résiste au gel jusqu'à -12 °C.",
+  "botanique": [
+   [
+    "Tige",
+    "Dressée ou ascendante, jusqu'à environ 1 m de haut pour 6 à 8 cm de diamètre, vert vif."
+   ],
+   [
+    "Côtes",
+    "Faiblement saillantes, de moins de 1 cm, divisées par des sillons transversaux."
+   ],
+   [
+    "Épines",
+    "Couvertes de longues soies blanches et soyeuses ; sous ce duvet, jusqu'à 20 épines raides de 3 cm au plus, jaunes à brun foncé."
+   ],
+   [
+    "Fleur",
+    "Tubulaire et zygomorphe, rose pourpré profond à rouge vermillon, longue d'environ 10 cm et large de 3 cm, sortant de la touffe apicale de soies."
+   ],
+   [
+    "Fruit",
+    "Ovoïde à sphérique, jaunâtre ou verdâtre, s'ouvrant à la base."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou : départements d'Ayacucho et de Huancavelica, sur la cordillère occidentale.",
+   "altitude": "2 500 à 3 000 m",
+   "milieu": "Hautes altitudes, surtout sur les versants orientaux des vallées interandines. Espèce fréquente mais pas abondante ; menacée par l'urbanisation et l'agriculture.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste au gel jusqu'à -12 °C ; cactus de haute altitude.",
+   "hiver": "Très peu d'eau, voire aucune, en hiver, surtout si les nuits restent sous 10 °C pour éviter la perte de racines ; pas d'humidité atmosphérique élevée pendant le repos.",
+   "expo": "Ombre légère à plein soleil ; croissance lente.",
+   "eau": "Arrosage modéré de mars à octobre, environ une fois par semaine en été par temps ensoleillé ; sensible à l'excès d'eau.",
+   "sol": "Substrat minéral très perméable, pauvre en matière organique (tourbe, humus).",
+   "engrais": "Souvent inutile si le compost est frais ; en été seulement si la plante n'a pas été rempotée récemment ; aucun engrais après septembre.",
+   "multi": "Greffage ou boutures ; les boutures s'enracinent en 2 à 6 semaines à 20 °C au minimum, après cicatrisation.",
+   "plus": [
+    "Greffé le plus souvent sur des cierges, mais capable de s'enraciner seul après dégreffage."
+   ]
+  },
+  "synonymes": "Borzicactus doelzianus (Backeb.) Kimnach ; Morawetzia doelziana Backeb.",
+  "classement": "Morawetzia doelziana a été rattaché à Oreocereus ; il porte un pseudocéphale apical de laine et de longues soies.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Oreocereus doelzianus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5963/Oreocereus_doelzianus"
    }
   ],
   "courte": false,

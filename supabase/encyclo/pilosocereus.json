@@ -40,7 +40,7 @@
   "repartition": {
    "texte": "Nord-est du Brésil jusqu’au nord du Minas Gerais (Piauí, Ceará, Rio Grande do Norte, Paraíba, Pernambuco, Alagoas, Sergipe, Bahia)",
    "altitude": "",
-   "milieu": "Biome tropical saisonnièrement sec",
+   "milieu": "Biome tropical saisonnièrement sec (POWO)",
    "points": [
     [
      -42.0,
@@ -81,10 +81,10 @@
    ]
   },
   "culture": {
-   "froid": "Environ −4 °C au mieux ; serre chauffée recommandée."
+   "froid": "Environ −4 °C au mieux selon World of Succulents ; RHS H1B (serre chauffée)."
   },
-  "synonymes": "Pseudopilocereus pachycladus ; P. azureus et P. glaucescens (rapprochements douteux)",
-  "classement": "Plusieurs sous-espèces, dont pernambucoensis (Bahia).",
+  "synonymes": "Pseudopilocereus pachycladus ; P. azureus et P. glaucescens (rapprochements douteux selon Lodé)",
+  "classement": "Plusieurs sous-espèces, dont pernambucoensis (Bahia). Llifle la décrit comme l’un des cierges colonnaires les plus bleus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -109,6 +109,166 @@
    {
     "t": "NParks Flora & Fauna Web – Pilosocereus pachycladus",
     "u": "https://www.nparks.gov.sg/florafaunaweb/flora/6/2/6252"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pilosocereus",
+  "nom": "leucocephalus",
+  "auteur": "(Poselg.) Byles & G.D.Rowley",
+  "ex_genre": "",
+  "couleur": "#F2C4CE",
+  "badges": [
+   "Mexique jusqu'au Honduras",
+   "Cactus arborescent laineux"
+  ],
+  "resume": "Cactus arborescent de 2 à 6 m dont les rameaux sont couverts de soie blanche. Ses fleurs tubulaires blanchâtres à rose pâle naissent près du sommet.",
+  "botanique": [
+   [
+    "Tige",
+    "Dressée ou ascendante, de 5 à 10 cm de diamètre, vert foncé et glauque, bleu cireux clair au début."
+   ],
+   [
+    "Côtes",
+    "7 à 9, larges ou à légers sinus peu profonds."
+   ],
+   [
+    "Aréoles",
+    "Espacées de 1 à 1,5 cm, les supérieures densément garnies de soies blanches de 2 à 6 cm."
+   ],
+   [
+    "Pseudocéphale",
+    "Zone florale bien définie, apicale à latérale, sur trois ou quatre côtes ; aréoles florales à soies plus denses, de 4 à 10 cm."
+   ],
+   [
+    "Épines",
+    "Brunâtres ou jaunes au début puis grises ; 7 à 12 radiales fines, d'environ 1 cm ; 1 (rarement 2) centrale plus forte, de 2 à 3 cm."
+   ],
+   [
+    "Fleur",
+    "Tubulaire à cloche, blanchâtre à rose pâle à l'intérieur, vert rougeâtre à l'extérieur, de 6 à 8 cm ; large réserve de nectar à la base."
+   ],
+   [
+    "Fruit",
+    "Sphérique, jusqu'à 4 cm de diamètre, rouge, à pulpe rouge et graines noires ; il mûrit en quelques semaines."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique (Tamaulipas, Chiapas, Hidalgo, Querétaro, San Luis Potosí, Veracruz), jusqu'au Guatemala et au Honduras.",
+   "altitude": "0 à 1 000 m",
+   "milieu": "Forêt tropicale sèche à feuilles caduques, broussaille xérophile et forêt submontagnarde ; il germe à l'ombre des frondaisons et dans les fentes de rochers remplies de terre. Pollinisé surtout par les chauves-souris (33 à 65 % de la nouaison) ; partiellement autofertile, mais ne fructifie pas sans visiteurs. Menacé par le déboisement localisé pour l'élevage et l'agriculture.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Garder au-dessus de 12 °C en extérieur hors climat sans gel ; supporte 5 °C, voire 0 °C, très brièvement s'il est bien sec et aéré.",
+   "hiver": "Plus sec en hiver ; 12 °C minimum et sec.",
+   "expo": "Plein soleil, y compris en été ; en intérieur, 4 à 6 heures de soleil direct le matin ou l'après-midi.",
+   "eau": "Arrosage régulier en été, plus sec en hiver ; sensible à la pourriture s'il reste trop mouillé.",
+   "sol": "Substrat très poreux, légèrement acide (ajouter pouzzolane, vulcanite ou perlite) ; pots à grands trous de drainage.",
+   "engrais": "Engrais liquide complet à demi-dose pendant la période de croissance.",
+   "multi": "Graines ou boutures ; l'une des croissances les plus vigoureuses parmi les cactus.",
+   "plus": [
+    "Rempotage tous les deux ans.",
+    "Ne pas utiliser de produits gras (huile horticole, huile de neem, huile minérale, savons insecticides) : ils ternissent le bleu caractéristique de l'épiderme."
+   ]
+  },
+  "synonymes": "Cephalocereus leucocephalus (Poselg.) Britton & Rose ; Cereus flavicomus Salm-Dyck ; Cereus jubatus Salm-Dyck ex Förster ; Cereus leucocephalus (Poselg.) A.Berger ; Pilocereus flavicomus Rümpler ; Pilocereus jubatus Salm-Dyck",
+  "classement": "Souvent étiqueté Pilosocereus palmeri ; espèce variable à large aire, d'où de nombreux synonymes.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pilosocereus leucocephalus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/6720/Pilosocereus_leucocephalus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pilosocereus",
+  "nom": "royenii",
+  "auteur": "(L.) Byles & G.D.Rowley",
+  "ex_genre": "",
+  "couleur": "#C2477A",
+  "badges": [
+   "Caraïbes et Yucatán",
+   "Cactus arborescent bleu"
+  ],
+  "resume": "Cactus arborescent à tiges bleutées, de 2 à 8 m, très répandu dans les îles des Caraïbes. Très tolérant au sel, au vent et à la sécheresse, il produit des fruits sucrés et comestibles.",
+  "botanique": [
+   [
+    "Port",
+    "Arborescent, ramifié à la base ou au-dessus du sol, de 2 à 8 m de haut, avec souvent un tronc bien défini ; un individu de 5 m peut dépasser 100 ans."
+   ],
+   [
+    "Tronc",
+    "Jusqu'à 60 cm de diamètre, écorce fine, presque lisse, brun-rougeâtre."
+   ],
+   [
+    "Rameaux",
+    "Verticaux ou ascendants, de (5–)7 à 9(–10) cm de diamètre, vert bleuté, naissant à 30 à 60 cm du sol."
+   ],
+   [
+    "Côtes",
+    "6 à 11, verticales."
+   ],
+   [
+    "Épines",
+    "Variables, blanc-gris, jaunâtres à rougeâtres ; centrales 1 à 6, de 32 à 60 mm ; environ 9 radiales de 19 à 26 mm."
+   ],
+   [
+    "Pseudocéphale",
+    "Peu différencié de la partie végétative ; aréoles florales subapicales et latérales, à longues soies blanches."
+   ],
+   [
+    "Fleur",
+    "Charnues, blanc verdâtre, rose ou rouge pourpre, jusqu'à 5 cm de long et 2,5 à 4 cm de diamètre ; étalées horizontalement, ouvertes la nuit et souvent jusqu'au lendemain."
+   ],
+   [
+    "Fruit",
+    "Globuleux déprimé, pulpe blanche ou rouge, sucrée, comestible, sans épines, contenant de nombreuses petites graines noires."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Péninsule du Yucatán (Mexique), Bahamas, République dominicaine, Porto Rico, Jamaïque, Tobago, îles Vierges américaines et Petites Antilles.",
+   "altitude": "",
+   "milieu": "Une des cactées les plus communes des Caraïbes, sur des sites secs : de la plage aux falaises rocheuses, plaines et coteaux. Ses cavités de branches servent de nids à de petites colombes. Pollinisé par les chauves-souris. Espèce voisine : Stenocereus hystrix.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Garder au-dessus de 12 °C ; supporte brièvement 5 °C, voire 0 °C, s'il est très sec et ventilé.",
+   "hiver": "Plus sec en hiver ; placer dans un endroit frais et lumineux, sans eau ni engrais, pour le faire entrer en dormance, sinon il s'étiole.",
+   "expo": "Plein soleil ; les jeunes plants en pot ont besoin d'au moins 5 heures de soleil direct par jour.",
+   "eau": "Arrosage régulier en été en laissant sécher entre deux arrosages ; très tolérant à la sécheresse, mais il supporte un peu plus d'eau que la plupart des cactus.",
+   "sol": "Substrat très poreux, légèrement acide (pouzzolane, vulcanite, perlite) ; en extérieur, il se développe bien sur des sols pauvres et rocheux.",
+   "engrais": "Engrais liquide complet à demi-dose pendant la croissance.",
+   "multi": "Graines (humidité élevée, substrat drainant) ou boutures ; il se ramifie facilement.",
+   "plus": [
+    "Très résistant au sel et au vent ; il peut être cultivé près de la mer.",
+    "Demande beaucoup d'espace : utiliser un grand bac peu profond.",
+    "Fruits comestibles, consommés frais, en boisson ou en conserve.",
+    "Ne pas utiliser de produits gras, qui ternissent l'épiderme bleu."
+   ]
+  },
+  "synonymes": "Cactus royenii L. ; Cephalocereus royenii (L.) Britton & Rose ; Cereus royenii (L.) Mill. ; Pilocereus royenii (L.) Haw. ex Rümpler",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pilosocereus royenii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4681/Pilosocereus_royenii"
    }
   ],
   "courte": false,

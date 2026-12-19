@@ -1,0 +1,70 @@
+[
+ {
+  "genre": "Pierrebraunia",
+  "nom": "bahiensis",
+  "auteur": "(P.J.Braun & Esteves) Esteves",
+  "ex_genre": "",
+  "couleur": "#E0528E",
+  "badges": [
+   "Centre du Bahia (Brésil)",
+   "Fleurs roses nocturnes"
+  ],
+  "resume": "Petit cactus solitaire, globuleux puis cylindrique court, couronné de fleurs tubulaires roses ouvertes la nuit. Endémique du Bahia, il est rare et subit des prélèvements.",
+  "botanique": [
+   [
+    "Tige",
+    "Vert à vert-gris, d'abord sphérique puis cylindrique court, jusqu'à 30 cm de haut et 8 cm de large ; les vieux sujets peuvent atteindre 110 cm."
+   ],
+   [
+    "Côtes",
+    "9 à 14, verticales, arrondies sur les bords, de 10 à 17 mm de haut et jusqu'à 18 mm de large."
+   ],
+   [
+    "Épines",
+    "Fines, un peu souples, jaunâtres à brun-rougeâtre, grisonnant avec l'âge ; 1 centrale d'environ 3 cm ; 6 à 11 radiales, rarement jusqu'à 4 cm."
+   ],
+   [
+    "Fleur",
+    "Nombreuses, tubulaires, rose vif à rose, de 3,2 à 3,9 cm de long et 0,8 à 1 cm de diamètre ; pointe blanche des tépales internes ; ouvertes la nuit."
+   ],
+   [
+    "Fruit",
+    "Globuleux à ovoïde, rose à rose vif."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre du Bahia, au Brésil ; une partie se trouve dans le parc national Chapada Diamantina et dans l'APA da Serra do Barbado.",
+   "altitude": "1 000 à 1 950 m",
+   "milieu": "Falaises et rebords rocheux quartzitiques ou gréseux, au soleil ou à l'ombre profonde ; en saison sèche, il tire une partie de son eau du brouillard. Espèce peu abondante et fragmentée, dont les graines sont prélevées.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Ne supporte pas le froid, ni même des températures fraîches ; résiste brièvement à 4 °C.",
+   "hiver": "Repos d'octobre à avril ; garder au-dessus de 8 à 12 °C en permanence, idéalement entre 12 et 20 °C pendant le repos ; arrosage environ une fois par mois.",
+   "expo": "Très forte lumière, moins que pour les cactus des déserts les plus arides ; le bronzage favorise la floraison et les épines.",
+   "eau": "Croissance d'avril à octobre ; ne supporte ni longue sécheresse ni excès d'eau ; laisser sécher assez entre deux arrosages.",
+   "sol": "Substrat minéral riche mais très poreux.",
+   "engrais": "Aucun engrais en hiver.",
+   "multi": "Graines uniquement, ou rejets latéraux lorsqu'ils existent ; semis en février-mars sur sol sableux et poreux, sous verre, à 18–22 °C. Le greffage n'est pas nécessaire.",
+   "plus": [
+    "Système racinaire faible : le rempotage est mal toléré et la reprise est longue ; pot très drainant."
+   ]
+  },
+  "synonymes": "Arrojadoa bahiensis (P.J.Braun & Esteves) N.P.Taylor & Eggli ; Floribunda bahiensis P.J.Braun & Esteves",
+  "classement": "Pour certains auteurs, cette espèce est nommée Arrojadoa bahiensis (P.J.Braun & Esteves) N.P.Taylor & Eggli.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pierrebraunia bahiensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4846/Pierrebraunia_bahiensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

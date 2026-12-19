@@ -1,0 +1,139 @@
+[
+ {
+  "genre": "Parodia",
+  "nom": "gibbulosa",
+  "auteur": "F.Ritter",
+  "ex_genre": "",
+  "couleur": "#F2D03A",
+  "badges": [
+   "Bolivie, vallée du Pilcomayo",
+   "Petit coussin à laine blanche"
+  ],
+  "resume": "Cactus en coussins pouvant atteindre 40 cm de large, dont la couronne est entièrement cachée sous une laine blanche épaisse. Ses petites fleurs jaunes naissent par groupes de cinq ou plus.",
+  "botanique": [
+   [
+    "Tige",
+    "Sphérique à brièvement cylindrique, de 30 à 70 mm de haut et 4 à 6 cm de diamètre, vert pâle à foncé."
+   ],
+   [
+    "Côtes",
+    "Entièrement divisées en tubercules ronds de 4 à 7 mm de large, disposés en 25 rangées spiralées ou plus."
+   ],
+   [
+    "Épines",
+    "8 à 9 (–11) radiales droites, de 3 à 6 mm, blanchâtres à bout brun ou rougeâtre ; une centrale rousse de 2 à 5 mm."
+   ],
+   [
+    "Fleur",
+    "Petites, de 10 à 18 mm de large (parfois jusqu'à 30 mm), jaunes, par 5 ou plus ; pétales intérieurs jaune pâle."
+   ],
+   [
+    "Fruit",
+    "De 2 à 3,5 mm de large, brun clair, couvert de laine blanche."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : vallée du Río Pilcomayo, département de Chuquisaca et province d'Azurduy.",
+   "altitude": "",
+   "milieu": "Lieux escarpés et ravins très inaccessibles de la vallée du Pilcomayo, parmi les arbustes riverains, sur substrat sableux et graveleux. Y poussent aussi Blossfeldia minima et Weingartia buiningiana.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Réputé sensible au gel, mais résiste à -5 °C brièvement s'il est resté sec ; 8 à 12 °C recommandés pendant le repos.",
+   "hiver": "Garder sec en hiver.",
+   "expo": "Lumière vive et filtrée, ou ombre de l'après-midi en extérieur ; un soleil direct trop long provoque des brûlures ; le bronzage favorise floraison et épines.",
+   "eau": "Arrosage régulier en été sans excès, car la plante craint la pourriture.",
+   "sol": "Substrat cactus très poreux.",
+   "engrais": "Engrais riche en potassium en été.",
+   "multi": "Semis directs après le dernier gel ; germination en 7 à 14 jours à 21–27 °C au printemps ; retirer progressivement la cloche, pas de plein soleil pour les jeunes plants.",
+   "plus": [
+    "Excellente plante de pot ou de rocaille ; elle reste compacte et fleurit facilement en formant des touffes."
+   ]
+  },
+  "synonymes": "Parodia gibbulosoides F.H.Brandt",
+  "classement": "Pour certains auteurs, ce taxon est nommé Parodia gibbulosoides F.H.Brandt.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Parodia gibbulosa",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5810/Parodia_gibbulosa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Parodia",
+  "nom": "nivosa",
+  "auteur": "(Frič) Backeb.",
+  "ex_genre": "",
+  "couleur": "#D7263D",
+  "badges": [
+   "Nord-ouest argentin",
+   "Boule à laine blanche"
+  ],
+  "resume": "Petit cactus ovoïde solitaire, coiffé d'une laine blanche d'où sortent en été des fleurs rouges. Son aire de répartition est très restreinte.",
+  "botanique": [
+   [
+    "Tige",
+    "Sphérique puis parfois un peu allongée, jusqu'à 15 cm de haut et 8 cm de large, vert terne, avec une laine blanche dense au sommet."
+   ],
+   [
+    "Côtes",
+    "Plusieurs, en spirale, formant des tubercules coniques distincts."
+   ],
+   [
+    "Épines",
+    "4 blanches, ou 1 foncée à la base, jusqu'à 2 cm, toutes droites et fines ; environ 18 radiales blanches de 15 à 18 mm."
+   ],
+   [
+    "Fleur",
+    "1 à 7 ensemble, surtout 3, longues de 3 cm et larges de 2,5 à 3 cm (parfois jusqu'à 5 cm), rouges ; tube couvert de laine et de soies."
+   ],
+   [
+    "Graines",
+    "Petites, jusqu'à 0,8 × 0,5 mm, brunes et brillantes."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Nord de l'Argentine, province de Salta : Quebrada del Toro et Santa Rosa de Tastil.",
+   "altitude": "Environ 2 000 m",
+   "milieu": "Sols rocheux et limoneux sur falaises, en zone pré-puna, souvent avec Cleistocactus hyalacanthus. Localement abondante mais sur une petite surface, la population est en baisse ; la construction de routes et les prélèvements pour l'ornement pèsent sur elle.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste au gel s'il reste sec avant et pendant le froid, jusqu'à -7 °C brièvement ; un repos hivernal est nécessaire.",
+   "hiver": "Garder sec en hiver, à 0 °C minimum.",
+   "expo": "Supporte une lumière très vive, mais préfère une lumière filtrée ou l'ombre de l'après-midi ; brûlures possibles en plein soleil d'été.",
+   "eau": "Arrosage soigneux : laisser le pot sécher entre deux arrosages ; une fois par semaine en période sèche, deux fois par semaine en période chaude et sèche.",
+   "sol": "Substrat minéral très ouvert, avec au moins 50 % de sable ou de pierre ponce.",
+   "engrais": "Engrais riche en potassium en été.",
+   "multi": "Graines uniquement ; germination lente et difficile, en 7 à 14 jours à 21–27 °C au printemps ou en été ; ne pas exposer les jeunes plants au plein soleil.",
+   "plus": [
+    "Rempoter chaque année jusqu'à environ 5 cm, puis tous les deux ou trois ans, de préférence en fin d'hiver ; le rempotage augmente le nombre de fleurs.",
+    "Très sensible à la pourriture racinaire : pot profond et très drainant."
+   ]
+  },
+  "synonymes": "Echinocactus nivosus Frič ; Microspermia nivosa Frič",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Parodia nivosa",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/28340/Parodia_nivosa"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

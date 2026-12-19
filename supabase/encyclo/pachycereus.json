@@ -1,0 +1,148 @@
+[
+ {
+  "genre": "Pachycereus",
+  "nom": "pringlei",
+  "auteur": "(S.Watson) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#F8F8F2",
+  "badges": [
+   "Sonora, Basse-Californie",
+   "Cactus arborescent géant"
+  ],
+  "resume": "Grand cactus arborescent du désert de Sonora, au tronc renflé à la base, qui peut dépasser 10 m dans les situations favorables. Ses fleurs blanches s'ouvrent au printemps.",
+  "botanique": [
+   [
+    "Tronc",
+    "Dressé, jusqu'à 60 cm de diamètre, élargi à la base ; sur les vieux sujets, écorce grise et lisse."
+   ],
+   [
+    "Rameaux",
+    "Ramifiés de la base à 2 à 3 m, de 20 à 40 cm de diamètre, vert bleuté à vert foncé."
+   ],
+   [
+    "Côtes",
+    "10 à 16, profondes au début puis plus plates avec l'âge."
+   ],
+   [
+    "Épines",
+    "Centrales 1 à 3, jusqu'à 3 cm ; radiales 7 à 10, jusqu'à 2 cm."
+   ],
+   [
+    "Fleur",
+    "Blanche, en entonnoir à cloche, jusqu'à 8 cm de long, ouverte la nuit comme le jour ; floraison fin mars à début avril."
+   ],
+   [
+    "Fruit",
+    "Globuleux, jusqu'à 7 cm, couvert de feutre brun jaunâtre et de soies, contenant environ 500 très petites graines."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sonora, Basse-Californie et Basse-Californie du Sud (Mexique), surtout dans les zones désertiques.",
+   "altitude": "Jusqu'à environ 700 m, de la côte à la côte",
+   "milieu": "Isolé ou en peuplements très ouverts, sur les pentes de graviers et les collines basses ; plus tolérant au sable et aux sols alluviaux que le saguaro. Plus grand au fond des canyons abrités, plus petit près de la mer.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste brièvement à -4 °C ; garder au-dessus de 0 °C pour éviter les taches sur l'épiderme.",
+   "hiver": "Presque sec en hiver avec un court repos ; les racines pourrissent si le sol reste trop sec longtemps, ou s'il est humide et froid.",
+   "expo": "Plein soleil, en évitant seulement le soleil le plus dur de l'été ; trop d'ombre le rend lâche, plus vert et sujet à la pourriture.",
+   "eau": "Arrosage régulier en été, pot bien drainé et jamais dans une soucoupe d'eau ; réduire fin septembre pour une semi-dormance, puis reprendre progressivement à partir de mars.",
+   "sol": "Compost minéral ouvert et très drainant.",
+   "engrais": "Souvent inutile si le compost est frais ; en été seulement si la plante n'a pas été rempotée récemment ; aucun engrais après septembre.",
+   "multi": "Graines ou boutures de tiges prélevées sur des sujets adultes.",
+   "plus": [
+    "Fruits récoltés par les Seris, consommés crus ou en boisson, graines grillées ou moulues en farine.",
+    "Tronc utilisé dans la construction de huttes."
+   ]
+  },
+  "synonymes": "Cereus pringlei S.Watson ; Pilocereus pringlei (S.Watson) F.A.C.Weber in Bois",
+  "classement": "Distinct du saguaro (Carnegiea gigantea) : plus trapu, à branches plus basses et insérées à angle aigu.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pachycereus pringlei",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8572/Pachycereus_pringlei"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Pachycereus",
+  "nom": "weberi",
+  "auteur": "(J.M.Coult.) Backeb.",
+  "ex_genre": "",
+  "couleur": "#F3EDB0",
+  "badges": [
+   "Mexique méridional",
+   "Forêt tropicale sèche"
+  ],
+  "resume": "Cactus arborescent massif, en forme de candélabre, qui atteint 11 m de haut avec un tronc ramifié. Il domine parfois les forêts tropicales sèches.",
+  "botanique": [
+   [
+    "Tronc",
+    "Jusqu'à 1,8 à 2 m de haut, avec des aréoles persistantes et des épines ; aréoles de 2 à 2,5 cm de diamètre portant jusqu'à 50 épines de 1 à 11 cm."
+   ],
+   [
+    "Rameaux",
+    "Nombreux, dressés, vert bleuté et glauques, jusqu'à 12 cm de diamètre, ramifiés à partir du milieu."
+   ],
+   [
+    "Côtes",
+    "8 à 11, arrondies, de 3,5 à 4,5 cm de hauteur."
+   ],
+   [
+    "Épines",
+    "Une centrale aplatie, noirâtre, de 5,5 à 6 cm (jusqu'à 10 cm) ; 6 à 12 radiales brun-rougeâtre à noires, de 2 à 3 cm."
+   ],
+   [
+    "Fleur",
+    "Nocturne, en entonnoir, jaune-blanc, de 7 à 10 cm (jusqu'à 14 cm) ; stigmates rouge-pourpre."
+   ],
+   [
+    "Fruit",
+    "Oblong, de 3,5 à 7 cm, rouge-pourpre, s'ouvrant souvent en quatre ; pulpe rouge-pourpre comestible, épines jaunâtres caduques."
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : États de Guerrero, Morelos, Oaxaca et Puebla.",
+   "altitude": "600 à 1 500 m",
+   "milieu": "Forêt tropicale sèche à feuilles caduques ; il forme parfois des peuplements où il est dominant. Dans la vallée de Tehuacán-Cuicatlán, on relève 150 adultes par hectare.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste brièvement à -4 °C ; garder au-dessus de 0 °C pour éviter les taches sur l'épiderme.",
+   "hiver": "Presque sec en hiver avec un court repos ; éviter le sol trop sec longtemps comme le sol humide et froid.",
+   "expo": "Plein soleil, en évitant le soleil le plus dur de l'été.",
+   "eau": "Arrosage régulier en été, pot bien drainé ; réduire fin septembre, reprise en mars.",
+   "sol": "Compost minéral ouvert et très drainant.",
+   "engrais": "Souvent inutile si le compost est frais ; en été seulement si non rempoté ; aucun engrais après septembre.",
+   "multi": "Graines ou boutures de tiges prélevées sur des sujets adultes.",
+   "plus": [
+    "Graines utilisées pour faire des galettes (tortillas) et du mole dans la Mixteca Baja et la vallée de Tehuacán.",
+    "Ombrage, fourrage, bois de construction et de chauffage."
+   ]
+  },
+  "synonymes": "Cereus candelabrum F.A.C.Weber in K.Schum. ; Cereus weberi J.M.Coult. ; Lemaireocereus weberi (J.M.Coult.) Britton & Rose ; Ritterocereus weberi (J.M.Coult.) Backeb. ; Stenocereus weberi (J.M.Coult.) Buxb.",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Pachycereus weberi",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/7669/Pachycereus_weberi"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
