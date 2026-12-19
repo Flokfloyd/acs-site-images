@@ -1304,5 +1304,525 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "parkeri",
+  "auteur": "N.P.Taylor 1988",
+  "ex_genre": "",
+  "couleur": "#c8377a",
+  "badges": [
+   "Mexique",
+   "Fleur magenta"
+  ],
+  "resume": "Échinocérée en buissons bas, parmi les plus petits du genre à former des touffes ; répandu dans le sud du désert de Chihuahua, surtout sur les sommets de collines calcaires. Ses fleurs en entonnoir, magenta à rose foncé et à gorge blanche, s’ouvrent en journée et sont très voyantes.",
+  "botanique": [
+   [
+    "Port",
+    "En touffes compactes ou ouvertes ; tiges effilées ou cylindriques, jusqu’à 15 cm de haut pour 2 à 6 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "6 à 10, fortement tuberculées"
+   ],
+   [
+    "Épines",
+    "Centrales 1 à 8, sombres puis blanc vitreux à jaunâtres, 2 à 6,5 cm ; radiales 6 à 18, blanc vitreux, très fines, 7 à 12 mm"
+   ],
+   [
+    "Fleur",
+    "Presque apicale, diurne, en entonnoir, 4,5 à 5,5 cm de long, magenta à rose foncé, gorge blanche"
+   ],
+   [
+    "Fruit",
+    "Presque sphérique, vert à pulpe blanche, aux épines blanc vitreux qui tendent à tomber"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Coahuila, Nuevo León, Tamaulipas, San Luis Potosí et Zacatecas",
+   "altitude": "1 450 à 1 900 m",
+   "milieu": "Sommets de collines calcaires, en matorral xérophile",
+   "points": []
+  },
+  "culture": {
+   "froid": "Aime la chaleur (5 °C minimum conseillé en hiver) ; à sec, les plantes supportent les gelées modérées fréquentes, au-dessus d’environ −7 °C.",
+   "hiver": "Sec complètement en hiver, ou dès que la nuit reste sous 10 °C.",
+   "eau": "Arrosage parcimonieux ; très sensible à la pourriture, surtout après rempotage ; arroser moins si le pot est grand.",
+   "sol": "Mélange minéral sablo-gravillonneux, très drainant.",
+   "engrais": "Une fois pendant la saison de croissance, engrais cactus riche en potasse et pauvre en azote, à demi-dose.",
+   "expo": "Plein soleil ; supporte la mi-ombre légère, mais pousse mal sans beaucoup de lumière.",
+   "multi": "Semis ou boutures ; greffage parfois utilisé pour éviter la pourriture des racines.",
+   "plus": [
+    "Croissance lente ; exige une très bonne ventilation et une atmosphère très sèche."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Sous-espèces arteagensis, gonzalezii et mazapilensis. Forme un complexe naturel avec E. viereckii, E. stramineus et E. nivosus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus parkeri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15573/Echinocereus_parkeri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "pentalophus",
+  "auteur": "(DC.) Lem. 1868",
+  "ex_genre": "",
+  "couleur": "#c77bb8",
+  "badges": [
+   "Texas et Mexique",
+   "Fleur très grande"
+  ],
+  "resume": "Cactus en tapis formé de nombreuses tiges serrées en forme de doigts. Ses fleurs très grandes, lilas à magenta vif et à gorge blanche, peuvent presque cacher la plante ; peu d’espèces du genre atteignent ce niveau de floraison.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges en doigts, dressées ou couchées, ramifiées au niveau du sol ; 20 cm de haut et jusqu’à 100 cm de large pour un pied établi"
+   ],
+   [
+    "Côtes",
+    "4 à 6, à tubercules bas"
+   ],
+   [
+    "Épines",
+    "Centrales 0 ou 1 ; radiales 4 ou 7, courtes, brunes, jaunâtres, fauves ou blanc cendré, raides et droites"
+   ],
+   [
+    "Fleur",
+    "Très grande, jusqu’à 12 cm de long, lilas, magenta vif ou rose vif, gorge blanche ; mi-avril à mai"
+   ],
+   [
+    "Fruit",
+    "Vert à pulpe blanche, mûrissant 3 à 4 mois après la floraison"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Texas (Bexar, Starr, Hidalgo, Cameron) et est du Mexique (Hidalgo, Querétaro, Guanajuato, sud-est de Coahuila, Nuevo León, San Luis Potosí, Tamaulipas)",
+   "altitude": "Du niveau de la mer à environ 1 400 m",
+   "milieu": "Forêts de pins et de chênes sur plaines côtières alluviales, places sableuses herbeuses avec broussailles épineuses, falaises calcaires",
+   "points": [
+    [
+     -98.49,
+     29.42
+    ],
+    [
+     -98.6,
+     26.4
+    ],
+    [
+     -99.37,
+     23.42
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Modérément rustique si elle est tenue au sec avant et pendant les froids, jusqu’à environ −5 °C pour de courtes périodes.",
+   "hiver": "Repos frais en hiver, nécessaire pour une floraison abondante ; sans lui, peu de boutons.",
+   "eau": "Arrosage modéré à abondant de mars à octobre ; ne pas trop arroser (pourriture) ; sec en hiver.",
+   "sol": "Substrat très poreux à pH bas ; éviter les substrats riches en calcaire.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Supporte une lumière très vive, mais préfère le soleil filtré ou l’ombre l’après-midi aux heures les plus chaudes de l’été.",
+   "multi": "Boutures de tiges ou de stolons en été, à laisser sécher quelques jours avant rempotage ; semis possibles.",
+   "plus": [
+    "Croissance relativement rapide, fleurit facilement ; bronze en forte lumière, ce qui favorise la floraison et la production d’épines.",
+    "Convient aux pots, aux paniers suspendus et à la rocaille."
+   ]
+  },
+  "synonymes": "Cereus pentalophus DC. ; Cereus pentalophus var. radicans DC. ; Cereus pentalophus var. simplex DC.",
+  "classement": "Sous-espèces leonensis, à tiges érigées plus épaisses, et procumbens, à tiges semi-prostrées et plus fines.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus pentalophus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1587/Echinocereus_pentalophus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "russanthus",
+  "auteur": "Weniger 1969",
+  "ex_genre": "",
+  "couleur": "#b4553a",
+  "badges": [
+   "Chihuahua et Texas",
+   "Fleur rouille"
+  ],
+  "resume": "Échinocérée généralement à tige unique, pouvant se ramifier en petites touffes. Ses fleurs rouille, souvent à nervures médianes pourpre foncé, apparaissent de mars à juin, sur des tiges couvertes d’épines enchevêtrées.",
+  "botanique": [
+   [
+    "Port",
+    "Sphérique à cylindrique court, 8 à 30 cm de haut et 4 à 8 cm de diamètre ; jusqu’à une douzaine de tiges"
+   ],
+   [
+    "Côtes",
+    "10 à 20, crêtes proéminentes, légèrement à nettement ondulées"
+   ],
+   [
+    "Épines",
+    "Enchevêtrées, fines, en forme de soies, typiquement rougeâtres à brunes (parfois blanches ou jaunâtres), rayonnant dans toutes les directions"
+   ],
+   [
+    "Fleur",
+    "2 à 3,5 cm × 1,5 à 3 cm ; rouille, souvent à nervures médianes pourpre foncé ; anthères jaune-vert"
+   ],
+   [
+    "Fruit",
+    "Vert jaunâtre à vert foncé, pourpre foncé ou teinté de rouge, 6 à 17 mm, à pulpe blanche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chihuahua (Mexique) et nord-ouest du Texas",
+   "altitude": "",
+   "milieu": "",
+   "points": [
+    [
+     -106.09,
+     28.63
+    ],
+    [
+     -104.0,
+     30.7
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très résistant au froid, jusqu’à −20 °C ou moins pour de courtes périodes.",
+   "hiver": "Plus sec et frais en hiver ; un repos hivernal adéquat permet la floraison.",
+   "eau": "Sensible à l’excès d’eau et à la pourriture ; drainage soigné.",
+   "expo": "Plein soleil.",
+   "multi": "Semis ou boutures (si disponibles)."
+  },
+  "synonymes": "Echinocereus chloranthus var. russanthus (D.Weniger) J.G.Lamb. ex G.D.Rowley ; Echinocereus viridiflorus var. russanthus (D.Weniger) A.D.Zimmerman",
+  "classement": "Espèce distincte du complexe viridiflorus/russanthus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus russanthus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/21782/Echinocereus_russanthus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "scheeri",
+  "auteur": "(Salm-Dyck) Scheer 1856",
+  "ex_genre": "",
+  "couleur": "#d9463f",
+  "badges": [
+   "Sonora et Durango",
+   "Fleur en trompette"
+  ],
+  "resume": "Échinocérée pendante aux tiges couchées ou retombantes, à grandes fleurs en trompette. Espèce polymorphe, elle croît sur les falaises et les pentes rocheuses du Nord-Ouest mexicain, avec des fleurs rouges, pourpres, écarlates, roses ou orange saumon.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes à nombreuses tiges basales, souvent pendantes ou couchées ; les vieux pieds peuvent avoir 12 à 20 tiges ou plus"
+   ],
+   [
+    "Tiges",
+    "Fines, épineuses, cylindriques, nettement rétrécies vers le sommet, 10 à 70 cm de long pour 1,5 à 4 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "6 à 10, bien marquées, obtuses, tuberculées"
+   ],
+   [
+    "Épines",
+    "7 à 12 (jusqu’à 17), blanches à pointes brunes ou noirâtres, aciculaires ; centrales 0 à 4, 1 à 20 mm"
+   ],
+   [
+    "Fleur",
+    "En trompette, 6 à 12 cm de long et 4 à 8 cm de diamètre, portées sur les flancs des tiges ; reste ouverte la plupart du jour et de la nuit"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sonora, Chihuahua et Durango (Mexique)",
+   "altitude": "350 à 1 800 m",
+   "milieu": "Falaises, pentes rocheuses et canyons ombragés, sur corniches couvertes de mousse, en matorral xérophile",
+   "points": [
+    [
+     -108.94,
+     27.02
+    ],
+    [
+     -105.5,
+     24.0
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Résistant au gel s’il est tenu au sec avant et pendant les froids, jusqu’à −7 °C ou moins pour de courtes périodes (zone USDA 9 à 10).",
+   "hiver": "Hiver lumineux, frais et absolument sec.",
+   "eau": "Sensible à l’excès d’eau ; drainage soigné. En été, bien arroser pendant les fortes chaleurs.",
+   "sol": "Substrat cactus très poreux.",
+   "engrais": "Engrais riche en potasse en été.",
+   "expo": "Lumière vive, qui favorise la floraison ; risque de brûlure ou de croissance freinée au soleil le plus fort de midi ; supporte le soleil filtré ou l’ombre l’après-midi.",
+   "multi": "Semis ou boutures (la plante ramifie à la base).",
+   "plus": [
+    "Excellente plante pour la culture en pot ; convient aussi à la rocaille extérieure."
+   ]
+  },
+  "synonymes": "Cereus scheeri Salm-Dyck",
+  "classement": "Sous-espèce gentryi (Clover) N.P.Taylor, aux tiges à 4 à 5 côtes non tuberculées, du Sonora et du Chihuahua. Fleurs et épinage très variables selon les populations.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus scheeri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8657/Echinocereus_scheeri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "sciurus",
+  "auteur": "(K.Brandegee) Dams 1904",
+  "ex_genre": "",
+  "couleur": "#c62e7f",
+  "badges": [
+   "Basse-Californie du Sud",
+   "Fleur magenta"
+  ],
+  "resume": "Échinocérée densément cespiteuse, à nombreuses têtes courtes et dressées couvertes de fines épines. Connue seulement du district du Cap, à la pointe sud de la péninsule de Basse-Californie, elle pousse sur les collines proches de la mer.",
+  "botanique": [
+   [
+    "Port",
+    "Densément cespiteux, têtes courtes et dressées, tiges de 20 cm environ ; touffes pouvant atteindre 60 cm de large"
+   ],
+   [
+    "Côtes",
+    "12 à 17, basses, souvent divisées en nombreux tubercules"
+   ],
+   [
+    "Épines",
+    "18 à 22 par aréole, fines, brunâtres à blanchâtres ; radiales 15 à 18, 3 à 16 mm ; centrales 1 à 6"
+   ],
+   [
+    "Fleur",
+    "Surtout au sommet des tiges, 5 à 8 cm de long et 7 à 12 cm ouverte ; magenta vif à rose magenta"
+   ],
+   [
+    "Fruit",
+    "Subglobuleux, vert rougeâtre, pulpe blanche"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Péninsule de Basse-Californie, extrémité sud (district du Cap)",
+   "altitude": "10 à 200 m",
+   "milieu": "Collines proches de la mer, en désert de Sonora et régions subtropicales arides",
+   "points": [
+    [
+     -109.69,
+     23.06
+    ],
+    [
+     -109.9,
+     23.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Rustique jusqu’à −5 °C pour de courtes périodes si le sol est très sec.",
+   "hiver": "Pas de problème entre 5 et 15 °C avec beaucoup de lumière ; à tenir sec dès que la température baisse, en octobre, et tout l’hiver.",
+   "eau": "Arrosage modéré pendant la croissance, en laissant sécher complètement entre deux arrosages ; sujette à la pourriture.",
+   "sol": "Substrat cactus léger et bien drainé ; pot profond pour la grosse racine, rempotage tous les deux ans.",
+   "engrais": "Engrais liquide riche en potasse de temps en temps pendant la croissance.",
+   "expo": "Ombre légère quand elle est jeune, plein soleil ensuite ; le soleil fort la fait bronzer et favorise la production d’épines.",
+   "multi": "Boutures (laisser la base se cicatriser) ou semis à la surface du substrat, germination en 14 à 28 jours à 20 °C.",
+   "plus": [
+    "Système racinaire massif, tubéreux et profond, sujet à la pourriture."
+   ]
+  },
+  "synonymes": "Cereus sciurus K.Brandegee",
+  "classement": "Deux sous-espèces : sciurus et floresii (Backeb.) N.P.Taylor.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus sciurus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8681/Echinocereus_sciurus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "spinigemmatus",
+  "auteur": "A.B.Lau 1984",
+  "ex_genre": "",
+  "couleur": "#c393c9",
+  "badges": [
+   "Jalisco et Zacatecas",
+   "Fleur rose lilas"
+  ],
+  "resume": "Échinocérée cespiteuse en touffes lâches de 7 à 10 tiges, à épinage jaune. Ses fleurs en entonnoir, rose lilas à violet pâle, naissent près du sommet ; l’aire de l’espèce est très petite, dans les bassins des rivières Huaynamota et Balanos.",
+  "botanique": [
+   [
+    "Port",
+    "Tiges cylindriques, vertes, ramifiées à la base, jusqu’à 30 cm de haut et 4 à 7 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "10 à 14, un peu tuberculées"
+   ],
+   [
+    "Épines",
+    "Centrales 2 à 4, jaunâtres, dressées, 5 à 40 mm ; radiales 10 à 13, jaunâtres, fines, 3 à 23 mm"
+   ],
+   [
+    "Fleur",
+    "Subapicale, en entonnoir, 4 à 5 cm de long et 5 à 6 cm de large, rose lilas à violet pâle"
+   ],
+   [
+    "Fruit",
+    "En forme d’œuf, vert, très épineux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Jalisco et Zacatecas (Mexique), bassins des rivières Huaynamota et Balanos",
+   "altitude": "1 000 à 1 800 m",
+   "milieu": "Sols de lave avec humus, sur roches de conglomérat, en matorral xérophile",
+   "points": [
+    [
+     -104.3,
+     21.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Aime la chaleur (5 °C minimum conseillé en hiver) ; à sec, il supporte les gelées modérées fréquentes, au-dessus d’environ −7 °C.",
+   "hiver": "Sec en hiver, ou quand la nuit reste sous 10 °C.",
+   "eau": "Arrosage parcimonieux ; très sensible à l’excès d’eau, surtout après rempotage ; arroser moins si le pot est grand.",
+   "sol": "Mélange minéral sablo-gravillonneux, très drainant.",
+   "engrais": "Une fois pendant la saison de croissance, engrais cactus riche en potasse et pauvre en azote, à demi-dose.",
+   "expo": "Plein soleil ou lumière vive ; supporte la mi-ombre légère, mais pousse mal sans beaucoup de lumière.",
+   "multi": "Semis au printemps en terreau sablonneux bien drainé, sous verre et brumisation pendant plusieurs semaines ; boutures possibles.",
+   "plus": [
+    "Croissance lente ; exige une très bonne ventilation et une atmosphère très sèche."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Position discutée : rapprochée d’E. sciurus et d’E. bristolii par certains auteurs, plus souvent aujourd’hui du groupe d’E. subinermis.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus spinigemmatus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/31116/Echinocereus_spinigemmatus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Echinocereus",
+  "nom": "viridiflorus",
+  "auteur": "Engelm. 1848",
+  "ex_genre": "",
+  "couleur": "#b9c96a",
+  "badges": [
+   "États-Unis et nord du Mexique",
+   "Fleur verdâtre"
+  ],
+  "resume": "Échinocérée la plus septentrionale du genre, qui pousse dans les prairies des Grandes Plaines jusqu’aux montagnes du Nouveau-Mexique. Ses petites fleurs verdâtres dégagent un parfum de citron fort.",
+  "botanique": [
+   [
+    "Port",
+    "Complexe de nombreux taxons, différant par la couleur des fleurs et des épines, le nombre et l’épaisseur des épines centrales, et le parfum"
+   ],
+   [
+    "Fleur",
+    "Petites, verdâtres, à parfum de citron fort"
+   ],
+   [
+    "Épines",
+    "Nombre et épaisseur des épines centrales variables selon les taxons"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis (Kansas, Nouveau-Mexique, Oklahoma, Dakota du Sud, Texas, Wyoming, Colorado) et nord du Mexique (Chihuahua, Coahuila)",
+   "altitude": "900 à 2 700 m",
+   "milieu": "Prairies, parcs de montagne et boisements à pins pignons et genévriers, sur sols graveleux",
+   "points": [
+    [
+     -105.6,
+     36.4
+    ],
+    [
+     -103.0,
+     36.95
+    ],
+    [
+     -105.5,
+     40.6
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très résistant au froid, jusqu’à −20 °C ou moins pour de courtes périodes.",
+   "hiver": "Repos hivernal frais et sec, nécessaire pour une floraison régulière.",
+   "eau": "Sensible à l’excès d’eau et à la pourriture ; drainage nécessaire.",
+   "expo": "Plein soleil.",
+   "multi": "Semis ou boutures (si disponibles).",
+   "plus": [
+    "Pousse sans problème en culture, à condition d’un repos hivernal suffisant."
+   ]
+  },
+  "synonymes": "Cereus viridiflorus (Engelm.) Engelm.",
+  "classement": "Complexe très variable regroupant de nombreux taxons. Sous-espèces chloranthus, correllii, cylindricus et davisii ; chloranthus est souvent considéré comme une espèce à part.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Echinocereus viridiflorus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11071/Echinocereus_viridiflorus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
