@@ -529,7 +529,7 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
                     <div style={{ display: "flex", flexDirection: "column", gap: etroit ? 14 : 22, minWidth: 0 }}>
                         {bloc("Botanique", <>{rub(f.botanique.map(([k, v]) => [k, v] as [string, string]))}{f.formes && <p style={{ fontSize: 13, lineHeight: 1.55, opacity: 0.8, margin: "10px 0 0" }}>{f.formes}</p>}</>)}
                         {bloc("Culture", <>
-                        {(c.plus || []).map((x) => <p key={x} style={{ margin: "0 0 8px", fontWeight: 500, fontSize: 15 }}>{x}</p>)}
+                        {(Array.isArray(c.plus) ? c.plus : c.plus ? [String(c.plus)] : []).map((x: string) => <p key={x} style={{ margin: "0 0 8px", fontWeight: 500, fontSize: 15 }}>{x}</p>)}
                         {rub([["Exposition", c.expo || CG.expo, !!c.expo], ["Arrosage", c.eau || CG.eau, !!c.eau], ["Hiver", c.hiver || CG.hiver, !!c.hiver], ["Substrat", c.sol || CG.sol, !!c.sol], ["Engrais", c.engrais || CG.engrais, !!c.engrais], ["Multiplication", c.multi || CG.multi, !!c.multi], ["Froid", c.froid]])}
                     </>)}
                         {!uneCol && sources(f.sources)}
@@ -641,7 +641,7 @@ function EditeurFiche({ genre, nom, ex, f, photo, encre, vert, etroit, onFin }: 
         auteur: f?.auteur || "", ex_genre: f?.ex_genre || ex || "", badges: (f?.badges || []).join(", "), resume: f?.resume || "",
         botanique: (f?.botanique || []).map(([k, x]) => `${k} : ${x}`).join("\n"), formes: f?.formes || "",
         rep_texte: r0.texte || "", altitude: r0.altitude || "", milieu: r0.milieu || "",
-        expo: c0.expo || "", eau: c0.eau || "", hiver: c0.hiver || "", sol: c0.sol || "", engrais: c0.engrais || "", multi: c0.multi || "", froid: c0.froid || "", plus: (c0.plus || []).join("\n"),
+        expo: c0.expo || "", eau: c0.eau || "", hiver: c0.hiver || "", sol: c0.sol || "", engrais: c0.engrais || "", multi: c0.multi || "", froid: c0.froid || "", plus: (Array.isArray(c0.plus) ? c0.plus : c0.plus ? [String(c0.plus)] : []).join("\n"),
         synonymes: f?.synonymes || "", classement: f?.classement || "", sources: (f?.sources || []).map((x) => (x.u ? `${x.t} | ${x.u}` : x.t)).join("\n"),
     }))
     const [courte, setCourte] = React.useState(!!f?.courte), [publie, setPublie] = React.useState(f ? f.publie : true)
