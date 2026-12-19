@@ -91,5 +91,86 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Maihuenia",
+  "nom": "patagonica",
+  "auteur": "(Phil.) Speg. 1919",
+  "ex_genre": "",
+  "couleur": "#ece1f0",
+  "badges": [
+   "Argentine et Chili",
+   "Coussin épineux"
+  ],
+  "resume": "Cactus en coussin très épineux de la Patagonie, qui vit dans des milieux secs, exposés et venteux. Il se cultive aussi bien en extérieur qu'en serre froide.",
+  "botanique": [
+   [
+    "Port",
+    "Coussin bas à fortement bombé, très épineux, 20 à 40 (–100) cm de haut et un à plusieurs mètres de large"
+   ],
+   [
+    "Tiges",
+    "Lâches, non segmentées, allongées jusqu'à 40 cm, 1 à 2 cm de diamètre, très ramifiées ; rameaux courts en bouton ou cylindriques"
+   ],
+   [
+    "Épines",
+    "Faibles, peu piquantes, surtout blanches ; une centrale rigide de 3 à 7,5 cm ; 2 latérales (rarement 1 ou aucune), de 2 à 8 mm"
+   ],
+   [
+    "Fleur",
+    "En cloche, de 28 à 55 mm de diamètre, portée au bout des courts rameaux ; blanche, rose pâle ou rose bleuté, parfois rouge ; janvier et février dans l'habitat"
+   ],
+   [
+    "Fruit",
+    "Oblong, sub-globuleux ou en massue, 20 à 40 mm, jaune-vert en été"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (Chubut, Mendoza, Neuquén, Río Negro, La Pampa, Santa Cruz) et Chili (Chile Chico, Aisén)",
+   "altitude": "Moins de 1 500 m, le plus souvent de 0 à 600 m",
+   "milieu": "Lieux secs et exposés de semi-désert, plaines rocheuses, steppes arides et régions subalpines, sur sols grossiers souvent volcaniques",
+   "points": [
+    [
+     -71.73,
+     -46.54
+    ],
+    [
+     -68.06,
+     -38.95
+    ],
+    [
+     -68.84,
+     -32.89
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte très bien le froid ; des températures d'environ −10 °C n'ont causé aucun dommage.",
+   "hiver": "Idéal en alpinum ou en pleine terre surélevée dans une serre froide, bien ventilée toute l'année ; en pot, la protéger de l'humidité en hiver.",
+   "eau": "En extérieur, arrosage seulement de temps en temps ; en pot ou en serre, arrosage abondant en été.",
+   "expo": "Au moins quelques heures de soleil direct.",
+   "engrais": "Pendant la saison de croissance, engrais riche en potassium et phosphore, pauvre en azote.",
+   "plus": [
+    "Ne pas la garder chaude en été, car elle vient de hautes altitudes.",
+    "Au printemps, traiter préventivement les maladies fongiques avec un fongicide systémique.",
+    "Rempotage tous les deux à trois ans ; elle peut aussi être fixée sans terre sur un toit, comme les joubarbes."
+   ]
+  },
+  "synonymes": "Opuntia patagonica Phil.",
+  "classement": "Espèce distincte de Maihuenia poeppigii, qui vit dans des zones plus humides.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Maihuenia patagonica",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/30848/Maihuenia_patagonica"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

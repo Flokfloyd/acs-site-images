@@ -9,7 +9,7 @@
    "Peyote",
    "Sans épines"
   ],
-  "resume": "Petit cactus globuleux aplati, vert glauque, sans épines, dont les aréoles portent des touffes de poils laineux. Il vit dans les matorrals désertiques du nord du Mexique et du sud du Texas.",
+  "resume": "Petit cactus globuleux aplati, vert glauque, sans épines, dont les aréoles portent des touffes de poils laineux. Il vit dans les matorrals désertiques du nord du Mexique et du sud du Texas, souvent sur ou près des collines calcaires.",
   "botanique": [
    [
     "Port",
@@ -69,15 +69,15 @@
    ]
   },
   "culture": {
-   "froid": "Zones USDA 10a à 11b.",
+   "froid": "Zones USDA 10a à 11b selon World of Succulents.",
    "expo": "Plein soleil en été.",
    "eau": "Arrosages abondants en été par forte chaleur, en laissant le substrat sécher complètement entre deux arrosages.",
    "sol": "Substrat minéral à drainage rapide, environ deux tiers de sable.",
    "engrais": "Deux apports par an ; un excès provoque fissures et éclatements.",
    "hiver": "Tolère les basses températures mais n’a pas besoin de repos froid pour fleurir."
   },
-  "synonymes": "Echinocactus williamsii ; Lophophora lewinii ; Lophophora echinata ; Lophophora jourdaniana ; L. fricii",
-  "classement": "UICN : Vulnérable (VU) ; espèce classée en danger au Texas en raison de la surexploitation. Croissance très lente dans la nature ; en culture, floraison possible en moins de trois ans depuis le semis, et le greffage accélère la croissance.",
+  "synonymes": "Echinocactus williamsii ; Lophophora lewinii ; Lophophora echinata ; Lophophora jourdaniana ; L. fricii (selon Wikipedia)",
+  "classement": "UICN : Vulnérable (VU) selon Wikipedia ; espèce classée en danger au Texas en raison de la surexploitation. Croissance très lente dans la nature ; en culture, floraison possible en moins de trois ans depuis le semis, et le greffage accélère la croissance (Wikipedia).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -106,7 +106,7 @@
    "Faux peyotl",
    "Querétaro"
   ],
-  "resume": "Lophophora jaune-vert, mou, quasi dépourvu de côtes, à large racine tubérisée. Endémique d’une toute petite zone du Querétaro.",
+  "resume": "Lophophora jaune-vert, mou, quasi dépourvu de côtes, à large racine tubérisée. Endémique d’une toute petite zone du Querétaro, il est classé Vulnérable en raison de sa faible population et du prélèvement illégal.",
   "botanique": [
    [
     "Port",
@@ -154,16 +154,16 @@
    ]
   },
   "culture": {
-   "froid": "Zones USDA 9b à 11b (environ −3,9 °C).",
+   "froid": "Zones USDA 9b à 11b (environ −3,9 °C) selon World of Succulents.",
    "sol": "Substrat minéral à drainage rapide, environ deux tiers de sable.",
    "eau": "Abondante en été par forte chaleur, en laissant sécher complètement entre les arrosages.",
    "expo": "Plein soleil.",
    "plus": [
-    "Floraison libre en culture, sans repos froid nécessaire."
+    "Floraison libre en culture, sans repos froid nécessaire (World of Succulents)."
    ]
   },
-  "synonymes": "Lophophora echinata var. diffusa Croizat ; Lophophora williamsii var. diffusa ; Lophophora viridescens. Lophophora koehresii est traité comme espèce distincte ; certains auteurs le considèrent comme synonyme.",
-  "classement": "UICN : Vulnérable (VU) – aire très restreinte, moins de 3 000 individus, collecte illégale. « False peyote » est le nom anglais.",
+  "synonymes": "Lophophora echinata var. diffusa Croizat ; Lophophora williamsii var. diffusa ; Lophophora viridescens ; Lophophora koehresii (selon Wikipedia ; Lodé conserve L. koehresii comme espèce distincte)",
+  "classement": "UICN : Vulnérable (VU) – aire très restreinte, moins de 3 000 individus, collecte illégale (Wikipedia). « False peyote » est le nom anglais donné par Wikipedia et World of Succulents.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -176,6 +176,159 @@
    {
     "t": "World of Succulents – Lophophora diffusa",
     "u": "https://worldofsucculents.com/lophophora-diffusa-false-peyote/"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lophophora",
+  "nom": "fricii",
+  "auteur": "Habermann 1974",
+  "ex_genre": "",
+  "couleur": "#e07aa0",
+  "badges": [
+   "Coahuila (Mexique)",
+   "Fleur rose"
+  ],
+  "resume": "Cactus géophyte aplati, sans épines, dont seul le sommet de la tige affleure du sol. Il forme au fil du temps de grandes touffes de plusieurs têtes.",
+  "botanique": [
+   [
+    "Port",
+    "Sans épines, gris-vert pâle à vert-jaune, le plus souvent sans côtes ni sillons nets ; racine pivotante ; touffes pouvant atteindre 40 cm de large"
+   ],
+   [
+    "Côtes",
+    "5 à 13 (parfois jusqu'à 21) ; tubercules rarement saillants, mais larges et plats"
+   ],
+   [
+    "Aréoles",
+    "Touffes de poils, souvent étalées inégalement sur les tubercules"
+   ],
+   [
+    "Fleur",
+    "Rose pâle à foncé (rarement blanc rosé), plus de 4 cm de diamètre ; la description indique un rouge carmin, mais la couleur peut être bien plus claire dans la nature"
+   ],
+   [
+    "Graine",
+    "Ovale, 1,5 mm sur 1,2 mm ; hile comprimé en V ; testa noir, à tubercules grossiers"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : région de Viesca, dans l'État du Coahuila, autour d'une lagune",
+   "altitude": "",
+   "milieu": "Plaines à broussailles xérophiles, mesquites et agaves, et pentes calcaires et sommets de montagnes",
+   "points": [
+    [
+     -102.78,
+     25.35
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte environ −7 °C pendant une courte période.",
+   "hiver": "Complètement au sec et au frais en hiver (une serre non chauffée serait idéale), ou quand les nuits restent sous 10 °C ; bonne ventilation.",
+   "eau": "Arrosages plutôt espacés pour garder la plante compacte ; elle se rétracte dans le sol entre deux arrosages, ce qui est normal. Elle craque ou pourrit si elle est trop arrosée.",
+   "sol": "Substrat très minéral et très drainant, car la racine pivotante pourrit facilement.",
+   "expo": "Mi-ombre à soleil partiel.",
+   "multi": "Semis au printemps en substrat stérile pour cactus, sous dôme humide, à l'ombre à 50–75 % et à températures alternées ; levée en 7 à 21 jours ; repiquage à 5–10 mm de diamètre.",
+   "plus": [
+    "Croissance lente.",
+    "Paillis de fin gravier de quartz (1–2 mm) : il tient les plantules droites, limite les algues et régule l'humidité."
+   ]
+  },
+  "synonymes": "Anhalonium floro rosea Frič ; Peyotl zacatensis (Haberm.) Sotom., Arred. & Mart.Mend.",
+  "classement": "Espèce distincte de Lophophora williamsii et de L. diffusa ; pour certains auteurs, variété de Lophophora williamsii (Lophophora williamsii var. fricii (Haberm.) Grym).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Lophophora fricii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1752/Lophophora_fricii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Lophophora",
+  "nom": "koehresii",
+  "auteur": "(Říha) Bohata, Myšák & Šnicer 2005",
+  "ex_genre": "",
+  "couleur": "#f0c4cf",
+  "badges": [
+   "Mexique central",
+   "Fleur rose pâle"
+  ],
+  "resume": "Lophophora globuleux et sans épines, probablement le plus petit du genre, reconnaissable à son corps vert foncé.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux, sans épines, 6 à 10 (–12) cm de diamètre ; côtes nettement en relief ; corps le plus foncé du genre"
+   ],
+   [
+    "Racine",
+    "Énorme racine pivotante tubéreuse, bien plus volumineuse que la tige aérienne"
+   ],
+   [
+    "Fleur",
+    "Rose à crème, avec une nervure médiane rose plus foncé ou brunâtre, plus de 3 cm de diamètre ; pétales très fins ; auto-stérile, la pollinisation croisée est nécessaire"
+   ],
+   [
+    "Fruit",
+    "Blanc crème, souvent rose en mûrissant, avec plus de 20 graines"
+   ],
+   [
+    "Graine",
+    "Hile ouvert et presque circulaire ; testa réticulé, non tuberculé"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique central : bordure de la ville de Querétaro, bassin entre le Río Verde (San Luis Potosí) et Tula (Tamaulipas)",
+   "altitude": "Environ 1 050 m",
+   "milieu": "Fonds de lacs peu profonds, sédiments alluviaux meubles d'un bassin sans exutoire ; recouvert d'eau pendant plusieurs jours à plusieurs semaines en saison des pluies, enfoui pendant la saison sèche",
+   "points": [
+    [
+     -100.39,
+     20.59
+    ],
+    [
+     -99.99,
+     21.93
+    ],
+    [
+     -99.72,
+     22.96
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très résistante aux intempéries ; probablement la plus rustique du groupe diffusa.",
+   "hiver": "Sec et frais en hiver, ce qui favorise la floraison ; bonne ventilation.",
+   "eau": "Arrosages plutôt espacés ; la plante se rétracte dans le sol entre deux arrosages, ce qui est normal ; elle craque ou pourrit si elle est trop arrosée.",
+   "sol": "Substrat très minéral et très drainant, dans un pot étroit et profond pour la racine pivotante.",
+   "expo": "Mi-ombre en été, plein soleil le reste de l'année.",
+   "multi": "Semis au printemps en substrat stérile pour cactus, sous dôme humide et à l'ombre à 50–75 % ; levée en 7 à 21 jours. En culture, forme des rejets une fois la plante large de 5 à 6 cm.",
+   "plus": [
+    "Croissance lente ; taille réduite, qui permet de la garder longtemps sur un rebord de fenêtre sans prendre de place."
+   ]
+  },
+  "synonymes": "Lophophora diffusa var. koehresii Říha ; Lophophora viridescens (Halda) Halda",
+  "classement": "Espèce à part entière ; pour certains auteurs, variété de Lophophora diffusa (Lophophora diffusa var. koehresii Říha).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Lophophora koehresii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1759/Lophophora_koehresii"
    }
   ],
   "courte": false,

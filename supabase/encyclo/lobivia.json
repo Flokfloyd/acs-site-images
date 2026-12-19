@@ -670,5 +670,81 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Lobivia",
+  "nom": "wrightiana",
+  "auteur": "Backeb. 1937",
+  "ex_genre": "",
+  "couleur": "#d9a6d6",
+  "badges": [
+   "Pérou central",
+   "Fleur lilas à rose"
+  ],
+  "resume": "Petit cactus globuleux, le plus souvent solitaire, originaire des montagnes du centre du Pérou. C'est l'un des plus populaires, des plus rustiques et des plus beaux parmi les petits cactus globuleux de ce groupe.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire ou rarement en touffes, globuleux aplati à plus ou moins claviforme ou court-cylindrique, vert cendré à vert gris foncé ; jusqu'à 7 cm de haut pour 5 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "(13–)16 à 17(–19), légèrement spiralées, basses, peu tuberculées ; aréoles blanches"
+   ],
+   [
+    "Épines centrales",
+    "Bien visibles, érigées, recourbées voire presque crochues ; le plus souvent 4 à 6 cm, parfois jusqu'à 18 cm"
+   ],
+   [
+    "Épines radiales",
+    "Fines, en nombre et longueur variables"
+   ],
+   [
+    "Fleur",
+    "Latérale, 4 cm de diamètre et 4 à 5 cm de haut (ou plus), lilas pâle à rose vif, à gorge souvent plus claire ; étamines courtes, appliquées ; tube long et étroit"
+   ],
+   [
+    "Racine",
+    "Grosse racine tubéreuse en forme de navet"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Pérou central : région de Huancavelica",
+   "altitude": "",
+   "milieu": "Montagnes et hautes montagnes",
+   "points": [
+    [
+     -74.97,
+     -12.79
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Protection légère contre le gel requise ; minimum de 5 °C pour une culture sûre, mais résiste à −5 °C ou moins.",
+   "hiver": "À garder sous 7 °C en hiver pour bien fleurir au printemps ; presque sans arrosage en hiver, voire aucun.",
+   "eau": "Arrosages réguliers du printemps à l'automne, sans reprendre tant que le substrat n'est pas sec.",
+   "sol": "Très poreux et bien drainé.",
+   "expo": "Lumière vive, à protéger du soleil fort de midi. À l'ombre le corps reste vert ; en plein soleil il fonce et devient rouge-brun. Peut brûler s'il passe trop vite de l'ombre au plein soleil.",
+   "multi": "Semis ; rejets à la base, à laisser en touffe ou à détacher quand ils atteignent le tiers de la taille du parent.",
+   "plus": [
+    "Bon cactus pour débuter, résistant ; il se couvre parfois de fleurs même lorsqu'il est négligé sur un rebord sec."
+   ]
+  },
+  "synonymes": "Echinopsis wrightiana (Backeb.) G.D.Rowley ; Neolobivia wrightiana (Backeb.) Y.Itô ; Lobivia backebergii var. wrightiana (Backeb.) Rausch",
+  "classement": "Espèce distincte de Lobivia backebergii ; pour certains auteurs, sous-espèce d'Echinopsis backebergii (Echinopsis backebergii subsp. wrightiana).",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Lobivia wrightiana",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/22812/Lobivia_wrightiana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

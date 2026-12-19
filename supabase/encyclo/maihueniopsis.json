@@ -1,0 +1,244 @@
+[
+ {
+  "genre": "Maihueniopsis",
+  "nom": "clavarioides",
+  "auteur": "(Pfeiff.) E.F.Anderson 1999",
+  "ex_genre": "",
+  "couleur": "#c4c27a",
+  "badges": [
+   "Argentine (Mendoza, San Juan)",
+   "Géophyte"
+  ],
+  "resume": "Petit cactus géophyte de haute altitude, dont seule la partie haute des tiges affleure du sol. Il est difficile à repérer dans la nature, tant il se confond avec les pierres ; ses fleurs apparaissent par intermittence en été.",
+  "botanique": [
+   [
+    "Port",
+    "Géophyte en petites touffes ; tiges souterraines gris-brun, coniques ou en massue, issues de grosses racines renflées"
+   ],
+   [
+    "Tiges",
+    "Courtes, 2 à 3 (–4) cm de haut et 1,5 cm de diamètre, cylindriques à obconiques, fragiles ; sommet parfois aplati-tronqué"
+   ],
+   [
+    "Épines",
+    "4 à 10, blanches, pectinées et aplaties contre la surface ; aréoles minuscules, nombreuses vers le sommet, sans glochides"
+   ],
+   [
+    "Fleur",
+    "Latérale, vert jaunâtre à vert olive, environ 4 cm de long ; sépales rougeâtres ; pétales brun clair"
+   ],
+   [
+    "Fruit",
+    "Ellipsoïde à en poire, sec, s'ouvrant irrégulièrement, 1,5 cm, à une graine"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : provinces de Mendoza et San Juan",
+   "altitude": "2 000 à 3 000 m",
+   "milieu": "Steppes d'altitude et matorral en climat extrêmement aride, sur pierres et sables, parmi des arbustes ou herbes épars",
+   "points": [
+    [
+     -68.84,
+     -32.89
+    ],
+    [
+     -68.54,
+     -31.54
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte un léger gel, −5 °C (jusqu'à −10 °C).",
+   "hiver": "Repos sec dans un endroit frais ; sans cette période fraîche, peu de boutons.",
+   "eau": "Besoin d'eau pendant la végétation, mais sensible à l'excès d'eau.",
+   "sol": "Pot profond (racine pivotante charnue) et substrat minéral très drainant, bien aéré.",
+   "expo": "Bon ensoleillement.",
+   "multi": "Surtout par boutures et greffage ; les plantes greffées poussent vite. Sur racines propres, elle pousse beaucoup plus lentement et met plusieurs années à fleurir."
+  },
+  "synonymes": "Opuntia clavarioides Pfeiff. ; Puna clavarioides (Pfeiff.) R.Kiesling ; Tephrocactus clavarioides (Pfeiff.) G.D.Rowley ; Cylindropuntia clavarioides (Otto ex Pfeiff.) F.M.Knuth",
+  "classement": "Pour certains auteurs, elle relève du genre Puna (Puna clavarioides), dont elle est l'espèce-type.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Maihueniopsis clavarioides",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8/Maihueniopsis_clavarioides"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Maihueniopsis",
+  "nom": "darwinii",
+  "auteur": "(Henslow) F.Ritter 1980",
+  "ex_genre": "",
+  "couleur": "#e0a33a",
+  "badges": [
+   "Patagonie",
+   "Fleur jaune-orangé"
+  ],
+  "resume": "Cactus en tapis ou en bas coussins très épineux de Patagonie, aux tiges ovoïdes olive qui se détachent et s'enracinent facilement. Il est bien adapté au climat froid.",
+  "botanique": [
+   [
+    "Port",
+    "Tapis ou bas coussins jusqu'à 10 cm de diamètre et de hauteur ; racine tubéreuse à pivot de plus de 30 cm"
+   ],
+   [
+    "Tiges",
+    "Ovoïdes, vert olive, jusqu'à 3 cm de diamètre, non tuberculées"
+   ],
+   [
+    "Épines",
+    "4 à 6, raides et très pointues, de 2,5 à 4 cm, présentes sur les aréoles supérieures ; à nervure centrale, aplaties sur les bords"
+   ],
+   [
+    "Fleur",
+    "Solitaire, plus grande que les articles, 2,5 à 6 cm de diamètre, jaune-orangé terne ; étamines irritables au contact"
+   ],
+   [
+    "Fruit",
+    "Charnu, 4 × 2,5 cm, jaune-orangé à maturité"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (province de Buenos Aires, Río Negro et Chubut) et Chili (seulement à Bahía Jara, Chile Chico, région XI d'Aysén)",
+   "altitude": "0 à 2 000 m",
+   "milieu": "Fourrés de monte et prairies patagoniennes sur sols rocheux, le plus souvent en plein soleil",
+   "points": [
+    [
+     -71.73,
+     -46.54
+    ],
+    [
+     -65.1,
+     -43.3
+    ],
+    [
+     -63.03,
+     -40.81
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte un gel léger, −5 °C (jusqu'à −10 °C ou moins).",
+   "hiver": "Repos frais et sec, sans quoi peu de boutons ; garder sec en hiver pour éviter la pourriture ; bonne aération.",
+   "eau": "Sensible à l'excès d'eau, mais besoin de suffisamment d'eau pendant la saison de croissance.",
+   "sol": "Pot profond et substrat minéral bien drainé ; plus vigoureuse en sol profond et limoneux, avec un apport d'eau pendant les périodes chaudes et sèches.",
+   "expo": "Plein soleil, mais protégé de la chaleur et du soleil excessifs en été.",
+   "multi": "Semis très difficiles ; mieux vaut des boutures enracinées. Le greffage est parfois utilisé, la plante s'enracinant mal sur ses propres racines.",
+   "plus": [
+    "Épines très dangereuses : manipuler avec précaution et tenir à l'écart des allées, des enfants et des animaux."
+   ]
+  },
+  "synonymes": "Opuntia darwinii Hensl. ; Tephrocactus darwinii (Hensl.) Backeb.",
+  "classement": "Maihueniopsis hickenii et M. platyacantha sont distingués comme espèces à part ; pour certains auteurs, hickenii est une variété de M. darwinii.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Maihueniopsis darwinii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20943/Maihueniopsis_darwinii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Maihueniopsis",
+  "nom": "glomerata",
+  "auteur": "(Haw.) R.Kiesling 1984",
+  "ex_genre": "",
+  "couleur": "#f2e48a",
+  "badges": [
+   "Andes (Argentine, Bolivie, Chili)",
+   "Fleur jaune clair"
+  ],
+  "resume": "Petit cactus formant des coussins bas et hémisphériques, qui se multiplie en détachant des segments enracinés. Il pousse dans la puna, entre 500 et 4 000 m d'altitude.",
+  "botanique": [
+   [
+    "Port",
+    "Touffes basses, étalées, hémisphériques, à articles solides"
+   ],
+   [
+    "Articles",
+    "Globuleux à ovoïdes, pointus, 2 à 4 (–5) cm de long, souvent plus petits en culture, gris-brun terne, à peine tuberculés"
+   ],
+   [
+    "Épines",
+    "Souvent absentes ; quand elles existent, 1 à 4 ; principales 1 à 2, longues, parfois jusqu'à 10 cm, faibles, étroitement aplaties, minces et papyracées, à peine piquantes ; secondaires 0 à 2, en soies"
+   ],
+   [
+    "Fleur",
+    "Jaune clair, jusqu'à 5 cm de long"
+   ],
+   [
+    "Fruit",
+    "Globuleux, sans épines, 1 à 1,5 cm, vert puis jaune et sec à maturité ; le plus gros contient jusqu'à 100 graines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : de Catamarca à Mendoza, en passant par La Rioja et San Juan ; sud de la Bolivie ; Chili, au nord-est de La Serena (région de Coquimbo)",
+   "altitude": "500 à 4 000 m",
+   "milieu": "Puna, sur plaines sableuses ou argileuses et collines pierreuses",
+   "points": [
+    [
+     -65.78,
+     -28.47
+    ],
+    [
+     -66.86,
+     -29.41
+    ],
+    [
+     -68.54,
+     -31.54
+    ],
+    [
+     -68.84,
+     -32.89
+    ],
+    [
+     -70.9,
+     -29.7
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Très rustique : des températures d'environ −10 °C n'ont fait aucun mal ; un paillis protège la plante lorsqu'il n'y a pas de neige pendant les grands froids.",
+   "eau": "En extérieur, arrosage seulement de temps en temps ; en pot ou en serre, arrosage abondant en été, sans la laisser trop sèche.",
+   "sol": "Terre de jardin graveleuse, non rocailleuse ; en pot, substrat pour cactus additionné de perlite ou de pierre ponce, dans un pot profond.",
+   "expo": "Plein soleil indispensable, sinon la plante prend une forme atypique ; en plein soleil, floraison abondante au printemps et en été.",
+   "engrais": "Pendant la saison de croissance, engrais riche en potassium et phosphore, pauvre en azote.",
+   "multi": "Se multiplie par graines et par détachement de segments qui s'enracinent facilement.",
+   "plus": [
+    "Croissance très lente ; rempotage tous les deux à trois ans.",
+    "Au printemps, traitement préventif contre les maladies fongiques ; ne pas la garder chaude en été, car elle vient de haute montagne."
+   ]
+  },
+  "synonymes": "Opuntia glomerata Haw. ; Tephrocactus glomeratus (Haw.) Speg.",
+  "classement": "Plusieurs taxons chiliens voisins (dont M. camachoi, M. domeykoensis, M. grandiflora et M. reicheana) sont distingués comme espèces à part ; pour certains auteurs, ils relèvent de M. glomerata.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Maihueniopsis glomerata",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/7342/Maihueniopsis_glomerata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
