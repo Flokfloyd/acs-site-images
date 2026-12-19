@@ -358,6 +358,21 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
     const especesTriees = React.useMemo(() => (qEsp.trim() ? [...especes].sort((a, b) => triQ(sansAccent(qEsp.trim()))(a.nom, b.nom)) : especes), [especes, qEsp])
     const choisie = esp ? especes.find((x) => sansAccent(x.nom) === sansAccent(epithete(esp))) : null
     const nomComplet = choisie ? `${genre} ${choisie.nom}` : null
+    // espèce sans fiche : une fiche existe peut-être sous un autre nom dont celui-ci est synonyme (ou l'inverse)
+    const [autreNom, setAutreNom] = React.useState<{ pour: string; genre: string; nom: string } | null>(null)
+    React.useEffect(() => {
+        if (!nomComplet || choisie?.f) return
+        const c = sb(); if (!c) return
+        let fini = false
+        const ep = nomComplet.split(" ")[1] || ""
+        c.from("fiches_especes").select("genre,nom,synonymes").eq("publie", true).ilike("synonymes", `%${ep}%`).limit(20).then(({ data }: any) => {
+            if (fini) return
+            const hit = (data || []).find((x: any) => nomsSynonymes(x.synonymes, x.genre).some((n) => sansAccent(n) === sansAccent(nomComplet)) && `${x.genre} ${x.nom}` !== nomComplet)
+            setAutreNom(hit ? { pour: nomComplet, genre: hit.genre, nom: hit.nom } : null)
+        })
+        return () => { fini = true }
+    }, [nomComplet, choisie?.f])
+    const renvoi = autreNom && autreNom.pour === nomComplet ? autreNom : null
     const exclus = choisie?.f?.photos_exclues || []
     const inat = useInatEspece(nomComplet, exclus, nomsSynonymes(choisie?.f?.synonymes, genre))
     // « Ajouter à ma collection » : crée la plante dans la collection de l'adhérent (à compléter ensuite dans « Ma collection »)
@@ -489,6 +504,10 @@ export default function Encyclopedie({ donnees, outils, genreInitial, especeInit
         if (!f || f.courte) {
             ficheVue = <>
                 {entete}
+                {renvoi && !f ? <div style={{ margin: "18px 0 0", padding: "12px 16px", border: `1px solid ${vert}`, fontSize: 15, lineHeight: 1.55, display: "flex", flexWrap: "wrap", gap: "8px 16px", alignItems: "center", justifyContent: "space-between" }}>
+                    <span>Ce nom est un synonyme : la fiche est rédigée sous <i>{renvoi.genre} {renvoi.nom}</i>.</span>
+                    <button onClick={() => { setGenre(renvoi.genre); setEsp(renvoi.nom); haut.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }) }} style={{ all: "unset", cursor: "pointer", fontSize: 13.5, fontWeight: 600, padding: "7px 12px", background: vert, color: fondFiche }}>Voir la fiche</button>
+                </div> : null}
                 {resume(f?.resume || "Fiche détaillée à venir. En attendant, la photo et la carte viennent des observations publiées sur iNaturalist.")}
                 <div style={grille2}>
                     {bloc("Répartition", <>{photo}{f?.repartition?.texte && <p style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.45, margin: "0 0 10px" }}>{f.repartition.texte}</p>}{carte}{obs.length ? <p style={{ fontSize: 12, opacity: 0.6, margin: "6px 0 0" }}>Points clairs : {obs.length} observations iNaturalist dans la nature.</p> : null}</>)}
