@@ -94,13 +94,21 @@ function useBandeau(actif: boolean) {
         const c = sb(); if (!c) return
         let fini = false
         ;(async () => {
-            const { data } = await c.from("fiches_especes").select("genre,nom").eq("publie", true).limit(2000)
+            const { data } = await c.from("fiches_especes").select("genre,nom,photo,photos_exclues").eq("publie", true).limit(2000)
             const l = ((data || []) as any[]).filter((x) => !/subsp\.|var\./.test(x.nom))
             for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]] }
             const r: Vignette[] = []
             const stock = await chargerStock()
             // un seul par genre, pour varier ; ordre tiré au sort à chaque visite
-            for (const x of l) { const ph = stock[`${x.genre} ${x.nom}`]; if (r.length < 5 && ph && !r.some((v) => v.genre === x.genre)) r.push({ genre: x.genre, nom: x.nom, photo: ph.u, credit: ph.c }) }
+            // même photo que la fiche : celle choisie dans la fiche, sinon celle du stock si elle n'a pas été écartée
+            const ex = (x: any): string[] => x.photos_exclues || []
+            for (const x of l) {
+                if (r.length >= 5 || r.some((v) => v.genre === x.genre)) continue
+                const pf = x.photo?.url && !ex(x).includes(idPhoto(x.photo.url) || x.photo.url) ? x.photo : null
+                const ph = stock[`${x.genre} ${x.nom}`]
+                if (pf) r.push({ genre: x.genre, nom: x.nom, photo: pf.url, credit: pf.credit || "" })
+                else if (ph && !ex(x).includes(idPhoto(ph.u))) r.push({ genre: x.genre, nom: x.nom, photo: ph.u, credit: ph.c })
+            }
             for (const x of l.slice(0, 20)) {
                 if (r.some((v) => v.genre === x.genre)) continue
                 if (r.length >= 5 || fini) break
@@ -109,7 +117,7 @@ function useBandeau(actif: boolean) {
                     const q = await (await fetch(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(nom)}&per_page=5`)).json()
                     const tx = (q.results || []).find((t: any) => sansAccent(t.name) === sansAccent(nom))
                     if (!tx) continue
-                    const ph = await photoLibre(tx)
+                    const ph = await photoLibre(tx, undefined, ex(x))
                     if (!ph?.license_code || !ph?.medium_url) continue
                     r.push({ genre: x.genre, nom: x.nom, photo: ph.medium_url, credit: ph.attribution || "" })
                 } catch (e) {}
