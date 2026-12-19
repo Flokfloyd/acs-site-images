@@ -1332,7 +1332,7 @@ const NOM_CAT: Record<Cat, string> = { Cactées: "Cactées", Mésembs: "Mésembs
 const sansAccent = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
 const rangQ = (nom: string, q: string) => { const n = sansAccent(nom); return n.startsWith(q) ? 0 : n.split(/[\s-]+/).some((m) => m.startsWith(q)) ? 1 : 2 }
 
-type Infos = { id: number; photo?: string; credit?: string; obs: number; pts: [number, number][]; nomFr?: string } | "erreur" | "absent" | undefined
+type Infos = { id: number; photo?: string; credit?: string; obs: number; pts: [number, number][]; nomFr?: string; sous?: string } | "erreur" | "absent" | undefined
 const cache = new Map<string, Infos>()
 
 function useInat(nom: string | null) {
@@ -1344,13 +1344,14 @@ function useInat(nom: string | null) {
         ;(async () => {
             try {
                 const t = await (await fetch(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(nom)}&rank=genus&per_page=10&locale=fr`)).json()
-                const tx = (t.results || []).find((r) => r.name === nom && r.iconic_taxon_name === "Plantae") 
+                // nom accepté, sinon un synonyme reconnu par iNaturalist (matched_term) : la photo et la carte sont alors celles du nom retenu là-bas
+                const tx = (t.results || []).find((r: any) => r.name === nom && r.iconic_taxon_name === "Plantae") || (t.results || []).find((r: any) => r.matched_term === nom && r.iconic_taxon_name === "Plantae")
                 if (!tx) { cache.set(nom, "absent"); if (!fini) maj((x) => x + 1); return }
                 const o = await (await fetch(`https://api.inaturalist.org/v1/observations?taxon_id=${tx.id}&quality_grade=research&captive=false&geo=true&per_page=200&order_by=votes`)).json()
                 const pts = (o.results || []).map((r) => r.geojson?.coordinates).filter(Boolean)
                 const nomFr = tx.preferred_common_name && sansAccent(tx.preferred_common_name) !== sansAccent(nom) ? tx.preferred_common_name : undefined
                 const sauvage = (o.results || []).map((r: any) => r.photos?.[0]).find((p: any) => p?.url && p.license_code)
-                cache.set(nom, { id: tx.id, photo: sauvage ? sauvage.url.replace("/square.", "/large.") : undefined, credit: sauvage ? sauvage.attribution : undefined, obs: tx.observations_count || 0, pts, nomFr })
+                cache.set(nom, { sous: tx.name !== nom ? tx.name : undefined, id: tx.id, photo: sauvage ? sauvage.url.replace("/square.", "/large.") : undefined, credit: sauvage ? sauvage.attribution : undefined, obs: tx.observations_count || 0, pts, nomFr })
             } catch (e) {
                 cache.set(nom, "erreur")
             }
@@ -1717,7 +1718,7 @@ export default function CarteMonde(props) {
                                 {infos.photo && (
                                     <figure style={{ margin: 0 }}>
                                         <img src={infos.photo} alt={g.n} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block", background: "var(--cb-rgba-29-22-18-0p06, rgba(29,22,18,0.06))" }} />
-                                        <figcaption style={{ fontSize: 11.5, opacity: 0.6, marginTop: 6, lineHeight: 1.4 }}>{infos.credit} — via iNaturalist</figcaption>
+                                        <figcaption style={{ fontSize: 11.5, opacity: 0.6, marginTop: 6, lineHeight: 1.4 }}>{infos.credit} — via iNaturalist{infos.sous && <> · sous le nom <i>{infos.sous}</i></>}</figcaption>
                                     </figure>
                                 )}
                                 <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 14, fontSize: 14, lineHeight: 1.5 }}>
