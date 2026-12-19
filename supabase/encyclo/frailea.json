@@ -177,5 +177,84 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Frailea",
+  "nom": "cataphracta",
+  "auteur": "(Dams) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f3e04b",
+  "badges": [
+   "Paraguay, Brésil",
+   "Fleur jaune soufre"
+  ],
+  "resume": "Très petit cactus déprimé, à côtes basses et tubercules marqués d’une tache pourpre-brun en croissant, qui vit en colonies denses à mi-ombre sous les graminées. Ses fleurs jaune soufre restent souvent fermées et produisent quand même des graines.",
+  "botanique": [
+   [
+    "Tige",
+    "Déprimée à globuleuse, 1 à 2 cm de diamètre (parfois 4), vert terne à brun foncé ou pourpre, profondément ombiliquée au sommet"
+   ],
+   [
+    "Côtes",
+    "10 à 15, basses et larges, à tubercules en croissant aplatis au-dessus"
+   ],
+   [
+    "Épines",
+    "Radiales 5 à 9, droites, 1 à 2 mm, appliquées, jaunâtres ou blanches ; centrales absentes"
+   ],
+   [
+    "Fleur",
+    "Jaune soufre, parfois plus grande que la plante (4 cm) ; cléistogame, elle s’ouvre rarement, surtout en pleine chaleur"
+   ],
+   [
+    "Fruit",
+    "Sec, indéhiscent, fragile ; graines noires brillantes, jusqu’à 2 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Cordillères d’Altos Paraguay, Paraguay et Brésil",
+   "altitude": "",
+   "milieu": "Sols sablo-limoneux fins et perméables, souvent au bord de plaques de grès ; colonies denses, à mi-ombre sous les graminées",
+   "points": [
+    [
+     -57.2,
+     -25.25
+    ],
+    [
+     -57.6,
+     -25.3
+    ],
+    [
+     -57.9,
+     -21.7
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Minimum de 5 à 10 °C ; quelques degrés sous zéro sont tolérés si la plante est sèche.",
+   "hiver": "Sec dès octobre, entre 5 et 15 °C ; pourrit facilement en repos s’il est humide.",
+   "expo": "De la mi-ombre au plein soleil ; à l’ombre légère, la couleur est plus riche et plus foncée. À l’ombre, la plante croît plus vite mais perd sa forme aplatie et sa couleur foncée.",
+   "eau": "Parcimonieux de mars à octobre, seulement quand le terrain environnant est sec.",
+   "sol": "Substrat minéral très perméable, peu de matière organique ; un compost trop riche l’allonge.",
+   "engrais": "Engrais à faible teneur en azote au printemps et en été ; la potasse aide à la garder compacte.",
+   "multi": "Semis de graines fraîches (la plante se ressème souvent) ; greffage rare.",
+   "plus": "Vit peu de temps (rarement plus de 10 à 15 ans en culture) : renouveler les sujets par semis. En saison sèche, elle se rétracte entièrement sous terre."
+  },
+  "synonymes": "Echinocactus cataphractus Dams ; Astrophytum cataphractum (Dams) Halda & Malina",
+  "classement": "D’autres Frailea présentent des taches pourpres semblables sous les aréoles.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Frailea cataphracta",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3597/Frailea_cataphracta"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

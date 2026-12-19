@@ -25,7 +25,7 @@
    ],
    [
     "Fleur",
-    "En entonnoir, à mi-hauteur des tiges, orange pâle à vif, à la fin du printemps"
+    "En entonnoir, à mi-hauteur des tiges, orange pâle à vif selon la RHS, à la fin du printemps"
    ]
   ],
   "formes": "",
@@ -58,7 +58,7 @@
   },
   "culture": {},
   "synonymes": "Rebutia pygmaea (R.E.Fr.) Britton & Rose ; Echinopsis pygmaea R.E.Fr. ; Lobivia pygmaea ; Mediolobivia pygmaea ; Rebutia haagei ; R. diersiana",
-  "classement": "Placée dans le genre Aylostera, elle reste souvent étiquetée Rebutia pygmaea. Environ 200 synonymes sont recensés. Award of Garden Merit de la RHS.",
+  "classement": "Lodé la place dans Aylostera ; elle reste souvent étiquetée Rebutia pygmaea. Llifle recense environ 200 synonymes. Award of Garden Merit de la RHS.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -111,14 +111,14 @@
    ],
    [
     "Fruit",
-    "Environ 4 mm, cramoisi à pourpre"
+    "Environ 4 mm, cramoisi à pourpre (Llifle)"
    ]
   ],
   "formes": "",
   "repartition": {
    "texte": "Bolivie, près de Tarija (Jucanas, sur la route de Narváez) ; les variétés et sous-espèces sont citées du Desfiladero de Cajas, du col de Condor et du col de Cajas près de Nogales, au nord-ouest de Tarija",
    "altitude": "Environ 2 500 à 3 000 m",
-   "milieu": "Zones montagneuses",
+   "milieu": "Zones montagneuses (Llifle, Cactus-Art)",
    "points": [
     [
      -64.73,
@@ -135,18 +135,18 @@
    ]
   },
   "culture": {
-   "froid": "Très résistante au froid, jusqu’à environ −10 °C pour de courtes périodes.",
-   "hiver": "Hiver frais et sec (0 à 10 °C), faute de quoi les boutons sont rares.",
-   "expo": "Soleil ou lumière vive, mi-ombre tolérée, emplacement aéré.",
-   "eau": "Très sensible à l’excès d’eau, qui provoque la pourriture des racines.",
-   "sol": "Terreau très poreux, en pot profond pour la racine pivotante.",
-   "multi": "Boutures de rejets (elle rejette librement à la base), semis au printemps ou en été, ou greffe.",
+   "froid": "Très résistante au froid, jusqu’à environ −10 °C pour de courtes périodes (Llifle, Cactus-Art).",
+   "hiver": "Hiver frais et sec (0 à 10 °C), faute de quoi les boutons sont rares (Llifle).",
+   "expo": "Soleil ou lumière vive, mi-ombre tolérée, emplacement aéré (Llifle).",
+   "eau": "Très sensible à l’excès d’eau, qui provoque la pourriture des racines (Llifle).",
+   "sol": "Terreau très poreux, en pot profond pour la racine pivotante (Llifle).",
+   "multi": "Boutures de rejets (elle rejette librement à la base), semis au printemps ou en été, ou greffe (Llifle).",
    "plus": [
-    "Difficile à mener en gros coussin sur ses propres racines : souvent greffée."
+    "Difficile à mener en gros coussin sur ses propres racines : souvent greffée (Llifle)."
    ]
   },
   "synonymes": "Rebutia heliosa Rausch 1970",
-  "classement": "Variétés ou sous-espèces : cajasensis, condorensis et teresae. Inscrite à la CITES annexe II.",
+  "classement": "Llifle cite les variétés ou sous-espèces cajasensis, condorensis et teresae. Inscrite à la CITES annexe II selon Cactus-Art. Deux sources seulement ont été retenues pour la description.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -196,9 +196,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Bolivie, département de Tarija",
-   "altitude": "De 1 000 à 2 700 m",
-   "milieu": "Pentes herbeuses ou rocheuses ; désert ou broussailles sèches",
+   "texte": "Bolivie, département de Tarija (Arque selon Llifle ; près de Padcaya selon Cactus Art)",
+   "altitude": "De 1 000 à 2 700 m selon Llifle ; vers 2 500 m selon Cactus Art",
+   "milieu": "Pentes herbeuses ou rocheuses selon Llifle ; désert ou broussailles sèches selon POWO",
    "points": [
     [
      -64.72,
@@ -215,16 +215,16 @@
    ]
   },
   "culture": {
-   "froid": "Tolère brièvement environ -4 °C à condition de rester sec.",
-   "hiver": "Sec en hiver ; minimum de 0 °C.",
+   "froid": "Tolère brièvement environ -4 °C à condition de rester sec, selon Llifle et Cactus Art.",
+   "hiver": "Sec en hiver ; minimum de 0 °C selon Llifle.",
    "eau": "Arrosages modérés à abondants en été, sans excès.",
    "sol": "Substrat très poreux, neutre ou peu acide, sans calcaire.",
-   "expo": "Lumière vive, idéalement tamisée ou ombre l’après-midi.",
+   "expo": "Selon Llifle, lumière vive, idéalement tamisée ou ombre l’après-midi ; selon Cactus Art, de plein soleil à ombre légère.",
    "multi": "Rejets et graines.",
    "plus": "Rempotage annuel jusqu’à environ 100 mm de diamètre, puis tous les 2 à 3 ans."
   },
   "synonymes": "Rebutia kupperiana Boed. ; Rebutia deminuta subsp. kupperiana (Boed.) Hjertson ; Echinorebutia kupperiana (Boed.) Frič & Kreuz. ; Rebutia wahliana Rausch ; Rebutia sanguinea F.Ritter ; Rebutia minutissima F.Ritter ; Aylostera wahliana (Rausch) Mosti & Papini",
-  "classement": "Nom accepté : Aylostera kupperiana. D’autres auteurs la rattachent à Rebutia deminuta ou la traitent sous Rebutia kupperiana.",
+  "classement": "Nom accepté selon POWO : Aylostera kupperiana ; Llifle donne Rebutia deminuta comme nom accepté et Cactus Art traite la plante sous Rebutia kupperiana.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -241,6 +241,80 @@
    {
     "t": "POWO – Aylostera kupperiana (Boed.) Backeb.",
     "u": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:27587-2"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Aylostera",
+  "nom": "fiebrigii",
+  "auteur": "(Gürke) Backeb. 1936",
+  "ex_genre": "",
+  "couleur": "#e2452b",
+  "badges": [
+   "Bolivie (Andes)",
+   "Fleur vermillon"
+  ],
+  "resume": "Petit cactus solitaire ou en coussin, couvert de tubercules vert clair, des hautes vallées andines de Bolivie. Ses fleurs jaunes, orange vif ou rouge vermillon sortent à mi-hauteur de la tige, en une seule vague à la fin du printemps.",
+  "botanique": [
+   [
+    "Tige",
+    "Arrondie à légèrement allongée, aplatie au sommet, 50 à 60 mm de large et de haut, vert brillant"
+   ],
+   [
+    "Côtes",
+    "Environ 18, droites à en spirale, tuberculées ; tubercules coniques de 5 mm au plus"
+   ],
+   [
+    "Épines",
+    "Environ 30 à 40, fines, blanches à brun pâle, souples ; 2 à 5 centrales plus raides, brunes, jusqu’à 20 mm"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, 25 à 45 mm de long pour 4 cm de diamètre ; jaune, orange vif ou rouge vermillon, à tépales vermillon et anthères jaune doré ; ouvertes jusqu’à six jours"
+   ],
+   [
+    "Fruit",
+    "Petit, globuleux, environ 5 mm, vert brunâtre à violacé, caché parmi les épines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : Chuquisaca, Tarija, Cochabamba, Potosí et Santa Cruz ; Salta et Jujuy sont aussi cités",
+   "altitude": "2 100 à 4 000 m",
+   "milieu": "Broussailles de la prépuna, prairies sèches et rocheuses des vallées andines, falaises au bord des rivières",
+   "points": [
+    [
+     -64.7,
+     -21.5
+    ],
+    [
+     -65.3,
+     -19.0
+    ],
+    [
+     -65.75,
+     -19.6
+    ],
+    [
+     -66.2,
+     -17.4
+    ]
+   ]
+  },
+  "culture": {},
+  "synonymes": "Rebutia fiebrigii (Gürke) Britton & Rose ; Echinocactus fiebrigii Gürke ; Echinorebutia fiebrigii (Gürke) Frič & Kreuz.",
+  "classement": "Pour certains auteurs, Rebutia fiebrigii. Plusieurs formes autrefois décrites comme espèces séparées sont aujourd’hui rattachées à cette espèce.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Aylostera fiebrigii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/4935/Aylostera_fiebrigii"
    }
   ],
   "courte": false,

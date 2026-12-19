@@ -93,7 +93,7 @@
   "formes": "",
   "repartition": {
    "texte": "Bolivie : département de Cochabamba",
-   "altitude": "",
+   "altitude": "données divergentes : 1 500–1 600 m (Llifle) ou 2 000–3 400 m (World of Succulents)",
    "milieu": "Vallées inter-andines à saison sèche",
    "points": [
     [
@@ -104,7 +104,7 @@
   },
   "culture": {},
   "synonymes": "Rebutia arenacea Cárdenas 1951 ; Sulcorebutia arenacea",
-  "classement": "Sous-espèces candiae et kamiensis. Aire très restreinte. Award of Garden Merit de la RHS.",
+  "classement": "Sous-espèces candiae et kamiensis (Lodé). Aire très restreinte selon l’UICN. Award of Garden Merit de la RHS.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -235,6 +235,83 @@
    {
     "t": "EOL – Weingartia",
     "u": "https://media.eol.org/pages/5196822/articles"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Weingartia",
+  "nom": "steinbachii",
+  "auteur": "(Werderm.) Brandt 1977",
+  "ex_genre": "",
+  "couleur": "#d9d9d9",
+  "badges": [
+   "Bolivie (Cochabamba)",
+   "Fleurs variables"
+  ],
+  "resume": "Cactus cespiteux et très variable de Bolivie, des environs de Cochabamba. Il forme souvent de grandes touffes de nombreuses têtes ; ses fleurs de couleurs variées s’ouvrent à la fin du printemps.",
+  "botanique": [
+   [
+    "Port",
+    "Cespiteux, souvent en touffes ; les juvéniles, à épines courtes, deviennent fortement épineux à maturité"
+   ],
+   [
+    "Tige",
+    "Aplatie-globuleuse, 24 à 40 mm de haut, jusqu’à 50 mm de large ; gris-vert à vert foncé, parfois teintée de rouge"
+   ],
+   [
+    "Côtes",
+    "Environ 13, en spirale, peu marquées, en tubercules oblongs rhomboïdaux à sillon"
+   ],
+   [
+    "Épines",
+    "Radiales 9 à 12 (ou plus), jusqu’à 20 mm, aciculaires, plaquées contre le corps ; centrales absentes ou 1 à 3, de 10 à 30 mm"
+   ],
+   [
+    "Fleur",
+    "Naissant d’aréoles monoflores, rarement plus de 3,5 cm de long, jaunes, rouges, magenta, violettes ou orangées, souvent à pétales internes blancs"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Bolivie : au nord et à l’est de Cochabamba, dans la cordillère de Cochabamba",
+   "altitude": "2 900 à 3 800 m",
+   "milieu": "Plat sec et pierreux sur les rives du Rio Lopez, en limite des zones plus humides",
+   "points": [
+    [
+     -65.35,
+     -17.33
+    ],
+    [
+     -65.9,
+     -17.35
+    ],
+    [
+     -65.73,
+     -17.43
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Assez rustique : environ −5 °C (jusqu’à −10 °C).",
+   "hiver": "Strictement sec pendant le repos ; hivernage frais entre 0 et 10 °C, sans lequel les boutons floraux n’apparaissent pas.",
+   "expo": "Plein soleil ; une légère ombre peut aider aux journées les plus chaudes de l’été.",
+   "eau": "Modérée en période de croissance ; très sensible à l’humidité en hiver.",
+   "sol": "Sol très perméable, minéral et grossier ; entourer le collet de gravier grossier pour le drainage.",
+   "multi": "Semis, boutures ou greffage."
+  },
+  "synonymes": "Rebutia steinbachii Werderm. ; Sulcorebutia steinbachii (Werderm.) Backeb.",
+  "classement": "Pour certains auteurs, Rebutia steinbachii. Très polymorphe, avec de nombreux phénotypes locaux.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Weingartia steinbachii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5222/Weingartia_steinbachii"
    }
   ],
   "courte": false,

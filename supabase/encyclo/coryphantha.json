@@ -223,16 +223,16 @@
    ]
   },
   "culture": {
-   "eau": "Très sensible à l’excès d’eau et au pourrissement ; substrat bien drainé.",
-   "hiver": "Le garder plus sec en hiver.",
-   "expo": "Plein soleil.",
-   "froid": "Environ −16 °C pour de courtes périodes.",
+   "eau": "Très sensible à l’excès d’eau et au pourrissement ; substrat bien drainé (Llifle, Cactus Art).",
+   "hiver": "Le garder plus sec en hiver (Llifle, Cactus Art).",
+   "expo": "Plein soleil (Llifle, Cactus Art).",
+   "froid": "Environ −16 °C pour de courtes périodes selon Llifle et Cactus Art.",
    "plus": [
-    "Fleurit tôt en culture mais demande environ 8 à 10 ans pour prendre son aspect adulte."
+    "Fleurit tôt en culture mais demande environ 8 à 10 ans pour prendre son aspect adulte (Llifle, Cactus Art)."
    ]
   },
   "synonymes": "Mammillaria echinus Engelm. ; Cactus echinus ; Coryphantha cornifera var. echinus",
-  "classement": "Variété robusta A.M.Powell (2004). Noms anglais : prickly beehive cactus, sea urchin cactus.",
+  "classement": "Llifle cite aussi la var. robusta A.M.Powell (2004). Noms anglais cités par Llifle et Cactus Art : prickly beehive cactus, sea urchin cactus.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -265,7 +265,7 @@
   "botanique": [
    [
     "Port",
-    "Globuleux, légèrement aplati, de 2 à 6 cm de haut pour 5 à 9 cm de diamètre ; vert-gris pâle à vert foncé"
+    "Globuleux, légèrement aplati, de 2 à 6 cm de haut pour 5 à 9 cm de diamètre selon Llifle (environ 10 cm de diamètre selon Desert Tropicals) ; vert-gris pâle à vert foncé"
    ],
    [
     "Côtes",
@@ -273,11 +273,11 @@
    ],
    [
     "Épines",
-    "Radiales 11 à 16, rigides et plaquées, blanches à jaunâtres, de 10 à 20 mm"
+    "Radiales 11 à 16 selon Llifle (11 à 14 selon Desert Tropicals), rigides et plaquées, blanches à jaunâtres, de 10 à 20 mm"
    ],
    [
     "Fleur",
-    "Jaune, jusqu’à 2 cm de long et de diamètre"
+    "Jaune, jusqu’à 2 cm de long et de diamètre selon Llifle ; jaunâtre-blanc, 3 cm de long selon Desert Tropicals"
    ],
    [
     "Fruit",
@@ -286,7 +286,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Mexique : Chihuahua, Durango, Tamaulipas (présence inhabituelle), versant est de la Sierra Madre Occidentale",
+   "texte": "Mexique : Chihuahua, Durango, Tamaulipas (présence signalée comme inhabituelle par Llifle), versant est de la Sierra Madre Occidentale",
    "altitude": "1 400 à 2 400 m",
    "milieu": "Prairies des plaines sableuses, sols volcaniques de collines sèches et forêts de pins en montagne",
    "points": [
@@ -305,12 +305,12 @@
    ]
   },
   "culture": {
-   "froid": "Résiste jusqu’à −12 °C pendant de courtes périodes si le sol reste sec.",
+   "froid": "Résiste jusqu’à −12 °C pendant de courtes périodes si le sol reste sec selon Llifle ; −4 °C en dormance selon Desert Tropicals.",
    "eau": "Craint l’excès d’eau, qui provoque la pourriture.",
    "sol": "Très poreux et bien drainé.",
    "expo": "Préfère une légère ombre et supporte le plein soleil.",
    "multi": "Semis.",
-   "plus": "Floraison précoce ; 8 à 12 ans pour atteindre la forme typique."
+   "plus": "Floraison précoce ; 8 à 12 ans pour atteindre la forme typique selon Llifle."
   },
   "synonymes": "Cactus compactus Revis. ; Coryphantha palmeri ; Mammillaria compacta",
   "classement": "",
@@ -390,14 +390,14 @@
    ]
   },
   "culture": {
-   "froid": "Résiste à environ −5 °C ou moins pendant de courtes périodes, à condition d’être au sec.",
+   "froid": "Résiste à environ −5 °C ou moins pendant de courtes périodes, à condition d’être au sec (selon Llifle).",
    "eau": "Craint l’excès d’eau, qui provoque la pourriture.",
    "sol": "Substrat très poreux et bien drainé.",
    "expo": "Préfère un peu d’ombre et supporte le plein soleil.",
    "multi": "Par graines."
   },
   "synonymes": "Mammillaria cornifera DC. ; Aulacothele cornifera ; Cactus cornifer ; Coryphantha scolymoides ; Coryphantha cornuta ; Coryphantha impexicoma ; Coryphantha radians ; Coryphantha bernalensis ; Coryphantha schwarziana ; Echinocactus cornifer",
-  "classement": "Coryphantha radians est jugée très proche, voire identique, de C. cornifera ; la question reste ouverte.",
+  "classement": "Llifle juge Coryphantha radians très proche, voire identique, de C. cornifera ; la question reste ouverte.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -442,7 +442,7 @@
    ],
    [
     "Épines",
-    "Centrales 3 ou 5, droites et rigides, brunes à noires, jusqu’à 2,8 cm ; radiales 12 à 18, gris-blanc à pointes sombres, de 13 à 15 mm"
+    "Centrales 3 ou 5, droites et rigides, brunes à noires, jusqu’à 2,8 cm selon Llifle (jusqu’à 2 cm selon Desert Tropicals) ; radiales 12 à 18, gris-blanc à pointes sombres, de 13 à 15 mm selon Llifle (18 radiales de 1 cm selon Desert Tropicals)"
    ],
    [
     "Fleur",
@@ -455,7 +455,7 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Mexique : Tamaulipas et San Luis Potosí ; six localités connues sur deux zones principales, pour une zone d’occurrence d’environ 2 500 km²",
+   "texte": "Mexique : Tamaulipas et San Luis Potosí ; six localités connues sur deux zones principales, pour une zone d’occurrence d’environ 2 500 km² selon Llifle",
    "altitude": "1 200 à 1 500 m",
    "milieu": "Pentes calcaires et broussailles xérophiles ; plantes dispersées et bien dissimulées",
    "points": [
@@ -470,8 +470,8 @@
    ]
   },
   "culture": {
-   "froid": "Les plantes bien sèches survivent vers −5 °C ; éviter le gel.",
-   "hiver": "Minimum hivernal recommandé de 5 °C ; sec en hiver.",
+   "froid": "Les plantes bien sèches survivent vers −5 °C selon Llifle ; éviter le gel.",
+   "hiver": "Minimum hivernal recommandé de 5 °C selon Llifle ; sec en hiver.",
    "eau": "Arrosage modéré ; sensible à l’excès d’eau, surtout après rempotage.",
    "sol": "Substrat sableux-graveleux, très drainant, dans un pot peu profond.",
    "expo": "Plein soleil et bonne ventilation ; le manque de lumière donne une croissance pauvre et une forme anormale.",
@@ -515,30 +515,30 @@
   "botanique": [
    [
     "Port",
-    "Plante succulente, sous-arbrisseau ; peu ramifiée sauf en vieillissant, coussins rarement jusqu’à 1 m de diamètre, jusqu’à 50 tiges"
+    "Plante succulente, sous-arbrisseau (POWO) ; peu ramifiée sauf en vieillissant, coussins rarement jusqu’à 1 m de diamètre, jusqu’à 50 tiges (SEINet)"
    ],
    [
     "Tiges",
-    "Courtes, sphériques à cylindriques, de 10 à 25 (-30) × (7,5-)10 à 15 cm"
+    "Courtes, sphériques à cylindriques, de 10 à 25 (-30) × (7,5-)10 à 15 cm (SEINet)"
    ],
    [
     "Épines",
-    "12 à 20 par aréole, beiges ou jaunes, les plus grandes grisissant avec des pointes rouges ; radiales de 12 à 15 mm ; une centrale (1, parfois 2 par aréole), décurvée, de 15 à 20 mm"
+    "12 à 20 par aréole, beiges ou jaunes, les plus grandes grisissant avec des pointes rouges ; radiales de 12 à 15 mm ; une centrale (1, parfois 2 par aréole), décurvée, de 15 à 20 mm (SEINet)"
    ],
    [
     "Fleur",
-    "Fleurs de 25 à 40 mm, en anneau autour de la partie supérieure de la tige ; 20 à 30 tépales internes, jaune verdâtre à jaune citron, de 18 × 3 à 4,5 mm ; anthères jaune pâle ; floraison en été"
+    "Fleurs de 25 à 40 mm, en anneau autour de la partie supérieure de la tige ; 20 à 30 tépales internes, jaune verdâtre à jaune citron, de 18 × 3 à 4,5 mm ; anthères jaune pâle ; floraison en été (SEINet)"
    ],
    [
     "Fruit",
-    "9 à 12 (-13) × (4-)5 à 7 mm, vert blanchâtre (jaune-vert en séchant) à teinté de brun rougeâtre terne ; graines brun vif, sphériques ; fructification de novembre à janvier"
+    "9 à 12 (-13) × (4-)5 à 7 mm, vert blanchâtre (jaune-vert en séchant) à teinté de brun rougeâtre terne ; graines brun vif, sphériques ; fructification de novembre à janvier (SEINet)"
    ]
   ],
   "formes": "",
   "repartition": {
-   "texte": "Mexique et États-Unis, notamment Arizona et Sonora.",
-   "altitude": "1 200 à 1 800 m",
-   "milieu": "Désert ou milieu de broussailles sèches ; vallées, mesas, piémonts, prairies, zones de chênes, zones herbeuses ou rocheuses",
+   "texte": "Mexique et États-Unis, notamment Arizona et Sonora (POWO et SEINet).",
+   "altitude": "1 200 à 1 800 m selon SEINet",
+   "milieu": "Désert ou milieu de broussailles sèches (POWO) ; vallées, mesas, piémonts, prairies, zones de chênes, zones herbeuses ou rocheuses (SEINet)",
    "points": [
     [
      -110.9,
@@ -556,7 +556,7 @@
   },
   "culture": {},
   "synonymes": "Cactus engelmannii Kuntze ; Cactus recurvatus (Engelm.) Kuntze ; Mammillaria nogalensis C.Runge ex K.Schum. ; Mammillaria recurvata Engelm. ; Mammillaria recurvispina Engelm. non de Vriese ; Coryphantha hookeri Lem.",
-  "classement": "Une sous-espèce, Coryphantha recurvata subsp. canatlanensis Dicht & A.Lüthy, est reconnue par certains auteurs.",
+  "classement": "La sous-espèce Coryphantha recurvata subsp. canatlanensis Dicht & A.Lüthy est citée comme nom accepté selon Llifle ; elle ne figure pas sur la page POWO consultée.",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -573,6 +573,85 @@
    {
     "t": "SEINet Ecoflora, Coryphantha recurvata (taxon 3427)",
     "u": "https://biokic3.rc.asu.edu/seinet/ecoflora/portal/taxa/index.php?taxon=3427"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Coryphantha",
+  "nom": "nickelsiae",
+  "auteur": "(K.Brandegee) Britton & Rose 1923",
+  "ex_genre": "",
+  "couleur": "#f7ef9a",
+  "badges": [
+   "Texas et nord-est du Mexique",
+   "Fleur jaune clair"
+  ],
+  "resume": "Coryphantha solitaire ou cespiteux, qui forme des tapis bas, des pentes orientales de la Sierra Madre Orientale (Mexique) et du sud du Texas. Ses tiges sont presque cachées sous des épines fines et entrecroisées ; les fleurs jaune clair s’ouvrent en été.",
+  "botanique": [
+   [
+    "Tiges",
+    "Hémisphériques à globuleuses, aplaties au sommet, 4 à 11 cm de haut et (4–)5 à 7 cm de diamètre ; vert pâle à foncé, glauques, parfois pourprées en vieillissant"
+   ],
+   [
+    "Tubercules",
+    "Coniques et émoussés, 7 à 10 mm, souvent cachés par les épines"
+   ],
+   [
+    "Épines",
+    "Radiales (13–)14 à 16 (–20), fines, blanches, de 8 à 23 mm, recourbées et entrelacées ; centrale généralement une seule, sur les vieux sujets, de 11 à 16 mm"
+   ],
+   [
+    "Fleur",
+    "Apicale ou presque, jaune clair, 4,5 à 5 (–7) cm ; filets blancs à jaune pâle, anthères jaunes à jaune orangé ; floraison en août et septembre"
+   ],
+   [
+    "Fruit",
+    "Quasi globuleux ou ellipsoïde, vert-gris à vert vif, 18 à 23 mm de long et 8 à 10 mm de large"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Texas, Coahuila, Tamaulipas et Nuevo León, sur les pentes orientales de la Sierra Madre Orientale",
+   "altitude": "100 à 300 m",
+   "milieu": "Semi-désert à arbustes en bordure du désert de Chihuahua, sur affleurements calcaires ou alluvions au pied des collines, souvent sous des arbustes",
+   "points": [
+    [
+     -99.5,
+     27.5
+    ],
+    [
+     -100.3,
+     25.7
+    ],
+    [
+     -99.6,
+     24.5
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Peut survivre vers −5 °C si elle est au sec ; éviter le gel pour une culture sûre.",
+   "hiver": "Très sèche en hiver, à 5 °C minimum.",
+   "expo": "Beaucoup de soleil ; un manque de lumière donne une croissance pauvre et une forme anormale.",
+   "eau": "Modérée ; l’excès d’eau est la cause principale des problèmes. Arroser moins si le pot est grand.",
+   "sol": "Compost sableux et graveleux très ouvert, en pot peu profond à bon drainage.",
+   "engrais": "Une fois par saison de croissance, engrais pour cactées riche en potasse, pauvre en azote, à demi-dose.",
+   "multi": "Semis au printemps, graines recouvertes d’une fine couche de gravier, sous verre pour garder l’humidité, puis sous ombrage léger.",
+   "plus": "Culture sans problème, avec de grandes fleurs jaunes régulières ; croissance lente (8 à 12 ans pour atteindre l’aspect définitif)."
+  },
+  "synonymes": "Mammillaria nickelsiae K.Brandegee ; Coryphantha sulcata var. nickelsiae (K.Brandegee) L.D.Benson",
+  "classement": "Pour certains auteurs, variété de Coryphantha sulcata.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Coryphantha nickelsiae",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10084/Coryphantha_nickelsiae"
    }
   ],
   "courte": false,
