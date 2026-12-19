@@ -1,0 +1,79 @@
+[
+ {
+  "genre": "Disocactus",
+  "nom": "phyllanthoides",
+  "auteur": "(DC.) Barthlott 1991",
+  "ex_genre": "",
+  "couleur": "#e98fae",
+  "badges": [
+   "Mexique (Puebla, Veracruz)",
+   "Fleur rose diurne"
+  ],
+  "resume": "Cactus épiphyte des forêts nébuleuses du Mexique, aux tiges plates et vertes. Ses fleurs roses, diurnes et sans parfum s’ouvrent sur les rameaux de l’année précédente. C’est l’une des trois espèces à l’origine des hybrides d’épiphyllum.",
+  "botanique": [
+   [
+    "Tiges",
+    "Primaires ligneuses, jusqu’à 40 cm sur 6 mm, aplaties au sommet ; secondaires plates, lancéolées, de 15 à 30 cm de long, vert clair, souvent teintées de rouge, à bord crénelé"
+   ],
+   [
+    "Aréoles",
+    "Sans épines, sauf sur les jeunes pousses"
+   ],
+   [
+    "Fleur",
+    "Diurne, sans parfum, campanulée à en entonnoir, rose, 8 à 10 cm de long et 7 à 9 cm de large ; tube de 2,5 à 5 cm ; 5 à 7 lobes au stigmate"
+   ],
+   [
+    "Fruit",
+    "Ellipsoïde, vert puis rouge, à côtes, 3 à 4 cm de diamètre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : États de Puebla et de Veracruz, et récemment Hidalgo",
+   "altitude": "1 500 à 1 850 m",
+   "milieu": "Forêt nébuleuse ; épiphyte, parfois sur les rochers",
+   "points": [
+    [
+     -98.2,
+     19.0
+    ],
+    [
+     -96.9,
+     19.5
+    ],
+    [
+     -98.7,
+     20.1
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Nuits d’au moins 12 °C, surtout en hiver ; tolère 45 °C et de courts épisodes de gel, mais un gel prolongé tue la plante.",
+   "hiver": "Fin août, arrosage réduit à environ une fois par semaine jusqu’en janvier, nuits vers 10 °C ; en janvier ou février, arrêt de 4 semaines pour favoriser la formation des fleurs.",
+   "eau": "De mars à août, arrosages réguliers sans dessécher complètement ; laisser le sol légèrement sécher entre deux arrosages.",
+   "sol": "Terreau bien drainé, riche en matière organique comme la tourbe ou la sphaigne, comme pour les orchidées.",
+   "engrais": "Mensuel, avec un engrais équilibré pendant la saison de croissance.",
+   "expo": "Plein soleil à mi-ombre, avec de l’ombre parfois en climat chaud ; une lumière supplémentaire au début du printemps stimule la formation des boutons.",
+   "multi": "Boutures de tige au printemps ; semis plus rare, germination en 14 à 28 jours à 18 à 21 °C.",
+   "plus": [
+    "Les boutons tombent facilement si la plante est déplacée après leur formation."
+   ]
+  },
+  "synonymes": "Cactus phyllanthoides DC. ; Cereus phyllanthoides (DC.) DC. ; Phyllocactus phyllanthoides (DC.) Link ; Nopalxochia phyllanthoides (DC.) Britton & Rose",
+  "classement": "Position retenue : genre Disocactus. Pour certains auteurs, l’espèce est placée dans Heliocereus ou Nopalxochia.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Disocactus phyllanthoides",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/8517/Disocactus_phyllanthoides"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

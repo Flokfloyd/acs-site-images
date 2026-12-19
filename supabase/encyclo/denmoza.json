@@ -1,0 +1,87 @@
+[
+ {
+  "genre": "Denmoza",
+  "nom": "rhodacantha",
+  "auteur": "(Salm-Dyck) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#d23b2e",
+  "badges": [
+   "Argentine",
+   "Fleur écarlate"
+  ],
+  "resume": "Grand cactus à croissance lente, globuleux pendant longtemps puis court-cylindrique, des montagnes d’Argentine. Son nom signifie « épine rouge », couleur de ses groupes d’épines.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux puis court-cylindrique, 15 à 30 cm de diamètre, vert pâle à vert foncé"
+   ],
+   [
+    "Côtes",
+    "15 à 30, droites et parallèles, légèrement ondulées, jusqu’à 1 cm de haut"
+   ],
+   [
+    "Épines",
+    "Radiales 8 à 10, brun-rouge virant au gris, en alène et légèrement recourbées ; 1 centrale souvent absente, jusqu’à 3 cm ; forme « flavispina » à épines orange-jaune"
+   ],
+   [
+    "Fleur",
+    "Zygomorphe, rouge à écarlate, jusqu’à 7,5 cm de long, près du sommet ; tube à poils blancs ; étamines dépassant d’au moins 10 mm"
+   ],
+   [
+    "Fruit",
+    "Globuleux, sec à maturité, s’ouvrant avec une touffe de courtes soies"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine : montagnes de Mendoza, San Juan, La Rioja, Tucumán, Catamarca et Salta",
+   "altitude": "800 à 2 800 m",
+   "milieu": "Versants est et contreforts du monte, sur sols graveleux, avec d’autres cactus",
+   "points": [
+    [
+     -68.8,
+     -32.9
+    ],
+    [
+     -68.5,
+     -31.5
+    ],
+    [
+     -66.9,
+     -29.4
+    ],
+    [
+     -65.2,
+     -26.8
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Rustique jusqu’à −8 °C environ, voire moins.",
+   "hiver": "Endroit frais et lumineux, sans arrosage ni engrais pour le repos ; sinon la plante s’étiole.",
+   "eau": "Arroser copieusement puis laisser sécher avant l’arrosage suivant ; un sol humide prolongé favorise les taches noires de pourriture.",
+   "sol": "Mélange fertile et bien drainé.",
+   "engrais": "Mensuel, avec un engrais équilibré pendant la saison de croissance.",
+   "expo": "Plein soleil en extérieur, mais ombre légère lors des étés chauds (brûlures) ; à l’intérieur, lumière vive et un peu de soleil direct.",
+   "multi": "Semis uniquement.",
+   "plus": [
+    "Croissance très lente ; les premières fleurs peuvent apparaître sur de jeunes sujets comme sur des plantes de 30 à 40 ans."
+   ]
+  },
+  "synonymes": "Echinocactus rhodacanthus Salm-Dyck ; Cleistocactus rhodacanthus (Salm-Dyck) Lem. ; Echinopsis rhodacantha (Salm-Dyck) Förster",
+  "classement": "Genre monotypique, proche de Cleistocactus. Le nom erythrocephala désigne les sujets âgés à longues soies blanches ; pour certains auteurs, c’est une espèce distincte.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Denmoza rhodacantha",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/7993/Denmoza_rhodacantha"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

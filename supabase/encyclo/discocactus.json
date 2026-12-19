@@ -389,5 +389,500 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Discocactus",
+  "nom": "cangaensis",
+  "auteur": "Diers & Esteves 1980",
+  "ex_genre": "",
+  "couleur": "#f4f1e8",
+  "badges": [
+   "Brésil (Goiás)",
+   "Fleur blanche nocturne"
+  ],
+  "resume": "Cactus globuleux aplati et solitaire, connu seulement de trois sites très proches les uns des autres dans le Goiás (Brésil). Il pousse sur des affleurements de pedra canga, un minerai de fer.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, globuleux aplati, vert clair à vert grisâtre, 7 à 14 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "10 à 14, divisées en tubercules arrondis"
+   ],
+   [
+    "Aréoles",
+    "Ovales à rondes, très laineuses au début ; 5 à 7 par côte sur les sujets à céphalium"
+   ],
+   [
+    "Épines",
+    "Radiales 5 à 7 (-9), grises, ambrées, brunes ou rougeâtres, en alène et recourbées vers l’intérieur ; la plus basse parfois jusqu’à 5 cm ; centrale généralement absente"
+   ],
+   [
+    "Céphalium",
+    "Soies blanchâtres à jaunâtres, soyeuses"
+   ],
+   [
+    "Fleur",
+    "Nocturne, blanche, parfumée, auto-stérile"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Goiás, à l’est du Rio Caiapó et au sud-ouest jusqu’à l’ouest de l’État",
+   "altitude": "",
+   "milieu": "Affleurements plats de pedra canga parmi la végétation du cerrado, surtout dans les fissures de la roche",
+   "points": [
+    [
+     -52.1,
+     -16.9
+    ],
+    [
+     -52.2,
+     -15.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte mal le froid et les températures fraîches : au-dessus de 15 °C sur racines propres, 8 °C si greffé.",
+   "hiver": "Apprécie des hivers plus doux que la plupart des cactus compacts.",
+   "eau": "Arrosages estivaux plus généreux que pour la plupart des cactus compacts ; ne supporte pas une sécheresse totale prolongée, et l’excès d’eau, surtout en fraîcheur, fait pourrir les racines.",
+   "sol": "Très poreux, enrichi d’humus et de granite décomposé ; pH bas, éviter le calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Lumière vive mais filtrée ou ombre l’après-midi ; soleil direct possible ; le bronzage en forte lumière favorise la floraison et les épines.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ou greffe ; les jeunes semis sont souvent greffés.",
+   "plus": [
+    "Croissance lente ; supporte mal le rempotage, et la reprise peut être longue."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Espèce distincte ; pour certains auteurs, elle relève de D. heptacanthus, ou est placée sous D. catingicola.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Discocactus cangaensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12062/Discocactus_cangaensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Discocactus",
+  "nom": "cephaliaciculosus",
+  "auteur": "Buining & Brederoo ex P.J.Braun & Esteves 1995",
+  "ex_genre": "",
+  "couleur": "#f4f1e8",
+  "badges": [
+   "Brésil (Goiás, Tocantins)",
+   "Céphalium blanc"
+  ],
+  "resume": "Petit cactus globuleux et solitaire, endémique du Brésil (sud-est du Goiás et nord-est du Tocantins). Il se distingue de D. heptacanthus par son céphalium et sa fleur.",
+  "botanique": [
+   [
+    "Port",
+    "Globuleux ou légèrement déprimé, vert, 10 à 20 cm de diamètre, 4 à 8 cm de haut (sans céphalium)"
+   ],
+   [
+    "Côtes",
+    "Environ 10 à 16"
+   ],
+   [
+    "Aréoles",
+    "Rondes, environ 4 à 8 par côte (sur les sujets à céphalium)"
+   ],
+   [
+    "Épines",
+    "Radiales 5 à 8, jaunâtres, ambrées ou brunâtres, 0,5 à 3 cm, épaisses, très rugueuses, plus ou moins recourbées vers le corps ; une centrale parfois"
+   ],
+   [
+    "Céphalium",
+    "Petit, 3 à 4 cm de haut, blanc, rempli d’épines fortes, droites, dressées, rouge foncé à noires, jusqu’à 2 cm ou plus"
+   ],
+   [
+    "Fleur",
+    "Nocturne, parfumée, blanche, en entonnoir"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : sud-est du Goiás (Teresina de Goiás, Campos Belos) et nord-est du Tocantins (Pindorama de Tocantins)",
+   "altitude": "300 à 600 m",
+   "milieu": "Roches cristallines, parfois pedra canga ou gravier de quartz, parmi graminées et petits arbres tordus",
+   "points": [
+    [
+     -47.27,
+     -13.78
+    ],
+    [
+     -46.77,
+     -13.04
+    ],
+    [
+     -47.57,
+     -11.13
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte mal le froid et les températures fraîches : au-dessus de 15 °C sur racines propres, 8 °C si greffé.",
+   "hiver": "Apprécie des hivers plus doux que la plupart des cactus compacts.",
+   "eau": "Arrosages estivaux plus généreux que pour la plupart des cactus compacts ; ne supporte pas une sécheresse totale prolongée, et l’excès d’eau, surtout en fraîcheur, fait pourrir les racines.",
+   "sol": "Très poreux, de type mélange standard pour cactus ; pH bas, éviter le calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Lumière vive mais filtrée ou ombre l’après-midi ; soleil direct possible ; le bronzage en forte lumière favorise la floraison et les épines.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ou greffe ; les jeunes semis sont souvent greffés.",
+   "plus": [
+    "Croissance lente ; supporte mal le rempotage, et la reprise peut être longue."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Espèce distincte ; pour de nombreux botanistes, synonyme de D. heptacanthus, mais gardée pour identifier des plantes aux caractères particuliers.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Discocactus cephaliaciculosus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12068/Discocactus_cephaliaciculosus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Discocactus",
+  "nom": "hartmannii",
+  "auteur": "(K.Schum.) Britton & Rose 1922",
+  "ex_genre": "",
+  "couleur": "#f4f1e8",
+  "badges": [
+   "Paraguay et Brésil",
+   "Fleur blanche nocturne"
+  ],
+  "resume": "Cactus solitaire et aplati, à côtes en gros tubercules, originaire du Paraguay et du sud du Mato Grosso do Sul. À maturité, il porte un céphalium brun hérissé de soies ; ses fleurs blanches s’ouvrent la nuit et sentent le muguet.",
+  "botanique": [
+   [
+    "Port",
+    "Solitaire, aplati-globuleux, vert brillant, jusqu’à 6 cm de haut et 15 cm de large, plus large que haut"
+   ],
+   [
+    "Côtes",
+    "12 à 22, larges à la base, obtuses, bosselées, divisées transversalement en gros tubercules"
+   ],
+   [
+    "Épines",
+    "Jaunes, jusqu’à 2 cm, en alène et parfois légèrement aplaties ; radiales 6 à 12, recourbées vers l’arrière et couchées ; centrale unique, jusqu’à 1 cm"
+   ],
+   [
+    "Céphalium",
+    "Formé de longue laine et de nombreuses soies dressées"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 10 cm de long, blanche ; tube en entonnoir ; tépales internes blancs, lancéolés à presque oblongs, aigus"
+   ],
+   [
+    "Fruit",
+    "Jaune, à peau fine"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Paraguay : départements d’Amambay, Concepción, San Pedro et Canindeyú ; Brésil : sud du Mato Grosso do Sul et sud-ouest du Goiás",
+   "altitude": "200 à 600 m",
+   "milieu": "Sols sableux des prairies, forme très ouverte du cerrado (campo sujo)",
+   "points": [
+    [
+     -57.4,
+     -23.4
+    ],
+    [
+     -57.1,
+     -24.0
+    ],
+    [
+     -55.0,
+     -24.0
+    ],
+    [
+     -55.7,
+     -22.5
+    ],
+    [
+     -51.7,
+     -17.9
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte mal le froid et les températures fraîches : au-dessus de 15 °C sur racines propres, 8 °C si greffé.",
+   "hiver": "Apprécie des hivers plus doux que la plupart des cactus compacts.",
+   "eau": "Arrosages estivaux plus généreux que pour la plupart des cactus compacts ; ne supporte pas une sécheresse totale prolongée, et l’excès d’eau, surtout en fraîcheur, fait pourrir les racines.",
+   "sol": "Très poreux, enrichi d’humus et de granite décomposé ; pH bas, éviter le calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Lumière vive mais filtrée ou ombre l’après-midi ; soleil direct possible ; le bronzage en forte lumière favorise la floraison et les épines.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ou greffe ; les jeunes semis sont souvent greffés.",
+   "plus": [
+    "Croissance lente ; supporte mal le rempotage, et la reprise peut être longue."
+   ]
+  },
+  "synonymes": "Echinocactus hartmannii K.Schum. ; Neodiscocactus hartmannii (K.Schum.) Y.Itô",
+  "classement": "Espèce distincte ; pour de nombreux botanistes, synonyme de D. heptacanthus subsp. magnimammus. Ses tépales internes plus aigus la distinguent, et elle reste utile aux collectionneurs.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Discocactus hartmannii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/33218/Discocactus_hartmannii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Discocactus",
+  "nom": "latispinus",
+  "auteur": "Buining & Brederoo 1976",
+  "ex_genre": "",
+  "couleur": "#f4f1e8",
+  "badges": [
+   "Brésil (Minas Gerais)",
+   "Fleur blanche nocturne"
+  ],
+  "resume": "Cactus aplati-globuleux à céphalium laineux, du Minas Gerais (Brésil). Il se reconnaît à ses épines radiales, dont la plus basse est plus longue et aplatie. Ses fleurs blanches, nocturnes et très parfumées ne durent qu’une nuit.",
+  "botanique": [
+   [
+    "Port",
+    "Bas, aplati-globuleux, moins de 7 cm de haut (sans céphalium) et 10 à 12 cm de diamètre, vert clair à vert foncé"
+   ],
+   [
+    "Côtes",
+    "Surtout 13 à 15, basses, aiguës, jusqu’à 1,5 cm de haut ; peu ou pas tuberculées"
+   ],
+   [
+    "Épines",
+    "5 (-6) radiales bien visibles, gris pâle à brun ou noir ; les 2 (-3) supérieures d’environ 5 mm, les 2 latérales d’environ 1,5 cm, la plus basse jusqu’à 2,5 cm, en griffe et aplatie ; centrale généralement absente"
+   ],
+   [
+    "Céphalium",
+    "3,5 cm de haut, 4 à 6 cm de diamètre ; laine blanc crème à gris-blanc et soies noires de 1,5 à 2,5 cm"
+   ],
+   [
+    "Fleur",
+    "Nocturne, en entonnoir mince, jusqu’à 7,5 cm de long, blanche, sortant du céphalium ; floraison estivale"
+   ],
+   [
+    "Fruit",
+    "En massue, blanc ou crème, parfois à pointe rose, jusqu’à 3 cm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Joaquim Felício et ses environs, Minas Gerais",
+   "altitude": "500 à 700 m",
+   "milieu": "Parmi les rochers et les graminées, souvent sous de petits arbustes",
+   "points": [
+    [
+     -44.17,
+     -17.77
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte mal le froid et les températures fraîches : au-dessus de 15 °C sur racines propres, 8 °C si greffé.",
+   "hiver": "Apprécie des hivers plus doux que la plupart des cactus compacts.",
+   "eau": "Arrosages estivaux plus généreux que pour la plupart des cactus compacts ; ne supporte pas une sécheresse totale prolongée, et l’excès d’eau, surtout en fraîcheur, fait pourrir les racines.",
+   "sol": "Très poreux, de type mélange standard pour cactus ; pH bas, éviter le calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Besoin d’un bon ensoleillement pour fleurir ; lumière vive mais filtrée ou ombre l’après-midi, soleil direct possible.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ou greffe ; les jeunes semis sont souvent greffés.",
+   "plus": [
+    "Très bonne plante pour la culture en pot : elle reste petite et garde un bel aspect."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Espèce distincte ; pour certains auteurs, forme locale de D. placentiformis.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Discocactus latispinus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/1444/Discocactus_latispinus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Discocactus",
+  "nom": "pachythele",
+  "auteur": "Buining & Brederoo 1975",
+  "ex_genre": "",
+  "couleur": "#f4f1e8",
+  "badges": [
+   "Brésil (Mato Grosso)",
+   "Fleur blanche nocturne"
+  ],
+  "resume": "Cactus aplati et solitaire des catingas du Mato Grosso (Brésil), dont la description le place entre deux sous-espèces de D. heptacanthus. Il fleurit les nuits chaudes d’été.",
+  "botanique": [
+   [
+    "Port",
+    "Aplati-sphérique, vert foncé, 14 à 22 cm de diamètre et 7 à 9 cm de haut (sans céphalium)"
+   ],
+   [
+    "Côtes",
+    "13 à 16, presque verticales"
+   ],
+   [
+    "Aréoles",
+    "Laineuses, presque rondes ; environ 5 à 7 par côte sur les sujets à céphalium"
+   ],
+   [
+    "Épines",
+    "Assez puissantes, légèrement recourbées vers le corps, jaune brunâtre vif à grises avec une pointe foncée ; radiales 5 (-7), la plus basse jusqu’à 45 mm, courbée vers le bas ; pas d’épine centrale"
+   ],
+   [
+    "Céphalium",
+    "50 à 60 mm de diamètre, environ 30 mm de haut ; poils gris brun clair et quelques fines épines en aiguille, surtout en bordure"
+   ],
+   [
+    "Fleur",
+    "Blanche, 95 à 110 mm de long, 70 mm de large ; stigmate au sommet des étamines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : nord-est d’Aquidauana et Serra de Maracaju, Mato Grosso",
+   "altitude": "Environ 230 m",
+   "milieu": "Clairières rocheuses dans la grande catinga",
+   "points": [
+    [
+     -55.79,
+     -20.47
+    ],
+    [
+     -55.0,
+     -21.3
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte mal le froid et les températures fraîches : au-dessus de 15 °C sur racines propres, 8 °C si greffé.",
+   "hiver": "Apprécie des hivers plus doux que la plupart des cactus compacts.",
+   "eau": "Arrosages estivaux plus généreux que pour la plupart des cactus compacts ; ne supporte pas une sécheresse totale prolongée, et l’excès d’eau, surtout en fraîcheur, fait pourrir les racines.",
+   "sol": "Très poreux, de type mélange standard pour cactus ; pH bas, éviter le calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Lumière vive mais filtrée ou ombre l’après-midi ; soleil direct possible ; le bronzage en forte lumière favorise la floraison et les épines.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ou greffe ; les jeunes semis sont souvent greffés.",
+   "plus": [
+    "Croissance lente ; supporte mal le rempotage, et la reprise peut être longue."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Espèce distincte ; pour de nombreux botanistes, synonyme de D. heptacanthus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Discocactus pachythele",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12051/Discocactus_pachythele"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Discocactus",
+  "nom": "silicicola",
+  "auteur": "Buining & Brederoo 1975",
+  "ex_genre": "",
+  "couleur": "#f4f1e8",
+  "badges": [
+   "Brésil (Mato Grosso do Sul)",
+   "Fleur blanche"
+  ],
+  "resume": "Cactus globuleux aplati, du Mato Grosso do Sul (Brésil), qui pousse sur des sables alluviaux de quartz ; son nom signifie « qui aime le quartz ». Il forme un céphalium à partir d’environ 10 à 12 cm de diamètre.",
+  "botanique": [
+   [
+    "Port",
+    "Surtout solitaire, globuleux aplati, jusqu’à 150 mm de large et 50 mm de haut, vert grisâtre à vert foncé, souvent brun-rouge sous stress"
+   ],
+   [
+    "Côtes",
+    "10, droites ou en légères spirales, divisées en tubercules jusqu’à 35 mm de large et 25 mm de haut"
+   ],
+   [
+    "Aréoles",
+    "Ovales, jusqu’à 8 mm sur 5 mm, à laine jaunâtre à grise"
+   ],
+   [
+    "Épines",
+    "Radiales 3 à 6, souvent recourbées vers la tige, blanc jaunâtre à brun grisâtre ; la plus basse la plus longue, jusqu’à 40 mm ; pas d’épine centrale"
+   ],
+   [
+    "Céphalium",
+    "Environ 25 mm de large (jusqu’à 70 mm en culture), de laine blanc gris à brun clair et soies brunes jusqu’à 30 mm"
+   ],
+   [
+    "Fleur",
+    "En entonnoir, blanche, 70 mm de long et 35 à 40 mm de large"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Porto Murtinho, au nord du Rio Apa, Mato Grosso do Sul",
+   "altitude": "130 à 220 m",
+   "milieu": "Sédiments graveleux et sableux issus de la désagrégation de quartzite, parmi graminées, petits arbustes et arbres",
+   "points": [
+    [
+     -57.9,
+     -21.7
+    ]
+   ]
+  },
+  "culture": {
+   "froid": "Supporte mal le froid et les températures fraîches : au-dessus de 15 °C sur racines propres, 8 °C si greffé.",
+   "hiver": "Apprécie des hivers plus doux que la plupart des cactus compacts.",
+   "eau": "Très sensible à la pourriture ; ne supporte pas une sécheresse totale prolongée, et un excès d’eau par temps frais le fait pourrir.",
+   "sol": "Très poreux, de type mélange standard pour cactus ; pH bas, éviter le calcaire.",
+   "engrais": "Riche en potasse, en été.",
+   "expo": "Lumière vive mais filtrée ou ombre l’après-midi ; soleil direct possible ; le bronzage en forte lumière favorise la floraison et les épines.",
+   "multi": "Semis (germination en 7 à 14 jours à 21 à 27 °C au printemps) ou greffe ; les jeunes semis sont souvent greffés.",
+   "plus": [
+    "Racines superficielles et fines : si elles sont endommagées, la plante régénère mal de nouvelles racines.",
+    "Pousse en sol très sableux, parfois en quartz pur dépourvu de matière organique."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Espèce distincte ; proche de D. magnimammus, D. mamillosus et D. hartmannii ; pour certains auteurs, synonyme de D. heptacanthus.",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Discocactus silicicola",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/12052/Discocactus_silicicola"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]
