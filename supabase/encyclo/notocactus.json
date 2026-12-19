@@ -117,7 +117,7 @@
    "Fleurs jaunes",
    "Rejets sur stolons"
   ],
-  "resume": "Petit cactus globuleux puis cylindrique, souvent en groupes, qui fleurit jeune de grandes fleurs jaune satiné de 3,5 à 6 cm. Les rejets naissent sur des stolons pouvant s’éloigner de la plante mère de 20 cm. Il est aujourd’hui placé dans Parodia par certains auteurs.",
+  "resume": "Petit cactus globuleux puis cylindrique, souvent en groupes, qui fleurit jeune de grandes fleurs jaune satiné de 3,5 à 6 cm. Les rejets naissent sur des stolons pouvant s’éloigner de la plante mère de 20 cm. Llifle et Wikipédia le placent aujourd’hui dans Parodia.",
   "botanique": [
    [
     "Corps",
@@ -173,16 +173,16 @@
    ]
   },
   "culture": {
-   "froid": "Environ −5 °C brièvement si elle est tenue au sec avant et pendant le froid ; pourrit en hiver si elle est mouillée.",
-   "hiver": "Parfaitement au sec, à 5–15 °C, à partir d’octobre.",
-   "expo": "Plein soleil en hiver, légère protection en été ; une ombre légère renforce la couleur.",
-   "eau": "Parcimonieuse de mars à octobre, seulement quand le substrat est sec.",
-   "sol": "Substrat minéral très perméable, pauvre en matière organique ; un compost trop riche la fait s’allonger.",
-   "engrais": "Engrais pauvre en azote au printemps et en été.",
-   "multi": "Surtout par semis ; boutures de rejets également possibles."
+   "froid": "Environ −5 °C brièvement si elle est tenue au sec avant et pendant le froid ; pourrit en hiver si elle est mouillée (Llifle).",
+   "hiver": "Parfaitement au sec, à 5–15 °C, à partir d’octobre (Llifle).",
+   "expo": "Plein soleil en hiver, légère protection en été ; une ombre légère renforce la couleur (Llifle).",
+   "eau": "Parcimonieuse de mars à octobre, seulement quand le substrat est sec (Llifle).",
+   "sol": "Substrat minéral très perméable, pauvre en matière organique ; un compost trop riche la fait s’allonger (Llifle).",
+   "engrais": "Engrais pauvre en azote au printemps et en été (Llifle).",
+   "multi": "Surtout par semis ; boutures de rejets également possibles (Llifle)."
   },
-  "synonymes": "Parodia ottonis (Lehm.) N.P.Taylor 1987 (nom retenu par certains auteurs) ; Cactus ottonis Lehm. 1827 ; Echinocactus ottonis ; Malacocarpus ottonis",
-  "classement": "Espèce très variable, à longue liste de synonymes. Deux sous-espèces sont reconnues : ottonis et horstii (Rio Grande do Sul, fleurs jaune-orangé, roses ou violettes). Vulnérable (UICN 3.1). Nom commun anglais : Indian Head Cactus.",
+  "synonymes": "Parodia ottonis (Lehm.) N.P.Taylor 1987 (nom retenu par Llifle et Wikipédia) ; Cactus ottonis Lehm. 1827 ; Echinocactus ottonis ; Malacocarpus ottonis",
+  "classement": "Espèce très variable, à longue liste de synonymes. Deux sous-espèces sont reconnues : ottonis et horstii (Rio Grande do Sul, fleurs jaune-orangé, roses ou violettes). Vulnérable (UICN 3.1) selon Wikipédia. Nom commun anglais : Indian Head Cactus (Wikipédia).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -211,11 +211,11 @@
    "Épines argentées",
    "Couronne jaune"
   ],
-  "resume": "Cactus colonnaire court, couvert de fines épines argentées mêlées de centrales rouge-brun, d’où un aspect de sapin givré. Une couronne de fleurs jaune citron s’ouvre près du sommet ; très répandu en culture, il est aujourd’hui classé dans Parodia par certains auteurs.",
+  "resume": "Cactus colonnaire court, couvert de fines épines argentées mêlées de centrales rouge-brun, d’où un aspect de sapin givré. Une couronne de fleurs jaune citron s’ouvre près du sommet ; espèce facile et très répandue en culture, actuellement classée par Llifle et WFO dans Parodia.",
   "botanique": [
    [
     "Port",
-    "Vert foncé, globuleux jeune puis légèrement colonnaire à claviforme ; jusqu’à 45 cm de haut pour 6–10 cm de diamètre ; sommet déprimé"
+    "Vert foncé, globuleux jeune puis légèrement colonnaire à claviforme ; jusqu’à 45 cm de haut pour 6–10 cm de diamètre (Llifle) ; sommet déprimé"
    ],
    [
     "Côtes",
@@ -223,11 +223,11 @@
    ],
    [
     "Épines",
-    "Environ 4 centrales (2 à 12), 6–12 mm, aciculaires, pourpres, brun-rouge, orangées ou blanches ; radiales fines comme des soies, 5–7 mm, blanc vitreux ou jaunâtres, au moins 40"
+    "Environ 4 centrales (2 à 12), 6–12 mm, aciculaires, pourpres, brun-rouge, orangées ou blanches ; radiales fines comme des soies, 5–7 mm, blanc vitreux ou jaunâtres, au moins 40 selon Llifle"
    ],
    [
     "Fleur",
-    "En anneau près du sommet, jaune vif satiné, 2–4 cm de long et 3,5–4,5 cm de diamètre, à stigmate cramoisi ; diurne ; juin–juillet"
+    "En anneau près du sommet, jaune vif satiné, 2–4 cm de long et 3,5–4,5 cm de diamètre, à stigmate cramoisi ; diurne ; juin–juillet selon Llifle"
    ],
    [
     "Fruit",
@@ -236,9 +236,9 @@
   ],
   "formes": "",
   "repartition": {
-   "texte": "Sud du Brésil (Rio Grande do Sul) et Uruguay",
+   "texte": "Sud du Brésil (Rio Grande do Sul) et Uruguay ; Llifle ajoute le Paraguay et le nord de l’Argentine",
    "altitude": "",
-   "milieu": "Prairies",
+   "milieu": "Prairies (Llifle)",
    "points": [
     [
      -54.32,
@@ -263,19 +263,19 @@
    ]
   },
   "culture": {
-   "froid": "A supporté environ −5 °C brièvement.",
-   "hiver": "Au sec, en serre claire hors gel ; minimum de 8–10 °C ; pourrit en sol froid et humide.",
-   "expo": "Endroit chaud et lumineux ; mi-ombre tolérée, redoute le plein soleil caniculaire.",
-   "eau": "Assez généreuse en saison de croissance, nulle en hiver.",
-   "sol": "Mélange minéral bien drainé, neutre à légèrement acide.",
-   "engrais": "Léger, en été seulement.",
-   "multi": "Semis, boutures ou rejets.",
+   "froid": "A supporté environ −5 °C brièvement (Llifle).",
+   "hiver": "Au sec, en serre claire hors gel ; Llifle conseille un minimum de 8–10 °C ; pourrit en sol froid et humide.",
+   "expo": "Endroit chaud et lumineux ; mi-ombre tolérée, redoute le plein soleil caniculaire (Llifle).",
+   "eau": "Assez généreuse en saison de croissance, nulle en hiver (Llifle).",
+   "sol": "Mélange minéral bien drainé, neutre à légèrement acide (Llifle).",
+   "engrais": "Léger, en été seulement (Llifle).",
+   "multi": "Semis, boutures ou rejets (Llifle).",
    "plus": [
-    "Facile à cultiver."
+    "Facile à cultiver (Llifle)."
    ]
   },
-  "synonymes": "Cactus scopa Spreng. 1825 ; Echinocactus scopa ; Parodia scopa (Spreng.) N.P.Taylor, nom accepté par certains auteurs",
-  "classement": "Sous-espèces rattachées au complexe : marchesii (Uruguay), neobuenekeri et succinea (Rio Grande do Sul). Nom anglais : silver ball cactus.",
+  "synonymes": "Cactus scopa Spreng. 1825 ; Echinocactus scopa ; Parodia scopa (Spreng.) N.P.Taylor, nom accepté par Llifle et WFO",
+  "classement": "Llifle rattache au complexe les sous-espèces marchesii (Uruguay), neobuenekeri et succinea (Rio Grande do Sul). Nom anglais : silver ball cactus (Wikipédia).",
   "sources": [
    {
     "t": "Lodé, Taxonomie des Cactaceae (2015)",
@@ -296,6 +296,291 @@
    {
     "t": "World Flora Online – Parodia scopa",
     "u": "https://list.worldfloraonline.org/wfo-0001256073"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Notocactus",
+  "nom": "concinnus",
+  "auteur": "(Monv.) A.Berger",
+  "ex_genre": "",
+  "couleur": "#FDD835",
+  "badges": [
+   "Sud du Brésil et Uruguay",
+   "Petit cactus à fleurs jaunes"
+  ],
+  "resume": "Petit cactus aplati et très côtelé, qui fleurit en été avec de grandes fleurs jaune vif en entonnoir. Ses fruits verts contiennent plus de 100 graines.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse, légèrement déprimée au sommet, plus longue avec l’âge, 3 à 10 cm de haut et 4 à 10 cm de large, vert brillant, côtes et verrues au sommet"
+   ],
+   [
+    "Côtes",
+    "16 à 20, avec des tubercules en menton entre les aréoles"
+   ],
+   [
+    "Épines",
+    "Étalées, sétacées, brunes, rougeâtres ou jaunâtres ; 9 à 25 radiales de 5 à 7 mm ; 1 à 4 (–6) centrales, dont une de 1 à 2,5 cm"
+   ],
+   [
+    "Fleur",
+    "1 à 5 réunies au sommet, jaune vif, en entonnoir, 5 à 8 cm de large ; stigmates écarlates"
+   ],
+   [
+    "Fruit",
+    "Ovoïde à globuleux, vert, environ 1,5 cm, à paroi mince"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (Rio Grande do Sul) et presque tout l’Uruguay",
+   "altitude": "20 à 300 m",
+   "milieu": "Affleurements rocheux dans les prairies et les pampas ; assez commun mais peu abondant, et en déclin. Menaces : pâturage bovin, collecte illégale et plantations d’eucalyptus.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Préfère la chaleur ; résiste à environ -5 °C si elle est parfaitement sèche ; éviter le gel pour une culture sûre.",
+   "hiver": "Au sec complet en hiver ; minimum recommandé de 5 °C ; garder sec sous 10 °C.",
+   "expo": "Plein soleil, sinon croissance pauvre et forme anormale.",
+   "eau": "Arrosage modéré ; les adultes pourrissent facilement, surtout après plantation.",
+   "sol": "Substrat ouvert, sableux et graveleux.",
+   "engrais": "Une fois pendant la croissance, engrais cactus riche en potassium, pauvre en azote, à demi-dose.",
+   "multi": "Semis au printemps, dans un sable fin et drainant, recouverts d’une fine couche de gravier, sous verre.",
+   "plus": [
+    "Pot peu profond à bon drainage ; peut rester longtemps dans le même pot.",
+    "Culture assez facile sur ses propres racines.",
+    "Plante de pot pour serre non chauffée ; cultivable en pleine terre surélevée, à l’abri de la pluie d’hiver."
+   ]
+  },
+  "synonymes": "Parodia concinna (Monv.) N.P.Taylor ; Echinocactus concinnus Monv. ; Peronocactus concinnus (Monv.) Doweld",
+  "classement": "Pour certains auteurs, genre Parodia",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Notocactus concinnus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/3540/Notocactus_concinnus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Notocactus",
+  "nom": "mammulosus",
+  "auteur": "(Lem.) A.Berger",
+  "ex_genre": "",
+  "couleur": "#F4C27A",
+  "badges": [
+   "Sud du Brésil, Uruguay et nord de l’Argentine",
+   "Petit cactus à côtes et tubercules"
+  ],
+  "resume": "Cactus souvent solitaire, recouvert d’épines entrelacées. Ses fleurs de 4 cm vont du rose pâle au jaune doré, et il supporte de brefs gels.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse, s’allongeant jusqu’à 5 à 10 cm de haut, 7 à 13 cm de diamètre, sommet déprimé et sans épines, épiderme brillant gris-vert à vert foncé"
+   ],
+   [
+    "Côtes",
+    "18 à 20 (–25), droites, bien distinctes, à tubercules arrondis en menton"
+   ],
+   [
+    "Aréoles",
+    "Petites ou grandes, enfoncées entre les tubercules, à environ 5 mm d’écart"
+   ],
+   [
+    "Épines",
+    "8 à 30 radiales blanchâtres à brunâtres, aciculaires, généralement moins de 10 mm ; 1 à 4 (ou plus) centrales jusqu’à 20 mm, blanches à brunes, pointe brune"
+   ],
+   [
+    "Fleur",
+    "Rose pâle à jaune doré, 4 cm de diamètre, stigmates pourpres à rouges"
+   ],
+   [
+    "Fruit",
+    "Globuleux, s’allongeant à maturité, à paroi mince"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (Rio Grande do Sul), Uruguay et nord de l’Argentine (Buenos Aires, Catamarca, Córdoba, La Pampa, Mendoza, La Rioja, Santiago del Estero, Río Negro, San Luis)",
+   "altitude": "0 à 1500 (–1800) m",
+   "milieu": "Affleurements rocheux, prairies, désert du monte et prairies d’altitude. Au Brésil, le pâturage, l’agriculture et la foresterie sont menaçants ; les sous-populations argentines et uruguayennes ne sont pas exposées à des menaces majeures.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à -4 °C, peut-être moins ; en culture, éviter tout gel ; supporte 2 °C sans dommage si le compost est très sec.",
+   "hiver": "Court repos, presque sec ; un sol trop sec longtemps fait perdre les racines, et un froid humide a le même effet.",
+   "expo": "Plein soleil, sauf le soleil le plus dur de l’été ; trop sombre, la plante devient molle, pourrit et fleurit peu.",
+   "eau": "Arrosage régulier en été, pot bien drainé et jamais dans une soucoupe pleine ; en mars la croissance reprend, on augmente jusqu’à fin mai, puis on réduit à partir de fin septembre.",
+   "sol": "Compost minéral ouvert et très drainant.",
+   "engrais": "Pas nécessaire si le compost est frais ; en été seulement si la plante n’a pas été rempotée récemment ; aucun engrais à partir de septembre.",
+   "multi": "Semis et boutures.",
+   "plus": [
+    "Rempotage tous les deux ou trois ans ; éviter les pots trop grands."
+   ]
+  },
+  "synonymes": "Parodia mammulosa (Lem.) N.P.Taylor ; Echinocactus mammulosus Lem. ; Malacocarpus mammulosus (Lem.) Britton & Rose ; Ritterocactus mammulosus (Lem.) Doweld",
+  "classement": "Pour certains auteurs, genre Parodia",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Notocactus mammulosus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20025/Notocactus_mammulosus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Notocactus",
+  "nom": "muricatus",
+  "auteur": "(Otto ex Pfeiff.) A.Berger",
+  "ex_genre": "",
+  "couleur": "#FBC02D",
+  "badges": [
+   "Rio Grande do Sul, Brésil",
+   "Espèce rare, fleurs jaunes"
+  ],
+  "resume": "Espèce rare et mal connue, proche de Parodia carambeiensis, qui fleurit tôt dans sa vie. Ses tiges vert vif glauque sont côtelées et crénelées, et ses fleurs jaunes atteignent 3 cm.",
+  "botanique": [
+   [
+    "Tige",
+    "D’abord globuleuse, vert vif glauque, souvent déprimée au sommet, puis plus cylindrique avec l’âge, jusqu’à 20 cm de haut et de diamètre ; solitaire ou en touffes"
+   ],
+   [
+    "Côtes",
+    "16 à 20, obtuses, crénelées, à bords ondulés"
+   ],
+   [
+    "Épines",
+    "Fines, pâles, étalées, assez souples ; 15 à 20 radiales blanches à brunes, jusqu’à 8 mm ; 3 à 4 centrales plus foncées, jusqu’à 13 mm"
+   ],
+   [
+    "Fleur",
+    "Jaune au sommet, jusqu’à 3 cm de long ; stigmates pourpres au nombre de 7 à 9"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil, Rio Grande do Sul, sur une aire d’environ 2000 km²",
+   "altitude": "300 à 700 m",
+   "milieu": "Affleurements rocheux dans les prairies (pampas). Menaces : pâturage, agriculture et pins plantés le long des routes, dont les branches ombragent les plantes et nuisent à la floraison et à la dispersion des graines.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Préfère la chaleur ; résiste à environ -5 °C si elle est très sèche ; éviter le gel.",
+   "hiver": "Au sec complet en hiver ; minimum de 5 °C.",
+   "expo": "Plein soleil, sinon croissance pauvre et forme anormale.",
+   "eau": "Arrosage modéré ; très sensible à l’excès d’eau.",
+   "sol": "Substrat ouvert, sableux et graveleux.",
+   "engrais": "Une fois pendant la croissance, engrais cactus riche en potassium, pauvre en azote, à demi-dose.",
+   "multi": "Semis au printemps, sous verre, sur sable fin et drainant recouvert d’une fine couche de gravier.",
+   "plus": [
+    "Pot peu profond à bon drainage ; peut rester longtemps dans le même pot.",
+    "Culture assez facile sur ses propres racines.",
+    "Plante de pot pour serre non chauffée ; en pleine terre surélevée, à l’abri de la pluie d’hiver."
+   ]
+  },
+  "synonymes": "Parodia muricata (Otto ex Pfeiff.) Hofacker ; Echinocactus muricatus Otto ex Pfeiff. ; Malacocarpus muricatus (Otto ex Pfeiff.) Britton & Rose ; Peronocactus muricatus (Otto ex Pfeiff.) Doweld",
+  "classement": "Pour certains auteurs, genre Parodia",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Notocactus muricatus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/15599/Notocactus_muricatus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Notocactus",
+  "nom": "oxycostatus",
+  "auteur": "Buining & Bredero",
+  "ex_genre": "",
+  "couleur": "#FDD835",
+  "badges": [
+   "Sud du Brésil, Argentine, Paraguay, Uruguay",
+   "Petit cactus en touffe, fleurit jeune"
+  ],
+  "resume": "Petit cactus souvent solitaire, qui fleurit jeune et plusieurs fois en été. Sa forme varie beaucoup selon les populations, et il est très cultivé.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse aplatie à globuleuse, gris-vert, jusqu’à 9 cm de haut et de diamètre"
+   ],
+   [
+    "Côtes",
+    "6 à 12, aiguës, avec des mentons entre les aréoles"
+   ],
+   [
+    "Aréoles",
+    "Rondes, blanches puis grises, puis nues"
+   ],
+   [
+    "Épines",
+    "Brun rougeâtre à jaune vif, aplaties et torsadées ; 1 centrale dirigée vers le bas, jusqu’à 20 mm ; 2 radiales en général, dont une de 16 à 25 mm"
+   ],
+   [
+    "Fleur",
+    "Plusieurs à la fois au sommet, jaunes, en forme de cloche à entonnoir ; stigmate rouge"
+   ],
+   [
+    "Fruit",
+    "Laine gris jaunâtre et soies brun rougeâtre, 2,5 à 2,7 cm"
+   ],
+   [
+    "Graine",
+    "Casquée, noire et brillante"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Sud du Brésil (Rio Grande do Sul), Argentine, Paraguay et Uruguay",
+   "altitude": "jusqu’à 500 m",
+   "milieu": "Affleurements rocheux et champs de pierres, dans les prairies et les pampas ; population peu abondante et fragmentée ; génération d’environ 10 ans.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste au gel de courtes périodes (environ -5 °C) si elle est sèche avant et pendant les froids ; au repos, pas d’humidité atmosphérique élevée.",
+   "hiver": "Sec complet à 5 à 15 °C ; garder sec dès la chute des températures en octobre, car elle pourrit en hiver si elle reste humide.",
+   "expo": "Plein soleil en hiver, un peu de protection en été ; la couleur s’assombrit et s’enrichit à l’ombre légère.",
+   "eau": "Arrosage parcimonieux de mars à octobre ; n’arroser que lorsque le terrain alentour est sec, car les racines fines souffrent de l’humidité.",
+   "sol": "Substrat minéral très perméable, peu de matière organique ; trop riche, la plante s’allonge.",
+   "engrais": "Croît plus vite avec un engrais pauvre en azote au printemps et en été.",
+   "multi": "Presque exclusivement par semis ; bouturage possible à partir d’une plante vigoureuse.",
+   "plus": [
+    "Rempotage tous les deux ans, dans un pot à bon drainage.",
+    "Floraison de l’été au début de l’automne ; plante facile à cultiver et à faire fleurir, qui convient aux rebords de fenêtre lumineux."
+   ]
+  },
+  "synonymes": "Parodia oxycostata (Buining & Bredero) Hofacker ; Peronocactus oxycostatus (Buining & Bredero) Doweld",
+  "classement": "Pour certains auteurs, genre Parodia",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Notocactus oxycostatus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20467/Notocactus_oxycostatus"
    }
   ],
   "courte": false,

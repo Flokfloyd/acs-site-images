@@ -1,0 +1,71 @@
+[
+ {
+  "genre": "Neobesseya",
+  "nom": "missouriensis",
+  "auteur": "(Sweet) Britton & Rose",
+  "ex_genre": "",
+  "couleur": "#D9E27A",
+  "badges": [
+   "Grandes Plaines, États-Unis et nord du Mexique",
+   "Petit cactus très rustique"
+  ],
+  "resume": "Petit cactus très rustique, l’une des espèces les plus variables du genre, avec de nombreuses formes régionales. Ses fleurs jaune verdâtre à jaune sont suivies de fruits rouge orangé qui persistent.",
+  "botanique": [
+   [
+    "Tige",
+    "Enfoncée dans le substrat, aplatie au sommet et presque souterraine en hiver, 1 à 10 cm de haut ; port simple ou en touffes pouvant atteindre 30 cm de diamètre"
+   ],
+   [
+    "Tubercules",
+    "5 à 21, mous"
+   ],
+   [
+    "Épines",
+    "6 à 21 par aréole, blanches, gris pâle ou beiges, pointes brun orangé à rosé ; radiales 6 à 20 (4 à 16 mm) ; centrales 0 à 3 (8 à 20 mm)"
+   ],
+   [
+    "Fleur",
+    "Presque apicale, 18 à 50 mm de long et de large, jaune pâle à vert-jaune, nervures médianes vertes ou rose pourpre ; étamines jaune vif"
+   ],
+   [
+    "Fruit",
+    "Orange rouge à écarlate à maturité, 5 à 10 mm, peu charnu, persistant de la fin de l’été au printemps"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "États-Unis (Arizona, Colorado, Kansas, Montana, Nebraska, Nouveau-Mexique, Dakota du Nord, Oklahoma, Dakota du Sud, Texas, Utah, Wyoming) et nord du Mexique (Nuevo León)",
+   "altitude": "",
+   "milieu": "Plaines sèches, prairies à herbes courtes et reliefs rocheux peu profonds, souvent sur calcaire, sous pin ponderosa, en forêt de pinyon-juniper ou à Quercus gambelii.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Extrêmement résistant au gel, à résistance variable selon le clone ; en extérieur, minimums hivernaux de -15 à -25 °C ; les populations du nord supportent -35 à -45 °C.",
+   "hiver": "Sec complet en hiver, surtout quand les nuits descendent sous 10 °C.",
+   "expo": "Plein soleil ou lumière vive, tolère un peu d’ombre ; a besoin de beaucoup de soleil.",
+   "eau": "Arrosage parcimonieux ; les adultes pourrissent facilement, surtout après rempotage ; en extérieur, très résistant à l’humidité.",
+   "sol": "Substrat minéral ouvert, sableux et graveleux, à très bon drainage.",
+   "engrais": "Une fois pendant la croissance, engrais cactus pauvre en azote, à demi-dose, avec oligo-éléments.",
+   "multi": "Semis (pas de dormance), germination au mieux à 25 °C, au printemps ; greffage fréquent, car les plantes greffées sur porte-greffe rustique sont faciles.",
+   "plus": [
+    "Croissance lente ; peu de rejets.",
+    "Pourrissement dû surtout à l’excès d’eau et au manque d’aération ; air très sec nécessaire."
+   ]
+  },
+  "synonymes": "Escobaria missouriensis (Sweet) D.R.Hunt ; Coryphantha missouriensis (Sweet) Britton & Rose ; Mammillaria missouriensis Sweet ; Neomammillaria missouriensis (Sweet) Britton & Rose ex Rydb.",
+  "classement": "Pour certains auteurs, genre Escobaria",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Neobesseya missouriensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10277/Neobesseya_missouriensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

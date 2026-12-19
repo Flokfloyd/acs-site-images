@@ -1,0 +1,78 @@
+[
+ {
+  "genre": "Neowerdermannia",
+  "nom": "vorwerkii",
+  "auteur": "Frič",
+  "ex_genre": "",
+  "couleur": "#F4F0F7",
+  "badges": [
+   "Puna, Argentine et Bolivie",
+   "Cactus à demi enterré, fleurs blanches"
+  ],
+  "resume": "Cactus de haute altitude au corps presque enterré et à racine tubérisée, qui s’enfonce dans le sol à l’arrivée du froid. Ses fleurs blanches ou lilas pâle sont presque latérales, et sa racine est consommée localement.",
+  "botanique": [
+   [
+    "Tige",
+    "Déprimée-globuleuse, partiellement enterrée, vert à gris-vert foncé, 6 à 8 (–10) cm de diamètre"
+   ],
+   [
+    "Racine",
+    "Épaisse, en forme de navet"
+   ],
+   [
+    "Côtes",
+    "16 ou plus, peu nettes, en spirale, divisées en tubercules"
+   ],
+   [
+    "Aréoles",
+    "Situées à la base des tubercules, laineuses quand elles sont jeunes"
+   ],
+   [
+    "Épines",
+    "Jusqu’à 10 radiales étoilées, brunâtres puis blanchâtres, 17 mm au plus ; 1 à 3 centrales souvent crochues, jusqu’à 2 (–4) cm"
+   ],
+   [
+    "Fleur",
+    "Presque latérale, en entonnoir, blanche ou lilas rosé pâle à nervure médiane plus foncée, 15 à 20 mm, nue mais écailleuse ; mai et juin"
+   ],
+   [
+    "Fruit",
+    "Enfoncé entre les tubercules, globuleux, vert puis rougeâtre, 5 à 8 mm ; mûrit l’année suivante"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Argentine (Puna de Jujuy, à l’est de Salta) et Bolivie (Oruro) ; probablement une petite part au Pérou",
+   "altitude": "3000 à 5000 m",
+   "milieu": "Sols rocheux des prairies d’altitude ; en hiver, les plantes s’enfoncent plus profondément. Au Jujuy et en Bolivie, sa racine sert de substitut à la pomme de terre, surtout pour des fêtes ; jusqu’à 30 000 plantes seraient récoltées chaque année, sans que l’effet sur la population soit connu.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Très résistant au froid, jusqu’à -10 °C ou moins pendant de courtes périodes.",
+   "hiver": "Un hiver frais (0 à 10 °C) est nécessaire, sans quoi peu de boutons se forment.",
+   "expo": "Plein soleil ou lumière vive, tolère l’ombre légère ; lieux secs et aérés.",
+   "eau": "Sensible à l’excès d’eau, surtout au printemps : la tige se fend si on arrose trop à cette saison.",
+   "sol": "Pot profond et à bon drainage pour sa racine pivotante ; compost très poreux.",
+   "multi": "Semis au printemps ou en été ; bouturage ou greffage possibles.",
+   "plus": [
+    "Culture difficile, sujet à la pourriture des racines ; le greffage est courant.",
+    "Sur greffe, la plante est plus facile à cultiver ; on ne l’obtient pas facilement en grand sur ses propres racines."
+   ]
+  },
+  "synonymes": "Coryphantha vorwerkii (Frič) Halda & Malina ; Mammillaria vorwerkii (Frič) Graessn. ; Rebutia vorwerkii (Frič) ; Sulcorebutia vorwerkii (Frič) F.H.Brandt ; Weingartia vorwerkii (Frič) Backeb.",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Neowerdermannia vorwerkii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/10426/Neowerdermannia_vorwerkii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

@@ -1,0 +1,75 @@
+[
+ {
+  "genre": "Micranthocereus",
+  "nom": "streckeri",
+  "auteur": "Van Heek & Van Criek.",
+  "ex_genre": "",
+  "couleur": "#C2307A",
+  "badges": [
+   "Bahia, Brésil",
+   "Cierge ramifié, floraison nocturne"
+  ],
+  "resume": "Petit cactus colonnaire qui se ramifie dès la base et forme vite des touffes, proche des Cleistocactus. Il est très florifère : ses fleurs nocturnes naissent sur un pseudo-cephalium latéral.",
+  "botanique": [
+   [
+    "Tige",
+    "Colonnaire courte, jusqu’à 70 cm de haut et 5,5 cm de diamètre, vert bleuté à gris-vert, brunissant ensuite"
+   ],
+   [
+    "Côtes",
+    "Environ 25, peu profondes et serrées"
+   ],
+   [
+    "Épines",
+    "Environ 30, fines, flexibles, jaunâtres, jusqu’à 2,3 cm, avec quelques soies jusqu’à 10 cm"
+   ],
+   [
+    "Pseudo-cephalium",
+    "Latéral, jusqu’à 20 cm de long et 3,5 cm de large, laine brun jaunâtre jusqu’à 1,3 cm, soies brun rougeâtre jusqu’à 2,4 cm"
+   ],
+   [
+    "Fleur",
+    "Petite (jusqu’à 22 mm de long et 4 mm de diamètre), en grand nombre et en tube, rose vif à pourpre à l’extérieur, plus pâle à l’intérieur"
+   ],
+   [
+    "Fruit",
+    "Petit, 1 à 1,1 cm, charnu, violet, sans écailles"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil (Bahia), à l’ouest de Seabra",
+   "altitude": "1100 à 1300 m",
+   "milieu": "Seule petite population connue, de moins de 50 individus, dans un lieu rocheux et sec parmi les arbustes ; menacée par la perte d’habitat. Les fleurs s’ouvrent la nuit et sont adaptées à la pollinisation par les chauves-souris.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Passe en pleine terre sur ses propres racines, mais réputé sensible au gel ; le sec avant et pendant les froids aide ; chaleur hivernale de 8 à 12 °C au repos.",
+   "hiver": "Sec au repos ; un peu de chaleur supplémentaire en hiver si elle est cultivée sur ses racines.",
+   "expo": "Dehors : lumière vive et chaude ou ombre l’après-midi ; dedans : lumière vive avec un peu de soleil direct, qui favorise floraison, laine et épines.",
+   "eau": "Arrosage généreux en croissance ; sec en hiver ; ne pas trop arroser (pourriture) ; moins d’eau en gros pot, petits pots préférés.",
+   "sol": "Substrat cactus très poreux, pot à bon drainage.",
+   "engrais": "Riche en potassium en été.",
+   "multi": "Division, semis direct après le dernier gel ou greffage ; les graines germent en 7 à 14 jours à 21 à 27 °C au printemps.",
+   "plus": [
+    "Se cultive bien en pot, reste petit et toujours beau.",
+    "Se cultive mieux greffé."
+   ]
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Micranthocereus streckeri",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/25204/Micranthocereus_streckeri"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]

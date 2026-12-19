@@ -304,5 +304,288 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Neoporteria",
+  "nom": "clavata",
+  "auteur": "(Söhrens ex K.Schum.) Werderm.",
+  "ex_genre": "",
+  "couleur": "#C2307A",
+  "badges": [
+   "Côte du Chili",
+   "Cactus cylindrique à fleurs bicolores"
+  ],
+  "resume": "Cactus côtier du Chili, à tige souvent cylindrique et à épines denses. Ses petites fleurs sont magenta à violettes sur les pointes des pétales, avec une gorge blanchâtre.",
+  "botanique": [
+   [
+    "Tige",
+    "Solitaire, parfois ramifiée, globuleuse à colonnaire, jusqu’à 90 cm de haut (ou plus) et 10 cm de large ; gris-vert, brun-vert ou vert très foncé ; jusqu’à 20 côtes"
+   ],
+   [
+    "Épines",
+    "Presque masquant les côtes, aciculaires, blanches, jaunes, brunes ou presque noires, grisissant avec l’âge ; 8 à 30 radiales et 4 centrales ou plus, plus fortes, droites ou recourbées"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 4 cm de long, bicolore : magenta à violet sur les pointes des pétales, gorge blanc-rosé à blanc jaunâtre"
+   ],
+   [
+    "Fruit",
+    "Ovoïde à cylindrique, partiellement creux à maturité, peu laineux"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili côtier, de Valparaíso au Maule",
+   "altitude": "",
+   "milieu": "Rochers des terrasses, falaises et pentes côtières, souvent suspendu aux rochers ; du climat méditerranéen très aride jusqu’à la transition vers la forêt humide. Espèce commune et abondante, population stable ; menaces : collecte illégale et urbanisation touristique, localisées.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à au moins -5 °C, peut-être -10 °C brièvement ; bonne tolérance à la chaleur.",
+   "hiver": "Au sec de mi-novembre pour favoriser la floraison de janvier à mars.",
+   "expo": "Plein soleil ou ombre légère.",
+   "eau": "Plante d’été : arrosages réguliers en été, sans excès ; sol séchant très vite.",
+   "sol": "Substrat à drainage très rapide.",
+   "multi": "Semis, plus rarement rejets.",
+   "plus": [
+    "Culture facile, mais sensible à la pourriture sans aération.",
+    "Floraison de la fin de l’hiver au printemps."
+   ]
+  },
+  "synonymes": "Eriosyce clavata (Söhrens ex K.Schum.) Helmut Walter ; Arequipa clavata (Söhrens) Borg ; Echinocactus clavatus Söhrens ; Euporteria clavata (Söhrens) Kreuz. & Buining",
+  "classement": "Pour certains auteurs, Eriosyce subgibbosa",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Neoporteria clavata",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2556/Neoporteria_clavata"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Neoporteria",
+  "nom": "heinrichiana",
+  "auteur": "(Backeb.) Ferryman",
+  "ex_genre": "",
+  "couleur": "#EBD9A0",
+  "badges": [
+   "Région d’Atacama, Chili",
+   "Petite plante basse, sous les brouillards côtiers"
+  ],
+  "resume": "Minuscule cactus géophyte, qui dépasse à peine le sol, souvent solitaire et à croissance lente. Ses fleurs diurnes de 3 à 5 cm vont du crème au rougeâtre ; il pousse dans des zones côtières arides où les brouillards apportent de l’humidité.",
+  "botanique": [
+   [
+    "Racines",
+    "Fibreuses, issues d’une grosse racine pivotante"
+   ],
+   [
+    "Tige",
+    "Hémisphérique à sphérique, aplatie au sommet, souvent allongée en culture, vert olive terne à brun noirâtre, 4 à 10 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "14 à 22, nettement tuberculées"
+   ],
+   [
+    "Épines",
+    "1 à 14 (parfois absentes), raides, crème, brunes ou noires, grisissant ; 1 à 4 centrales de 3 à 15 mm ; 6 à 10 radiales de 3 à 12 mm"
+   ],
+   [
+    "Fleur",
+    "Diurne, 3 à 5 cm de long et de large, en entonnoir, crème à rougeâtre, nervures médianes rouge brun"
+   ],
+   [
+    "Fruit",
+    "Ovale, jusqu’à 1,5 cm, rouge, charnu, s’ouvrant à la base par des pores"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili, région d’Atacama : vallée inférieure du Choros, de Huasco au sud jusqu’à la Quebrada Las Palmas, à l’ouest de Trapiche",
+   "altitude": "0 à 1000 m",
+   "milieu": "Sol rocheux, dans des broussailles épineuses, surtout près de la côte. Les brouillards côtiers forment une bande nuageuse vers 500 à 850 m. Présent dans des aires protégées ; population stable.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à -5 °C brièvement, pas à un gel prolongé ; minimum de 5 °C pour une culture saine ; zones USDA 9b et 11.",
+   "hiver": "À garder strictement sec en automne et en hiver, surtout sous 10 °C.",
+   "expo": "Plein soleil pour une bonne épine, tolère l’ombre légère ; ombre utile aux journées les plus chaudes de l’été.",
+   "eau": "Arrosages réguliers en été, sans excès, pour garder la plante compacte.",
+   "sol": "Très drainant : 70 à 80 % de gravier et 20 à 30 % de terre ; entourer le collet de gros sable ou de gravier.",
+   "engrais": "Pendant la saison de croissance, engrais riche en potassium et phosphore, pauvre en azote.",
+   "multi": "Semis au printemps, à 22 à 24 °C, dans un compost aéré, graines non recouvertes ; plantes souvent greffées, car elles pourrissent facilement sur leurs propres racines.",
+   "plus": [
+    "Croissance lente, culture assez facile.",
+    "Rempotage au printemps tous les deux ans ; pas d’arrosage pendant une semaine ou plus après."
+   ]
+  },
+  "synonymes": "Eriosyce heinrichiana (Backeb.) Katt. ; Horridocactus heinrichianus Backeb. ; Pyrrhocactus heinrichianus (Backeb.) F.Ritter",
+  "classement": "Pour certains auteurs, Eriosyce",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Neoporteria heinrichiana",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2660/Neoporteria_heinrichiana"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Neoporteria",
+  "nom": "simulans",
+  "auteur": "(F.Ritter) Donald & G.D.Rowley",
+  "ex_genre": "",
+  "couleur": "#D32F2F",
+  "badges": [
+   "Coquimbo, Chili",
+   "Espèce très localisée, fleurs rouges"
+  ],
+  "resume": "Cactus particulier, souvent à tiges grises allongées et couvertes de longue laine blanche au sommet, qui imite par sa couleur et ses épines les copiapoa voisins. Il produit des fleurs rouges au printemps.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse, 4 à 10 cm de diamètre, devenant un peu cylindrique et ramifiée avec l’âge, épiderme gris-vert"
+   ],
+   [
+    "Aréoles",
+    "Brun orangé à feutre gris"
+   ],
+   [
+    "Épines",
+    "Raides, en aiguilles, droites, gris foncé, peu différenciées ; 8 à 12 radiales et 1 à 4 centrales"
+   ],
+   [
+    "Fleur",
+    "Diurne, campanulée, 4 cm de long et de large, rouge vif, nervures médianes rouge brun"
+   ],
+   [
+    "Fruit",
+    "Rougeâtre, charnu, à paroi mince, s’ouvrant par un pore basal"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili, région de Coquimbo : des collines d’El Trapiche jusqu’au ruisseau Choros, sans atteindre la côte à l’ouest",
+   "altitude": "",
+   "milieu": "Terrasses, pentes et sommets de collines, avec Copiapoa pseudocoquimbana et Eulychnia acida. Localement abondant malgré une aire très restreinte (moins de 10 km² et moins de cinq localités). Se reproduit par graines, tombées près de la plante mère. Menaces : routes, collecte, pâturage de chèvres et de bovins, tourisme.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Résiste à -5 °C brièvement, pas aux gels prolongés ; minimum de 5 °C ; zones USDA 9b et 11.",
+   "hiver": "Sec strict en automne et en hiver, surtout sous 10 °C.",
+   "expo": "Plein soleil pour une bonne épine, tolère l’ombre légère ; à protéger en été des excès de chaleur dans les climats chauds.",
+   "eau": "Arrosages réguliers en été, sans excès, pour garder la plante compacte.",
+   "sol": "Très drainant : 70 à 80 % de gravier et 20 à 30 % de terre ; entourer le collet de gros sable ou de gravier.",
+   "engrais": "Pendant la saison de croissance, engrais riche en potassium et phosphore, pauvre en azote.",
+   "multi": "Semis au printemps, à 22 à 24 °C, dans un compost aéré, graines non recouvertes ; souvent greffé, car il pourrit facilement sur ses propres racines.",
+   "plus": [
+    "Croissance lente, culture assez facile.",
+    "Rempotage au printemps tous les deux ans ; pas d’arrosage pendant une semaine ou plus après."
+   ]
+  },
+  "synonymes": "Eriosyce simulans (F.Ritter) Katt. ; Neochilenia simulans (F.Ritter) Backeb. ; Pyrrhocactus simulans F.Ritter",
+  "classement": "Pour certains auteurs, Eriosyce",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Neoporteria simulans",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2704/Neoporteria_simulans"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Neoporteria",
+  "nom": "wagenknechtii",
+  "auteur": "F.Ritter",
+  "ex_genre": "",
+  "couleur": "#B03A8C",
+  "badges": [
+   "Côte de La Serena, Chili",
+   "Cactus côtier à petites fleurs"
+  ],
+  "resume": "Cactus côtier du Chili, globuleux à colonnaire, à côtes peu nombreuses et à épines souvent sombres. Ses petites fleurs sont bicolores, et il fleurit à la fin de l’été.",
+  "botanique": [
+   [
+    "Racines",
+    "Renflées en forme de carotte, parfois ramifiées"
+   ],
+   [
+    "Tige",
+    "Globuleuse à colonnaire, gris-vert, jusqu’à 30 cm de haut (ou plus) et 11 cm de large ; dressée ou un peu couchée avec l’âge"
+   ],
+   [
+    "Côtes",
+    "11 à 17, très émoussées, légèrement crénelées"
+   ],
+   [
+    "Aréoles",
+    "6 à 13 mm de long et 7 mm de large, laineuses, à 3 à 10 mm d’écart"
+   ],
+   [
+    "Épines",
+    "10 à 20 radiales de 1,5 à 2,5 cm, gris foncé à beige ; 3 à 6 centrales plus fortes, jusqu’à 4 cm, presque noires puis grises"
+   ],
+   [
+    "Fleur",
+    "Jusqu’à 2,5 cm de long, bicolore : magenta à violet sur les pointes, gorge blanc rosé à blanc jaunâtre ; fin de l’été"
+   ],
+   [
+    "Fruit",
+    "En tonnelet, 1,5 à 2 cm de long et 1 cm de diamètre, rouge ou vert rougeâtre"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Chili : La Serena et zones voisines",
+   "altitude": "10 à 500 m (jusqu’à 700 m)",
+   "milieu": "Zone très sèche, rochers des terrasses côtières, falaises et pentes, souvent suspendu aux rochers. Commun et abondant, population stable ; menaces : collecte illégale et urbanisation touristique, localisées.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Préfère la chaleur ; minimum hivernal recommandé de 5 °C ; des plantes restées parfaitement sèches supportent des nuits sous 0 °C.",
+   "hiver": "Au sec complet en hiver.",
+   "expo": "Plein soleil de préférence, tolère l’ombre légère ; un manque de lumière donne une croissance pauvre et une forme anormale.",
+   "eau": "Arrosage parcimonieux ; les adultes pourrissent facilement, surtout après rempotage ; moins d’eau en gros pot.",
+   "sol": "Substrat minéral ouvert, sableux et graveleux, très drainant.",
+   "engrais": "Une fois pendant la croissance, engrais cactus riche en potassium, pauvre en azote, à demi-dose.",
+   "multi": "Semis au printemps, dans un sable fin et drainant recouvert de gravier, ou greffage sur porte-greffe rustique.",
+   "plus": [
+    "Croissance lente, espèce très xérophile, culture assez facile, croissance estivale.",
+    "Forte sensibilité à l’excès d’eau et au manque d’aération."
+   ]
+  },
+  "synonymes": "Neochilenia wagenknechtii (F.Ritter) Backeb. ; Pyrrhocactus wagenknechtii F.Ritter",
+  "classement": "Pour certains auteurs, Eriosyce subgibbosa",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Neoporteria wagenknechtii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2673/Neoporteria_wagenknechtii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

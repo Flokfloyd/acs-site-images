@@ -395,5 +395,516 @@
   "courte": false,
   "publie": true,
   "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "bellavistensis",
+  "auteur": "Rauh & Backeb.",
+  "ex_genre": "",
+  "couleur": "#C2185B",
+  "badges": [
+   "Sud de l’Équateur et nord du Pérou",
+   "Cephalium à soies rouges"
+  ],
+  "resume": "Melocactus rare, connu de quelques dizaines d’individus dans des zones reculées de la vallée de Catamayo. Il se reconnaît à son cephalium à soies rouges et à ses épines plus ou moins épaisses selon les conditions.",
+  "botanique": [
+   [
+    "Tige",
+    "Déprimée-globuleuse à un peu allongée ou conique, 6 à 25 cm de haut, 8 à 25 cm (ou plus) de diamètre, vert foncé brillant"
+   ],
+   [
+    "Côtes",
+    "9 à 18, nettement aiguës"
+   ],
+   [
+    "Épines",
+    "Blanchâtres à jaune rougeâtre, 6 à 12 radiales (jusqu’à 25 mm) et 1 à 3 centrales (1 à 17 mm), souvent courbées vers le bas"
+   ],
+   [
+    "Cephalium",
+    "Jusqu’à 15 cm de haut, 6 à 10 cm de diamètre, à soies rouges saillantes et laine crème"
+   ],
+   [
+    "Fleur",
+    "Rose foncé, 18 à 26 mm de long, 5 à 10 mm de diamètre ; ouverture en fin d’après-midi, au printemps et en été"
+   ],
+   [
+    "Fruit",
+    "Rouge, 15 à 29 mm de long"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Équateur (sud, vallées de Catamayo et province de Loja) et nord du Pérou (Amazonas, Cajamarca, La Libertad)",
+   "altitude": "400 à 1600 m",
+   "milieu": "Pentes rocheuses raides exposées au nord, dans la partie la plus sèche de la vallée de Catamayo, avec Acacia macracantha, Ceiba insignis et Echinopsis pachanoi. Au Pérou, il pousse avec Espostoa mirabilis et Matucana madisoniorum.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Ne supporte pas le froid ; à garder au-dessus de 8 à 12 °C en permanence, résiste brièvement à 4 °C.",
+   "hiver": "Repos d’octobre à avril, idéalement à 12 à 20 °C ; pas d’engrais en hiver ; arrosage environ une fois par mois.",
+   "expo": "Très lumineuse ; bronze au soleil fort, ce qui favorise floraison et épines.",
+   "eau": "Croissance d’avril à octobre ; ni sécheresse prolongée ni excès d’eau ; laisser le sol sécher entre deux arrosages.",
+   "sol": "Mélange cactus très poreux, pot à bon drainage.",
+   "multi": "Semis uniquement, en février–mars, sur sol léger et sableux, à 18 à 22 °C sous verre.",
+   "plus": [
+    "Système racinaire faible, rempotage mal toléré.",
+    "Culture délicate, pas pour débutants."
+   ]
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Melocactus bellavistensis",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20610/Melocactus_bellavistensis"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "concinnus",
+  "auteur": "Buining & Bredero",
+  "ex_genre": "",
+  "couleur": "#C2185B",
+  "badges": [
+   "Centre de la Bahia au centre-nord du Minas Gerais, Brésil",
+   "Petit melocactus à cephalium"
+  ],
+  "resume": "Melocactus brésilien de petite taille, qui atteint rarement 15 cm avant de former son cephalium. Des boutons floraux roses sortent autour et sur le cephalium.",
+  "botanique": [
+   [
+    "Tige",
+    "Petite, sphérique aplatie au sommet ou hémisphérique, gris-vert glauque, 8 à 13 cm de haut, 11 à 16 cm de diamètre"
+   ],
+   [
+    "Épines",
+    "Rouges, noires ou jaunâtres, grisissant avec l’âge ; 1 centrale recourbée vers le haut (10 à 19 mm) et 6 à 8 radiales recourbées (15 à 26 mm)"
+   ],
+   [
+    "Cephalium",
+    "Court, jusqu’à 5,5 cm de haut, 4 à 9 cm de diamètre, à soies rose rougeâtre pâle et laine crème ; il peut durcir avec l’âge"
+   ],
+   [
+    "Fleur",
+    "Rose foncé, 20 à 23 mm de long, 6 à 12 mm de diamètre ; floraison presque tout l’été"
+   ],
+   [
+    "Fruit",
+    "Formé lentement après la floraison"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Centre de la Bahia au centre-nord du Minas Gerais, Brésil",
+   "altitude": "700 à 1200 m",
+   "milieu": "Rare, sur sols sableux superficiels très drainants, dans une mosaïque de milieux entre campo rupestre et caatinga, avec Melocactus conoideus. Le port très aplati serait une adaptation au feu.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Supporte mal le froid ; garder au-dessus de 8 à 12 °C en permanence, résiste brièvement à 4 °C ; un long séjour au froid réduit ses chances de survie.",
+   "hiver": "Repos d’octobre à avril, idéalement à 12 à 20 °C ; pas d’engrais en hiver ; arrosage environ une fois par mois.",
+   "expo": "Très lumineuse ; bronze au soleil fort, ce qui favorise floraison et épines.",
+   "eau": "Croissance d’avril à octobre ; ni sécheresse totale ni excès d’eau ; laisser sécher le sol entre deux arrosages.",
+   "sol": "Mélange cactus très poreux.",
+   "multi": "Semis uniquement, en février–mars, sur sol léger et sableux, à 18 à 22 °C sous verre.",
+   "plus": [
+    "Racines superficielles et horizontales : pots plats recommandés, à bon drainage.",
+    "Maturité après plus de sept ans ; forme facilement des touffes en pot.",
+    "Système racinaire faible, rempotage mal toléré."
+   ]
+  },
+  "synonymes": "",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Melocactus concinnus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/11349/Melocactus_concinnus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "ferreophilus",
+  "auteur": "Buining & Bredero",
+  "ex_genre": "",
+  "couleur": "#D81B60",
+  "badges": [
+   "Centre de la Bahia, Brésil",
+   "Espèce très localisée, sur calcaire"
+  ],
+  "resume": "Espèce très localisée, connue d’une zone de moins de 100 km² sur des affleurements calcaires. Son épiderme vert, sa laine blanche et ses soies rougeâtres bien visibles la distinguent des autres melocacti.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à cylindrique, (9–)14 à 30 (–45) cm de haut, 14 à 20 cm de diamètre, vert ou vert gris, jamais glauque"
+   ],
+   [
+    "Côtes",
+    "9 à 10 (–12), aiguës, triangulaires en coupe"
+   ],
+   [
+    "Épines",
+    "Noires à rougeâtres, grisées ; 1 à 3 (–4) centrales de 2 à 4,6 cm ; 7 à 11 radiales très raides, la plus basse jusqu’à 5 cm"
+   ],
+   [
+    "Cephalium",
+    "7 à 10 cm de large, laine blanche et soies rougeâtres saillantes"
+   ],
+   [
+    "Fleur",
+    "Rose à magenta, 15 à 23 mm de long, 4 à 11 mm de diamètre ; printemps à fin d’automne"
+   ],
+   [
+    "Fruit",
+    "Blanc à rose pâle, 15 à 29 mm de long ; non produit sur les plantes isolées (auto-stérile)"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil, centre de la Bahia : haut bassin du Rio Jacaré et affluents, entre América Dourada, Barro Alto et Souto Soares",
+   "altitude": "700 à 850 m",
+   "milieu": "Affleurements calcaires surélevés et exposés, dans la forêt de caatinga. Menaces : extraction de pierre, construction de routes, minage et collectionneurs.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Garder au-dessus de 8 à 12 °C en permanence, résiste brièvement à 4 °C ; au repos, pas d’humidité atmosphérique élevée (zone USDA 10 à 12).",
+   "hiver": "Repos d’octobre à avril ; pas d’engrais à partir de septembre, la croissance molle qui en résulte pouvant être fatale.",
+   "expo": "Très lumineuse ; bronze au soleil fort.",
+   "eau": "Croissance d’avril à octobre ; ni sécheresse totale ni excès d’eau.",
+   "sol": "Mélange cactus très poreux, à drainage rapide.",
+   "engrais": "Souvent inutile si le compost est frais ; en été seulement si la plante n’a pas été rempotée récemment.",
+   "multi": "Semis uniquement, en février–mars, sous verre, à 18 à 22 °C.",
+   "plus": [
+    "Réputé plus difficile à cultiver que la plupart des melocacti.",
+    "Racines faibles, rempotage mal toléré."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, Melocactus azureus",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Melocactus ferreophilus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/18934/Melocactus_ferreophilus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "harlowii",
+  "auteur": "(Britton & Rose) Vaupel",
+  "ex_genre": "",
+  "couleur": "#C62850",
+  "badges": [
+   "Est de Cuba",
+   "Côtes et forêts sèches"
+  ],
+  "resume": "Melocactus endémique du sud-est de Cuba, fréquent sur les falaises côtières et sur des affleurements intérieurs. Il varie beaucoup d’un individu à l’autre, si bien que ses semis sont peu prévisibles.",
+  "botanique": [
+   [
+    "Tige",
+    "Ovoïde à cylindrique, généralement solitaire, vert clair, jusqu’à 25 cm de haut et 10 à 20 cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "10 à 12"
+   ],
+   [
+    "Épines",
+    "Rougeâtres puis jaunâtres en vieillissant, 10 à 40 mm ; environ 12 radiales et 4 centrales, peu différenciées"
+   ],
+   [
+    "Cephalium",
+    "5 à 10 cm de haut et de diamètre, à soies rougeâtres"
+   ],
+   [
+    "Fleur",
+    "Rose-rouge foncé, 15 à 20 mm de long, 10 à 25 mm de diamètre"
+   ],
+   [
+    "Fruit",
+    "Allongé, rose à rouge foncé, jusqu’à 20 mm ; graines noires et brillantes"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Cuba, extrémité sud-est : de La Mota (Granma) à Boca del Río Tacre (Guantánamo)",
+   "altitude": "0 à 350 m",
+   "milieu": "Fourrés côtiers et forêts sèches, sur falaises côtières et fluviales, parfois sur affleurements intérieurs de serpentine ou de conglomérat. Plusieurs sous-populations déclinent ou ont disparu sous l’effet de l’agriculture, de l’urbanisation et des incendies.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Ne supporte pas le froid ; garder au-dessus de 8 à 12 °C en permanence.",
+   "hiver": "Repos d’octobre à avril ; pas d’engrais en hiver.",
+   "expo": "Lumière très vive.",
+   "eau": "Croissance d’avril à octobre ; ni sécheresse totale ni excès d’eau.",
+   "sol": "Substrat très drainant.",
+   "multi": "Semis uniquement, en février–mars, sur sol léger et sableux, à 18 à 22 °C sous verre.",
+   "plus": [
+    "Système racinaire faible, rempotage mal toléré.",
+    "Culture délicate, pas pour débutants."
+   ]
+  },
+  "synonymes": "Cactus harlowii Britton & Rose",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Melocactus harlowii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/23686/Melocactus_harlowii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "oreas",
+  "auteur": "Miq.",
+  "ex_genre": "",
+  "couleur": "#B0306A",
+  "badges": [
+   "Bahia, Brésil",
+   "Épines très allongées, cephalium"
+  ],
+  "resume": "Melocactus très épineux, reconnaissable à son cephalium. Ses épines sont plus longues que celles de la plupart des autres espèces du genre, et l’espèce est très variable selon les localités.",
+  "botanique": [
+   [
+    "Tige",
+    "Déprimée-globuleuse, globuleuse, ellipsoïde ou un peu conique, 8 à 35 (rarement jusqu’à 45) cm de haut, 10 à 18 cm de diamètre, vert foncé brillant"
+   ],
+   [
+    "Côtes",
+    "10 à 13 (ou plus), arrondies, à bords un peu aigus"
+   ],
+   [
+    "Aréoles",
+    "1 à 2 cm d’écart, laine crème ou jaunâtre"
+   ],
+   [
+    "Épines",
+    "Radiales 8 à 11, souples, 4 à 8 cm, la plus basse jusqu’à 14 cm ; centrales 1 à 4 (rarement 6), (2–)3 à 5 (–9) cm"
+   ],
+   [
+    "Cephalium",
+    "1,5 à 13 cm de haut, 4 à 8 cm de diamètre, laine blanche et nombreuses soies brun rougeâtre foncé"
+   ],
+   [
+    "Fleur",
+    "Rose magenta à rose foncé, 17 à 22 mm de long, 7 à 10 mm de diamètre"
+   ],
+   [
+    "Fruit",
+    "Allongé en massue, 14 à 28 mm, rouge vif au sommet, magenta à rose dessous"
+   ],
+   [
+    "Graine",
+    "Noire, 1 à 1,3 mm sur 0,8 à 1 mm"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil, régions sèches de la Bahia",
+   "altitude": "300 à 1000 m",
+   "milieu": "Collines de l’intérieur de la Bahia, en caatinga et au nord du campo rupestre (Chapada Diamantina), sur affleurements de gneiss et de granite. Menaces : carrières, élevage bovin et agriculture.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Ne supporte pas le froid ; garder au-dessus de 8 à 12 °C en permanence.",
+   "hiver": "Repos d’octobre à avril ; pas d’engrais en hiver.",
+   "eau": "Croissance d’avril à octobre ; ni sécheresse prolongée ni excès d’eau.",
+   "sol": "Substrat très drainant.",
+   "expo": "Très lumineuse.",
+   "multi": "Semis uniquement, en février–mars, sur sol léger et sableux, à 18 à 22 °C sous verre.",
+   "plus": [
+    "Système racinaire faible, rempotage mal toléré.",
+    "Culture délicate, pas pour débutants."
+   ]
+  },
+  "synonymes": "Cactus oreas Britton & Rose",
+  "classement": "",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Melocactus oreas",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/2280/Melocactus_oreas"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "pachyacanthus",
+  "auteur": "Buining & Bredero",
+  "ex_genre": "",
+  "couleur": "#D81B60",
+  "badges": [
+   "Nord de la Bahia, Brésil",
+   "Épines épaisses, calcaire"
+  ],
+  "resume": "Melocactus du nord de la Bahia, reconnaissable à son corps gris-vert à bleuté et à ses épines épaisses brun rougeâtre. Son aire est très morcelée et ses populations comptent peu d’individus.",
+  "botanique": [
+   [
+    "Tige",
+    "Globuleuse à allongée, 15 à 30 cm de haut, jusqu’à 20 cm de diamètre, vert à gris-vert, souvent fortement glauque quand il est jeune"
+   ],
+   [
+    "Côtes",
+    "9 à 11, basses, triangulaires en coupe"
+   ],
+   [
+    "Épines",
+    "Épaisses, brun rougeâtre, grisées ; centrales 1 à 3, 28 à 48 mm ; radiales 8 à 9, 25 à 49 mm"
+   ],
+   [
+    "Cephalium",
+    "Jusqu’à 12 cm de haut, 7 à 10 cm de large, presque sans laine, à soies rose rougeâtre terne"
+   ],
+   [
+    "Fleur",
+    "Rose à magenta, 20 à 25 mm de long, 7 à 10 mm de diamètre, à peine épanouie"
+   ],
+   [
+    "Fruit",
+    "Petit, légèrement aplati, blanc à rose pâle, 15 à 29 mm de long ; non produit sur les plantes isolées"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Brésil : Rio Salitre et région d’Irecê, nord de la Bahia",
+   "altitude": "520 à 750 m",
+   "milieu": "Petites clairières de caatinga sur calcaire de Bambuí plat et exposé. Deux localités seulement ; 10 à 100 individus. Des réductions passées sont dues aux carrières, dont celle de la localité type.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Garder au-dessus de 8 à 12 °C en permanence, résiste brièvement à 4 °C ; au repos, pas d’humidité atmosphérique élevée (zone USDA 10 à 12).",
+   "hiver": "Repos d’octobre à avril ; pas d’engrais à partir de septembre, la croissance molle qui en résulte pouvant être fatale.",
+   "expo": "Très lumineuse ; bronze au soleil fort.",
+   "eau": "Croissance d’avril à octobre ; ni sécheresse totale ni excès d’eau.",
+   "sol": "Mélange cactus très poreux, à bon drainage.",
+   "engrais": "Souvent inutile si le compost est frais ; en été seulement si la plante n’a pas été rempotée récemment.",
+   "multi": "Semis uniquement, en février–mars, sous verre, à 18 à 22 °C.",
+   "plus": [
+    "Réputé plus difficile à cultiver que la plupart des melocacti.",
+    "Racines faibles, rempotage mal toléré."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, Melocactus azureus",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Melocactus pachyacanthus",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/20596/Melocactus_pachyacanthus"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ },
+ {
+  "genre": "Melocactus",
+  "nom": "schatzlii",
+  "auteur": "H.Till & R.Gruber",
+  "ex_genre": "",
+  "couleur": "#E0609A",
+  "badges": [
+   "Colombie et Venezuela",
+   "Melocactus andin à cephalium blanc"
+  ],
+  "resume": "L’un des rares melocacti andins, au cephalium blanc dont les soies sont presque entièrement cachées par la laine. Le cephalium finit par former une colonne d’environ 12 cm qui domine le corps de la plante.",
+  "botanique": [
+   [
+    "Tige",
+    "Aplatie-sphérique à ovoïde, gris-vert légèrement glauque, 8 à 18 (–34) cm de haut, 10 à 20 (–25) cm de diamètre"
+   ],
+   [
+    "Côtes",
+    "10 à 15, souvent à arêtes vives"
+   ],
+   [
+    "Épines",
+    "Assez faibles, brun foncé devenant grises ; centrales (0–)1 à 4, 8 à 20 mm ; radiales (3–)5 à 10, 4 à 20 mm, les plus hautes très courtes"
+   ],
+   [
+    "Cephalium",
+    "Jusqu’à 12 cm de haut, 6 à 10 cm de diamètre, laine blanche à grise, soies presque entièrement cachées"
+   ],
+   [
+    "Fleur",
+    "Diurne, ouverte en fin d’après-midi, rose pâle à foncé, 21 à 30 mm de long, 9 à 12 mm de diamètre, à peine sortie du cephalium"
+   ],
+   [
+    "Fruit",
+    "Rouge au sommet, rose ou blanc dessous, 18 à 25 mm de long"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Colombie (Boyacá, Santander) et une vallée du Venezuela (Lagunillas, Mérida)",
+   "altitude": "500 à 2200 m",
+   "milieu": "Pentes rocheuses raides de vallées et broussailles épineuses en milieu xérique. Pollinisé par les colibris ; en leur absence, la plante produit ses graines par autofécondation. Menace : expansion urbaine.",
+   "points": []
+  },
+  "culture": {
+   "froid": "Garder au-dessus de 8 à 12 °C en permanence, résiste brièvement à 4 °C ; au repos, pas d’humidité atmosphérique élevée.",
+   "hiver": "Repos d’octobre à avril ; pas d’engrais en hiver.",
+   "eau": "Croissance d’avril à octobre ; ni sécheresse totale ni excès d’eau.",
+   "sol": "Substrat très drainant.",
+   "expo": "Lumière très vive.",
+   "multi": "Semis uniquement, en février–mars, sous verre, à 18 à 22 °C.",
+   "plus": [
+    "Système racinaire faible, rempotage mal toléré.",
+    "Culture délicate, pas pour débutants."
+   ]
+  },
+  "synonymes": "",
+  "classement": "Pour certains auteurs, Melocactus mazelianus",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Melocactus schatzlii",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/31102/Melocactus_schatzlii"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
  }
 ]

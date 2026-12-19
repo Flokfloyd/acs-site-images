@@ -1,0 +1,68 @@
+[
+ {
+  "genre": "Mitrocereus",
+  "nom": "militaris",
+  "auteur": "(Audot) Bravo",
+  "ex_genre": "",
+  "couleur": "#B5C96A",
+  "badges": [
+   "Sud-ouest du Mexique",
+   "Cierge à cephalium doré"
+  ],
+  "resume": "Cactus arborescent qui forme à sa pointe un cephalium doré dont la partie florifère se renouvelle chaque année, puis tombe. Ses fleurs nocturnes et petites attirent surtout les papillons de nuit.",
+  "botanique": [
+   [
+    "Tige",
+    "Nombreuses, cylindriques, 5 à 6 m de haut, environ 12 à 15 cm de diamètre, vert gris foncé ; peu ou pas de branches secondaires"
+   ],
+   [
+    "Côtes",
+    "5 à 7 sur les jeunes branches, 9 à 11 ensuite"
+   ],
+   [
+    "Épines",
+    "8 à 14 : 2 à 4 centrales grises d’environ 1 cm et une dizaine de radiales plus fines"
+   ],
+   [
+    "Cephalium",
+    "Masse d’épines dorées d’environ 5,5 cm, brunissant avec l’âge ; croît de 10 à 15 cm par an jusqu’à 5 à 7 ans, puis meurt et tombe"
+   ],
+   [
+    "Fleur",
+    "Nocturne, solitaire, petite, à tube vert jaunâtre ; mars et avril"
+   ],
+   [
+    "Fruit",
+    "Oblong, 3,5 × 2 cm, rouge puis sec, 10 à 20 graines"
+   ]
+  ],
+  "formes": "",
+  "repartition": {
+   "texte": "Mexique : Guerrero, Jalisco et Michoacán",
+   "altitude": "100 à 600 m",
+   "milieu": "Milieu très chaud, dans les forêts épineuses et les forêts tropicales caduques ; pluviosité annuelle de 400 à 1200 mm, évaporation supérieure à 2000 mm. Populations fragmentées et rares. Menaces : défrichement pour l’agriculture et l’élevage.",
+   "points": []
+  },
+  "culture": {
+   "plus": [
+    "Plante parfois utilisée comme ornementale.",
+    "Des tiges coupées importées en Europe dans les années 1970 ont été enracinées ; peu ont repris une croissance végétative."
+   ]
+  },
+  "synonymes": "Backebergia militaris ; Pachycereus militaris ; Cephalocereus militaris ; Cereus militaris",
+  "classement": "Pour certains auteurs, genre Backebergia",
+  "sources": [
+   {
+    "t": "Lodé, Taxonomie des Cactaceae (2015)",
+    "u": ""
+   },
+   {
+    "t": "LLIFLE – Mitrocereus militaris",
+    "u": "https://www.llifle.com/Encyclopedia/CACTI/Family/Cactaceae/5341/Mitrocereus_militaris"
+   }
+  ],
+  "courte": false,
+  "publie": true,
+  "photo": null
+ }
+]
